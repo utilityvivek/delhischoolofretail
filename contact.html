@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Contact us — Delhi School of Retail</title>
+<meta name="description" content="Get in touch with the Delhi School of Retail team." />
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="is-current">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Get started</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+  </div>
+
+  <main class="legal-wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h1>Reach <span class="hl">the team</span>.</h1>
+    <p class="lede">Questions, feedback, partnership inquiries, or just saying hi — we read every message.</p>
+
+    <div class="contact-info-grid">
+      <div class="contact-info-item">
+        <div class="label">Email</div>
+        <div class="value"><a href="mailto:hello@delhischoolofretail.com" style="border:0;">hello@delhischoolofretail.com</a></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="label">Response time</div>
+        <div class="value">Usually within 24 hours</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="label">For brands & partnerships</div>
+        <div class="value"><a href="mailto:partners@delhischoolofretail.com" style="border:0;">partners@delhischoolofretail.com</a></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="label">For instructors</div>
+        <div class="value"><a href="mailto:teach@delhischoolofretail.com" style="border:0;">teach@delhischoolofretail.com</a></div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>Send us a note</h3>
+      <p class="sub">Fill the form and your default mail app will open with the details pre-filled.</p>
+
+      <form id="contact-form">
+        <div class="field">
+          <label for="c-name">Your name</label>
+          <input class="input" type="text" id="c-name" required placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="c-email">Your email</label>
+          <input class="input" type="email" id="c-email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="c-topic">Topic</label>
+          <select class="select" id="c-topic">
+            <option value="General question">General question</option>
+            <option value="Bug or technical issue">Bug or technical issue</option>
+            <option value="Course suggestion">Course suggestion</option>
+            <option value="Partnership / brand">Partnership / brand</option>
+            <option value="Become an instructor">Become an instructor</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-message">Message</label>
+          <textarea class="textarea" id="c-message" required placeholder="Tell us what's on your mind..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark">Open in mail app <span class="arrow">→</span></button>
+      </form>
+    </div>
+
+    <h2>Office</h2>
+    <p>Delhi School of Retail is built remotely by a distributed team across India. We don't have a walk-in office, but we'll happily get on a call.</p>
+
+    <h2>Press & media</h2>
+    <p>For press inquiries, write to <a href="mailto:press@delhischoolofretail.com" style="border:0;">press@delhischoolofretail.com</a>. We respond within 48 hours.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund</a>
+      <a href="verify.html">Verify</a>
+    </div>
+    <div class="site-footer-row">
+      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
+      <span>MADE IN INDIA · FOR INDIA</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20260503-185300';
+  import { setupNav, applyAuthToNav, toast } from './js/util.js?v=20260503-185300';
+  setupNav();
+
+  onAuthStateChanged(auth, async (user) => {
+    let role = 'learner';
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists() && snap.data().role) role = snap.data().role;
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role,
+      currentPage: 'contact',
+      onSignOut: async () => { await signOut(auth); window.location.reload(); }
+    });
+  });
+
+  // Open default mail client with pre-filled subject/body
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const topic = document.getElementById('c-topic').value;
+    const message = document.getElementById('c-message').value.trim();
+
+    const subject = encodeURIComponent(`[${topic}] from ${name}`);
+    const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
+    window.location.href = `mailto:hello@delhischoolofretail.com?subject=${subject}&body=${body}`;
+    toast('Opening your mail app…', 'info');
+  });
+</script>
+
+</body>
+</html>

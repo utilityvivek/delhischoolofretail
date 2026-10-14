@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Instructor — Delhi School of Retail</title>
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.inst-hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 36px 28px 24px;
+}
+@media (max-width: 700px) { .inst-hero { padding: 24px 20px 20px; } }
+.inst-hero .eyebrow { display: inline-block; margin-bottom: 12px; }
+.inst-hero h1 {
+  font-weight: 800;
+  font-size: clamp(34px, 5.4vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 10px;
+}
+.inst-hero h1 .hl { padding: 0 0.18em; }
+.inst-hero p { font-size: 17px; color: var(--muted); max-width: 56ch; }
+.inst-hero .profile-nudge {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--accent-deep);
+  font-weight: 500;
+  background: rgba(197, 248, 42, 0.18);
+  border: 1px solid var(--accent);
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: inline-block;
+  max-width: none;
+}
+
+/* Instructor profile collapsible panel */
+.instructor-profile-panel {
+  max-width: var(--max-w);
+  margin: 0 auto 8px;
+  padding: 0 28px;
+}
+@media (max-width: 700px) { .instructor-profile-panel { padding: 0 20px; } }
+
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px 30px;
+}
+@media (max-width: 600px) { .profile-card { padding: 22px 20px; } }
+.profile-card-head {
+  margin-bottom: 22px;
+}
+.profile-card-head h3 {
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.profile-card-head p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 4px;
+}
+@media (max-width: 600px) { .profile-grid { grid-template-columns: 1fr; } }
+
+.profile-choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 500px) { .profile-choice-row { grid-template-columns: 1fr; } }
+.profile-choice {
+  position: relative;
+  display: flex; flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 14px 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.profile-choice:hover { border-color: var(--ink); }
+.profile-choice.active {
+  border-color: var(--ink);
+  background: var(--bg);
+}
+.profile-choice input[type="radio"] {
+  position: absolute;
+  top: 50%; left: 16px;
+  transform: translateY(-50%);
+  width: 18px; height: 18px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.profile-choice-title {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.profile-choice-sub {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-choice.active .profile-choice-sub {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* CSS for the multi-question quiz form (instructor side) */
+.quiz-q-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.quiz-q-row-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.quiz-q-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.quiz-q-remove {
+  background: transparent;
+  border: 1px solid var(--border);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  display: grid; place-items: center;
+  transition: background .15s, color .15s;
+}
+.quiz-q-remove:hover {
+  background: var(--danger);
+  color: var(--surface);
+  border-color: var(--danger);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 8px 28px 64px;
+}
+@media (max-width: 940px) { .courses-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .courses-grid { grid-template-columns: 1fr; padding: 8px 20px 48px; } }
+
+.course-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  display: flex; flex-direction: column;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+.course-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.course-tile-thumb {
+  width: 100%; height: 100px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  display: grid; place-items: center;
+  font-size: 44px;
+}
+.course-tile-thumb.v0 { background: var(--accent); }
+.course-tile-thumb.v1 { background: var(--ink); }
+.course-tile-thumb.v2 { background: #efefe8; }
+.course-tile-thumb.v3 { background: var(--bg); }
+.course-tile h3 { margin-bottom: 6px; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
+.course-tile .meta { font-size: 12px; color: var(--muted); font-family: var(--font-mono); margin-bottom: 14px; letter-spacing: 0.04em; }
+.course-tile-actions { margin-top: auto; display: flex; gap: 8px; }
+
+.add-tile {
+  background: transparent;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  min-height: 240px;
+  color: var(--muted);
+  transition: all .15s;
+}
+.add-tile:hover { border-color: var(--ink); color: var(--ink); background: var(--surface); }
+.add-tile-plus {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--accent);
+  display: grid; place-items: center;
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+/* Editor */
+.editor-wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 24px 28px 64px;
+}
+@media (max-width: 700px) { .editor-wrap { padding: 20px 20px 48px; } }
+
+.editor-bar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.editor-bar h2 {
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  flex: 1;
+  min-width: 200px;
+}
+
+.editor-grid {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 22px;
+  align-items: start;
+}
+@media (max-width: 980px) { .editor-grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 26px;
+}
+.panel h3 {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.panel .lede {
+  font-size: 13px; margin-bottom: 18px;
+}
+
+/* Lessons list in editor */
+.lesson-row {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-bottom: 10px;
+}
+.lesson-row .num {
+  width: 28px; height: 28px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+}
+.lesson-row .body { flex: 1; min-width: 0; }
+.lesson-row .body .title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.lesson-row .body .type {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.lesson-row .actions { display: flex; gap: 6px; }
+.icon-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid; place-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all .15s;
+}
+.icon-btn:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.icon-btn.danger:hover { background: var(--danger); border-color: var(--danger); color: var(--surface); }
+
+/* Add lesson form */
+.add-lesson-card {
+  border-radius: 16px;
+  padding: 18px;
+  border: 1.5px dashed var(--border);
+  margin-top: 10px;
+}
+.lesson-type-tabs {
+  display: flex; gap: 6px; padding: 4px; background: var(--bg); border-radius: 999px;
+  width: fit-content; margin-bottom: 16px;
+}
+.lesson-type-tabs button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lesson-type-tabs button.active { background: var(--ink); color: var(--surface); }
+
+/* Modal */
+.modal-back {
+  position: fixed; inset: 0;
+  background: rgba(10,10,10,0.5);
+  display: none;
+  z-index: 200;
+  padding: 20px;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-back.show { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  max-width: 440px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal h3 { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
+.modal .lede { margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses (live)</a></li>
+      <li><a href="instructor.html" class="is-current">My courses</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="courses.html">All courses</a>
+    <a href="instructor.html">My courses</a>
+    <button id="mobile-signout" class="btn btn-accent">Sign out</button>
+  </div>
+
+  <div id="root">
+    <div class="page-loader"><div class="spinner"></div></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund</a>
+      <a href="verify.html">Verify</a>
+    </div>
+    <div class="site-footer-row">
+      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
+      <span>MADE IN INDIA · FOR INDIA</span>
+    </div>
+  </footer>
+</div>
+
+<!-- New course modal -->
+<div class="modal-back" id="new-course-modal">
+  <div class="modal">
+    <h3>New course</h3>
+    <p class="lede">Give it a title and category to start. You can add lessons next.</p>
+    <div class="field">
+      <label>Title</label>
+      <input class="input" id="nc-title" placeholder="Handling difficult customers" />
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <select class="select" id="nc-category">
+        <option value="Customer service">Customer service</option>
+        <option value="Operations">Operations</option>
+        <option value="Billing">Billing</option>
+        <option value="Merchandising">Merchandising</option>
+        <option value="Management">Management</option>
+        <option value="General">General</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Short description</label>
+      <textarea class="textarea" id="nc-description" placeholder="One or two lines about what learners will get."></textarea>
+    </div>
+    <div class="field">
+      <label>Cover emoji <span class="hint">(optional)</span></label>
+      <input class="input" id="nc-emoji" placeholder="🛍️" maxlength="4" />
+    </div>
+    <div class="row" style="justify-content: flex-end; gap: 8px; margin-top: 6px;">
+      <button class="btn btn-light" data-close-modal>Cancel</button>
+      <button class="btn btn-dark" id="nc-create">Create course →</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth, db,
+  onAuthStateChanged, signOut,
+  doc, getDoc, setDoc, updateDoc, addDoc, collection,
+  query, where, orderBy, getDocs, serverTimestamp, deleteDoc
+} from './js/firebase.js?v=20260503-185300';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20260503-185300';
+
+setupNav();
+
+let user = null;
+let userDoc = null;
+let myCourses = [];
+let view = 'list'; // 'list' | 'editor'
+let editingCourseId = null;
+let editingCourse = null;
+
+async function doSignOut() {
+  await signOut(auth);
+  window.location.href = 'instructor-login.html';
+}
+
+// modal
+const modal = document.getElementById('new-course-modal');
+modal.addEventListener('click', (e) => {
+  if (e.target === modal || e.target.matches('[data-close-modal]')) modal.classList.remove('show');
+});
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) { window.location.href = 'instructor-login.html'; return; }
+  user = u;
+  // Verify role
+  const snap = await getDoc(doc(db, 'users', user.uid));
+  if (!snap.exists() || snap.data().role !== 'instructor') {
+    toast('You need an instructor account to access this page', 'error');
+    setTimeout(async () => {
+      await signOut(auth);
+      window.location.href = 'instructor-login.html';
+    }, 1500);
+    return;
+  }
+  userDoc = snap.data();
+
+  applyAuthToNav(u, {
+    role: 'instructor',
+    currentPage: 'instructor',
+    onSignOut: doSignOut
+  });
+
+  // deep link to course editor via ?course=ID
+  const cid = getQueryParam('course');
+  if (cid) {
+    await openEditor(cid);
+  } else {
+    await loadCourses();
+  }
+});
+
+async function loadCourses() {
+  view = 'list';
+  editingCourseId = null;
+  editingCourse = null;
+  try {
+    let snap;
+    try {
+      snap = await getDocs(query(
+        collection(db, 'courses'),
+        where('instructorId', '==', user.uid),
+        orderBy('createdAt', 'desc')
+      ));
+    } catch {
+      snap = await getDocs(query(collection(db, 'courses'), where('instructorId', '==', user.uid)));
+    }
+    myCourses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    render();
+  } catch (err) {
+    console.error('[instructor load]', err.code, err.message, err);
+    const isPerm = err.code === 'permission-denied' || /insufficient permissions/i.test(err.message || '');
+    document.getElementById('root').innerHTML = `<div style="padding:40px"><div class="empty"><h3>Couldn't load</h3><p>${escapeHtml(err.message)}</p>${isPerm ? `<p style="margin-top:12px;font-size:13px;">Deploy the Firestore rules: <code style="background:var(--bg);padding:2px 6px;border-radius:4px;">firebase deploy --only firestore:rules</code></p>` : ''}</div></div>`;
+  }
+}
+
+function render() {
+  if (view === 'editor' && editingCourse) return renderEditor();
+  renderList();
+}
+
+function renderList() {
+  const root = document.getElementById('root');
+  root.innerHTML = `
+    <section class="inst-hero">
+      <span class="eyebrow">Instructor portal</span>
+      <h1>My <span class="hl">courses</span>.</h1>
+      <p>Build, edit, and publish courses for retail teams across India.</p>
+      <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="new-course-btn" class="btn btn-dark">+ New course</button>
+        <button id="toggle-profile-btn" class="btn btn-light">${profileIsComplete() ? 'Edit profile' : 'Set up your profile'}</button>
+      </div>
+      ${!profileIsComplete() ? '<p class="profile-nudge">Set your display name and add a short bio so learners know who created the course.</p>' : ''}
+    </section>
+
+    <div id="instructor-profile-panel" class="instructor-profile-panel" style="display: none;">
+      ${renderProfileForm()}
+    </div>
+
+    <div class="courses-grid">
+      ${myCourses.map((c, i) => renderCourseTile(c, i)).join('')}
+      <button class="add-tile" id="add-tile-btn">
+        <div class="add-tile-plus">+</div>
+        <div style="font-weight: 600;">Create a course</div>
+        <div style="font-size: 12px; margin-top: 4px;">Title, lessons, quiz — all from one screen.</div>
+      </button>
+    </div>
+  `;
+  document.getElementById('new-course-btn').addEventListener('click', openNewCourseModal);
+  document.getElementById('add-tile-btn').addEventListener('click', openNewCourseModal);
+  document.getElementById('toggle-profile-btn').addEventListener('click', toggleProfilePanel);
+  document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openEditor(b.dataset.edit);
+  }));
+  document.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    deleteCourse(b.dataset.delete);
+  }));
+  document.querySelectorAll('.course-tile').forEach(t => t.addEventListener('click', () => {
+    openEditor(t.dataset.id);
+  }));
+  wireProfileForm();
+}
+
+/* ============================================================
+   INSTRUCTOR PROFILE
+   Stored on users/{uid}:
+     instructorName  — personal name
+     companyName     — company/org name
+     displayChoice   — 'name' | 'company'  (which to use as instructor name on courses)
+     companyLogoUrl  — URL to a logo image (DirectAdmin or any HTTPS host)
+     bio             — short text (max 280 chars)
+   ============================================================ */
+function profileIsComplete() {
+  if (!userDoc) return false;
+  // Profile is "complete" if at least one display name is set
+  return !!(userDoc.instructorName || userDoc.companyName || userDoc.displayName);
+}
+
+function effectiveDisplayName() {
+  if (!userDoc) return 'Instructor';
+  if (userDoc.displayChoice === 'company' && userDoc.companyName) return userDoc.companyName;
+  if (userDoc.instructorName) return userDoc.instructorName;
+  if (userDoc.displayName) return userDoc.displayName;
+  return 'Instructor';
+}
+
+function toggleProfilePanel() {
+  const panel = document.getElementById('instructor-profile-panel');
+  if (!panel) return;
+  const isOpen = panel.style.display !== 'none';
+  panel.style.display = isOpen ? 'none' : 'block';
+  document.getElementById('toggle-profile-btn').textContent =
+    isOpen ? (profileIsComplete() ? 'Edit profile' : 'Set up your profile') : 'Hide profile';
+  if (!isOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderProfileForm() {
+  const u = userDoc || {};
+  const choice = u.displayChoice || 'name';
+  return `
+    <div class="profile-card">
+      <div class="profile-card-head">
+        <div>
+          <h3>Your instructor profile</h3>
+          <p>This is what learners see on your course pages.</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="field">
+          <label>Your name</label>
+          <input class="input" id="pf-name" value="${escapeHtml(u.instructorName || u.displayName || '')}" placeholder="e.g. Priya Sharma" maxlength="80" />
+          <span class="hint">Your personal name. Visible on courses if you choose "Use my name" below.</span>
+        </div>
+        <div class="field">
+          <label>Company / organisation</label>
+          <input class="input" id="pf-company" value="${escapeHtml(u.companyName || '')}" placeholder="e.g. Bharat Retail Academy" maxlength="80" />
+          <span class="hint">Optional. Use this if you teach on behalf of a company or training institute.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Display on courses as</label>
+        <div class="profile-choice-row">
+          <label class="profile-choice ${choice === 'name' ? 'active' : ''}">
+            <input type="radio" name="pf-choice" value="name"${choice === 'name' ? ' checked' : ''} />
+            <span class="profile-choice-title">My name</span>
+            <span class="profile-choice-sub" id="pf-preview-name">${escapeHtml(u.instructorName || u.displayName || 'e.g. Priya Sharma')}</span>
+          </label>
+          <label class="profile-choice ${choice === 'company' ? 'active' : ''}">
+            <input type="radio" name="pf-choice" value="company"${choice === 'company' ? ' checked' : ''} />
+            <span class="profile-choice-title">Company name</span>
+            <span class="profile-choice-sub" id="pf-preview-company">${escapeHtml(u.companyName || 'e.g. Bharat Retail Academy')}</span>
+          </label>
+        </div>
+        <span class="hint">Note: this only applies to courses you create after saving. To change the display name on existing courses, edit each course individually.</span>
+      </div>
+
+      <div class="field">
+        <label>Company logo URL <span class="hint">(optional)</span></label>
+        <input class="input" id="pf-logo" value="${escapeHtml(u.companyLogoUrl || '')}" placeholder="https://delhischoolofretail.com/logos/your-logo.png" maxlength="500" />
+        <span class="hint">Paste a direct URL to an image (PNG/JPG/SVG). Leave blank if you don't have one.</span>
+      </div>
+
+      <div class="field">
+        <label>Short bio <span class="hint">(optional, max 280 chars)</span></label>
+        <textarea class="textarea" id="pf-bio" maxlength="280" placeholder="A few sentences about you or your company. Visible to learners.">${escapeHtml(u.bio || '')}</textarea>
+        <span class="hint" id="pf-bio-count">${(u.bio || '').length} / 280</span>
+      </div>
+
+      <button class="btn btn-dark" id="save-profile-btn">Save profile</button>
+    </div>
+  `;
+}
+
+function wireProfileForm() {
+  const saveBtn = document.getElementById('save-profile-btn');
+  if (!saveBtn) return;
+  saveBtn.addEventListener('click', saveInstructorProfile);
+
+  // Live preview of the display-name choice
+  const nameInput = document.getElementById('pf-name');
+  const companyInput = document.getElementById('pf-company');
+  const previewName = document.getElementById('pf-preview-name');
+  const previewCompany = document.getElementById('pf-preview-company');
+  nameInput?.addEventListener('input', () => {
+    if (previewName) previewName.textContent = nameInput.value || 'e.g. Priya Sharma';
+  });
+  companyInput?.addEventListener('input', () => {
+    if (previewCompany) previewCompany.textContent = companyInput.value || 'e.g. Bharat Retail Academy';
+  });
+
+  // Highlight active radio
+  document.querySelectorAll('input[name="pf-choice"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.querySelectorAll('.profile-choice').forEach(el => el.classList.remove('active'));
+      r.closest('.profile-choice')?.classList.add('active');
+    });
+  });
+
+  // Bio character count
+  const bioField = document.getElementById('pf-bio');
+  const bioCount = document.getElementById('pf-bio-count');
+  bioField?.addEventListener('input', () => {
+    if (bioCount) bioCount.textContent = `${bioField.value.length} / 280`;
+  });
+}
+
+async function saveInstructorProfile() {
+  if (!user) return;
+  const btn = document.getElementById('save-profile-btn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+
+  // Collect + validate
+  const instructorName = document.getElementById('pf-name').value.trim().slice(0, 80);
+  const companyName = document.getElementById('pf-company').value.trim().slice(0, 80);
+  const choiceEl = document.querySelector('input[name="pf-choice"]:checked');
+  const displayChoice = choiceEl ? choiceEl.value : 'name';
+  const companyLogoUrl = document.getElementById('pf-logo').value.trim().slice(0, 500);
+  const bio = document.getElementById('pf-bio').value.trim().slice(0, 280);
+
+  // Sanity validation
+  if (displayChoice === 'name' && !instructorName) {
+    toast('Add your name first, or switch the display choice to "Company name"', 'error');
+    btn.disabled = false; btn.textContent = 'Save profile';
+    return;
+  }
+  if (displayChoice === 'company' && !companyName) {
+    toast('Add your company name first, or switch the display choice to "My name"', 'error');
+    btn.disabled = false; btn.textContent = 'Save profile';
+    return;
+  }
+  if (companyLogoUrl && !/^https?:\/\//i.test(companyLogoUrl)) {
+    toast('Logo URL must start with https://', 'error');
+    btn.disabled = false; btn.textContent = 'Save profile';
+    return;
+  }
+
+  try {
+    const update = {
+      instructorName,
+      companyName,
+      displayChoice,
+      companyLogoUrl,
+      bio
+    };
+    await updateDoc(doc(db, 'users', user.uid), update);
+    Object.assign(userDoc, update);
+    toast('Profile saved', 'success');
+    btn.disabled = false; btn.textContent = 'Save profile';
+  } catch (err) {
+    console.error('[profile save]', err.code, err.message);
+    toast(err.message || 'Could not save profile', 'error');
+    btn.disabled = false; btn.textContent = 'Save profile';
+  }
+}
+
+function renderCourseTile(c, i) {
+  const v = `v${i % 4}`;
+  const lessonCount = (c.lessons || []).length;
+  return `
+    <div class="course-tile" data-id="${escapeHtml(c.id)}">
+      <div class="course-tile-thumb ${v}">${escapeHtml(c.emoji || '📚')}</div>
+      <h3 class="h3">${escapeHtml(c.title)}</h3>
+      <div class="meta">${escapeHtml(c.category || 'General')} · ${lessonCount} lessons</div>
+      <div class="course-tile-actions">
+        <button class="btn btn-dark btn-sm" data-edit="${escapeHtml(c.id)}">Edit</button>
+        <button class="btn btn-light btn-sm" data-delete="${escapeHtml(c.id)}">Delete</button>
+      </div>
+    </div>
+  `;
+}
+
+function openNewCourseModal() {
+  document.getElementById('nc-title').value = '';
+  document.getElementById('nc-description').value = '';
+  document.getElementById('nc-emoji').value = '';
+  document.getElementById('nc-category').value = 'Customer service';
+  document.getElementById('nc-create').onclick = createCourse;
+  modal.classList.add('show');
+  setTimeout(() => document.getElementById('nc-title').focus(), 50);
+}
+
+async function createCourse() {
+  const title = document.getElementById('nc-title').value.trim();
+  const category = document.getElementById('nc-category').value;
+  const description = document.getElementById('nc-description').value.trim();
+  const emoji = document.getElementById('nc-emoji').value.trim();
+  if (!title) { toast('Title is required', 'error'); return; }
+
+  const btn = document.getElementById('nc-create');
+  btn.disabled = true; btn.textContent = 'Creating…';
+  try {
+    const ref = await addDoc(collection(db, 'courses'), {
+      title, category, description, emoji,
+      heroImageUrl: '',
+      instructorId: user.uid,
+      instructorName: effectiveDisplayName(),
+      lessons: [],
+      createdAt: serverTimestamp()
+    });
+    toast('Course created', 'success');
+    modal.classList.remove('show');
+    await openEditor(ref.id);
+  } catch (err) {
+    toast(err.message, 'error');
+    btn.disabled = false; btn.textContent = 'Create course →';
+  }
+}
+
+async function deleteCourse(id) {
+  if (!confirm('Delete this course? This cannot be undone.')) return;
+  try {
+    await deleteDoc(doc(db, 'courses', id));
+    toast('Course deleted', 'success');
+    await loadCourses();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+async function openEditor(id) {
+  view = 'editor';
+  editingCourseId = id;
+  document.getElementById('root').innerHTML = `<div class="page-loader"><div class="spinner"></div></div>`;
+  try {
+    const snap = await getDoc(doc(db, 'courses', id));
+    if (!snap.exists()) { toast('Course not found', 'error'); await loadCourses(); return; }
+    editingCourse = { id: snap.id, ...snap.data() };
+    if (!Array.isArray(editingCourse.lessons)) editingCourse.lessons = [];
+    render();
+  } catch (err) {
+    toast(err.message, 'error');
+    await loadCourses();
+  }
+}
+
+function renderEditor() {
+  const c = editingCourse;
+  const root = document.getElementById('root');
+  root.innerHTML = `
+    <div class="editor-wrap" style="padding-top: 36px;">
+      <div class="editor-bar">
+        <button class="btn btn-light btn-sm" id="back-btn">← All courses</button>
+        <h2>${escapeHtml(c.title)}</h2>
+        <a href="course.html?id=${encodeURIComponent(c.id)}" target="_blank" class="btn btn-ghost btn-sm">Preview ↗</a>
+      </div>
+
+      <div class="editor-grid">
+        <!-- LEFT: course details -->
+        <div class="panel">
+          <h3>Course details</h3>
+          <p class="lede">Update the basics. Changes save instantly.</p>
+
+          <div class="field">
+            <label>Title</label>
+            <input class="input" id="ed-title" value="${escapeHtml(c.title || '')}" />
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select class="select" id="ed-category">
+              ${['Customer service','Operations','Billing','Merchandising','Management','General'].map(cat =>
+                `<option ${cat === c.category ? 'selected' : ''}>${cat}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <textarea class="textarea" id="ed-description">${escapeHtml(c.description || '')}</textarea>
+          </div>
+          <div class="field">
+            <label>Cover emoji</label>
+            <input class="input" id="ed-emoji" value="${escapeHtml(c.emoji || '')}" maxlength="4" />
+          </div>
+          <div class="field">
+            <label>Hero image URL <span class="hint" style="font-weight: 400; color: var(--muted)">(optional)</span></label>
+            <input class="input" id="ed-hero" value="${escapeHtml(c.heroImageUrl || '')}" placeholder="https://delhischoolofretail.com/course-images/your-image.jpg" />
+            <span class="hint">Direct image URL from DirectAdmin. Used as the dark course header background. Recommended: 1600×600px JPG or PNG.</span>
+          </div>
+          <button class="btn btn-dark" id="save-meta-btn">Save details</button>
+        </div>
+
+        <!-- RIGHT: lessons -->
+        <div class="panel">
+          <h3>Lessons</h3>
+          <p class="lede">Drop your Bunny.net video URL or PDF link. Add a quiz with two options.</p>
+
+          <div id="lessons-list">
+            ${c.lessons.length ?
+              c.lessons.map((l, i) => renderLessonRow(l, i)).join('')
+              : `<div class="empty" style="padding: 28px;"><p style="color: var(--muted); font-size: 14px;">No lessons yet — add the first one below.</p></div>`}
+          </div>
+
+          <div class="add-lesson-card">
+            <div class="lesson-type-tabs" id="ltype-tabs">
+              <button data-type="video" class="active">🎬 Video</button>
+              <button data-type="pdf">📄 PDF</button>
+              <button data-type="quiz">❓ Quiz</button>
+            </div>
+
+            <div id="lesson-form">
+              ${renderLessonForm('video')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('back-btn').addEventListener('click', loadCourses);
+  document.getElementById('save-meta-btn').addEventListener('click', saveMeta);
+
+  // type tabs
+  document.querySelectorAll('#ltype-tabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#ltype-tabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('lesson-form').innerHTML = renderLessonForm(b.dataset.type);
+      wireLessonForm();
+    });
+  });
+
+  // lesson row delete
+  document.querySelectorAll('[data-delete-lesson]').forEach(b => {
+    b.addEventListener('click', () => deleteLesson(Number(b.dataset.deleteLesson)));
+  });
+  document.querySelectorAll('[data-move-up]').forEach(b => {
+    b.addEventListener('click', () => moveLesson(Number(b.dataset.moveUp), -1));
+  });
+  document.querySelectorAll('[data-move-down]').forEach(b => {
+    b.addEventListener('click', () => moveLesson(Number(b.dataset.moveDown), 1));
+  });
+  document.querySelectorAll('[data-edit-lesson]').forEach(b => {
+    b.addEventListener('click', () => editLesson(Number(b.dataset.editLesson)));
+  });
+
+  wireLessonForm();
+}
+
+let editingLessonIdx = null;
+
+function editLesson(idx) {
+  const lesson = (editingCourse.lessons || [])[idx];
+  if (!lesson) return;
+  editingLessonIdx = idx;
+
+  // Switch the lesson type tab
+  const type = lesson.type || 'video';
+  document.querySelectorAll('#ltype-tabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.type === type);
+  });
+
+  // Re-render the form for that type
+  document.getElementById('lesson-form').innerHTML = renderLessonForm(type);
+  wireLessonForm();
+
+  // Pre-populate the form fields
+  document.getElementById('lf-title').value = lesson.title || '';
+
+  if (type === 'quiz') {
+    // Clear default question row
+    const container = document.getElementById('quiz-questions');
+    if (container) {
+      container.innerHTML = '';
+      const questions = Array.isArray(lesson.quiz?.questions)
+        ? lesson.quiz.questions
+        : (lesson.quiz?.question ? [{
+            question: lesson.quiz.question,
+            optionA: lesson.quiz.optionA || '',
+            optionB: lesson.quiz.optionB || '',
+            correct: lesson.quiz.correct || 'A'
+          }] : [{}]);
+      questions.forEach((q, i) => {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = renderQuizQuestionRow(i, q);
+        container.appendChild(wrap.firstElementChild);
+      });
+      // Re-wire after replacing the rows
+      wireQuizForm();
+    }
+  } else {
+    document.getElementById('lf-url').value = lesson.bunnyUrl || '';
+    document.getElementById('lf-duration').value = lesson.duration || '';
+  }
+
+  // Change the action button to "Save changes"
+  const addBtn = document.getElementById('add-lesson-btn');
+  if (addBtn) {
+    addBtn.textContent = 'Save changes';
+    // Replace handler
+    const newBtn = addBtn.cloneNode(true);
+    addBtn.replaceWith(newBtn);
+    newBtn.addEventListener('click', saveEditedLesson);
+  }
+
+  // Add a "Cancel edit" button next to it
+  const formArea = document.getElementById('lesson-form');
+  if (formArea && !document.getElementById('cancel-edit-btn')) {
+    const cancel = document.createElement('button');
+    cancel.id = 'cancel-edit-btn';
+    cancel.className = 'btn btn-light';
+    cancel.style.marginLeft = '10px';
+    cancel.textContent = 'Cancel';
+    cancel.addEventListener('click', cancelEditLesson);
+    document.getElementById('add-lesson-btn').after(cancel);
+  }
+
+  // Scroll to form
+  formArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function cancelEditLesson() {
+  editingLessonIdx = null;
+  // Re-render the lesson form with default add behavior
+  const activeType = document.querySelector('#ltype-tabs button.active').dataset.type;
+  document.getElementById('lesson-form').innerHTML = renderLessonForm(activeType);
+  wireLessonForm();
+}
+
+async function saveEditedLesson() {
+  if (editingLessonIdx === null) return;
+  const activeType = document.querySelector('#ltype-tabs button.active').dataset.type;
+  const title = document.getElementById('lf-title').value.trim();
+  if (!title) { toast('Title is required', 'error'); return; }
+
+  const existing = editingCourse.lessons[editingLessonIdx];
+  const updated = {
+    ...existing,
+    type: activeType,
+    title
+  };
+
+  if (activeType === 'quiz') {
+    const questions = collectQuizQuestions();
+    if (questions === null) { toast('Each question needs text and both options', 'error'); return; }
+    if (!questions.length) { toast('Add at least one question', 'error'); return; }
+    updated.quiz = { questions };
+    // Clear old single-question fields if present
+    delete updated.bunnyUrl;
+    delete updated.duration;
+  } else {
+    const url = document.getElementById('lf-url').value.trim();
+    if (!url) { toast('URL is required', 'error'); return; }
+    if (!/^https?:\/\//i.test(url)) { toast('URL must start with http(s)://', 'error'); return; }
+    updated.bunnyUrl = url;
+    const dur = document.getElementById('lf-duration').value;
+    if (dur) updated.duration = Number(dur);
+    else delete updated.duration;
+    delete updated.quiz;
+  }
+
+  const newLessons = [...editingCourse.lessons];
+  newLessons[editingLessonIdx] = updated;
+  editingLessonIdx = null;
+  await persistLessons(newLessons, 'Lesson updated');
+}
+
+function renderLessonRow(l, i) {
+  const labels = { video: '🎬 VIDEO', pdf: '📄 PDF', quiz: '❓ QUIZ' };
+  const questionCount = l.type === 'quiz' ? getQuizQuestionsCount(l) : null;
+  const subInfo = questionCount !== null
+    ? `${questionCount} question${questionCount === 1 ? '' : 's'}`
+    : (l.duration ? `${l.duration} min` : '');
+  return `
+    <div class="lesson-row">
+      <div class="num">${i + 1}</div>
+      <div class="body">
+        <div class="title">${escapeHtml(l.title || 'Untitled')}</div>
+        <div class="type">${labels[l.type] || 'LESSON'}${subInfo ? ' · ' + subInfo : ''}</div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" data-edit-lesson="${i}" title="Edit">✎</button>
+        <button class="icon-btn" data-move-up="${i}" title="Move up">↑</button>
+        <button class="icon-btn" data-move-down="${i}" title="Move down">↓</button>
+        <button class="icon-btn danger" data-delete-lesson="${i}" title="Delete">✕</button>
+      </div>
+    </div>
+  `;
+}
+
+function getQuizQuestionsCount(lesson) {
+  const quiz = lesson.quiz || {};
+  if (Array.isArray(quiz.questions)) return quiz.questions.length;
+  if (quiz.question) return 1;
+  return 0;
+}
+
+function renderLessonForm(type) {
+  if (type === 'quiz') {
+    return `
+      <div class="field">
+        <label>Lesson title</label>
+        <input class="input" id="lf-title" placeholder="Quick check: customer service basics" />
+      </div>
+      <div id="quiz-questions">
+        ${renderQuizQuestionRow(0)}
+      </div>
+      <button type="button" class="btn btn-light btn-sm" id="add-question-btn" style="margin-bottom: 16px;">+ Add another question</button>
+      <div style="border-top: 1px solid var(--border); padding-top: 14px;">
+        <button class="btn btn-dark" id="add-lesson-btn">+ Add quiz lesson</button>
+      </div>
+    `;
+  }
+  const placeholder = type === 'pdf'
+    ? 'https://delhischoolofretail.com/pdfs/your-document.pdf'
+    : 'https://player.mediadelivery.net/play/645818/fb6602b6-e488-...';
+  const hint = type === 'pdf'
+    ? 'Direct URL to the PDF file (DirectAdmin hosting).'
+    : 'Bunny.net video link — paste the share URL or iframe embed URL, both work.';
+  return `
+    <div class="field">
+      <label>Lesson title</label>
+      <input class="input" id="lf-title" placeholder="Welcome & introduction" />
+    </div>
+    <div class="field">
+      <label>Bunny.net ${type === 'pdf' ? 'PDF' : 'video'} URL</label>
+      <input class="input" id="lf-url" placeholder="${placeholder}" />
+      <span class="hint">${hint}</span>
+    </div>
+    <div class="field">
+      <label>Duration (minutes) <span class="hint">(optional)</span></label>
+      <input class="input" id="lf-duration" type="number" min="1" placeholder="6" />
+    </div>
+    <button class="btn btn-dark" id="add-lesson-btn">+ Add ${type} lesson</button>
+  `;
+}
+
+function renderQuizQuestionRow(idx, existing = {}) {
+  const q = existing.question || '';
+  const a = existing.optionA || '';
+  const b = existing.optionB || '';
+  const correct = existing.correct || 'A';
+  return `
+    <div class="quiz-q-row" data-idx="${idx}">
+      <div class="quiz-q-row-head">
+        <span class="quiz-q-num">Question ${idx + 1}</span>
+        ${idx > 0 ? `<button type="button" class="quiz-q-remove" data-remove="${idx}" aria-label="Remove question">✕</button>` : ''}
+      </div>
+      <div class="field">
+        <label>Question text</label>
+        <textarea class="textarea quiz-q-text" placeholder="What's the right move when a customer asks for a discount...">${escapeHtml(q)}</textarea>
+      </div>
+      <div class="row" style="gap: 12px; align-items: stretch;">
+        <div class="field" style="flex: 1; margin-bottom: 12px;">
+          <label>Option A</label>
+          <input class="input quiz-q-a" placeholder="Politely decline" value="${escapeHtml(a)}" />
+        </div>
+        <div class="field" style="flex: 1; margin-bottom: 12px;">
+          <label>Option B</label>
+          <input class="input quiz-q-b" placeholder="Make one up" value="${escapeHtml(b)}" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Correct answer</label>
+        <select class="select quiz-q-correct">
+          <option value="A"${correct === 'A' ? ' selected' : ''}>A is correct</option>
+          <option value="B"${correct === 'B' ? ' selected' : ''}>B is correct</option>
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function wireQuizForm() {
+  const container = document.getElementById('quiz-questions');
+  const addBtn = document.getElementById('add-question-btn');
+  if (!container || !addBtn) return;
+
+  let nextIdx = container.querySelectorAll('.quiz-q-row').length;
+
+  addBtn.addEventListener('click', () => {
+    const newRow = document.createElement('div');
+    newRow.innerHTML = renderQuizQuestionRow(nextIdx);
+    container.appendChild(newRow.firstElementChild);
+    nextIdx++;
+    renumberQuestions();
+  });
+
+  container.addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-remove]');
+    if (rm) {
+      rm.closest('.quiz-q-row').remove();
+      renumberQuestions();
+    }
+  });
+}
+
+function renumberQuestions() {
+  const rows = document.querySelectorAll('#quiz-questions .quiz-q-row');
+  rows.forEach((row, i) => {
+    row.dataset.idx = i;
+    const num = row.querySelector('.quiz-q-num');
+    if (num) num.textContent = `Question ${i + 1}`;
+    // First question can't be removed
+    const rmBtn = row.querySelector('.quiz-q-remove');
+    if (i === 0 && rmBtn) rmBtn.remove();
+  });
+}
+
+function collectQuizQuestions() {
+  const rows = document.querySelectorAll('#quiz-questions .quiz-q-row');
+  const questions = [];
+  for (const row of rows) {
+    const question = row.querySelector('.quiz-q-text').value.trim();
+    const optionA = row.querySelector('.quiz-q-a').value.trim();
+    const optionB = row.querySelector('.quiz-q-b').value.trim();
+    const correct = row.querySelector('.quiz-q-correct').value;
+    if (!question || !optionA || !optionB) return null; // signal validation fail
+    questions.push({ question, optionA, optionB, correct });
+  }
+  return questions;
+}
+
+function wireLessonForm() {
+  document.getElementById('add-lesson-btn').addEventListener('click', addLesson);
+  // If quiz form, also wire up question add/remove buttons
+  wireQuizForm();
+}
+
+async function saveMeta() {
+  const btn = document.getElementById('save-meta-btn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const update = {
+      title: document.getElementById('ed-title').value.trim(),
+      category: document.getElementById('ed-category').value,
+      description: document.getElementById('ed-description').value.trim(),
+      emoji: document.getElementById('ed-emoji').value.trim(),
+      heroImageUrl: document.getElementById('ed-hero').value.trim()
+    };
+    if (!update.title) { toast('Title required', 'error'); btn.disabled = false; btn.textContent = 'Save details'; return; }
+    await updateDoc(doc(db, 'courses', editingCourseId), update);
+    Object.assign(editingCourse, update);
+    toast('Saved', 'success');
+    document.querySelector('.editor-bar h2').textContent = update.title;
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Save details';
+}
+
+async function addLesson() {
+  const activeType = document.querySelector('#ltype-tabs button.active').dataset.type;
+  const title = document.getElementById('lf-title').value.trim();
+  if (!title) { toast('Title is required', 'error'); return; }
+
+  const lesson = {
+    id: 'l_' + Math.random().toString(36).slice(2, 10),
+    type: activeType,
+    title
+  };
+
+  if (activeType === 'quiz') {
+    const questions = collectQuizQuestions();
+    if (questions === null) {
+      toast('Each question needs text and both options', 'error');
+      return;
+    }
+    if (!questions.length) {
+      toast('Add at least one question', 'error');
+      return;
+    }
+    lesson.quiz = { questions };
+  } else {
+    const url = document.getElementById('lf-url').value.trim();
+    if (!url) { toast('Bunny.net URL is required', 'error'); return; }
+    if (!/^https?:\/\//i.test(url)) { toast('URL must start with http(s)://', 'error'); return; }
+    lesson.bunnyUrl = url;
+    const dur = document.getElementById('lf-duration').value;
+    if (dur) lesson.duration = Number(dur);
+  }
+
+  const newLessons = [...(editingCourse.lessons || []), lesson];
+  await persistLessons(newLessons, 'Lesson added');
+}
+
+async function deleteLesson(idx) {
+  if (!confirm('Delete this lesson?')) return;
+  const newLessons = editingCourse.lessons.filter((_, i) => i !== idx);
+  await persistLessons(newLessons, 'Lesson deleted');
+}
+
+async function moveLesson(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= editingCourse.lessons.length) return;
+  const arr = [...editingCourse.lessons];
+  [arr[idx], arr[target]] = [arr[target], arr[idx]];
+  await persistLessons(arr, '');
+}
+
+async function persistLessons(newLessons, msg) {
+  try {
+    await updateDoc(doc(db, 'courses', editingCourseId), { lessons: newLessons });
+    editingCourse.lessons = newLessons;
+    if (msg) toast(msg, 'success');
+    render();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+</script>
+
+</body>
+</html>

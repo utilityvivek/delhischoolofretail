@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Courses — Delhi School of Retail</title>
+<meta name="description" content="Browse free retail learning courses. Customer service, operations, billing, merchandising, management." />
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.toolbar {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px 16px;
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+}
+@media (max-width: 700px) { .toolbar { padding: 0 20px 12px; } }
+
+.toolbar .search { max-width: 380px; flex: 1; min-width: 220px; }
+
+.filter-row {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px 24px;
+}
+@media (max-width: 700px) { .filter-row { padding: 0 20px 16px; } }
+
+.grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 8px 28px 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 940px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; padding: 8px 20px 48px; } }
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+  cursor: pointer;
+}
+.course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+
+.course-thumb {
+  height: 150px;
+  position: relative;
+  display: flex; align-items: flex-end;
+  padding: 18px 22px;
+  background: var(--accent);
+  background-size: cover;
+  background-position: center;
+}
+.course-thumb.dark { background-color: var(--ink); }
+.course-thumb.light { background-color: #efefe8; }
+.course-thumb.has-image { background-image: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.35) 100%), var(--thumb-img, none); }
+.course-thumb.has-image .emoji { display: none; }
+
+.course-thumb .emoji {
+  position: absolute;
+  top: 18px; right: 22px;
+  font-size: 38px;
+}
+.course-thumb .pill {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.course-thumb.dark .pill { background: var(--accent); }
+
+.course-card-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+.course-card .ttl {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.course-card .desc {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 18px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.course-card .meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.empty-state {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px 64px;
+}
+.empty-state .empty { background: var(--surface); }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html" class="is-current">Courses</a></li>
+      <li><a href="index.html#why">Why us</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Get started</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="index.html#why">Why us</a>
+    <a href="login.html">Sign in</a>
+    <a href="login.html?signup=1" class="btn btn-accent">Get started →</a>
+  </div>
+
+  <header class="page-head">
+    <span class="eyebrow">All courses</span>
+    <h1 class="fade-up">Pick a skill.<br><span class="hl">Start learning.</span></h1>
+    <p class="lede fade-up delay-1">Free, practical courses for India's retail teams. Customer service, store operations, billing, merchandising, management.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20L17 17"/></svg>
+      <input id="search-input" type="search" placeholder="Search courses…" />
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <div class="chip-row" id="chip-row">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="Customer service">Customer service</button>
+      <button class="chip" data-cat="Operations">Operations</button>
+      <button class="chip" data-cat="Billing">Billing</button>
+      <button class="chip" data-cat="Merchandising">Merchandising</button>
+      <button class="chip" data-cat="Management">Management</button>
+    </div>
+  </div>
+
+  <div id="grid-area">
+    <div class="page-loader"><span class="spinner"></span></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund</a>
+      <a href="verify.html">Verify</a>
+    </div>
+    <div class="site-footer-row">
+      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
+      <span>MADE IN INDIA · FOR INDIA</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, doc, getDoc } from './js/firebase.js?v=20260503-185300';
+  import { setupNav, applyAuthToNav, escapeHtml, toast } from './js/util.js?v=20260503-185300';
+
+  setupNav();
+
+  // Demo seed shown when no courses exist yet.
+  const SEED_COURSES = [
+    { id: 'demo-1', title: 'Handling difficult customers', description: 'De-escalate, empathise, resolve. The 4-step framework store teams actually use.', category: 'Customer service', emoji: '🛒', lessons: [1,2,3,4,5,6] },
+    { id: 'demo-2', title: 'Stock receiving & GRN basics', description: 'Receive, inspect, log. Avoid the mistakes that lose stores money every week.', category: 'Operations', emoji: '📦', lessons: [1,2,3,4,5] },
+    { id: 'demo-3', title: 'POS speed & accuracy', description: 'Bill faster, scan cleaner, handle returns and exchanges without friction.', category: 'Billing', emoji: '💳', lessons: [1,2,3,4] },
+    { id: 'demo-4', title: 'Visual merchandising 101', description: 'Why displays matter. How to plan, build, and refresh them weekly.', category: 'Merchandising', emoji: '🪟', lessons: [1,2,3,4,5] },
+    { id: 'demo-5', title: 'Daily store opening checklist', description: 'A repeatable open-of-day flow your team can run in 20 minutes.', category: 'Operations', emoji: '🔑', lessons: [1,2,3] },
+    { id: 'demo-6', title: 'Coaching your team on the floor', description: 'Short, practical conversations that change behaviour. For supervisors.', category: 'Management', emoji: '👥', lessons: [1,2,3,4,5,6,7] }
+  ];
+
+  let allCourses = [];
+  let activeCat = 'all';
+  let searchTerm = '';
+  let isAuthed = false;
+
+  onAuthStateChanged(auth, async (user) => {
+    isAuthed = !!user;
+    let role = 'learner';
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists() && snap.data().role) role = snap.data().role;
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role,
+      currentPage: 'courses',
+      onSignOut: async () => {
+        await signOut(auth);
+        window.location.href = 'index.html';
+      }
+    });
+  });
+
+  async function loadCourses() {
+    let snap;
+    try {
+      snap = await getDocs(query(collection(db, 'courses'), orderBy('createdAt', 'desc')));
+    } catch {
+      try { snap = await getDocs(collection(db, 'courses')); }
+      catch (err) { toast(err.message, 'error'); return []; }
+    }
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  }
+
+  function thumbVariant(idx) {
+    const v = ['', 'dark', 'light'];
+    return v[idx % 3];
+  }
+
+  function render() {
+    const grid = document.getElementById('grid-area');
+    let courses = allCourses;
+    if (activeCat !== 'all') {
+      courses = courses.filter(c => c.category === activeCat);
+    }
+    if (searchTerm) {
+      const t = searchTerm.toLowerCase();
+      courses = courses.filter(c =>
+        (c.title || '').toLowerCase().includes(t) ||
+        (c.description || '').toLowerCase().includes(t) ||
+        (c.category || '').toLowerCase().includes(t)
+      );
+    }
+
+    if (!courses.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div class="empty">
+            <h3>No courses match</h3>
+            <p>Try a different category or clear your search.</p>
+          </div>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = `<div class="grid">${
+      courses.map((c, i) => {
+        const lessonCount = Array.isArray(c.lessons) ? c.lessons.length : 0;
+        const isDemo = String(c.id).startsWith('demo-');
+        const href = isDemo ? 'login.html?signup=1' : `course.html?id=${encodeURIComponent(c.id)}`;
+        const hasImage = !!c.heroImageUrl;
+        const thumbStyle = hasImage ? `style="--thumb-img: url('${escapeHtml(c.heroImageUrl)}');"` : '';
+        const thumbClass = hasImage ? 'has-image' : thumbVariant(i);
+        return `
+          <a href="${href}" class="course-card fade-up" style="animation-delay:${(i % 6) * 0.05}s">
+            <div class="course-thumb ${thumbClass}" ${thumbStyle}>
+              <span class="emoji">${escapeHtml(c.emoji || '📘')}</span>
+              <span class="pill">${escapeHtml(c.category || 'General')}</span>
+            </div>
+            <div class="course-card-body">
+              <h3 class="ttl">${escapeHtml(c.title || 'Untitled')}</h3>
+              <p class="desc">${escapeHtml(c.description || '')}</p>
+              <div class="meta">
+                <span>${lessonCount} LESSON${lessonCount === 1 ? '' : 'S'}</span>
+                <span>FREE</span>
+              </div>
+            </div>
+          </a>`;
+      }).join('')
+    }</div>`;
+  }
+
+  // wire up filters
+  document.getElementById('chip-row').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    render();
+  });
+
+  document.getElementById('search-input').addEventListener('input', (e) => {
+    searchTerm = e.target.value.trim();
+    render();
+  });
+
+  // boot
+  (async () => {
+    const live = await loadCourses();
+    allCourses = live.length ? live : SEED_COURSES;
+    render();
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>About — Delhi School of Retail</title>
+<meta name="description" content="Free, practical, Hinglish-first learning for India's retail workforce." />
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html" class="is-current">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Get started</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+  </div>
+
+  <main class="legal-wrap">
+    <span class="eyebrow">About Delhi School of Retail</span>
+    <h1>Built for India's <span class="hl">store teams</span>.</h1>
+    <p class="lede">Delhi School of Retail is a free learning platform for the people who run India's stores — store associates, supervisors, and managers. Practical Hinglish-first courses you can finish on a 15-minute break.</p>
+
+    <h2>Why we built this</h2>
+    <p>India's retail workforce is one of the largest in the country. From neighbourhood kirana shops to chains like Reliance, Shoppers Stop, and DMart, millions of people work the floor every day. Most of them never get formal training beyond the first week on the job.</p>
+    <p>The training that does exist is built for corporate offices, not for the floor. It's in English, it's long, it's expensive, and it doesn't reflect what actually happens between a customer and a cashier on a Saturday afternoon.</p>
+    <p>Delhi School of Retail exists to change that. Short, practical lessons. Hinglish where it helps. Mobile-first. Always free for learners.</p>
+
+    <h2>What we believe</h2>
+    <ul>
+      <li><strong>Learning should be free.</strong> If you work retail in India, you should never have to pay to get better at your job.</li>
+      <li><strong>Short beats thorough.</strong> A 5-minute lesson you watch is worth more than a 90-minute course you don't.</li>
+      <li><strong>Hinglish, not Hindi or English.</strong> The way people actually talk on the shop floor. We meet learners where they are.</li>
+      <li><strong>Mobile-first, always.</strong> Most of our learners watch on their phones. We design for that first, desktop second.</li>
+      <li><strong>Practical over theoretical.</strong> Every lesson should give you something you can use on your next shift.</li>
+    </ul>
+
+    <h2>Who we serve</h2>
+    <p>If you work in retail in India — full-time, part-time, contract, or internship — Delhi School of Retail is for you. Customer service, store operations, billing, merchandising, management. Whether you've been on the floor for 2 weeks or 20 years, there's something here.</p>
+    <p>We also work with brands and store managers who want to upskill their teams. If that's you, <a href="contact.html">reach out</a>.</p>
+
+    <h2>How we make money</h2>
+    <p>Delhi School of Retail is free for learners. Always. No paywalls, no premium tier, no "unlock the rest" upsells.</p>
+    <p>To sustain the platform, we work with retail brands and training partners who want to reach our learners through course sponsorship and verified certifications. Sponsored content is always clearly labelled.</p>
+
+    <h2>The team</h2>
+    <p>Delhi School of Retail is built by a small team of founders, instructors, and engineers who care deeply about India's service economy. We've worked retail floors, run training programs, and built software products. We're learning as we go — feedback is always welcome at <a href="contact.html">our contact page</a>.</p>
+
+    <h2>Questions?</h2>
+    <p>Reach us anytime at <a href="contact.html">delhischoolofretail.com/contact</a>. We read every message.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund</a>
+      <a href="verify.html">Verify</a>
+    </div>
+    <div class="site-footer-row">
+      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
+      <span>MADE IN INDIA · FOR INDIA</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20260503-185300';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20260503-185300';
+  setupNav();
+  onAuthStateChanged(auth, async (user) => {
+    let role = 'learner';
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists() && snap.data().role) role = snap.data().role;
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role,
+      currentPage: 'about',
+      onSignOut: async () => { await signOut(auth); window.location.reload(); }
+    });
+  });
+</script>
+
+</body>
+</html>

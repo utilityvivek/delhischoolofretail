@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Verify a certificate — Delhi School of Retail</title>
+<meta name="description" content="Verify a Delhi School of Retail certificate by its 9-character ID." />
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.verify-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 28px 80px;
+}
+@media (max-width: 700px) { .verify-wrap { padding: 24px 20px 64px; } }
+
+.verify-wrap .eyebrow { display: inline-block; margin-bottom: 12px; }
+.verify-wrap h1 {
+  font-weight: 800;
+  font-size: clamp(34px, 5.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.verify-wrap h1 .hl { padding: 0 0.18em; }
+.verify-wrap .lede {
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 36px;
+  max-width: 60ch;
+}
+
+.verify-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 32px;
+}
+@media (max-width: 600px) { .verify-card { padding: 24px 22px; } }
+
+.verify-input-row {
+  display: flex; gap: 10px; align-items: stretch;
+  flex-wrap: wrap;
+}
+.verify-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 18px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 18px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.verify-input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(197, 248, 42, 0.35);
+}
+.verify-input::placeholder { color: var(--muted-soft); letter-spacing: 0.08em; }
+.verify-card .btn {
+  padding: 18px 28px;
+}
+
+.verify-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+/* Result states */
+.result-card {
+  margin-top: 24px;
+  border-radius: var(--radius-card);
+  padding: 28px;
+  border: 1.5px solid transparent;
+}
+.result-card.valid {
+  background: rgba(197, 248, 42, 0.18);
+  border-color: var(--accent);
+}
+.result-card.invalid {
+  background: rgba(232, 74, 42, 0.06);
+  border-color: var(--danger);
+}
+
+.result-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 18px;
+}
+.result-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.result-card.valid .result-icon { background: var(--ink); color: var(--accent); }
+.result-card.invalid .result-icon { background: var(--danger); color: var(--surface); }
+.result-head h3 {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+.result-head p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 6px;
+}
+@media (max-width: 600px) { .result-grid { grid-template-columns: 1fr; } }
+.result-grid .field-row {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.result-grid .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.result-grid .value {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+.result-grid .value.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.result-foot {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Get started</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+  </div>
+
+  <main class="verify-wrap">
+    <span class="eyebrow">Certificate verification</span>
+    <h1>Verify a <span class="hl">certificate</span>.</h1>
+    <p class="lede">Paste a 9-character Delhi School of Retail certificate ID below to confirm it's authentic. IDs look like <code style="background: var(--bg); padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono);">XXX-XXX-XXX</code>.</p>
+
+    <div class="verify-card">
+      <form id="verify-form" autocomplete="off">
+        <div class="verify-input-row">
+          <input
+            type="text"
+            id="cert-input"
+            class="verify-input"
+            placeholder="XXX-XXX-XXX"
+            maxlength="11"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Certificate ID"
+          />
+          <button type="submit" class="btn btn-dark" id="verify-btn">
+            Verify <span class="arrow">→</span>
+          </button>
+        </div>
+        <p class="verify-hint">Dashes are optional. Only A–Z and digits 2–9 are valid characters.</p>
+      </form>
+
+      <div id="result-area"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund</a>
+      <a href="verify.html">Verify</a>
+    </div>
+    <div class="site-footer-row">
+      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
+      <span>MADE IN INDIA · FOR INDIA</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import {
+    auth, db,
+    onAuthStateChanged, signOut,
+    doc, getDoc
+  } from './js/firebase.js?v=20260503-185300';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20260503-185300';
+
+  setupNav();
+
+  // Auth-aware nav
+  onAuthStateChanged(auth, async (user) => {
+    let role = 'learner';
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists() && snap.data().role) role = snap.data().role;
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role,
+      currentPage: 'verify',
+      onSignOut: async () => { await signOut(auth); window.location.reload(); }
+    });
+  });
+
+  // Auto-format the input as the user types: insert dashes after 3 and 6 chars
+  const input = document.getElementById('cert-input');
+  input.addEventListener('input', (e) => {
+    const raw = normalizeCertId(e.target.value);
+    let formatted = raw;
+    if (raw.length > 6) formatted = raw.slice(0,3) + '-' + raw.slice(3,6) + '-' + raw.slice(6);
+    else if (raw.length > 3) formatted = raw.slice(0,3) + '-' + raw.slice(3);
+    e.target.value = formatted;
+  });
+
+  // Form submit -> verify
+  document.getElementById('verify-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = normalizeCertId(input.value);
+    if (id.length !== 9) {
+      toast('Certificate ID must be 9 characters', 'error');
+      return;
+    }
+    await verify(id);
+  });
+
+  // Pre-fill from ?id=... query param
+  const queryId = normalizeCertId(getQueryParam('id') || '');
+  if (queryId.length === 9) {
+    input.value = formatCertId(queryId);
+    verify(queryId);
+  }
+
+  async function verify(id) {
+    const btn = document.getElementById('verify-btn');
+    const resultArea = document.getElementById('result-area');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" style="width:16px;height:16px;border-width:2px;"></span> Verifying...';
+    resultArea.innerHTML = '';
+
+    try {
+      const snap = await getDoc(doc(db, 'certificates', id));
+      if (!snap.exists()) {
+        resultArea.innerHTML = renderInvalid(id);
+        return;
+      }
+      const data = snap.data();
+      resultArea.innerHTML = renderValid(id, data);
+    } catch (err) {
+      console.error('[verify]', err.code, err.message);
+      resultArea.innerHTML = renderError(err);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Verify <span class="arrow">→</span>';
+    }
+  }
+
+  function renderValid(id, data) {
+    const issuedAt = data.issuedAt?.toDate
+      ? data.issuedAt.toDate().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '—';
+    return `
+      <div class="result-card valid">
+        <div class="result-head">
+          <div class="result-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Certificate verified</h3>
+            <p>This is a valid Delhi School of Retail certificate.</p>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="field-row">
+            <div class="label">Recipient</div>
+            <div class="value">${escapeHtml(data.recipientName || '—')}</div>
+          </div>
+          <div class="field-row">
+            <div class="label">Course</div>
+            <div class="value">${escapeHtml(data.courseTitle || '—')}</div>
+          </div>
+          <div class="field-row">
+            <div class="label">Issued on</div>
+            <div class="value">${escapeHtml(issuedAt)}</div>
+          </div>
+          <div class="field-row">
+            <div class="label">Instructor</div>
+            <div class="value">${escapeHtml(data.instructorName || '—')}</div>
+          </div>
+          <div class="field-row" style="grid-column: 1 / -1;">
+            <div class="label">Certificate ID</div>
+            <div class="value mono">${escapeHtml(formatCertId(id))}</div>
+          </div>
+        </div>
+
+        <div class="result-foot">
+          ✓ Issued by Delhi School of Retail · ${escapeHtml(issuedAt)}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderInvalid(id) {
+    return `
+      <div class="result-card invalid">
+        <div class="result-head">
+          <div class="result-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Certificate not found</h3>
+            <p>No certificate matches the ID <strong>${escapeHtml(formatCertId(id))}</strong>.</p>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: var(--muted); line-height: 1.5;">
+          Double-check the ID for typos. If the certificate is genuine and you still see this message,
+          contact <a href="mailto:hello@delhischoolofretail.com" style="color: var(--ink); border-bottom: 1px solid var(--border);">hello@delhischoolofretail.com</a>
+          and include a copy of the certificate.
+        </p>
+      </div>
+    `;
+  }
+
+  function renderError(err) {
+    return `
+      <div class="result-card invalid">
+        <div class="result-head">
+          <div class="result-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Couldn't verify</h3>
+            <p>Something went wrong on our end. Please try again.</p>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: var(--muted); font-family: var(--font-mono);">
+          ${escapeHtml(err.code || err.message || '')}
+        </p>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
