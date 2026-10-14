@@ -6,7 +6,7 @@ Static site (HTML + CSS + vanilla JS modules). Hosted on **Cloudflare Pages**, a
 **Firebase** handles auth + database (called from the browser via SDK CDN — no backend code).
 
 - **Videos:** Bunny.net Stream
-- **PDFs / course hero images:** committed to this repo under `public/pdfs/` and `public/course-images/`
+- **PDFs / course hero images:** committed to this repo under `pdfs/` and `course-images/`
 
 ---
 
@@ -14,23 +14,22 @@ Static site (HTML + CSS + vanilla JS modules). Hosted on **Cloudflare Pages**, a
 
 ```
 delhischoolofretail/
-├── public/                     # ← everything here is the live website
-│   ├── index.html              # landing
-│   ├── login.html              # learner signin/signup
-│   ├── instructor-login.html   # instructor-only signin
-│   ├── courses.html            # browse + search + filter courses
-│   ├── course.html             # course detail + lesson player
-│   ├── dashboard.html          # learner dashboard
-│   ├── instructor.html         # instructor portal
-│   ├── verify.html, about.html, contact.html, privacy.html, terms.html, refund.html
-│   ├── assets/style.css
-│   ├── js/firebase.js, js/util.js
-│   └── _headers                # Cloudflare Pages security + cache headers
-├── firestore.rules             # security rules — deploy via Firebase CLI
+├── index.html              # landing (search hero / personal home)
+├── login.html              # learner signin/signup
+├── instructor-login.html   # instructor-only signin
+├── courses.html            # browse + search + filter courses
+├── course.html             # course detail + lesson player
+├── dashboard.html          # learner dashboard
+├── instructor.html         # instructor portal
+├── verify.html, about.html, contact.html, privacy.html, terms.html, refund.html, 404.html
+├── assets/style.css
+├── js/firebase.js, js/util.js
+├── _headers                # Cloudflare Pages security + cache headers
+├── firestore.rules         # security rules — deploy via Firebase CLI
 └── README.md
 ```
 
-Only `public/` is published, so `README.md`, `firestore.rules` and the original zip are never visible on the site.
+The whole repo is published as-is, so don't commit anything secret here.
 
 ---
 
@@ -48,13 +47,13 @@ Every push to `main` goes live on https://delhischoolofretail.com within about a
    - **Production branch:** `main`
    - **Framework preset:** None
    - **Build command:** *(leave empty)*
-   - **Build output directory:** `public`
+   - **Build output directory:** *(leave empty — the site is at the repo root)*
 4. **Save and Deploy.** You get a `*.pages.dev` URL straight away.
 5. Project → **Custom domains** → add `delhischoolofretail.com` and `www.delhischoolofretail.com`. If the domain's DNS is already on Cloudflare the records are created for you; otherwise move the domain's nameservers to Cloudflare first.
 6. Redirect `www` to the bare domain: domain → **Rules** → **Redirect Rules** → template *"Redirect from WWW to root"* (301, preserve query string).
 7. Domain → **SSL/TLS** → **Edge Certificates** → turn on **Always Use HTTPS**.
 
-No cache-busting step is needed: `public/_headers` makes browsers revalidate HTML/CSS/JS on every visit, so a new deploy shows up on the next page load.
+No cache-busting step is needed: `_headers` makes browsers revalidate HTML/CSS/JS on every visit, so a new deploy shows up on the next page load.
 
 ### Firestore rules → Firebase
 
@@ -126,14 +125,14 @@ Paste **either** format — the player auto-converts:
 
 ### PDF lessons → this repo
 
-Put the file in `public/pdfs/`, push, and use its URL (Cloudflare Pages limit: 25 MB per file):
+Put the file in `pdfs/`, push, and use its URL (Cloudflare Pages limit: 25 MB per file):
 ```
 https://delhischoolofretail.com/pdfs/your-document.pdf
 ```
 
 ### Course hero image → this repo
 
-Optional. Put it in `public/course-images/`, push, and use its URL to a JPG/PNG, recommended 1600×600px:
+Optional. Put it in `course-images/`, push, and use its URL to a JPG/PNG, recommended 1600×600px:
 ```
 https://delhischoolofretail.com/course-images/your-image.jpg
 ```
@@ -181,7 +180,7 @@ enrollments/{uid}_{courseId} {
 ## Local development
 
 ```bash
-cd delhischoolofretail/public
+cd delhischoolofretail
 python3 -m http.server 8000
 ```
 
