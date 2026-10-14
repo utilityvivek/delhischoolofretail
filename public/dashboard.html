@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Dashboard — Delhi School of Retail</title>
-<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -415,12 +415,17 @@
 </div>
 
 <script type="module">
+  // Separate module so the menu works before (or without) Firebase loading
+  import { setupNav } from './js/util.js?v=20261014-b';
+  setupNav();
+</script>
+<script type="module">
 import {
   auth, db,
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
-} from './js/firebase.js?v=20260503-185300';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, bumpStreak, todayKey } from './js/util.js?v=20260503-185300';
+} from './js/firebase.js?v=20261014-b';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, bumpStreak, todayKey } from './js/util.js?v=20261014-b';
 
 setupNav();
 
@@ -428,7 +433,7 @@ let user = null;
 let userDoc = null;
 let enrollments = [];
 let recommended = [];
-let activeTab = 'in-progress';
+let activeTab = new URLSearchParams(location.search).get('tab') === 'completed' ? 'completed' : 'in-progress';
 
 async function doSignOut() {
   await signOut(auth);
@@ -442,15 +447,18 @@ onAuthStateChanged(auth, async (u) => {
   // Try to load role to render the right nav. If user doc doesn't exist
   // yet, default to learner.
   let role = 'learner';
+  let streak = null;
   try {
     const snap = await getDoc(doc(db, 'users', u.uid));
     if (snap.exists() && snap.data().role) role = snap.data().role;
+    if (snap.exists()) streak = snap.data().streak || null;
   } catch (err) {
     console.warn('[dash role]', err.code);
   }
 
   applyAuthToNav(u, {
     role,
+    streak,
     currentPage: 'dashboard',
     onSignOut: doSignOut
   });
@@ -506,6 +514,18 @@ async function loadAll() {
     document.getElementById('root').innerHTML = `<div style="padding:40px"><div class="empty"><h3>Couldn't load dashboard</h3><p>${escapeHtml(err.message)}</p>${isPerm ? `<p style="margin-top:12px;font-size:13px;">This usually means the Firestore rules haven't been deployed. Run <code style="background:var(--bg);padding:2px 6px;border-radius:4px;">firebase deploy --only firestore:rules</code> from the project folder.</p>` : ''}</div></div>`;
   }
 }
+
+// "Profile & settings" links point at dashboard.html#profile
+function openProfileFromHash() {
+  if (location.hash !== '#profile') return;
+  const toggle = document.getElementById('profile-toggle');
+  const body = document.getElementById('profile-body');
+  if (!toggle || !body) return;
+  toggle.classList.add('open');
+  body.classList.add('open');
+  toggle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+window.addEventListener('hashchange', openProfileFromHash);
 
 function render() {
   const inProgress = enrollments.filter(e => !e.completed);
@@ -601,6 +621,8 @@ function render() {
   document.querySelectorAll('.tab').forEach(t => {
     t.addEventListener('click', () => { activeTab = t.dataset.tab; render(); });
   });
+
+  openProfileFromHash();
 
   document.getElementById('profile-toggle')?.addEventListener('click', () => {
     document.getElementById('profile-toggle').classList.toggle('open');

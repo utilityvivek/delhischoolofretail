@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Instructor — Delhi School of Retail</title>
-<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -419,13 +419,18 @@
 </div>
 
 <script type="module">
+  // Separate module so the menu works before (or without) Firebase loading
+  import { setupNav } from './js/util.js?v=20261014-b';
+  setupNav();
+</script>
+<script type="module">
 import {
   auth, db,
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
-} from './js/firebase.js?v=20260503-185300';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20260503-185300';
+} from './js/firebase.js?v=20261014-b';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20261014-b';
 
 setupNav();
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Courses — Delhi School of Retail</title>
 <meta name="description" content="Browse free retail learning courses. Customer service, operations, billing, merchandising, management." />
-<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -121,7 +121,7 @@
     <ul class="nav-links">
       <li><a href="courses.html" class="is-current">Courses</a></li>
       <li><a href="index.html#why">Why us</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-cta">
       <a href="login.html" class="btn btn-ghost">Sign in</a>
@@ -186,8 +186,14 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, doc, getDoc } from './js/firebase.js?v=20260503-185300';
-  import { setupNav, applyAuthToNav, escapeHtml, toast } from './js/util.js?v=20260503-185300';
+  // Separate module so the menu works before (or without) Firebase loading
+  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
+  import { applyAuthToNav } from './js/util.js?v=20261014-b';
+  applyAuthToNav(null, { currentPage: 'courses' });
+</script>
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, doc, getDoc } from './js/firebase.js?v=20261014-b';
+  import { setupNav, applyAuthToNav, escapeHtml, toast } from './js/util.js?v=20261014-b';
 
   setupNav();
 
@@ -308,6 +314,19 @@
     searchTerm = e.target.value.trim();
     render();
   });
+
+  // Deep links from the home page: courses.html?q=billing or ?cat=Operations
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) {
+    searchTerm = params.get('q').trim();
+    document.getElementById('search-input').value = searchTerm;
+  }
+  const catChip = params.get('cat') && [...document.querySelectorAll('.chip')].find(c => c.dataset.cat === params.get('cat'));
+  if (catChip) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    catChip.classList.add('active');
+    activeCat = catChip.dataset.cat;
+  }
 
   // boot
   (async () => {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Verify a certificate — Delhi School of Retail</title>
 <meta name="description" content="Verify a Delhi School of Retail certificate by its 9-character ID." />
-<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -229,12 +229,18 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
+  // Separate module so the menu works before (or without) Firebase loading
+  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
+  import { applyAuthToNav } from './js/util.js?v=20261014-b';
+  applyAuthToNav(null, { currentPage: 'verify' });
+</script>
+<script type="module">
   import {
     auth, db,
     onAuthStateChanged, signOut,
     doc, getDoc
-  } from './js/firebase.js?v=20260503-185300';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20260503-185300';
+  } from './js/firebase.js?v=20261014-b';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261014-b';
 
   setupNav();
 

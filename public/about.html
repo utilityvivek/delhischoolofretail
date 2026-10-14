@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>About — Delhi School of Retail</title>
 <meta name="description" content="Free, practical, Hinglish-first learning for India's retail workforce." />
-<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -85,8 +85,14 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20260503-185300';
-  import { setupNav, applyAuthToNav } from './js/util.js?v=20260503-185300';
+  // Separate module so the menu works before (or without) Firebase loading
+  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
+  import { applyAuthToNav } from './js/util.js?v=20261014-b';
+  applyAuthToNav(null, { currentPage: 'about' });
+</script>
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261014-b';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261014-b';
   setupNav();
   onAuthStateChanged(auth, async (user) => {
     let role = 'learner';

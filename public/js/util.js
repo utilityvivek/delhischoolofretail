@@ -38,126 +38,181 @@ export function setupNav() {
   const menu = document.querySelector('.mobile-menu');
   const closeBtn = document.querySelector('.mobile-close');
 
-  if (toggle && menu) {
-    toggle.addEventListener('click', () => {
-      menu.classList.add('open');
-      toggle.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    });
-  }
-  if (closeBtn && menu) {
-    closeBtn.addEventListener('click', () => {
-      menu.classList.remove('open');
-      toggle?.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  }
-  // close on link tap
-  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  const open = () => {
+    if (!menu) return;
+    menu.classList.add('open');
+    toggle?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+  const close = () => {
+    if (!menu) return;
     menu.classList.remove('open');
+    toggle?.classList.remove('open');
     document.body.style.overflow = '';
-  }));
+  };
+
+  // Elements are re-rendered by applyAuthToNav, so guard against double binding.
+  if (toggle && !toggle.dataset.bound) {
+    toggle.dataset.bound = '1';
+    toggle.addEventListener('click', open);
+  }
+  if (closeBtn && !closeBtn.dataset.bound) {
+    closeBtn.dataset.bound = '1';
+    closeBtn.addEventListener('click', close);
+  }
+  menu?.querySelectorAll('a').forEach(a => {
+    if (a.dataset.bound) return;
+    a.dataset.bound = '1';
+    a.addEventListener('click', close);
+  });
+  document.querySelectorAll('[data-open-menu]').forEach(b => {
+    if (b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  });
+
+  // Desktop profile dropdown
+  const pBtn = document.querySelector('.profile-btn');
+  const pMenu = document.querySelector('.profile-menu');
+  if (pBtn && pMenu && !pBtn.dataset.bound) {
+    pBtn.dataset.bound = '1';
+    const setOpen = (v) => {
+      pMenu.classList.toggle('open', v);
+      pBtn.setAttribute('aria-expanded', String(v));
+    };
+    pBtn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!pMenu.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!pMenu.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  }
+}
+
+/** Current streak length, or 0 if the user missed a day since lastDate. */
+export function activeStreak(streak) {
+  if (!streak || !streak.current || !streak.lastDate) return 0;
+  return daysBetween(streak.lastDate, todayKey()) > 1 ? 0 : streak.current;
+}
+
+const ICONS = {
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 3 2 3 4"/>',
+  chevron: '<path d="M6 9l6 6 6-6"/>'
+};
+const icon = (name, size = 20) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+function avatarHtml(user, cls) {
+  const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'You');
+  const initial = escapeHtml((displayName[0] || '?').toUpperCase());
+  return user.photoURL
+    ? `<span class="${cls}"><img src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${initial}'))"></span>`
+    : `<span class="${cls}">${initial}</span>`;
 }
 
 /**
- * Reflect auth state in the nav (both desktop CTA + mobile menu).
+ * Reflect auth state in the nav: desktop links + CTA/profile menu,
+ * the full-screen mobile menu, and (signed in) the mobile bottom tab bar.
  * Call this from every page on auth state change.
  *
  * options:
  *   - role: 'learner' | 'instructor' (controls dashboard link target)
  *   - onSignOut: function called when "Sign out" is clicked
- *   - currentPage: 'home'|'courses'|'dashboard'|'instructor'|'course' (for is-current)
+ *   - currentPage: 'home'|'courses'|'dashboard'|'instructor'|'about'|'verify'|'contact'
+ *   - streak: the user doc's streak object, to show a streak chip
  */
 export function applyAuthToNav(user, options = {}) {
-  const { role = 'learner', onSignOut, currentPage } = options;
-  const dashHref = role === 'instructor' ? 'instructor.html' : 'dashboard.html';
+  const { role = 'learner', onSignOut, currentPage, streak } = options;
+  const isInstructor = role === 'instructor';
+  const dashHref = isInstructor ? 'instructor.html' : 'dashboard.html';
+  const dashLabel = isInstructor ? 'My courses' : 'My learning';
+  const onDash = currentPage === 'dashboard' || currentPage === 'instructor';
+  const cur = (page) => (currentPage === page ? ' class="is-current"' : '');
+  const displayName = user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'You')) : '';
 
-  // ---- DESKTOP CTA
+  // ---- DESKTOP LINKS
+  const navLinks = document.querySelector('.nav-links');
+  if (navLinks) {
+    navLinks.innerHTML = user
+      ? `<li><a href="index.html"${cur('home')}>Home</a></li>
+         <li><a href="courses.html"${cur('courses')}>Courses</a></li>
+         <li><a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a></li>
+         ${isInstructor ? '' : `<li><a href="dashboard.html?tab=completed">Certificates</a></li>`}`
+      : `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
+         <li><a href="index.html#why">Why us</a></li>
+         <li><a href="verify.html"${cur('verify')}>Verify certificate</a></li>
+         <li><a href="contact.html"${cur('contact')}>Contact</a></li>`;
+  }
+
+  // ---- DESKTOP CTA / PROFILE MENU
   const navCta = document.querySelector('.nav-cta');
   if (navCta) {
-    const toggle = navCta.querySelector('.nav-toggle');
-    if (user) {
-      navCta.innerHTML = `
-        <a href="${dashHref}" class="btn btn-ghost">${role === 'instructor' ? 'My courses' : 'My dashboard'}</a>
-        <button id="nav-signout-btn" class="btn btn-dark">Sign out</button>
-      `;
-    } else {
-      navCta.innerHTML = `
-        <a href="login.html" class="btn btn-ghost">Sign in</a>
-        <a href="login.html" class="btn btn-dark">Get started</a>
-      `;
-    }
-    if (toggle) navCta.appendChild(toggle);
-    else {
-      const btn = document.createElement('button');
-      btn.className = 'nav-toggle';
-      btn.setAttribute('aria-label', 'Open menu');
-      btn.innerHTML = '<span></span><span></span>';
-      navCta.appendChild(btn);
-    }
+    const days = activeStreak(streak);
+    navCta.innerHTML = user
+      ? `${days ? `<span class="streak-chip" title="Day streak">${icon('flame', 16)} ${days} day${days === 1 ? '' : 's'}</span>` : ''}
+         <div class="profile-wrap">
+           <button class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open profile menu">
+             ${avatarHtml(user, 'nav-avatar')}
+             <span class="profile-name">${escapeHtml(displayName.split(' ')[0])}</span>
+             ${icon('chevron', 14)}
+           </button>
+           <div class="profile-menu" role="menu">
+             <div class="profile-menu-head">
+               <strong>${escapeHtml(displayName)}</strong>
+               <span>${escapeHtml(user.email || '')} · ${isInstructor ? 'Instructor' : 'Learner'}</span>
+             </div>
+             <a href="${dashHref}" role="menuitem">${isInstructor ? 'My courses' : 'My dashboard'}</a>
+             ${isInstructor ? '' : `<a href="dashboard.html?tab=completed" role="menuitem">My certificates</a>
+             <a href="dashboard.html#profile" role="menuitem">Profile &amp; settings</a>`}
+             <button id="nav-signout-btn" class="profile-signout" role="menuitem">Sign out</button>
+           </div>
+         </div>
+         <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
+      : `<a href="login.html" class="btn btn-ghost">Sign in</a>
+         <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
+         <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`;
 
-    if (onSignOut) {
+    if (user && onSignOut) {
       document.getElementById('nav-signout-btn')?.addEventListener('click', onSignOut);
     }
   }
 
-  // ---- MOBILE MENU
+  // ---- MOBILE MENU (full screen; opened by ☰ or the Profile tab)
   const menu = document.querySelector('.mobile-menu');
   if (menu) {
-    const closeBtnHtml = '<button class="mobile-close" aria-label="Close menu">✕</button>';
-
-    // User identity strip at the top (only when signed in)
-    let identityHtml = '';
-    if (user) {
-      const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'You');
-      const initial = (displayName[0] || '?').toUpperCase();
-      const avatarHtml = user.photoURL
-        ? `<img src="${user.photoURL}" alt="" class="mobile-avatar-img" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mobile-avatar-letter',textContent:'${initial}'}))">`
-        : `<span class="mobile-avatar-letter">${initial}</span>`;
-      identityHtml = `
-        <div class="mobile-identity">
-          <div class="mobile-avatar">${avatarHtml}</div>
-          <div class="mobile-identity-text">
-            <div class="mobile-identity-name">${escapeHtml(displayName)}</div>
-            <div class="mobile-identity-meta">${role === 'instructor' ? 'Instructor' : 'Learner'}</div>
-          </div>
+    const identityHtml = user ? `
+      <a class="mobile-identity" href="${isInstructor ? dashHref : 'dashboard.html#profile'}">
+        <div class="mobile-avatar">${avatarHtml(user, 'mobile-avatar-letter')}</div>
+        <div class="mobile-identity-text">
+          <div class="mobile-identity-name">${escapeHtml(displayName)}</div>
+          <div class="mobile-identity-meta">${isInstructor ? 'Instructor' : 'View profile &amp; settings'}</div>
         </div>
-      `;
-    }
+      </a>` : '';
 
-    // Primary links
-    let linksHtml = '<div class="mobile-links">';
-    linksHtml += `<a href="index.html"${currentPage === 'home' ? ' class="is-current"' : ''}>Home</a>`;
-    linksHtml += `<a href="courses.html"${currentPage === 'courses' ? ' class="is-current"' : ''}>Courses</a>`;
-    if (user) {
-      linksHtml += `<a href="${dashHref}"${(currentPage === 'dashboard' || currentPage === 'instructor') ? ' class="is-current"' : ''}>${role === 'instructor' ? 'My courses' : 'Dashboard'}</a>`;
-    } else {
-      linksHtml += `<a href="index.html#why">Why us</a>`;
-    }
-    linksHtml += '</div>';
+    const linksHtml = `<div class="mobile-links">
+      <a href="index.html"${cur('home')}>Home</a>
+      <a href="courses.html"${cur('courses')}>Courses</a>
+      ${user
+        ? `<a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a>
+           ${isInstructor ? '' : '<a href="dashboard.html?tab=completed">My certificates</a>'}`
+        : '<a href="index.html#why">Why us</a>'}
+    </div>`;
 
-    // Secondary links — quieter typography
-    let secondaryHtml = `
+    const secondaryHtml = `
       <div class="mobile-secondary">
-        <a href="about.html"${currentPage === 'about' ? ' class="is-current"' : ''}>About</a>
-        <a href="verify.html"${currentPage === 'verify' ? ' class="is-current"' : ''}>Verify certificate</a>
-        <a href="contact.html"${currentPage === 'contact' ? ' class="is-current"' : ''}>Contact</a>
-      </div>
-    `;
+        <a href="about.html"${cur('about')}>About</a>
+        <a href="verify.html"${cur('verify')}>Verify certificate</a>
+        <a href="contact.html"${cur('contact')}>Contact</a>
+      </div>`;
 
-    // Bottom actions
-    let actionsHtml = '';
-    if (user) {
-      actionsHtml = `<button id="mobile-signout-btn" class="btn btn-ghost-light">Sign out</button>`;
-    } else {
-      actionsHtml = `
-        <a href="login.html" class="btn btn-accent">Get started — it's free</a>
-        <a href="login.html" class="btn btn-ghost-light">Sign in</a>
-      `;
-    }
+    const actionsHtml = user
+      ? '<button id="mobile-signout-btn" class="mobile-signout">Sign out</button>'
+      : `<a href="login.html?signup=1" class="btn btn-accent">Join free</a>
+         <a href="login.html" class="btn btn-ghost-light">Sign in</a>`;
 
     menu.innerHTML = `
-      ${closeBtnHtml}
+      <button class="mobile-close" aria-label="Close menu">✕</button>
       ${identityHtml}
       ${linksHtml}
       ${secondaryHtml}
@@ -169,7 +224,29 @@ export function applyAuthToNav(user, options = {}) {
     }
   }
 
-  // Re-bind nav toggle since we may have replaced markup
+  // ---- MOBILE BOTTOM TAB BAR (signed in only)
+  let tabbar = document.querySelector('.tabbar');
+  if (user) {
+    if (!tabbar) {
+      tabbar = document.createElement('nav');
+      tabbar.className = 'tabbar';
+      tabbar.setAttribute('aria-label', 'Main');
+      document.body.appendChild(tabbar);
+    }
+    const tab = (href, ic, label, active) =>
+      `<a href="${href}" class="tab-item${active ? ' is-current' : ''}"${active ? ' aria-current="page"' : ''}><span class="tab-icon">${icon(ic)}</span>${label}</a>`;
+    tabbar.innerHTML = `
+      ${tab('index.html', 'home', 'Home', currentPage === 'home')}
+      ${tab('courses.html', 'search', 'Courses', currentPage === 'courses')}
+      ${tab(dashHref, 'book', dashLabel, onDash)}
+      <button class="tab-item" data-open-menu><span class="tab-icon">${icon('user')}</span>Profile</button>`;
+    document.body.classList.add('has-tabbar');
+  } else {
+    tabbar?.remove();
+    document.body.classList.remove('has-tabbar');
+  }
+
+  // Re-bind since markup was replaced
   setupNav();
 }
 

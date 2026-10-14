@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Course — Delhi School of Retail</title>
-<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -894,12 +894,17 @@ body.no-scroll { overflow: hidden; }
 </div>
 
 <script type="module">
+  // Separate module so the menu works before (or without) Firebase loading
+  import { setupNav } from './js/util.js?v=20261014-b';
+  setupNav();
+</script>
+<script type="module">
 import {
   auth, db,
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp
-} from './js/firebase.js?v=20260503-185300';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, bumpStreak, confettiBurst, generateCertId, formatCertId } from './js/util.js?v=20260503-185300';
+} from './js/firebase.js?v=20261014-b';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, bumpStreak, confettiBurst, generateCertId, formatCertId } from './js/util.js?v=20261014-b';
 
 setupNav();
 
