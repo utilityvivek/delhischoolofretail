@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Dashboard — Delhi School of Retail</title>
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.dash-hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 32px 28px 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+@media (max-width: 700px) { .dash-hero { padding: 24px 20px 12px; } }
+.dash-hero .greeting-block { flex: 1; min-width: 220px; }
+.dash-hero .eyebrow { display: inline-block; margin-bottom: 10px; }
+.dash-hero h1 {
+  font-weight: 800;
+  font-size: clamp(28px, 4.6vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: 6px;
+}
+.dash-hero h1 .hl { padding: 0 0.18em; }
+.dash-hero p { font-size: 15px; color: var(--muted); max-width: 56ch; }
+.dash-hero-stats {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+@media (max-width: 700px) { .dash-hero-stats { width: 100%; justify-content: space-between; gap: 16px; } }
+.dash-hero-stats .s {
+  text-align: center;
+  min-width: 60px;
+}
+.dash-hero-stats .s .num {
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.dash-hero-stats .s .lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+/* CONTINUE LEARNING — single big card showing the most recent in-progress course */
+.continue-card {
+  max-width: var(--max-w);
+  margin: 8px auto 0;
+  padding: 0 28px;
+}
+@media (max-width: 700px) { .continue-card { padding: 0 20px; } }
+.continue-inner {
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  gap: 22px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .continue-inner {
+    grid-template-columns: 64px 1fr;
+    padding: 22px;
+    gap: 16px;
+  }
+  .continue-inner .resume-cta { grid-column: 1 / -1; margin-top: 4px; }
+}
+.continue-thumb {
+  width: 88px; height: 88px;
+  border-radius: 18px;
+  background: var(--accent);
+  display: grid; place-items: center;
+  font-size: 40px;
+}
+@media (max-width: 760px) { .continue-thumb { width: 64px; height: 64px; font-size: 30px; border-radius: 14px; } }
+.continue-body { min-width: 0; }
+.continue-body .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.continue-body .ttl {
+  font-weight: 700;
+  font-size: clamp(18px, 2.4vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.continue-body .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+.continue-body .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.continue-body .progress-text { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.65); letter-spacing: 0.04em; }
+.continue-inner .resume-cta {
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .15s;
+}
+.continue-inner .resume-cta:hover { transform: translateX(2px); }
+
+/* SECTION HEADS */
+.section-block {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 32px 28px 16px;
+}
+@media (max-width: 700px) { .section-block { padding: 28px 20px 12px; } }
+.section-block h2 {
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.section-block h2 .count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.section-block .sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* TABS */
+.tabs-bar {
+  display: flex; gap: 6px;
+  max-width: var(--max-w);
+  margin: 16px auto 0;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+@media (max-width: 700px) { .tabs-bar { padding: 0 20px; margin-top: 8px; } }
+.tab {
+  padding: 14px 22px 16px;
+  font-size: 14px; font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  background: transparent;
+}
+.tab.active { color: var(--ink); border-color: var(--ink); }
+
+.tab-content {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 16px 28px 32px;
+}
+@media (max-width: 700px) { .tab-content { padding: 16px 20px 24px; } }
+
+.enrolled-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (max-width: 760px) { .enrolled-grid { grid-template-columns: 1fr; } }
+
+.enroll-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  display: flex; gap: 16px;
+  transition: transform .25s, box-shadow .25s;
+  text-decoration: none;
+  color: inherit;
+}
+.enroll-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+
+.enroll-thumb {
+  width: 72px; height: 72px;
+  border-radius: 16px;
+  background: var(--accent);
+  display: grid; place-items: center;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+.enroll-thumb.dark { background: var(--ink); }
+.enroll-thumb.light { background: #efefe8; }
+
+.enroll-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.enroll-body .ttl {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.enroll-body .meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; font-family: var(--font-mono); letter-spacing: 0.04em; }
+.enroll-body .progress-bar { height: 5px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
+.enroll-body .progress-fill { height: 100%; background: var(--ink); border-radius: 999px; transition: width .4s; }
+.enroll-body.complete .progress-fill { background: var(--accent); }
+.enroll-body .progress-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* RECOMMENDATIONS */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 940px) { .rec-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .rec-grid { grid-template-columns: 1fr; } }
+
+.rec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+  text-decoration: none;
+  color: inherit;
+}
+.rec-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.rec-thumb {
+  height: 110px;
+  position: relative;
+  display: flex; align-items: flex-end;
+  padding: 14px 16px;
+  background: var(--accent);
+  background-size: cover;
+  background-position: center;
+}
+.rec-thumb.dark { background-color: var(--ink); }
+.rec-thumb.light { background-color: #efefe8; }
+.rec-thumb.has-image { background-image: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.4) 100%), var(--thumb-img, none); }
+.rec-thumb.has-image .emoji { display: none; }
+.rec-thumb .emoji {
+  position: absolute; top: 12px; right: 16px;
+  font-size: 30px;
+}
+.rec-thumb .pill {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.rec-thumb.dark .pill { background: var(--accent); }
+.rec-card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+.rec-card .ttl {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.rec-card .desc {
+  font-size: 12px; color: var(--muted);
+  line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* PROFILE collapsible */
+.profile-strip {
+  max-width: var(--max-w);
+  margin: 24px auto 32px;
+  padding: 0 28px;
+}
+@media (max-width: 700px) { .profile-strip { padding: 0 20px; } }
+.profile-toggle {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.profile-toggle:hover { border-color: var(--ink); }
+.profile-toggle .chev { transition: transform .2s; color: var(--muted); }
+.profile-toggle.open .chev { transform: rotate(180deg); }
+.profile-toggle .id-line {
+  display: flex; align-items: center; gap: 12px;
+}
+.profile-toggle .avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid; place-items: center;
+  font-weight: 800;
+}
+.profile-body {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  margin-top: -1px;
+  padding: 24px 26px 28px;
+}
+.profile-body.open { display: block; }
+
+/* EMPTY STATE for new users */
+.welcome-empty {
+  max-width: var(--max-w);
+  margin: 16px auto 0;
+  padding: 0 28px;
+}
+@media (max-width: 700px) { .welcome-empty { padding: 0 20px; } }
+.welcome-card {
+  background: var(--accent);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  display: flex; gap: 28px; align-items: center;
+}
+@media (max-width: 700px) { .welcome-card { padding: 24px; flex-direction: column; align-items: flex-start; } }
+.welcome-card h3 {
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.welcome-card p {
+  font-size: 14px;
+  color: var(--ink);
+  opacity: 0.75;
+  max-width: 40ch;
+}
+.welcome-card .welcome-art {
+  font-size: 64px;
+  flex-shrink: 0;
+}
+.welcome-card .btn { margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="dashboard.html" class="is-current">Dashboard</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button id="signout-btn" class="btn btn-ghost">Sign out</button>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="dashboard.html">Dashboard</a>
+    <button id="mobile-signout" class="btn btn-accent">Sign out</button>
+  </div>
+
+  <div id="root">
+    <div class="page-loader"><div class="spinner"></div></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund</a>
+      <a href="verify.html">Verify</a>
+    </div>
+    <div class="site-footer-row">
+      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
+      <span>MADE IN INDIA · FOR INDIA</span>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+import {
+  auth, db,
+  onAuthStateChanged, signOut,
+  doc, getDoc, setDoc, collection, query, where, getDocs
+} from './js/firebase.js?v=20260503-185300';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, bumpStreak, todayKey } from './js/util.js?v=20260503-185300';
+
+setupNav();
+
+let user = null;
+let userDoc = null;
+let enrollments = [];
+let recommended = [];
+let activeTab = 'in-progress';
+
+async function doSignOut() {
+  await signOut(auth);
+  window.location.href = 'index.html';
+}
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) { window.location.href = 'login.html'; return; }
+  user = u;
+
+  // Try to load role to render the right nav. If user doc doesn't exist
+  // yet, default to learner.
+  let role = 'learner';
+  try {
+    const snap = await getDoc(doc(db, 'users', u.uid));
+    if (snap.exists() && snap.data().role) role = snap.data().role;
+  } catch (err) {
+    console.warn('[dash role]', err.code);
+  }
+
+  applyAuthToNav(u, {
+    role,
+    currentPage: 'dashboard',
+    onSignOut: doSignOut
+  });
+
+  await loadAll();
+});
+
+async function loadAll() {
+  try {
+    const userSnap = await getDoc(doc(db, 'users', user.uid));
+    userDoc = userSnap.exists() ? userSnap.data() : { email: user.email, phone: '', city: '', role: 'learner' };
+
+    // If somehow an instructor lands here, route them to the right place
+    if (userDoc.role === 'instructor') {
+      window.location.href = 'instructor.html';
+      return;
+    }
+
+    const eq = query(collection(db, 'enrollments'), where('userId', '==', user.uid));
+    const eSnap = await getDocs(eq);
+    enrollments = eSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // Hydrate each enrollment with course data (for lesson count)
+    await Promise.all(enrollments.map(async (e) => {
+      try {
+        const cs = await getDoc(doc(db, 'courses', e.courseId));
+        if (cs.exists()) {
+          const c = cs.data();
+          e._lessonCount = (c.lessons || []).length;
+          e._category = c.category || '';
+        }
+      } catch {}
+    }));
+
+    // Fetch recommended courses (live courses the user hasn't enrolled in)
+    try {
+      const allSnap = await getDocs(collection(db, 'courses'));
+      const enrolledIds = new Set(enrollments.map(e => e.courseId));
+      const all = allSnap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .filter(c => !enrolledIds.has(c.id));
+      // Shuffle and take up to 3
+      recommended = all.sort(() => Math.random() - 0.5).slice(0, 3);
+    } catch (err) {
+      console.warn('[recommendations]', err.code);
+      recommended = [];
+    }
+
+    render();
+  } catch (err) {
+    console.error('[dashboard load]', err.code, err.message, err);
+    const isPerm = err.code === 'permission-denied' || /insufficient permissions/i.test(err.message || '');
+    document.getElementById('root').innerHTML = `<div style="padding:40px"><div class="empty"><h3>Couldn't load dashboard</h3><p>${escapeHtml(err.message)}</p>${isPerm ? `<p style="margin-top:12px;font-size:13px;">This usually means the Firestore rules haven't been deployed. Run <code style="background:var(--bg);padding:2px 6px;border-radius:4px;">firebase deploy --only firestore:rules</code> from the project folder.</p>` : ''}</div></div>`;
+  }
+}
+
+function render() {
+  const inProgress = enrollments.filter(e => !e.completed);
+  const completed = enrollments.filter(e => e.completed);
+  const total = enrollments.length;
+
+  // Pick the most recently active enrollment for the "Continue" hero card.
+  // Use enrolledAt as a fallback if there's no clear "last active" timestamp.
+  const continueCourse = inProgress.length
+    ? [...inProgress].sort((a, b) => {
+        const at = a.enrolledAt?.seconds || 0;
+        const bt = b.enrolledAt?.seconds || 0;
+        return bt - at;
+      })[0]
+    : null;
+
+  const isNewUser = total === 0;
+
+  document.getElementById('root').innerHTML = `
+    <section class="dash-hero">
+      <div class="greeting-block">
+        <span class="eyebrow">Your learning</span>
+        <h1>Hi, <span class="hl">${escapeHtml(firstName())}</span>.</h1>
+        <p>${isNewUser ? "Let's get you started with your first course." : 'Pick up where you left off.'}</p>
+      </div>
+      <div class="dash-hero-stats">
+        <div class="s"><div class="num" data-target="${total}">0</div><div class="lbl">Enrolled</div></div>
+        <div class="s"><div class="num" data-target="${inProgress.length}">0</div><div class="lbl">In progress</div></div>
+        <div class="s"><div class="num" data-target="${completed.length}">0</div><div class="lbl">Done</div></div>
+        ${renderStreakStat()}
+      </div>
+    </section>
+
+    ${continueCourse ? renderContinueCard(continueCourse) : ''}
+
+    ${isNewUser ? `
+      <div class="welcome-empty">
+        <div class="welcome-card">
+          <div class="welcome-art">📚</div>
+          <div>
+            <h3>Welcome to Delhi School of Retail!</h3>
+            <p>You haven't enrolled in any courses yet. Browse the catalogue and pick something practical to start with.</p>
+            <a href="courses.html" class="btn btn-dark">Browse all courses <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="tabs-bar">
+      <button class="tab ${activeTab==='in-progress'?'active':''}" data-tab="in-progress">In progress${inProgress.length ? ` (${inProgress.length})` : ''}</button>
+      <button class="tab ${activeTab==='completed'?'active':''}" data-tab="completed">Completed${completed.length ? ` (${completed.length})` : ''}</button>
+    </div>
+
+    <div class="tab-content">
+      ${
+        activeTab === 'in-progress' ? renderEnrollList(inProgress, 'in-progress') :
+        renderEnrollList(completed, 'completed')
+      }
+    </div>
+
+    ${recommended.length ? `
+      <div class="section-block">
+        <h2>
+          ${isNewUser ? 'Try one of these' : 'Recommended for you'}
+          <span class="count">${recommended.length} ${recommended.length === 1 ? 'course' : 'courses'}</span>
+        </h2>
+        <p class="sub">${isNewUser ? 'Popular starter courses for retail teams.' : "New courses you haven't tried yet."}</p>
+      </div>
+      <div class="tab-content" style="padding-top:0;">
+        <div class="rec-grid">
+          ${recommended.map(c => renderRecCard(c)).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="profile-strip">
+      <button id="profile-toggle" class="profile-toggle">
+        <span class="id-line">
+          <span class="avatar">${escapeHtml((firstName()[0] || '?').toUpperCase())}</span>
+          <span>
+            <span style="display:block;">${escapeHtml(userDoc.email || user.email || '')}</span>
+            <span style="display:block; font-weight: 400; font-size: 13px; color: var(--muted);">${userDoc.city || 'Add your city'}${userDoc.phone ? ` · ${escapeHtml(userDoc.phone)}` : ''}</span>
+          </span>
+        </span>
+        <span class="chev">▾</span>
+      </button>
+      <div id="profile-body" class="profile-body">
+        ${renderProfileForm()}
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => { activeTab = t.dataset.tab; render(); });
+  });
+
+  document.getElementById('profile-toggle')?.addEventListener('click', () => {
+    document.getElementById('profile-toggle').classList.toggle('open');
+    document.getElementById('profile-body').classList.toggle('open');
+  });
+
+  document.getElementById('save-profile')?.addEventListener('click', saveProfile);
+
+  // Animate the stat numbers from 0 to target
+  document.querySelectorAll('.dash-hero-stats .num[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target, 10) || 0;
+    countUp(el, target, 700);
+  });
+}
+
+function renderStreakStat() {
+  const streak = userDoc?.streak;
+  if (!streak || !streak.current) return '';
+  const today = todayKey();
+  // If streak is from a date older than yesterday, the user broke it but Firestore
+  // still has the old number. Show 0 in that case.
+  let display = streak.current;
+  if (streak.lastDate) {
+    const last = new Date(streak.lastDate + 'T00:00:00');
+    const now = new Date(today + 'T00:00:00');
+    const diff = Math.round((now - last) / 86400000);
+    if (diff > 1) display = 0;
+  }
+  if (display === 0) return '';
+  return `<div class="s streak"><div class="num" data-target="${display}">0</div><div class="lbl">Day streak 🔥</div></div>`;
+}
+
+function renderContinueCard(e) {
+  const lessonCount = e._lessonCount || 0;
+  const doneCount = (e.completedLessons || []).length;
+  const pct = lessonCount ? Math.round((doneCount / lessonCount) * 100) : 0;
+  const emoji = e.courseEmoji || '📚';
+  const nextLessonLabel = doneCount === 0 ? 'Start the first lesson' : `Lesson ${Math.min(doneCount + 1, lessonCount)} up next`;
+  return `
+    <div class="continue-card">
+      <div class="continue-inner">
+        <div class="continue-thumb">${emoji}</div>
+        <div class="continue-body">
+          <div class="label">Continue learning</div>
+          <div class="ttl">${escapeHtml(e.courseTitle || 'Course')}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%;"></div></div>
+          <div class="progress-text">${nextLessonLabel} · ${pct}% done</div>
+        </div>
+        <a href="course.html?id=${encodeURIComponent(e.courseId)}" class="resume-cta">
+          Resume <span style="font-size: 18px;">→</span>
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function firstName() {
+  if (userDoc?.email) {
+    const local = userDoc.email.split('@')[0];
+    const cleaned = local.replace(/[._-]/g, ' ').replace(/\d+/g, '').trim();
+    if (cleaned) return cleaned.split(' ')[0].charAt(0).toUpperCase() + cleaned.split(' ')[0].slice(1);
+  }
+  return 'there';
+}
+
+function renderEnrollList(list, mode) {
+  if (!list.length) {
+    return `
+      <div class="empty">
+        <h3>${mode === 'completed' ? 'Nothing finished yet' : 'No courses in progress'}</h3>
+        <p>${mode === 'completed' ? 'Complete a course to see it here.' : "Browse the catalogue and enroll in something."}</p>
+        <a href="courses.html" class="btn btn-dark" style="margin-top: 18px;">Browse courses</a>
+      </div>
+    `;
+  }
+  return `
+    <div class="enrolled-grid">
+      ${list.map((e, i) => renderEnrollCard(e, i, mode)).join('')}
+    </div>
+  `;
+}
+
+function renderEnrollCard(e, idx, mode) {
+  const lessonCount = e._lessonCount || 0;
+  const doneCount = (e.completedLessons || []).length;
+  const pct = lessonCount ? Math.round((doneCount / lessonCount) * 100) : 0;
+  const thumbVariants = ['', 'dark', 'light'];
+  const tv = thumbVariants[idx % 3];
+  const emoji = e.courseEmoji || '📚';
+  const completedClass = e.completed ? 'complete' : '';
+
+  return `
+    <a href="course.html?id=${encodeURIComponent(e.courseId)}" class="enroll-card">
+      <div class="enroll-thumb ${tv}">${emoji}</div>
+      <div class="enroll-body ${completedClass}">
+        <div class="ttl">${escapeHtml(e.courseTitle || 'Course')}</div>
+        <div class="meta">${escapeHtml(e.courseCategory || e._category || '')}${lessonCount ? ` · ${lessonCount} LESSONS` : ''}</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: ${e.completed ? 100 : pct}%;"></div></div>
+        <div class="progress-text">${e.completed ? `Completed ${formatDate(e.completedAt)}` : `${pct}% complete`}</div>
+      </div>
+    </a>
+  `;
+}
+
+function renderRecCard(c) {
+  const hasImage = !!c.heroImageUrl;
+  const thumbStyle = hasImage ? `style="--thumb-img: url('${escapeHtml(c.heroImageUrl)}');"` : '';
+  const variants = ['', 'dark', 'light'];
+  const tv = hasImage ? 'has-image' : variants[(c.id?.charCodeAt(0) || 0) % 3];
+  return `
+    <a href="course.html?id=${encodeURIComponent(c.id)}" class="rec-card">
+      <div class="rec-thumb ${tv}" ${thumbStyle}>
+        <span class="emoji">${escapeHtml(c.emoji || '📘')}</span>
+        <span class="pill">${escapeHtml(c.category || 'General')}</span>
+      </div>
+      <div class="rec-card-body">
+        <div class="ttl">${escapeHtml(c.title || 'Untitled')}</div>
+        <p class="desc">${escapeHtml(c.description || '')}</p>
+      </div>
+    </a>
+  `;
+}
+
+function renderProfileForm() {
+  return `
+    <div class="field">
+      <label>Email</label>
+      <input class="input" type="email" id="p-email" value="${escapeHtml(userDoc.email || user.email || '')}" disabled />
+      <span class="hint">Email can't be changed here.</span>
+    </div>
+    <div class="field">
+      <label>Phone</label>
+      <input class="input" type="tel" id="p-phone" value="${escapeHtml(userDoc.phone || '')}" placeholder="98XXXXXXXX" />
+    </div>
+    <div class="field">
+      <label>City</label>
+      <input class="input" type="text" id="p-city" value="${escapeHtml(userDoc.city || '')}" placeholder="Bengaluru" />
+    </div>
+    <button id="save-profile" class="btn btn-dark" style="margin-top: 8px;">Save changes</button>
+  `;
+}
+
+async function saveProfile() {
+  const phone = document.getElementById('p-phone').value.trim();
+  const city = document.getElementById('p-city').value.trim();
+  const btn = document.getElementById('save-profile');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    await setDoc(doc(db, 'users', user.uid), {
+      ...userDoc,
+      email: userDoc.email || user.email,
+      phone, city,
+      role: userDoc.role || 'learner'
+    }, { merge: true });
+    userDoc.phone = phone; userDoc.city = city;
+    toast('Profile saved', 'success');
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Save changes';
+}
+</script>
+
+</body>
+</html>

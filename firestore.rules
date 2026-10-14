@@ -1,0 +1,128 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+    function isInstructor() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'instructor';
+    }
+
+    // =========================================================
+    // USERS
+    // =========================================================
+    match /users/{userId} {
+      // Any signed-in user can read profiles (instructor name lookup, role check, etc.)
+      allow read: if isSignedIn();
+
+      // Self-signup only, defaulting to learner.
+      allow create: if isOwner(userId)
+        && request.resource.data.role == 'learner';
+
+      // Self-update — role cannot be changed by the user themselves.
+      // Allows backfilling 'role' on legacy docs (undefined -> 'learner').
+      allow update: if isOwner(userId)
+        && (
+          (resource.data.role == request.resource.data.role)
+          || (!('role' in resource.data) && request.resource.data.role == 'learner')
+        );
+
+      allow delete: if false;
+    }
+
+    // =========================================================
+    // COURSES
+    // =========================================================
+    match /courses/{courseId} {
+      // Public read — anyone (including signed-out visitors) can browse.
+      allow read: if true;
+
+      // Only instructors can create — must claim themselves as instructorId.
+      allow create: if isInstructor()
+        && request.resource.data.instructorId == request.auth.uid;
+
+      // Only the owning instructor can update or delete.
+      allow update, delete: if isInstructor()
+        && resource.data.instructorId == request.auth.uid;
+    }
+
+    // =========================================================
+    // ENROLLMENTS
+    // =========================================================
+    // Doc id format: {uid}_{courseId}
+    //
+    // CRITICAL: We separate 'get' from 'list' here.
+    //
+    // 'get' must check the doc id pattern (not resource.data.userId) so
+    // that reads of NON-EXISTENT enrollment docs succeed — they return
+    // null instead of a permission error. course.html does:
+    //   getDoc(doc(db, 'enrollments', `${uid}_${courseId}`))
+    // before the user has enrolled, so the doc doesn't exist yet.
+    //
+    // 'list' (queries) checks resource.data.userId since each returned
+    // doc actually exists.
+    match /enrollments/{enrollmentId} {
+      allow get: if isSignedIn()
+        && enrollmentId.matches(request.auth.uid + '_.*');
+
+      allow list: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && enrollmentId == request.auth.uid + '_' + request.resource.data.courseId;
+
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId;
+
+      allow delete: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // =========================================================
+    // CERTIFICATES (public verification)
+    // =========================================================
+    // A small mirror doc per completed course, written by the learner
+    // who earned it. Publicly readable so anyone can verify a cert ID
+    // at /verify.html without exposing the full enrollment doc.
+    //
+    // Doc id = the 9-char certificate ID.
+    // Owner is the user who created it (immutable).
+    match /certificates/{certId} {
+      // Public read for verification
+      allow get: if true;
+      allow list: if false;  // can't enumerate certs
+
+      // The learner can create their own certificate after completing
+      // a course. We verify that:
+      //   - the cert is for the calling user
+      //   - certId field on the doc matches the doc id
+      //   - the corresponding enrollment exists, belongs to them, and
+      //     is marked complete
+      //   - required string fields are non-empty and reasonable length
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.certId == certId
+        && certId.size() == 9
+        && certId.matches('^[A-Z2-9]+$')
+        && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + request.resource.data.courseId))
+        && get(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + request.resource.data.courseId)).data.completed == true
+        && request.resource.data.courseTitle is string
+        && request.resource.data.courseTitle.size() <= 200
+        && request.resource.data.recipientName is string
+        && request.resource.data.recipientName.size() <= 100;
+
+      // Permanent records — no updates or deletes.
+      allow update, delete: if false;
+    }
+  }
+}

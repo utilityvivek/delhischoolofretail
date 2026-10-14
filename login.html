@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Sign in — Delhi School of Retail</title>
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.auth-page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.auth-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+.auth-topbar a {
+  font-size: 14px; color: var(--muted); font-weight: 500;
+  padding: 8px 0;
+}
+.auth-topbar a:hover { color: var(--ink); }
+
+.auth-wrap {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 20px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+@media (max-width: 880px) {
+  .auth-wrap { grid-template-columns: 1fr; padding: 0 16px 24px; gap: 0; }
+}
+
+.auth-side {
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 28px;
+  padding: 44px 40px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+  min-height: 480px;
+}
+@media (max-width: 880px) { .auth-side { display: none; } }
+
+.auth-side h2 {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.auth-side p {
+  color: rgba(255,255,255,0.7);
+  font-size: 16px;
+  max-width: 36ch;
+  margin-bottom: 32px;
+}
+.auth-side .points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.auth-side .points li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.85); }
+.auth-side .points .tick {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 800;
+  flex-shrink: 0;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 44px 40px;
+  display: flex; flex-direction: column;
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .auth-card { padding: 32px 22px 36px; border-radius: 20px; min-height: 70vh; }
+}
+
+.card-brand { display: none; margin-bottom: 28px; }
+@media (max-width: 880px) { .card-brand { display: flex; } }
+
+.auth-card h1 {
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.auth-card .sub {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 32px;
+  max-width: 36ch;
+}
+
+/* Google sign-in button */
+.google-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 24px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.google-btn:hover { background: var(--ink); color: var(--surface); }
+.google-btn:hover .google-icon-bg { background: var(--surface); }
+.google-btn:disabled { opacity: 0.6; cursor: wait; }
+.google-icon-bg {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  transition: background .15s;
+}
+
+.fine-print {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+.fine-print a { color: var(--ink); border-bottom: 1px solid var(--border); }
+.fine-print a:hover { border-color: var(--ink); }
+
+.divider {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 24px 0;
+  position: relative;
+}
+.divider::before, .divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 50px);
+  height: 1px;
+  background: var(--border);
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+</style>
+</head>
+<body>
+
+<div class="auth-page">
+
+  <div class="auth-topbar">
+    <a href="index.html">← Back to home</a>
+    <a href="instructor-login.html">Instructor sign in</a>
+  </div>
+
+  <div class="auth-wrap">
+
+    <div class="auth-side">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom: 40px;">
+          <span class="brand-mark">D</span>
+          <span style="color: var(--surface)">Delhi School of Retail</span>
+        </a>
+        <h2>Free learning for <span class="hl">India's stores</span>.</h2>
+        <p>Practical Hinglish-first courses. No card. No fluff. Built for the floor.</p>
+      </div>
+      <ul class="points">
+        <li><span class="tick">✓</span> 50+ practical lessons</li>
+        <li><span class="tick">✓</span> Mobile friendly, watch on breaks</li>
+        <li><span class="tick">✓</span> Earn certificates, climb the leaderboard</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+
+      <a href="index.html" class="brand card-brand">
+        <span class="brand-mark">D</span>
+        <span>Delhi School of Retail</span>
+      </a>
+
+      <h1>Sign in to learn.</h1>
+      <p class="sub">One tap with Google. No password, no card, no email-verification dance.</p>
+
+      <button id="google-btn" class="google-btn">
+        <span class="google-icon-bg">
+          <!-- Google "G" logo -->
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+        </span>
+        <span>Continue with Google</span>
+      </button>
+
+      <p class="fine-print">
+        By continuing, you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.
+      </p>
+
+      <div class="divider">Free forever</div>
+
+      <p class="fine-print" style="margin-top: 0;">
+        New to Delhi School of Retail? Just tap above — your account is created automatically.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import {
+    auth, db,
+    onAuthStateChanged, googleProvider,
+    signInWithPopup, signInWithRedirect, getRedirectResult,
+    doc, getDoc, setDoc, serverTimestamp
+  } from './js/firebase.js?v=20260503-185300';
+  import { toast, signInWithGoogle, ensureUserDoc } from './js/util.js?v=20260503-185300';
+
+  const deps = {
+    auth, db, googleProvider,
+    signInWithPopup, signInWithRedirect,
+    doc, getDoc, setDoc, serverTimestamp
+  };
+
+  // After redirect-based sign-in, the page reloads here with the result.
+  (async () => {
+    try {
+      const result = await getRedirectResult(auth);
+      if (result?.user) {
+        await ensureUserDoc(result.user, deps);
+        // routeAfterAuth will fire below via onAuthStateChanged
+      }
+    } catch (err) {
+      console.warn('[redirect result]', err.code, err.message);
+    }
+  })();
+
+  async function routeAfterAuth(uid) {
+    try {
+      const snap = await getDoc(doc(db, 'users', uid));
+      const role = snap.exists() ? snap.data().role : 'learner';
+      window.location.href = role === 'instructor' ? 'instructor.html' : 'dashboard.html';
+    } catch {
+      window.location.href = 'dashboard.html';
+    }
+  }
+
+  // If already signed in, route immediately
+  onAuthStateChanged(auth, (user) => {
+    if (user) routeAfterAuth(user.uid);
+  });
+
+  document.getElementById('google-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('google-btn');
+    btn.disabled = true;
+    btn.querySelector('span:last-child').textContent = 'Opening Google…';
+    try {
+      const user = await signInWithGoogle(deps);
+      if (user) {
+        toast('Signed in', 'success');
+        routeAfterAuth(user.uid);
+      }
+      // else: redirect flow took over; page will reload after Google
+    } catch (err) {
+      console.error('[google signin]', err.code, err.message);
+      const map = {
+        'auth/popup-closed-by-user': 'You closed the sign-in window.',
+        'auth/cancelled-popup-request': 'Sign-in was cancelled.',
+        'auth/network-request-failed': 'Network issue. Check your connection.',
+        'auth/unauthorized-domain': "This domain isn't authorized in Firebase. Add it under Authentication → Settings → Authorized domains.",
+        'auth/account-exists-with-different-credential': 'An account already exists with this email using a different sign-in method.'
+      };
+      toast(map[err.code] || (err.message || 'Sign-in failed.'), 'error');
+      btn.disabled = false;
+      btn.querySelector('span:last-child').textContent = 'Continue with Google';
+    }
+  });
+</script>
+
+</body>
+</html>

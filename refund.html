@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Refund policy — Delhi School of Retail</title>
+<meta name="description" content="Delhi School of Retail is free for learners. Refund policy details." />
+<link rel="stylesheet" href="assets/style.css?v=20260503-185300" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Get started</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+  </div>
+
+  <main class="legal-wrap">
+    <span class="eyebrow">Refund policy</span>
+    <h1>Delhi School of Retail is <span class="hl">free</span>.</h1>
+    <p class="last-updated">LAST UPDATED · 30 APRIL 2026</p>
+    <p class="lede">Delhi School of Retail is a free learning platform. We do not charge learners for any course, certificate, or feature. Because we don't accept payments from learners, there's nothing to refund.</p>
+
+    <h2>1. The platform is free</h2>
+    <p>Every course on Delhi School of Retail is free for learners. There is no premium tier, paid plan, in-course purchase, or "unlock the rest" upsell. If a course is on Delhi School of Retail, you can finish it without paying.</p>
+    <p>Certificates of completion are also free. We don't charge for them.</p>
+
+    <h2>2. If you accidentally paid us</h2>
+    <p>If you somehow paid money to a website claiming to be Delhi School of Retail, please <strong>treat it as a scam</strong>. We don't have a payment system. Report it to us at <a href="mailto:security@delhischoolofretail.com" style="border:0;">security@delhischoolofretail.com</a> and contact your bank or payment provider for a chargeback.</p>
+
+    <h2>3. Brand & instructor partnerships</h2>
+    <p>If you're a brand or organisation that has paid Delhi School of Retail for a sponsorship, partnership, or custom training engagement, the refund terms are governed by the specific contract you signed with us. Please refer to that agreement, or write to <a href="mailto:partners@delhischoolofretail.com" style="border:0;">partners@delhischoolofretail.com</a>.</p>
+
+    <h2>4. Time and effort</h2>
+    <p>We can't refund the time you spent on a course you didn't enjoy. We're sorry about that. But we'd love your feedback — write to <a href="mailto:hello@delhischoolofretail.com" style="border:0;">hello@delhischoolofretail.com</a> and tell us what didn't work. We use feedback to make courses better for everyone.</p>
+
+    <h2>5. Account deletion</h2>
+    <p>If you want to delete your account, write to <a href="mailto:privacy@delhischoolofretail.com" style="border:0;">privacy@delhischoolofretail.com</a> with the subject "Delete my account". See our <a href="privacy.html" style="border:0;">privacy policy</a> for details.</p>
+
+    <h2>6. Changes to this policy</h2>
+    <p>If Delhi School of Retail ever introduces a paid feature in the future, we will publish a separate, detailed refund policy for that feature before charging anyone. The current "free for learners" model is core to the platform.</p>
+
+    <h2>Questions?</h2>
+    <p>Email <a href="mailto:hello@delhischoolofretail.com" style="border:0;">hello@delhischoolofretail.com</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund</a>
+      <a href="verify.html">Verify</a>
+    </div>
+    <div class="site-footer-row">
+      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
+      <span>MADE IN INDIA · FOR INDIA</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20260503-185300';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20260503-185300';
+  setupNav();
+  onAuthStateChanged(auth, async (user) => {
+    let role = 'learner';
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists() && snap.data().role) role = snap.data().role;
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role,
+      currentPage: 'refund',
+      onSignOut: async () => { await signOut(auth); window.location.reload(); }
+    });
+  });
+</script>
+
+</body>
+</html>
