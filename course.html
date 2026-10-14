@@ -451,6 +451,9 @@ body.no-scroll { overflow: hidden; }
   gap: 10px;
 }
 @media (max-width: 980px) { .action-bar { display: flex; } }
+/* Lesson player is a focus view: the action bar replaces the app tab bar */
+.action-bar { z-index: 95; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+body:has(.action-bar) .tabbar { display: none; }
 
 .action-bar .btn {
   flex: 1;
