@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Instructor — Delhi School of Retail</title>
-<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-c" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -26,13 +26,13 @@
 .inst-hero p { font-size: 17px; color: var(--muted); max-width: 56ch; }
 .inst-hero .profile-nudge {
   margin-top: 14px;
-  font-size: 13px;
-  color: var(--accent-deep);
+  font-size: 14px;
+  color: var(--ink);
   font-weight: 500;
-  background: rgba(197, 248, 42, 0.18);
-  border: 1px solid var(--accent);
-  padding: 8px 14px;
-  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-deep);
+  padding: 10px 14px;
+  border-radius: 12px;
   display: inline-block;
   max-width: none;
 }
@@ -135,8 +135,7 @@
 .quiz-q-num {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  
   color: var(--muted);
   font-weight: 600;
 }
@@ -190,7 +189,7 @@
 .course-tile-thumb.v2 { background: #efefe8; }
 .course-tile-thumb.v3 { background: var(--bg); }
 .course-tile h3 { margin-bottom: 6px; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
-.course-tile .meta { font-size: 12px; color: var(--muted); font-family: var(--font-mono); margin-bottom: 14px; letter-spacing: 0.04em; }
+.course-tile .meta { font-size: 12px; color: var(--muted); font-family: var(--font-mono); margin-bottom: 14px; }
 .course-tile-actions { margin-top: auto; display: flex; gap: 8px; }
 
 .add-tile {
@@ -280,7 +279,7 @@
 .lesson-row .body .title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
 .lesson-row .body .type {
   font-family: var(--font-mono); font-size: 11px;
-  color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); 
 }
 .lesson-row .actions { display: flex; gap: 6px; }
 .icon-btn {
@@ -377,8 +376,8 @@
       <a href="verify.html">Verify</a>
     </div>
     <div class="site-footer-row">
-      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
-      <span>MADE IN INDIA · FOR INDIA</span>
+      <span>© 2026 Delhi School of Retail</span>
+      <span>Made in India, for India's stores</span>
     </div>
   </footer>
 </div>
@@ -413,14 +412,14 @@
     </div>
     <div class="row" style="justify-content: flex-end; gap: 8px; margin-top: 6px;">
       <button class="btn btn-light" data-close-modal>Cancel</button>
-      <button class="btn btn-dark" id="nc-create">Create course →</button>
+      <button class="btn btn-dark" id="nc-create">Create course</button>
     </div>
   </div>
 </div>
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261014-b';
+  import { setupNav } from './js/util.js?v=20261014-c';
   setupNav();
 </script>
 <script type="module">
@@ -429,8 +428,8 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
-} from './js/firebase.js?v=20261014-b';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20261014-b';
+} from './js/firebase.js?v=20261014-c';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20261014-c';
 
 setupNav();
 
@@ -519,7 +518,7 @@ function renderList() {
       <h1>My <span class="hl">courses</span>.</h1>
       <p>Build, edit, and publish courses for retail teams across India.</p>
       <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-        <button id="new-course-btn" class="btn btn-dark">+ New course</button>
+        <button id="new-course-btn" class="btn btn-dark">New course</button>
         <button id="toggle-profile-btn" class="btn btn-light">${profileIsComplete() ? 'Edit profile' : 'Set up your profile'}</button>
       </div>
       ${!profileIsComplete() ? '<p class="profile-nudge">Set your display name and add a short bio so learners know who created the course.</p>' : ''}
@@ -778,7 +777,7 @@ async function createCourse() {
     await openEditor(ref.id);
   } catch (err) {
     toast(err.message, 'error');
-    btn.disabled = false; btn.textContent = 'Create course →';
+    btn.disabled = false; btn.textContent = 'Create course';
   }
 }
 
@@ -1030,7 +1029,7 @@ async function saveEditedLesson() {
 }
 
 function renderLessonRow(l, i) {
-  const labels = { video: '🎬 VIDEO', pdf: '📄 PDF', quiz: '❓ QUIZ' };
+  const labels = { video: 'Video', pdf: 'PDF', quiz: 'Quiz' };
   const questionCount = l.type === 'quiz' ? getQuizQuestionsCount(l) : null;
   const subInfo = questionCount !== null
     ? `${questionCount} question${questionCount === 1 ? '' : 's'}`
@@ -1040,7 +1039,7 @@ function renderLessonRow(l, i) {
       <div class="num">${i + 1}</div>
       <div class="body">
         <div class="title">${escapeHtml(l.title || 'Untitled')}</div>
-        <div class="type">${labels[l.type] || 'LESSON'}${subInfo ? ' · ' + subInfo : ''}</div>
+        <div class="type">${labels[l.type] || 'Lesson'}${subInfo ? ', ' + subInfo : ''}</div>
       </div>
       <div class="actions">
         <button class="icon-btn" data-edit-lesson="${i}" title="Edit">✎</button>

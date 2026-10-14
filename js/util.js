@@ -140,9 +140,8 @@ export function applyAuthToNav(user, options = {}) {
          <li><a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a></li>
          ${isInstructor ? '' : `<li><a href="dashboard.html?tab=completed">Certificates</a></li>`}`
       : `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
-         <li><a href="index.html#why">Why us</a></li>
-         <li><a href="verify.html"${cur('verify')}>Verify certificate</a></li>
-         <li><a href="contact.html"${cur('contact')}>Contact</a></li>`;
+         <li><a href="index.html#how">How it works</a></li>
+         <li><a href="verify.html"${cur('verify')}>Verify a certificate</a></li>`;
   }
 
   // ---- DESKTOP CTA / PROFILE MENU
@@ -196,7 +195,7 @@ export function applyAuthToNav(user, options = {}) {
       ${user
         ? `<a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a>
            ${isInstructor ? '' : '<a href="dashboard.html?tab=completed">My certificates</a>'}`
-        : '<a href="index.html#why">Why us</a>'}
+        : '<a href="index.html#how">How it works</a>'}
     </div>`;
 
     const secondaryHtml = `
@@ -511,4 +510,41 @@ export function confettiBurst() {
     }
   }
   tick();
+}
+
+/* ============================================================
+   Course card as a shelf price tag (the site's signature).
+   c: course doc { id, title, description, category, lessons, heroImageUrl }
+   i: index in the list, used to vary the tag colour
+   opts: { href, showDesc, meta }
+   ============================================================ */
+const TAG_VARIANTS = ['', 'ink', 'sand'];
+
+export function courseMinutes(c) {
+  const lessons = Array.isArray(c.lessons) ? c.lessons : [];
+  return lessons.reduce((sum, l) => sum + (parseInt(l?.duration, 10) || 0), 0);
+}
+
+export function courseTagHtml(c, i = 0, opts = {}) {
+  const { href = `course.html?id=${encodeURIComponent(c.id)}`, showDesc = true, meta } = opts;
+  const n = Array.isArray(c.lessons) ? c.lessons.length : 0;
+  const mins = courseMinutes(c);
+  const metaHtml = meta ?? `${n} lesson${n === 1 ? '' : 's'}${mins ? `<br>${mins} min` : ''}`;
+  const img = c.heroImageUrl
+    ? `<div class="ptag-img" style="background-image:url('${escapeHtml(c.heroImageUrl)}')"></div>`
+    : '';
+  return `
+    <a href="${href}" class="ptag ${TAG_VARIANTS[i % TAG_VARIANTS.length]}">
+      <span class="ptag-hole" aria-hidden="true"></span>
+      <span class="ptag-head">${escapeHtml(c.category || 'General')}</span>
+      ${img}
+      <span class="ptag-body">
+        <span class="ptag-title">${escapeHtml(c.title || 'Untitled course')}</span>
+        ${showDesc && c.description ? `<span class="ptag-desc">${escapeHtml(c.description)}</span>` : ''}
+        <span class="ptag-foot">
+          <span class="price" aria-label="Free"><sup>₹</sup>0</span>
+          <span class="ptag-meta">${metaHtml}</span>
+        </span>
+      </span>
+    </a>`;
 }

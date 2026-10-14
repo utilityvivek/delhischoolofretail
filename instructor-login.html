@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Instructor sign in — Delhi School of Retail</title>
-<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-c" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -131,6 +131,17 @@
   margin-top: 24px;
   line-height: 1.5;
 }
+
+/* ---- 2026 restyle overrides ---- */
+.auth-side { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--border); border-radius: 24px !important; }
+.auth-side h2 { font-weight: 700 !important; }
+.auth-side p, .auth-side .points li { color: var(--ink-soft) !important; }
+.auth-side .points .tick { background: var(--accent) !important; color: var(--ink) !important; border-radius: 6px !important; }
+.auth-card { border-radius: 24px !important; }
+.auth-card h1 { font-weight: 700 !important; }
+.google-btn { height: 56px; padding: 0 24px !important; background: var(--ink) !important; color: var(--surface) !important; border: 0 !important; border-radius: 14px !important; }
+.google-btn:hover { background: #2A2D35 !important; }
+.google-icon-bg { background: var(--surface) !important; border-radius: 8px !important; }
 </style>
 </head>
 <body>
@@ -138,7 +149,7 @@
 <div class="auth-page">
 
   <div class="auth-topbar">
-    <a href="index.html">← Back to home</a>
+    <a href="index.html">Back to home</a>
     <a href="login.html">Learner sign in</a>
   </div>
 
@@ -198,8 +209,8 @@
     signInWithPopup, signInWithRedirect, getRedirectResult,
     signOut,
     doc, getDoc, setDoc, serverTimestamp
-  } from './js/firebase.js?v=20261014-b';
-  import { toast, signInWithGoogle, ensureUserDoc } from './js/util.js?v=20261014-b';
+  } from './js/firebase.js?v=20261014-c';
+  import { toast, signInWithGoogle, ensureUserDoc } from './js/util.js?v=20261014-c';
 
   const deps = {
     auth, db, googleProvider,

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Contact us — Delhi School of Retail</title>
 <meta name="description" content="Get in touch with the Delhi School of Retail team." />
-<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-c" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -105,8 +105,8 @@
       <a href="verify.html">Verify</a>
     </div>
     <div class="site-footer-row">
-      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
-      <span>MADE IN INDIA · FOR INDIA</span>
+      <span>© 2026 Delhi School of Retail</span>
+      <span>Made in India, for India's stores</span>
     </div>
   </footer>
 </div>
@@ -116,12 +116,12 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261014-b';
+  import { applyAuthToNav } from './js/util.js?v=20261014-c';
   applyAuthToNav(null, { currentPage: 'contact' });
 </script>
 <script type="module">
-  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261014-b';
-  import { setupNav, applyAuthToNav, toast } from './js/util.js?v=20261014-b';
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261014-c';
+  import { setupNav, applyAuthToNav, toast } from './js/util.js?v=20261014-c';
   setupNav();
 
   onAuthStateChanged(auth, async (user) => {

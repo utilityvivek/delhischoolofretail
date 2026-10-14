@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Verify a certificate — Delhi School of Retail</title>
 <meta name="description" content="Verify a Delhi School of Retail certificate by its 9-character ID." />
-<link rel="stylesheet" href="assets/style.css?v=20261014-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261014-c" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -50,12 +50,11 @@
   min-width: 200px;
   padding: 18px 22px;
   border: 1.5px solid var(--border);
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--surface);
   font-size: 18px;
   font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  
   color: var(--ink);
   transition: border-color .15s, box-shadow .15s;
 }
@@ -64,7 +63,7 @@
   border-color: var(--ink);
   box-shadow: 0 0 0 4px rgba(197, 248, 42, 0.35);
 }
-.verify-input::placeholder { color: var(--muted-soft); letter-spacing: 0.08em; }
+.verify-input::placeholder { color: var(--muted-soft); }
 .verify-card .btn {
   padding: 18px 28px;
 }
@@ -131,8 +130,7 @@
 .result-grid .label {
   font-family: var(--font-mono);
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  
   color: var(--muted);
   margin-bottom: 4px;
 }
@@ -145,7 +143,7 @@
 }
 .result-grid .value.mono {
   font-family: var(--font-mono);
-  letter-spacing: 0.06em;
+  
   font-weight: 700;
 }
 
@@ -154,7 +152,7 @@
   font-size: 13px;
   color: var(--muted);
   font-family: var(--font-mono);
-  letter-spacing: 0.04em;
+  
 }
 </style>
 </head>
@@ -183,8 +181,8 @@
 
   <main class="verify-wrap">
     <span class="eyebrow">Certificate verification</span>
-    <h1>Verify a <span class="hl">certificate</span>.</h1>
-    <p class="lede">Paste a 9-character Delhi School of Retail certificate ID below to confirm it's authentic. IDs look like <code style="background: var(--bg); padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono);">XXX-XXX-XXX</code>.</p>
+    <h1>Verify a certificate</h1>
+    <p class="lede">Paste a 9-character Delhi School of Retail certificate ID below to confirm it's authentic. IDs look like <code style="background: var(--sunken); padding: 2px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.9em;">XXX-XXX-XXX</code>.</p>
 
     <div class="verify-card">
       <form id="verify-form" autocomplete="off">
@@ -220,8 +218,8 @@
       <a href="verify.html">Verify</a>
     </div>
     <div class="site-footer-row">
-      <span>© DELHISCHOOLOFRETAIL.COM — 2026</span>
-      <span>MADE IN INDIA · FOR INDIA</span>
+      <span>© 2026 Delhi School of Retail</span>
+      <span>Made in India, for India's stores</span>
     </div>
   </footer>
 </div>
@@ -231,7 +229,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261014-b';
+  import { applyAuthToNav } from './js/util.js?v=20261014-c';
   applyAuthToNav(null, { currentPage: 'verify' });
 </script>
 <script type="module">
@@ -239,8 +237,8 @@
     auth, db,
     onAuthStateChanged, signOut,
     doc, getDoc
-  } from './js/firebase.js?v=20261014-b';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261014-b';
+  } from './js/firebase.js?v=20261014-c';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261014-c';
 
   setupNav();
 
