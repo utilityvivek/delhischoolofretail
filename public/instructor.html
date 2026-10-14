@@ -556,7 +556,7 @@ function renderList() {
      instructorName  — personal name
      companyName     — company/org name
      displayChoice   — 'name' | 'company'  (which to use as instructor name on courses)
-     companyLogoUrl  — URL to a logo image (DirectAdmin or any HTTPS host)
+     companyLogoUrl  — URL to a logo image (any HTTPS host)
      bio             — short text (max 280 chars)
    ============================================================ */
 function profileIsComplete() {
@@ -844,7 +844,7 @@ function renderEditor() {
           <div class="field">
             <label>Hero image URL <span class="hint" style="font-weight: 400; color: var(--muted)">(optional)</span></label>
             <input class="input" id="ed-hero" value="${escapeHtml(c.heroImageUrl || '')}" placeholder="https://delhischoolofretail.com/course-images/your-image.jpg" />
-            <span class="hint">Direct image URL from DirectAdmin. Used as the dark course header background. Recommended: 1600×600px JPG or PNG.</span>
+            <span class="hint">Direct image URL (e.g. https://delhischoolofretail.com/course-images/...). Used as the dark course header background. Recommended: 1600×600px JPG or PNG.</span>
           </div>
           <button class="btn btn-dark" id="save-meta-btn">Save details</button>
         </div>
@@ -1074,7 +1074,7 @@ function renderLessonForm(type) {
     ? 'https://delhischoolofretail.com/pdfs/your-document.pdf'
     : 'https://player.mediadelivery.net/play/645818/fb6602b6-e488-...';
   const hint = type === 'pdf'
-    ? 'Direct URL to the PDF file (DirectAdmin hosting).'
+    ? 'Direct URL to the PDF file (e.g. https://delhischoolofretail.com/pdfs/...).'
     : 'Bunny.net video link — paste the share URL or iframe embed URL, both work.';
   return `
     <div class="field">

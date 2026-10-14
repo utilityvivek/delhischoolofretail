@@ -2,12 +2,11 @@
 
 Free learning marketplace for India's retail workforce.
 
-Static site (HTML + CSS + vanilla JS modules). Hosted on **DirectAdmin shared hosting**.
+Static site (HTML + CSS + vanilla JS modules). Hosted on **Cloudflare Pages**, auto-deployed from GitHub.
 **Firebase** handles auth + database (called from the browser via SDK CDN — no backend code).
 
 - **Videos:** Bunny.net Stream
-- **PDFs:** DirectAdmin (same server as the site)
-- **Course hero images:** DirectAdmin (same server as the site)
+- **PDFs / course hero images:** committed to this repo under `public/pdfs/` and `public/course-images/`
 
 ---
 
@@ -15,56 +14,51 @@ Static site (HTML + CSS + vanilla JS modules). Hosted on **DirectAdmin shared ho
 
 ```
 delhischoolofretail/
-├── index.html              # landing
-├── login.html              # learner signin/signup
-├── instructor-login.html   # instructor-only signin
-├── courses.html            # browse + search + filter courses
-├── course.html             # course detail + lesson player
-├── dashboard.html          # learner dashboard
-├── instructor.html         # instructor portal
-├── assets/
-│   └── style.css
-├── js/
-│   ├── firebase.js
-│   └── util.js
-├── .htaccess               # Apache config (HTTPS, caching, security)
-├── firestore.rules         # security rules — deploy via Firebase CLI
+├── public/                     # ← everything here is the live website
+│   ├── index.html              # landing
+│   ├── login.html              # learner signin/signup
+│   ├── instructor-login.html   # instructor-only signin
+│   ├── courses.html            # browse + search + filter courses
+│   ├── course.html             # course detail + lesson player
+│   ├── dashboard.html          # learner dashboard
+│   ├── instructor.html         # instructor portal
+│   ├── verify.html, about.html, contact.html, privacy.html, terms.html, refund.html
+│   ├── assets/style.css
+│   ├── js/firebase.js, js/util.js
+│   └── _headers                # Cloudflare Pages security + cache headers
+├── firestore.rules             # security rules — deploy via Firebase CLI
 └── README.md
 ```
+
+Only `public/` is published, so `README.md`, `firestore.rules` and the original zip are never visible on the site.
 
 ---
 
 ## Deploying
 
-### Static files → DirectAdmin
+### Static files → Cloudflare Pages (automatic)
 
-**Before uploading, run the cache-bust script** so browsers fetch fresh CSS/JS:
+Every push to `main` goes live on https://delhischoolofretail.com within about a minute. Pushes to any other branch get their own preview URL (`<branch>.<project>.pages.dev`) so you can check before merging.
 
-```bash
-cd delhischoolofretail
-./bump-version.sh
-```
+**One-time setup:**
 
-This appends a fresh `?v=YYYYMMDD-HHMMSS` to every `style.css`, `firebase.js`, and `util.js` reference across all HTML files. Skip this step and your users will keep seeing stale code from their browser cache for up to 7 days (per the `.htaccess` rules).
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Pick the GitHub repo `utilityvivek/delhischoolofretail`.
+3. Build settings:
+   - **Production branch:** `main`
+   - **Framework preset:** None
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `public`
+4. **Save and Deploy.** You get a `*.pages.dev` URL straight away.
+5. Project → **Custom domains** → add `delhischoolofretail.com` and `www.delhischoolofretail.com`. If the domain's DNS is already on Cloudflare the records are created for you; otherwise move the domain's nameservers to Cloudflare first.
+6. Redirect `www` to the bare domain: domain → **Rules** → **Redirect Rules** → template *"Redirect from WWW to root"* (301, preserve query string).
+7. Domain → **SSL/TLS** → **Edge Certificates** → turn on **Always Use HTTPS**.
 
-Then upload everything in this folder to `public_html/` via DirectAdmin's File Manager or FTP.
-
-```
-public_html/
-├── index.html
-├── courses.html
-├── ... (all .html files)
-├── assets/style.css
-├── js/firebase.js
-├── js/util.js
-└── .htaccess
-```
-
-The `.htaccess` file forces HTTPS, sets cache headers, and adds basic security headers. Make sure DirectAdmin's File Manager shows hidden files so you can see and upload it.
+No cache-busting step is needed: `public/_headers` makes browsers revalidate HTML/CSS/JS on every visit, so a new deploy shows up on the next page load.
 
 ### Firestore rules → Firebase
 
-The static site won't work without the Firestore rules being deployed. Even if you've never deployed via CLI before, do this once:
+Cloudflare doesn't deploy these — the static site won't work until they're deployed to Firebase. Do this once (and again whenever `firestore.rules` changes):
 
 ```bash
 npm install -g firebase-tools
@@ -77,13 +71,11 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ---
 
-## Domain setup (delhischoolofretail.com)
+## Domain checklist (delhischoolofretail.com)
 
-1. **DNS** — point `delhischoolofretail.com` and `www.delhischoolofretail.com` (A record / CNAME) to your DirectAdmin server.
-2. **DirectAdmin** — add the domain, enable **Let's Encrypt SSL** for both `delhischoolofretail.com` and `www.delhischoolofretail.com`. The `.htaccess` forces HTTPS and redirects `www` to the bare domain, so SSL must work first.
-3. **Upload** — everything in this repo (except `README.md`, `firestore.rules`, `bump-version.sh`, `retailschool.zip`) goes into `public_html/`.
-4. **Firebase Auth** — add both domains under Authorized domains (see below), otherwise Google sign-in fails with `auth/unauthorized-domain`.
-5. **Mailboxes** — the site links to `hello@`, `partners@`, `teach@`, `press@`, `privacy@`, `security@delhischoolofretail.com`. Create them (or forwarders) in DirectAdmin → E-mail Accounts / Forwarders.
+1. **Cloudflare Pages custom domains** — both `delhischoolofretail.com` and `www.delhischoolofretail.com` (see above).
+2. **Firebase Auth** — add `delhischoolofretail.com`, `www.delhischoolofretail.com` and your `*.pages.dev` domain under Authorized domains (see below), otherwise Google sign-in fails with `auth/unauthorized-domain`.
+3. **Mailboxes** — the site links to `hello@`, `partners@`, `teach@`, `press@`, `privacy@`, `security@delhischoolofretail.com`. Cloudflare **Email Routing** (free) can forward all of them to your Gmail.
 
 ---
 
@@ -94,7 +86,7 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 3. **Authentication** → Settings → **Authorized domains** → add:
    - `delhischoolofretail.com`
    - `www.delhischoolofretail.com`
-   - any other domain you serve from
+   - your `<project>.pages.dev` domain (and any other domain you serve from)
    - Without this, sign-in fails with `auth/unauthorized-domain`. Localhost is included by default.
 4. **Firestore Database** → create database in production mode → region `asia-south1`.
 5. Deploy rules (see above).
@@ -132,16 +124,16 @@ Paste **either** format — the player auto-converts:
 - **Share/play URL:** `https://player.mediadelivery.net/play/<library>/<video>`
 - **Iframe embed URL:** `https://iframe.mediadelivery.net/embed/<library>/<video>`
 
-### PDF lessons → DirectAdmin
+### PDF lessons → this repo
 
-Direct URL to the PDF:
+Put the file in `public/pdfs/`, push, and use its URL (Cloudflare Pages limit: 25 MB per file):
 ```
 https://delhischoolofretail.com/pdfs/your-document.pdf
 ```
 
-### Course hero image → DirectAdmin
+### Course hero image → this repo
 
-Optional. Direct URL to a JPG/PNG, recommended 1600×600px:
+Optional. Put it in `public/course-images/`, push, and use its URL to a JPG/PNG, recommended 1600×600px:
 ```
 https://delhischoolofretail.com/course-images/your-image.jpg
 ```
@@ -164,7 +156,7 @@ users/{uid} {
 
 courses/{courseId} {
   title, description, category, emoji,
-  heroImageUrl,                  // optional, DirectAdmin URL
+  heroImageUrl,                  // optional, e.g. /course-images/... URL
   instructorId, instructorName,
   lessons: [
     { id, type: 'video'|'pdf'|'quiz', title,
@@ -189,7 +181,7 @@ enrollments/{uid}_{courseId} {
 ## Local development
 
 ```bash
-cd delhischoolofretail
+cd delhischoolofretail/public
 python3 -m http.server 8000
 ```
 
