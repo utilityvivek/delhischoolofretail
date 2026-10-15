@@ -791,9 +791,32 @@ body.has-tabbar .site-footer.is-slim { padding-bottom: calc(96px + env(safe-area
 .uploader { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 4px; }
 .uploader-btn { cursor: pointer; }
 .uploader-btn:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
-.uploader-or { font-size: 13px; color: var(--muted); }
-.uploader.is-busy .uploader-or { display: none; }
-.uploader.is-busy .uploader-btn { opacity: .6; pointer-events: none; }
+.uploader.is-busy .uploader-btn, .uploader.is-busy .uploader-delete { opacity: .6; pointer-events: none; }
+.uploader-file {
+  flex-basis: 100%;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 10px 10px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.uploader-thumb, .uploader-icon {
+  width: 56px; height: 42px; flex-shrink: 0;
+  border-radius: 8px; object-fit: cover;
+  background: var(--ink); color: var(--accent);
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 700;
+}
+.uploader-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.uploader-meta strong { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uploader-meta a { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.uploader-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.uploader-delete:hover { color: var(--danger); border-color: var(--danger); }
+@media (max-width: 480px) {
+  .uploader-file { flex-wrap: wrap; }
+  .uploader-actions { flex-basis: 100%; }
+  .uploader-actions > * { flex: 1; justify-content: center; }
+}
 .uploader-progress { flex-basis: 100%; height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
 .uploader-progress span { display: block; height: 100%; width: 0; background: var(--ink); transition: width .2s; }
 .uploader-status { flex-basis: 100%; font-size: 13px; color: var(--ink-soft); }

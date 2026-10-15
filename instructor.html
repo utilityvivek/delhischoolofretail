@@ -6,7 +6,7 @@
 <title>Instructor — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-d" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-e" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -419,7 +419,7 @@ import {
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261014-c';
 import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20261015-b';
-import { mountUploaders } from './js/upload.js?v=20261014-c';
+import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly } from './js/upload.js?v=20261015-e';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;
 // mount them whenever the editor re-renders.
@@ -624,10 +624,10 @@ function renderProfileForm() {
       </div>
 
       <div class="field">
-        <label>Company logo URL <span class="hint">(optional)</span></label>
-        <input class="input" id="pf-logo" value="${escapeHtml(u.companyLogoUrl || '')}" placeholder="https://…/your-logo.png" maxlength="500" />
+        <label>Company logo <span class="hint">(optional)</span></label>
+        <input type="hidden" id="pf-logo" value="${escapeHtml(u.companyLogoUrl || '')}" />
         <div data-upload="image" data-target="pf-logo"></div>
-        <span class="hint">Paste a direct URL to an image (PNG/JPG/SVG). Leave blank if you don't have one.</span>
+        <span class="hint">PNG, JPG or WebP, up to 10 MB. Leave it out if you don't have one.</span>
       </div>
 
       <div class="field">
@@ -714,6 +714,7 @@ async function saveInstructorProfile() {
     };
     await updateDoc(doc(db, 'users', user.uid), update);
     Object.assign(userDoc, update);
+    commitMediaChanges(document.getElementById('pf-logo').parentElement);
     toast('Profile saved', 'success');
     btn.disabled = false; btn.textContent = 'Save profile';
   } catch (err) {
@@ -777,9 +778,13 @@ async function createCourse() {
 }
 
 async function deleteCourse(id) {
-  if (!confirm('Delete this course? This cannot be undone.')) return;
+  if (!confirm('Delete this course? Its videos, PDFs and image are deleted too. This cannot be undone.')) return;
   try {
+    const snap = await getDoc(doc(db, 'courses', id));
+    const course = snap.exists() ? snap.data() : {};
     await deleteDoc(doc(db, 'courses', id));
+    (course.lessons || []).forEach(l => l.bunnyUrl && deleteMediaQuietly(l.bunnyUrl, l.videoKey));
+    if (course.heroImageUrl) deleteMediaQuietly(course.heroImageUrl);
     toast('Course deleted', 'success');
     await loadCourses();
   } catch (err) {
@@ -841,8 +846,8 @@ function renderEditor() {
             <input class="input" id="ed-emoji" value="${escapeHtml(c.emoji || '')}" maxlength="4" />
           </div>
           <div class="field">
-            <label for="ed-hero">Course image <span class="hint" style="font-weight: 400; color: var(--muted)">(optional)</span></label>
-            <input class="input" id="ed-hero" value="${escapeHtml(c.heroImageUrl || '')}" placeholder="https://…/course-images/your-image.jpg" />
+            <label>Course image <span class="hint" style="font-weight: 400; color: var(--muted)">(optional)</span></label>
+            <input type="hidden" id="ed-hero" value="${escapeHtml(c.heroImageUrl || '')}" />
             <div data-upload="image" data-target="ed-hero"></div>
             <span class="hint">Shown on the course page and course cards. Best at 1600×900, JPG, PNG or WebP, up to 10 MB.</span>
           </div>
@@ -884,6 +889,7 @@ function renderEditor() {
     b.addEventListener('click', () => {
       document.querySelectorAll('#ltype-tabs button').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
+      discardMediaChanges('lesson-form');
       document.getElementById('lesson-form').innerHTML = renderLessonForm(b.dataset.type);
       wireLessonForm();
     });
@@ -920,6 +926,7 @@ function editLesson(idx) {
   });
 
   // Re-render the form for that type
+  discardMediaChanges('lesson-form');
   document.getElementById('lesson-form').innerHTML = renderLessonForm(type);
   wireLessonForm();
 
@@ -949,6 +956,7 @@ function editLesson(idx) {
     }
   } else {
     document.getElementById('lf-url').value = lesson.bunnyUrl || '';
+    document.getElementById('lf-url').dataset.key = lesson.videoKey || '';
     document.getElementById('lf-duration').value = lesson.duration || '';
   }
 
@@ -980,6 +988,7 @@ function editLesson(idx) {
 
 function cancelEditLesson() {
   editingLessonIdx = null;
+  discardMediaChanges('lesson-form');
   // Re-render the lesson form with default add behavior
   const activeType = document.querySelector('#ltype-tabs button.active').dataset.type;
   document.getElementById('lesson-form').innerHTML = renderLessonForm(activeType);
@@ -1008,10 +1017,12 @@ async function saveEditedLesson() {
     delete updated.bunnyUrl;
     delete updated.duration;
   } else {
-    const url = document.getElementById('lf-url').value.trim();
-    if (!url) { toast('URL is required', 'error'); return; }
-    if (!/^https?:\/\//i.test(url)) { toast('URL must start with http(s)://', 'error'); return; }
+    const urlEl = document.getElementById('lf-url');
+    const url = urlEl.value.trim();
+    if (!url) { toast(`Upload a ${activeType === 'pdf' ? 'PDF' : 'video'} first`, 'error'); return; }
     updated.bunnyUrl = url;
+    if (urlEl.dataset.key) updated.videoKey = urlEl.dataset.key;
+    else delete updated.videoKey;
     const dur = document.getElementById('lf-duration').value;
     if (dur) updated.duration = Number(dur);
     else delete updated.duration;
@@ -1021,7 +1032,7 @@ async function saveEditedLesson() {
   const newLessons = [...editingCourse.lessons];
   newLessons[editingLessonIdx] = updated;
   editingLessonIdx = null;
-  await persistLessons(newLessons, 'Lesson updated');
+  await persistLessons(newLessons, 'Lesson updated', { commitMedia: true });
 }
 
 function renderLessonRow(l, i) {
@@ -1070,20 +1081,17 @@ function renderLessonForm(type) {
       </div>
     `;
   }
-  const placeholder = type === 'pdf'
-    ? 'Upload below, or paste a link to a PDF'
-    : 'Upload below, or paste a Bunny video link';
   const hint = type === 'pdf'
-    ? 'PDFs up to 50 MB. A direct link to a PDF also works.'
-    : 'Videos upload straight to Bunny Stream (up to 4 GB). A Bunny link also works.';
+    ? 'PDF files up to 50 MB.'
+    : 'MP4 or MOV, up to 4 GB. The length fills in automatically.';
   return `
     <div class="field">
       <label>Lesson title</label>
       <input class="input" id="lf-title" placeholder="Welcome & introduction" />
     </div>
     <div class="field">
-      <label for="lf-url">${type === 'pdf' ? 'PDF' : 'Video'}</label>
-      <input class="input" id="lf-url" placeholder="${placeholder}" />
+      <label>${type === 'pdf' ? 'PDF' : 'Video'}</label>
+      <input type="hidden" id="lf-url" />
       <div data-upload="${type === 'pdf' ? 'pdf' : 'video'}" data-target="lf-url" data-title-from="lf-title" data-duration-target="lf-duration"></div>
       <span class="hint">${hint}</span>
     </div>
@@ -1201,6 +1209,7 @@ async function saveMeta() {
     if (!update.title) { toast('Title required', 'error'); btn.disabled = false; btn.textContent = 'Save details'; return; }
     await updateDoc(doc(db, 'courses', editingCourseId), update);
     Object.assign(editingCourse, update);
+    commitMediaChanges(document.getElementById('ed-hero').parentElement);
     toast('Saved', 'success');
     document.querySelector('.editor-bar h2').textContent = update.title;
   } catch (err) {
@@ -1232,22 +1241,26 @@ async function addLesson() {
     }
     lesson.quiz = { questions };
   } else {
-    const url = document.getElementById('lf-url').value.trim();
-    if (!url) { toast('Bunny.net URL is required', 'error'); return; }
-    if (!/^https?:\/\//i.test(url)) { toast('URL must start with http(s)://', 'error'); return; }
+    const urlEl = document.getElementById('lf-url');
+    const url = urlEl.value.trim();
+    if (!url) { toast(`Upload a ${activeType === 'pdf' ? 'PDF' : 'video'} first`, 'error'); return; }
     lesson.bunnyUrl = url;
+    if (urlEl.dataset.key) lesson.videoKey = urlEl.dataset.key;
     const dur = document.getElementById('lf-duration').value;
     if (dur) lesson.duration = Number(dur);
   }
 
   const newLessons = [...(editingCourse.lessons || []), lesson];
-  await persistLessons(newLessons, 'Lesson added');
+  await persistLessons(newLessons, 'Lesson added', { commitMedia: true });
 }
 
 async function deleteLesson(idx) {
-  if (!confirm('Delete this lesson?')) return;
+  const lesson = editingCourse.lessons[idx];
+  if (!confirm('Delete this lesson? Its uploaded video or PDF is deleted too.')) return;
   const newLessons = editingCourse.lessons.filter((_, i) => i !== idx);
-  await persistLessons(newLessons, 'Lesson deleted');
+  if (await persistLessons(newLessons, 'Lesson deleted') && lesson?.bunnyUrl) {
+    deleteMediaQuietly(lesson.bunnyUrl, lesson.videoKey);
+  }
 }
 
 async function moveLesson(idx, dir) {
@@ -1258,14 +1271,19 @@ async function moveLesson(idx, dir) {
   await persistLessons(arr, '');
 }
 
-async function persistLessons(newLessons, msg) {
+async function persistLessons(newLessons, msg, { commitMedia = false } = {}) {
   try {
     await updateDoc(doc(db, 'courses', editingCourseId), { lessons: newLessons });
     editingCourse.lessons = newLessons;
+    // The lesson form is redrawn below: finalise its media changes, or drop them
+    if (commitMedia) commitMediaChanges('lesson-form');
+    else discardMediaChanges('lesson-form');
     if (msg) toast(msg, 'success');
     render();
+    return true;
   } catch (err) {
     toast(err.message, 'error');
+    return false;
   }
 }
 </script>

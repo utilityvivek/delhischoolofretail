@@ -84,6 +84,7 @@ Instructors can upload videos, PDFs and course images straight from the course e
 
 - **Videos** go from the browser directly to **Bunny Stream** (TUS upload, up to 4 GB). The server only hands out a 6-hour signed upload ticket.
 - **PDFs and images** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (PDF up to 50 MB, image up to 10 MB).
+- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Bunny, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
 - Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
 - Server code lives in `functions/` (Cloudflare Pages Functions). Bunny keys are **never** in the website code.
 

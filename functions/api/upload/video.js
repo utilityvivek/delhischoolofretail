@@ -2,11 +2,11 @@
 // Creates an empty video in Bunny Stream and returns a short-lived signature
 // so the browser can upload the file straight to Bunny over TUS. The Stream
 // API key never leaves the server.
-import { json, handle, requireInstructor, requireEnv, sha256Hex, HttpError } from '../../_lib/auth.js';
+import { json, handle, requireInstructor, requireEnv, sha256Hex, hmacHex, HttpError } from '../../_lib/auth.js';
 
 export const onRequestPost = handle(async ({ request, env }) => {
   requireEnv(env, ['BUNNY_STREAM_LIBRARY_ID', 'BUNNY_STREAM_API_KEY']);
-  await requireInstructor(request, env);
+  const { uid } = await requireInstructor(request, env);
 
   const { title } = await request.json().catch(() => ({}));
   const cleanTitle = String(title || 'Untitled lesson').slice(0, 200);
@@ -29,6 +29,8 @@ export const onRequestPost = handle(async ({ request, env }) => {
     videoId,
     expires,
     signature,
+    // Proof of ownership, stored with the lesson so the uploader can delete it later
+    deleteKey: await hmacHex(env.BUNNY_STREAM_API_KEY, `delete:${uid}:${videoId}`),
     embedUrl: `https://iframe.mediadelivery.net/embed/${libraryId}/${videoId}`
   });
 });

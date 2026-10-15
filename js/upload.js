@@ -43,7 +43,7 @@ function xhr(method, url, { headers = {}, body, onProgress } = {}) {
 
 const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 
-/** Upload a video to Bunny Stream. Returns the embed URL. */
+/** Upload a video to Bunny Stream. Returns { url, key } (key proves ownership for deletes). */
 export async function uploadVideo(file, title, onProgress) {
   const res = await fetch('/api/upload/video', {
     method: 'POST',
@@ -51,7 +51,7 @@ export async function uploadVideo(file, title, onProgress) {
     body: JSON.stringify({ title })
   });
   if (!res.ok) throw await apiError(res);
-  const { libraryId, videoId, expires, signature, embedUrl } = await res.json();
+  const { libraryId, videoId, expires, signature, embedUrl, deleteKey } = await res.json();
 
   const authHeaders = {
     AuthorizationSignature: signature,
@@ -95,7 +95,7 @@ export async function uploadVideo(file, title, onProgress) {
     }
   }
   onProgress?.(1);
-  return embedUrl;
+  return { url: embedUrl, key: deleteKey || '' };
 }
 
 /** Upload an image or PDF to Bunny Storage. Returns its public URL. */
@@ -124,82 +124,196 @@ function videoMinutes(file) {
   });
 }
 
+/** Delete an uploaded video or file from Bunny. Throws on failure. */
+export async function deleteMedia(url, key = '') {
+  if (!url) return;
+  const res = await fetch('/api/upload/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await idToken()}` },
+    body: JSON.stringify({ url, key })
+  });
+  if (!res.ok) throw await apiError(res);
+}
+
+/** Best-effort delete for clean-up paths (lesson or course deleted). */
+export function deleteMediaQuietly(url, key) {
+  return deleteMedia(url, key).catch(err => console.warn('[upload] could not delete', url, err.message));
+}
+
+// Each slot remembers the file that is saved in the database. Saved files the
+// instructor removes or replaces are deleted from Bunny only once the change is
+// saved, so leaving without saving never breaks a lesson.
+const slots = new Set();
+
+function slotsIn(root) {
+  const el = typeof root === 'string' ? document.getElementById(root) : root;
+  return [...slots].filter(s => {
+    if (!s.slot.isConnected) { slots.delete(s); return false; }
+    return el?.contains(s.slot);
+  });
+}
+
+/** Call after a form is saved: deletes the media it replaced and marks its current files as saved. */
+export function commitMediaChanges(root = document) {
+  slotsIn(root).forEach((s) => {
+    s.pending.forEach(({ url, key }) => deleteMediaQuietly(url, key));
+    s.pending = [];
+    s.savedUrl = s.target.value;
+  });
+}
+
+/** Call before throwing a form away unsaved: deletes uploads in it that were never saved. */
+export function discardMediaChanges(root = document) {
+  slotsIn(root).forEach((s) => {
+    if (s.target.value && s.target.value !== s.savedUrl) deleteMediaQuietly(s.target.value, s.target.dataset.key);
+    slots.delete(s);
+  });
+}
+
+const NOUN = { video: 'video', pdf: 'PDF', image: 'image' };
+
+function fileLabel(kind, url) {
+  if (kind === 'video') return 'Video uploaded';
+  const last = decodeURIComponent((url.split('?')[0].split('/').pop() || '')).replace(/^\d{10,}-/, '');
+  return last || (kind === 'pdf' ? 'PDF uploaded' : 'Image uploaded');
+}
+
 /** Render upload controls into every [data-upload] slot inside root. Safe to call repeatedly. */
 export function mountUploaders(root = document) {
   root.querySelectorAll('[data-upload]:not([data-mounted])').forEach((slot) => {
+    const target = document.getElementById(slot.dataset.target);
+    if (!target) return;
     slot.dataset.mounted = '1';
     const kind = slot.dataset.upload;
-    const label = { video: 'Upload video', pdf: 'Upload PDF', image: 'Upload image' }[kind];
+    const state = { slot, target, savedUrl: target.value, pending: [] };
+    slots.add(state);
     slot.classList.add('uploader');
-    slot.innerHTML = `
-      <label class="btn btn-light btn-sm uploader-btn">
-        <input type="file" accept="${ACCEPT[kind]}" hidden />
-        <span>${label}</span>
-      </label>
-      <span class="uploader-or">or paste a link above</span>
-      <div class="uploader-progress" hidden><span></span></div>
-      <span class="uploader-status" role="status"></span>`;
 
-    const input = slot.querySelector('input[type=file]');
-    const btnText = slot.querySelector('.uploader-btn span');
-    const bar = slot.querySelector('.uploader-progress');
-    const fill = bar.querySelector('span');
-    const status = slot.querySelector('.uploader-status');
+    let busy = false;
 
-    input.addEventListener('change', async () => {
+    const setValue = (url, key = '') => {
+      target.value = url;
+      target.dataset.key = key;
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+      draw();
+    };
+
+    // Old file is going away: delete now if it was never saved, otherwise after Save
+    const retire = async (url, key) => {
+      if (!url) return;
+      if (url === state.savedUrl) state.pending.push({ url, key });
+      else await deleteMedia(url, key);
+    };
+
+    function draw(statusText = '') {
+      const url = target.value;
+      const picker = (label, cls) => `
+        <label class="btn ${cls} btn-sm uploader-btn">
+          <input type="file" accept="${ACCEPT[kind]}" hidden />
+          <span>${label}</span>
+        </label>`;
+      const thumb = kind === 'image' && url
+        ? `<img class="uploader-thumb" src="${url.replace(/"/g, '&quot;')}" alt="" />`
+        : `<span class="uploader-icon">${kind === 'video' ? '▶' : kind === 'pdf' ? 'PDF' : ''}</span>`;
+      slot.innerHTML = url
+        ? `<div class="uploader-file">
+             ${thumb}
+             <div class="uploader-meta">
+               <strong></strong>
+               <a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Preview</a>
+             </div>
+             <div class="uploader-actions">
+               ${picker('Replace', 'btn-light')}
+               <button type="button" class="btn btn-light btn-sm uploader-delete">Delete</button>
+             </div>
+           </div>
+           <div class="uploader-progress" hidden><span></span></div>
+           <span class="uploader-status" role="status"></span>`
+        : `${picker(`Upload ${NOUN[kind]}`, 'btn-dark')}
+           <div class="uploader-progress" hidden><span></span></div>
+           <span class="uploader-status" role="status"></span>`;
+      const name = slot.querySelector('.uploader-meta strong');
+      if (name) name.textContent = fileLabel(kind, url);
+      slot.querySelector('.uploader-status').textContent = statusText;
+      slot.querySelector('input[type=file]').addEventListener('change', onPick);
+      slot.querySelector('.uploader-delete')?.addEventListener('click', onDelete);
+    }
+
+    async function onDelete() {
+      if (busy) return;
+      const url = target.value;
+      const key = target.dataset.key || '';
+      const wasSaved = url === state.savedUrl;
+      if (!confirm(`Delete this ${NOUN[kind]}?${wasSaved ? ' It will be removed for good when you save.' : ''}`)) return;
+      busy = true;
+      slot.classList.add('is-busy');
+      try {
+        await retire(url, key);
+        setValue('');
+        draw(wasSaved ? `Removed. Upload a new ${NOUN[kind]} or save to confirm.` : `${NOUN[kind][0].toUpperCase() + NOUN[kind].slice(1)} deleted`);
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        busy = false;
+        slot.classList.remove('is-busy');
+      }
+    }
+
+    async function onPick(e) {
+      const input = e.target;
       const file = input.files?.[0];
       input.value = '';
-      if (!file) return;
+      if (!file || busy) return;
       if (file.size > LIMIT_MB[kind] * 1024 * 1024) {
         toast(`That file is over ${LIMIT_MB[kind] >= 1024 ? LIMIT_MB[kind] / 1024 + ' GB' : LIMIT_MB[kind] + ' MB'}`, 'error');
         return;
       }
-      const target = document.getElementById(slot.dataset.target);
+      const previous = { url: target.value, key: target.dataset.key || '' };
+      const bar = slot.querySelector('.uploader-progress');
+      const fill = bar.querySelector('span');
+      const status = slot.querySelector('.uploader-status');
       const setProgress = (p) => {
         fill.style.width = `${Math.round(p * 100)}%`;
         status.textContent = p < 1 ? `Uploading ${file.name}: ${Math.round(p * 100)}%` : 'Finishing…';
       };
 
+      busy = true;
       slot.classList.add('is-busy');
-      input.disabled = true;
-      btnText.textContent = 'Uploading…';
       bar.hidden = false;
       setProgress(0);
 
       // Warn before leaving mid-upload
-      const guard = (e) => { e.preventDefault(); e.returnValue = ''; };
+      const guard = (ev) => { ev.preventDefault(); ev.returnValue = ''; };
       window.addEventListener('beforeunload', guard);
 
       try {
-        let url;
+        let done;
         if (kind === 'video') {
           const titleEl = document.getElementById(slot.dataset.titleFrom || '');
           const title = titleEl?.value.trim() || file.name.replace(/\.[^.]+$/, '');
-          const [embed, minutes] = await Promise.all([uploadVideo(file, title, setProgress), videoMinutes(file)]);
-          url = embed;
+          const [uploaded, minutes] = await Promise.all([uploadVideo(file, title, setProgress), videoMinutes(file)]);
+          done = uploaded;
           const dur = document.getElementById(slot.dataset.durationTarget || '');
-          if (dur && !dur.value && minutes) dur.value = minutes;
-          status.textContent = 'Uploaded. Bunny is processing the video; it will play in a few minutes.';
+          if (dur && minutes) dur.value = minutes;
         } else {
-          url = await uploadFile(file, kind, setProgress);
-          status.textContent = `Uploaded ${file.name}`;
+          done = { url: await uploadFile(file, kind, setProgress), key: '' };
         }
-        if (target) {
-          target.value = url;
-          target.dispatchEvent(new Event('input', { bubbles: true }));
-        }
+        await retire(previous.url, previous.key).catch(err => console.warn('[upload] old file kept', err.message));
+        busy = false;
+        setValue(done.url, done.key);
+        draw(kind === 'video' ? 'Uploaded. Bunny is processing the video; it will play in a few minutes.' : '');
         toast('Upload complete', 'success');
       } catch (err) {
         console.error('[upload]', err);
-        status.textContent = err.message;
+        busy = false;
+        draw(err.message);
         toast(err.message, 'error');
       } finally {
         window.removeEventListener('beforeunload', guard);
         slot.classList.remove('is-busy');
-        input.disabled = false;
-        btnText.textContent = label;
-        bar.hidden = true;
       }
-    });
+    }
+
+    draw();
   });
 }
