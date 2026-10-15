@@ -2,29 +2,30 @@
   "title": "Ask the Right Questions: Open Questions",
   "course": "Customer service",
   "lessonLabel": "Micro-lesson",
-  "voiceover": null,
+  "voiceover": "voiceover.mp3",
   "voice": {
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "voice_id": "FmBhnvP58BK0vz65OOj7",
     "name": "Viraj - Energetic & Clear Hindi Narrator"
   },
+  "titleHi": "Sahi sawal: open questions se need samjho",
   "lines": [
     {
       "id": "l1",
       "text": "'Kuch chahiye?' Aur jawab aata hai: 'Nahi, bas dekh rahe hain.'",
       "say": "कुछ चाहिए? [short pause] और जवाब आता है: नहीं, बस देख रहे हैं।",
       "tag": "curious",
-      "start": 0.15,
-      "end": 4.89
+      "start": 0,
+      "end": 4.375
     },
     {
       "id": "l2",
       "text": "Galti customer ki nahi, sawal ki hai.",
       "say": "ग़लती कस्टमर की नहीं, सवाल की है।",
       "tag": "serious",
-      "start": 5.24,
-      "end": 8.26
+      "start": 5.044,
+      "end": 7.426
     },
     {
       "id": "l3",
@@ -32,16 +33,16 @@
       "say": "कुछ चाहिए, का जवाब सिर्फ़ हाँ या ना होता है।",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 9.16,
-      "end": 13.16
+      "start": 8.405,
+      "end": 11.664
     },
     {
       "id": "l4",
       "text": "Ise closed question kehte hain.",
       "say": "इसे क्लोज़्ड क्वेश्चन कहते हैं।",
       "tag": "calm",
-      "start": 13.51,
-      "end": 15.58
+      "start": 12.312,
+      "end": 13.909
     },
     {
       "id": "l5",
@@ -49,40 +50,40 @@
       "say": "ओपन क्वेश्चन कस्टमर को बोलने का मौका देता है।",
       "tag": "upbeat",
       "pauseBefore": "long",
-      "start": 16.48,
-      "end": 20.09
+      "start": 14.629,
+      "end": 17.245
     },
     {
       "id": "l6",
       "text": "Kya, kaun sa, kaisa, kis liye: aise shabdon se shuru karo.",
       "say": "क्या, कौन सा, कैसा, किस लिए: ऐसे शब्दों से शुरू करो।",
       "tag": "upbeat",
-      "start": 20.44,
-      "end": 25.54
+      "start": 17.785,
+      "end": 21.903
     },
     {
       "id": "l7",
       "text": "Jaise: aaj kis occasion ke liye dekh rahe hain?",
       "say": "जैसे: आज किस ओकेज़न के लिए देख रहे हैं?",
       "tag": "friendly",
-      "start": 25.89,
-      "end": 29.69
+      "start": 22.385,
+      "end": 24.981
     },
     {
       "id": "l8",
       "text": "Kaisa fit pasand hai aapko?",
       "say": "कैसा फ़िट पसंद है आपको?",
       "tag": "friendly",
-      "start": 30.04,
-      "end": 32.11
+      "start": 25.509,
+      "end": 26.69
     },
     {
       "id": "l9",
       "text": "Ya: kis ke liye le rahe hain?",
       "say": "या: किस के लिए ले रहे हैं?",
       "tag": "friendly",
-      "start": 32.46,
-      "end": 35.48
+      "start": 27.159,
+      "end": 28.784
     },
     {
       "id": "l10",
@@ -90,16 +91,16 @@
       "say": "एक एग्ज़ाम्पल देखते हैं।",
       "tag": "curious",
       "pauseBefore": "long",
-      "start": 36.38,
-      "end": 38.07
+      "start": 29.479,
+      "end": 30.451
     },
     {
       "id": "l11",
       "text": "Aman poochta hai: 'Kuch chahiye?' Customer kehte hain: 'Nahi, thanks.'",
       "say": "अमन पूछता है: कुछ चाहिए? कस्टमर कहते हैं: नहीं, थैंक्स।",
       "tag": "storytelling",
-      "start": 38.42,
-      "end": 42.96
+      "start": 31.052,
+      "end": 35.391
     },
     {
       "id": "l12",
@@ -107,32 +108,32 @@
       "say": "अब वही कस्टमर, नया सवाल:",
       "tag": "excited",
       "pauseBefore": "long",
-      "start": 43.86,
-      "end": 46.29
+      "start": 35.938,
+      "end": 37.819
     },
     {
       "id": "l13",
       "text": "'Aaj kis occasion ke liye dekh rahe hain?'",
       "say": "आज किस ओकेज़न के लिए देख रहे हैं?",
       "tag": "warmly",
-      "start": 46.64,
-      "end": 49.87
+      "start": 38.297,
+      "end": 40.022
     },
     {
       "id": "l14",
       "text": "'Office ke liye, roz pehenne wale formal shoes chahiye.'",
       "say": "ऑफ़िस के लिए, रोज़ पहनने वाले फ़ॉर्मल शूज़ चाहिए।",
       "tag": "happy",
-      "start": 50.22,
-      "end": 54.01
+      "start": 40.455,
+      "end": 43.441
     },
     {
       "id": "l15",
       "text": "Ab Aman ko pata hai, kya dikhana hai.",
       "say": "अब अमन को पता है, क्या दिखाना है।",
       "tag": "happy",
-      "start": 54.36,
-      "end": 57.76
+      "start": 43.886,
+      "end": 46.013
     },
     {
       "id": "l16",
@@ -140,8 +141,8 @@
       "say": "बस ध्यान रखो: दो-तीन सवाल काफ़ी हैं। पूछो, फिर सुनो।",
       "tag": "friendly",
       "pauseBefore": "long",
-      "start": 58.66,
-      "end": 63.02
+      "start": 46.574,
+      "end": 51.849
     },
     {
       "id": "l17",
@@ -149,16 +150,16 @@
       "say": "याद रखो: सवाल खोलो… नीड समझो।",
       "tag": "warmly, slowly",
       "pauseBefore": "long",
-      "start": 63.92,
-      "end": 66.74
+      "start": 52.319,
+      "end": 54.614
     },
     {
       "id": "l18",
       "text": "Phir sahi product dikhao.",
       "say": "फिर सही प्रोडक्ट दिखाओ।",
       "tag": "happy",
-      "start": 67.09,
-      "end": 68.78
+      "start": 55.093,
+      "end": 56.395
     }
   ],
   "scenes": [
@@ -401,5 +402,11 @@
       "highlight": "need samjho"
     }
   ],
-  "titleHi": "Sahi sawal: open questions se need samjho"
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
 }
