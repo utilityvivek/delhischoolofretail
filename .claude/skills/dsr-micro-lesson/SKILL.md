@@ -37,7 +37,9 @@ Copyright "© Delhi School of Retail" (text only, no D mark) sits bottom-centre 
 every frame; it's already in the composition. Header during the lesson body:
 the new logo (`videos/public/brand/logo.png`) + "Delhi School of Retail" + the
 category (`course` in lesson.json) as a small lime tag (`header: "brand"`, the
-default). The old D mark is retired from the header.
+default). The old D mark is retired everywhere. Intro/outro style: **logo reveal
+on ink** (`brand: "reveal"`, the default, chosen by the owner). The lesson label
+is just "Micro-lesson" (no number).
 
 ## Visuals
 

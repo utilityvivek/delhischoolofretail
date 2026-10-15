@@ -47,7 +47,7 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
   if (!data) return null;
   const lesson = data;
   const body0 = bodyStartFrame(fps);
-  const style: BrandStyle = brand ?? lesson.brand ?? 'tag';
+  const style: BrandStyle = brand ?? lesson.brand ?? 'reveal';
   const outroF = Math.round(OUTRO_S * fps);
   const wins = sceneWindows(lesson, fps);
   const cues = sfxCues(lesson, fps, durationInFrames);

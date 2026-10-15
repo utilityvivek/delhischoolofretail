@@ -1,0 +1,41 @@
+{
+  "title": "Sahi sawal: open questions se need samjho",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {"id":"l1","text":"'Kuch chahiye?' Aur jawab aata hai: 'Nahi, bas dekh rahe hain.'","say":"कुछ चाहिए? [short pause] और जवाब आता है: नहीं, बस देख रहे हैं।","tag":"curious","start":0.15,"end":4.89},
+    {"id":"l2","text":"Galti customer ki nahi, sawal ki hai.","say":"ग़लती कस्टमर की नहीं, सवाल की है।","tag":"serious","start":5.24,"end":8.26},
+    {"id":"l3","text":"'Kuch chahiye?' ka jawab sirf haan ya na hota hai.","say":"कुछ चाहिए, का जवाब सिर्फ़ हाँ या ना होता है।","tag":"warmly","pauseBefore":"long","start":9.16,"end":13.16},
+    {"id":"l4","text":"Ise closed question kehte hain.","say":"इसे क्लोज़्ड क्वेश्चन कहते हैं।","tag":"calm","start":13.51,"end":15.58},
+    {"id":"l5","text":"Open question customer ko bolne ka mauka deta hai.","say":"ओपन क्वेश्चन कस्टमर को बोलने का मौका देता है।","tag":"upbeat","pauseBefore":"long","start":16.48,"end":20.09},
+    {"id":"l6","text":"Kya, kaun sa, kaisa, kis liye: aise shabdon se shuru karo.","say":"क्या, कौन सा, कैसा, किस लिए: ऐसे शब्दों से शुरू करो।","tag":"upbeat","start":20.44,"end":25.54},
+    {"id":"l7","text":"Jaise: aaj kis occasion ke liye dekh rahe hain?","say":"जैसे: आज किस ओकेज़न के लिए देख रहे हैं?","tag":"friendly","start":25.89,"end":29.69},
+    {"id":"l8","text":"Kaisa fit pasand hai aapko?","say":"कैसा फ़िट पसंद है आपको?","tag":"friendly","start":30.04,"end":32.11},
+    {"id":"l9","text":"Ya: kis ke liye le rahe hain?","say":"या: किस के लिए ले रहे हैं?","tag":"friendly","start":32.46,"end":35.48},
+    {"id":"l10","text":"Ek example dekhte hain.","say":"एक एग्ज़ाम्पल देखते हैं।","tag":"curious","pauseBefore":"long","start":36.38,"end":38.07},
+    {"id":"l11","text":"Ritu poochti hai: 'Kuch chahiye?' Customer kehti hain: 'Nahi, thanks.'","say":"रितु पूछती है: कुछ चाहिए? कस्टमर कहती हैं: नहीं, थैंक्स।","tag":"storytelling","start":38.42,"end":42.96},
+    {"id":"l12","text":"Ab wahi customer, naya sawal:","say":"अब वही कस्टमर, नया सवाल:","tag":"excited","pauseBefore":"long","start":43.86,"end":46.29},
+    {"id":"l13","text":"'Aaj kis occasion ke liye dekh rahi hain?'","say":"आज किस ओकेज़न के लिए देख रही हैं?","tag":"warmly","start":46.64,"end":49.87},
+    {"id":"l14","text":"'Office ki party hai, kuch smart-casual chahiye.'","say":"ऑफ़िस की पार्टी है, कुछ स्मार्ट-कैज़ुअल चाहिए।","tag":"happy","start":50.22,"end":53.24},
+    {"id":"l15","text":"Ab Ritu ko pata hai, kya dikhana hai.","say":"अब रितु को पता है, क्या दिखाना है।","tag":"happy","start":53.59,"end":57},
+    {"id":"l16","text":"Bas dhyaan rakho: do-teen sawal kaafi hain. Poochho, phir suno.","say":"बस ध्यान रखो: दो-तीन सवाल काफ़ी हैं। पूछो, फिर सुनो।","tag":"friendly","pauseBefore":"long","start":57.9,"end":62.25},
+    {"id":"l17","text":"Yaad rakho: sawal kholo, need samjho.","say":"याद रखो: सवाल खोलो… नीड समझो।","tag":"warmly, slowly","pauseBefore":"long","start":63.15,"end":65.97},
+    {"id":"l18","text":"Phir sahi product dikhao.","say":"फिर सही प्रोडक्ट दिखाओ।","tag":"happy","start":66.32,"end":68.01}
+  ],
+  "scenes": [
+    {"type":"hook","from":"l1","kicker":"Socho zara","text":"Sawal galat, toh jawab 'Nahi'.","highlight":"Sawal galat","visual":{"set":"store","zoom":1,"beats":[{"associate":{"x":980,"look":"right","mouth":"smile"},"customer":{"x":1250,"look":"left"}},{"at":"l1","delay":0.1,"bubble":{"who":"associate","text":"Kuch chahiye?"}},{"at":"l1","delay":1.5,"bubble":{"who":"customer","text":"Nahi, bas dekh rahe hain."},"customer":{"look":"right"}},{"at":"l2","bubble":null}]}},
+    {"type":"compare","from":"l3","bad":{"label":"Closed question","text":"\"Kuch chahiye?\"  Jawab: haan ya na"},"good":{"label":"Open question","text":"\"Aaj kis occasion ke liye dekh rahe hain?\"","at":"l5"}},
+    {"type":"points","from":"l6","title":"Kya, kaun sa, kaisa, kis liye","items":[{"icon":"chat","text":"\"Aaj kis occasion ke liye?\"","at":"l7"},{"icon":"sparkle","text":"\"Kaisa fit pasand hai?\"","at":"l8"},{"icon":"user","text":"\"Kis ke liye le rahe hain?\"","at":"l9"}],"visual":{"set":"store","beats":[{"associate":{"x":980,"look":"right","mouth":"smile"},"customer":{"x":1250,"look":"left","mouth":"smile"}}]}},
+    {"type":"story","from":"l10","visual":{"set":"store","zoom":1,"label":"Pehli baar","beats":[{"associate":{"x":980,"look":"right","mouth":"smile"},"customer":{"x":1250,"look":"left"}},{"at":"l11","delay":0.3,"bubble":{"who":"associate","text":"Kuch chahiye?"}},{"at":"l11","delay":2.2,"bubble":{"who":"customer","text":"Nahi, thanks."},"customer":{"look":"right"}}]}},
+    {"type":"story","from":"l12","visual":{"set":"store","zoom":1,"label":"Doosri baar","beats":[{"associate":{"x":980,"look":"right","mouth":"smile"},"customer":{"x":1250,"look":"left"}},{"at":"l13","bubble":{"who":"associate","text":"Aaj kis occasion ke liye dekh rahi hain?"}},{"at":"l14","bubble":{"who":"customer","text":"Office ki party hai, kuch smart-casual chahiye."},"customer":{"mouth":"smile","arms":"open"}},{"at":"l15","bubble":null,"associate":{"arms":"open"}}]}},
+    {"type":"hook","from":"l16","kicker":"Dhyaan rakho","text":"Do-teen sawal. Phir suno.","highlight":"Phir suno","visual":{"set":"store","beats":[{"associate":{"x":980,"look":"right","mouth":"smile"},"customer":{"x":1250,"look":"left","arms":"open"}}]}},
+    {"type":"recap","from":"l17","head":"Yaad rakho","text":"Sawal kholo, need samjho.","highlight":"need samjho"}
+  ]
+}

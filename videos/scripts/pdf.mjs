@@ -97,7 +97,7 @@ h1 { font-size: 40px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 
 <h1>${esc(spec.title)}</h1>
 <p class="sub">${esc(spec.subtitle)}</p>
 <div class="cols">${columns}</div>
-<div class="rule"><b>${esc(spec.rule).replace(/(signal padho)/i, '<em>$1</em>')}</b><span>${esc(spec.ruleSub)}</span></div>
+<div class="rule"><b>${spec.ruleHighlight ? esc(spec.rule).replace(new RegExp('(' + spec.ruleHighlight.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'), '<em>$1</em>') : esc(spec.rule)}</b><span>${esc(spec.ruleSub)}</span></div>
 ${spec.steps ? `<div class="steps"><h2>${esc(spec.steps.title)}</h2><div class="row">${spec.steps.items.map(([t, d], i) => `<div class="step"><div class="n">${i + 1}</div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div></div>` : ''}
 <div class="foot">
   <div>© Delhi School of Retail · delhischoolofretail.com<br>${esc(spec.lesson ?? lesson.title)}</div>

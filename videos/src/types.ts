@@ -44,7 +44,7 @@ export type Lesson = {
   music?: string; // file inside public/, default music/bed-warm.wav
   musicVolume?: number; // bed level when nobody is speaking (0..1)
   tail?: number; // seconds to hold after the last line before the outro
-  brand?: 'tag' | 'reveal' | 'minimal'; // intro/outro style, default 'tag'
+  brand?: 'tag' | 'reveal' | 'minimal'; // intro/outro style, default 'reveal'
   header?: 'brand' | 'chip' | 'rail' | 'minimal' | 'none'; // default 'brand'
   lines: Line[];
   scenes: Scene[];
