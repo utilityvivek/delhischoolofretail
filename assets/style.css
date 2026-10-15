@@ -580,6 +580,54 @@ body.has-tabbar .site-footer.is-slim { padding-bottom: calc(96px + env(safe-area
 .mobile-legal { padding-top: 16px; font-size: 13px; }
 .mobile-legal a { color: var(--muted); }
 
+/* course card (image first) */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.ccard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 10px;
+  display: flex; flex-direction: column;
+  transition: box-shadow .2s, border-color .2s;
+}
+.ccard:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lift); }
+.ccard-cover {
+  position: relative; display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: var(--ink) center / cover no-repeat;
+}
+.ccard-cover.is-empty { background: var(--ink) url('/assets/logo.svg') center / 64px no-repeat; }
+.ccard-pill, .ccard-free, .ccard-time {
+  position: absolute; z-index: 1;
+  font-size: 12px; font-weight: 650; line-height: 1;
+}
+.ccard-pill {
+  left: 10px; top: 10px; max-width: calc(100% - 90px);
+  background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 7px 11px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ccard-free { right: 10px; top: 10px; background: var(--accent); color: var(--ink); border-radius: 8px; padding: 6px 9px; font-weight: 750; }
+.ccard-time { right: 10px; bottom: 10px; background: rgba(21,23,28,.82); color: var(--surface); border-radius: 999px; padding: 6px 10px; }
+.ccard-body { padding: 14px 8px 6px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.ccard-title { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; }
+.ccard-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ccard-desc {
+  font-size: 14px; line-height: 1.5; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ccard-who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+.ccard-av {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent); color: var(--ink);
+  display: grid; place-items: center; font-size: 11px; font-weight: 700;
+}
+.ccard-prog { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.ccard-prog span { display: block; height: 100%; background: var(--ink); }
+.ccard-actions { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; }
+.ccard-actions .btn { flex: 1; justify-content: center; }
+
 /* tile */
 .tile {
   background: var(--surface);

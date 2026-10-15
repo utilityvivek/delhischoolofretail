@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-e" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-f" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
@@ -202,7 +202,7 @@
       <h2 class="h2">Popular courses</h2>
       <a href="courses.html" class="text-link">See all courses</a>
     </div>
-    <div class="tag-grid" id="popular-grid"></div>
+    <div class="card-grid" id="popular-grid"></div>
   </section>
 
   <!-- ============================== HOW IT WORKS -->
@@ -248,7 +248,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-c';
+  import { applyAuthToNav } from './js/util.js?v=20261015-d';
   applyAuthToNav(null, { currentPage: 'home' });
 </script>
 <script type="module">
@@ -256,7 +256,7 @@
     auth, db, onAuthStateChanged, signOut,
     doc, getDoc, collection, getDocs, query, where, orderBy
   } from './js/firebase.js?v=20261014-c';
-  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, categoriesFrom } from './js/util.js?v=20261015-c';
+  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261015-d';
 
   const me = document.getElementById('me');
   const marketing = document.getElementById('marketing');
@@ -291,7 +291,7 @@
     document.getElementById('shelf-tags').innerHTML = courses.slice(0, 3)
       .map((c, i) => `<div class="hang">${courseTagHtml(c, i, { showDesc: false })}</div>`).join('');
     document.getElementById('popular-grid').innerHTML = courses.slice(0, 4)
-      .map((c, i) => courseTagHtml(c, i)).join('');
+      .map(c => courseCardHtml(c)).join('');
     document.getElementById('popular').hidden = false;
     const cats = categoriesFrom(courses).slice(0, 6);
     if (cats.length) {
@@ -393,7 +393,7 @@
     const nextHtml = next.length ? `
       <section class="me-next">
         <div class="section-head"><h2 class="h2">Next for you</h2><a href="courses.html" class="text-link">Browse all</a></div>
-        <div class="tag-grid">${next.map((c, i) => courseTagHtml(c, i, { showDesc: false })).join('')}</div>
+        <div class="card-grid">${next.map(c => courseCardHtml(c)).join('')}</div>
       </section>` : '';
 
     me.innerHTML = `

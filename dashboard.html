@@ -6,7 +6,7 @@
 <title>Dashboard — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-e" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-f" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -272,7 +272,7 @@
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261015-c';
+  import { setupNav } from './js/util.js?v=20261015-d';
   setupNav();
 </script>
 <script type="module">
@@ -281,7 +281,7 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
 } from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, bumpStreak, todayKey, courseTagHtml } from './js/util.js?v=20261015-c';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, bumpStreak, todayKey, courseTagHtml, courseCardHtml } from './js/util.js?v=20261015-d';
 
 setupNav();
 
@@ -439,8 +439,8 @@ function render() {
         <p class="sub">${isNewUser ? 'Popular starter courses for retail teams.' : "New courses you haven't tried yet."}</p>
       </div>
       <div class="tab-content" style="padding-top:0;">
-        <div class="tag-grid">
-          ${recommended.map((c, i) => courseTagHtml(c, i, { showDesc: false })).join('')}
+        <div class="card-grid">
+          ${recommended.map(c => courseCardHtml(c)).join('')}
         </div>
       </div>
     ` : ''}

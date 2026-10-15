@@ -597,6 +597,55 @@ export function courseMinutes(c) {
   return lessons.reduce((sum, l) => sum + (parseInt(l?.duration, 10) || 0), 0);
 }
 
+/**
+ * Course card (image first): cover with category, FREE and length on it,
+ * then title, two-line description, instructor, and Enroll / Preview.
+ * opts.enrollment: the viewer's enrollment doc, to show progress and Continue.
+ * opts.demo: sample course, buttons lead to sign-up.
+ */
+export function courseCardHtml(c, opts = {}) {
+  const { enrollment = null, demo = false, showDesc = true } = opts;
+  const id = encodeURIComponent(c.id);
+  const preview = demo ? 'login.html?signup=1' : `course.html?id=${id}`;
+  const enrollHref = demo ? 'login.html?signup=1' : `course.html?id=${id}&enroll=1`;
+  const n = Array.isArray(c.lessons) ? c.lessons.length : 0;
+  const mins = courseMinutes(c);
+  const done = enrollment ? new Set(enrollment.completedLessons || []) : null;
+  const pct = enrollment && n
+    ? Math.round(c.lessons.filter(l => done.has(l?.id)).length / n * 100)
+    : 0;
+  const by = c.instructorName ? escapeHtml(c.instructorName) : '';
+  const initial = escapeHtml((c.instructorName || 'D').trim().charAt(0).toUpperCase());
+
+  let actions;
+  if (enrollment?.completed) {
+    actions = `<a href="${preview}" class="btn btn-light">Review course</a>
+      <a href="dashboard.html?tab=completed" class="btn btn-dark">Certificate</a>`;
+  } else if (enrollment) {
+    actions = `<a href="${preview}" class="btn btn-accent ccard-wide">Continue${pct ? ` · ${pct}%` : ''}</a>`;
+  } else {
+    actions = `<a href="${enrollHref}" class="btn btn-dark">Enroll free</a>
+      <a href="${preview}" class="btn btn-light">Preview</a>`;
+  }
+
+  return `
+    <article class="ccard">
+      <a href="${preview}" class="ccard-cover${c.heroImageUrl ? '' : ' is-empty'}" tabindex="-1" aria-hidden="true"
+        ${c.heroImageUrl ? `style="background-image:url('${escapeHtml(c.heroImageUrl)}')"` : ''}>
+        <span class="ccard-pill">${escapeHtml(c.category || 'General')}</span>
+        ${enrollment ? '' : '<span class="ccard-free">FREE</span>'}
+        ${mins ? `<span class="ccard-time">${mins} min</span>` : ''}
+      </a>
+      <div class="ccard-body">
+        <h3 class="ccard-title"><a href="${preview}">${escapeHtml(c.title || 'Untitled course')}</a></h3>
+        ${showDesc && c.description ? `<p class="ccard-desc">${escapeHtml(c.description)}</p>` : ''}
+        <div class="ccard-who">${by ? `<span class="ccard-av" aria-hidden="true">${initial}</span>${by} · ` : ''}${n} lesson${n === 1 ? '' : 's'}</div>
+        ${enrollment && !enrollment.completed ? `<div class="ccard-prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>` : ''}
+        <div class="ccard-actions">${actions}</div>
+      </div>
+    </article>`;
+}
+
 export function courseTagHtml(c, i = 0, opts = {}) {
   const { href = `course.html?id=${encodeURIComponent(c.id)}`, showDesc = true, meta } = opts;
   const n = Array.isArray(c.lessons) ? c.lessons.length : 0;

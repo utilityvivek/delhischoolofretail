@@ -6,7 +6,7 @@
 <title>Course — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-e" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-f" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -918,7 +918,7 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261015-c';
+  import { setupNav } from './js/util.js?v=20261015-d';
   setupNav();
 </script>
 <script type="module">
@@ -927,7 +927,7 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp
 } from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, bumpStreak, confettiBurst, generateCertId, formatCertId } from './js/util.js?v=20261015-c';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, bumpStreak, confettiBurst, generateCertId, formatCertId } from './js/util.js?v=20261015-d';
 
 setupNav();
 
@@ -997,6 +997,12 @@ async function loadCourse() {
     }
 
     render();
+
+    // "Enroll free" on a course card lands here with ?enroll=1
+    if (getQueryParam('enroll') === '1') {
+      history.replaceState(null, '', `course.html?id=${encodeURIComponent(courseId)}`);
+      if (!enrollment) await enroll();
+    }
   } catch (err) {
     console.error(err);
     root.innerHTML = `<div style="padding:60px 36px;"><div class="empty"><h3>Couldn't load</h3><p>${escapeHtml(err.message)}</p></div></div>`;
@@ -1111,7 +1117,7 @@ function renderLandingView() {
     : '';
 
   const enrollBtn = !currentUser
-    ? `<a href="login.html?signup=1" class="btn btn-accent">Sign up to enroll <span class="arrow">→</span></a>`
+    ? `<a href="login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&enroll=1`)}" class="btn btn-accent">Sign up to enroll <span class="arrow">→</span></a>`
     : `<button id="enroll-btn" class="btn btn-accent">Enroll free <span class="arrow">→</span></button>`;
 
   root.innerHTML = `
@@ -1909,8 +1915,12 @@ function certName() {
 }
 
 async function enroll() {
-  if (!currentUser) { window.location.href = 'login.html?signup=1'; return; }
+  if (!currentUser) {
+    window.location.href = `login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&enroll=1`)}`;
+    return;
+  }
   const btn = document.getElementById('enroll-btn');
+  if (!btn || btn.disabled) return;
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner" style="width:16px;height:16px;border-width:2px;"></span>';
   try {

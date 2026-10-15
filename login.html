@@ -6,7 +6,7 @@
 <title>Sign in — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-e" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-f" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -116,7 +116,7 @@
     signInWithPopup, signInWithRedirect, getRedirectResult,
     doc, getDoc, setDoc, serverTimestamp
   } from './js/firebase.js?v=20261014-c';
-  import { toast, signInWithGoogle, ensureUserDoc } from './js/util.js?v=20261015-c';
+  import { toast, signInWithGoogle, ensureUserDoc } from './js/util.js?v=20261015-d';
 
   const deps = {
     auth, db, googleProvider,
@@ -137,7 +137,14 @@
     }
   })();
 
+  // ?next=course.html?id=… brings people back to what they were doing (same-site pages only)
+  const nextPage = (() => {
+    const n = new URLSearchParams(location.search).get('next') || '';
+    return /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(n) ? n : '';
+  })();
+
   async function routeAfterAuth(uid) {
+    if (nextPage) { window.location.href = nextPage; return; }
     try {
       const snap = await getDoc(doc(db, 'users', uid));
       const role = snap.exists() ? snap.data().role : 'learner';

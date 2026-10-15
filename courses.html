@@ -7,7 +7,7 @@
 <meta name="description" content="Browse free retail learning courses. Customer service, operations, billing, merchandising, management." />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-e" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-f" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -96,12 +96,12 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-c';
+  import { applyAuthToNav } from './js/util.js?v=20261015-d';
   applyAuthToNav(null, { currentPage: 'courses' });
 </script>
 <script type="module">
-  import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, doc, getDoc } from './js/firebase.js?v=20261014-c';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, courseTagHtml, categoriesFrom } from './js/util.js?v=20261015-c';
+  import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, where, doc, getDoc } from './js/firebase.js?v=20261014-c';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom } from './js/util.js?v=20261015-d';
 
   setupNav();
 
@@ -119,6 +119,7 @@
   let activeCat = 'all';
   let searchTerm = '';
   let isAuthed = false;
+  let enrollmentsByCourse = new Map();
 
   onAuthStateChanged(auth, async (user) => {
     isAuthed = !!user;
@@ -128,6 +129,14 @@
         const snap = await getDoc(doc(db, 'users', user.uid));
         if (snap.exists() && snap.data().role) role = snap.data().role;
       } catch {}
+    }
+    // Show progress and Continue on courses this learner already started
+    if (user) {
+      try {
+        const eSnap = await getDocs(query(collection(db, 'enrollments'), where('userId', '==', user.uid)));
+        enrollmentsByCourse = new Map(eSnap.docs.map(d => [d.data().courseId, d.data()]));
+        if (allCourses.length) render();
+      } catch (err) { console.warn('[enrollments]', err.code); }
     }
     applyAuthToNav(user, {
       role,
@@ -179,10 +188,10 @@
 
     grid.innerHTML = `<div class="grid-wrap">
       <p class="result-count">${courses.length} course${courses.length === 1 ? '' : 's'}</p>
-      <div class="tag-grid">${courses.map((c, i) => {
-        const isDemo = String(c.id).startsWith('demo-');
-        return courseTagHtml(c, i, isDemo ? { href: 'login.html?signup=1' } : {});
-      }).join('')}</div>
+      <div class="card-grid">${courses.map(c => courseCardHtml(c, {
+        demo: String(c.id).startsWith('demo-'),
+        enrollment: enrollmentsByCourse.get(c.id) || null
+      })).join('')}</div>
     </div>`;
   }
 
