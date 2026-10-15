@@ -1094,7 +1094,8 @@
           "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "ABV: ek bill ki average value"
+          "titleHi": "ABV: ek bill ki average value",
+          "lessonSlug": "abv"
         },
         {
           "n": 5,

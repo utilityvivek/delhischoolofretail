@@ -1,0 +1,168 @@
+{
+  "title": "ABV: Average Bill Value",
+  "subtitle": "ABV ki paribhasha, formula, aur add-on, upgrade aur offers ke zariye ise zimmedari se badhane ke tareeke.",
+  "learn": [
+    "ABV (ya ATV) ki paribhasha aur formula",
+    "ABV aur conversion rate ka sambandh",
+    "Add-on, upgrade aur offers se ABV badhana, bina dabaav ke"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Bills barabar, sales alag",
+    "story": "Ek store mein do dinon mein 50-50 bills bane. Pehle din sales ₹50,000 rahi, doosre din ₹75,000. Customers utne hi the, par har bill ki value alag thi.",
+    "paras": [
+      "Conversion rate batata hai ki kitne customers ne khareedari ki. ABV batata hai ki har customer ne ausatan kitne rupaye ki khareedari ki.",
+      "Dono milkar sales tay karte hain. Isliye ek achha associate sirf bill banane par nahi, customer ki poori zaroorat poori karne par dhyaan deta hai."
+    ],
+    "quote": "Conversion se bill banta hai, ABV se bill ki value badhti hai."
+  },
+  "why": [
+    {
+      "icon": "rupee",
+      "t": "Sales par seedha asar",
+      "d": "Bills utne hi rahein, tab bhi ABV badhne se sales badhti hai."
+    },
+    {
+      "icon": "heart",
+      "t": "Poori zaroorat poori",
+      "d": "Sahi add-on se customer ko alag se dobara aana nahi padta."
+    },
+    {
+      "icon": "star",
+      "t": "Selling skill ka maap",
+      "d": "ABV dikhata hai ki associate product aur customer ki zaroorat ko kitna samajhta hai."
+    }
+  ],
+  "terms": [
+    [
+      "ABV / ATV",
+      "Average Bill Value ya Average Transaction Value: kul sales ÷ bills."
+    ],
+    [
+      "Add-on",
+      "Mukhya product ke saath kaam aane wala doosra product. Jaise shoes ke saath socks."
+    ],
+    [
+      "Upgrade",
+      "Customer ki zaroorat ke hisaab se behtar quality ya feature wala vikalp."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Formula aur gananaa",
+      "what": "ABV = kul sales ÷ bills ki sankhya. Ise din, hafte ya mahine ke liye nikaala ja sakta hai, aur category-war bhi.",
+      "say": [
+        "₹50,000 sales, 50 bills = ₹1,000 ABV.",
+        "₹1,60,000 sales, 200 bills = ₹800 ABV."
+      ],
+      "tip": "Kuch stores ABV mein taxes ya returns ko alag tareeke se ginte hain. Apne store ki report ka niyam samjhiye."
+    },
+    {
+      "t": "Add-on aur upgrade",
+      "what": "Mukhya product ke baad aisi cheez suggest kijiye jo usi kaam mein madad kare. Agar customer ki zaroorat ke liye behtar vikalp hai, toh uska fayda spasht bataiye.",
+      "say": [
+        "\"In shoes ke saath cushioned socks bhi dekh lijiye.\"",
+        "\"Aap roz istemaal karenge, toh yeh model zyada tikau rahega.\""
+      ],
+      "tip": "Ek baar mein ek hi suggestion, aur sirf wahi jo customer ki batayi zaroorat se juda ho."
+    },
+    {
+      "t": "Offers aur combos",
+      "what": "Store mein chal rahe offers aur combos ki sahi jaankari dijiye, taaki customer apne liye behtar faisla le sake.",
+      "say": [
+        "\"Is par 'buy 2' offer chal raha hai, kya aap dekhna chahenge?\"",
+        "\"Yeh combo aapki list ki do cheezein ek saath cover karta hai.\""
+      ],
+      "tip": "Sirf wahi offer bataiye jo store mein sach mein lagu hai. Shart (terms) bhi saaf bataiye."
+    }
+  ],
+  "example": {
+    "setting": "Supermarket. Roz 200 bills, ABV ₹800, yaani roz ₹1,60,000 ki sales.",
+    "bad": [
+      [
+        "Billing se pehle",
+        "Customer ki list ke baahar koi suggestion nahi."
+      ],
+      [
+        "Nateeja",
+        "ABV ₹800: 200 bills × ₹800 = ₹1,60,000."
+      ]
+    ],
+    "badNote": "Customer ki kai zarooratein store mein poori ho sakti thin, par bataayi nahi gayin.",
+    "good": [
+      [
+        "Floor",
+        "Zaroorat par aadharit add-on aur sahi offers ki jaankari."
+      ],
+      [
+        "Nateeja",
+        "ABV ₹900: 200 bills × ₹900 = ₹1,80,000."
+      ],
+      [
+        "Farak",
+        "Roz ₹20,000 zyada, bills wahi."
+      ]
+    ],
+    "goodNote": "Sirf ₹100 ABV badhne se sales mein seedhi badhotri hui."
+  },
+  "lines": [
+    "Aaj ka ABV ab tak kitna hai?",
+    "Kis category ka ABV sabse zyada hai?",
+    "Is product ke saath sabse upyogi add-on kaun sa hai?",
+    "Kaun se offers aaj lagu hain, aur unki shartein kya hain?",
+    "Kya hum customer ki poori list samajh rahe hain?",
+    "Upgrade suggest karne se pehle zaroorat kaise poochhein?",
+    "Is hafte ka ABV pichhle hafte se kaisa hai?",
+    "ABV badhane ke liye kaun sa ek kadam aaj uthayenge?"
+  ],
+  "dont": [
+    "Bina zaroorat ke mehenga product thopna",
+    "Ek saath kai add-on suggest karna",
+    "Galat ya khatam ho chuka offer batana",
+    "'Na' sunne ke baad baar-baar zor dena"
+  ],
+  "careful": [
+    "Suggestion sirf zaroorat par aadharit",
+    "Offer ki shartein saaf bataiye",
+    "Store ki report hi aadhikarik source"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek customer bane jo running shoes le raha hai. Doosra ek add-on aur ek upgrade suggest kare, dono ka fayda bataate hue, bina dabaav ke.",
+    "check": [
+      "Main ABV ka formula jaanta/jaanti hoon",
+      "Main add-on aur upgrade mein farak jaanta/jaanti hoon",
+      "Mujhe aaj ke offers aur unki shartein pata hain",
+      "Main ek baar mein ek hi suggestion deta/deti hoon",
+      "Main 'na' ka samman karta/karti hoon"
+    ],
+    "write": "Abhyaas: ₹2,40,000 sales, 300 bills. ABV kitna hai, aur ABV ₹50 badhe toh roz kitni sales badhegi? (Uttar: ₹800 aur ₹15,000)"
+  },
+  "rule": "Conversion se bill, ABV se bill ki value.",
+  "ruleHighlight": "ABV se bill ki value",
+  "ruleSub": "Zaroorat samjhiye, poori kijiye.",
+  "lesson": "Micro-lesson · ABV: Average Bill Value",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek store, do ABV",
+    "bad": "ABV ₹800",
+    "good": "ABV ₹900",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}

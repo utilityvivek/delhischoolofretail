@@ -1,0 +1,282 @@
+{
+  "title": "ABV: Average Bill Value",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "ABV: ek bill ki average value",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Do din. Dono din pachaas bills bane. Par ek din sales pachaas hazaar rupaye rahi, aur doosre din pachattar hazaar.",
+      "say": "दो दिन। दोनों दिन पचास बिल्स बने। पर एक दिन सेल्स पचास हज़ार रुपये रही, और दूसरे दिन पचहत्तर हज़ार।",
+      "tag": "curious",
+      "start": 0.15,
+      "end": 8.17
+    },
+    {
+      "id": "l2",
+      "text": "Bills utne hi the. Farak har bill ki value ka tha.",
+      "say": "बिल्स उतने ही थे। फ़र्क हर बिल की वैल्यू का था।",
+      "tag": "serious",
+      "start": 8.52,
+      "end": 12.9
+    },
+    {
+      "id": "l3",
+      "text": "Ise ABV kehte hain: Average Bill Value. Kuch stores ise ATV, yaani Average Transaction Value bhi kehte hain.",
+      "say": "इसे ए-बी-वी कहते हैं: एवरेज बिल वैल्यू। कुछ स्टोर्स इसे ए-टी-वी, यानी एवरेज ट्रांज़ैक्शन वैल्यू भी कहते हैं।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 13.8,
+      "end": 21.24
+    },
+    {
+      "id": "l4",
+      "text": "Formula hai: kul sales, bills ki sankhya se bhaag.",
+      "say": "फ़ॉर्मूला है: कुल सेल्स, बिल्स की संख्या से भाग।",
+      "tag": "clear",
+      "start": 21.59,
+      "end": 25.56
+    },
+    {
+      "id": "l5",
+      "text": "Pachaas hazaar rupaye ki sales aur pachaas bills, yaani ABV ek hazaar rupaye.",
+      "say": "पचास हज़ार रुपये की सेल्स और पचास बिल्स, यानी ए-बी-वी एक हज़ार रुपये।",
+      "tag": "clear",
+      "start": 25.91,
+      "end": 31.24
+    },
+    {
+      "id": "l6",
+      "text": "ABV batata hai ki har customer ne ausatan kitne rupaye ki khareedari ki.",
+      "say": "ए-बी-वी बताता है कि हर कस्टमर ने औसतन कितने रुपये की ख़रीदारी की।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 32.14,
+      "end": 37.29
+    },
+    {
+      "id": "l7",
+      "text": "Conversion rate ke saath milkar, yahi store ki kul sales tay karta hai.",
+      "say": "कन्वर्ज़न रेट के साथ मिलकर, यही स्टोर की कुल सेल्स तय करता है।",
+      "tag": "clear",
+      "start": 37.64,
+      "end": 42.97
+    },
+    {
+      "id": "l8",
+      "text": "ABV badhane ke teen professional tareeke hain.",
+      "say": "ए-बी-वी बढ़ाने के तीन प्रोफ़ेशनल तरीके हैं।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 43.87,
+      "end": 46.71
+    },
+    {
+      "id": "l9",
+      "text": "Pehla: add-on. Mukhya product ke saath kaam ki cheez, jaise shoes ke saath socks.",
+      "say": "पहला: ऐड-ऑन। मुख्य प्रोडक्ट के साथ काम की चीज़, जैसे शूज़ के साथ सॉक्स।",
+      "tag": "clear",
+      "start": 47.06,
+      "end": 52.95
+    },
+    {
+      "id": "l10",
+      "text": "Doosra: upgrade. Customer ki zaroorat ke hisaab se behtar quality ka vikalp.",
+      "say": "दूसरा: अपग्रेड। कस्टमर की ज़रूरत के हिसाब से बेहतर क्वालिटी का विकल्प।",
+      "tag": "clear",
+      "start": 53.3,
+      "end": 58.25
+    },
+    {
+      "id": "l11",
+      "text": "Teesra: store mein chal rahe offers aur combos ki sahi jaankari.",
+      "say": "तीसरा: स्टोर में चल रहे ऑफ़र्स और कॉम्बोज़ की सही जानकारी।",
+      "tag": "clear",
+      "start": 58.6,
+      "end": 63.16
+    },
+    {
+      "id": "l12",
+      "text": "Har suggestion customer ki zaroorat par aadharit ho, dabaav par nahi.",
+      "say": "हर सजेशन कस्टमर की ज़रूरत पर आधारित हो, दबाव पर नहीं।",
+      "tag": "serious",
+      "start": 63.51,
+      "end": 68.07
+    },
+    {
+      "id": "l13",
+      "text": "Ek udaharan lete hain.",
+      "say": "एक उदाहरण लेते हैं।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 68.97,
+      "end": 70.66
+    },
+    {
+      "id": "l14",
+      "text": "Ek supermarket mein roz do sau bills bante hain, aur ABV aath sau rupaye hai.",
+      "say": "एक सुपरमार्केट में रोज़ दो सौ बिल्स बनते हैं, और ए-बी-वी आठ सौ रुपये है।",
+      "tag": "clear",
+      "start": 71.01,
+      "end": 77.11
+    },
+    {
+      "id": "l15",
+      "text": "Agar ABV sau rupaye badhkar nau sau ho jaaye, toh roz bees hazaar rupaye ki sales zyada hogi.",
+      "say": "अगर ए-बी-वी सौ रुपये बढ़कर नौ सौ हो जाए, तो रोज़ बीस हज़ार रुपये की सेल्स ज़्यादा होगी।",
+      "tag": "confident",
+      "start": 77.46,
+      "end": 84.71
+    },
+    {
+      "id": "l16",
+      "text": "Yaad rakhiye: conversion se bill banta hai, ABV se bill ki value badhti hai.",
+      "say": "याद रखिए: कन्वर्ज़न से बिल बनता है… ए-बी-वी से बिल की वैल्यू बढ़ती है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 85.61,
+      "end": 91.51
+    },
+    {
+      "id": "l17",
+      "text": "Agle lesson mein samjhenge UPT, yaani ek bill mein items ki sankhya.",
+      "say": "अगले लेसन में समझेंगे यू-पी-टी, यानी एक बिल में आइटम्स की संख्या।",
+      "tag": "confident",
+      "start": 91.86,
+      "end": 96.8
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Bills barabar",
+      "text": "Bill ki value kitni?",
+      "highlight": "value",
+      "visual": {
+        "set": "supermarket",
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "ritu",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1200,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "compare",
+      "from": "l2",
+      "bad": {
+        "label": "Din 1",
+        "text": "50 bills · ₹50,000 · ABV ₹1,000"
+      },
+      "good": {
+        "label": "Din 2",
+        "text": "50 bills · ₹75,000 · ABV ₹1,500",
+        "at": "l2"
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l3",
+      "head": "ABV / ATV",
+      "title": "Kul sales ÷ Bills",
+      "price": "₹1,000",
+      "unit": "per bill",
+      "meta": "₹50,000 · 50 bills"
+    },
+    {
+      "type": "points",
+      "from": "l8",
+      "title": "ABV kaise badhayein",
+      "items": [
+        {
+          "icon": "bag",
+          "text": "Add-on: kaam ki cheez saath mein",
+          "at": "l9"
+        },
+        {
+          "icon": "star",
+          "text": "Upgrade: behtar vikalp",
+          "at": "l10"
+        },
+        {
+          "icon": "tag",
+          "text": "Offers aur combos ki jaankari",
+          "at": "l11"
+        },
+        {
+          "icon": "heart",
+          "text": "Zaroorat par, dabaav par nahi",
+          "at": "l12"
+        }
+      ],
+      "visual": {
+        "set": "supermarket",
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "ritu",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1200,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "bigNumber",
+      "from": "l13",
+      "value": "20K",
+      "unit": "₹ extra/din",
+      "caption": "200 bills: ABV ₹800 → ₹900",
+      "icon": "rupee"
+    },
+    {
+      "type": "recap",
+      "from": "l16",
+      "head": "Yaad rakhiye",
+      "text": "Conversion se bill, ABV se bill ki value.",
+      "highlight": "ABV se bill ki value"
+    }
+  ]
+}
