@@ -84,8 +84,9 @@
           "slug": "nahi-hai-mat-bolo-out-of-stock-pe-kya-kahein",
           "pdf": "Script card: out-of-stock replies",
           "review": false,
-          "status": "todo",
-          "titleHi": "'Nahi hai' mat bolo: out-of-stock pe kya kahein"
+          "status": "done",
+          "titleHi": "'Nahi hai' mat bolo: out-of-stock pe kya kahein",
+          "lessonSlug": "out-of-stock"
         },
         {
           "n": 9,

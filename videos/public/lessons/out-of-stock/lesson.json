@@ -1,0 +1,323 @@
+{
+  "title": "Out of Stock? Don't Just Say No",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "'Nahi hai' mat bolo: out of stock pe kya kahein",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "'Nahi hai.' Sirf do shabd… aur customer store se chala gaya.",
+      "say": "नहीं है। सिर्फ़ दो शब्द… और कस्टमर स्टोर से चला गया।",
+      "tag": "curious",
+      "start": 0,
+      "end": 3.825
+    },
+    {
+      "id": "l2",
+      "text": "Kabhi-kabhi cheez stock mein nahi hoti. Par customer ki madad wahin khatam nahi honi chahiye.",
+      "say": "कभी-कभी चीज़ स्टॉक में नहीं होती। पर कस्टमर की मदद वहीं ख़त्म नहीं होनी चाहिए।",
+      "tag": "warmly",
+      "start": 4.411,
+      "end": 8.858
+    },
+    {
+      "id": "l3",
+      "text": "'Nahi hai' bolne ki jagah, yeh teen kaam karo.",
+      "say": "नहीं है, बोलने की जगह, यह तीन काम करो।",
+      "tag": "upbeat",
+      "pauseBefore": "long",
+      "start": 9.88,
+      "end": 12.667
+    },
+    {
+      "id": "l4",
+      "text": "Ek: pehle pakka check karo. Stockroom mein dekho, ya computer mein stock dekh lo.",
+      "say": "एक: पहले पक्का चेक करो। स्टॉकरूम में देखो, या कंप्यूटर में स्टॉक देख लो।",
+      "tag": "friendly",
+      "start": 13.233,
+      "end": 18.667
+    },
+    {
+      "id": "l5",
+      "text": "Do: usse milta-julta kuch dikhao. Wahi design, doosra colour. Ya wahi colour, doosra design.",
+      "say": "दो: उससे मिलता-जुलता कुछ दिखाओ। वही डिज़ाइन, दूसरा कलर। या वही कलर, दूसरा डिज़ाइन।",
+      "tag": "friendly",
+      "start": 19.147,
+      "end": 25.083
+    },
+    {
+      "id": "l6",
+      "text": "Teen: agar aapke store mein yeh suvidha hai, toh doosre store se mangwa kar dene ki baat karo.",
+      "say": "तीन: अगर आपके स्टोर में यह सुविधा है, तो दूसरे स्टोर से मँगवा कर देने की बात करो।",
+      "tag": "friendly",
+      "start": 25.557,
+      "end": 29.809
+    },
+    {
+      "id": "l7",
+      "text": "Ek example dekhte hain.",
+      "say": "एक एग्ज़ाम्पल देखते हैं।",
+      "tag": "curious",
+      "pauseBefore": "long",
+      "start": 30.436,
+      "end": 31.645
+    },
+    {
+      "id": "l8",
+      "text": "Anjali ko kaale sneakers chahiye, size saat mein.",
+      "say": "अंजलि को काले स्नीकर्स चाहिए, साइज़ सात में।",
+      "tag": "storytelling",
+      "start": 32.263,
+      "end": 35.059
+    },
+    {
+      "id": "l9",
+      "text": "Priya shelf aur stockroom mein check karti hai. Kaale mein size saat nahi hai.",
+      "say": "प्रिया शेल्फ़ और स्टॉकरूम में चेक करती है। काले में साइज़ सात नहीं है।",
+      "tag": "calm",
+      "start": 35.639,
+      "end": 39.915
+    },
+    {
+      "id": "l10",
+      "text": "'Ma'am, kaale mein saat abhi nahi hai. Par grey mein hai, design wahi. Dikhaoon?'",
+      "say": "मैम, काले में सात अभी नहीं है। पर ग्रे में है, डिज़ाइन वही। दिखाऊँ?",
+      "tag": "warmly",
+      "start": 40.433,
+      "end": 44.847
+    },
+    {
+      "id": "l11",
+      "text": "'Haan, dikhaiye!'",
+      "say": "हाँ, दिखाइए!",
+      "tag": "happy",
+      "start": 45.219,
+      "end": 46.154
+    },
+    {
+      "id": "l12",
+      "text": "Anjali ko pasand ka joota mil gaya, aur store ki sale bhi ho gayi.",
+      "say": "अंजलि को पसंद का जूता मिल गया, और स्टोर की सेल भी हो गई।",
+      "tag": "happy",
+      "start": 46.619,
+      "end": 50.093
+    },
+    {
+      "id": "l13",
+      "text": "Yaad rakho: 'nahi hai' ke baad, ek 'par' zaroor bolo. Jaise: 'par grey mein hai.'",
+      "say": "याद रखो: नहीं है, के बाद… एक, पर, ज़रूर बोलो। जैसे: पर ग्रे में है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 50.647,
+      "end": 57.82
+    },
+    {
+      "id": "l14",
+      "text": "Check karo, doosra option dikhao, aur raasta nikalo.",
+      "say": "चेक करो, दूसरा ऑप्शन दिखाओ, और रास्ता निकालो।",
+      "tag": "happy",
+      "start": 58.3,
+      "end": 61.17
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Socho zara",
+      "text": "Stock khatam. Baat nahi.",
+      "highlight": "Baat nahi",
+      "visual": {
+        "set": "footwear",
+        "wall": "#F3EEF0",
+        "cast": {
+          "associate": "priya",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l1",
+            "bubble": {
+              "who": "associate",
+              "text": "Nahi hai."
+            },
+            "associate": {
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 1.4,
+            "bubble": null,
+            "customer": {
+              "x": -250,
+              "look": "left",
+              "arms": "bag"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "points",
+      "from": "l3",
+      "title": "'Nahi hai' ki jagah",
+      "items": [
+        {
+          "icon": "check",
+          "text": "Pehle pakka check karo",
+          "at": "l4"
+        },
+        {
+          "icon": "tag",
+          "text": "Milta-julta kuch dikhao",
+          "at": "l5"
+        },
+        {
+          "icon": "store",
+          "text": "Doosre store se mangwao",
+          "at": "l6"
+        }
+      ],
+      "visual": {
+        "set": "footwear",
+        "wall": "#F3EEF0",
+        "cast": {
+          "associate": "priya",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l7",
+      "visual": {
+        "set": "footwear",
+        "wall": "#F3EEF0",
+        "cast": {
+          "associate": "priya",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l8",
+            "delay": 0.3,
+            "bubble": {
+              "who": "customer",
+              "text": "Kaale sneakers, size 7?"
+            }
+          },
+          {
+            "at": "l9",
+            "bubble": null,
+            "associate": {
+              "x": 1380,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l9",
+            "delay": 2,
+            "associate": {
+              "x": 760,
+              "look": "right",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l10",
+            "bubble": {
+              "who": "associate",
+              "text": "Kaale mein 7 abhi nahi hai. Grey mein hai, design wahi. Dikhaoon?"
+            },
+            "associate": {
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l11",
+            "bubble": {
+              "who": "customer",
+              "text": "Haan, dikhaiye!"
+            },
+            "customer": {
+              "mouth": "smile"
+            },
+            "associate": {
+              "arms": "down"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l13",
+      "head": "Yaad rakho",
+      "text": "'Nahi hai' ke baad, ek 'par' bolo.",
+      "highlight": "ek 'par' bolo"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

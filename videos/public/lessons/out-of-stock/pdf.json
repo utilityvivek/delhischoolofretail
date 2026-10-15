@@ -1,0 +1,84 @@
+{
+  "kind": "Script card",
+  "title": "What to say when it's out of stock",
+  "subtitle": "Never stop at 'nahi hai'. Check, show something similar, and find a way. Always follow your store's rules.",
+  "columns": [
+    {
+      "head": "Check karo, phir bolo",
+      "tone": "ink",
+      "items": [
+        {
+          "icon": "check",
+          "text": "\"Ek minute, main stockroom mein check karti hoon.\""
+        },
+        {
+          "icon": "phone",
+          "text": "\"Computer mein stock dekh leta hoon, shayad kahin aur rakha ho.\""
+        },
+        {
+          "icon": "tag",
+          "text": "\"Is size mein nahi hai, par ek size upar-neeche try karein?\""
+        },
+        {
+          "icon": "eye",
+          "text": "\"Display wala piece dekh lein, agar store allow kare?\""
+        }
+      ],
+      "doTitle": "Yeh mat bolo",
+      "do": [
+        "\"Nahi hai.\"",
+        "\"Khatam ho gaya.\"",
+        "\"Pata nahi kab aayega.\""
+      ]
+    },
+    {
+      "head": "Option do, raasta nikalo",
+      "tone": "lime",
+      "items": [
+        {
+          "icon": "sparkle",
+          "text": "\"Yahi style doosre colour mein hai. Dikhaoon?\""
+        },
+        {
+          "icon": "star",
+          "text": "\"Isse milta-julta yeh design dekhiye.\""
+        },
+        {
+          "icon": "store",
+          "text": "\"Agar store mein suvidha ho: doosre store se mangwa sakte hain.\""
+        },
+        {
+          "icon": "chat",
+          "text": "\"Aane par aapko bata dein? Number de dijiye.\""
+        }
+      ],
+      "doTitle": "Dhyaan rakho",
+      "do": [
+        "Wahi vaada karo jo store de sakta hai",
+        "Tareekh pakki na ho toh mat batao",
+        "Customer ki pasand note kar lo"
+      ]
+    }
+  ],
+  "rule": "'Nahi hai' ke baad, hamesha ek 'par'.",
+  "ruleHighlight": "ek 'par'",
+  "ruleSub": "Check karo, doosra option dikhao, raasta nikalo.",
+  "steps": {
+    "title": "Har baar, teen kadam",
+    "items": [
+      [
+        "Check",
+        "Stockroom ya computer mein pakka dekho."
+      ],
+      [
+        "Option",
+        "Milta-julta design, colour ya size dikhao."
+      ],
+      [
+        "Raasta",
+        "Mangwana, doosra store, ya baad mein call: jo aapke store mein hota ho."
+      ]
+    ]
+  },
+  "lesson": "Micro-lesson · Out of Stock? Don't Just Say No"
+}
