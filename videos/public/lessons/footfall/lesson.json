@@ -1,0 +1,309 @@
+{
+  "title": "Footfall: How Many Customers Walked In",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Footfall: kitne customer andar aaye",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Mall mein ek store ke saamne se din bhar hazaaron log guzarte hain. Par sale sirf unse hoti hai jo andar aate hain.",
+      "say": "मॉल में एक स्टोर के सामने से दिन भर हज़ारों लोग गुज़रते हैं। पर सेल सिर्फ़ उनसे होती है जो अंदर आते हैं।",
+      "tag": "curious",
+      "start": 0,
+      "end": 6.944
+    },
+    {
+      "id": "l2",
+      "text": "Store mein aane wale customers ki ginti ko footfall kehte hain.",
+      "say": "स्टोर में आने वाले कस्टमर्स की गिनती को फ़ुटफ़ॉल कहते हैं।",
+      "tag": "calm",
+      "start": 7.66,
+      "end": 10.867
+    },
+    {
+      "id": "l3",
+      "text": "Footfall, ek nishchit samay mein store mein aane wale logon ki sankhya hai: ek ghante mein, ek din mein, ya ek hafte mein.",
+      "say": "फ़ुटफ़ॉल, एक निश्चित समय में स्टोर में आने वाले लोगों की संख्या है: एक घंटे में, एक दिन में, या एक हफ़्ते में।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 12.152,
+      "end": 19.967
+    },
+    {
+      "id": "l4",
+      "text": "Zyaadatar stores mein ise entrance par lage people counter ya sensor se gina jaata hai.",
+      "say": "ज़्यादातर स्टोर्स में इसे एंट्रेंस पर लगे पीपल काउंटर या सेंसर से गिना जाता है।",
+      "tag": "clear",
+      "start": 21.069,
+      "end": 26.289
+    },
+    {
+      "id": "l5",
+      "text": "Har store ka tareeka alag ho sakta hai, isliye apne store ki report ka source zaroor samjhiye.",
+      "say": "हर स्टोर का तरीका अलग हो सकता है, इसलिए अपने स्टोर की रिपोर्ट का सोर्स ज़रूर समझिए।",
+      "tag": "serious",
+      "start": 27.231,
+      "end": 32.809
+    },
+    {
+      "id": "l6",
+      "text": "Footfall teen kaaranon se mahatvapurn hai.",
+      "say": "फ़ुटफ़ॉल तीन कारणों से महत्वपूर्ण है।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 34.151,
+      "end": 36.391
+    },
+    {
+      "id": "l7",
+      "text": "Pehla: yeh sales ka aadhaar hai. Jitne zyada customer andar, utne zyada avsar.",
+      "say": "पहला: यह सेल्स का आधार है। जितने ज़्यादा कस्टमर अंदर, उतने ज़्यादा अवसर।",
+      "tag": "clear",
+      "start": 37.231,
+      "end": 42.461
+    },
+    {
+      "id": "l8",
+      "text": "Doosra: ghante-war footfall se peak hours pata chalte hain.",
+      "say": "दूसरा: घंटे-वार फ़ुटफ़ॉल से पीक आवर्स पता चलते हैं।",
+      "tag": "clear",
+      "start": 43.362,
+      "end": 46.766
+    },
+    {
+      "id": "l9",
+      "text": "Teesra: isi se tay hota hai ki kis samay floor par kitne staff chahiye.",
+      "say": "तीसरा: इसी से तय होता है कि किस समय फ़्लोर पर कितने स्टाफ़ चाहिए।",
+      "tag": "clear",
+      "start": 47.614,
+      "end": 51.983
+    },
+    {
+      "id": "l10",
+      "text": "Ek udaharan lete hain.",
+      "say": "एक उदाहरण लेते हैं।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 52.906,
+      "end": 53.939
+    },
+    {
+      "id": "l11",
+      "text": "Ek fashion store mein Saturday ko chhe sau footfall aaya.",
+      "say": "एक फ़ैशन स्टोर में सैटरडे को छह सौ फ़ुटफ़ॉल आया।",
+      "tag": "clear",
+      "start": 54.827,
+      "end": 57.769
+    },
+    {
+      "id": "l12",
+      "text": "Inmein se teen sau, yaani aadha footfall, shaam chhe se nau baje ke beech aaya.",
+      "say": "इनमें से तीन सौ, यानी आधा फ़ुटफ़ॉल, शाम छह से नौ बजे के बीच आया।",
+      "tag": "clear",
+      "start": 58.593,
+      "end": 63.178
+    },
+    {
+      "id": "l13",
+      "text": "Isliye store manager ne shaam ke liye zyada staff rakha, aur breaks chhe baje se pehle plan kiye.",
+      "say": "इसलिए स्टोर मैनेजर ने शाम के लिए ज़्यादा स्टाफ़ रखा, और ब्रेक्स छह बजे से पहले प्लान किए।",
+      "tag": "confident",
+      "start": 63.959,
+      "end": 69.563
+    },
+    {
+      "id": "l14",
+      "text": "Floor par aap bhi footfall ko prabhavit karte hain.",
+      "say": "फ़्लोर पर आप भी फ़ुटफ़ॉल को प्रभावित करते हैं।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 70.457,
+      "end": 73.117
+    },
+    {
+      "id": "l15",
+      "text": "Saaf entrance, aakarshak display aur muskurata swagat, customer ko andar aane ke liye prerit karte hain.",
+      "say": "साफ़ एंट्रेंस, आकर्षक डिस्प्ले और मुस्कुराता स्वागत, कस्टमर को अंदर आने के लिए प्रेरित करते हैं।",
+      "tag": "warmly",
+      "start": 73.917,
+      "end": 80.351
+    },
+    {
+      "id": "l16",
+      "text": "Yaad rakhiye: har customer jo andar aata hai, ek avsar hai.",
+      "say": "याद रखिए: हर कस्टमर जो अंदर आता है… एक अवसर है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 81.281,
+      "end": 85.694
+    },
+    {
+      "id": "l17",
+      "text": "Agle lesson mein dekhenge ki is avsar ko sale mein kaise badla jaata hai: conversion rate.",
+      "say": "अगले लेसन में देखेंगे कि इस अवसर को सेल में कैसे बदला जाता है: कन्वर्ज़न रेट।",
+      "tag": "confident",
+      "start": 86.758,
+      "end": 91.735
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Ek sawal",
+      "text": "Kitne log andar aaye?",
+      "highlight": "andar aaye",
+      "visual": {
+        "set": "store",
+        "wall": "#EEF0F4",
+        "cast": {
+          "associate": "neha",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1000,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": -250,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 1.2,
+            "customer": {
+              "x": 760,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 3.4,
+            "associate": {
+              "arms": "wave"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l2",
+      "head": "Footfall",
+      "title": "Store mein aaye customers",
+      "price": "600",
+      "unit": "per din",
+      "meta": "People counter · Sensor · Manual"
+    },
+    {
+      "type": "points",
+      "from": "l6",
+      "title": "Footfall kyun zaroori hai",
+      "items": [
+        {
+          "icon": "store",
+          "text": "Sales ka aadhaar",
+          "at": "l7"
+        },
+        {
+          "icon": "clock",
+          "text": "Peak hours ki pehchaan",
+          "at": "l8"
+        },
+        {
+          "icon": "user",
+          "text": "Staff ki sahi planning",
+          "at": "l9"
+        }
+      ]
+    },
+    {
+      "type": "bigNumber",
+      "from": "l10",
+      "value": "50",
+      "unit": "%",
+      "caption": "Saturday: 300 of 600 visitors came between 6 and 9 pm",
+      "icon": "clock"
+    },
+    {
+      "type": "points",
+      "from": "l14",
+      "title": "Aapki bhoomika",
+      "items": [
+        {
+          "icon": "sparkle",
+          "text": "Saaf, khula entrance",
+          "at": "l15"
+        },
+        {
+          "icon": "eye",
+          "text": "Aakarshak display",
+          "at": "l15"
+        },
+        {
+          "icon": "smile",
+          "text": "Muskurata swagat",
+          "at": "l15"
+        }
+      ],
+      "visual": {
+        "set": "store",
+        "wall": "#EEF0F4",
+        "cast": {
+          "associate": "neha",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1000,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l16",
+      "head": "Yaad rakhiye",
+      "text": "Har customer ek avsar hai.",
+      "highlight": "ek avsar"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

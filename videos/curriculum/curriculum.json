@@ -1073,8 +1073,9 @@
           "slug": "footfall",
           "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Footfall: kitne customer andar aaye"
+          "status": "done",
+          "titleHi": "Footfall: kitne customer andar aaye",
+          "lessonSlug": "footfall"
         },
         {
           "n": 3,

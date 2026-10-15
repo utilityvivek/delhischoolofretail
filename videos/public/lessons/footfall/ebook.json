@@ -1,0 +1,168 @@
+{
+  "title": "Footfall: How Many Customers Walked In",
+  "subtitle": "Footfall ki paribhasha, use ginne ke tareeke, aur iska upyog peak hours aur staff planning mein.",
+  "learn": [
+    "Footfall ki sahi paribhasha, aur passing traffic se uska farak",
+    "Ghante-war footfall se peak hours pehchaanna",
+    "Footfall ko prabhavit karne mein floor team ki bhoomika"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Saamne se guzarne wale bahut, andar aane wale kitne?",
+    "story": "Ek mall ke fashion store ke saamne se din bhar hazaaron log guzarte hain. Shaam ko report mein footfall 600 dikhta hai. Yeh woh log hain jo sach mein store ke andar aaye.",
+    "paras": [
+      "Sales ka har avsar footfall se shuru hota hai. Jo customer store mein aaya hi nahi, use koi product nahi becha ja sakta.",
+      "Isliye footfall store ka pehla aur buniyaadi KPI hai. Baaki teen mukhya KPI, yaani conversion rate, ABV aur UPT, isi par aadharit hain."
+    ],
+    "quote": "Har customer jo andar aata hai, ek avsar hai."
+  },
+  "why": [
+    {
+      "icon": "store",
+      "t": "Sales ka aadhaar",
+      "d": "Sales = footfall × conversion rate × ABV. Footfall girega toh sales par seedha asar padega."
+    },
+    {
+      "icon": "clock",
+      "t": "Peak hours ki pehchaan",
+      "d": "Ghante-war footfall batata hai ki din mein kab sabse zyada customer aate hain."
+    },
+    {
+      "icon": "user",
+      "t": "Staff ki sahi planning",
+      "d": "Peak hours mein zyada staff aur kam footfall ke samay breaks aur restocking."
+    }
+  ],
+  "terms": [
+    [
+      "Footfall",
+      "Ek nishchit samay mein store mein pravesh karne wale logon ki sankhya."
+    ],
+    [
+      "Passing traffic",
+      "Store ke saamne se guzarne wale log. Yeh footfall nahi hain."
+    ],
+    [
+      "Peak hours",
+      "Din ke woh ghante jab footfall sabse zyada hota hai."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Footfall kaise gina jaata hai",
+      "what": "Adhiktar organised stores mein entrance par people counter ya sensor lage hote hain jo andar aane walon ko ginte hain. Kuch stores mein manual tally bhi rakhi jaati hai.",
+      "say": [
+        "People counter: entrance par lage sensor andar-baahar aane walon ko ginte hain.",
+        "Kuch systems staff ki movement ko alag karte hain, kuch nahi."
+      ],
+      "tip": "Apne store manager se poochhiye ki footfall kaise gina jaata hai, aur staff ki ginti usmein shaamil hai ya nahi."
+    },
+    {
+      "t": "Ghante-war footfall padhiye",
+      "what": "Din ka kul footfall kaafi nahi hai. Ghante-war breakup se pata chalta hai ki kaun se ghante peak hain aur kaun se slow.",
+      "say": [
+        "Saturday: 600 footfall, jismein 300 shaam 6 se 9 baje ke beech.",
+        "Matlab 3 ghante mein din ka 50% footfall."
+      ],
+      "tip": "Hafte ke din aur weekend ka pattern aksar alag hota hai. Dono ko alag dekhiye."
+    },
+    {
+      "t": "Footfall par aapka prabhav",
+      "what": "Footfall location, mall traffic aur marketing par bhi nirbhar karta hai. Par floor team entrance aur display ke zariye ise prabhavit kar sakti hai.",
+      "say": [
+        "Saaf, khula entrance: koi carton ya trolley raaste mein nahi.",
+        "Aakarshak window aur entrance display, aur muskurata swagat."
+      ],
+      "tip": "Peak hours se pehle entrance aur front display zaroor check kijiye."
+    }
+  ],
+  "example": {
+    "setting": "Mall ka fashion store. Saturday ka footfall 600, jismein 300 shaam 6 se 9 baje ke beech.",
+    "bad": [
+      [
+        "Planning",
+        "Poore din staff barabar baanta gaya."
+      ],
+      [
+        "Shaam",
+        "6 se 9 baje floor par kam staff, kai customers bina madad ke laut gaye."
+      ]
+    ],
+    "badNote": "Footfall maujood tha, par avsar ka poora upyog nahi hua.",
+    "good": [
+      [
+        "Planning",
+        "Ghante-war footfall dekha gaya."
+      ],
+      [
+        "Shaam",
+        "6 se 9 baje zyada staff, breaks 6 baje se pehle."
+      ],
+      [
+        "Nateeja",
+        "Peak hours mein har customer ko samay par madad mili."
+      ]
+    ],
+    "goodNote": "Footfall data se staff aur samay ka sahi upyog hua."
+  },
+  "lines": [
+    "Aaj ka footfall ab tak kitna hai?",
+    "Kal is samay tak footfall kitna tha?",
+    "Hamare peak hours kaun se hain?",
+    "Weekend aur weekday ke footfall mein kitna farak hai?",
+    "Peak hours se pehle kaun se kaam poore karne hain?",
+    "Footfall kis tareeke se gina jaata hai?",
+    "Staff ki ginti footfall mein shaamil hoti hai ya nahi?",
+    "Footfall kam hai toh entrance aur display mein kya sudhaar ho sakta hai?"
+  ],
+  "dont": [
+    "Passing traffic ko footfall maan lena",
+    "Sirf din ke kul footfall par dhyaan dena",
+    "Peak hours mein break par jaana",
+    "Entrance par stock ya carton chhod dena"
+  ],
+  "careful": [
+    "Ginti ka tareeka store ke hisaab se alag",
+    "Store ki report hi aadhikarik source",
+    "Trend dekhiye, sirf ek din nahi"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: kul footfall 800, jismein 320 shaam 5 se 8 baje ke beech. Doosra bataye ki peak hours ka pratishat kitna hai aur staff planning kaise karenge.",
+    "check": [
+      "Main footfall ki paribhasha bata sakta/sakti hoon",
+      "Main footfall aur passing traffic mein farak jaanta/jaanti hoon",
+      "Mujhe apne store ke peak hours pata hain",
+      "Mujhe pata hai ki mere store mein footfall kaise gina jaata hai",
+      "Main peak hours se pehle entrance aur display check karta/karti hoon"
+    ],
+    "write": "Abhyaas: kul footfall 800, jismein 320 shaam 5 se 8 baje ke beech. Peak hours mein din ka kitna pratishat footfall aaya? (Uttar: 40%)"
+  },
+  "rule": "Har customer jo andar aata hai, ek avsar hai.",
+  "ruleHighlight": "ek avsar",
+  "ruleSub": "Footfall samjhiye, avsar ka poora upyog kijiye.",
+  "lesson": "Micro-lesson · Footfall: How Many Customers Walked In",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek sawal, do jawab",
+    "bad": "Andaaze par jawab",
+    "good": "Numbers par jawab",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}
