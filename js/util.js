@@ -164,7 +164,9 @@ export function applyAuthToNav(user, options = {}) {
              <a href="${dashHref}" role="menuitem">${isInstructor ? 'My courses' : 'My dashboard'}</a>
              ${isInstructor ? '' : `<a href="dashboard.html?tab=completed" role="menuitem">My certificates</a>
              <a href="dashboard.html#profile" role="menuitem">Profile &amp; settings</a>`}
+             <a href="contact.html" role="menuitem">Help and contact</a>
              <button id="nav-signout-btn" class="profile-signout" role="menuitem">Sign out</button>
+             <div class="profile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
            </div>
          </div>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
@@ -198,12 +200,19 @@ export function applyAuthToNav(user, options = {}) {
         : '<a href="index.html#how">How it works</a>'}
     </div>`;
 
-    const secondaryHtml = `
-      <div class="mobile-secondary">
-        <a href="about.html"${cur('about')}>About</a>
-        <a href="verify.html"${cur('verify')}>Verify certificate</a>
-        <a href="contact.html"${cur('contact')}>Contact</a>
-      </div>`;
+    const secondaryHtml = user
+      ? `<div class="mobile-secondary">
+          <a href="verify.html"${cur('verify')}>Verify a certificate</a>
+          <a href="contact.html"${cur('contact')}>Help and contact</a>
+        </div>`
+      : `<div class="mobile-secondary">
+          <a href="about.html"${cur('about')}>About</a>
+          <a href="verify.html"${cur('verify')}>Verify a certificate</a>
+          <a href="contact.html"${cur('contact')}>Contact</a>
+        </div>`;
+    const legalHtml = user
+      ? '<div class="mobile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>'
+      : '';
 
     const actionsHtml = user
       ? '<button id="mobile-signout-btn" class="mobile-signout">Sign out</button>'
@@ -216,6 +225,7 @@ export function applyAuthToNav(user, options = {}) {
       ${linksHtml}
       ${secondaryHtml}
       <div class="mobile-actions">${actionsHtml}</div>
+      ${legalHtml}
     `;
 
     if (user && onSignOut) {
@@ -245,8 +255,48 @@ export function applyAuthToNav(user, options = {}) {
     document.body.classList.remove('has-tabbar');
   }
 
+  renderFooter(!!user);
+
   // Re-bind since markup was replaced
   setupNav();
+}
+
+/** Signed out: the full ink footer with a sign-up prompt. Signed in: one slim line. */
+function renderFooter(signedIn) {
+  const footer = document.querySelector('footer.site-footer');
+  if (!footer) return;
+  const year = new Date().getFullYear();
+  footer.classList.toggle('is-slim', signedIn);
+  footer.innerHTML = signedIn
+    ? `<span>© ${year} Delhi School of Retail</span>
+       <span class="site-footer-slim-links"><a href="contact.html">Help</a><a href="verify.html">Verify a certificate</a></span>`
+    : `<div class="sf-top">
+         <h2 class="sf-title">Your next shift starts <span>smarter.</span></h2>
+         <div class="sf-cta">
+           <a href="login.html?signup=1" class="btn btn-accent btn-lg">Start learning free</a>
+           <a href="courses.html" class="btn sf-btn-out btn-lg">Browse courses</a>
+         </div>
+       </div>
+       <div class="sf-cols">
+         <div class="sf-about">
+           <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Delhi School of Retail</span></a>
+           <p>Free training for India's retail teams, built by people who have worked the floor.</p>
+         </div>
+         <div><h3>Learn</h3><ul>
+           <li><a href="courses.html">All courses</a></li>
+           <li><a href="verify.html">Verify a certificate</a></li>
+           <li><a href="login.html">Sign in</a></li></ul></div>
+         <div><h3>Teach</h3><ul>
+           <li><a href="instructor-login.html">Instructor sign in</a></li>
+           <li><a href="contact.html">Become an instructor</a></li></ul></div>
+         <div><h3>Company</h3><ul>
+           <li><a href="about.html">About</a></li>
+           <li><a href="contact.html">Contact</a></li></ul></div>
+       </div>
+       <div class="sf-bot">
+         <span>© ${year} Delhi School of Retail. Made in India, for India's stores.</span>
+         <span class="sf-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></span>
+       </div>`;
 }
 
 export function getQueryParam(name) {

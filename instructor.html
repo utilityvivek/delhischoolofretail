@@ -6,7 +6,7 @@
 <title>Instructor — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -368,20 +368,7 @@
     <div class="page-loader"><div class="spinner"></div></div>
   </div>
 
-  <footer class="site-footer">
-    <div class="site-footer-links">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="refund.html">Refund</a>
-      <a href="verify.html">Verify</a>
-    </div>
-    <div class="site-footer-row">
-      <span>© 2026 Delhi School of Retail</span>
-      <span>Made in India, for India's stores</span>
-    </div>
-  </footer>
+  <footer class="site-footer"></footer>
 </div>
 
 <!-- New course modal -->
@@ -421,7 +408,7 @@
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261014-c';
+  import { setupNav } from './js/util.js?v=20261015-b';
   setupNav();
 </script>
 <script type="module">
@@ -431,7 +418,7 @@ import {
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20261014-c';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20261015-b';
 import { mountUploaders } from './js/upload.js?v=20261014-c';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;
