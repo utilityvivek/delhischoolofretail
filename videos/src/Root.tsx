@@ -6,6 +6,7 @@ import { Lesson, type LessonProps } from './Lesson';
 import { totalFrames } from './timeline';
 import { CourseHero, type CourseHeroProps } from './CourseHero';
 import { CourseThumb, type CourseThumbProps } from './CourseThumb';
+import { KpiHero, type KpiHeroProps } from './KpiHero';
 import { SocialCover, SOCIAL, type SocialCoverProps } from './SocialCover';
 import type { Lesson as LessonT } from './types';
 
@@ -32,6 +33,8 @@ export const Root: React.FC = () => (
       defaultProps={{ visual: { set: 'store', beats: [] } } as CourseHeroProps} />
     <Composition id="CourseThumb" component={CourseThumb} width={1132} height={640} fps={FPS} durationInFrames={1}
       defaultProps={{ title: 'Course title', category: 'Category', variant: 'ink' } as CourseThumbProps} />
+    <Composition id="KpiHero" component={KpiHero} width={1600} height={600} fps={FPS} durationInFrames={300}
+      defaultProps={{ variant: 'tiles' } as KpiHeroProps} />
     <Composition id="SocialCover" component={SocialCover} width={1500} height={500} fps={FPS} durationInFrames={1}
       defaultProps={{ platform: 'x' } as SocialCoverProps}
       calculateMetadata={({ props }) => ({ width: SOCIAL[props.platform].w, height: SOCIAL[props.platform].h })} />

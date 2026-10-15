@@ -19,13 +19,15 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   setting isn't given or verifiable, ask the owner (AskUserQuestion) or keep the
   line general. Don't invent statistics, prices or brand names. When the
   script makes a claim, say so in the hand-off so the owner can check it.
-- **Write for someone new to retail (owner rule).** Plain everyday words; explain any
-  store term the first time (e.g. "stockroom", "SOP", "POS") or avoid it; one
-  concrete example for every point; short lines; no step left implied. Before voicing,
-  re-read the script as a first-week associate and simplify anything they could miss.
+- **Professional tone, still clear (owner rule, replaces the casual tone).** Use the
+  correct retail and business terms (KPI, footfall, conversion rate, ABV, UPT, target,
+  achievement, SOP, POS) and define each one precisely the first time. Measured,
+  confident, trainer-like voice: no slang, no fillers ("arre", "bas", "na?"), no jokey
+  lines. Hinglish stays, but in a polished register ("aapko", "kijiye", complete
+  sentences). One concrete store example per point; worked numbers where relevant.
 - One idea per video. Structure: hook in the first 3 s, the idea, one
   example from an organised-retail store, a one-line recap.
-- Hinglish the way floor staff talk; warm, friendly, real emotion.
+- Hinglish in a professional register; warm but business-like.
 - **Never mention the cost of courses** (no prices, "free", ₹0) anywhere in a
   video: script, captions, intro, outro.
 - **Build directly.** The owner wants finished videos: write the script,
