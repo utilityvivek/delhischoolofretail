@@ -184,6 +184,17 @@
   display: grid; place-items: center;
   font-size: 44px;
 }
+.course-tile-thumb.has-img {
+  height: auto; aspect-ratio: 16 / 9;
+  background: var(--sunken) center / cover no-repeat;
+  border: 1px solid var(--border);
+}
+.hero-preview {
+  margin-top: 10px; width: 100%; max-width: 420px; aspect-ratio: 16 / 9;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--sunken) center / cover no-repeat;
+}
+.hero-preview[hidden] { display: none; }
 .course-tile-thumb.v0 { background: var(--accent); }
 .course-tile-thumb.v1 { background: var(--ink); }
 .course-tile-thumb.v2 { background: #efefe8; }
@@ -739,7 +750,9 @@ function renderCourseTile(c, i) {
   const lessonCount = (c.lessons || []).length;
   return `
     <div class="course-tile" data-id="${escapeHtml(c.id)}">
-      <div class="course-tile-thumb ${v}">${escapeHtml(c.emoji || '📚')}</div>
+      ${c.heroImageUrl
+        ? `<div class="course-tile-thumb has-img" style="background-image: url('${escapeHtml(c.heroImageUrl)}');" role="img" aria-label="${escapeHtml(c.title)}"></div>`
+        : `<div class="course-tile-thumb ${v}">${escapeHtml(c.emoji || '📚')}</div>`}
       <h3 class="h3">${escapeHtml(c.title)}</h3>
       <div class="meta">${escapeHtml(c.category || 'General')} · ${lessonCount} lessons</div>
       <div class="course-tile-actions">
@@ -856,6 +869,7 @@ function renderEditor() {
             <input class="input" id="ed-hero" value="${escapeHtml(c.heroImageUrl || '')}" placeholder="https://…/course-images/your-image.jpg" />
             <div data-upload="image" data-target="ed-hero"></div>
             <span class="hint">Shown on the course page and course cards. Best at 1600×900, JPG, PNG or WebP, up to 10 MB.</span>
+            <div class="hero-preview" id="ed-hero-preview" ${c.heroImageUrl ? `style="background-image: url('${escapeHtml(c.heroImageUrl)}');"` : 'hidden'}></div>
           </div>
           <button class="btn btn-dark" id="save-meta-btn">Save details</button>
         </div>
@@ -889,6 +903,13 @@ function renderEditor() {
 
   document.getElementById('back-btn').addEventListener('click', loadCourses);
   document.getElementById('save-meta-btn').addEventListener('click', saveMeta);
+  // keep the image preview in sync with the URL field (typed or uploaded)
+  document.getElementById('ed-hero').addEventListener('input', (ev) => {
+    const url = ev.target.value.trim();
+    const prev = document.getElementById('ed-hero-preview');
+    prev.hidden = !url;
+    prev.style.backgroundImage = url ? `url("${url.replace(/["\\]/g, '')}")` : '';
+  });
 
   // type tabs
   document.querySelectorAll('#ltype-tabs button').forEach(b => {
