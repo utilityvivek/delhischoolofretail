@@ -18,8 +18,9 @@ import { Recap } from './scenes/Recap';
 import { Story } from './scenes/Story';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
+import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
 
-export type LessonProps = { lesson: string; data?: LessonT };
+export type LessonProps = { lesson: string; data?: LessonT; header?: HeaderVariant | 'none' };
 
 const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
   switch (scene.type) {
@@ -39,7 +40,7 @@ function minutesLabel(seconds: number) {
   return `${Math.round(seconds / 30) / 2} min`;
 }
 
-export const Lesson: React.FC<LessonProps> = ({ data }) => {
+export const Lesson: React.FC<LessonProps> = ({ data, header }) => {
   const { fps, durationInFrames } = useVideoConfig();
   if (!data) return null;
   const lesson = data;
@@ -65,7 +66,10 @@ export const Lesson: React.FC<LessonProps> = ({ data }) => {
         </Sequence>
       ))}
 
-      <ProgressBar />
+      {(header ?? data.header ?? 'none') !== 'none' ? (
+        <BrandHeader variant={(header ?? data.header ?? 'none') as HeaderVariant} category={lesson.course} label={lesson.lessonLabel} />
+      ) : null}
+      {(header ?? data.header ?? 'none') !== 'rail' ? <ProgressBar /> : null}
       <Captions lines={lesson.lines} />
 
       <Sequence from={durationInFrames - outroF} name="Outro">

@@ -27,7 +27,7 @@ export function useLayout() {
     ? {
         isReel, width, height,
         // Instagram/Shorts cover roughly the top 220px and bottom 380px with UI
-        header: { x: 80, y: 150 },
+        header: { x: 80, y: 140 },
         progressY: 250,
         stage: { x: 70, y: 300, w: 940, h: 960 },
         captionsY: 1300, // top of the caption block
@@ -36,7 +36,7 @@ export function useLayout() {
       }
     : {
         isReel, width, height,
-        header: { x: 96, y: 64 },
+        header: { x: 96, y: 30 },
         progressY: height - 10,
         stage: { x: 140, y: 150, w: 1640, h: 650 },
         captionsY: 850,
