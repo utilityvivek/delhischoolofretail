@@ -64,6 +64,14 @@ not stock clip-art.
   take to `public/lessons/<slug>/voiceover.mp3`, then
   `npm run retime -- <slug> voiceover.mp3` and check the printed timings.
 
+## Course plan
+
+`videos/curriculum/curriculum.json` lists the 10 mini courses and their topics
+(category, role, PDF one-pager, review flag, status). Pick topics from it, use
+the course `category` as the lesson `course` (header tag), and set the topic's
+`status` to `done` when its videos ship. Topics with `review: true` touch safety,
+law, money or policy: keep claims general and list them for the owner to check.
+
 ## Steps
 
 1. Topic: take the owner's; if none was given, propose 3 (organised retail) and let them pick.
