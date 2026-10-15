@@ -77,7 +77,7 @@ export const OutroReveal: React.FC = () => {
         <div style={{ opacity: url, transform: `translateY(${(1 - url) * 24}px)`, fontFamily: FONT, fontWeight: 740, fontSize: L.isReel ? 64 : 56, letterSpacing: '-0.03em', color: C.ink, background: C.lime, borderRadius: 18, padding: '6px 22px' }}>
           delhischoolofretail.com
         </div>
-        <div style={{ opacity: url, fontFamily: FONT, fontSize: L.isReel ? 34 : 28, color: '#B9BBC2', fontWeight: 600 }}>Training for organised retail teams</div>
+        <div style={{ opacity: url, fontFamily: FONT, fontSize: L.isReel ? 34 : 28, color: '#B9BBC2', fontWeight: 600 }}>Building India's retail professionals.</div>
       </div>
     </AbsoluteFill>
   );
@@ -139,7 +139,7 @@ export const OutroMinimal: React.FC = () => {
           <Logo size={L.isReel ? 80 : 72} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span style={{ fontFamily: FONT, fontWeight: 720, fontSize: L.isReel ? 36 : 32, letterSpacing: '-0.02em', color: C.ink }}>Delhi School of Retail</span>
-            <span style={{ fontFamily: FONT, fontWeight: 550, fontSize: L.isReel ? 28 : 24, color: C.muted }}>Training for organised retail teams</span>
+            <span style={{ fontFamily: FONT, fontWeight: 550, fontSize: L.isReel ? 28 : 24, color: C.muted }}>Building India's retail professionals.</span>
           </div>
         </div>
       </div>

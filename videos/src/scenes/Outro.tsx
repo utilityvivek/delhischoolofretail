@@ -28,7 +28,7 @@ export const Outro: React.FC<{ cta?: string }> = ({ cta = 'Aur seekhiye' }) => {
           </div>
           <TagFoot scale={s}>
             <span style={{ fontSize: 30 * s, fontWeight: 600, color: C.inkSoft, lineHeight: 1.3 }}>
-              Training for organised retail teams
+              Building India's retail professionals.
             </span>
           </TagFoot>
         </div>

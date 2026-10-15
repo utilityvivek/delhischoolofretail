@@ -39,7 +39,8 @@ the new logo (`videos/public/brand/logo.png`) + "Delhi School of Retail" + the
 category (`course` in lesson.json) as a small lime tag (`header: "brand"`, the
 default). The old D mark is retired everywhere. Intro/outro style: **logo reveal
 on ink** (`brand: "reveal"`, the default, chosen by the owner). The lesson label
-is just "Micro-lesson" (no number).
+is just "Micro-lesson" (no number). The outro line under the site address is
+the tagline **"Building India's retail professionals."** (owner rule).
 
 ## Visuals
 
