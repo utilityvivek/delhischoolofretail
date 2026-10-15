@@ -4,8 +4,16 @@ import { C, FONT } from './brand';
 import { Logo } from './components/Logo';
 
 // Simple course thumbnail, 283×160 (16:9) rendered at 4× (1132×640).
-// Text only. Three styles: 'ink', 'lime', 'tag'.
-export type CourseThumbProps = { title: string; category: string; variant: 'ink' | 'lime' | 'tag' };
+// Text only. Styles: 'ink', 'lime', 'tag', 'split', 'paper', 'outline'.
+export type CourseThumbProps = { title: string; category: string; variant: 'ink' | 'lime' | 'tag' | 'split' | 'paper' | 'outline' };
+
+// split a title into two balanced lines by word count
+const twoLines = (t: string): [string, string] => {
+  const w = t.split(' ');
+  if (w.length < 2) return [t, ''];
+  const k = Math.ceil(w.length / 2);
+  return [w.slice(0, k).join(' '), w.slice(k).join(' ')];
+};
 
 const CatTag: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
   <span style={{
@@ -44,6 +52,59 @@ export const CourseThumb: React.FC<CourseThumbProps> = ({ title, category, varia
             <Title text={title} color={C.ink} size={92} />
             <Logo size={88} />
           </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (variant === 'split') {
+    // lime band on the left with the logo, ink panel with the title
+    return (
+      <AbsoluteFill style={{ background: C.ink, flexDirection: 'row' }}>
+        <div style={{ width: 230, background: C.lime, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', padding: '64px 0' }}>
+          <Logo size={110} />
+          <div style={{ width: 70, height: 8, borderRadius: 4, background: C.ink }} />
+        </div>
+        <div style={{ flex: 1, padding: '72px 72px 72px 70px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, color: C.lime, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{category}</div>
+          <Title text={title} color={C.surface} size={100} />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (variant === 'paper') {
+    // editorial: paper, ink title, lime marker behind the second line
+    const [a, b] = twoLines(title);
+    return (
+      <AbsoluteFill style={{ background: C.paper, padding: 72, justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <CatTag text={category} dark />
+          <Logo size={88} />
+        </div>
+        <div>
+          <Title text={a} color={C.ink} size={112} />
+          <div style={{ display: 'inline-block', position: 'relative', marginTop: 8 }}>
+            <div style={{ position: 'absolute', left: -10, right: -14, top: '38%', bottom: -6, background: C.lime, borderRadius: 8 }} />
+            <div style={{ position: 'relative' }}><Title text={b} color={C.ink} size={112} /></div>
+          </div>
+        </div>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 16, background: C.ink }} />
+      </AbsoluteFill>
+    );
+  }
+  if (variant === 'outline') {
+    // ink, first line solid white, second line outlined, lime footer strip
+    const [a, b] = twoLines(title);
+    return (
+      <AbsoluteFill style={{ background: C.ink, overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 85% 20%, rgba(197,248,42,0.16), transparent 55%)' }} />
+        <div style={{ position: 'absolute', left: 72, top: 70 }}><Logo size={84} /></div>
+        <div style={{ position: 'absolute', left: 72, right: 72, top: 200 }}>
+          <Title text={a} color={C.surface} size={116} />
+          <div style={{ fontFamily: FONT, fontWeight: 780, fontSize: 116, lineHeight: 0.98, letterSpacing: '-0.045em', color: 'transparent', WebkitTextStroke: `3px ${C.lime}`, marginTop: 6 }}>{b}</div>
+        </div>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 92, background: C.lime, display: 'flex', alignItems: 'center', padding: '0 72px', justifyContent: 'space-between' }}>
+          <span style={{ fontFamily: FONT, fontWeight: 750, fontSize: 34, color: C.ink }}>{category}</span>
+          <span style={{ fontFamily: FONT, fontWeight: 600, fontSize: 26, color: C.ink, opacity: 0.7 }}>Delhi School of Retail</span>
         </div>
       </AbsoluteFill>
     );

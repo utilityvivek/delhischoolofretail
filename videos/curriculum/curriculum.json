@@ -231,7 +231,14 @@
           "titleHi": "Repeat customer banana"
         }
       ],
-      "titleHi": "Bechna, bina pressure ke"
+      "titleHi": "Bechna, bina pressure ke",
+      "heroStyle": "type",
+      "heroLines": [
+        "Sell benefits.",
+        "Add what helps.",
+        "Close softly."
+      ],
+      "description": "Suggest the right product, explain benefits, offer add-ons that genuinely help, handle \"it's too expensive\" calmly, and help customers decide without pushing. Short, practical video lessons for store floor staff."
     },
     {
       "id": "mushkil-customer-aasaan-solution",

@@ -38,7 +38,7 @@ const Chip: React.FC<{ icon: IconName; text: string; style: React.CSSProperties;
 
 // Type-only hero: the course's lesson ideas as a numbered editorial stack.
 const TypeHero: React.FC<{ lines: string[]; category?: string }> = ({ lines, category }) => {
-  const x = 700, right = 1330;
+  const x = 800, right = 1330;
   return (
     <AbsoluteFill style={{ background: C.ink, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(900px 520px at 1080px 300px, #2A2E38 0%, rgba(21,23,28,0) 70%)' }} />
@@ -52,7 +52,6 @@ const TypeHero: React.FC<{ lines: string[]; category?: string }> = ({ lines, cat
             {category}
           </div>
           <Logo size={44} />
-          <span style={{ fontWeight: 700, fontSize: 20, color: '#C9CBD2', letterSpacing: '-0.01em' }}>Delhi School of Retail</span>
         </div>
       ) : null}
       <div style={{ position: 'absolute', left: x + 40, right: 1600 - right, top: 170, display: 'flex', flexDirection: 'column', gap: 18, fontFamily: FONT }}>
@@ -61,7 +60,7 @@ const TypeHero: React.FC<{ lines: string[]; category?: string }> = ({ lines, cat
             <span style={{ fontSize: 22, fontWeight: 650, color: '#7E818C', fontVariantNumeric: 'tabular-nums', width: 34 }}>{String(i + 1).padStart(2, '0')}</span>
             <span
               style={{
-                fontSize: 72, fontWeight: 760, letterSpacing: '-0.04em', lineHeight: 1.06, whiteSpace: 'nowrap',
+                fontSize: 64, fontWeight: 760, letterSpacing: '-0.04em', lineHeight: 1.06, whiteSpace: 'nowrap',
                 fontVariationSettings: '"opsz" 96',
                 ...(i === 1 ? { color: C.lime } : i === 2 ? { color: 'transparent', WebkitTextStroke: `2.5px ${C.surface}` } : { color: C.surface }),
               }}
