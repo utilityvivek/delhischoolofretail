@@ -5,3 +5,4 @@ public/sfx/
 public/music/
 public/lessons/*/.voice-cache/
 public/lessons/*/takes/
+public/lessons/*/take*.mp3
