@@ -6,85 +6,94 @@
       "id": "welcome-se-help-tak",
       "category": "Customer service",
       "role": "Sales associate",
-      "title": "Welcome se Help Tak",
+      "title": "From Welcome to Help",
       "subtitle": "Greeting customers and understanding what they need",
       "topics": [
         {
           "n": 1,
-          "title": "Pehle 10 second: customer ka welcome",
+          "title": "The First 10 Seconds: Welcoming the Customer",
           "slug": "pehle-10-second-customer-ka-welcome",
           "pdf": null,
           "review": false,
           "status": "done",
-          "lesson": "pehle-10-second"
+          "lesson": "pehle-10-second",
+          "titleHi": "Pehle 10 second: customer ka welcome"
         },
         {
           "n": 2,
-          "title": "Kab approach karein, kab space dein",
+          "title": "When to Approach, When to Give Space",
           "slug": "kab-approach-karein-kab-space-dein",
           "pdf": "Cheat sheet: customer signals",
           "review": false,
           "status": "done",
-          "lesson": "kab-approach-karein"
+          "lesson": "kab-approach-karein",
+          "titleHi": "Kab approach karein, kab space dein"
         },
         {
           "n": 3,
-          "title": "Sahi sawal: open questions se need samjho",
+          "title": "Ask the Right Questions: Open Questions",
           "slug": "sahi-sawal-open-questions-se-need-samjho",
           "pdf": "Script card: 8 open questions",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Sahi sawal: open questions se need samjho"
         },
         {
           "n": 4,
-          "title": "Sunna bhi ek skill hai",
+          "title": "Listening Is a Skill",
           "slug": "sunna-bhi-ek-skill-hai",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Sunna bhi ek skill hai"
         },
         {
           "n": 5,
-          "title": "Body language aur awaaz ka tone",
+          "title": "Body Language and Tone of Voice",
           "slug": "body-language-aur-awaaz-ka-tone",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Body language aur awaaz ka tone"
         },
         {
           "n": 6,
-          "title": "Customer ki bhasha mein baat karo",
+          "title": "Speak the Customer's Language",
           "slug": "customer-ki-bhasha-mein-baat-karo",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Customer ki bhasha mein baat karo"
         },
         {
           "n": 7,
-          "title": "Trial room tak saath: fitting room service",
+          "title": "Fitting Room Service",
           "slug": "trial-room-tak-saath-fitting-room-service",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Trial room tak saath: fitting room service"
         },
         {
           "n": 8,
-          "title": "'Nahi hai' mat bolo: out-of-stock pe kya kahein",
+          "title": "Out of Stock? Don't Just Say No",
           "slug": "nahi-hai-mat-bolo-out-of-stock-pe-kya-kahein",
           "pdf": "Script card: out-of-stock replies",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "'Nahi hai' mat bolo: out-of-stock pe kya kahein"
         },
         {
           "n": 9,
-          "title": "Last impression: thank you aur goodbye",
+          "title": "The Last Impression: Thank You and Goodbye",
           "slug": "last-impression-thank-you-aur-goodbye",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Last impression: thank you aur goodbye"
         }
       ],
-      "description": "Customer ka sahi welcome, kab paas jaana hai, kaun se sawal poochhne hain aur help kaise karni hai. Floor staff ke liye chhote, practical video lessons.",
+      "description": "Welcome every customer well, know when to approach and when to give space, ask the right questions, and help without pressure. Short, practical video lessons for store floor staff.",
       "hero": {
         "set": "store",
         "cast": {
@@ -127,763 +136,857 @@
       ],
       "heroStyle": "type",
       "heroLines": [
-        "Pehle 10 second.",
-        "Signal padho.",
-        "Sahi sawal."
-      ]
+        "First 10 seconds.",
+        "Read the signals.",
+        "Open questions."
+      ],
+      "titleHi": "Welcome se Help Tak"
     },
     {
       "id": "bechna-bina-pressure",
       "category": "Customer service",
       "role": "Sales associate",
-      "title": "Bechna, bina pressure ke",
+      "title": "Selling Without Pressure",
       "subtitle": "Helpful selling: suggest, explain, add on, close",
       "topics": [
         {
           "n": 1,
-          "title": "Product knowledge: feature nahi, fayda batao",
+          "title": "Product Knowledge: Sell Benefits, Not Features",
           "slug": "product-knowledge-feature-nahi-fayda-batao",
           "pdf": "Cheat sheet: feature vs benefit",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Product knowledge: feature nahi, fayda batao"
         },
         {
           "n": 2,
-          "title": "Sahi product suggest karna",
+          "title": "Suggesting the Right Product",
           "slug": "sahi-product-suggest-karna",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Sahi product suggest karna"
         },
         {
           "n": 3,
-          "title": "Add-on aur cross-sell: jo kaam ka ho",
+          "title": "Add-ons and Cross-selling That Help",
           "slug": "add-on-aur-cross-sell-jo-kaam-ka-ho",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Add-on aur cross-sell: jo kaam ka ho"
         },
         {
           "n": 4,
-          "title": "Upsell bina dabaav ke",
+          "title": "Upselling Without Pushing",
           "slug": "upsell-bina-dabaav-ke",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Upsell bina dabaav ke"
         },
         {
           "n": 5,
-          "title": "'Mehenga hai': price objection ka jawab",
+          "title": "\"It's Too Expensive\": Handling Price Objections",
           "slug": "mehenga-hai-price-objection-ka-jawab",
           "pdf": "Script card: price objection replies",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "'Mehenga hai': price objection ka jawab"
         },
         {
           "n": 6,
-          "title": "Compare karne wale customer ko handle karna",
+          "title": "Helping Customers Who Are Comparing",
           "slug": "compare-karne-wale-customer-ko-handle-karna",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Compare karne wale customer ko handle karna"
         },
         {
           "n": 7,
-          "title": "Decision mein madad: soft closing",
+          "title": "Helping Customers Decide: Soft Closing",
           "slug": "decision-mein-madad-soft-closing",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Decision mein madad: soft closing"
         },
         {
           "n": 8,
-          "title": "Loyalty programme ka enrolment",
+          "title": "Enrolling Customers in the Loyalty Programme",
           "slug": "loyalty-programme-ka-enrolment",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Loyalty programme ka enrolment"
         },
         {
           "n": 9,
-          "title": "Repeat customer banana",
+          "title": "Turning Shoppers into Repeat Customers",
           "slug": "repeat-customer-banana",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Repeat customer banana"
         }
-      ]
+      ],
+      "titleHi": "Bechna, bina pressure ke"
     },
     {
       "id": "mushkil-customer-aasaan-solution",
       "category": "Customer service",
       "role": "Sales associate, cashier",
-      "title": "Mushkil customer, aasaan solution",
+      "title": "Difficult Customers, Simple Solutions",
       "subtitle": "Complaints, anger and escalation on the floor",
       "topics": [
         {
           "n": 1,
-          "title": "Complaint suno, defend mat karo",
+          "title": "Listen to Complaints, Don't Get Defensive",
           "slug": "complaint-suno-defend-mat-karo",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Complaint suno, defend mat karo"
         },
         {
           "n": 2,
-          "title": "4 kadam: suno, samjho, suljhao, follow-up",
+          "title": "4 Steps: Listen, Understand, Resolve, Follow Up",
           "slug": "4-kadam-suno-samjho-suljhao-follow-up",
           "pdf": "Pocket card: 4-step complaint handling",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "4 kadam: suno, samjho, suljhao, follow-up"
         },
         {
           "n": 3,
-          "title": "Gusse wale customer ko shaant karna",
+          "title": "Calming an Angry Customer",
           "slug": "gusse-wale-customer-ko-shaant-karna",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Gusse wale customer ko shaant karna"
         },
         {
           "n": 4,
-          "title": "Sorry kab aur kaise bolein",
+          "title": "When and How to Say Sorry",
           "slug": "sorry-kab-aur-kaise-bolein",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Sorry kab aur kaise bolein"
         },
         {
           "n": 5,
-          "title": "Policy samjhana, bina rude huye",
+          "title": "Explaining Policy Without Being Rude",
           "slug": "policy-samjhana-bina-rude-huye",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Policy samjhana, bina rude huye"
         },
         {
           "n": 6,
-          "title": "Galti hamari ho toh kya karein",
+          "title": "When the Mistake Is Ours",
           "slug": "galti-hamari-ho-toh-kya-karein",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Galti hamari ho toh kya karein"
         },
         {
           "n": 7,
-          "title": "Kab manager ko bulaayein: escalation",
+          "title": "When to Call the Manager: Escalation",
           "slug": "kab-manager-ko-bulaayein-escalation",
           "pdf": "Flowchart: when to escalate",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Kab manager ko bulaayein: escalation"
         },
         {
           "n": 8,
-          "title": "Lambi queue aur intezaar ki shikayat",
+          "title": "Long Queues and Waiting Complaints",
           "slug": "lambi-queue-aur-intezaar-ki-shikayat",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Lambi queue aur intezaar ki shikayat"
         },
         {
           "n": 9,
-          "title": "Wada kiya hai toh nibhao: follow-up",
+          "title": "Keep Your Promise: Follow-up",
           "slug": "wada-kiya-hai-toh-nibhao-follow-up",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Wada kiya hai toh nibhao: follow-up"
         }
-      ]
+      ],
+      "titleHi": "Mushkil customer, aasaan solution"
     },
     {
       "id": "counter-pe-champion",
       "category": "Billing",
       "role": "Cashier",
-      "title": "Counter pe champion",
+      "title": "Billing Counter Champion",
       "subtitle": "POS, payments and cash handling at the billing counter",
       "topics": [
         {
           "n": 1,
-          "title": "Counter opening: float, POS, printer",
+          "title": "Counter Opening: Float, POS and Printer",
           "slug": "counter-opening-float-pos-printer",
           "pdf": "Checklist: counter opening",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Counter opening: float, POS, printer"
         },
         {
           "n": 2,
-          "title": "Sahi scan, tez scan",
+          "title": "Scan Right, Scan Fast",
           "slug": "sahi-scan-tez-scan",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Sahi scan, tez scan"
         },
         {
           "n": 3,
-          "title": "Payment modes: cash, card, UPI",
+          "title": "Payment Modes: Cash, Card and UPI",
           "slug": "payment-modes-cash-card-upi",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Payment modes: cash, card, UPI"
         },
         {
           "n": 4,
-          "title": "UPI: payment confirm karke hi bill do",
+          "title": "UPI: Confirm Payment Before Billing",
           "slug": "upi-payment-confirm-karke-hi-bill-do",
           "pdf": "Card: UPI payment check",
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "UPI: payment confirm karke hi bill do"
         },
         {
           "n": 5,
-          "title": "Note counter pe, change gin ke do",
+          "title": "Cash Handling: Count the Change Back",
           "slug": "note-counter-pe-change-gin-ke-do",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Note counter pe, change gin ke do"
         },
         {
           "n": 6,
-          "title": "Nakli note ki pehchaan: basics",
+          "title": "Spotting Counterfeit Notes: The Basics",
           "slug": "nakli-note-ki-pehchaan-basics",
           "pdf": "Poster: security features to check",
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Nakli note ki pehchaan: basics"
         },
         {
           "n": 7,
-          "title": "Discount, coupon aur offers sahi lagana",
+          "title": "Applying Discounts, Coupons and Offers Correctly",
           "slug": "discount-coupon-aur-offers-sahi-lagana",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Discount, coupon aur offers sahi lagana"
         },
         {
           "n": 8,
-          "title": "Void aur cancel: kab aur kaise",
+          "title": "Voids and Cancellations: When and How",
           "slug": "void-aur-cancel-kab-aur-kaise",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Void aur cancel: kab aur kaise"
         },
         {
           "n": 9,
-          "title": "Return aur exchange counter pe",
+          "title": "Returns and Exchanges at the Counter",
           "slug": "return-aur-exchange-counter-pe",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Return aur exchange counter pe"
         },
         {
           "n": 10,
-          "title": "Queue ko tez chalana",
+          "title": "Keeping the Queue Moving",
           "slug": "queue-ko-tez-chalana",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Queue ko tez chalana"
         },
         {
           "n": 11,
-          "title": "End of day: cash closing aur tally",
+          "title": "End of Day: Cash Closing and Reconciliation",
           "slug": "end-of-day-cash-closing-aur-tally",
           "pdf": "Checklist: end-of-day cash closing",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "End of day: cash closing aur tally"
         }
-      ]
+      ],
+      "titleHi": "Counter pe champion"
     },
     {
       "id": "store-khulna-band-hona",
       "category": "Operations",
       "role": "Sales associate, supervisor",
-      "title": "Store khulna, store band hona",
+      "title": "Store Opening and Closing",
       "subtitle": "Opening, closing and shift handover routines",
       "topics": [
         {
           "n": 1,
-          "title": "Opening se pehle: 20 minute ka floor walk",
+          "title": "Before Opening: The 20-Minute Floor Walk",
           "slug": "opening-se-pehle-20-minute-ka-floor-walk",
           "pdf": "Checklist: store opening",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Opening se pehle: 20 minute ka floor walk"
         },
         {
           "n": 2,
-          "title": "Lights, music, AC, signage check",
+          "title": "Lights, Music, AC and Signage Check",
           "slug": "lights-music-ac-signage-check",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Lights, music, AC, signage check"
         },
         {
           "n": 3,
-          "title": "Opening huddle: din ka plan",
+          "title": "The Opening Huddle: Plan for the Day",
           "slug": "opening-huddle-din-ka-plan",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Opening huddle: din ka plan"
         },
         {
           "n": 4,
-          "title": "Peak hours ki taiyaari",
+          "title": "Preparing for Peak Hours",
           "slug": "peak-hours-ki-taiyaari",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Peak hours ki taiyaari"
         },
         {
           "n": 5,
-          "title": "Shift handover: kuch chhoote nahi",
+          "title": "Shift Handover: Miss Nothing",
           "slug": "shift-handover-kuch-chhoote-nahi",
           "pdf": "Template: shift handover note",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Shift handover: kuch chhoote nahi"
         },
         {
           "n": 6,
-          "title": "Closing checklist",
+          "title": "The Closing Checklist",
           "slug": "closing-checklist",
           "pdf": "Checklist: store closing",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Closing checklist"
         },
         {
           "n": 7,
-          "title": "Band karte waqt: cash, keys aur security",
+          "title": "At Closing: Cash, Keys and Security",
           "slug": "band-karte-waqt-cash-keys-aur-security",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Band karte waqt: cash, keys aur security"
         }
-      ]
+      ],
+      "titleHi": "Store khulna, store band hona"
     },
     {
       "id": "stock-ki-samajh",
       "category": "Operations",
       "role": "Sales associate, store operations",
-      "title": "Stock ki samajh",
+      "title": "Understanding Stock",
       "subtitle": "From receiving to shelf: GRN, FIFO/FEFO, expiry, counts",
       "topics": [
         {
           "n": 1,
-          "title": "GRN basics: PO, invoice aur maal milao",
+          "title": "GRN Basics: Match the PO, Invoice and Goods",
           "slug": "grn-basics-po-invoice-aur-maal-milao",
           "pdf": "Checklist: goods receiving (GRN)",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "GRN basics: PO, invoice aur maal milao"
         },
         {
           "n": 2,
-          "title": "Damage ya short maal: kaise note karein",
+          "title": "Recording Damaged or Short Deliveries",
           "slug": "damage-ya-short-maal-kaise-note-karein",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Damage ya short maal: kaise note karein"
         },
         {
           "n": 3,
-          "title": "Backroom ko organise rakhna",
+          "title": "Keeping the Backroom Organised",
           "slug": "backroom-ko-organise-rakhna",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Backroom ko organise rakhna"
         },
         {
           "n": 4,
-          "title": "FIFO aur FEFO: pehle kya bikega",
+          "title": "FIFO and FEFO: What Sells First",
           "slug": "fifo-aur-fefo-pehle-kya-bikega",
           "pdf": "Poster: FIFO vs FEFO",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "FIFO aur FEFO: pehle kya bikega"
         },
         {
           "n": 5,
-          "title": "Expiry aur near-expiry check",
+          "title": "Expiry and Near-Expiry Checks",
           "slug": "expiry-aur-near-expiry-check",
           "pdf": "Log sheet: expiry check",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Expiry aur near-expiry check"
         },
         {
           "n": 6,
-          "title": "Shelf kabhi khaali nahi: replenishment",
+          "title": "Never an Empty Shelf: Replenishment",
           "slug": "shelf-kabhi-khaali-nahi-replenishment",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Shelf kabhi khaali nahi: replenishment"
         },
         {
           "n": 7,
-          "title": "Shelf facing: products ko aage lao",
+          "title": "Shelf Facing: Bring Products Forward",
           "slug": "shelf-facing-products-ko-aage-lao",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Shelf facing: products ko aage lao"
         },
         {
           "n": 8,
-          "title": "Price tag aur MRP sahi dikhna",
+          "title": "Correct Price Tags and MRP Display",
           "slug": "price-tag-aur-mrp-sahi-dikhna",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Price tag aur MRP sahi dikhna"
         },
         {
           "n": 9,
-          "title": "Cycle count: roz thoda thoda",
+          "title": "Cycle Counts: A Little Every Day",
           "slug": "cycle-count-roz-thoda-thoda",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Cycle count: roz thoda thoda"
         },
         {
           "n": 10,
-          "title": "Stock transfer aur vendor return",
+          "title": "Stock Transfers and Vendor Returns",
           "slug": "stock-transfer-aur-vendor-return",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Stock transfer aur vendor return"
         }
-      ]
+      ],
+      "titleHi": "Stock ki samajh"
     },
     {
       "id": "dikhega-toh-bikega",
       "category": "Merchandising",
       "role": "Sales associate, VM",
-      "title": "Dikhega toh bikega",
+      "title": "If It's Seen, It Sells: Visual Merchandising",
       "subtitle": "Visual merchandising basics for the store floor",
       "topics": [
         {
           "n": 1,
-          "title": "VM kyun zaroori hai",
+          "title": "Why Visual Merchandising Matters",
           "slug": "vm-kyun-zaroori-hai",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "VM kyun zaroori hai"
         },
         {
           "n": 2,
-          "title": "Planogram padhna aur follow karna",
+          "title": "Reading and Following a Planogram",
           "slug": "planogram-padhna-aur-follow-karna",
           "pdf": "Cheat sheet: reading a planogram",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Planogram padhna aur follow karna"
         },
         {
           "n": 3,
-          "title": "Eye level, buy level",
+          "title": "Eye Level Is Buy Level",
           "slug": "eye-level-buy-level",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Eye level, buy level"
         },
         {
           "n": 4,
-          "title": "Folding aur hanging standards",
+          "title": "Folding and Hanging Standards",
           "slug": "folding-aur-hanging-standards",
           "pdf": "Guide: folding standards",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Folding aur hanging standards"
         },
         {
           "n": 5,
-          "title": "Colour blocking ka simple rule",
+          "title": "The Simple Rule of Colour Blocking",
           "slug": "colour-blocking-ka-simple-rule",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Colour blocking ka simple rule"
         },
         {
           "n": 6,
-          "title": "Entrance aur window display",
+          "title": "Entrance and Window Displays",
           "slug": "entrance-aur-window-display",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Entrance aur window display"
         },
         {
           "n": 7,
-          "title": "Mannequin styling basics",
+          "title": "Mannequin Styling Basics",
           "slug": "mannequin-styling-basics",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Mannequin styling basics"
         },
         {
           "n": 8,
-          "title": "Offer aur promo signage sahi lagana",
+          "title": "Placing Offer and Promo Signage Correctly",
           "slug": "offer-aur-promo-signage-sahi-lagana",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Offer aur promo signage sahi lagana"
         },
         {
           "n": 9,
-          "title": "Roz ka VM check",
+          "title": "The Daily VM Check",
           "slug": "roz-ka-vm-check",
           "pdf": "Checklist: daily VM",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Roz ka VM check"
         }
-      ]
+      ],
+      "titleHi": "Dikhega toh bikega"
     },
     {
       "id": "har-rupaya-bachao",
       "category": "Operations",
       "role": "All store staff",
-      "title": "Har rupaya bachao",
+      "title": "Save Every Rupee: Loss Prevention",
       "subtitle": "Loss prevention and shrinkage basics",
       "topics": [
         {
           "n": 1,
-          "title": "Shrinkage kya hai: chori, damage, galtiyan",
+          "title": "What Is Shrinkage: Theft, Damage and Errors",
           "slug": "shrinkage-kya-hai-chori-damage-galtiyan",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Shrinkage kya hai: chori, damage, galtiyan"
         },
         {
           "n": 2,
-          "title": "Shoplifting ke warning signs",
+          "title": "Warning Signs of Shoplifting",
           "slug": "shoplifting-ke-warning-signs",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Shoplifting ke warning signs"
         },
         {
           "n": 3,
-          "title": "Shak ho toh kya karein, kya nahi",
+          "title": "If You Suspect Theft: Do's and Don'ts",
           "slug": "shak-ho-toh-kya-karein-kya-nahi",
           "pdf": "Card: suspicion response steps",
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Shak ho toh kya karein, kya nahi"
         },
         {
           "n": 4,
-          "title": "Trial room: tag count ka niyam",
+          "title": "Fitting Rooms: The Tag Count Rule",
           "slug": "trial-room-tag-count-ka-niyam",
           "pdf": "Card: trial room tag count",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Trial room: tag count ka niyam"
         },
         {
           "n": 5,
-          "title": "Security tag aur gate alarm baje toh",
+          "title": "When the Security Gate Alarm Sounds",
           "slug": "security-tag-aur-gate-alarm-baje-toh",
           "pdf": "Steps: when the gate alarm sounds",
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Security tag aur gate alarm baje toh"
         },
         {
           "n": 6,
-          "title": "Billing ki galti bhi loss hai",
+          "title": "Billing Errors Are Losses Too",
           "slug": "billing-ki-galti-bhi-loss-hai",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Billing ki galti bhi loss hai"
         },
         {
           "n": 7,
-          "title": "Damage handling aur markdown",
+          "title": "Handling Damage and Markdowns",
           "slug": "damage-handling-aur-markdown",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Damage handling aur markdown"
         },
         {
           "n": 8,
-          "title": "Staff ki imaandari: policies kyun hain",
+          "title": "Staff Integrity: Why the Policies Exist",
           "slug": "staff-ki-imaandari-policies-kyun-hain",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Staff ki imaandari: policies kyun hain"
         }
-      ]
+      ],
+      "titleHi": "Har rupaya bachao"
     },
     {
       "id": "floor-pe-professional",
       "category": "General",
       "role": "All store staff",
-      "title": "Floor pe professional, floor pe safe",
+      "title": "Professional and Safe on the Floor",
       "subtitle": "Grooming, conduct, teamwork and safety",
       "topics": [
         {
           "n": 1,
-          "title": "Grooming aur uniform standards",
+          "title": "Grooming and Uniform Standards",
           "slug": "grooming-aur-uniform-standards",
           "pdf": "Checklist: grooming",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Grooming aur uniform standards"
         },
         {
           "n": 2,
-          "title": "Samay ki pabandi aur shift discipline",
+          "title": "Punctuality and Shift Discipline",
           "slug": "samay-ki-pabandi-aur-shift-discipline",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Samay ki pabandi aur shift discipline"
         },
         {
           "n": 3,
-          "title": "Floor pe phone: kab aur kitna",
+          "title": "Phone Use on the Floor",
           "slug": "floor-pe-phone-kab-aur-kitna",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Floor pe phone: kab aur kitna"
         },
         {
           "n": 4,
-          "title": "Teamwork: ek doosre ki madad",
+          "title": "Teamwork: Helping Each Other",
           "slug": "teamwork-ek-doosre-ki-madad",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Teamwork: ek doosre ki madad"
         },
         {
           "n": 5,
-          "title": "Izzat se kaam: workplace conduct aur POSH basics",
+          "title": "Respect at Work: Conduct and POSH Basics",
           "slug": "izzat-se-kaam-workplace-conduct-aur-posh-basics",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Izzat se kaam: workplace conduct aur POSH basics"
         },
         {
           "n": 6,
-          "title": "Customer ka data: phone number aur privacy",
+          "title": "Customer Data: Phone Numbers and Privacy",
           "slug": "customer-ka-data-phone-number-aur-privacy",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Customer ka data: phone number aur privacy"
         },
         {
           "n": 7,
-          "title": "Fire safety: exit aur extinguisher",
+          "title": "Fire Safety: Exits and Extinguishers",
           "slug": "fire-safety-exit-aur-extinguisher",
           "pdf": "Poster: fire extinguisher use",
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Fire safety: exit aur extinguisher"
         },
         {
           "n": 8,
-          "title": "Emergency mein kya karein: evacuation",
+          "title": "In an Emergency: Evacuation",
           "slug": "emergency-mein-kya-karein-evacuation",
           "pdf": "Sheet: emergency contacts and roles",
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Emergency mein kya karein: evacuation"
         },
         {
           "n": 9,
-          "title": "Fisalne aur girne se bachaav",
+          "title": "Preventing Slips and Falls",
           "slug": "fisalne-aur-girne-se-bachaav",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Fisalne aur girne se bachaav"
         },
         {
           "n": 10,
-          "title": "Saamaan uthane ka sahi tareeka",
+          "title": "Lifting Safely",
           "slug": "saamaan-uthane-ka-sahi-tareeka",
           "pdf": null,
           "review": true,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Saamaan uthane ka sahi tareeka"
         },
         {
           "n": 11,
-          "title": "Retail mein career: aage kaise badhein",
+          "title": "Growing Your Career in Retail",
           "slug": "retail-mein-career-aage-kaise-badhein",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Retail mein career: aage kaise badhein"
         }
-      ]
+      ],
+      "titleHi": "Floor pe professional, floor pe safe"
     },
     {
       "id": "pehli-baar-supervisor",
       "category": "Management",
       "role": "Team leader, supervisor",
-      "title": "Pehli baar supervisor",
+      "title": "First-Time Supervisor",
       "subtitle": "From associate to team leader on the floor",
       "topics": [
         {
           "n": 1,
-          "title": "Associate se supervisor: soch ka badlaav",
+          "title": "From Associate to Supervisor: A New Mindset",
           "slug": "associate-se-supervisor-soch-ka-badlaav",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Associate se supervisor: soch ka badlaav"
         },
         {
           "n": 2,
-          "title": "5 minute ka morning huddle",
+          "title": "The 5-Minute Morning Huddle",
           "slug": "5-minute-ka-morning-huddle",
           "pdf": "Template: daily huddle",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "5 minute ka morning huddle"
         },
         {
           "n": 3,
-          "title": "Store ke numbers: footfall, conversion, ATV, UPT",
+          "title": "Store Numbers: Footfall, Conversion, ATV and UPT",
           "slug": "store-ke-numbers-footfall-conversion-atv-upt",
           "pdf": "Cheat sheet: store KPIs",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Store ke numbers: footfall, conversion, ATV, UPT"
         },
         {
           "n": 4,
-          "title": "Floor deployment aur zones",
+          "title": "Floor Deployment and Zones",
           "slug": "floor-deployment-aur-zones",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Floor deployment aur zones"
         },
         {
           "n": 5,
-          "title": "Floor pe coaching: turant feedback",
+          "title": "On-the-Floor Coaching: Instant Feedback",
           "slug": "floor-pe-coaching-turant-feedback",
           "pdf": "Card: feedback in 3 lines",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Floor pe coaching: turant feedback"
         },
         {
           "n": 6,
-          "title": "Naye joiner ka pehla hafta",
+          "title": "A New Joiner's First Week",
           "slug": "naye-joiner-ka-pehla-hafta",
           "pdf": "Checklist: new joiner first week",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Naye joiner ka pehla hafta"
         },
         {
           "n": 7,
-          "title": "Roster aur break planning",
+          "title": "Rosters and Break Planning",
           "slug": "roster-aur-break-planning",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Roster aur break planning"
         },
         {
           "n": 8,
-          "title": "Team mein jhagda: kaise sulajhayein",
+          "title": "Resolving Conflict in the Team",
           "slug": "team-mein-jhagda-kaise-sulajhayein",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Team mein jhagda: kaise sulajhayein"
         },
         {
           "n": 9,
-          "title": "Customer escalation: supervisor ka role",
+          "title": "Customer Escalations: The Supervisor's Role",
           "slug": "customer-escalation-supervisor-ka-role",
           "pdf": null,
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Customer escalation: supervisor ka role"
         },
         {
           "n": 10,
-          "title": "Shift report likhna",
+          "title": "Writing the Shift Report",
           "slug": "shift-report-likhna",
           "pdf": "Template: shift report",
           "review": false,
-          "status": "todo"
+          "status": "todo",
+          "titleHi": "Shift report likhna"
         }
-      ]
+      ],
+      "titleHi": "Pehli baar supervisor"
     }
   ]
 }

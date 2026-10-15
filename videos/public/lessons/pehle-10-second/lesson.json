@@ -1,6 +1,6 @@
 {
-  "title": "Pehle 10 second: customer ka welcome",
-  "course": "Customer handling",
+  "title": "The First 10 Seconds: Welcoming the Customer",
+  "course": "Customer service",
   "lessonLabel": "Micro-lesson",
   "voiceover": "voiceover.mp3",
   "voice": {
@@ -446,5 +446,6 @@
       "text": "Pehle 10 second: nazar, smile, welcome.",
       "highlight": "nazar, smile, welcome"
     }
-  ]
+  ],
+  "titleHi": "Pehle 10 second: customer ka welcome"
 }

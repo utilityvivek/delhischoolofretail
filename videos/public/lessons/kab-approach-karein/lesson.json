@@ -1,5 +1,5 @@
 {
-  "title": "Kab approach karein, kab space dein",
+  "title": "When to Approach, When to Give Space",
   "course": "Customer service",
   "lessonLabel": "Micro-lesson",
   "voiceover": "voiceover.mp3",
@@ -531,5 +531,6 @@
       "text": "Pehle signal padho, phir paas jao.",
       "highlight": "signal padho"
     }
-  ]
+  ],
+  "titleHi": "Kab approach karein, kab space dein"
 }

@@ -7,34 +7,78 @@
       "head": "Need samjho",
       "tone": "ink",
       "items": [
-        { "icon": "chat", "text": "\"Aaj kis occasion ke liye dekh rahe hain?\"" },
-        { "icon": "user", "text": "\"Kis ke liye le rahe hain?\"" },
-        { "icon": "store", "text": "\"Kahan pehnenge ya use karenge?\"" },
-        { "icon": "star", "text": "\"Pehle kya use kiya tha, kaisa laga?\"" }
+        {
+          "icon": "chat",
+          "text": "\"Aaj kis occasion ke liye dekh rahe hain?\""
+        },
+        {
+          "icon": "user",
+          "text": "\"Kis ke liye le rahe hain?\""
+        },
+        {
+          "icon": "store",
+          "text": "\"Kahan pehnenge ya use karenge?\""
+        },
+        {
+          "icon": "star",
+          "text": "\"Pehle kya use kiya tha, kaisa laga?\""
+        }
       ],
       "doTitle": "Inke badle mat poochho",
-      "do": ["\"Kuch chahiye?\"", "\"Help karoon?\"", "\"Yeh pasand aaya?\""]
+      "do": [
+        "\"Kuch chahiye?\"",
+        "\"Help karoon?\"",
+        "\"Yeh pasand aaya?\""
+      ]
     },
     {
       "head": "Choice samjho",
       "tone": "lime",
       "items": [
-        { "icon": "sparkle", "text": "\"Kaisa fit ya style pasand hai?\"" },
-        { "icon": "eye", "text": "\"Kaun sa colour mann mein hai?\"" },
-        { "icon": "tag", "text": "\"Kis range mein dekh rahe hain?\"" },
-        { "icon": "bag", "text": "\"Dono mein se kya achha laga, aur kyun?\"" }
+        {
+          "icon": "sparkle",
+          "text": "\"Kaisa fit ya style pasand hai?\""
+        },
+        {
+          "icon": "eye",
+          "text": "\"Kaun sa colour mann mein hai?\""
+        },
+        {
+          "icon": "tag",
+          "text": "\"Kis range mein dekh rahe hain?\""
+        },
+        {
+          "icon": "bag",
+          "text": "\"Dono mein se kya achha laga, aur kyun?\""
+        }
       ],
       "doTitle": "Phir kya karein",
-      "do": ["Ek sawal, phir poora jawab suno", "Do-teen sawal kaafi hain", "Jawab ke hisaab se 2-3 options dikhao"]
+      "do": [
+        "Ek sawal, phir poora jawab suno",
+        "Do-teen sawal kaafi hain",
+        "Jawab ke hisaab se 2-3 options dikhao"
+      ]
     }
   ],
   "rule": "Sawal kholo, need samjho.",
   "ruleHighlight": "need samjho",
   "ruleSub": "Phir sahi product dikhao.",
-  "steps": { "title": "Floor pe, har customer ke saath", "items": [
-    ["Poochho", "Kya, kaun sa, kaisa, kis liye se shuru karo."],
-    ["Suno", "Beech mein mat toko. Jo bola, use dohraao."],
-    ["Dikhao", "Need ke hisaab se 2-3 options, bas."]
-  ] },
-  "lesson": "Micro-lesson · Sahi sawal: open questions se need samjho"
+  "steps": {
+    "title": "Floor pe, har customer ke saath",
+    "items": [
+      [
+        "Poochho",
+        "Kya, kaun sa, kaisa, kis liye se shuru karo."
+      ],
+      [
+        "Suno",
+        "Beech mein mat toko. Jo bola, use dohraao."
+      ],
+      [
+        "Dikhao",
+        "Need ke hisaab se 2-3 options, bas."
+      ]
+    ]
+  },
+  "lesson": "Micro-lesson · Ask the Right Questions: Open Questions"
 }
