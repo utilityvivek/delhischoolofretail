@@ -147,3 +147,17 @@ and tag headers. Keep on-screen text short; the captions carry the full words.
 - Burned-in captions, word-by-word highlight, sized for each format's safe area
 - Progress bar, header with course and lesson
 - SFX on transitions and arrivals; the music bed fades in, ducks under the voice, and fades out
+
+## Shareable PDFs
+
+Topics marked with a PDF in `curriculum/` get a one-page download (A4, phone-readable):
+
+1. Write `public/lessons/<slug>/pdf.json`. Use `kab-approach-karein` as the model:
+   `kind`, `title`, `subtitle`, two `columns` (each with `head`, `tone` ink/lime, `items`
+   with icon + text, and a `do` list), a `rule` line, and optional 3 `steps`.
+2. `npm run pdf -- <slug>` writes `out/<slug>.pdf` and `out/<slug>-pdf-preview.png`
+   (the PNG is ready to post on WhatsApp or Instagram).
+
+The PDF uses the logo, the category tag, the lesson's icons, the copyright line,
+the site address and an "Apni team ke saath share karein" line. Like the videos,
+it never mentions course cost.

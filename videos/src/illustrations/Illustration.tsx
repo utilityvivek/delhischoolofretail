@@ -157,7 +157,8 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
         )}
         {bubble && speaker ? (
           <Bubble x={speaker.x + (bubble.who === 'associate' ? 40 : -40)} y={FLOOR - 470} text={bubble.text} p={bubbleP}
-            side={speaker.x > cx ? 'left' : 'right'} maxW={Math.min(620, vw * 0.62)} minY={vy + (visual.label ? 90 : 24) * (vh / height)} />
+            side={speaker.x > cx ? 'left' : 'right'} maxW={Math.min(620, vw * 0.62)} minY={vy + (visual.label ? 90 : 24) * (vh / height)}
+            minX={cx - vw / 2 + 24 * (vh / height)} maxX={cx + vw / 2 - 24 * (vh / height)} />
         ) : null}
       </svg>
       {visual.label ? (

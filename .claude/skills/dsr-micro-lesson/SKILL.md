@@ -78,7 +78,8 @@ law, money or policy: keep claims general and list them for the owner to check.
 2. Write `lesson.json` (lines and scenes with visuals), then `npm run estimate -- <slug>`.
 3. `npm run storyboard -- <slug>`; check the frames yourself and fix layout issues.
 4. Voice (above), retime, then `npm run render -- <slug>` (loudness-normalised to -16 LUFS).
-5. Spot-check frames against captions, send both MP4s, and commit on the working branch (never `main`, no PR unless asked).
+5. If the topic has a PDF in the plan: write `pdf.json` and run `npm run pdf -- <slug>`; check the preview PNG fits one page.
+6. Spot-check frames against captions, send both MP4s (and the PDF), and commit on the working branch (never `main`, no PR unless asked).
 
 Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell`.
 

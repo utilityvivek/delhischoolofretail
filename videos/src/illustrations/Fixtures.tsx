@@ -128,8 +128,8 @@ export const Storefront: React.FC<{ x: number; width?: number; label?: string; h
 };
 
 // Speech bubble anchored to a point (the speaker's head).
-export const Bubble: React.FC<{ x: number; y: number; text: string; dark?: boolean; p: number; maxW?: number; side?: 'left' | 'right'; minY?: number }> = ({
-  x, y, text, dark = true, p, maxW = 560, side = 'right', minY = -Infinity,
+export const Bubble: React.FC<{ x: number; y: number; text: string; dark?: boolean; p: number; maxW?: number; side?: 'left' | 'right'; minY?: number; minX?: number; maxX?: number }> = ({
+  x, y, text, dark = true, p, maxW = 560, side = 'right', minY = -Infinity, minX = -Infinity, maxX = Infinity,
 }) => {
   // naive wrap: ~22 px per char at 40px font
   const words = text.split(' ');
@@ -141,14 +141,27 @@ export const Bubble: React.FC<{ x: number; y: number; text: string; dark?: boole
   if (cur) lines.push(cur);
   const w = Math.min(maxW, Math.max(...lines.map((l) => l.length)) * 21) + 56;
   const h = lines.length * 50 + 40;
-  const bx = side === 'right' ? x + 30 : x - 30 - w;
-  // keep the bubble inside the visible frame (minY = top of the view)
-  const by = Math.max(minY, y - h - 30);
+  // keep it inside the visible frame horizontally too
+  // keep the bubble inside the visible frame (minY = top of the view); if there
+  // is no room above the speaker, sit beside their head instead
+  const naturalBy = y - h - 30;
+  const by = Math.max(minY, naturalBy);
+  const beside = by > naturalBy + 1;
+  let bx = side === 'right' ? x + 30 : x - 30 - w;
+  if (beside) bx = side === 'right' ? Math.max(bx, x + 80) : Math.min(bx, x - 80 - w);
+  bx = Math.max(minX, Math.min(maxX - w, bx));
+  // pointer: down to the head when above it, sideways when beside it
+  const headY = y + 70;
+  const pointer = beside
+    ? (bx > x
+        ? `M${bx + 2} ${Math.min(by + h - 24, headY - 22)} L${x + 58} ${headY} L${bx + 2} ${Math.min(by + h - 4, headY + 18)} Z`
+        : `M${bx + w - 2} ${Math.min(by + h - 24, headY - 22)} L${x - 58} ${headY} L${bx + w - 2} ${Math.min(by + h - 4, headY + 18)} Z`)
+    : `M${Math.max(bx + 24, Math.min(bx + w - 84, x - 30))} ${by + h - 2} L${x} ${y - 6} L${Math.max(bx + 84, Math.min(bx + w - 24, x + 30))} ${by + h - 2} Z`;
   const s = 0.6 + 0.4 * p;
   return (
     <g opacity={Math.min(1, p * 1.6)} transform={`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`}>
       <rect x={bx} y={by} width={w} height={h} rx={28} fill={dark ? P.ink : P.surface} stroke={dark ? 'none' : P.borderStrong} strokeWidth={3} />
-      <path d={side === 'right' ? `M${bx + 30} ${by + h - 2} L${x + 6} ${y - 6} L${bx + 90} ${by + h - 2} Z` : `M${bx + w - 30} ${by + h - 2} L${x - 6} ${y - 6} L${bx + w - 90} ${by + h - 2} Z`}
+      <path d={pointer}
         fill={dark ? P.ink : P.surface} />
       {lines.map((l, i) => (
         <text key={i} x={bx + 28} y={by + 62 + i * 50} fontFamily="Bricolage Grotesque" fontWeight={620} fontSize={38} fill={dark ? P.surface : P.ink}>{l}</text>

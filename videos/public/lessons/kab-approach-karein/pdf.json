@@ -1,0 +1,91 @@
+{
+  "kind": "Cheat sheet",
+  "title": "Kab paas jaayein, kab space dein",
+  "subtitle": "Customer ke signals padho. Sahi waqt pe help karo, bina pressure ke.",
+  "columns": [
+    {
+      "head": "Space do, jab customer…",
+      "tone": "ink",
+      "items": [
+        {
+          "icon": "door",
+          "text": "Abhi-abhi store mein aaya hai"
+        },
+        {
+          "icon": "eye",
+          "text": "Aaram se browse kar raha hai"
+        },
+        {
+          "icon": "phone",
+          "text": "Phone pe baat kar raha hai"
+        },
+        {
+          "icon": "chat",
+          "text": "Family ya dost ke saath discuss kar raha hai"
+        },
+        {
+          "icon": "ear",
+          "text": "Keh chuka hai: \"Bas dekh rahe hain\""
+        }
+      ],
+      "doTitle": "Kya karein",
+      "do": [
+        "Smile karo, welcome bolo",
+        "Do-teen kadam door raho",
+        "Nazar rakho, peeche mat pado"
+      ]
+    },
+    {
+      "head": "Paas jao, jab customer…",
+      "tone": "lime",
+      "items": [
+        {
+          "icon": "bag",
+          "text": "Product utha ke dekh raha hai"
+        },
+        {
+          "icon": "tag",
+          "text": "Size ya tag check kar raha hai"
+        },
+        {
+          "icon": "sparkle",
+          "text": "Do cheezein compare kar raha hai"
+        },
+        {
+          "icon": "user",
+          "text": "Idhar-udhar staff ko dhoondh raha hai"
+        },
+        {
+          "icon": "smile",
+          "text": "Aapse eye contact kar raha hai"
+        }
+      ],
+      "doTitle": "Kya bolein",
+      "do": [
+        "\"Koi aur size chahiye? Main dhoondh ke laati hoon.\"",
+        "\"Dono mein farak bata doon?\"",
+        "\"Main yahin hoon, kuch chahiye toh bataiye.\""
+      ]
+    }
+  ],
+  "rule": "Pehle signal padho, phir paas jao.",
+  "ruleSub": "Nazar rakho, peeche mat pado.",
+  "lesson": "Micro-lesson 2 · Kab approach karein, kab space dein",
+  "steps": {
+    "title": "Floor pe, har customer ke saath",
+    "items": [
+      [
+        "Welcome",
+        "Pehle 10 second mein nazar, smile aur greeting."
+      ],
+      [
+        "Signal padho",
+        "Door se dekho: browse kar rahe hain ya help dhoondh rahe hain?"
+      ],
+      [
+        "Sahi waqt pe help",
+        "Signal mile toh paas jao. Mana karein toh: \"Main yahin hoon.\""
+      ]
+    ]
+  }
+}

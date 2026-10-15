@@ -23,7 +23,7 @@ Legend: **PDF** = shareable one-pager · **Review** = has safety, legal, money o
 *Greeting customers and understanding what they need* · Customer service · for Sales associate
 
 1. Pehle 10 second: customer ka welcome · ✓
-2. Kab approach karein, kab space dein · **PDF:** Cheat sheet: customer signals
+2. Kab approach karein, kab space dein · **PDF:** Cheat sheet: customer signals · ✓
 3. Sahi sawal: open questions se need samjho · **PDF:** Script card: 8 open questions
 4. Sunna bhi ek skill hai
 5. Body language aur awaaz ka tone

@@ -15,7 +15,8 @@
           "slug": "pehle-10-second-customer-ka-welcome",
           "pdf": null,
           "review": false,
-          "status": "done"
+          "status": "done",
+          "lesson": "pehle-10-second"
         },
         {
           "n": 2,
@@ -23,7 +24,8 @@
           "slug": "kab-approach-karein-kab-space-dein",
           "pdf": "Cheat sheet: customer signals",
           "review": false,
-          "status": "todo"
+          "status": "done",
+          "lesson": "kab-approach-karein"
         },
         {
           "n": 3,

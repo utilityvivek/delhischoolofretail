@@ -1,0 +1,495 @@
+{
+  "title": "Kab approach karein, kab space dein",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson 2",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceUsed": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Customer abhi store mein aaya… aur aap turant peeche lag gaye?",
+      "say": "कस्टमर अभी स्टोर में आया… [short pause] और आप तुरंत पीछे लग गए?",
+      "tag": "curious",
+      "start": 0,
+      "end": 3.513
+    },
+    {
+      "id": "l2",
+      "text": "Jawab aata hai: 'Bas dekh rahe hain.'",
+      "say": "जवाब आता है: बस देख रहे हैं।",
+      "tag": "sighs",
+      "start": 4.185,
+      "end": 7.297
+    },
+    {
+      "id": "l3",
+      "text": "Aur customer pressure feel karta hai.",
+      "say": "और कस्टमर प्रेशर फ़ील करता है।",
+      "tag": "serious",
+      "start": 7.904,
+      "end": 9.766
+    },
+    {
+      "id": "l4",
+      "text": "Asli skill hai signal padhna: kab paas jaana hai, kab space dena hai.",
+      "say": "असली स्किल है सिग्नल पढ़ना: कब पास जाना है, कब स्पेस देना है।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 10.768,
+      "end": 15.058
+    },
+    {
+      "id": "l5",
+      "text": "Space do, jab customer abhi-abhi aaya hai aur browse kar raha hai,",
+      "say": "स्पेस दो, जब कस्टमर अभी-अभी आया है और ब्राउज़ कर रहा है,",
+      "tag": "calm",
+      "start": 15.653,
+      "end": 19.326
+    },
+    {
+      "id": "l6",
+      "text": "phone pe baat kar raha hai, ya family ke saath discuss kar raha hai.",
+      "say": "फ़ोन पे बात कर रहा है, या फ़ैमिली के साथ डिस्कस कर रहा है।",
+      "tag": "calm",
+      "start": 19.811,
+      "end": 23.018
+    },
+    {
+      "id": "l7",
+      "text": "Paas jao, jab customer koi product utha ke dekhe, size ya tag check kare,",
+      "say": "पास जाओ, जब कस्टमर कोई प्रोडक्ट उठा के देखे, साइज़ या टैग चेक करे,",
+      "tag": "upbeat",
+      "pauseBefore": "long",
+      "start": 23.656,
+      "end": 28.151
+    },
+    {
+      "id": "l8",
+      "text": "do cheezein compare kare, ya idhar-udhar staff ko dhoondhe.",
+      "say": "दो चीज़ें कंपेयर करे, या इधर-उधर स्टाफ़ को ढूँढे।",
+      "tag": "upbeat",
+      "start": 28.484,
+      "end": 31.488
+    },
+    {
+      "id": "l9",
+      "text": "Ek example dekhte hain.",
+      "say": "एक एग्ज़ाम्पल देखते हैं।",
+      "tag": "curious",
+      "pauseBefore": "long",
+      "start": 32.107,
+      "end": 33.069
+    },
+    {
+      "id": "l10",
+      "text": "Mall ka fashion store. Ritu table ke paas hai.",
+      "say": "मॉल का फ़ैशन स्टोर। रितु टेबल के पास है।",
+      "tag": "storytelling",
+      "start": 33.622,
+      "end": 36.441
+    },
+    {
+      "id": "l11",
+      "text": "Customer aati hain, collection dekhti hain. Ritu bas smile karti hai, aur door se nazar rakhti hai.",
+      "say": "कस्टमर आती हैं, कलेक्शन देखती हैं। रितु बस स्माइल करती है, और दूर से नज़र रखती है।",
+      "tag": "calm",
+      "start": 36.943,
+      "end": 42.4
+    },
+    {
+      "id": "l12",
+      "text": "Phir customer ek top uthaati hain, size tag dekhti hain, aur idhar-udhar dekhti hain.",
+      "say": "फिर कस्टमर एक टॉप उठाती हैं, साइज़ टैग देखती हैं, और इधर-उधर देखती हैं।",
+      "tag": "slowly",
+      "start": 42.977,
+      "end": 48.001
+    },
+    {
+      "id": "l13",
+      "text": "Yahi signal hai. Ritu paas jaati hai:",
+      "say": "यही सिग्नल है। रितु पास जाती है:",
+      "tag": "excited",
+      "start": 48.467,
+      "end": 50.647
+    },
+    {
+      "id": "l14",
+      "text": "Koi aur size chahiye? Main dhoondh ke laati hoon.",
+      "say": "कोई और साइज़ चाहिए? मैं ढूँढ के लाती हूँ।",
+      "tag": "warmly",
+      "start": 51.091,
+      "end": 53.049
+    },
+    {
+      "id": "l15",
+      "text": "Customer ko help mili, bina pressure ke.",
+      "say": "कस्टमर को हेल्प मिली, बिना प्रेशर के।",
+      "tag": "happy",
+      "start": 53.494,
+      "end": 55.603
+    },
+    {
+      "id": "l16",
+      "text": "Aur agar customer bole 'bas dekh rahe hain'? Toh smile karo aur kaho: main yahin hoon.",
+      "say": "और अगर कस्टमर बोले बस देख रहे हैं? तो स्माइल करो और कहो: मैं यहीं हूँ।",
+      "tag": "friendly",
+      "pauseBefore": "long",
+      "start": 56.131,
+      "end": 60.943
+    },
+    {
+      "id": "l17",
+      "text": "Yaad rakho: pehle signal padho, phir paas jao.",
+      "say": "याद रखो: पहले सिग्नल पढ़ो… फिर पास जाओ।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 61.524,
+      "end": 64.907
+    },
+    {
+      "id": "l18",
+      "text": "Nazar rakho, peeche mat pado.",
+      "say": "नज़र रखो, पीछे मत पड़ो।",
+      "tag": "happy",
+      "start": 65.414,
+      "end": 67.256
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Socho zara",
+      "text": "Customer aaya, aap peeche lag gaye?",
+      "highlight": "peeche lag gaye",
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "associate": {
+              "look": "left"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 0.2,
+            "customer": {
+              "x": 330,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 1.4,
+            "associate": {
+              "x": 480,
+              "mouth": "smile"
+            },
+            "customer": {
+              "look": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l2",
+      "visual": {
+        "set": "store",
+        "label": "Pressure",
+        "beats": [
+          {
+            "associate": {
+              "x": 480,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 330,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l2",
+            "bubble": {
+              "who": "customer",
+              "text": "Bas dekh rahe hain."
+            }
+          },
+          {
+            "at": "l3",
+            "bubble": null,
+            "customer": {
+              "look": "down"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "hook",
+      "from": "l4",
+      "kicker": "Asli skill",
+      "text": "Signal padho.",
+      "highlight": "Signal padho",
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "associate": {
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1250,
+              "look": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "points",
+      "from": "l5",
+      "title": "Space do, jab customer…",
+      "items": [
+        {
+          "icon": "user",
+          "text": "Abhi aaya hai, browse kar raha hai",
+          "at": "l5"
+        },
+        {
+          "icon": "phone",
+          "text": "Phone pe baat kar raha hai",
+          "at": "l6"
+        },
+        {
+          "icon": "chat",
+          "text": "Family ke saath discuss kar raha hai",
+          "at": "l6"
+        }
+      ],
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "associate": {
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1250,
+              "look": "right"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "points",
+      "from": "l7",
+      "title": "Paas jao, jab customer…",
+      "items": [
+        {
+          "icon": "bag",
+          "text": "Product utha ke dekhe",
+          "at": "l7"
+        },
+        {
+          "icon": "tag",
+          "text": "Size ya tag check kare",
+          "at": "l7"
+        },
+        {
+          "icon": "eye",
+          "text": "Do cheezein compare kare",
+          "at": "l8"
+        },
+        {
+          "icon": "user",
+          "text": "Idhar-udhar staff dhoondhe",
+          "at": "l8"
+        }
+      ],
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "associate": {
+              "look": "right"
+            },
+            "customer": {
+              "x": 1250,
+              "look": "left",
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l8",
+            "delay": 1,
+            "associate": {
+              "x": 960,
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l9",
+      "visual": {
+        "set": "store",
+        "label": "Example",
+        "beats": [
+          {
+            "associate": {
+              "look": "forward"
+            }
+          },
+          {
+            "at": "l11",
+            "customer": {
+              "x": 1250,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 1.8,
+            "associate": {
+              "look": "right",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l12",
+            "customer": {
+              "arms": "open",
+              "look": "forward"
+            }
+          },
+          {
+            "at": "l12",
+            "delay": 1.8,
+            "customer": {
+              "look": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l13",
+      "visual": {
+        "set": "store",
+        "label": "Signal mila",
+        "beats": [
+          {
+            "associate": {
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1250,
+              "look": "left",
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l13",
+            "delay": 0.6,
+            "associate": {
+              "x": 1000
+            }
+          },
+          {
+            "at": "l14",
+            "bubble": {
+              "who": "associate",
+              "text": "Koi aur size chahiye? Main dhoondh ke laati hoon."
+            }
+          },
+          {
+            "at": "l15",
+            "bubble": null,
+            "customer": {
+              "mouth": "smile",
+              "arms": "bag"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "hook",
+      "from": "l16",
+      "kicker": "Agar mana kar dein",
+      "text": "Smile karo: main yahin hoon.",
+      "highlight": "main yahin hoon",
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1250,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 0.3,
+            "bubble": {
+              "who": "customer",
+              "text": "Bas dekh rahe hain."
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 2.6,
+            "bubble": {
+              "who": "associate",
+              "text": "Main yahin hoon."
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 4.2,
+            "bubble": null,
+            "associate": {
+              "x": 740
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l17",
+      "head": "Yaad rakho",
+      "text": "Pehle signal padho, phir paas jao.",
+      "highlight": "signal padho"
+    }
+  ]
+}

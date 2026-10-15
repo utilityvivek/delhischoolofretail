@@ -16,11 +16,12 @@ export const Points: React.FC<{ scene: Extract<Scene, { type: 'points' }> }> = (
   const starts = scene.items.map((it, i) => at(it.at, pointDelay(i)));
   const activeIdx = starts.reduce((acc, s, i) => (frame >= s ? i : acc), -1);
   const v = scene.visual;
-  const size = v ? (L.isReel ? 50 : 56) : L.isReel ? 56 : 68;
+  const many = scene.items.length > 3;
+  const size = v ? (L.isReel ? (many ? 44 : 50) : 56) : L.isReel ? 56 : 68;
   const list = (
-    <div style={{ width: v && !L.isReel ? 820 : '100%', maxWidth: L.isReel ? 940 : 1400, display: 'flex', flexDirection: 'column', gap: L.isReel ? 26 : 30, fontFamily: FONT, flexShrink: 0 }}>
+    <div style={{ width: v && !L.isReel ? 820 : '100%', maxWidth: L.isReel ? 940 : 1400, display: 'flex', flexDirection: 'column', gap: L.isReel ? (many ? 18 : 26) : 30, fontFamily: FONT, flexShrink: 0 }}>
       {scene.title ? (
-        <div style={{ fontSize: L.isReel ? 76 : 80, fontWeight: 740, letterSpacing: '-0.035em', lineHeight: 1.05, marginBottom: 10 }}>{scene.title}</div>
+        <div style={{ fontSize: L.isReel ? (v && many ? 62 : 76) : 80, fontWeight: 740, letterSpacing: '-0.035em', lineHeight: 1.05, marginBottom: 10 }}>{scene.title}</div>
       ) : null}
       {scene.items.map((it, i) => {
         const p = spring({ frame: frame - starts[i], fps, config: SPRING.snappy });
@@ -55,7 +56,7 @@ export const Points: React.FC<{ scene: Extract<Scene, { type: 'points' }> }> = (
   return (
     <div style={{ width: '100%', display: 'flex', flexDirection: L.isReel ? 'column-reverse' : 'row', alignItems: 'center', gap: L.isReel ? 40 : 60 }}>
       {list}
-      <Illustration visual={v} width={L.isReel ? 940 : 760} height={L.isReel ? 470 : 620} delay={4} />
+      <Illustration visual={v} width={L.isReel ? 940 : 760} height={L.isReel ? (many ? 380 : 470) : 620} delay={4} />
     </div>
   );
 };
