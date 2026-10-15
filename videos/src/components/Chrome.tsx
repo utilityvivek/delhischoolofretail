@@ -81,3 +81,19 @@ export const Rail: React.FC<{ progress: number; y: number; color?: string }> = (
     />
   );
 };
+
+// Copyright line: text only, small, bottom-centre on every frame.
+export const Copyright: React.FC = () => {
+  const L = useLayout();
+  return (
+    <div
+      style={{
+        position: 'absolute', left: 0, right: 0, bottom: L.isReel ? 64 : 26,
+        textAlign: 'center', fontFamily: FONT, fontSize: L.isReel ? 26 : 22, fontWeight: 500,
+        color: C.muted, letterSpacing: '0.01em',
+      }}
+    >
+      © Delhi School of Retail
+    </div>
+  );
+};

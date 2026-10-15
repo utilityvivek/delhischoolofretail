@@ -15,8 +15,9 @@ import { Points } from './scenes/Points';
 import { Chat } from './scenes/Chat';
 import { Compare } from './scenes/Compare';
 import { Recap } from './scenes/Recap';
+import { Story } from './scenes/Story';
 import { Captions } from './components/Captions';
-import { Header, ProgressBar } from './components/Chrome';
+import { Copyright, Header, ProgressBar } from './components/Chrome';
 
 export type LessonProps = { lesson: string; data?: LessonT };
 
@@ -29,6 +30,7 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'chat': return <Chat scene={scene} />;
     case 'compare': return <Compare scene={scene} />;
     case 'recap': return <Recap scene={scene} />;
+    case 'story': return <Story scene={scene} />;
   }
 };
 
@@ -70,6 +72,8 @@ export const Lesson: React.FC<LessonProps> = ({ data }) => {
       <Sequence from={durationInFrames - outroF} name="Outro">
         <Outro />
       </Sequence>
+
+      <Copyright />
 
       {/* audio */}
       <Html5Audio src={staticFile(lesson.music ?? 'music/bed-warm.wav')} loop volume={music} />

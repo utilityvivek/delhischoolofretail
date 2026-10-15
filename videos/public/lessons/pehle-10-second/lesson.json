@@ -1,172 +1,171 @@
 {
-  "title": "Pehle 10 second: customer ka swagat",
+  "title": "Pehle 10 second: customer ka welcome",
   "course": "Customer handling",
   "lessonLabel": "Micro-lesson 1",
-  "voiceover": "voiceover.mp3",
+  "voiceover": null,
   "voice": {
-    "provider": "sarvam",
-    "model": "bulbul:v3",
-    "speaker": "shubh",
-    "language": "hi-IN",
-    "pace": 1,
-    "temperature": 0.75,
-    "gap": 0.35
-  },
-  "voiceUsed": {
     "provider": "elevenlabs",
-    "model": "eleven_v3",
-    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "model": "eleven_v4",
     "voice_id": "FmBhnvP58BK0vz65OOj7",
-    "prompt": "voiceover.elevenlabs-prompt.txt"
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
   },
   "lines": [
     {
       "id": "l1",
-      "text": "Customer dukaan mein aaya… aur aapne dekha tak nahi?",
-      "say": "कस्टमर दुकान में आया… और आपने देखा तक नहीं?",
-      "pace": 0.95,
-      "start": 0,
-      "end": 4.237
+      "text": "Customer store mein aaya… aur aapne dekha tak nahi?",
+      "say": "कस्टमर स्टोर में आया… [short pause] और आपने देखा तक नहीं?",
+      "tag": "curious",
+      "start": 0.15,
+      "end": 4.16
     },
     {
       "id": "l2",
-      "text": "Bas. Wahin pe sale haath se nikal gaya.",
-      "say": "बस। वहीं पे सेल हाथ से निकल गया।",
-      "start": 6.047,
-      "end": 8.481
+      "text": "Mall mein agla store sirf das kadam door hai.",
+      "say": "मॉल में अगला स्टोर सिर्फ़ दस कदम दूर है।",
+      "tag": "serious",
+      "start": 4.51,
+      "end": 8.12
     },
     {
       "id": "l3",
-      "text": "Customer pehle 10 second mein hi decide kar leta hai…",
-      "say": "कस्टमर पहले दस सेकंड में ही डिसाइड कर लेता है…",
-      "pauseBefore": 0.5,
-      "start": 9.543,
-      "end": 12.101
+      "text": "Pehle 10 second mein customer ko feel ho jaata hai…",
+      "say": "पहले दस सेकंड में कस्टमर को फ़ील हो जाता है…",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 9.02,
+      "end": 13.42
     },
     {
       "id": "l4",
-      "text": "yahan mera swagat hai, ya nahi.",
-      "say": "यहाँ मेरा स्वागत है, या नहीं।",
-      "pauseBefore": 0.2,
-      "pace": 0.92,
-      "start": 12.635,
-      "end": 14.898
+      "text": "yahan mera welcome hai, ya nahi.",
+      "say": "यहाँ मेरा वेलकम है, या नहीं।",
+      "tag": "softly",
+      "start": 13.77,
+      "end": 16.41
     },
     {
       "id": "l5",
       "text": "Toh in 10 second mein, sirf teen kaam karne hain.",
       "say": "तो इन दस सेकंड में, सिर्फ़ तीन काम करने हैं।",
-      "start": 15.6,
-      "end": 18.166
+      "tag": "encouraging",
+      "start": 16.76,
+      "end": 20.93
     },
     {
       "id": "l6",
-      "text": "Ek: kaam roko, aur nazar uthao.",
-      "say": "एक: काम रोको, और नज़र उठाओ।",
-      "pace": 1.05,
-      "start": 18.878,
-      "end": 22.799
+      "text": "Ek: kaam rok ke, nazar uthao.",
+      "say": "एक: काम रोक के, नज़र उठाओ।",
+      "tag": "upbeat",
+      "start": 21.28,
+      "end": 24.1
     },
     {
       "id": "l7",
       "text": "Do: ek asli si smile.",
       "say": "दो: एक असली सी स्माइल।",
-      "pace": 1.05,
-      "start": 23.328,
-      "end": 24.744
+      "tag": "happy",
+      "start": 24.45,
+      "end": 26.7
     },
     {
       "id": "l8",
-      "text": "Teen: pyaar se greet karo. Namaste ji, aaiye!",
-      "say": "तीन: प्यार से ग्रीट करो। नमस्ते जी, आइए!",
-      "pace": 1.05,
-      "start": 25.512,
-      "end": 29.518
+      "text": "Teen: greet karo. Good evening, welcome!",
+      "say": "तीन: ग्रीट करो। गुड ईवनिंग, वेलकम!",
+      "tag": "cheerful",
+      "start": 27.05,
+      "end": 29.87
     },
     {
       "id": "l9",
       "text": "Ek example dekhte hain.",
       "say": "एक एग्ज़ाम्पल देखते हैं।",
-      "pauseBefore": 0.6,
-      "start": 31.358,
-      "end": 32.44
+      "tag": "curious",
+      "pauseBefore": "long",
+      "start": 30.77,
+      "end": 32.46
     },
     {
       "id": "l10",
-      "text": "Sunday ki bheed, saree ki dukaan. Ritu sarees fold kar rahi hai.",
-      "say": "संडे की भीड़, साड़ी की दुकान। रितु साड़ियाँ फ़ोल्ड कर रही है।",
-      "start": 33.237,
-      "end": 37.314
+      "text": "Saturday shaam, mall ka fashion store. Ritu entrance ke paas denim fold kar rahi hai.",
+      "say": "सैटरडे शाम, मॉल का फ़ैशन स्टोर। रितु एंट्रेंस के पास डेनिम फ़ोल्ड कर रही है।",
+      "tag": "storytelling",
+      "start": 32.81,
+      "end": 38.91
     },
     {
       "id": "l11",
-      "text": "Ek aunty andar aati hain, thoda wait karti hain…",
-      "say": "एक आंटी अंदर आती हैं, थोड़ा वेट करती हैं…",
-      "start": 38.135,
-      "end": 40.399
+      "text": "Ek customer andar aati hain, idhar-udhar dekhti hain…",
+      "say": "एक कस्टमर अंदर आती हैं, इधर-उधर देखती हैं…",
+      "tag": "slowly",
+      "start": 39.26,
+      "end": 43.07
     },
     {
       "id": "l12",
-      "text": "aur chupchaap bahar chali jaati hain.",
-      "say": "और चुपचाप बाहर चली जाती हैं।",
-      "pace": 0.9,
-      "start": 41.127,
-      "end": 43.201
+      "text": "aur chupchaap agle store mein chali jaati hain.",
+      "say": "और चुपचाप अगले स्टोर में चली जाती हैं।",
+      "tag": "sad",
+      "start": 43.42,
+      "end": 46.64
     },
     {
       "id": "l13",
       "text": "Ab wahi scene, doosri baar.",
       "say": "अब वही सीन, दूसरी बार।",
-      "pauseBefore": 0.6,
-      "start": 44.348,
-      "end": 45.889
+      "tag": "excited",
+      "pauseBefore": "long",
+      "start": 47.54,
+      "end": 49.8
     },
     {
       "id": "l14",
-      "text": "Ritu saree rakhti hai, nazar uthati hai, aur smile karke kehti hai:",
-      "say": "रितु साड़ी रखती है, नज़र उठाती है, और स्माइल करके कहती है:",
-      "start": 46.693,
-      "end": 50.994
+      "text": "Ritu denim rakhti hai, nazar uthati hai, aur smile karke kehti hai:",
+      "say": "रितु डेनिम रखती है, नज़र उठाती है, और स्माइल करके कहती है:",
+      "tag": "warmly",
+      "start": 50.15,
+      "end": 55.45
     },
     {
       "id": "l15",
-      "text": "Namaste aunty, aaiye! Aaram se dekhiye, main yahin hoon.",
-      "say": "नमस्ते आंटी, आइए! आराम से देखिए, मैं यहीं हूँ।",
-      "pace": 0.95,
-      "start": 51.875,
-      "end": 55.149
+      "text": "Good evening, welcome! Aaram se dekhiye, main yahin hoon.",
+      "say": "गुड ईवनिंग, वेलकम! आराम से देखिए, मैं यहीं हूँ।",
+      "tag": "warmly",
+      "start": 55.8,
+      "end": 59.77
     },
     {
       "id": "l16",
-      "text": "Aunty ruk jaati hain. Aur shopping shuru.",
-      "say": "आंटी रुक जाती हैं। और शॉपिंग शुरू।",
-      "start": 56.323,
-      "end": 58.775
+      "text": "Customer ruk jaati hain, aur collection dekhne lagti hain.",
+      "say": "कस्टमर रुक जाती हैं, और कलेक्शन देखने लगती हैं।",
+      "tag": "happy",
+      "start": 60.12,
+      "end": 63.91
     },
     {
       "id": "l17",
       "text": "Aur haan, greet karke peeche mat pado. Thodi space do.",
       "say": "और हाँ, ग्रीट करके पीछे मत पड़ो। थोड़ी स्पेस दो।",
-      "pauseBefore": 0.5,
-      "start": 59.784,
-      "end": 63.276
+      "tag": "casual",
+      "pauseBefore": "long",
+      "start": 64.81,
+      "end": 68.99
     },
     {
       "id": "l18",
-      "text": "Toh yaad rakho: pehle 10 second mein, nazar, smile, namaste.",
-      "say": "तो याद रखो: पहले दस सेकंड में, नज़र, स्माइल, नमस्ते।",
-      "pauseBefore": 0.7,
-      "pace": 0.92,
-      "start": 64.16,
-      "end": 69.379
+      "text": "Toh yaad rakho: pehle 10 second mein, nazar, smile, welcome.",
+      "say": "तो याद रखो: पहले दस सेकंड में… नज़र, स्माइल, वेलकम।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 69.89,
+      "end": 74.61
     },
     {
       "id": "l19",
       "text": "Baaki sab, uske baad.",
       "say": "बाकी सब, उसके बाद।",
-      "pace": 0.9,
-      "start": 70.152,
-      "end": 71.811
+      "tag": "happy",
+      "start": 74.96,
+      "end": 76.83
     }
   ],
   "scenes": [
@@ -175,7 +174,60 @@
       "from": "l1",
       "kicker": "Socho zara",
       "text": "Customer aaya. Aapne dekha hi nahi.",
-      "highlight": "dekha hi nahi"
+      "highlight": "dekha hi nahi",
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "folding": true
+          },
+          {
+            "at": "l1",
+            "delay": 0.3,
+            "customer": {
+              "x": 330,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 2.4,
+            "customer": {
+              "look": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l2",
+      "visual": {
+        "set": "mall",
+        "label": "Mall",
+        "measure": {
+          "x1": 400,
+          "x2": 1200,
+          "text": "10 kadam",
+          "at": "l2"
+        },
+        "beats": [
+          {
+            "customer": {
+              "x": 400
+            },
+            "camera": 800
+          },
+          {
+            "at": "l2",
+            "delay": 0.3,
+            "customer": {
+              "x": 1200,
+              "look": "right"
+            }
+          }
+        ]
+      }
     },
     {
       "type": "bigNumber",
@@ -183,7 +235,7 @@
       "value": "10",
       "unit": "second",
       "countdown": true,
-      "caption": "Swagat hai, ya nahi?",
+      "caption": "Welcome hai, ya nahi?",
       "icon": "eye"
     },
     {
@@ -212,56 +264,179 @@
         },
         {
           "icon": "wave",
-          "text": "\"Namaste ji, aaiye!\"",
+          "text": "\"Good evening, welcome!\"",
           "at": "l8"
         }
-      ]
-    },
-    {
-      "type": "compare",
-      "from": "l9",
-      "bad": {
-        "label": "Pehli baar",
-        "text": "Ritu fold karti rahi. Aunty chupchaap chali gayin."
-      },
-      "good": {
-        "label": "Doosri baar",
-        "text": "Nazar, smile, namaste. Aunty ruk gayin.",
-        "at": "l13"
+      ],
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "folding": true,
+            "customer": {
+              "x": 330,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l6",
+            "delay": 0.3,
+            "folding": false,
+            "associate": {
+              "look": "left"
+            }
+          },
+          {
+            "at": "l7",
+            "associate": {
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l8",
+            "associate": {
+              "arms": "wave"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Good evening, welcome!"
+            }
+          }
+        ]
       }
     },
     {
-      "type": "chat",
-      "from": "l14",
-      "setting": "Saree ki dukaan, Sunday",
-      "messages": [
-        {
-          "who": "staff",
-          "name": "Ritu",
-          "text": "Namaste aunty, aaiye! Aaram se dekhiye, main yahin hoon.",
-          "at": "l15"
-        },
-        {
-          "who": "customer",
-          "name": "Aunty",
-          "text": "Achha beta, woh neeli wali dikhana.",
-          "at": "l16"
-        }
-      ]
+      "type": "story",
+      "from": "l9",
+      "visual": {
+        "set": "store",
+        "label": "Pehli baar",
+        "beats": [
+          {
+            "folding": true
+          },
+          {
+            "at": "l11",
+            "customer": {
+              "x": 330,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 1.6,
+            "customer": {
+              "look": "left"
+            }
+          },
+          {
+            "at": "l12",
+            "delay": 0.2,
+            "customer": {
+              "x": -260,
+              "look": "left"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l13",
+      "visual": {
+        "set": "store",
+        "label": "Doosri baar",
+        "beats": [
+          {
+            "folding": true
+          },
+          {
+            "at": "l13",
+            "delay": 0.4,
+            "customer": {
+              "x": 330,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 0.6,
+            "folding": false,
+            "associate": {
+              "look": "left",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l15",
+            "associate": {
+              "arms": "open"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Good evening, welcome! Aaram se dekhiye, main yahin hoon."
+            }
+          },
+          {
+            "at": "l16",
+            "bubble": null,
+            "associate": {
+              "arms": "down"
+            },
+            "customer": {
+              "x": 1250,
+              "mouth": "smile",
+              "look": "right"
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 2,
+            "associate": {
+              "look": "right"
+            }
+          }
+        ]
+      }
     },
     {
       "type": "hook",
       "from": "l17",
       "kicker": "Ek aur baat",
       "text": "Greet karo. Phir thodi space do.",
-      "highlight": "thodi space do"
+      "highlight": "thodi space do",
+      "visual": {
+        "set": "store",
+        "beats": [
+          {
+            "associate": {
+              "mouth": "smile",
+              "look": "right"
+            },
+            "customer": {
+              "x": 1250,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l17",
+            "delay": 1.6,
+            "associate": {
+              "x": 640
+            }
+          }
+        ]
+      }
     },
     {
       "type": "recap",
       "from": "l18",
       "head": "Yaad rakho",
-      "text": "Pehle 10 second: nazar, smile, namaste.",
-      "highlight": "nazar, smile, namaste"
+      "text": "Pehle 10 second: nazar, smile, welcome.",
+      "highlight": "nazar, smile, welcome"
     }
   ]
 }

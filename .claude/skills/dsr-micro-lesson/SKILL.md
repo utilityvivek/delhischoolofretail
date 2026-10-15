@@ -1,0 +1,74 @@
+---
+name: dsr-micro-lesson
+description: Make a Delhi School of Retail micro-lesson video (1–2 min, Hinglish, landscape 16:9 + reel 9:16) for organised-retail floor staff, using the Remotion pipeline in videos/. Use when asked for a new training video, lesson, reel, script or voiceover for delhischoolofretail.com, or to change an existing one.
+---
+
+# DSR micro-lesson
+
+The pipeline lives in `videos/` (read `videos/README.md` first). One
+`public/lessons/<slug>/lesson.json` renders both formats.
+
+## Audience and content rules (from the owner)
+
+- **Organised retail only.** Audience: associates, cashiers and supervisors in
+  organised retail: brand stores, mall outlets, chain supermarkets,
+  hypermarkets, department stores. Settings, examples and vocabulary must fit
+  that world: store, floor, SOP, trial room, POS/billing counter, VM, shift,
+  store manager. Never a kirana, "dukaan", or market-stall setting.
+- **Don't assume anything.** If a fact, SOP, number, brand practice or
+  setting isn't given or verifiable, ask the owner (AskUserQuestion) or keep the
+  line general. Don't invent statistics, prices or brand names. When the
+  script makes a claim, say so in the hand-off so the owner can check it.
+- One idea per video. Structure: hook in the first 3 s, the idea, one
+  example from an organised-retail store, a one-line recap.
+- Hinglish the way floor staff talk; warm, friendly, real emotion.
+- Get the owner's approval on the script and storyboard **before** spending
+  voice credits or doing the final render.
+
+## Brand
+
+Bricolage Grotesque; paper #F6F6F2, ink #15171C, ink-soft #464852, lime
+#C5F82A as accent only; the shelf price-tag motif; minimal, no emoji or clip-art.
+Copyright "© Delhi School of Retail" (text only, no D mark) sits bottom-centre on
+every frame; it's already in the composition.
+
+## Visuals
+
+Every scene should carry a visual. Use the illustration engine
+(`videos/src/illustrations/`): `story` scenes, or `visual` on `hook` and
+`points` scenes. Sets: `store` (glass entrance, folding table, garment rack
+with price tag) and `mall` (storefronts, `measure` marker). Actors:
+`associate` (ink uniform, lime lanyard, name badge) and `customer`, with `x`,
+`look`, `mouth`, `arms`, plus `folding`, `bubble` and `camera` beats keyed to
+script line ids. When a lesson needs a new place (POS counter, trial room,
+stockroom, supermarket aisle), add a set and fixtures in the same flat style,
+not stock clip-art.
+
+## Voice
+
+- ElevenLabs connector, model **eleven_v4**, voice **Viraj**
+  `FmBhnvP58BK0vz65OOj7` (Energetic & Clear Hindi Narrator).
+- Each line in `lesson.json` has `text` (Roman Hinglish caption), `say`
+  (Devanagari for the voice), `tag` (audio tag such as warmly or curious),
+  and optional `"pauseBefore": "long"`.
+- `npm run el-prompt -- <slug>` builds the prompt (tags plus [pause] between
+  lines). Generate with `creative_generate_speech`; price it first with
+  `estimate_only` and never re-run a generation to retry. Download one
+  take to `public/lessons/<slug>/voiceover.mp3`, then
+  `npm run retime -- <slug> voiceover.mp3` and check the printed timings.
+
+## Steps
+
+1. Propose 3 topics (organised retail) and let the owner pick.
+2. Write `lesson.json` (lines and scenes with visuals), then `npm run estimate -- <slug>`.
+3. `npm run storyboard -- <slug>`; send both contact sheets and the script; wait for approval.
+4. Voice (above), retime, then `npm run render -- <slug>` (loudness-normalised to -16 LUFS).
+5. Spot-check frames against captions, send both MP4s, and commit on the working branch (never `main`, no PR unless asked).
+
+Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell`.
+
+## Related skills
+
+- `remotion-best-practices`: Remotion API guidance (official).
+- `sound-effects`: CC0 SFX library and measured mixing; our SFX come from
+  its kit (`videos/public/sfx-cc0/`).

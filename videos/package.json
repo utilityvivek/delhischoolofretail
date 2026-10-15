@@ -11,7 +11,8 @@
     "render": "node scripts/render.mjs",
     "typecheck": "tsc --noEmit",
     "voice": "node scripts/voice-sarvam.mjs",
-    "estimate": "node scripts/estimate-timing.mjs"
+    "estimate": "node scripts/estimate-timing.mjs",
+    "el-prompt": "node scripts/elevenlabs-prompt.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",

@@ -1,0 +1,175 @@
+import React from 'react';
+import { Easing, interpolate, spring } from 'remotion';
+import { C, FONT, SPRING } from '../brand';
+import { useScene } from '../context';
+import { P } from './palette';
+import { ASSOCIATE, CUSTOMER, Person, type Arms, type Look, type Mouth } from './Person';
+import { Bubble, Entrance, FLOOR, FoldTable, Rack, Room, Storefront } from './Fixtures';
+
+// A small scene engine: a fixed set (store or mall) plus two actors whose
+// position and pose change on script lines ("beats"). The camera follows the
+// actors so the same scene frames well in 16:9 and in a 9:16 reel.
+
+export type Actor = { x?: number; look?: Look; mouth?: Mouth; arms?: Arms; visible?: boolean };
+export type Beat = {
+  at?: string; // script line id; omitted = scene start
+  delay?: number; // seconds after that line starts
+  associate?: Actor;
+  customer?: Actor;
+  folding?: boolean; // associate busy folding at the table
+  bubble?: { who: 'associate' | 'customer'; text: string } | null;
+  camera?: number | null; // world x to centre on; null = follow the actors
+};
+export type Visual = {
+  set: 'store' | 'mall';
+  beats: Beat[];
+  label?: string; // small pill in the corner, e.g. "Pehli baar"
+  measure?: { x1: number; x2: number; text: string; at?: string };
+  zoom?: number;
+};
+
+const WORLD = { store: 1600, mall: 2400 } as const;
+const SPEED = 330; // world units per second when walking
+
+type Resolved = { x: number; look: Look; mouth: Mouth; arms: Arms; visible: boolean; walk?: number };
+
+function resolveActor(key: 'associate' | 'customer', beats: { f: number; b: Beat }[], frame: number, fps: number, init: Resolved): Resolved {
+  const st: Resolved = { ...init };
+  let x0 = init.x;
+  for (const { f, b } of beats) {
+    const a = b[key];
+    if (!a) continue;
+    if (a.x !== undefined) {
+      const dx = a.x - x0;
+      const dur = Math.max(10, (Math.abs(dx) / SPEED) * fps);
+      if (frame >= f) {
+        const t = Math.min(1, (frame - f) / dur);
+        st.x = x0 + dx * Easing.inOut(Easing.quad)(t);
+        st.walk = t < 1 && Math.abs(dx) > 1 ? (frame - f) * 0.32 : undefined;
+      }
+      x0 = a.x;
+    }
+    if (frame < f) continue;
+    if (a.look) st.look = a.look;
+    if (a.mouth) st.mouth = a.mouth;
+    if (a.arms) st.arms = a.arms;
+    if (a.visible !== undefined) st.visible = a.visible;
+  }
+  return st;
+}
+
+export const Illustration: React.FC<{ visual: Visual; width: number; height: number; delay?: number }> = ({ visual, width, height, delay = 0 }) => {
+  const { frame, fps, at } = useScene();
+  const worldW = WORLD[visual.set];
+  const beats = visual.beats
+    .map((b) => ({ f: at(b.at, 0) + Math.round((b.delay ?? 0) * fps), b }))
+    .sort((p, q) => p.f - q.f);
+
+  const isStore = visual.set === 'store';
+  const assocInit: Resolved = { x: isStore ? 740 : 400, look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
+  const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
+  const assoc = resolveActor('associate', beats, frame, fps, assocInit);
+  const cust = resolveActor('customer', beats, frame, fps, custInit);
+
+  let folding = false;
+  let bubble: Beat['bubble'] = null;
+  let bubbleF = 0;
+  let camera: number | null = null;
+  for (const { f, b } of beats) {
+    if (frame < f) continue;
+    if (b.folding !== undefined) folding = b.folding;
+    if (b.bubble !== undefined) { bubble = b.bubble; bubbleF = f; }
+    if (b.camera !== undefined) camera = b.camera;
+  }
+
+  // camera: follow the visible actors, clamped to the set
+  const vh = 900 / (visual.zoom ?? (isStore ? 1.25 : 1));
+  const vw = vh * (width / height);
+  const xs = [assoc.visible ? assoc.x : null, cust.visible && cust.x > -100 ? cust.x : null].filter((v): v is number => v !== null);
+  const follow = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : worldW / 2;
+  const target = camera ?? follow;
+  const cx = vw >= worldW ? worldW / 2 : Math.max(vw / 2 - 60, Math.min(worldW - vw / 2 + 60, target));
+  const vy = FLOOR + 150 - vh;
+
+  const talk = (who: 'associate' | 'customer'): Mouth | undefined => (bubble && bubble.who === who && frame - bubbleF < fps * 2.2 ? 'talk' : undefined);
+  const bubbleP = spring({ frame: frame - bubbleF, fps, config: SPRING.pop });
+  const enter = spring({ frame: frame - delay, fps, config: SPRING.soft });
+  const label = spring({ frame: frame - delay - 6, fps, config: SPRING.snappy });
+
+  const assocEl = assoc.visible ? (
+    <Person style={ASSOCIATE} x={assoc.x} y={FLOOR}
+      pose={{ look: folding ? 'down' : assoc.look, mouth: talk('associate') ?? assoc.mouth, arms: folding ? 'fold' : assoc.arms, walk: assoc.walk, talkPhase: frame * 0.9 }} />
+  ) : null;
+  const custEl = cust.visible ? (
+    <Person style={CUSTOMER} x={cust.x} y={FLOOR}
+      pose={{ look: cust.look, mouth: talk('customer') ?? cust.mouth, arms: cust.arms, walk: cust.walk, talkPhase: frame * 0.9 }} />
+  ) : null;
+
+  let measureEl: React.ReactNode = null;
+  if (visual.measure) {
+    const m = visual.measure;
+    const mp = interpolate(frame - at(m.at, 0), [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+    const y = FLOOR + 70;
+    const x2 = m.x1 + (m.x2 - m.x1) * mp;
+    measureEl = mp > 0 ? (
+      <g>
+        <line x1={m.x1} y1={y} x2={x2} y2={y} stroke={P.ink} strokeWidth={6} strokeDasharray="18 12" strokeLinecap="round" />
+        <line x1={m.x1} y1={y - 22} x2={m.x1} y2={y + 22} stroke={P.ink} strokeWidth={6} strokeLinecap="round" />
+        {mp > 0.95 ? <line x1={m.x2} y1={y - 22} x2={m.x2} y2={y + 22} stroke={P.ink} strokeWidth={6} strokeLinecap="round" /> : null}
+        <g opacity={Math.max(0, (mp - 0.6) / 0.4)}>
+          <rect x={(m.x1 + m.x2) / 2 - 130} y={y - 36} width={260} height={72} rx={36} fill={P.lime} />
+          <text x={(m.x1 + m.x2) / 2} y={y + 13} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={38} fill={P.ink}>{m.text}</text>
+        </g>
+      </g>
+    ) : null;
+  }
+
+  const speaker = bubble ? (bubble.who === 'associate' ? assoc : cust) : null;
+
+  return (
+    <div
+      style={{
+        position: 'relative', width, height, borderRadius: 32, overflow: 'hidden', background: P.wall,
+        border: `2px solid ${C.borderStrong}`, boxShadow: '0 40px 80px -48px rgba(21,23,28,0.35)',
+        transform: `translateY(${(1 - enter) * 40}px) scale(${0.96 + 0.04 * enter})`, opacity: Math.min(1, enter * 1.5),
+      }}
+    >
+      <svg width={width} height={height} viewBox={`${cx - vw / 2} ${vy} ${vw} ${vh}`} style={{ display: 'block' }}>
+        <Room width={worldW} />
+        {isStore ? (
+          <>
+            <Entrance x={60} />
+            <Rack x={1100} />
+            {assocEl}
+            <FoldTable x={560} folding={folding ? frame * 0.16 : 0} />
+            {custEl}
+          </>
+        ) : (
+          <>
+            <Storefront x={80} highlight />
+            <Storefront x={880} />
+            <Storefront x={1680} />
+            {assocEl}
+            {custEl}
+            {measureEl}
+          </>
+        )}
+        {bubble && speaker ? (
+          <Bubble x={speaker.x + (bubble.who === 'associate' ? 40 : -40)} y={FLOOR - 470} text={bubble.text} p={bubbleP}
+            side={speaker.x > cx ? 'left' : 'right'} maxW={Math.min(620, vw * 0.62)} />
+        ) : null}
+      </svg>
+      {visual.label ? (
+        <div
+          style={{
+            position: 'absolute', left: 22, top: 22, fontFamily: FONT, fontSize: 30, fontWeight: 650,
+            background: C.ink, color: C.surface, borderRadius: 999, padding: '8px 22px',
+            opacity: label, transform: `translateX(${(1 - label) * -20}px)`,
+          }}
+        >
+          {visual.label}
+        </div>
+      ) : null}
+    </div>
+  );
+};

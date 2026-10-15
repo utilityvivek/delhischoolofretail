@@ -1,4 +1,5 @@
 import type { IconName } from './components/Icon';
+import type { Visual } from './illustrations/Illustration';
 
 // A spoken line of the script. Times are seconds from the start of the
 // voiceover file (the lesson body starts right after the branded intro).
@@ -16,10 +17,11 @@ type SceneBase = {
 
 export type Scene = SceneBase &
   (
-    | { type: 'hook'; text: string; highlight?: string; kicker?: string }
+    | { type: 'hook'; text: string; highlight?: string; kicker?: string; visual?: Visual }
+    | { type: 'story'; visual: Visual }
     | { type: 'tag'; head: string; title: string; price: string; unit?: string; meta?: string }
     | { type: 'bigNumber'; value: string; unit: string; caption?: string; icon?: IconName; countdown?: boolean }
-    | { type: 'points'; title?: string; items: { icon: IconName; text: string; at?: string }[] }
+    | { type: 'points'; title?: string; items: { icon: IconName; text: string; at?: string }[]; visual?: Visual }
     | {
         type: 'chat';
         setting: string;

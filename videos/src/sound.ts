@@ -12,7 +12,7 @@ export type Cue = { src: string; frame: number; volume: number };
 // a soft chime on the recap. Kept low so they never fight the voice.
 export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[] {
   const cues: Cue[] = [];
-  const add = (src: string, frame: number, volume: number) => cues.push({ src: `sfx/${src}.wav`, frame: Math.max(0, Math.round(frame)), volume });
+  const add = (src: string, frame: number, volume: number) => cues.push({ src: `sfx-cc0/${src}.ogg`, frame: Math.max(0, Math.round(frame)), volume });
   const at = (id: string | undefined, startF: number, fallback: number) => (id ? lineFrame(lesson, id, fps) : startF + fallback);
 
   // intro: rail + drop, tag lands
@@ -53,6 +53,11 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('chime', startF + 4, 0.32);
         break;
     }
+    // speech bubbles inside illustrations get a soft pop
+    const visual = 'visual' in s ? s.visual : undefined;
+    visual?.beats.forEach((b) => {
+      if (b.bubble) add('pop-high', at(b.at, startF, 0) + Math.round((b.delay ?? 0) * fps) + 2, 0.3);
+    });
   });
 
   const outro0 = totalFrames - Math.round(OUTRO_S * fps);
