@@ -11,7 +11,7 @@ import { Bubble, DemoTable, Entrance, FLOOR, FoldTable, Gondola, Rack, Room, Sho
 // position and pose change on script lines ("beats"). The camera follows the
 // actors so the same scene frames well in 16:9 and in a 9:16 reel.
 
-export type Actor = { x?: number; look?: Look; mouth?: Mouth; arms?: Arms; visible?: boolean };
+export type Actor = { x?: number; snap?: boolean; look?: Look; mouth?: Mouth; arms?: Arms; visible?: boolean }; // snap: place at x without walking
 export type Beat = {
   at?: string; // script line id; omitted = scene start
   delay?: number; // seconds after that line starts
@@ -52,7 +52,10 @@ function resolveActor(key: 'associate' | 'customer', beats: { f: number; b: Beat
   for (const { f, b } of beats) {
     const a = b[key];
     if (!a) continue;
-    if (a.x !== undefined) {
+    if (a.x !== undefined && a.snap) {
+      if (frame >= f) { st.x = a.x; st.walk = undefined; }
+      x0 = a.x;
+    } else if (a.x !== undefined) {
       const dx = a.x - x0;
       const dur = Math.max(10, (Math.abs(dx) / SPEED) * fps);
       if (frame >= f) {

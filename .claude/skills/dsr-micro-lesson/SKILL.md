@@ -66,8 +66,9 @@ not stock clip-art.
   (Devanagari for the voice), `tag` (audio tag such as warmly or curious),
   and optional `"pauseBefore": "long"`.
 - `npm run el-prompt -- <slug>` builds the prompt (tags plus [pause] between
-  lines). Generate with `creative_generate_speech`; price it first with
-  `estimate_only` and never re-run a generation to retry. Download one
+  lines). Generate with `creative_generate_speech` and **`generations_count: 1`
+  (owner rule: one take only)**; price it first with `estimate_only` and never
+  re-run a generation to retry. Download the
   take to `public/lessons/<slug>/voiceover.mp3`, then
   `npm run retime -- <slug> voiceover.mp3` and check the printed timings.
 
