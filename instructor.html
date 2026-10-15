@@ -341,6 +341,10 @@
 }
 .modal h3 { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
 .modal .lede { margin-bottom: 22px; }
+.role-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.role-check { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; background: var(--surface); }
+.role-check:has(input:checked) { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.role-check input { accent-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -403,7 +407,7 @@
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261015-d';
+  import { setupNav } from './js/util.js?v=20261015-e';
   setupNav();
 </script>
 <script type="module">
@@ -413,7 +417,7 @@ import {
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom } from './js/util.js?v=20261015-d';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261015-e';
 import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261015-f';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;
@@ -846,6 +850,20 @@ function renderEditor() {
           <div class="field">
             <label>Category</label>
             <input class="input" id="ed-category" list="category-list" maxlength="40" autocomplete="off" value="${escapeHtml(c.category || '')}" placeholder="Pick one or type a new category" />
+          </div>
+          <div class="field">
+            <label>Who is it for?</label>
+            <div class="role-checks">
+              ${ROLES.map(r => `<label class="role-check"><input type="checkbox" name="ed-roles" value="${r.id}" ${(c.roles || []).includes(r.id) ? 'checked' : ''} /><span>${r.label}</span></label>`).join('')}
+            </div>
+            <span class="hint">The course appears in the learning path for each role you tick.</span>
+          </div>
+          <div class="field">
+            <label for="ed-level">Level</label>
+            <select class="select" id="ed-level">
+              ${LEVELS.map(l => `<option value="${l.id}" ${Number(c.level || 1) === l.id ? 'selected' : ''}>${l.label}</option>`).join('')}
+            </select>
+            <span class="hint">Paths list Starter courses first, then Core, then Advanced.</span>
           </div>
           <div class="field">
             <label>Description</label>
@@ -1317,7 +1335,9 @@ async function saveMeta() {
       title: document.getElementById('ed-title').value.trim(),
       category: normalizeCategory(document.getElementById('ed-category').value, knownCategories),
       description: document.getElementById('ed-description').value.trim(),
-      heroImageUrl: document.getElementById('ed-hero').value.trim()
+      heroImageUrl: document.getElementById('ed-hero').value.trim(),
+      roles: [...document.querySelectorAll('input[name="ed-roles"]:checked')].map(i => i.value),
+      level: Number(document.getElementById('ed-level').value) || 1
     };
     if (!update.title) { toast('Title required', 'error'); btn.disabled = false; btn.textContent = 'Save details'; return; }
     await updateDoc(doc(db, 'courses', editingCourseId), update);

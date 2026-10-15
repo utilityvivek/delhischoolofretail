@@ -570,6 +570,21 @@ export function confettiBurst() {
    ============================================================ */
 const TAG_VARIANTS = ['', 'ink', 'sand'];
 
+/** Roles learners pick on the courses page; instructors tag courses with them. */
+export const ROLES = [
+  { id: 'associate', label: 'Store associate' },
+  { id: 'cashier', label: 'Cashier' },
+  { id: 'supervisor', label: 'Supervisor' },
+  { id: 'vm', label: 'Visual merchandiser' }
+];
+
+/** Course level sets the order within a role's path. */
+export const LEVELS = [
+  { id: 1, label: 'Starter' },
+  { id: 2, label: 'Core' },
+  { id: 3, label: 'Advanced' }
+];
+
 /** Starter categories; instructors can add their own. */
 export const DEFAULT_CATEGORIES = ['Customer service', 'Operations', 'Billing', 'Merchandising', 'Management'];
 

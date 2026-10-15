@@ -248,7 +248,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-d';
+  import { applyAuthToNav } from './js/util.js?v=20261015-e';
   applyAuthToNav(null, { currentPage: 'home' });
 </script>
 <script type="module">
@@ -256,7 +256,7 @@
     auth, db, onAuthStateChanged, signOut,
     doc, getDoc, collection, getDocs, query, where, orderBy
   } from './js/firebase.js?v=20261014-c';
-  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261015-d';
+  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261015-e';
 
   const me = document.getElementById('me');
   const marketing = document.getElementById('marketing');
