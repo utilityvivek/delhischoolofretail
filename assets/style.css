@@ -738,3 +738,15 @@ body.has-tabbar .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
 [hidden] { display: none !important; }
 .ptag-title, .ptag-desc, .ptag-meta { display: block; }
 .price { display: inline-block; }
+
+/* ================== Instructor uploads */
+.uploader { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 4px; }
+.uploader-btn { cursor: pointer; }
+.uploader-btn:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.uploader-or { font-size: 13px; color: var(--muted); }
+.uploader.is-busy .uploader-or { display: none; }
+.uploader.is-busy .uploader-btn { opacity: .6; pointer-events: none; }
+.uploader-progress { flex-basis: 100%; height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.uploader-progress span { display: block; height: 100%; width: 0; background: var(--ink); transition: width .2s; }
+.uploader-status { flex-basis: 100%; font-size: 13px; color: var(--ink-soft); }
+.uploader-status:empty { display: none; }

@@ -78,6 +78,31 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ---
 
+## Instructor uploads (Bunny.net)
+
+Instructors can upload videos, PDFs and course images straight from the course editor.
+
+- **Videos** go from the browser directly to **Bunny Stream** (TUS upload, up to 4 GB). The server only hands out a 6-hour signed upload ticket.
+- **PDFs and images** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (PDF up to 50 MB, image up to 10 MB).
+- Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
+- Server code lives in `functions/` (Cloudflare Pages Functions). Bunny keys are **never** in the website code.
+
+**Setup (once):** Cloudflare dashboard → Workers & Pages → your Pages project → **Settings → Variables and Secrets** → add these for *Production* (use "Encrypt" for the two keys), then redeploy:
+
+| Name | Where to find it in Bunny |
+|---|---|
+| `BUNNY_STREAM_LIBRARY_ID` | Stream → your library → API → *Video Library ID* |
+| `BUNNY_STREAM_API_KEY` *(secret)* | Stream → your library → API → *API Key* |
+| `BUNNY_STORAGE_ZONE` | Storage → your zone's name |
+| `BUNNY_STORAGE_PASSWORD` *(secret)* | Storage → your zone → FTP & API Access → *Password* |
+| `BUNNY_STORAGE_REGION` | Storage zone's main region code, e.g. `sg`, `uk`, `ny`. Leave empty for Falkenstein (DE). |
+| `BUNNY_CDN_HOST` | The Pull Zone hostname connected to the storage zone, e.g. `dsr-files.b-cdn.net` |
+| `FIREBASE_PROJECT_ID` | Optional; defaults to `retail-learning-marketplace` |
+
+If a variable is missing, the upload shows "Server is missing settings: …" naming it.
+
+---
+
 ## First-time Firebase setup
 
 1. https://console.firebase.google.com → project `retail-learning-marketplace`.
