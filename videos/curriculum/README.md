@@ -1,4 +1,4 @@
-# Course plan: 10 mini courses for organised retail
+# Course plan: 11 mini courses for organised retail
 
 Source of truth: `curriculum.json` (the video pipeline reads it). Titles are in English; the original Hinglish working titles are kept as `titleHi`. Videos are spoken in Hinglish.
 
@@ -18,6 +18,7 @@ Legend: **PDF** = shareable one-pager · **Review** = safety, legal, money or po
 | 8 | Save Every Rupee: Loss Prevention | Operations | All store staff | 8 | 3 |
 | 9 | Professional and Safe on the Floor | General | All store staff | 11 | 3 |
 | 10 | First-Time Supervisor | Management | Team leader, supervisor | 10 | 5 |
+| 11 | Know Your Numbers: Retail KPIs Made Simple | Management | Sales associate, supervisor | 14 | 14 ebooks |
 
 ## 1. From Welcome to Help
 *Greeting customers and understanding what they need* · Customer service · for Sales associate
@@ -151,6 +152,35 @@ Legend: **PDF** = shareable one-pager · **Review** = safety, legal, money or po
 8. Resolving Conflict in the Team
 9. Customer Escalations: The Supervisor's Role
 10. Writing the Shift Report · **PDF:** Template: shift report
+
+## 11. Know Your Numbers: Retail KPIs Made Simple
+*Store ke numbers, aasaan bhasha mein* · Management · for Sales associate, supervisor
+
+Every topic gets a 5-page mini ebook (Editorial). Formulas are standard; how each store counts and reports them varies, so Review topics must follow the store's own report.
+
+**Basics**
+1. What Is a KPI? Why Numbers Matter on the Floor
+
+**The four sales numbers**
+2. Footfall: How Many Customers Walked In
+3. Conversion Rate: How Many Visitors Bought
+4. ABV: Average Bill Value
+5. UPT: Units Per Transaction
+6. The Sales Formula: How the Numbers Connect
+
+**Targets and store performance**
+7. Your Daily Target: Reading Target vs Achievement · **Review**
+8. Sales per Square Foot and Sales per Staff Hour
+9. Like-for-Like Growth: Comparing Fairly · **Review**
+
+**Stock, loss and customers**
+10. Stock Numbers: Sell-Through, Stock Cover and Out-of-Stock
+11. Shrinkage: The Number That Shows Loss · **Review**
+12. Customer Numbers: Feedback, NPS and Repeat Customers
+
+**Putting it to work**
+13. Reading the Daily Store Report · **Review**
+14. Small Actions That Move Each Number
 
 ## How this list was built
 

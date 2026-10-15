@@ -1000,6 +1000,190 @@
         }
       ],
       "titleHi": "Pehli baar supervisor"
+    },
+    {
+      "id": "apne-numbers-jano",
+      "category": "Management",
+      "role": "Sales associate, supervisor",
+      "title": "Know Your Numbers: Retail KPIs Made Simple",
+      "subtitle": "Store ke numbers, aasaan bhasha mein",
+      "titleHi": "Apne numbers jaano: retail KPIs aasaan bhasha mein",
+      "heroStyle": "type",
+      "heroLines": [
+        "Count the footfall.",
+        "Convert visits.",
+        "Grow every bill."
+      ],
+      "description": "Understand the numbers your store runs on: footfall, conversion, average bill value, UPT, targets, stock and shrinkage. Simple examples, no maths fear, and the small floor actions that move each number. Short video lessons with an ebook for every topic.",
+      "modules": [
+        {
+          "title": "Basics",
+          "topics": [
+            1
+          ]
+        },
+        {
+          "title": "The four sales numbers",
+          "topics": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Targets and store performance",
+          "topics": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Stock, loss and customers",
+          "topics": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "title": "Putting it to work",
+          "topics": [
+            13,
+            14
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "n": 1,
+          "title": "What Is a KPI? Why Numbers Matter on the Floor",
+          "slug": "kpi-kya-hai",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "KPI kya hai? Floor pe numbers kyun zaroori hain"
+        },
+        {
+          "n": 2,
+          "title": "Footfall: How Many Customers Walked In",
+          "slug": "footfall",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Footfall: kitne customer andar aaye"
+        },
+        {
+          "n": 3,
+          "title": "Conversion Rate: How Many Visitors Bought",
+          "slug": "conversion-rate",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Conversion rate: kitno ne khareeda"
+        },
+        {
+          "n": 4,
+          "title": "ABV: Average Bill Value",
+          "slug": "abv-average-bill-value",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "ABV: ek bill ki average value"
+        },
+        {
+          "n": 5,
+          "title": "UPT: Units Per Transaction",
+          "slug": "upt-units-per-bill",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "UPT: ek bill mein kitne items"
+        },
+        {
+          "n": 6,
+          "title": "The Sales Formula: How the Numbers Connect",
+          "slug": "sales-formula",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Sales formula: footfall × conversion × ABV"
+        },
+        {
+          "n": 7,
+          "title": "Your Daily Target: Reading Target vs Achievement",
+          "slug": "daily-target",
+          "pdf": "Mini ebook",
+          "review": true,
+          "status": "todo",
+          "titleHi": "Daily target: target vs achievement padhna"
+        },
+        {
+          "n": 8,
+          "title": "Sales per Square Foot and Sales per Staff Hour",
+          "slug": "sales-per-sqft-per-hour",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Sales per sq ft aur sales per staff hour"
+        },
+        {
+          "n": 9,
+          "title": "Like-for-Like Growth: Comparing Fairly",
+          "slug": "like-for-like-growth",
+          "pdf": "Mini ebook",
+          "review": true,
+          "status": "todo",
+          "titleHi": "Like-for-like: sahi tulna kaise karein"
+        },
+        {
+          "n": 10,
+          "title": "Stock Numbers: Sell-Through, Stock Cover and Out-of-Stock",
+          "slug": "stock-kpis",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Stock ke numbers: sell-through, stock cover, out-of-stock"
+        },
+        {
+          "n": 11,
+          "title": "Shrinkage: The Number That Shows Loss",
+          "slug": "shrinkage-kpi",
+          "pdf": "Mini ebook",
+          "review": true,
+          "status": "todo",
+          "titleHi": "Shrinkage: nuksaan dikhane wala number"
+        },
+        {
+          "n": 12,
+          "title": "Customer Numbers: Feedback, NPS and Repeat Customers",
+          "slug": "customer-kpis",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Customer ke numbers: feedback, NPS, repeat customer"
+        },
+        {
+          "n": 13,
+          "title": "Reading the Daily Store Report",
+          "slug": "daily-store-report",
+          "pdf": "Mini ebook",
+          "review": true,
+          "status": "todo",
+          "titleHi": "Daily store report kaise padhein"
+        },
+        {
+          "n": 14,
+          "title": "Small Actions That Move Each Number",
+          "slug": "numbers-badhane-ke-kaam",
+          "pdf": "Mini ebook",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Har number badhane ke chhote kaam"
+        }
+      ]
     }
   ]
 }
