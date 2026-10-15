@@ -1,7 +1,7 @@
 {
   "title": "Kab approach karein, kab space dein",
   "course": "Customer service",
-  "lessonLabel": "Micro-lesson 2",
+  "lessonLabel": "Micro-lesson",
   "voiceover": "voiceover.mp3",
   "voice": {
     "provider": "elevenlabs",

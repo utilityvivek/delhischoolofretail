@@ -7,6 +7,7 @@ import { musicVolume, sfxCues } from './sound';
 import type { Lesson as LessonT, Scene } from './types';
 import { Intro } from './scenes/Intro';
 import { Outro } from './scenes/Outro';
+import { IntroMinimal, IntroReveal, OutroMinimal, OutroReveal } from './scenes/Openers';
 import { Shell } from './scenes/Shell';
 import { Hook } from './scenes/Hook';
 import { TagScene } from './scenes/TagScene';
@@ -20,7 +21,8 @@ import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
 
-export type LessonProps = { lesson: string; data?: LessonT; header?: HeaderVariant | 'none' };
+export type BrandStyle = 'tag' | 'reveal' | 'minimal';
+export type LessonProps = { lesson: string; data?: LessonT; header?: HeaderVariant | 'none'; brand?: BrandStyle };
 
 const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
   switch (scene.type) {
@@ -40,11 +42,12 @@ function minutesLabel(seconds: number) {
   return `${Math.round(seconds / 30) / 2} min`;
 }
 
-export const Lesson: React.FC<LessonProps> = ({ data, header }) => {
+export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
   const { fps, durationInFrames } = useVideoConfig();
   if (!data) return null;
   const lesson = data;
   const body0 = bodyStartFrame(fps);
+  const style: BrandStyle = brand ?? lesson.brand ?? 'tag';
   const outroF = Math.round(OUTRO_S * fps);
   const wins = sceneWindows(lesson, fps);
   const cues = sfxCues(lesson, fps, durationInFrames);
@@ -53,7 +56,9 @@ export const Lesson: React.FC<LessonProps> = ({ data, header }) => {
   return (
     <AbsoluteFill style={{ background: C.paper }}>
       <Sequence durationInFrames={body0 + 2} name="Intro">
-        <Intro lesson={lesson} minutes={minutesLabel(durationInFrames / fps)} />
+        {style === 'reveal' ? <IntroReveal lesson={lesson} minutes={minutesLabel(durationInFrames / fps)} />
+          : style === 'minimal' ? <IntroMinimal lesson={lesson} minutes={minutesLabel(durationInFrames / fps)} />
+          : <Intro lesson={lesson} minutes={minutesLabel(durationInFrames / fps)} />}
       </Sequence>
 
       {lesson.scenes.map((scene, i) => (
@@ -73,7 +78,7 @@ export const Lesson: React.FC<LessonProps> = ({ data, header }) => {
       <Captions lines={lesson.lines} />
 
       <Sequence from={durationInFrames - outroF} name="Outro">
-        <Outro />
+        {style === 'reveal' ? <OutroReveal /> : style === 'minimal' ? <OutroMinimal /> : <Outro />}
       </Sequence>
 
       <Copyright />

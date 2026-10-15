@@ -4,7 +4,7 @@ import { C, FONT, SPRING } from '../brand';
 import { useLayout } from '../context';
 import { HangingTag } from '../components/HangingTag';
 import { TagFoot } from '../components/PriceTag';
-import { BrandMark } from '../components/Chrome';
+import { Logo } from '../components/Logo';
 
 // Branded outro, 2.8 s: an ink tag with the site address, then a soft fade.
 export const Outro: React.FC<{ cta?: string }> = ({ cta = 'Aur seekhiye' }) => {
@@ -21,7 +21,7 @@ export const Outro: React.FC<{ cta?: string }> = ({ cta = 'Aur seekhiye' }) => {
       <HangingTag head={cta} variant="ink" width={tagW} railY={railY} stringLen={L.isReel ? 110 : 70} scale={s}>
         <div style={{ padding: `${34 * s}px ${36 * s}px ${30 * s}px`, fontFamily: FONT }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 22 * s, opacity: url, transform: `translateY(${(1 - url) * 30}px)` }}>
-            <BrandMark size={72 * s} />
+            <Logo size={76 * s} />
             <div style={{ fontSize: 58 * s, fontWeight: 740, letterSpacing: '-0.035em', lineHeight: 1.05 }}>
               delhischoolofretail<span style={{ color: C.muted }}>.com</span>
             </div>
