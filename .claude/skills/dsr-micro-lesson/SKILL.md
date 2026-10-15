@@ -34,7 +34,8 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
 Bricolage Grotesque; paper #F6F6F2, ink #15171C, ink-soft #464852, lime
 #C5F82A as accent only; the shelf price-tag motif; minimal, no emoji or clip-art.
 Copyright "© Delhi School of Retail" (text only, no D mark) sits bottom-centre on
-every frame; it's already in the composition.
+every frame; it's already in the composition. No top header (no D mark,
+brand name or lesson title bar) during the lesson; the owner removed it.
 
 ## Visuals
 

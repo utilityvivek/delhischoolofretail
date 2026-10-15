@@ -17,7 +17,7 @@ import { Compare } from './scenes/Compare';
 import { Recap } from './scenes/Recap';
 import { Story } from './scenes/Story';
 import { Captions } from './components/Captions';
-import { Copyright, Header, ProgressBar } from './components/Chrome';
+import { Copyright, ProgressBar } from './components/Chrome';
 
 export type LessonProps = { lesson: string; data?: LessonT };
 
@@ -65,7 +65,6 @@ export const Lesson: React.FC<LessonProps> = ({ data }) => {
         </Sequence>
       ))}
 
-      <Header course={lesson.course} label={lesson.lessonLabel} />
       <ProgressBar />
       <Captions lines={lesson.lines} />
 

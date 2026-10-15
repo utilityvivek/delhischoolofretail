@@ -6,7 +6,6 @@ import { HangingTag } from '../components/HangingTag';
 import { KineticText } from '../components/KineticText';
 import { TagFoot } from '../components/PriceTag';
 import { Icon } from '../components/Icon';
-import { BrandMark } from '../components/Chrome';
 import type { Lesson } from '../types';
 
 // Branded intro, 2.5 s: rail draws in, the lesson's price tag drops and
@@ -20,7 +19,6 @@ export const Intro: React.FC<{ lesson: Lesson; minutes: string }> = ({ lesson, m
   const tagW = L.isReel ? 900 : 980;
   const s = L.isReel ? 1.15 : 1.1;
   const railY = L.isReel ? 470 : 150;
-  const brandO = interpolate(frame, [10, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <AbsoluteFill style={{ transform: `translateY(${-exit * 120}px)`, opacity: 1 - exit }}>
@@ -38,17 +36,6 @@ export const Intro: React.FC<{ lesson: Lesson; minutes: string }> = ({ lesson, m
           </TagFoot>
         </div>
       </HangingTag>
-      <div
-        style={{
-          position: 'absolute', display: 'flex', alignItems: 'center', gap: 16, opacity: brandO,
-          // reel: centred below the tag; landscape: top-left, where the lesson header sits later
-          ...(L.isReel ? { left: 0, right: 0, bottom: 420, justifyContent: 'center' } : { left: L.header.x, top: L.header.y }),
-          fontFamily: FONT, fontSize: 30, fontWeight: 700, letterSpacing: '-0.02em', color: C.ink,
-        }}
-      >
-        <BrandMark size={50} />
-        Delhi School of Retail
-      </div>
     </AbsoluteFill>
   );
 };
