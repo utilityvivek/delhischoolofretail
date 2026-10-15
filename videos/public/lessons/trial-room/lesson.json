@@ -1,0 +1,306 @@
+{
+  "title": "Fitting Room Service",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Trial room tak saath: fitting room service",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Customer trial room se chupchaap nikal gaya. Size nahi mila, aur kisi ne poocha bhi nahi.",
+      "say": "कस्टमर ट्रायल रूम से चुपचाप निकल गया। साइज़ नहीं मिला, और किसी ने पूछा भी नहीं।",
+      "tag": "curious",
+      "start": 0,
+      "end": 4.771
+    },
+    {
+      "id": "l2",
+      "text": "Trial room mein hi sale pakki hoti hai… ya chhoot jaati hai.",
+      "say": "ट्रायल रूम में ही सेल पक्की होती है… या छूट जाती है।",
+      "tag": "serious",
+      "start": 5.623,
+      "end": 9.006
+    },
+    {
+      "id": "l3",
+      "text": "Trial room service ke teen kadam.",
+      "say": "ट्रायल रूम सर्विस के तीन कदम।",
+      "tag": "upbeat",
+      "pauseBefore": "long",
+      "start": 10.307,
+      "end": 11.993
+    },
+    {
+      "id": "l4",
+      "text": "Ek: trial room tak saath chalo. Sirf ungli se mat dikhao.",
+      "say": "एक: ट्रायल रूम तक साथ चलो। सिर्फ़ उँगली से मत दिखाओ।",
+      "tag": "friendly",
+      "start": 12.506,
+      "end": 16.685
+    },
+    {
+      "id": "l5",
+      "text": "Do: thodi der baad poochho, fitting kaisi hai?",
+      "say": "दो: थोड़ी देर बाद पूछो, फ़िटिंग कैसी है?",
+      "tag": "friendly",
+      "start": 17.161,
+      "end": 19.786
+    },
+    {
+      "id": "l6",
+      "text": "Teen: doosra size ya colour aap khud la kar do. Customer ko bahar na aana pade.",
+      "say": "तीन: दूसरा साइज़ या कलर आप ख़ुद ला कर दो। कस्टमर को बाहर न आना पड़े।",
+      "tag": "friendly",
+      "start": 20.22,
+      "end": 24.127
+    },
+    {
+      "id": "l7",
+      "text": "Ek example dekhte hain.",
+      "say": "एक एग्ज़ाम्पल देखते हैं।",
+      "tag": "curious",
+      "pauseBefore": "long",
+      "start": 24.773,
+      "end": 25.967
+    },
+    {
+      "id": "l8",
+      "text": "Meera ek kurta try kar rahi hain. Neha bahar se poochti hai:",
+      "say": "मीरा एक कुर्ता ट्राई कर रही हैं। नेहा बाहर से पूछती है:",
+      "tag": "storytelling",
+      "start": 26.564,
+      "end": 29.849
+    },
+    {
+      "id": "l9",
+      "text": "'Ma'am, fitting theek hai?'",
+      "say": "मैम, फ़िटिंग ठीक है?",
+      "tag": "warmly",
+      "start": 30.356,
+      "end": 31.551
+    },
+    {
+      "id": "l10",
+      "text": "'Thoda tight hai.'",
+      "say": "थोड़ा टाइट है।",
+      "tag": "calm",
+      "start": 32.091,
+      "end": 33.06
+    },
+    {
+      "id": "l11",
+      "text": "'Koi baat nahi, main abhi ek size bada le aati hoon.'",
+      "say": "कोई बात नहीं, मैं अभी एक साइज़ बड़ा ले आती हूँ।",
+      "tag": "upbeat",
+      "start": 33.501,
+      "end": 35.784
+    },
+    {
+      "id": "l12",
+      "text": "Thodi hi der mein naya size haazir. Meera ko bahar aana hi nahi pada.",
+      "say": "थोड़ी ही देर में नया साइज़ हाज़िर। मीरा को बाहर आना ही नहीं पड़ा।",
+      "tag": "happy",
+      "start": 36.17,
+      "end": 39.799
+    },
+    {
+      "id": "l13",
+      "text": "Yaad rakho: saath chalo, poochho, aur khud la kar do.",
+      "say": "याद रखो: साथ चलो… पूछो… और ख़ुद ला कर दो।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 40.354,
+      "end": 44.567
+    },
+    {
+      "id": "l14",
+      "text": "Customer ko lagega, koi unka khayal rakh raha hai.",
+      "say": "कस्टमर को लगेगा, कोई उनका ख़याल रख रहा है।",
+      "tag": "happy",
+      "start": 45.09,
+      "end": 48.039
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Socho zara",
+      "text": "Trial room mein sale pakki hoti hai.",
+      "highlight": "sale pakki",
+      "visual": {
+        "set": "trialroom",
+        "cast": {
+          "associate": "neha",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 260,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1120,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 0.3,
+            "customer": {
+              "x": -250,
+              "look": "down"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "points",
+      "from": "l3",
+      "title": "Teen kadam",
+      "items": [
+        {
+          "icon": "door",
+          "text": "Trial room tak saath chalo",
+          "at": "l4"
+        },
+        {
+          "icon": "chat",
+          "text": "Poochho: fitting kaisi hai?",
+          "at": "l5"
+        },
+        {
+          "icon": "tag",
+          "text": "Doosra size khud la kar do",
+          "at": "l6"
+        }
+      ],
+      "visual": {
+        "set": "trialroom",
+        "cast": {
+          "associate": "neha",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 620,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l7",
+      "visual": {
+        "set": "trialroom",
+        "cast": {
+          "associate": "neha",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1120,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 950
+          },
+          {
+            "at": "l9",
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, fitting theek hai?"
+            }
+          },
+          {
+            "at": "l10",
+            "bubble": {
+              "who": "customer",
+              "text": "Thoda tight hai."
+            }
+          },
+          {
+            "at": "l11",
+            "bubble": {
+              "who": "associate",
+              "text": "Main abhi ek size bada le aati hoon."
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 1.0,
+            "bubble": null,
+            "associate": {
+              "x": 480,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l12",
+            "delay": 0.5,
+            "associate": {
+              "x": 1120,
+              "look": "left",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l12",
+            "delay": 3,
+            "bubble": {
+              "who": "customer",
+              "text": "Perfect hai!"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l13",
+      "head": "Yaad rakho",
+      "text": "Saath chalo, poochho, khud la kar do.",
+      "highlight": "khud la kar do"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

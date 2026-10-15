@@ -74,8 +74,9 @@
           "slug": "trial-room-tak-saath-fitting-room-service",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Trial room tak saath: fitting room service"
+          "status": "done",
+          "titleHi": "Trial room tak saath: fitting room service",
+          "lessonSlug": "trial-room"
         },
         {
           "n": 8,
