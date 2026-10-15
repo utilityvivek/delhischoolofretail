@@ -1,0 +1,168 @@
+{
+  "title": "What Is a KPI? Why Numbers Matter on the Floor",
+  "subtitle": "Store ke performance ko maapne wale mukhya numbers, unki paribhasha, aur floor par aapke kaam se unka sambandh.",
+  "learn": [
+    "KPI ki paribhasha aur uska uddeshya",
+    "Retail ke chaar mukhya KPI: footfall, conversion rate, ABV, UPT",
+    "Floor par kaun sa kaam kis KPI ko prabhavit karta hai"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Aaj ka din kaisa raha?",
+    "story": "Har din store band hone se pehle store manager team se poochte hain: aaj ka din kaisa raha? Ek associate kehta hai 'achha tha', doosra kehta hai 'bheed kam thi'. Dono ka jawab andaaze par hai.",
+    "paras": [
+      "Organised retail mein performance ka aakalan andaaze se nahi, numbers se kiya jaata hai. Yahi numbers batate hain ki store lakshya ki taraf kitna aage badh raha hai, aur kahan sudhaar ki zaroorat hai.",
+      "Inhe KPI kaha jaata hai. Har associate ke liye in numbers ko samajhna zaroori hai, kyunki floor par kiya gaya har kaam inmein se kisi na kisi number ko prabhavit karta hai."
+    ],
+    "quote": "KPI sirf report ka number nahi, aapke kaam ka parinaam hai."
+  },
+  "why": [
+    {
+      "icon": "check",
+      "t": "Spasht lakshya",
+      "d": "KPI se team ko pata rehta hai ki din, hafte aur mahine ka lakshya kya hai."
+    },
+    {
+      "icon": "eye",
+      "t": "Samay par sudhaar",
+      "d": "Number girte hi kaaran pehchaan kar usi din kadam uthaya ja sakta hai."
+    },
+    {
+      "icon": "star",
+      "t": "Kaam ka nishpaksh aakalan",
+      "d": "Associate ka yogdaan numbers ke aadhar par saaf dikhta hai."
+    }
+  ],
+  "terms": [
+    [
+      "KPI",
+      "Key Performance Indicator: woh mukhya number jo lakshya ki taraf pragati maapta hai."
+    ],
+    [
+      "Footfall",
+      "Ek samay-avadhi mein store mein aaye customers ki sankhya."
+    ],
+    [
+      "Conversion rate",
+      "Footfall mein se khareedari karne walon ka pratishat."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Footfall aur conversion rate",
+      "what": "Footfall batata hai ki kitne log store mein aaye. Conversion rate batata hai ki unmein se kitne pratishat ne khareedari ki. Formula: bills ÷ footfall × 100.",
+      "say": [
+        "200 footfall, 40 bills = 20% conversion rate.",
+        "Footfall store ke saamne ki bheed nahi, andar aaye customers hain."
+      ],
+      "tip": "Aapka store footfall kaise ginta hai (counter, sensor, ya manual), yeh apne store manager se samajhiye."
+    },
+    {
+      "t": "ABV aur UPT",
+      "what": "ABV (Average Bill Value) ek bill ki ausat raashi hai: kul sales ÷ bills. UPT (Units Per Transaction) ek bill mein ausat items hain: kul items ÷ bills.",
+      "say": [
+        "₹80,000 sales, 40 bills = ₹2,000 ABV.",
+        "100 items, 40 bills = 2.5 UPT."
+      ],
+      "tip": "Kuch stores ABV ko ATV (Average Transaction Value) bhi kehte hain. Dono ka arth ek hi hai."
+    },
+    {
+      "t": "Aapka kaam, aapke KPI",
+      "what": "Achha welcome customer ko store mein rokta hai. Sahi sawal aur product knowledge conversion rate badhate hain. Sahi add-on ABV aur UPT dono badhata hai.",
+      "say": [
+        "Welcome aur engagement → conversion rate",
+        "Sahi add-on aur upgrade → ABV aur UPT"
+      ],
+      "tip": "Har din ki shuruaat mein apne store ka target aur pichhle din ke KPI zaroor dekhiye."
+    }
+  ],
+  "example": {
+    "setting": "Electronics store. Ek din ke numbers: 200 footfall, 40 bills, ₹80,000 sales, 100 items.",
+    "bad": [
+      [
+        "Manager",
+        "Aaj ka din kaisa raha?"
+      ],
+      [
+        "Associate",
+        "Theek tha, bheed kam thi."
+      ]
+    ],
+    "badNote": "Jawab andaaze par hai. Isse pata nahi chalta ki sudhaar kahan karna hai.",
+    "good": [
+      [
+        "Manager",
+        "Aaj ka din kaisa raha?"
+      ],
+      [
+        "Associate",
+        "Footfall 200 tha, conversion 20%. ABV ₹2,000 aur UPT 2.5 raha."
+      ],
+      [
+        "Associate",
+        "Conversion kal se kam hai, kal hum engagement par dhyaan denge."
+      ]
+    ],
+    "goodNote": "Jawab numbers par aadharit hai, aur agla kadam bhi spasht hai."
+  },
+  "lines": [
+    "Aaj ka target kya hai, aur ab tak kitna achieve hua?",
+    "Kal ka conversion rate kitna tha?",
+    "Aaj footfall kis samay sabse zyada rehta hai?",
+    "Hamara ABV pichhle hafte se kam kyun hai?",
+    "Is category mein UPT badhane ke liye kaun sa add-on sahi hai?",
+    "Mere section ka aaj ka contribution kitna raha?",
+    "Conversion badhane ke liye hum aaj kya alag karenge?",
+    "Kal ki report mein kaun sa number sabse zaroori hai?"
+  ],
+  "dont": [
+    "KPI ko sirf manager ka kaam samajhna",
+    "Numbers ke bina 'din achha tha' kehna",
+    "Ek din ke number se poora nishkarsh nikaalna",
+    "Number badhane ke liye customer par dabaav daalna"
+  ],
+  "careful": [
+    "Har store ki ginti ka tareeka alag ho sakta hai",
+    "Store ki report hi aadhikarik source hai",
+    "Trend dekhiye, sirf ek din nahi"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek store manager bane aur pooche: 'Aaj ka din kaisa raha?' Doosra di gayi sankhya (300 footfall, 45 bills, ₹1,12,500 sales) se conversion rate aur ABV nikaal kar jawab de.",
+    "check": [
+      "Main KPI ki paribhasha bata sakta/sakti hoon",
+      "Main footfall aur conversion rate mein farak jaanta/jaanti hoon",
+      "Main ABV aur UPT ka formula jaanta/jaanti hoon",
+      "Maine aaj apne store ka target dekha",
+      "Main bata sakta/sakti hoon ki mera kaam kis KPI ko prabhavit karta hai"
+    ],
+    "write": "Abhyaas: 300 footfall, 45 bills, ₹1,12,500 sales. Conversion rate aur ABV kya hai? (Uttar: 15% aur ₹2,500)"
+  },
+  "rule": "KPI aapke kaam ka parinaam hai.",
+  "ruleHighlight": "aapke kaam ka parinaam",
+  "ruleSub": "Numbers samjhiye, kaam sudhaariye.",
+  "lesson": "Micro-lesson · What Is a KPI? Why Numbers Matter on the Floor",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek sawal, do jawab",
+    "bad": "Andaaze par jawab",
+    "good": "Numbers par jawab",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}

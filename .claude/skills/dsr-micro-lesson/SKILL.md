@@ -90,14 +90,16 @@ law, money or policy: keep claims general and list them for the owner to check.
 
 ## Course hero images
 
-**Text only, no characters (owner rule).** Each course in `curriculum.json` has
-`"heroStyle": "type"` and `heroLines` (three short lesson ideas, e.g.
-"Pehle 10 second.", "Signal padho.", "Sahi sawal."). `npm run hero -- <course-id>`
-writes `course-images/<id>.jpg` (1600×600): ink base, dot grid, lime ring in the
-top-right corner, the category as a lime tag with the logo and name, and the
-lines as a numbered stack (white, lime, outlined). The left ~45% stays empty for
-the site's title; keep text between x≈740 and x≈1300 so the 16:9 card crop works.
-Check `out/<id>-hero-preview.png` before sending.
+**Always use the owner's set (owner rule): the three `CourseThumb` styles** — `ink`
+(ink, dot grid, lime ring), `lime` (lime field, ink tag, logo tile) and `tag` (shelf price
+tag hanging from a rail). Course title + category, text only, no characters. Render all
+three for a new course and let the owner pick:
+
+    npx remotion still src/index.ts CourseThumb out/<id>-<style>.png \
+      --props='{"title":"<course title>","category":"<category>","variant":"ink|lime|tag"}'
+
+(1132×640, 16:9.) Check long titles wrap cleanly. The older `CourseHero`/`KpiHero`
+1600×600 designs are retired.
 
 ## Steps
 

@@ -36,6 +36,10 @@ const mark = (s, h) => (h ? esc(s).replace(esc(h), `<em>${esc(h)}</em>`) : esc(s
 const file = (p) => pathToFileURL(join(ROOT, p)).href;
 const course = lesson.course ?? 'Customer service';
 const N = 5;
+// section labels; an ebook can override any of them with "labels" (e.g. a more formal register)
+const LB = { s1: 'Shuruaat', why: 'Kyun zaroori hai?', terms: 'Kuch shabd, aasaan bhasha mein', s2: 'Kya karein', s2t: 'Teen kadam, har baar', say: 'Aise bolo', tip: 'Dhyaan rakho:',
+  s3: 'Example', s3t: 'Ek hi customer, do tarike', bad: 'Pehli baar', good: 'Doosri baar', s4: 'Ready lines', s4t: 'Floor pe bolne ke liye 8 lines',
+  s5: 'Practice', s5t: 'Ab khud karke dekho', role: 'Role-play (2 minute)', keep: 'Yaad rakhne layak', dont: 'Yeh mat bolo', care: 'Dhyaan rakho', check: 'Apni checklist', write: 'Likh kar socho', writeLines: 2, ...(e.labels ?? {}) };
 
 const foot = (n) => `<footer><span>© Delhi School of Retail · delhischoolofretail.com</span><span>${esc(e.title)} · ${n}/${N}</span></footer>`;
 const sec = (num, label, title) => `<div class="sec"><span class="num">${num}</span><span class="lbl">${esc(label)}</span></div><h2>${esc(title)}</h2>`;
@@ -60,55 +64,55 @@ const cover = `
 
 const p2 = `
 <section class="page">${style === 'workbook' ? side('Shuruaat', 2) : ''}<div class="inner">
-  ${sec('01', 'Shuruaat', e.intro.heading)}
+  ${sec('01', LB.s1, e.intro.heading)}
   <div class="story">${icon('chat', undefined, 26)}<p>${esc(e.intro.story)}</p></div>
   ${e.intro.paras.map((p) => `<p class="body">${esc(p)}</p>`).join('')}
   <blockquote>${esc(e.intro.quote)}</blockquote>
-  <h3>Kyun zaroori hai?</h3>
+  <h3>${esc(LB.why)}</h3>
   <div class="why">${e.why.map((w) => `<div class="card"><div class="ic">${icon(w.icon)}</div><b>${esc(w.t)}</b><p>${esc(w.d)}</p></div>`).join('')}</div>
-  <h3>Kuch shabd, aasaan bhasha mein</h3>
+  <h3>${esc(LB.terms)}</h3>
   <div class="terms">${e.terms.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
 </div>${foot(2)}</section>`;
 
 const p3 = `
 <section class="page">${style === 'workbook' ? side('Teen kadam', 3) : ''}<div class="inner">
-  ${sec('02', 'Kya karein', 'Teen kadam, har baar')}
+  ${sec('02', LB.s2, LB.s2t)}
   <div class="steps">${e.steps.map((s, i) => `
     <div class="step card">
       <div class="step-h"><span class="sn">${i + 1}</span><b>${esc(s.t)}</b></div>
       <p>${esc(s.what)}</p>
-      <div class="say"><div class="say-h">${icon('chat', undefined, 16)} Aise bolo</div>${s.say.map((l) => `<div class="q">${esc(l)}</div>`).join('')}</div>
-      <div class="tip"><b>Dhyaan rakho:</b> ${esc(s.tip)}</div>
+      <div class="say"><div class="say-h">${icon('chat', undefined, 16)} ${esc(LB.say)}</div>${s.say.map((l) => `<div class="q">${esc(l)}</div>`).join('')}</div>
+      <div class="tip"><b>${esc(LB.tip)}</b> ${esc(s.tip)}</div>
     </div>`).join('')}</div>
 </div>${foot(3)}</section>`;
 
 const dlg = (rows) => rows.map(([who, t]) => `<div class="d"><b>${esc(who)}:</b> ${esc(t)}</div>`).join('');
 const p4 = `
 <section class="page">${style === 'workbook' ? side('Example', 4) : ''}<div class="inner">
-  ${sec('03', 'Example', 'Ek hi customer, do tarike')}
+  ${sec('03', LB.s3, LB.s3t)}
   <p class="body setting">${esc(e.example.setting)}</p>
   <div class="ex">
-    <div class="card bad"><div class="ex-h">${icon('cross', undefined, 18)} Pehli baar</div>${dlg(e.example.bad)}<p class="note">${esc(e.example.badNote)}</p></div>
-    <div class="card good"><div class="ex-h">${icon('check', undefined, 18)} Doosri baar</div>${dlg(e.example.good)}<p class="note">${esc(e.example.goodNote)}</p></div>
+    <div class="card bad"><div class="ex-h">${icon('cross', undefined, 18)} ${esc(LB.bad)}</div>${dlg(e.example.bad)}<p class="note">${esc(e.example.badNote)}</p></div>
+    <div class="card good"><div class="ex-h">${icon('check', undefined, 18)} ${esc(LB.good)}</div>${dlg(e.example.good)}<p class="note">${esc(e.example.goodNote)}</p></div>
   </div>
-  ${sec('04', 'Ready lines', 'Floor pe bolne ke liye 8 lines')}
+  ${sec('04', LB.s4, LB.s4t)}
   <ol class="lines">${e.lines.map((l) => `<li>"${esc(l)}"</li>`).join('')}</ol>
 </div>${foot(4)}</section>`;
 
 const p5 = `
 <section class="page">${style === 'workbook' ? side('Practice', 5) : ''}<div class="inner">
-  ${sec('05', 'Practice', 'Ab khud karke dekho')}
-  <div class="card role"><div class="ex-h">${icon('user', undefined, 18)} Role-play (2 minute)</div><p>${esc(e.practice.roleplay)}</p></div>
-  <h3>Yaad rakhne layak</h3>
+  ${sec('05', LB.s5, LB.s5t)}
+  <div class="card role"><div class="ex-h">${icon('user', undefined, 18)} ${esc(LB.role)}</div><p>${esc(e.practice.roleplay)}</p></div>
+  <h3>${esc(LB.keep)}</h3>
   <div class="two">
-    <div class="card dont"><div class="ex-h">${icon('cross', undefined, 18)} Yeh mat bolo</div>${e.dont.map((d) => `<div class="li">${esc(d)}</div>`).join('')}</div>
-    <div class="card care"><div class="ex-h">${icon('star', undefined, 18)} Dhyaan rakho</div>${e.careful.map((d) => `<div class="li">${esc(d)}</div>`).join('')}</div>
+    <div class="card dont"><div class="ex-h">${icon('cross', undefined, 18)} ${esc(LB.dont)}</div>${e.dont.map((d) => `<div class="li">${esc(d)}</div>`).join('')}</div>
+    <div class="card care"><div class="ex-h">${icon('star', undefined, 18)} ${esc(LB.care)}</div>${e.careful.map((d) => `<div class="li">${esc(d)}</div>`).join('')}</div>
   </div>
-  <h3>Apni checklist</h3>
+  <h3>${esc(LB.check)}</h3>
   <div class="checks">${e.practice.check.map((c) => `<div class="ck"><span class="box"></span>${esc(c)}</div>`).join('')}</div>
-  <h3>Likh kar socho</h3>
+  <h3>${esc(LB.write)}</h3>
   <p class="body">${esc(e.practice.write)}</p>
-  <div class="write"><i></i><i></i></div>
+  ${LB.writeLines ? `<div class="write">${'<i></i>'.repeat(LB.writeLines)}</div>` : '<div style="height:14px"></div>'}
   <div class="rule"><b>${mark(e.rule, e.ruleHighlight)}</b><span>${esc(e.ruleSub)}</span></div>
   <div class="share">Apni team ke saath share karein · Video dekhein: delhischoolofretail.com</div>
 </div>${foot(5)}</section>`;

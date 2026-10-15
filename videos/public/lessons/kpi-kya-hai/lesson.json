@@ -1,0 +1,300 @@
+{
+  "title": "What Is a KPI? Why Numbers Matter on the Floor",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "KPI kya hai? Floor pe numbers kyun zaroori hain",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Har din store band hone se pehle ek sawal poocha jaata hai: aaj ka din kaisa raha?",
+      "say": "हर दिन स्टोर बंद होने से पहले एक सवाल पूछा जाता है: आज का दिन कैसा रहा?",
+      "tag": "curious",
+      "start": 0,
+      "end": 4.699
+    },
+    {
+      "id": "l2",
+      "text": "Iska sahi jawab andaaze se nahi, numbers se milta hai.",
+      "say": "इसका सही जवाब अंदाज़े से नहीं, नंबर्स से मिलता है।",
+      "tag": "serious",
+      "start": 5.39,
+      "end": 8.726
+    },
+    {
+      "id": "l3",
+      "text": "In numbers ko KPI kehte hain: Key Performance Indicator.",
+      "say": "इन नंबर्स को के-पी-आई कहते हैं: की परफ़ॉर्मेंस इंडिकेटर।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 9.809,
+      "end": 13.483
+    },
+    {
+      "id": "l4",
+      "text": "KPI woh number hai jo batata hai ki store apne lakshya ki taraf kitna aage badh raha hai.",
+      "say": "के-पी-आई वह नंबर है जो बताता है कि स्टोर अपने लक्ष्य की तरफ़ कितना आगे बढ़ रहा है।",
+      "tag": "calm",
+      "start": 14.25,
+      "end": 19.115
+    },
+    {
+      "id": "l5",
+      "text": "Retail store mein chaar KPI sabse zyada dekhe jaate hain.",
+      "say": "रिटेल स्टोर में चार के-पी-आई सबसे ज़्यादा देखे जाते हैं।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 20.003,
+      "end": 23.253
+    },
+    {
+      "id": "l6",
+      "text": "Footfall: kitne customer store mein aaye.",
+      "say": "फ़ुटफ़ॉल: कितने कस्टमर स्टोर में आए।",
+      "tag": "clear",
+      "start": 23.913,
+      "end": 26.279
+    },
+    {
+      "id": "l7",
+      "text": "Conversion rate: unmein se kitne pratishat customers ne khareedari ki.",
+      "say": "कन्वर्ज़न रेट: उनमें से कितने प्रतिशत कस्टमर्स ने ख़रीदारी की।",
+      "tag": "clear",
+      "start": 26.897,
+      "end": 30.683
+    },
+    {
+      "id": "l8",
+      "text": "ABV, yaani Average Bill Value: ek bill ki ausat raashi.",
+      "say": "ए-बी-वी, यानी एवरेज बिल वैल्यू: एक बिल की औसत राशि।",
+      "tag": "clear",
+      "start": 31.252,
+      "end": 35.574
+    },
+    {
+      "id": "l9",
+      "text": "Aur UPT, yaani Units Per Transaction: ek bill mein ausatan kitne items.",
+      "say": "और यू-पी-टी, यानी यूनिट्स पर ट्रांज़ैक्शन: एक बिल में औसतन कितने आइटम्स।",
+      "tag": "clear",
+      "start": 36.093,
+      "end": 41.222
+    },
+    {
+      "id": "l10",
+      "text": "Ek udaharan lete hain.",
+      "say": "एक उदाहरण लेते हैं।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 41.866,
+      "end": 42.835
+    },
+    {
+      "id": "l11",
+      "text": "Aaj store mein do sau customer aaye, aur unmein se chaalees ne khareedari ki.",
+      "say": "आज स्टोर में दो सौ कस्टमर आए, और उनमें से चालीस ने ख़रीदारी की।",
+      "tag": "clear",
+      "start": 43.563,
+      "end": 47.393
+    },
+    {
+      "id": "l12",
+      "text": "Yaani aaj ka conversion rate bees pratishat raha.",
+      "say": "यानी आज का कन्वर्ज़न रेट बीस प्रतिशत रहा।",
+      "tag": "confident",
+      "start": 47.819,
+      "end": 50.35
+    },
+    {
+      "id": "l13",
+      "text": "Floor par aapka har kaam kisi na kisi KPI ko prabhavit karta hai.",
+      "say": "फ़्लोर पर आपका हर काम किसी न किसी के-पी-आई को प्रभावित करता है।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 50.988,
+      "end": 54.855
+    },
+    {
+      "id": "l14",
+      "text": "Achha welcome customer ko store mein rokta hai.",
+      "say": "अच्छा वेलकम कस्टमर को स्टोर में रोकता है।",
+      "tag": "warmly",
+      "start": 55.459,
+      "end": 57.881
+    },
+    {
+      "id": "l15",
+      "text": "Sahi sawal conversion rate badhaate hain.",
+      "say": "सही सवाल कन्वर्ज़न रेट बढ़ाते हैं।",
+      "tag": "warmly",
+      "start": 58.494,
+      "end": 60.575
+    },
+    {
+      "id": "l16",
+      "text": "Aur sahi add-on se bill ki value badhti hai.",
+      "say": "और सही ऐड-ऑन से बिल की वैल्यू बढ़ती है।",
+      "tag": "warmly",
+      "start": 61.103,
+      "end": 63.573
+    },
+    {
+      "id": "l17",
+      "text": "Yaad rakhiye: KPI sirf report ka number nahi, aapke kaam ka parinaam hai.",
+      "say": "याद रखिए: के-पी-आई सिर्फ़ रिपोर्ट का नंबर नहीं… आपके काम का परिणाम है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 64.189,
+      "end": 69.502
+    },
+    {
+      "id": "l18",
+      "text": "Agle lessons mein hum har KPI ko vistaar se samjhenge.",
+      "say": "अगले लेसन्स में हम हर के-पी-आई को विस्तार से समझेंगे।",
+      "tag": "confident",
+      "start": 70.186,
+      "end": 73.639
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Din ke ant mein",
+      "text": "Aaj ka din kaisa raha?",
+      "highlight": "kaisa raha?",
+      "visual": {
+        "set": "electronics",
+        "cast": {
+          "associate": "farhan",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": -300,
+              "snap": true
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l3",
+      "head": "KPI",
+      "title": "Key Performance Indicator",
+      "price": "4",
+      "unit": "core KPIs",
+      "meta": "Footfall · Conversion · ABV · UPT"
+    },
+    {
+      "type": "points",
+      "from": "l5",
+      "title": "Chaar mukhya KPI",
+      "items": [
+        {
+          "icon": "user",
+          "text": "Footfall: kitne customer aaye",
+          "at": "l6"
+        },
+        {
+          "icon": "check",
+          "text": "Conversion rate: kitne % ne khareeda",
+          "at": "l7"
+        },
+        {
+          "icon": "rupee",
+          "text": "ABV: ek bill ki ausat raashi",
+          "at": "l8"
+        },
+        {
+          "icon": "bag",
+          "text": "UPT: ek bill mein ausat items",
+          "at": "l9"
+        }
+      ]
+    },
+    {
+      "type": "bigNumber",
+      "from": "l10",
+      "value": "20",
+      "unit": "%",
+      "caption": "200 customers, 40 bills = 20% conversion",
+      "icon": "cart"
+    },
+    {
+      "type": "points",
+      "from": "l13",
+      "title": "Aapka kaam, aapke KPI",
+      "items": [
+        {
+          "icon": "smile",
+          "text": "Achha welcome: customer rukta hai",
+          "at": "l14"
+        },
+        {
+          "icon": "chat",
+          "text": "Sahi sawal: conversion badhta hai",
+          "at": "l15"
+        },
+        {
+          "icon": "rupee",
+          "text": "Sahi add-on: ABV badhta hai",
+          "at": "l16"
+        }
+      ],
+      "visual": {
+        "set": "electronics",
+        "cast": {
+          "associate": "farhan",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l17",
+      "head": "Yaad rakhiye",
+      "text": "KPI aapke kaam ka parinaam hai.",
+      "highlight": "aapke kaam ka parinaam"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

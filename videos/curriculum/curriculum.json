@@ -1063,8 +1063,9 @@
           "slug": "kpi-kya-hai",
           "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "KPI kya hai? Floor pe numbers kyun zaroori hain"
+          "status": "done",
+          "titleHi": "KPI kya hai? Floor pe numbers kyun zaroori hain",
+          "lessonSlug": "kpi-kya-hai"
         },
         {
           "n": 2,
