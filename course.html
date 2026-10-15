@@ -918,7 +918,7 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261015-b';
+  import { setupNav } from './js/util.js?v=20261015-c';
   setupNav();
 </script>
 <script type="module">
@@ -927,7 +927,7 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp
 } from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, bumpStreak, confettiBurst, generateCertId, formatCertId } from './js/util.js?v=20261015-b';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, bumpStreak, confettiBurst, generateCertId, formatCertId } from './js/util.js?v=20261015-c';
 
 setupNav();
 

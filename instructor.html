@@ -386,14 +386,9 @@
     </div>
     <div class="field">
       <label>Category</label>
-      <select class="select" id="nc-category">
-        <option value="Customer service">Customer service</option>
-        <option value="Operations">Operations</option>
-        <option value="Billing">Billing</option>
-        <option value="Merchandising">Merchandising</option>
-        <option value="Management">Management</option>
-        <option value="General">General</option>
-      </select>
+      <input class="input" id="nc-category" list="category-list" maxlength="40" autocomplete="off" placeholder="Pick one or type a new category" />
+      <datalist id="category-list"></datalist>
+      <span class="hint">Type a new name to create a category.</span>
     </div>
     <div class="field">
       <label>Short description</label>
@@ -408,7 +403,7 @@
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261015-b';
+  import { setupNav } from './js/util.js?v=20261015-c';
   setupNav();
 </script>
 <script type="module">
@@ -418,7 +413,7 @@ import {
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam } from './js/util.js?v=20261015-b';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom } from './js/util.js?v=20261015-c';
 import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly } from './js/upload.js?v=20261015-e';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;
@@ -430,6 +425,20 @@ setupNav();
 let user = null;
 let userDoc = null;
 let myCourses = [];
+
+// Categories offered in the category fields: the starters plus every one in use
+let knownCategories = [...DEFAULT_CATEGORIES];
+async function loadCategories() {
+  try {
+    const snap = await getDocs(collection(db, 'courses'));
+    const used = categoriesFrom(snap.docs.map(d => d.data()));
+    knownCategories = [...new Set([...used, ...DEFAULT_CATEGORIES])];
+  } catch (err) {
+    console.warn('[categories]', err.message);
+  }
+  const list = document.getElementById('category-list');
+  if (list) list.innerHTML = knownCategories.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+}
 let view = 'list'; // 'list' | 'editor'
 let editingCourseId = null;
 let editingCourse = null;
@@ -745,7 +754,8 @@ function renderCourseTile(c, i) {
 function openNewCourseModal() {
   document.getElementById('nc-title').value = '';
   document.getElementById('nc-description').value = '';
-  document.getElementById('nc-category').value = 'Customer service';
+  document.getElementById('nc-category').value = '';
+  loadCategories();
   document.getElementById('nc-create').onclick = createCourse;
   modal.classList.add('show');
   setTimeout(() => document.getElementById('nc-title').focus(), 50);
@@ -753,7 +763,7 @@ function openNewCourseModal() {
 
 async function createCourse() {
   const title = document.getElementById('nc-title').value.trim();
-  const category = document.getElementById('nc-category').value;
+  const category = normalizeCategory(document.getElementById('nc-category').value, knownCategories);
   const description = document.getElementById('nc-description').value.trim();
   if (!title) { toast('Title is required', 'error'); return; }
 
@@ -793,6 +803,7 @@ async function deleteCourse(id) {
 }
 
 async function openEditor(id) {
+  loadCategories();
   view = 'editor';
   editingCourseId = id;
   document.getElementById('root').innerHTML = `<div class="page-loader"><div class="spinner"></div></div>`;
@@ -831,11 +842,7 @@ function renderEditor() {
           </div>
           <div class="field">
             <label>Category</label>
-            <select class="select" id="ed-category">
-              ${['Customer service','Operations','Billing','Merchandising','Management','General'].map(cat =>
-                `<option ${cat === c.category ? 'selected' : ''}>${cat}</option>`
-              ).join('')}
-            </select>
+            <input class="input" id="ed-category" list="category-list" maxlength="40" autocomplete="off" value="${escapeHtml(c.category || '')}" placeholder="Pick one or type a new category" />
           </div>
           <div class="field">
             <label>Description</label>
@@ -1197,7 +1204,7 @@ async function saveMeta() {
   try {
     const update = {
       title: document.getElementById('ed-title').value.trim(),
-      category: document.getElementById('ed-category').value,
+      category: normalizeCategory(document.getElementById('ed-category').value, knownCategories),
       description: document.getElementById('ed-description').value.trim(),
       heroImageUrl: document.getElementById('ed-hero').value.trim()
     };

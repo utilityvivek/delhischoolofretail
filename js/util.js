@@ -570,6 +570,28 @@ export function confettiBurst() {
    ============================================================ */
 const TAG_VARIANTS = ['', 'ink', 'sand'];
 
+/** Starter categories; instructors can add their own. */
+export const DEFAULT_CATEGORIES = ['Customer service', 'Operations', 'Billing', 'Merchandising', 'Management'];
+
+/** Tidy a typed category and reuse an existing one when only the case differs. */
+export function normalizeCategory(input, known = []) {
+  let c = String(input || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (!c) return 'General';
+  const match = known.find(k => k.toLowerCase() === c.toLowerCase());
+  if (match) return match;
+  return c.charAt(0).toUpperCase() + c.slice(1);
+}
+
+/** Categories in use, most courses first. */
+export function categoriesFrom(courses) {
+  const counts = new Map();
+  courses.forEach(c => {
+    const cat = (c.category || '').trim();
+    if (cat) counts.set(cat, (counts.get(cat) || 0) + 1);
+  });
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c]) => c);
+}
+
 export function courseMinutes(c) {
   const lessons = Array.isArray(c.lessons) ? c.lessons : [];
   return lessons.reduce((sum, l) => sum + (parseInt(l?.duration, 10) || 0), 0);

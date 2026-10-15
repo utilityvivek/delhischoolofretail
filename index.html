@@ -176,7 +176,7 @@
         <input id="home-search" name="q" type="search" placeholder="What do you want to learn?" autocomplete="off" />
         <button type="submit" class="btn btn-accent">Search</button>
       </form>
-      <div class="topics">
+      <div class="topics" id="topics">
         <a href="courses.html?cat=Customer%20service">Customer service</a>
         <a href="courses.html?cat=Billing">Billing and POS</a>
         <a href="courses.html?cat=Merchandising">Visual merchandising</a>
@@ -248,7 +248,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-b';
+  import { applyAuthToNav } from './js/util.js?v=20261015-c';
   applyAuthToNav(null, { currentPage: 'home' });
 </script>
 <script type="module">
@@ -256,7 +256,7 @@
     auth, db, onAuthStateChanged, signOut,
     doc, getDoc, collection, getDocs, query, where, orderBy
   } from './js/firebase.js?v=20261014-c';
-  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml } from './js/util.js?v=20261015-b';
+  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, categoriesFrom } from './js/util.js?v=20261015-c';
 
   const me = document.getElementById('me');
   const marketing = document.getElementById('marketing');
@@ -293,6 +293,11 @@
     document.getElementById('popular-grid').innerHTML = courses.slice(0, 4)
       .map((c, i) => courseTagHtml(c, i)).join('');
     document.getElementById('popular').hidden = false;
+    const cats = categoriesFrom(courses).slice(0, 6);
+    if (cats.length) {
+      document.getElementById('topics').innerHTML = cats
+        .map(c => `<a href="courses.html?cat=${encodeURIComponent(c)}">${escapeHtml(c)}</a>`).join('');
+    }
   }
 
   // ---------- signed in: personal home

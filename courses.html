@@ -81,11 +81,6 @@
   <div class="filter-row">
     <div class="chip-row" id="chip-row">
       <button class="chip active" data-cat="all">All</button>
-      <button class="chip" data-cat="Customer service">Customer service</button>
-      <button class="chip" data-cat="Operations">Operations</button>
-      <button class="chip" data-cat="Billing">Billing</button>
-      <button class="chip" data-cat="Merchandising">Merchandising</button>
-      <button class="chip" data-cat="Management">Management</button>
     </div>
   </div>
 
@@ -101,12 +96,12 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-b';
+  import { applyAuthToNav } from './js/util.js?v=20261015-c';
   applyAuthToNav(null, { currentPage: 'courses' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, doc, getDoc } from './js/firebase.js?v=20261014-c';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, courseTagHtml } from './js/util.js?v=20261015-b';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, courseTagHtml, categoriesFrom } from './js/util.js?v=20261015-c';
 
   setupNav();
 
@@ -160,7 +155,7 @@
     const grid = document.getElementById('grid-area');
     let courses = allCourses;
     if (activeCat !== 'all') {
-      courses = courses.filter(c => c.category === activeCat);
+      courses = courses.filter(c => (c.category || '').toLowerCase() === activeCat.toLowerCase());
     }
     if (searchTerm) {
       const t = searchTerm.toLowerCase();
@@ -212,17 +207,24 @@
     searchTerm = params.get('q').trim();
     document.getElementById('search-input').value = searchTerm;
   }
-  const catChip = params.get('cat') && [...document.querySelectorAll('.chip')].find(c => c.dataset.cat === params.get('cat'));
-  if (catChip) {
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    catChip.classList.add('active');
-    activeCat = catChip.dataset.cat;
+  const wantedCat = params.get('cat');
+
+  // One chip per category in use, busiest first
+  function renderChips() {
+    const row = document.getElementById('chip-row');
+    const cats = categoriesFrom(allCourses);
+    const match = wantedCat && cats.find(x => x.toLowerCase() === wantedCat.toLowerCase());
+    if (match) activeCat = match;
+    row.innerHTML = [['all', 'All'], ...cats.map(x => [x, x])].map(([val, label]) =>
+      `<button class="chip${val === activeCat ? ' active' : ''}" data-cat="${escapeHtml(val)}">${escapeHtml(label)}</button>`
+    ).join('');
   }
 
   // boot
   (async () => {
     const live = await loadCourses();
     allCourses = live.length ? live : SEED_COURSES;
+    renderChips();
     render();
   })();
 </script>

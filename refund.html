@@ -71,12 +71,12 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-b';
+  import { applyAuthToNav } from './js/util.js?v=20261015-c';
   applyAuthToNav(null, { currentPage: 'refund' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261014-c';
-  import { setupNav, applyAuthToNav } from './js/util.js?v=20261015-b';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261015-c';
   setupNav();
   onAuthStateChanged(auth, async (user) => {
     let role = 'learner';
