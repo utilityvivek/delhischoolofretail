@@ -15,7 +15,8 @@
     "el-prompt": "node scripts/elevenlabs-prompt.mjs",
     "pdf": "node scripts/pdf.mjs",
     "hero": "node scripts/hero.mjs",
-    "social": "node scripts/social.mjs"
+    "social": "node scripts/social.mjs",
+    "ebook": "node scripts/ebook.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",

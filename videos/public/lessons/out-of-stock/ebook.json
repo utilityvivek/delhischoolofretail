@@ -1,0 +1,152 @@
+{
+  "title": "Out of Stock? Don't Just Say No",
+  "subtitle": "Jab customer ki maangi hui cheez store mein na ho, tab kya bolein aur kya karein.",
+  "learn": [
+    "'Nahi hai' bolne se pehle kya check karein",
+    "Customer ko milta-julta option kaise dikhayein",
+    "Ready lines jo aap kal se floor pe bol sakte hain"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Yeh situation pehchaani lagti hai?",
+    "story": "Ek customer aata hai. Use ek khaas cheez chahiye: ek colour, ek size. Aap dekhte hain, woh nahi hai. Aap bolte hain 'Nahi hai'. Customer 'Achha' bolta hai, aur store se chala jaata hai.",
+    "paras": [
+      "Stock khatam hona aam baat hai. Har store mein kabhi na kabhi hota hai. Ismein aapki galti nahi hai.",
+      "Par 'nahi hai' bol kar baat khatam kar dena, yeh ek chhooti hui sale hai. Customer ko lagta hai ki store ne koshish hi nahi ki."
+    ],
+    "quote": "Stock khatam ho sakta hai. Customer ki madad khatam nahi honi chahiye."
+  },
+  "why": [
+    {
+      "icon": "heart",
+      "t": "Customer ko lagta hai, koi unki parwaah karta hai",
+      "d": "Jab aap check karte hain aur option dete hain, customer ko achha lagta hai, chahe woh kuch na le."
+    },
+    {
+      "icon": "bag",
+      "t": "Sale bach sakti hai",
+      "d": "Kai baar milta-julta product bhi customer ko pasand aa jaata hai."
+    },
+    {
+      "icon": "store",
+      "t": "Customer dobara aata hai",
+      "d": "Achhi baat-cheet yaad rehti hai. Agli baar woh pehle aapke store aayega."
+    }
+  ],
+  "terms": [
+    [
+      "Stock",
+      "Store mein jitna maal hai."
+    ],
+    [
+      "Stockroom",
+      "Store ke peeche ka kamra jahan extra maal rakha jaata hai."
+    ],
+    [
+      "Out of stock",
+      "Woh cheez abhi store mein nahi hai."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Pehle pakka check karo",
+      "what": "Shelf pe na dikhe toh turant 'nahi hai' mat bolo. Stockroom mein dekho. Agar store mein computer se stock dekhne ki suvidha hai, toh wahan bhi dekho.",
+      "say": [
+        "\"Ek minute dijiye, main stockroom mein check karti hoon.\"",
+        "\"Main computer mein dekh leta hoon, shayad kahin aur rakha ho.\""
+      ],
+      "tip": "Jaate waqt customer ko batao ki aap kya karne ja rahe ho, taaki woh intezaar kare."
+    },
+    {
+      "t": "Milta-julta option dikhao",
+      "what": "Agar sach mein nahi hai, toh usse milti-julti cheez dikhao. Wahi design, doosra colour. Ya wahi colour, doosra design. Ya ek size upar-neeche, agar fit ho.",
+      "say": [
+        "\"Yahi design grey mein hai. Dikhaoon?\"",
+        "\"Isse milta-julta yeh design dekhiye, ismein aapka size hai.\""
+      ],
+      "tip": "Ek-do options kaafi hain. Bahut saare dikhane se customer confuse hota hai."
+    },
+    {
+      "t": "Raasta nikalo",
+      "what": "Agar aapke store mein suvidha hai, toh doosre store se mangwane ki baat karo, ya customer ka number le lo taaki maal aane par bata sako.",
+      "say": [
+        "\"Agar aap chahein, toh hum doosre store se mangwa sakte hain.\"",
+        "\"Maal aate hi aapko bata dein? Apna number de dijiye.\""
+      ],
+      "tip": "Sirf wahi vaada karo jo aapka store sach mein kar sakta hai. Pakka pata na ho toh manager se poochho."
+    }
+  ],
+  "example": {
+    "setting": "Footwear store. Anjali ko kaale sneakers chahiye, size 7 mein.",
+    "bad": [
+      [
+        "Anjali",
+        "Kaale sneakers hain, size 7 mein?"
+      ],
+      [
+        "Associate",
+        "Nahi hai."
+      ],
+      [
+        "Anjali",
+        "Achha… theek hai."
+      ]
+    ],
+    "badNote": "Anjali chali gayi. Sale bhi gayi, aur shayad customer bhi.",
+    "good": [
+      [
+        "Anjali",
+        "Kaale sneakers hain, size 7 mein?"
+      ],
+      [
+        "Priya",
+        "Ek minute, main check karti hoon."
+      ],
+      [
+        "Priya",
+        "Ma'am, kaale mein 7 abhi nahi hai. Par grey mein hai, design wahi. Dikhaoon?"
+      ],
+      [
+        "Anjali",
+        "Haan, dikhaiye!"
+      ]
+    ],
+    "goodNote": "Anjali ko pasand ka joota mil gaya, aur store ki sale bhi ho gayi."
+  },
+  "lines": [
+    "Ek minute, main stockroom mein check karti hoon.",
+    "Computer mein dekh leta hoon, shayad kahin aur rakha ho.",
+    "Is size mein nahi hai, par ek size upar-neeche try karein?",
+    "Yahi style doosre colour mein hai. Dikhaoon?",
+    "Isse milta-julta yeh design dekhiye.",
+    "Agar suvidha ho: doosre store se mangwa sakte hain.",
+    "Maal aate hi aapko bata dein? Number de dijiye.",
+    "Aur kuch dekhna chahenge? Main madad karti hoon."
+  ],
+  "dont": [
+    "\"Nahi hai.\" (aur kuch nahi)",
+    "\"Khatam ho gaya.\"",
+    "\"Pata nahi kab aayega.\"",
+    "\"Online dekh lo.\" (bina store ke rule jaane)"
+  ],
+  "careful": [
+    "Wahi vaada karo jo store de sakta hai",
+    "Tareekh pakki na ho toh mat batao",
+    "Customer ki pasand note kar lo"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane, ek associate. Customer maange: 'Blue shirt, size L'. Associate teeno kadam follow kare: check, option, raasta.",
+    "check": [
+      "Maine 'nahi hai' bolne se pehle stockroom ya computer mein dekha",
+      "Maine customer ko bataya ki main check karne ja raha/rahi hoon",
+      "Maine kam se kam ek milta-julta option dikhaya",
+      "Maine sirf wahi vaada kiya jo store kar sakta hai",
+      "Maine customer ko dhanyavaad kaha, chahe sale hui ya nahi"
+    ],
+    "write": "Aapke store mein sabse zyada kaun si cheez out of stock hoti hai? Uske liye ek milta-julta option abhi soch kar likho:"
+  },
+  "rule": "'Nahi hai' ke baad, ek 'par' zaroor bolo.",
+  "ruleHighlight": "ek 'par'",
+  "ruleSub": "Check karo, option do, raasta nikalo.",
+  "lesson": "Micro-lesson · Out of Stock? Don't Just Say No"
+}
