@@ -314,3 +314,38 @@ export const DemoTable: React.FC<{ x: number; width?: number }> = ({ x, width = 
     </g>
   );
 };
+
+// ---------- trial rooms
+
+// A row of curtained trial rooms with numbered plates. `open` = index of the
+// cubicle whose curtain is drawn back (-1 = all closed).
+export const TrialRooms: React.FC<{ x: number; count?: number; open?: number }> = ({ x, count = 3, open = -1 }) => {
+  const w = 240, top = FLOOR - 560, h = 560;
+  return (
+    <g>
+      <rect x={x - 12} y={top - 60} width={count * w + 24} height={60} rx={10} fill={P.ink} />
+      <rect x={x + 18} y={top - 38} width={26} height={16} rx={4} fill={P.lime} />
+      <text x={x + 60} y={top - 21} fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={30} fill={P.surface}>TRIAL ROOM</text>
+      {Array.from({ length: count }, (_, i) => {
+        const cx = x + i * w;
+        const isOpen = i === open;
+        const curtainW = isOpen ? 60 : w - 28;
+        return (
+          <g key={i}>
+            <rect x={cx} y={top} width={w} height={h - 6} fill="#E7E2D9" />
+            <rect x={cx} y={top} width={10} height={h - 6} fill="#D6D0C4" />
+            <rect x={cx + w - 10} y={top} width={10} height={h - 6} fill="#D6D0C4" />
+            {isOpen ? <rect x={cx + 70} y={top + 40} width={110} height={300} rx={14} fill={P.glass} stroke={P.inkSoft} strokeWidth={5} /> : null}
+            <line x1={cx + 10} y1={top + 26} x2={cx + w - 10} y2={top + 26} stroke={P.steel} strokeWidth={8} strokeLinecap="round" />
+            <rect x={cx + 14} y={top + 30} width={curtainW} height={h - 70} rx={6} fill={P.denim[2]} />
+            {Array.from({ length: Math.floor(curtainW / 30) }, (_, k) => (
+              <line key={k} x1={cx + 34 + k * 30} y1={top + 40} x2={cx + 34 + k * 30} y2={top + h - 50} stroke="rgba(255,255,255,0.08)" strokeWidth={6} />
+            ))}
+            <rect x={cx + w / 2 - 22} y={top + 44} width={44} height={44} rx={10} fill={P.surface} opacity={isOpen ? 0 : 1} />
+            <text x={cx + w / 2} y={top + 76} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={750} fontSize={28} fill={P.ink} opacity={isOpen ? 0 : 1}>{i + 1}</text>
+          </g>
+        );
+      })}
+    </g>
+  );
+};

@@ -54,10 +54,11 @@ script line ids. **Vary people and places (owner rule): never reuse the same cha
 same setting in consecutive lessons.** Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
-`supermarket`, `electronics`, `mall`), and optionally `wall` for a tint. Use the
+`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
-not stock clip-art.
+not stock clip-art. Use `"snap": true` on an actor's first beat to place them
+without a walk-in.
 
 ## Voice
 

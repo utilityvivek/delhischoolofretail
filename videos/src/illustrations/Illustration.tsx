@@ -5,7 +5,7 @@ import { useScene } from '../context';
 import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST } from './cast';
-import { Bubble, DemoTable, Entrance, FLOOR, FoldTable, Gondola, Rack, Room, ShoeWall, Storefront, TrialBench, Trolley, TvWall } from './Fixtures';
+import { Bubble, DemoTable, Entrance, FLOOR, FoldTable, Gondola, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -21,7 +21,7 @@ export type Beat = {
   bubble?: { who: 'associate' | 'customer'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
-export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics';
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom';
 export type Visual = {
   set: SetName;
   cast?: { associate?: string; customer?: string }; // names from cast.ts
@@ -30,10 +30,11 @@ export type Visual = {
   label?: string; // small pill in the corner, e.g. "Pehli baar"
   measure?: { x1: number; x2: number; text: string; at?: string };
   zoom?: number;
+  trialOpen?: number; // trialroom set: which cubicle's curtain is open
   focusY?: number; // world y to centre vertically (default frames the whole set)
 };
 
-const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600 };
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600 };
 // each set has its own wall/floor tint so lessons don't all look alike
 const THEME: Record<SetName, { wall: string; floor: string }> = {
   store: { wall: P.wall, floor: P.floor },
@@ -41,6 +42,7 @@ const THEME: Record<SetName, { wall: string; floor: string }> = {
   footwear: { wall: '#F7F2EA', floor: '#E8E1D5' },
   supermarket: { wall: '#F1F5F3', floor: '#E3E8E5' },
   electronics: { wall: '#F2F3F6', floor: '#E2E4E9' },
+  trialroom: { wall: '#F5F1F3', floor: '#E6E0E2' },
 };
 const SPEED = 330; // world units per second when walking
 
@@ -85,7 +87,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
   const theme = THEME[visual.set];
-  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640 };
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600 };
   const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
@@ -181,6 +183,13 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <Gondola x={60} width={520} />
             <Gondola x={1120} width={520} seed={3} />
             <Trolley x={700} />
+            {assocEl}
+            {custEl}
+          </>
+        ) : visual.set === 'trialroom' ? (
+          <>
+            <Rack x={70} width={360} />
+            <TrialRooms x={760} open={visual.trialOpen ?? -1} />
             {assocEl}
             {custEl}
           </>
