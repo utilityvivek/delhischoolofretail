@@ -102,7 +102,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .brand-mark {
   width: 34px; height: 34px;
   background: url('/assets/logo.svg') center / cover no-repeat;
-  border-radius: 9px;
+  border-radius: 0;
   flex-shrink: 0;
   font-size: 0; color: transparent;
 }
