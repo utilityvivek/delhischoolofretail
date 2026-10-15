@@ -4,7 +4,8 @@ import { C, FONT, INTRO_S } from '../brand';
 import { useLayout } from '../context';
 import { HangingTag } from '../components/HangingTag';
 import { KineticText } from '../components/KineticText';
-import { Price, TagFoot } from '../components/PriceTag';
+import { TagFoot } from '../components/PriceTag';
+import { Icon } from '../components/Icon';
 import { BrandMark } from '../components/Chrome';
 import type { Lesson } from '../types';
 
@@ -30,17 +31,18 @@ export const Intro: React.FC<{ lesson: Lesson; minutes: string }> = ({ lesson, m
           ) : null}
           <KineticText text={lesson.title} size={(L.isReel ? 74 : 72) * s} delay={14} stagger={2} />
           <TagFoot scale={s}>
-            <Price value="0" size={64 * s} />
-            <span style={{ fontSize: 26 * s, color: C.muted, textAlign: 'right', lineHeight: 1.3 }}>
-              Free · {minutes}
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 * s, fontSize: 30 * s, fontWeight: 600, color: C.inkSoft }}>
+              <Icon name="clock" size={36 * s} color={C.inkSoft} />
+              {minutes}
             </span>
           </TagFoot>
         </div>
       </HangingTag>
       <div
         style={{
-          position: 'absolute', left: 0, right: 0, bottom: L.isReel ? 420 : 70, display: 'flex',
-          justifyContent: 'center', alignItems: 'center', gap: 16, opacity: brandO,
+          position: 'absolute', display: 'flex', alignItems: 'center', gap: 16, opacity: brandO,
+          // reel: centred below the tag; landscape: top-left, where the lesson header sits later
+          ...(L.isReel ? { left: 0, right: 0, bottom: 420, justifyContent: 'center' } : { left: L.header.x, top: L.header.y }),
           fontFamily: FONT, fontSize: 30, fontWeight: 700, letterSpacing: '-0.02em', color: C.ink,
         }}
       >

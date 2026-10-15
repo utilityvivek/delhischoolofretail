@@ -128,8 +128,8 @@ export const Storefront: React.FC<{ x: number; width?: number; label?: string; h
 };
 
 // Speech bubble anchored to a point (the speaker's head).
-export const Bubble: React.FC<{ x: number; y: number; text: string; dark?: boolean; p: number; maxW?: number; side?: 'left' | 'right' }> = ({
-  x, y, text, dark = true, p, maxW = 560, side = 'right',
+export const Bubble: React.FC<{ x: number; y: number; text: string; dark?: boolean; p: number; maxW?: number; side?: 'left' | 'right'; minY?: number }> = ({
+  x, y, text, dark = true, p, maxW = 560, side = 'right', minY = -Infinity,
 }) => {
   // naive wrap: ~22 px per char at 40px font
   const words = text.split(' ');
@@ -142,7 +142,8 @@ export const Bubble: React.FC<{ x: number; y: number; text: string; dark?: boole
   const w = Math.min(maxW, Math.max(...lines.map((l) => l.length)) * 21) + 56;
   const h = lines.length * 50 + 40;
   const bx = side === 'right' ? x + 30 : x - 30 - w;
-  const by = y - h - 30;
+  // keep the bubble inside the visible frame (minY = top of the view)
+  const by = Math.max(minY, y - h - 30);
   const s = 0.6 + 0.4 * p;
   return (
     <g opacity={Math.min(1, p * 1.6)} transform={`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`}>

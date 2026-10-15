@@ -2,12 +2,20 @@
   "title": "Pehle 10 second: customer ka welcome",
   "course": "Customer handling",
   "lessonLabel": "Micro-lesson 1",
-  "voiceover": null,
+  "voiceover": "voiceover.mp3",
   "voice": {
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "voice_id": "FmBhnvP58BK0vz65OOj7",
     "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceUsed": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
   },
   "lines": [
     {
@@ -15,16 +23,16 @@
       "text": "Customer store mein aaya… aur aapne dekha tak nahi?",
       "say": "कस्टमर स्टोर में आया… [short pause] और आपने देखा तक नहीं?",
       "tag": "curious",
-      "start": 0.15,
-      "end": 4.16
+      "start": 0,
+      "end": 3.457
     },
     {
       "id": "l2",
       "text": "Mall mein agla store sirf das kadam door hai.",
       "say": "मॉल में अगला स्टोर सिर्फ़ दस कदम दूर है।",
       "tag": "serious",
-      "start": 4.51,
-      "end": 8.12
+      "start": 4.2,
+      "end": 6.564
     },
     {
       "id": "l3",
@@ -32,48 +40,48 @@
       "say": "पहले दस सेकंड में कस्टमर को फ़ील हो जाता है…",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 9.02,
-      "end": 13.42
+      "start": 7.55,
+      "end": 10.236
     },
     {
       "id": "l4",
       "text": "yahan mera welcome hai, ya nahi.",
       "say": "यहाँ मेरा वेलकम है, या नहीं।",
       "tag": "softly",
-      "start": 13.77,
-      "end": 16.41
+      "start": 10.925,
+      "end": 13.001
     },
     {
       "id": "l5",
       "text": "Toh in 10 second mein, sirf teen kaam karne hain.",
       "say": "तो इन दस सेकंड में, सिर्फ़ तीन काम करने हैं।",
       "tag": "encouraging",
-      "start": 16.76,
-      "end": 20.93
+      "start": 13.638,
+      "end": 16.921
     },
     {
       "id": "l6",
       "text": "Ek: kaam rok ke, nazar uthao.",
       "say": "एक: काम रोक के, नज़र उठाओ।",
       "tag": "upbeat",
-      "start": 21.28,
-      "end": 24.1
+      "start": 17.348,
+      "end": 19.669
     },
     {
       "id": "l7",
       "text": "Do: ek asli si smile.",
       "say": "दो: एक असली सी स्माइल।",
       "tag": "happy",
-      "start": 24.45,
-      "end": 26.7
+      "start": 20.101,
+      "end": 21.252
     },
     {
       "id": "l8",
       "text": "Teen: greet karo. Good evening, welcome!",
       "say": "तीन: ग्रीट करो। गुड ईवनिंग, वेलकम!",
       "tag": "cheerful",
-      "start": 27.05,
-      "end": 29.87
+      "start": 21.757,
+      "end": 24.704
     },
     {
       "id": "l9",
@@ -81,32 +89,32 @@
       "say": "एक एग्ज़ाम्पल देखते हैं।",
       "tag": "curious",
       "pauseBefore": "long",
-      "start": 30.77,
-      "end": 32.46
+      "start": 25.349,
+      "end": 26.292
     },
     {
       "id": "l10",
       "text": "Saturday shaam, mall ka fashion store. Ritu entrance ke paas denim fold kar rahi hai.",
       "say": "सैटरडे शाम, मॉल का फ़ैशन स्टोर। रितु एंट्रेंस के पास डेनिम फ़ोल्ड कर रही है।",
       "tag": "storytelling",
-      "start": 32.81,
-      "end": 38.91
+      "start": 26.92,
+      "end": 31.831
     },
     {
       "id": "l11",
       "text": "Ek customer andar aati hain, idhar-udhar dekhti hain…",
       "say": "एक कस्टमर अंदर आती हैं, इधर-उधर देखती हैं…",
       "tag": "slowly",
-      "start": 39.26,
-      "end": 43.07
+      "start": 32.454,
+      "end": 35.747
     },
     {
       "id": "l12",
       "text": "aur chupchaap agle store mein chali jaati hain.",
       "say": "और चुपचाप अगले स्टोर में चली जाती हैं।",
       "tag": "sad",
-      "start": 43.42,
-      "end": 46.64
+      "start": 36.39,
+      "end": 38.769
     },
     {
       "id": "l13",
@@ -114,32 +122,32 @@
       "say": "अब वही सीन, दूसरी बार।",
       "tag": "excited",
       "pauseBefore": "long",
-      "start": 47.54,
-      "end": 49.8
+      "start": 39.654,
+      "end": 41.253
     },
     {
       "id": "l14",
       "text": "Ritu denim rakhti hai, nazar uthati hai, aur smile karke kehti hai:",
       "say": "रितु डेनिम रखती है, नज़र उठाती है, और स्माइल करके कहती है:",
       "tag": "warmly",
-      "start": 50.15,
-      "end": 55.45
+      "start": 41.749,
+      "end": 45.774
     },
     {
       "id": "l15",
       "text": "Good evening, welcome! Aaram se dekhiye, main yahin hoon.",
       "say": "गुड ईवनिंग, वेलकम! आराम से देखिए, मैं यहीं हूँ।",
       "tag": "warmly",
-      "start": 55.8,
-      "end": 59.77
+      "start": 46.165,
+      "end": 49.582
     },
     {
       "id": "l16",
       "text": "Customer ruk jaati hain, aur collection dekhne lagti hain.",
       "say": "कस्टमर रुक जाती हैं, और कलेक्शन देखने लगती हैं।",
       "tag": "happy",
-      "start": 60.12,
-      "end": 63.91
+      "start": 50.138,
+      "end": 52.782
     },
     {
       "id": "l17",
@@ -147,8 +155,8 @@
       "say": "और हाँ, ग्रीट करके पीछे मत पड़ो। थोड़ी स्पेस दो।",
       "tag": "casual",
       "pauseBefore": "long",
-      "start": 64.81,
-      "end": 68.99
+      "start": 53.339,
+      "end": 56.424
     },
     {
       "id": "l18",
@@ -156,16 +164,16 @@
       "say": "तो याद रखो: पहले दस सेकंड में… नज़र, स्माइल, वेलकम।",
       "tag": "warmly, slowly",
       "pauseBefore": "long",
-      "start": 69.89,
-      "end": 74.61
+      "start": 57.032,
+      "end": 62.139
     },
     {
       "id": "l19",
       "text": "Baaki sab, uske baad.",
       "say": "बाकी सब, उसके बाद।",
       "tag": "happy",
-      "start": 74.96,
-      "end": 76.83
+      "start": 62.581,
+      "end": 63.937
     }
   ],
   "scenes": [

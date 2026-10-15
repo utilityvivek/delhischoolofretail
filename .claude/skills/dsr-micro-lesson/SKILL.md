@@ -22,8 +22,12 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
 - One idea per video. Structure: hook in the first 3 s, the idea, one
   example from an organised-retail store, a one-line recap.
 - Hinglish the way floor staff talk; warm, friendly, real emotion.
-- Get the owner's approval on the script and storyboard **before** spending
-  voice credits or doing the final render.
+- **Never mention the cost of courses** (no prices, "free", ₹0) anywhere in a
+  video: script, captions, intro, outro.
+- **Build directly.** The owner wants finished videos: write the script,
+  storyboard for your own check, voice, render and send the MP4s in one go,
+  without stopping for approval. Still ask (AskUserQuestion) when a fact or SOP
+  would otherwise have to be assumed.
 
 ## Brand
 
@@ -59,9 +63,9 @@ not stock clip-art.
 
 ## Steps
 
-1. Propose 3 topics (organised retail) and let the owner pick.
+1. Topic: take the owner's; if none was given, propose 3 (organised retail) and let them pick.
 2. Write `lesson.json` (lines and scenes with visuals), then `npm run estimate -- <slug>`.
-3. `npm run storyboard -- <slug>`; send both contact sheets and the script; wait for approval.
+3. `npm run storyboard -- <slug>`; check the frames yourself and fix layout issues.
 4. Voice (above), retime, then `npm run render -- <slug>` (loudness-normalised to -16 LUFS).
 5. Spot-check frames against captions, send both MP4s, and commit on the working branch (never `main`, no PR unless asked).
 

@@ -83,7 +83,8 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   }
 
   // camera: follow the visible actors, clamped to the set
-  const vh = 900 / (visual.zoom ?? (isStore ? 1.25 : 1));
+  // zoom in on the store in wide frames; square/portrait frames keep headroom for speech bubbles
+  const vh = 900 / (visual.zoom ?? (isStore && width / height > 1.2 ? 1.25 : 1));
   const vw = vh * (width / height);
   const xs = [assoc.visible ? assoc.x : null, cust.visible && cust.x > -100 ? cust.x : null].filter((v): v is number => v !== null);
   const follow = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : worldW / 2;
@@ -156,7 +157,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
         )}
         {bubble && speaker ? (
           <Bubble x={speaker.x + (bubble.who === 'associate' ? 40 : -40)} y={FLOOR - 470} text={bubble.text} p={bubbleP}
-            side={speaker.x > cx ? 'left' : 'right'} maxW={Math.min(620, vw * 0.62)} />
+            side={speaker.x > cx ? 'left' : 'right'} maxW={Math.min(620, vw * 0.62)} minY={vy + (visual.label ? 90 : 24) * (vh / height)} />
         ) : null}
       </svg>
       {visual.label ? (

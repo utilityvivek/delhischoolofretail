@@ -3,11 +3,11 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { C, FONT, SPRING } from '../brand';
 import { useLayout } from '../context';
 import { HangingTag } from '../components/HangingTag';
-import { Price, TagFoot } from '../components/PriceTag';
+import { TagFoot } from '../components/PriceTag';
 import { BrandMark } from '../components/Chrome';
 
 // Branded outro, 2.8 s: an ink tag with the site address, then a soft fade.
-export const Outro: React.FC<{ cta?: string }> = ({ cta = 'Aur seekhiye, bilkul free' }) => {
+export const Outro: React.FC<{ cta?: string }> = ({ cta = 'Aur seekhiye' }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const L = useLayout();
@@ -27,9 +27,8 @@ export const Outro: React.FC<{ cta?: string }> = ({ cta = 'Aur seekhiye, bilkul 
             </div>
           </div>
           <TagFoot scale={s}>
-            <Price value="0" size={64 * s} />
-            <span style={{ fontSize: 26 * s, color: C.muted, textAlign: 'right', lineHeight: 1.3 }}>
-              Free courses for<br />retail teams
+            <span style={{ fontSize: 30 * s, fontWeight: 600, color: C.inkSoft, lineHeight: 1.3 }}>
+              Training for organised retail teams
             </span>
           </TagFoot>
         </div>
