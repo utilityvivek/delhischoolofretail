@@ -1083,8 +1083,9 @@
           "slug": "conversion-rate",
           "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Conversion rate: kitno ne khareeda"
+          "status": "done",
+          "titleHi": "Conversion rate: kitno ne khareeda",
+          "lessonSlug": "conversion-rate"
         },
         {
           "n": 4,

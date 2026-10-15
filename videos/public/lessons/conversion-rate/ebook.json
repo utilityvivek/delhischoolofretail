@@ -1,0 +1,168 @@
+{
+  "title": "Conversion Rate: How Many Visitors Bought",
+  "subtitle": "Conversion rate ki paribhasha, formula, aur floor par use badhane ke vyavaharik tareeke.",
+  "learn": [
+    "Conversion rate ka formula aur uski gananaa",
+    "Conversion rate service quality ka maap kyun hai",
+    "Conversion badhane ke teen mukhya tareeke"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Ek jaisa footfall, alag nateeje",
+    "story": "Do stores mein aaj 100-100 customer aaye. Store A ne 10 bills banaye, Store B ne 25. Footfall barabar tha, par Store B ki sales dhai guna rahi.",
+    "paras": [
+      "Footfall avsar deta hai. Us avsar ko sale mein badalna floor team ka kaam hai. Isi ko conversion rate maapta hai.",
+      "Conversion rate store ki service aur selling quality ka sabse seedha maap hai. Har customer jo bina khareede lautta hai, ek chhoota hua avsar hai."
+    ],
+    "quote": "Footfall avsar laata hai, conversion use sale mein badalta hai."
+  },
+  "why": [
+    {
+      "icon": "star",
+      "t": "Service quality ka maap",
+      "d": "Achha engagement aur sahi product, dono conversion mein seedhe dikhte hain."
+    },
+    {
+      "icon": "cart",
+      "t": "Sales par seedha asar",
+      "d": "Footfall wahi rahe, tab bhi conversion badhne se bills aur sales badhte hain."
+    },
+    {
+      "icon": "eye",
+      "t": "Kamzori ki pehchaan",
+      "d": "Kam conversion batata hai ki customer ki zaroorat ya engagement mein kahin kami hai."
+    }
+  ],
+  "terms": [
+    [
+      "Conversion rate",
+      "Footfall mein se khareedari karne walon ka pratishat: bills ÷ footfall × 100."
+    ],
+    [
+      "Bill / transaction",
+      "Ek customer ki ek khareedari, jo POS par ek bill ke roop mein darj hoti hai."
+    ],
+    [
+      "Walk-out",
+      "Woh customer jo store mein aaya par bina khareede laut gaya."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Formula aur gananaa",
+      "what": "Conversion rate = bills ki sankhya ÷ footfall × 100. Ise din, ghante ya hafte ke liye nikaala ja sakta hai.",
+      "say": [
+        "100 footfall, 25 bills = 25% conversion.",
+        "300 footfall, 60 bills = 20% conversion."
+      ],
+      "tip": "Ek parivaar ke saath aaye kai log footfall mein alag-alag gine ja sakte hain, par bill ek hi banta hai. Isliye apne store ki ginti ka niyam samjhiye."
+    },
+    {
+      "t": "Conversion ko kya prabhavit karta hai",
+      "what": "Samay par swagat, customer ki zaroorat samajhna, sahi product aur size ki uplabdhata, trial room service, aur billing ka intezaar: yeh sab conversion ko prabhavit karte hain.",
+      "say": [
+        "Peak hours mein staff kam ho toh engagement ghatta hai, aur conversion bhi.",
+        "Size ya stock na milne par walk-out badhte hain."
+      ],
+      "tip": "Ghante-war conversion dekhiye. Kai baar peak hours mein hi conversion sabse kam hota hai."
+    },
+    {
+      "t": "Conversion badhane ke tareeke",
+      "what": "Har customer ka samay par swagat aur engagement kijiye. Open questions se zaroorat samjhiye. Trial aur out-of-stock jaise mauqon par customer ka saath dijiye.",
+      "say": [
+        "Welcome aur engagement: customer rukta hai aur madad leta hai.",
+        "Out-of-stock par vikalp: walk-out bach jaata hai."
+      ],
+      "tip": "Conversion badhane ke liye customer par dabaav nahi, behtar service ki zaroorat hoti hai."
+    }
+  ],
+  "example": {
+    "setting": "Footwear store. Roz ka footfall 300, conversion rate 20%, yaani 60 bills.",
+    "bad": [
+      [
+        "Floor",
+        "Peak hours mein kai customers bina engagement ke laut gaye."
+      ],
+      [
+        "Nateeja",
+        "Conversion 20%: 300 mein se 60 bills."
+      ]
+    ],
+    "badNote": "Footfall maujood tha, par har paanchve customer se hi sale hui.",
+    "good": [
+      [
+        "Floor",
+        "Har customer ka swagat, open questions, aur size na milne par vikalp."
+      ],
+      [
+        "Nateeja",
+        "Conversion 25%: 300 mein se 75 bills."
+      ],
+      [
+        "Farak",
+        "Roz 15 bills zyada, footfall wahi."
+      ]
+    ],
+    "goodNote": "Sirf 5 point conversion badhne se sales mein seedhi badhotri hui."
+  },
+  "lines": [
+    "Aaj ka conversion rate ab tak kitna hai?",
+    "Kis ghante mein conversion sabse kam raha?",
+    "Walk-outs ke mukhya kaaran kya rahe?",
+    "Kya peak hours mein floor par paryaapt staff tha?",
+    "Kaun se size ya products ki kami se customers laute?",
+    "Trial room se kitne customers ne khareedari ki?",
+    "Kal se conversion badhane ke liye kaun sa ek kadam uthayenge?",
+    "Is hafte ka conversion pichhle hafte se kaisa hai?"
+  ],
+  "dont": [
+    "Conversion ke liye customer par dabaav daalna",
+    "Sirf footfall badhne ka intezaar karna",
+    "Walk-out ke kaaran na poochhna",
+    "Ek din ke conversion se nishkarsh nikaalna"
+  ],
+  "careful": [
+    "Footfall ginti ka niyam store-wise alag",
+    "Store ki report hi aadhikarik source",
+    "Ghante-war trend dekhiye"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: footfall 400, bills 72. Doosra conversion rate nikaale aur bataye ki 25% tak pahunchne ke liye kitne aur bills chahiye.",
+    "check": [
+      "Main conversion rate ka formula jaanta/jaanti hoon",
+      "Main bill aur footfall se conversion nikaal sakta/sakti hoon",
+      "Mujhe pata hai ki walk-out kya hota hai",
+      "Main conversion ko prabhavit karne wale kaaran bata sakta/sakti hoon",
+      "Main conversion badhane ke teen tareeke jaanta/jaanti hoon"
+    ],
+    "write": "Abhyaas: footfall 400, bills 72. Conversion rate kitna hai, aur 25% ke liye kitne aur bills chahiye? (Uttar: 18% aur 28 bills)"
+  },
+  "rule": "Footfall avsar laata hai, conversion use sale mein badalta hai.",
+  "ruleHighlight": "sale mein badalta hai",
+  "ruleSub": "Behtar service, behtar conversion.",
+  "lesson": "Micro-lesson · Conversion Rate: How Many Visitors Bought",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek store, do conversion rate",
+    "bad": "20% conversion",
+    "good": "25% conversion",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}
