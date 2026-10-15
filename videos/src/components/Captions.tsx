@@ -21,6 +21,7 @@ function weight(w: string) {
 export function buildChunks(lines: Line[], maxChars: number): Chunk[] {
   const chunks: Chunk[] = [];
   for (const line of lines) {
+    const startCount = chunks.length;
     const raw = line.text.split(/\s+/).filter(Boolean);
     const total = raw.reduce((a, w) => a + weight(w), 0);
     const dur = line.end - line.start;
@@ -31,21 +32,23 @@ export function buildChunks(lines: Line[], maxChars: number): Chunk[] {
       t += d;
       return word;
     });
-    // greedy fill, but prefer to break after punctuation
+    // Split the line into n evenly sized chunks (each fits two rows), and
+    // nudge each break to a nearby punctuation mark. Avoids one-word tails.
+    const chars = words.reduce((acc, w) => acc + w.text.length + 1, 0);
+    const n = Math.max(1, Math.ceil(chars / (maxChars * 1.9)));
     let cur: Word[] = [];
     let len = 0;
     const flush = () => {
       if (cur.length) chunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
       cur = []; len = 0;
     };
+    const target = chars / n;
     words.forEach((w, i) => {
-      if (len + w.text.length > maxChars * 2 && cur.length) flush();
       cur.push(w);
       len += w.text.length + 1;
-      const punct = /[,.!?;:—]$/.test(w.text);
-      const rest = words.slice(i + 1).reduce((a, x) => a + x.text.length + 1, 0);
-      // break at punctuation, but never leave a tiny orphan chunk behind
-      if (punct && len > maxChars * 0.9 && rest > maxChars * 0.6) flush();
+      if (chunks.length - startCount >= n - 1 || i === words.length - 1) return;
+      const punct = /[,.!?;:…—]$/.test(w.text);
+      if (len >= target || (punct && len >= target * 0.7)) flush();
     });
     flush();
   }

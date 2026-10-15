@@ -52,25 +52,54 @@ if (cur < dur - 0.05) segs.push([cur, dur]);
 const lines = lesson.lines;
 const weight = (l) => l.text.length;
 
-// Too many segments (pauses inside lines): merge across the shortest gaps.
-while (segs.length > lines.length) {
-  let best = 0, gap = Infinity;
-  for (let i = 0; i < segs.length - 1; i++) {
-    const g = segs[i + 1][0] - segs[i][1];
-    if (g < gap) { gap = g; best = i; }
-  }
-  segs.splice(best, 2, [segs[best][0], segs[best + 1][1]]);
-}
-// Too few (lines run together): split the longest segment by text length.
+// Too few segments (lines run together): split the longest by text length.
 while (segs.length < lines.length) {
   let best = 0;
   for (let i = 1; i < segs.length; i++) if (segs[i][1] - segs[i][0] > segs[best][1] - segs[best][0]) best = i;
-  // which lines does this segment cover? assume in order, split proportionally
   const [a, b] = segs[best];
-  const li = best; // line index this segment starts at
-  const w1 = weight(lines[li]), w2 = weight(lines[li + 1] ?? lines[li]);
-  const mid = a + ((b - a) * w1) / (w1 + w2);
+  const mid = (a + b) / 2;
   segs.splice(best, 1, [a, mid], [mid, b]);
+}
+
+// More segments than lines (the voice also pauses inside lines): group
+// consecutive segments into lines with dynamic programming. Each line should
+// last roughly in proportion to its text length, and line breaks should fall
+// on the longer pauses. This beats "merge the shortest gaps" for expressive
+// reads, where a dramatic mid-line pause can be longer than a line break.
+if (segs.length > lines.length) {
+  const S = segs.length, N = lines.length;
+  const w = lines.map(weight);
+  const speech = segs.reduce((acc, [a, b]) => acc + (b - a), 0);
+  const rate = speech / w.reduce((x, y) => x + y, 0); // seconds per unit of text
+  const gapAfter = (j) => (j < S - 1 ? segs[j + 1][0] - segs[j][1] : 0);
+  // cost of line i covering segments a..b (inclusive): relative duration error
+  const cost = (i, a, b) => {
+    let dur = 0;
+    for (let k = a; k <= b; k++) dur += segs[k][1] - segs[k][0];
+    const exp = w[i] * rate;
+    const err = (dur - exp) / exp;
+    return err * err - 0.6 * Math.min(gapAfter(b), 1.5); // reward ending on a long pause
+  };
+  const INF = 1e18;
+  const dp = Array.from({ length: N + 1 }, () => new Array(S + 1).fill(INF));
+  const from = Array.from({ length: N + 1 }, () => new Array(S + 1).fill(-1));
+  dp[0][0] = 0;
+  for (let i = 1; i <= N; i++) {
+    for (let j = i; j <= S - (N - i); j++) {
+      for (let k = i - 1; k < j; k++) {
+        if (dp[i - 1][k] === INF) continue;
+        const c = dp[i - 1][k] + cost(i - 1, k, j - 1);
+        if (c < dp[i][j]) { dp[i][j] = c; from[i][j] = k; }
+      }
+    }
+  }
+  const grouped = [];
+  for (let i = N, j = S; i > 0; i--) {
+    const k = from[i][j];
+    grouped.unshift([segs[k][0], segs[j - 1][1]]);
+    j = k;
+  }
+  segs = grouped;
 }
 
 lines.forEach((l, i) => {

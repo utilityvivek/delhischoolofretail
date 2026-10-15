@@ -2,7 +2,7 @@
   "title": "Pehle 10 second: customer ka swagat",
   "course": "Customer handling",
   "lessonLabel": "Micro-lesson 1",
-  "voiceover": null,
+  "voiceover": "voiceover.mp3",
   "voice": {
     "provider": "sarvam",
     "model": "bulbul:v3",
@@ -12,29 +12,36 @@
     "temperature": 0.75,
     "gap": 0.35
   },
+  "voiceUsed": {
+    "provider": "elevenlabs",
+    "model": "eleven_v3",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  },
   "lines": [
     {
       "id": "l1",
       "text": "Customer dukaan mein aaya… aur aapne dekha tak nahi?",
       "say": "कस्टमर दुकान में आया… और आपने देखा तक नहीं?",
       "pace": 0.95,
-      "start": 0.15,
-      "end": 4.34
+      "start": 0,
+      "end": 4.237
     },
     {
       "id": "l2",
       "text": "Bas. Wahin pe sale haath se nikal gaya.",
       "say": "बस। वहीं पे सेल हाथ से निकल गया।",
-      "start": 4.69,
-      "end": 7.92
+      "start": 6.047,
+      "end": 8.481
     },
     {
       "id": "l3",
       "text": "Customer pehle 10 second mein hi decide kar leta hai…",
       "say": "कस्टमर पहले दस सेकंड में ही डिसाइड कर लेता है…",
       "pauseBefore": 0.5,
-      "start": 8.42,
-      "end": 12.82
+      "start": 9.543,
+      "end": 12.101
     },
     {
       "id": "l4",
@@ -42,107 +49,107 @@
       "say": "यहाँ मेरा स्वागत है, या नहीं।",
       "pauseBefore": 0.2,
       "pace": 0.92,
-      "start": 13.02,
-      "end": 15.86
+      "start": 12.635,
+      "end": 14.898
     },
     {
       "id": "l5",
       "text": "Toh in 10 second mein, sirf teen kaam karne hain.",
       "say": "तो इन दस सेकंड में, सिर्फ़ तीन काम करने हैं।",
-      "start": 16.21,
-      "end": 20.38
+      "start": 15.6,
+      "end": 18.166
     },
     {
       "id": "l6",
       "text": "Ek: kaam roko, aur nazar uthao.",
       "say": "एक: काम रोको, और नज़र उठाओ।",
       "pace": 1.05,
-      "start": 20.73,
-      "end": 23.44
+      "start": 18.878,
+      "end": 22.799
     },
     {
       "id": "l7",
       "text": "Do: ek asli si smile.",
       "say": "दो: एक असली सी स्माइल।",
       "pace": 1.05,
-      "start": 23.79,
-      "end": 25.95
+      "start": 23.328,
+      "end": 24.744
     },
     {
       "id": "l8",
       "text": "Teen: pyaar se greet karo. Namaste ji, aaiye!",
       "say": "तीन: प्यार से ग्रीट करो। नमस्ते जी, आइए!",
       "pace": 1.05,
-      "start": 26.3,
-      "end": 29.74
+      "start": 25.512,
+      "end": 29.518
     },
     {
       "id": "l9",
       "text": "Ek example dekhte hain.",
       "say": "एक एग्ज़ाम्पल देखते हैं।",
       "pauseBefore": 0.6,
-      "start": 30.34,
-      "end": 32.03
+      "start": 31.358,
+      "end": 32.44
     },
     {
       "id": "l10",
       "text": "Sunday ki bheed, saree ki dukaan. Ritu sarees fold kar rahi hai.",
       "say": "संडे की भीड़, साड़ी की दुकान। रितु साड़ियाँ फ़ोल्ड कर रही है।",
-      "start": 32.38,
-      "end": 37.32
+      "start": 33.237,
+      "end": 37.314
     },
     {
       "id": "l11",
       "text": "Ek aunty andar aati hain, thoda wait karti hain…",
       "say": "एक आंटी अंदर आती हैं, थोड़ा वेट करती हैं…",
-      "start": 37.67,
-      "end": 41.87
+      "start": 38.135,
+      "end": 40.399
     },
     {
       "id": "l12",
       "text": "aur chupchaap bahar chali jaati hain.",
       "say": "और चुपचाप बाहर चली जाती हैं।",
       "pace": 0.9,
-      "start": 42.22,
-      "end": 44.93
+      "start": 41.127,
+      "end": 43.201
     },
     {
       "id": "l13",
       "text": "Ab wahi scene, doosri baar.",
       "say": "अब वही सीन, दूसरी बार।",
       "pauseBefore": 0.6,
-      "start": 45.53,
-      "end": 47.78
+      "start": 44.348,
+      "end": 45.889
     },
     {
       "id": "l14",
       "text": "Ritu saree rakhti hai, nazar uthati hai, aur smile karke kehti hai:",
       "say": "रितु साड़ी रखती है, नज़र उठाती है, और स्माइल करके कहती है:",
-      "start": 48.13,
-      "end": 53.44
+      "start": 46.693,
+      "end": 50.994
     },
     {
       "id": "l15",
       "text": "Namaste aunty, aaiye! Aaram se dekhiye, main yahin hoon.",
       "say": "नमस्ते आंटी, आइए! आराम से देखिए, मैं यहीं हूँ।",
       "pace": 0.95,
-      "start": 53.79,
-      "end": 57.94
+      "start": 51.875,
+      "end": 55.149
     },
     {
       "id": "l16",
       "text": "Aunty ruk jaati hain. Aur shopping shuru.",
       "say": "आंटी रुक जाती हैं। और शॉपिंग शुरू।",
-      "start": 58.29,
-      "end": 61.14
+      "start": 56.323,
+      "end": 58.775
     },
     {
       "id": "l17",
       "text": "Aur haan, greet karke peeche mat pado. Thodi space do.",
       "say": "और हाँ, ग्रीट करके पीछे मत पड़ो। थोड़ी स्पेस दो।",
       "pauseBefore": 0.5,
-      "start": 61.64,
-      "end": 65.81
+      "start": 59.784,
+      "end": 63.276
     },
     {
       "id": "l18",
@@ -150,16 +157,16 @@
       "say": "तो याद रखो: पहले दस सेकंड में, नज़र, स्माइल, नमस्ते।",
       "pauseBefore": 0.7,
       "pace": 0.92,
-      "start": 66.51,
-      "end": 71.56
+      "start": 64.16,
+      "end": 69.379
     },
     {
       "id": "l19",
       "text": "Baaki sab, uske baad.",
       "say": "बाकी सब, उसके बाद।",
       "pace": 0.9,
-      "start": 71.91,
-      "end": 73.95
+      "start": 70.152,
+      "end": 71.811
     }
   ],
   "scenes": [

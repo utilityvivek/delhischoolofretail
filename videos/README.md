@@ -58,7 +58,8 @@ environment's settings). In a Claude Code cloud environment, also add
    format to `out/`. Review it before spending time on the voice.
 6. **Voice** (see below). This replaces the rough timings with real ones.
 7. **Render.** `npm run render -- <slug>` writes `out/<slug>-landscape.mp4` and
-   `out/<slug>-reel.mp4` (about 1.5 minutes each on 4 cores).
+   `out/<slug>-reel.mp4` (about 1.5 minutes each on 4 cores), loudness-normalised
+   to -16 LUFS for phones.
 8. Upload the landscape MP4 to Bunny Stream for the course page; post the reel.
    Don't commit MP4s: the whole repo is published by Cloudflare Pages.
 
@@ -109,8 +110,16 @@ dashboard playground is quickest for this).
 2. Save the result as `public/lessons/<slug>/voiceover.mp3`.
 3. `npm run retime -- <slug> voiceover.mp3`
 
-`retime` finds the pauses with ffmpeg, maps them onto the script lines and
-prints the timings so you can check them. Fine-tune `start`/`end` by hand if a
+`retime` finds the pauses with ffmpeg and groups the speech into script lines
+(dynamic programming: each line's length should match its text, and breaks
+should land on the longer pauses, so mid-line breaths don't throw it off). It
+prints the timings so you can check them.
+
+With the ElevenLabs connector in Claude, you can simply ask: "voice <slug>
+with Viraj (FmBhnvP58BK0vz65OOj7), eleven_v3". Claude generates the takes,
+downloads one as `voiceover.mp3`, retimes and renders. The prompt used for
+lesson 1 is in `voiceover.elevenlabs-prompt.txt`: Devanagari text with audio
+tags and a `[pause]` after every script line. Fine-tune `start`/`end` by hand if a
 caption feels early or late.
 
 ## Scene types

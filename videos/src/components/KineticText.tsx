@@ -1,5 +1,5 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT, SPRING } from '../brand';
 
 // Words rise in one after another on a spring. An optional highlight phrase
@@ -33,7 +33,15 @@ export const KineticText: React.FC<{
     }
   }
   const markerStart = delay + words.length * stagger + 4;
-  const marker = spring({ frame: frame - markerStart, fps, config: SPRING.snappy });
+  // one continuous sweep across the whole phrase, word by word
+  const sweep = interpolate(frame - markerStart, [0, 6 + hl.size * 4], [0, 1], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic),
+  });
+  const hlIdx = [...hl].sort((a, b) => a - b);
+  const markerFor = (i: number) => {
+    const k = hlIdx.indexOf(i);
+    return Math.max(0, Math.min(1, sweep * hlIdx.length - k));
+  };
 
   return (
     <div
@@ -58,7 +66,7 @@ export const KineticText: React.FC<{
                   right: hl.has(i + 1) ? -size * 0.25 : -size * 0.1,
                   background: C.lime,
                   borderRadius: `${hl.has(i - 1) ? 0 : size * 0.12}px ${hl.has(i + 1) ? 0 : size * 0.12}px ${hl.has(i + 1) ? 0 : size * 0.12}px ${hl.has(i - 1) ? 0 : size * 0.12}px`,
-                  transform: `scaleX(${marker})`, transformOrigin: 'left center',
+                  transform: `scaleX(${markerFor(i)})`, transformOrigin: 'left center',
                 }}
               />
             ) : null}
