@@ -70,7 +70,7 @@ function resolveActor(key: 'associate' | 'customer', beats: { f: number; b: Beat
   return st;
 }
 
-export const Illustration: React.FC<{ visual: Visual; width: number; height: number; delay?: number }> = ({ visual, width, height, delay = 0 }) => {
+export const Illustration: React.FC<{ visual: Visual; width: number; height: number; delay?: number; bare?: boolean }> = ({ visual, width, height, delay = 0, bare = false }) => {
   const { frame, fps, at } = useScene();
   const worldW = WORLD[visual.set];
   const beats = visual.beats
@@ -146,9 +146,12 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   return (
     <div
       style={{
-        position: 'relative', width, height, borderRadius: 32, overflow: 'hidden', background: P.wall,
-        border: `2px solid ${C.borderStrong}`, boxShadow: '0 40px 80px -48px rgba(21,23,28,0.35)',
-        transform: `translateY(${(1 - enter) * 40}px) scale(${0.96 + 0.04 * enter})`, opacity: Math.min(1, enter * 1.5),
+        position: 'relative', width, height, overflow: 'hidden', background: P.wall,
+        // bare = full-bleed (course hero images), no card frame or entrance
+        ...(bare ? {} : {
+          borderRadius: 32, border: `2px solid ${C.borderStrong}`, boxShadow: '0 40px 80px -48px rgba(21,23,28,0.35)',
+          transform: `translateY(${(1 - enter) * 40}px) scale(${0.96 + 0.04 * enter})`, opacity: Math.min(1, enter * 1.5),
+        }),
       }}
     >
       <svg width={width} height={height} viewBox={`${cx - vw / 2} ${vy} ${vw} ${vh}`} style={{ display: 'block' }}>

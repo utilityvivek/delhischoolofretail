@@ -6,7 +6,7 @@
       "id": "welcome-se-help-tak",
       "category": "Customer service",
       "role": "Sales associate",
-      "title": "Welcome se help tak",
+      "title": "Welcome se Help Tak",
       "subtitle": "Greeting customers and understanding what they need",
       "topics": [
         {
@@ -83,7 +83,39 @@
           "review": false,
           "status": "todo"
         }
-      ]
+      ],
+      "description": "Customer ka sahi welcome, kab paas jaana hai, kaun se sawal poochhne hain aur help kaise karni hai. Floor staff ke liye chhote, practical video lessons.",
+      "hero": {
+        "set": "store",
+        "cast": {
+          "associate": "priya",
+          "customer": "sara"
+        },
+        "wall": "#F7F5EF",
+        "beats": [
+          {
+            "associate": {
+              "x": 960,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "wave"
+            },
+            "customer": {
+              "x": 1220,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "camera": 820
+          },
+          {
+            "delay": 6.5,
+            "bubble": {
+              "who": "associate",
+              "text": "Welcome!"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "bechna-bina-pressure",

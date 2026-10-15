@@ -13,7 +13,8 @@
     "voice": "node scripts/voice-sarvam.mjs",
     "estimate": "node scripts/estimate-timing.mjs",
     "el-prompt": "node scripts/elevenlabs-prompt.mjs",
-    "pdf": "node scripts/pdf.mjs"
+    "pdf": "node scripts/pdf.mjs",
+    "hero": "node scripts/hero.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",
