@@ -1,0 +1,354 @@
+{
+  "title": "Body Language and Tone of Voice",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Body language aur awaaz ka tone",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Aapne kaha, 'Haan, bataiye'… par haath bandhe the, aur nazar kahin aur.",
+      "say": "आपने कहा, हाँ, बताइए… पर हाथ बँधे थे, और नज़र कहीं और।",
+      "tag": "curious",
+      "start": 0,
+      "end": 6.085
+    },
+    {
+      "id": "l2",
+      "text": "Customer ne aapke shabd kam, aapka andaaz zyada dekha.",
+      "say": "कस्टमर ने आपके शब्द कम, आपका अंदाज़ ज़्यादा देखा।",
+      "tag": "serious",
+      "start": 6.736,
+      "end": 10.366
+    },
+    {
+      "id": "l3",
+      "text": "Body language aur awaaz ka tone, bina bole bahut kuch keh dete hain.",
+      "say": "बॉडी लैंग्वेज और आवाज़ का टोन, बिना बोले बहुत कुछ कह देते हैं।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 11.659,
+      "end": 15.699
+    },
+    {
+      "id": "l4",
+      "text": "Teen cheezein dhyaan rakho.",
+      "say": "तीन चीज़ें ध्यान रखो।",
+      "tag": "upbeat",
+      "start": 16.357,
+      "end": 17.487
+    },
+    {
+      "id": "l5",
+      "text": "Ek: customer ki taraf mud kar khade ho, haath khule rakho.",
+      "say": "एक: कस्टमर की तरफ़ मुड़ कर खड़े हो, हाथ खुले रखो।",
+      "tag": "friendly",
+      "start": 18.029,
+      "end": 22.358
+    },
+    {
+      "id": "l6",
+      "text": "Do: aankh milao, aur halki si muskaan rakho.",
+      "say": "दो: आँख मिलाओ, और हल्की सी मुस्कान रखो।",
+      "tag": "friendly",
+      "start": 22.85,
+      "end": 25.189
+    },
+    {
+      "id": "l7",
+      "text": "Teen: awaaz shaant aur garam rakho. Jaldi-jaldi mat bolo.",
+      "say": "तीन: आवाज़ शांत और गरम रखो। जल्दी-जल्दी मत बोलो।",
+      "tag": "friendly",
+      "start": 25.669,
+      "end": 29.552
+    },
+    {
+      "id": "l8",
+      "text": "Ab fark suniye.",
+      "say": "अब फ़र्क सुनिए।",
+      "tag": "curious",
+      "pauseBefore": "long",
+      "start": 30.321,
+      "end": 31.151
+    },
+    {
+      "id": "l9",
+      "text": "Sara poochti hain: 'Atta kahan milega?' Farhan, bina dekhe: 'Aisle paanch.'",
+      "say": "सारा पूछती हैं: आटा कहाँ मिलेगा? फ़रहान, बिना देखे: [bored] आइल पाँच।",
+      "tag": "storytelling",
+      "start": 31.745,
+      "end": 37.056
+    },
+    {
+      "id": "l10",
+      "text": "Ab wahi jawab, sahi andaaz mein:",
+      "say": "अब वही जवाब, सही अंदाज़ में:",
+      "tag": "excited",
+      "pauseBefore": "long",
+      "start": 37.672,
+      "end": 39.533
+    },
+    {
+      "id": "l11",
+      "text": "'Aaiye, main dikha deta hoon. Aisle paanch mein hai.'",
+      "say": "आइए, मैं दिखा देता हूँ। आइल पाँच में है।",
+      "tag": "warmly",
+      "start": 40.022,
+      "end": 42.381
+    },
+    {
+      "id": "l12",
+      "text": "Sara ko lagta hai, yahan unki parwaah hai.",
+      "say": "सारा को लगता है, यहाँ उनकी परवाह है।",
+      "tag": "happy",
+      "start": 42.857,
+      "end": 45.315
+    },
+    {
+      "id": "l13",
+      "text": "Yaad rakho: shabd ke saath, andaaz bhi bolta hai.",
+      "say": "याद रखो: शब्द के साथ… अंदाज़ भी बोलता है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 45.846,
+      "end": 49.543
+    },
+    {
+      "id": "l14",
+      "text": "Mud kar, muskura kar, shaanti se.",
+      "say": "मुड़ कर, मुस्कुरा कर, शांति से।",
+      "tag": "happy",
+      "start": 50.151,
+      "end": 52.539
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Socho zara",
+      "text": "Andaaz bhi bolta hai.",
+      "highlight": "Andaaz",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1,
+        "cast": {
+          "associate": "farhan",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 0.1,
+            "bubble": {
+              "who": "associate",
+              "text": "Haan, bataiye."
+            }
+          },
+          {
+            "at": "l2",
+            "bubble": null,
+            "customer": {
+              "arms": "fold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "points",
+      "from": "l4",
+      "title": "Teen cheezein",
+      "items": [
+        {
+          "icon": "user",
+          "text": "Customer ki taraf mudo, haath khule",
+          "at": "l5"
+        },
+        {
+          "icon": "eye",
+          "text": "Aankh milao, halki muskaan",
+          "at": "l6"
+        },
+        {
+          "icon": "chat",
+          "text": "Awaaz shaant aur garam",
+          "at": "l7"
+        }
+      ],
+      "visual": {
+        "set": "supermarket",
+        "cast": {
+          "associate": "farhan",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l8",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1,
+        "label": "Pehli baar",
+        "cast": {
+          "associate": "farhan",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l9",
+            "delay": 0.2,
+            "bubble": {
+              "who": "customer",
+              "text": "Atta kahan milega?"
+            },
+            "customer": {
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l9",
+            "delay": 3.9,
+            "bubble": {
+              "who": "associate",
+              "text": "Aisle paanch."
+            },
+            "customer": {
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l10",
+            "customer": {
+              "look": "down",
+              "arms": "fold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l10",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1,
+        "label": "Doosri baar",
+        "cast": {
+          "associate": "farhan",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l10",
+            "delay": 0.4,
+            "bubble": {
+              "who": "customer",
+              "text": "Atta kahan milega?"
+            }
+          },
+          {
+            "at": "l11",
+            "bubble": {
+              "who": "associate",
+              "text": "Aaiye, main dikha deta hoon. Aisle paanch mein hai."
+            },
+            "associate": {
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l12",
+            "bubble": null,
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l13",
+      "head": "Yaad rakho",
+      "text": "Shabd ke saath, andaaz bhi bolta hai.",
+      "highlight": "andaaz bhi bolta hai"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

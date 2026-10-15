@@ -54,8 +54,9 @@
           "slug": "body-language-aur-awaaz-ka-tone",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Body language aur awaaz ka tone"
+          "status": "done",
+          "titleHi": "Body language aur awaaz ka tone",
+          "lessonSlug": "andaaz"
         },
         {
           "n": 6,
