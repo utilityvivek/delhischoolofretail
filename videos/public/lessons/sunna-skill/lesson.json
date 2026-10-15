@@ -1,0 +1,396 @@
+{
+  "title": "Listening Is a Skill",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Sunna bhi ek skill hai",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Customer abhi bol hi rahe the… aur aapne beech mein product dikha diya.",
+      "say": "कस्टमर अभी बोल ही रहे थे… और आपने बीच में प्रोडक्ट दिखा दिया।",
+      "tag": "curious",
+      "start": 0,
+      "end": 3.85
+    },
+    {
+      "id": "l2",
+      "text": "Sunna bhi ek skill hai. Aur sahi sale yahin se shuru hoti hai.",
+      "say": "सुनना भी एक स्किल है। और सही सेल यहीं से शुरू होती है।",
+      "tag": "warmly",
+      "start": 4.47,
+      "end": 8.305
+    },
+    {
+      "id": "l3",
+      "text": "Achha sunne ke teen kaam hain.",
+      "say": "अच्छा सुनने के तीन काम हैं।",
+      "tag": "upbeat",
+      "pauseBefore": "long",
+      "start": 8.953,
+      "end": 10.528
+    },
+    {
+      "id": "l4",
+      "text": "Ek: poori baat sunne do. Beech mein mat toko.",
+      "say": "एक: पूरी बात सुनने दो। बीच में मत टोको।",
+      "tag": "friendly",
+      "start": 11.097,
+      "end": 14.104
+    },
+    {
+      "id": "l5",
+      "text": "Do: dhyaan dikhao. Customer ki taraf dekho, halka sa sir hilao.",
+      "say": "दो: ध्यान दिखाओ। कस्टमर की तरफ़ देखो, हल्का सा सिर हिलाओ।",
+      "tag": "friendly",
+      "start": 14.618,
+      "end": 18.779
+    },
+    {
+      "id": "l6",
+      "text": "Teen: jo suna, use apne shabdon mein dohraao.",
+      "say": "तीन: जो सुना, उसे अपने शब्दों में दोहराओ।",
+      "tag": "friendly",
+      "start": 19.357,
+      "end": 22.505
+    },
+    {
+      "id": "l7",
+      "text": "Ek example dekhte hain.",
+      "say": "एक एग्ज़ाम्पल देखते हैं।",
+      "tag": "curious",
+      "pauseBefore": "long",
+      "start": 23.03,
+      "end": 24.107
+    },
+    {
+      "id": "l8",
+      "text": "Sharma ji kehte hain: 'TV chahiye. Kamra chhota hai, aur hum news zyada dekhte hain.'",
+      "say": "शर्मा जी कहते हैं: टीवी चाहिए। कमरा छोटा है, और हम न्यूज़ ज़्यादा देखते हैं।",
+      "tag": "storytelling",
+      "start": 24.708,
+      "end": 29.678
+    },
+    {
+      "id": "l9",
+      "text": "Priya beech mein bolti hai: 'Sir, yeh dekhiye, sabse bada model!'",
+      "say": "प्रिया बीच में बोलती है: सर, यह देखिए, सबसे बड़ा मॉडल!",
+      "tag": "excited",
+      "start": 30.204,
+      "end": 33.899
+    },
+    {
+      "id": "l10",
+      "text": "Sharma ji ka mann wahin hat jaata hai.",
+      "say": "शर्मा जी का मन वहीं हट जाता है।",
+      "tag": "sad",
+      "start": 34.477,
+      "end": 36.821
+    },
+    {
+      "id": "l11",
+      "text": "Ab wahi baat, par is baar Priya poora sunti hai.",
+      "say": "अब वही बात, पर इस बार प्रिया पूरा सुनती है।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 37.495,
+      "end": 40.565
+    },
+    {
+      "id": "l12",
+      "text": "Aur dohraati hai: 'Matlab chhote kamre ke liye, news ke liye saaf picture?'",
+      "say": "और दोहराती है: मतलब छोटे कमरे के लिए, न्यूज़ के लिए साफ़ पिक्चर?",
+      "tag": "warmly",
+      "start": 41.012,
+      "end": 45.388
+    },
+    {
+      "id": "l13",
+      "text": "'Haan, bilkul yahi!'",
+      "say": "हाँ, बिल्कुल यही!",
+      "tag": "happy",
+      "start": 45.779,
+      "end": 47.127
+    },
+    {
+      "id": "l14",
+      "text": "Customer ko lagta hai, unki baat samjhi gayi.",
+      "say": "कस्टमर को लगता है, उनकी बात समझी गई।",
+      "tag": "warmly",
+      "start": 47.645,
+      "end": 50.149
+    },
+    {
+      "id": "l15",
+      "text": "Yaad rakho: pehle suno, phir dohraao.",
+      "say": "याद रखो: पहले सुनो… फिर दोहराओ।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 50.726,
+      "end": 53.673
+    },
+    {
+      "id": "l16",
+      "text": "Tabhi sahi product dikhao.",
+      "say": "तभी सही प्रोडक्ट दिखाओ।",
+      "tag": "happy",
+      "start": 54.213,
+      "end": 55.733
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Socho zara",
+      "text": "Sunna bhi ek skill hai.",
+      "highlight": "skill",
+      "visual": {
+        "set": "electronics",
+        "zoom": 1,
+        "cast": {
+          "associate": "priya",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "look": "right",
+              "snap": true
+            },
+            "customer": {
+              "x": 1210,
+              "look": "left",
+              "arms": "down",
+              "snap": true
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 0.1,
+            "bubble": {
+              "who": "customer",
+              "text": "TV chahiye. Kamra chhota hai…"
+            },
+            "customer": {
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 1.8,
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, yeh dekhiye!"
+            },
+            "associate": {
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "customer": {
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l2",
+            "bubble": null,
+            "associate": {
+              "arms": "down",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "look": "down"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "points",
+      "from": "l3",
+      "title": "Achha sunne ke 3 kaam",
+      "items": [
+        {
+          "icon": "ear",
+          "text": "Poori baat sunne do",
+          "at": "l4"
+        },
+        {
+          "icon": "eye",
+          "text": "Dekho, sir hilao",
+          "at": "l5"
+        },
+        {
+          "icon": "chat",
+          "text": "Apne shabdon mein dohraao",
+          "at": "l6"
+        }
+      ],
+      "visual": {
+        "set": "electronics",
+        "cast": {
+          "associate": "priya",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "look": "right",
+              "mouth": "smile",
+              "snap": true
+            },
+            "customer": {
+              "x": 1210,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile",
+              "snap": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l7",
+      "visual": {
+        "set": "electronics",
+        "zoom": 1,
+        "label": "Pehli baar",
+        "cast": {
+          "associate": "priya",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "look": "right",
+              "mouth": "smile",
+              "snap": true
+            },
+            "customer": {
+              "x": 1210,
+              "look": "left",
+              "arms": "down",
+              "snap": true
+            }
+          },
+          {
+            "at": "l8",
+            "delay": 0.4,
+            "bubble": {
+              "who": "customer",
+              "text": "TV chahiye. Kamra chhota hai, news zyada dekhte hain."
+            }
+          },
+          {
+            "at": "l9",
+            "delay": 0.6,
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, yeh dekhiye, sabse bada model!"
+            },
+            "associate": {
+              "arms": "open",
+              "look": "left"
+            }
+          },
+          {
+            "at": "l10",
+            "bubble": null,
+            "customer": {
+              "look": "down",
+              "arms": "fold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l11",
+      "visual": {
+        "set": "electronics",
+        "zoom": 1,
+        "label": "Doosri baar",
+        "cast": {
+          "associate": "priya",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "look": "right",
+              "mouth": "smile",
+              "snap": true
+            },
+            "customer": {
+              "x": 1210,
+              "look": "left",
+              "arms": "down",
+              "snap": true
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 0.6,
+            "bubble": {
+              "who": "customer",
+              "text": "TV chahiye. Kamra chhota hai, news zyada dekhte hain."
+            }
+          },
+          {
+            "at": "l12",
+            "delay": 0.5,
+            "bubble": {
+              "who": "associate",
+              "text": "Matlab chhote kamre ke liye, news ke liye saaf picture?"
+            }
+          },
+          {
+            "at": "l13",
+            "bubble": {
+              "who": "customer",
+              "text": "Haan, bilkul yahi!"
+            },
+            "customer": {
+              "mouth": "smile",
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l14",
+            "bubble": null,
+            "associate": {
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l15",
+      "head": "Yaad rakho",
+      "text": "Pehle suno, phir dohraao.",
+      "highlight": "phir dohraao"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

@@ -44,8 +44,9 @@
           "slug": "sunna-bhi-ek-skill-hai",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Sunna bhi ek skill hai"
+          "status": "done",
+          "titleHi": "Sunna bhi ek skill hai",
+          "lessonSlug": "sunna-skill"
         },
         {
           "n": 5,
