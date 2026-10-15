@@ -1,0 +1,148 @@
+{
+  "title": "Listening Is a Skill",
+  "subtitle": "Customer ki baat poori sunna, dhyaan dikhana aur sahi samajhna: yahi achhi sale ki shuruaat hai.",
+  "learn": [
+    "Beech mein tokna kyun nuksaan karta hai",
+    "Achha sunne ke teen kaam",
+    "Customer ki baat dohraana kaise"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Customer bol hi rahe the…",
+    "story": "Electronics store. Sharma ji kehte hain: 'TV chahiye. Kamra chhota hai, aur hum news zyada dekhte hain.' Unki baat poori hone se pehle hi Priya bolti hai: 'Sir, yeh dekhiye, sabse bada model!' Sharma ji ka mann wahin hat jaata hai.",
+    "paras": [
+      "Priya madad karna chahti thi. Par usne Sharma ji ki baat suni hi nahi.",
+      "Sunna bhi ek skill hai. Jab aap dhyaan se sunte ho, toh customer ko lagta hai ki uski baat samjhi gayi. Sahi sale yahin se shuru hoti hai."
+    ],
+    "quote": "Pehle suno, phir dohraao. Tabhi sahi product dikhao."
+  },
+  "why": [
+    {
+      "icon": "ear",
+      "t": "Sahi zaroorat pata chalti hai",
+      "d": "Poori baat sunne se pata chalta hai ki customer ko sach mein kya chahiye."
+    },
+    {
+      "icon": "heart",
+      "t": "Customer ko izzat milti hai",
+      "d": "Jab koi dhyaan se sunta hai, toh customer ko achha lagta hai."
+    },
+    {
+      "icon": "check",
+      "t": "Galat product nahi dikhate",
+      "d": "Galat cheez dikhane mein waqt aur customer ka mood, dono jaate hain."
+    }
+  ],
+  "terms": [
+    [
+      "Tokna",
+      "Kisi ki baat poori hone se pehle beech mein bolna."
+    ],
+    [
+      "Dohraana",
+      "Customer ki baat apne shabdon mein wapas bolna, taaki pakka ho ki aapne sahi samjha."
+    ],
+    [
+      "Dhyaan dikhana",
+      "Aankh milana, sir hilana, taaki customer ko pata chale ki aap sun rahe ho."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Poori baat sunne do",
+      "what": "Customer ko apni baat poori karne do. Beech mein mat toko, chahe aapko lage ki aap jawab jaante ho.",
+      "say": [
+        "\"Ji, bataiye…\"",
+        "\"Achha, aur?\""
+      ],
+      "tip": "Customer ke chup hone ke baad ek pal ruko. Kai baar woh aur kuch bhi batate hain."
+    },
+    {
+      "t": "Dhyaan dikhao",
+      "what": "Customer ki taraf dekho, halka sa sir hilao. Phone, computer ya doosre kaam se nazar hata lo.",
+      "say": [
+        "\"Hmm, theek hai.\"",
+        "\"Samajh gayi.\""
+      ],
+      "tip": "Jab customer bol raha ho, tab doosre staff se baat mat karo."
+    },
+    {
+      "t": "Apne shabdon mein dohraao",
+      "what": "Jo suna, use chhote mein wapas bolo. Isse pakka hota hai ki aapne sahi samjha, aur customer ko lagta hai ki uski baat suni gayi.",
+      "say": [
+        "\"Matlab chhote kamre ke liye, news ke liye saaf picture?\"",
+        "\"Toh aapko halka aur office ke liye chahiye, sahi?\""
+      ],
+      "tip": "Agar customer kahe 'nahi, aisa nahi', toh achha hai. Ab aap sahi baat jaan gaye."
+    }
+  ],
+  "example": {
+    "setting": "Electronics store. Sharma ji ko TV chahiye.",
+    "bad": [
+      [
+        "Sharma ji",
+        "TV chahiye. Kamra chhota hai, aur hum…"
+      ],
+      [
+        "Priya",
+        "Sir, yeh dekhiye, sabse bada model!"
+      ],
+      [
+        "Sharma ji",
+        "(mann hat jaata hai)"
+      ]
+    ],
+    "badNote": "Priya ne baat poori nahi suni, aur galat TV dikha diya.",
+    "good": [
+      [
+        "Sharma ji",
+        "TV chahiye. Kamra chhota hai, aur hum news zyada dekhte hain."
+      ],
+      [
+        "Priya",
+        "Matlab chhote kamre ke liye, news ke liye saaf picture?"
+      ],
+      [
+        "Sharma ji",
+        "Haan, bilkul yahi!"
+      ]
+    ],
+    "goodNote": "Sharma ji ko lagaa ki unki baat samjhi gayi. Ab Priya sahi TV dikha sakti hai."
+  },
+  "lines": [
+    "Ji, bataiye, aapko kaisa chahiye?",
+    "Achha, aur kuch dhyaan mein rakhna hai?",
+    "Matlab aapko… chahiye, sahi?",
+    "Main samajh gaya, ek minute.",
+    "Aapne kaha … , toh yeh dekhiye.",
+    "Aur koi baat jo zaroori ho?",
+    "Theek hai, main aapki baat note kar leta hoon.",
+    "Kuch galat samjha ho toh bataiye."
+  ],
+  "dont": [
+    "Customer ki baat beech mein kaatna",
+    "Sunte waqt phone ya computer dekhna",
+    "Bina pooche sabse mehenga product dikhana",
+    "'Haan haan, pata hai' bolna"
+  ],
+  "careful": [
+    "Dohraate waqt chhota rakho",
+    "Customer ke shabd use karo",
+    "Jaldi ho tab bhi baat poori sunne do"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane aur 3 baatein bataye ki use kya chahiye. Doosra bina toke sune, aur phir teeno baatein dohraaye. Phir role badlo.",
+    "check": [
+      "Maine customer ko beech mein nahi toka",
+      "Maine customer ki taraf dekha aur sir hilaya",
+      "Maine customer ki baat dohraayi",
+      "Maine poochha ki kuch aur zaroori hai kya",
+      "Maine sunne ke baad hi product dikhaya"
+    ],
+    "write": "Aapke store mein customer aksar kaun si teen baatein batate hain? Unhe dohraane ki ek line likho:"
+  },
+  "rule": "Pehle suno, phir dohraao.",
+  "ruleHighlight": "phir dohraao",
+  "ruleSub": "Tabhi sahi product dikhao.",
+  "lesson": "Micro-lesson · Listening Is a Skill"
+}

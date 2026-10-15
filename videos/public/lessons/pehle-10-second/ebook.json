@@ -1,0 +1,144 @@
+{
+  "title": "The First 10 Seconds: Welcoming the Customer",
+  "subtitle": "Customer ke store mein aate hi pehle 10 second mein kya karein, taaki use welcome feel ho.",
+  "learn": [
+    "Pehle 10 second itne zaroori kyun hain",
+    "Teen kaam: nazar, smile, welcome",
+    "Greet karne ke baad customer ko space kaise dein"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Customer aaya… aur kisi ne dekha tak nahi?",
+    "story": "Saturday shaam, mall ka fashion store. Ek customer andar aati hain, idhar-udhar dekhti hain. Staff apne kaam mein laga hai. Koi nazar nahi uthata. Customer chupchaap agle store mein chali jaati hain.",
+    "paras": [
+      "Mall mein agla store sirf das kadam door hai. Customer ke paas bahut saare options hain.",
+      "Pehle 10 second mein hi customer ko feel ho jaata hai ki yahan uska welcome hai ya nahi. Isliye shuruaat sahi honi chahiye."
+    ],
+    "quote": "Pehle 10 second mein: nazar, smile, welcome. Baaki sab uske baad."
+  },
+  "why": [
+    {
+      "icon": "smile",
+      "t": "Customer ko achha lagta hai",
+      "d": "Ek smile aur greeting se customer ko lagta hai ki store ne use dekha aur maana."
+    },
+    {
+      "icon": "door",
+      "t": "Customer rukta hai",
+      "d": "Welcome milne par customer aaram se collection dekhne lagta hai, agle store nahi bhaagta."
+    },
+    {
+      "icon": "chat",
+      "t": "Baat-cheet ka raasta khulta hai",
+      "d": "Pehli greeting ke baad customer ko madad maangne mein jhijhak nahi hoti."
+    }
+  ],
+  "terms": [
+    [
+      "Greet karna",
+      "Customer ko 'Good evening, welcome' jaisa kuch bolna."
+    ],
+    [
+      "Entrance",
+      "Store ka darwaza, jahan se customer andar aata hai."
+    ],
+    [
+      "Space dena",
+      "Customer ko aaram se dekhne dena, peeche-peeche na chalna."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Kaam rok kar, nazar uthao",
+      "what": "Customer andar aaye toh jo kar rahe ho, ek pal ke liye rok do. Folding, stock, ya baat-cheet: sab ek second ruk sakta hai. Customer ki taraf dekho.",
+      "say": [
+        "(Kaam rokna aur dekhna, bina kuch bole bhi bahut kuch kehta hai.)",
+        "\"Ji, aaiye.\""
+      ],
+      "tip": "Customer ko pehle 10 second mein pata chal jaana chahiye ki kisi ne use dekha hai."
+    },
+    {
+      "t": "Ek asli si smile",
+      "what": "Halki, sachchi muskaan do. Zabardasti wali badi smile nahi, bas aisi jaise ghar aaye mehmaan ke liye.",
+      "say": [
+        "(Smile ke saath halka sa sir hilana bhi achha lagta hai.)",
+        "\"Namaste!\""
+      ],
+      "tip": "Thake hue ho, tab bhi customer ke saamne ek pal ki smile zaroor do."
+    },
+    {
+      "t": "Greet karo",
+      "what": "Waqt ke hisaab se greeting bolo: good morning, good afternoon ya good evening. Phir batao ki aap madad ke liye ho.",
+      "say": [
+        "\"Good evening, welcome!\"",
+        "\"Aaram se dekhiye, main yahin hoon.\""
+      ],
+      "tip": "Greet karke peeche mat pado. Thodi space do, aur door se nazar rakho."
+    }
+  ],
+  "example": {
+    "setting": "Mall ka fashion store. Ritu entrance ke paas denim fold kar rahi hai. Ek customer andar aati hain.",
+    "bad": [
+      [
+        "Ritu",
+        "(folding mein lagi rehti hai, nazar nahi uthati)"
+      ],
+      [
+        "Customer",
+        "(idhar-udhar dekhti hain, phir chali jaati hain)"
+      ]
+    ],
+    "badNote": "Customer agle store mein chali gayi. Kisi ne unhe dekha tak nahi.",
+    "good": [
+      [
+        "Ritu",
+        "(denim rakhti hai, nazar uthati hai, smile karti hai)"
+      ],
+      [
+        "Ritu",
+        "Good evening, welcome! Aaram se dekhiye, main yahin hoon."
+      ],
+      [
+        "Customer",
+        "(ruk kar collection dekhne lagti hain)"
+      ]
+    ],
+    "goodNote": "Customer ruk gayi. Ab Ritu door se nazar rakh sakti hai aur sahi waqt pe madad kar sakti hai."
+  },
+  "lines": [
+    "Good morning, welcome!",
+    "Good evening, welcome!",
+    "Namaste, aaiye!",
+    "Aaram se dekhiye, main yahin hoon.",
+    "Kuch chahiye toh bataiye, main paas hi hoon.",
+    "Nayi collection is taraf hai.",
+    "Welcome! Aaj bahut achhi range aayi hai.",
+    "Aaiye, andar aaiye."
+  ],
+  "dont": [
+    "Customer ko dekh kar bhi kaam mein lage rehna",
+    "Bina smile ke, rookha sa 'haan?' bolna",
+    "Greet karte hi peeche-peeche chalna",
+    "Doosre staff se baat-cheet chalu rakhna"
+  ],
+  "careful": [
+    "Smile sachchi ho, zabardasti nahi",
+    "Greeting chhoti rakho, lambi speech nahi",
+    "Greet karke thodi space do"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane jo store mein aata hai. Doosra koi kaam kar raha ho (jaise folding) aur teeno kaam kare: kaam roko, smile, greet. Phir role badlo.",
+    "check": [
+      "Maine customer ke aate hi kaam roka",
+      "Maine customer ki taraf dekha",
+      "Maine sachchi si smile di",
+      "Maine waqt ke hisaab se greet kiya",
+      "Greet karke maine customer ko space di"
+    ],
+    "write": "Aapke store mein aap customer ko kaise greet karenge? Apni ek greeting yahan likho:"
+  },
+  "rule": "Pehle 10 second mein: nazar, smile, welcome.",
+  "ruleHighlight": "nazar, smile, welcome",
+  "ruleSub": "Baaki sab, uske baad.",
+  "lesson": "Micro-lesson · The First 10 Seconds: Welcoming the Customer"
+}

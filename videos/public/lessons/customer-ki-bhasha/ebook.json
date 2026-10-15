@@ -1,0 +1,140 @@
+{
+  "title": "Speak the Customer's Language",
+  "subtitle": "Technical shabdon ke bina, aasaan bhasha mein product samjhana seekho.",
+  "learn": [
+    "Technical shabd customer ko kyun uljhaate hain",
+    "Feature aur fayde mein farak",
+    "Customer ki bhasha mein jawab kaise dein"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Sab bataya, par kuch samajh nahi aaya",
+    "story": "Fashion store. Rahul ek shirt dekh rahe hain. Ritu kehti hai: 'Sir, yeh two-ply, 120 count cotton hai.' Rahul bas sir hila dete hain. Unhe kuch samajh nahi aaya.",
+    "paras": [
+      "Ritu ne sahi jaankari di. Par usne apni bhasha boli, customer ki nahi.",
+      "Customer ko yeh jaanna hota hai ki product uske kis kaam aayega. Jab aap aasaan shabdon mein fayda batate ho, tab customer samajhta hai aur bharosa karta hai."
+    ],
+    "quote": "Aasaan shabd, saaf fayda."
+  },
+  "why": [
+    {
+      "icon": "check",
+      "t": "Customer turant samajhta hai",
+      "d": "Aasaan shabdon mein customer ko sochna nahi padta."
+    },
+    {
+      "icon": "heart",
+      "t": "Bharosa banta hai",
+      "d": "Jo baat samajh aaye, us par customer bharosa karta hai."
+    },
+    {
+      "icon": "bag",
+      "t": "Faisla aasaan hota hai",
+      "d": "Fayda saaf ho toh customer jaldi tay kar paata hai ki use lena hai ya nahi."
+    }
+  ],
+  "terms": [
+    [
+      "Technical shabd",
+      "Product ke khaas shabd jo sirf jaankar samajhte hain. Jaise: two-ply, 120 count."
+    ],
+    [
+      "Feature",
+      "Product mein kya hai."
+    ],
+    [
+      "Fayda",
+      "Customer ko usse kya milega."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Technical shabd chhodo",
+      "what": "Product ke khaas shabdon ki jagah seedhe, roz ke shabd bolo. Agar koi technical shabd zaroori ho, toh saath mein uska matlab bhi bata do.",
+      "say": [
+        "\"Kapda mulayam aur halka hai.\"",
+        "\"Yeh jaldi garam nahi hota.\""
+      ],
+      "tip": "Socho: kya aapke ghar wale yeh shabd samajh jaayenge?"
+    },
+    {
+      "t": "Feature nahi, fayda batao",
+      "what": "Feature batata hai ki product mein kya hai. Fayda batata hai ki customer ko kya milega. Customer ko fayda chahiye.",
+      "say": [
+        "\"Poore din aaram se pehen sakte hain.\"",
+        "\"Office mein bhi achha lagega, aur dhulne mein aasaan.\""
+      ],
+      "tip": "Feature bolne ke baad khud se poochho: 'Toh customer ko isse kya milega?'"
+    },
+    {
+      "t": "Customer ki bhasha mein jawab",
+      "what": "Customer jis bhasha mein baat kare, aap bhi usi mein jawab do: Hindi, English ya mix. Unke shabd use karo.",
+      "say": [
+        "Customer: 'Office ke liye chahiye.' Aap: \"Office ke liye yeh sahi rahega.\"",
+        "Customer English mein pooche toh English mein, aasaan shabdon mein jawab."
+      ],
+      "tip": "Customer ke shabd dohraane se use lagta hai ki aap uski baat samajh rahe ho."
+    }
+  ],
+  "example": {
+    "setting": "Fashion store. Rahul ek shirt dekh rahe hain. Ritu madad karti hai.",
+    "bad": [
+      [
+        "Ritu",
+        "Sir, yeh two-ply, 120 count cotton hai."
+      ],
+      [
+        "Rahul",
+        "(sir hila dete hain, kuch samajh nahi aaya)"
+      ]
+    ],
+    "badNote": "Jaankari sahi thi, par Rahul ke kisi kaam ki nahi lagi.",
+    "good": [
+      [
+        "Ritu",
+        "Sir, kapda mulayam aur halka hai. Poore din aaram se pehen sakte hain."
+      ],
+      [
+        "Rahul",
+        "Achha! Office ke liye ekdum sahi."
+      ]
+    ],
+    "goodNote": "Rahul ko turant samajh aaya ki shirt unke kis kaam aayegi."
+  },
+  "lines": [
+    "Yeh kapda mulayam aur halka hai.",
+    "Poore din aaram se pehen sakte hain.",
+    "Isse aapka … ka kaam aasaan ho jaayega.",
+    "Matlab, aapke liye isme fayda yeh hai…",
+    "Aapne office ke liye bola tha, yeh sahi rahega.",
+    "Seedhi baat: yeh … ke liye best hai.",
+    "Koi shabd samajh na aaye toh poochiye.",
+    "Main aasaan bhasha mein batata hoon."
+  ],
+  "dont": [
+    "Ek ke baad ek technical shabd",
+    "Customer ko bewakoof samajhna",
+    "Sirf features ki list padhna",
+    "Customer ki bhasha se alag bhasha mein ladna"
+  ],
+  "careful": [
+    "Fayda sach ho, badha-chadha kar nahi",
+    "Pakka na pata ho toh claim mat karo",
+    "Customer ke shabd use karo"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Store ka koi ek product lo. Uske 2 features ko 2 faydon mein badlo aur customer ko aasaan bhasha mein batao. Phir role badlo.",
+    "check": [
+      "Maine technical shabd kam use kiye",
+      "Maine feature ke saath fayda bataya",
+      "Maine customer ki bhasha mein jawab diya",
+      "Maine customer ke shabd dohraaye",
+      "Maine koi jhootha claim nahi kiya"
+    ],
+    "write": "Apne store ke ek product ka ek feature likho, aur uske saamne customer ka fayda likho:"
+  },
+  "rule": "Aasaan shabd, saaf fayda.",
+  "ruleHighlight": "saaf fayda",
+  "ruleSub": "Customer samjhega, tabhi bharosa karega.",
+  "lesson": "Micro-lesson · Speak the Customer's Language"
+}

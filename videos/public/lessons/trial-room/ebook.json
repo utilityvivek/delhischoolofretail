@@ -1,0 +1,148 @@
+{
+  "title": "Fitting Room Service",
+  "subtitle": "Trial room mein customer ka saath kaise dein, taaki sahi size aur sahi sale dono milein.",
+  "learn": [
+    "Trial room itna zaroori kyun hai",
+    "Trial room service ke teen kadam",
+    "Doosra size kaise laakar dein"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Customer chupchaap nikal gaya",
+    "story": "Customer trial room mein kurta try karta hai. Size chhota nikla. Bahar koi poochhne wala nahi. Customer kapda chhod kar chupchaap store se chala gaya.",
+    "paras": [
+      "Trial room mein customer tay karta hai ki lena hai ya nahi. Yahin sale pakki hoti hai, ya chhoot jaati hai.",
+      "Agar size ya colour sahi na ho aur madad na mile, toh customer bahar aakar dhoondhne ki jagah aksar chala jaata hai."
+    ],
+    "quote": "Saath chalo, poochho, aur khud la kar do."
+  },
+  "why": [
+    {
+      "icon": "bag",
+      "t": "Sale yahin pakki hoti hai",
+      "d": "Sahi fitting mile toh customer turant faisla le leta hai."
+    },
+    {
+      "icon": "heart",
+      "t": "Customer ko aaram milta hai",
+      "d": "Bar-bar kapde badal kar bahar na aana pade, toh customer ko achha lagta hai."
+    },
+    {
+      "icon": "star",
+      "t": "Customer yaad rakhta hai",
+      "d": "Trial room mein mili madad customer ko lambe samay tak yaad rehti hai."
+    }
+  ],
+  "terms": [
+    [
+      "Trial room",
+      "Store ka chhota kamra jahan customer kapde pehen kar dekhte hain. Ise fitting room bhi kehte hain."
+    ],
+    [
+      "Fitting",
+      "Kapda shareer pe kaisa baith raha hai: tight, dheela ya sahi."
+    ],
+    [
+      "Size bada/chhota",
+      "Ek number upar ya neeche ka size."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Trial room tak saath chalo",
+      "what": "Customer ko trial room ki taraf sirf ungli se mat dikhao. Saath chal kar le jao aur khaali trial room dikha do.",
+      "say": [
+        "\"Aaiye, trial room is taraf hai.\"",
+        "\"Yeh wala khaali hai. Aaram se try kijiye.\""
+      ],
+      "tip": "Saath chalte waqt yaad rakho kaun sa kapda aur kaun sa size liya hai."
+    },
+    {
+      "t": "Thodi der baad poochho",
+      "what": "Customer ko pehenne ka waqt do. Phir bahar se pyaar se poochho ki fitting kaisi hai. Darwaza ya parda mat kholo.",
+      "say": [
+        "\"Ma'am, fitting theek hai?\"",
+        "\"Koi aur size ya colour chahiye?\""
+      ],
+      "tip": "Bahut jaldi-jaldi mat poochho. Ek baar poochho, phir paas hi raho."
+    },
+    {
+      "t": "Doosra size khud la kar do",
+      "what": "Agar size ya colour badalna ho, toh customer ko bahar aane mat do. Aap khud jaakar sahi size la kar do.",
+      "say": [
+        "\"Koi baat nahi, main abhi ek size bada le aati hoon.\"",
+        "\"Yahi design grey mein bhi hai, laaoon?\""
+      ],
+      "tip": "Jaldi wapas aao, aur bata kar jao ki aap kya laane ja rahe ho."
+    }
+  ],
+  "example": {
+    "setting": "Fashion store. Meera trial room 1 mein kurta try kar rahi hain. Neha bahar hai.",
+    "bad": [
+      [
+        "Meera",
+        "(kurta tight hai, bahar koi nahi)"
+      ],
+      [
+        "Meera",
+        "(kurta chhod kar chali jaati hain)"
+      ]
+    ],
+    "badNote": "Size ki chhoti si baat pe sale chali gayi.",
+    "good": [
+      [
+        "Neha",
+        "Ma'am, fitting theek hai?"
+      ],
+      [
+        "Meera",
+        "Thoda tight hai."
+      ],
+      [
+        "Neha",
+        "Koi baat nahi, main abhi ek size bada le aati hoon."
+      ],
+      [
+        "Meera",
+        "(naya size pehen kar) Perfect hai!"
+      ]
+    ],
+    "goodNote": "Meera ko bahar aana hi nahi pada. Sale bhi hui, aur Meera khush bhi."
+  },
+  "lines": [
+    "Aaiye, trial room is taraf hai.",
+    "Yeh wala khaali hai, aaram se try kijiye.",
+    "Ma'am, fitting theek hai?",
+    "Koi aur size chahiye?",
+    "Main abhi ek size bada le aati hoon.",
+    "Yahi design doosre colour mein bhi hai, laaoon?",
+    "Kaisa laga? Mirror is taraf hai.",
+    "Aur kuch try karna chahenge?"
+  ],
+  "dont": [
+    "Sirf ungli se trial room dikhana",
+    "Bina pooche parda ya darwaza kholna",
+    "Customer ko khud size dhoondhne bhejna",
+    "Bar-bar darwaza khatkhatana"
+  ],
+  "careful": [
+    "Customer ki privacy ka dhyaan",
+    "Store ke trial room ke rules follow karo",
+    "Kapde aur size yaad rakho"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane jo trial room mein hai aur size chhota hai. Doosra teeno kadam kare: saath chalo, poochho, doosra size la kar do. Phir role badlo.",
+    "check": [
+      "Main customer ko trial room tak saath le gaya/gayi",
+      "Maine thodi der baad fitting poochhi",
+      "Maine parda ya darwaza nahi khola",
+      "Maine doosra size khud la kar diya",
+      "Maine poochha ki aur kuch try karna hai"
+    ],
+    "write": "Aapke store mein trial room ke paas kaun sa ek kaam aap aur achha kar sakte hain? Yahan likho:"
+  },
+  "rule": "Saath chalo, poochho, khud la kar do.",
+  "ruleHighlight": "khud la kar do",
+  "ruleSub": "Customer ko lagega, koi unka khayal rakh raha hai.",
+  "lesson": "Micro-lesson · Fitting Room Service"
+}

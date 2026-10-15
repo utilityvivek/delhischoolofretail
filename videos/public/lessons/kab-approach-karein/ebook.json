@@ -1,0 +1,148 @@
+{
+  "title": "When to Approach, When to Give Space",
+  "subtitle": "Customer ke signals padhna seekho: kab paas jaana hai aur kab door se nazar rakhni hai.",
+  "learn": [
+    "Customer ke 'signals' kya hote hain",
+    "Kab space dein, kab paas jaayein",
+    "'Bas dekh rahe hain' ka sahi jawab"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Peeche-peeche chalna madad nahi hai",
+    "story": "Customer abhi store mein aaya. Associate turant unke peeche lag gaya: 'Kya chahiye? Yeh dekhiye, woh dekhiye.' Customer ne kaha 'Bas dekh rahe hain' aur jaldi bahar chala gaya.",
+    "paras": [
+      "Kai customer pehle aaram se dekhna chahte hain. Turant peeche lagne se unhe pressure feel hota hai.",
+      "Par kai customer ko madad chahiye hoti hai, aur woh kuch bolte nahi. Asli skill hai unke signal padhna."
+    ],
+    "quote": "Pehle signal padho, phir paas jao."
+  },
+  "why": [
+    {
+      "icon": "heart",
+      "t": "Customer pressure feel nahi karta",
+      "d": "Space milne par customer aaram se dekhta hai aur zyada der store mein rukta hai."
+    },
+    {
+      "icon": "hands",
+      "t": "Madad sahi waqt pe milti hai",
+      "d": "Jab customer ko sach mein madad chahiye, tab aap wahan hote ho."
+    },
+    {
+      "icon": "star",
+      "t": "Customer ko bharosa hota hai",
+      "d": "Customer ko lagta hai ki staff samajhdaar hai, sirf bechne ke peeche nahi."
+    }
+  ],
+  "terms": [
+    [
+      "Signal",
+      "Customer ka koi kaam ya ishaara jo batata hai ki use kya chahiye."
+    ],
+    [
+      "Browse karna",
+      "Bina jaldi ke, aaram se cheezein dekhna."
+    ],
+    [
+      "Approach karna",
+      "Customer ke paas jaakar madad ki baat karna."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Pehle welcome, phir door se nazar",
+      "what": "Customer aaye toh smile karke welcome bolo. Phir do-teen kadam door raho aur dekho ki customer kya kar raha hai.",
+      "say": [
+        "\"Good evening, welcome! Aaram se dekhiye.\"",
+        "\"Main yahin hoon, kuch chahiye toh bataiye.\""
+      ],
+      "tip": "Door rehne ka matlab ignore karna nahi hai. Nazar customer pe rakho."
+    },
+    {
+      "t": "Space ke signal pehchano",
+      "what": "Space do jab customer abhi-abhi aaya ho, aaram se browse kar raha ho, phone pe baat kar raha ho, ya family ke saath discuss kar raha ho.",
+      "say": [
+        "(In signals pe kuch mat bolo, bas smile karo aur door raho.)",
+        "\"Main yahin hoon.\""
+      ],
+      "tip": "Agar customer keh de 'bas dekh rahe hain', toh bhi smile karke yahi bolo: main yahin hoon."
+    },
+    {
+      "t": "Madad ke signal pe paas jao",
+      "what": "Paas jao jab customer koi product utha kar dekhe, size ya tag check kare, do cheezein compare kare, ya idhar-udhar staff ko dhoondhe.",
+      "say": [
+        "\"Koi aur size chahiye? Main dhoondh ke laati hoon.\"",
+        "\"Dono mein farak bata doon?\""
+      ],
+      "tip": "Paas jaakar madad ki baat karo, 'kuch chahiye?' jaisa haan-na wala sawal nahi."
+    }
+  ],
+  "example": {
+    "setting": "Mall ka fashion store. Ritu table ke paas hai. Ek customer andar aati hain.",
+    "bad": [
+      [
+        "Ritu",
+        "(turant peeche jaati hai) Kya chahiye? Yeh dekhiye, yeh naya hai!"
+      ],
+      [
+        "Customer",
+        "Bas dekh rahe hain…"
+      ],
+      [
+        "Customer",
+        "(pressure feel karke chali jaati hain)"
+      ]
+    ],
+    "badNote": "Customer ko lagaa ki use aaram se dekhne nahi diya gaya.",
+    "good": [
+      [
+        "Ritu",
+        "(smile karti hai, door se nazar rakhti hai)"
+      ],
+      [
+        "Customer",
+        "(ek top uthaati hain, size tag dekhti hain, idhar-udhar dekhti hain)"
+      ],
+      [
+        "Ritu",
+        "Koi aur size chahiye? Main dhoondh ke laati hoon."
+      ]
+    ],
+    "goodNote": "Customer ko sahi waqt pe madad mili, bina pressure ke."
+  },
+  "lines": [
+    "Good evening, welcome! Aaram se dekhiye.",
+    "Main yahin hoon, kuch chahiye toh bataiye.",
+    "Koi aur size chahiye? Main dhoondh ke laati hoon.",
+    "Dono mein farak bata doon?",
+    "Yeh colour aur bhi size mein hai, dikhaoon?",
+    "Trial room is taraf hai, chaliye.",
+    "Koi baat nahi, aaram se dekhiye. Main paas hi hoon.",
+    "Kuch aur dekhna ho toh awaaz dijiye."
+  ],
+  "dont": [
+    "Customer ke aate hi peeche lag jaana",
+    "Phone pe baat karte customer ko tokna",
+    "'Bas dekh rahe hain' sunkar naraaz dikhna",
+    "Door jaakar bilkul gayab ho jaana"
+  ],
+  "careful": [
+    "Do-teen kadam ki doori theek hai",
+    "Nazar rakho, ghoor kar mat dekho",
+    "Har customer alag hai, signal padho"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane aur kabhi browse kare, kabhi size tag dekhe. Doosra associate bane aur sirf sahi signal pe paas jaaye. Phir role badlo.",
+    "check": [
+      "Maine customer ko welcome kiya",
+      "Maine do-teen kadam ki doori rakhi",
+      "Maine browse karte customer ko space di",
+      "Signal milte hi main madad ke liye gaya/gayi",
+      "'Bas dekh rahe hain' par maine smile karke 'main yahin hoon' kaha"
+    ],
+    "write": "Aapke store mein customer sabse zyada kaun sa signal deta hai jab use madad chahiye? Yahan likho:"
+  },
+  "rule": "Pehle signal padho, phir paas jao.",
+  "ruleHighlight": "signal padho",
+  "ruleSub": "Nazar rakho, peeche mat pado.",
+  "lesson": "Micro-lesson · When to Approach, When to Give Space"
+}

@@ -1,0 +1,144 @@
+{
+  "title": "Body Language and Tone of Voice",
+  "subtitle": "Aapke shabdon ke saath aapka andaaz bhi bolta hai: khade hone ka tareeka, chehra aur awaaz.",
+  "learn": [
+    "Body language aur tone kya hote hain",
+    "Teen cheezein jo customer turant notice karta hai",
+    "Ek hi jawab, do andaaz mein"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Shabd sahi, andaaz galat",
+    "story": "Supermarket. Sara poochti hain: 'Atta kahan milega?' Farhan haath bandhe, bina dekhe, thake hue andaaz mein kehta hai: 'Aisle paanch.' Jawab sahi tha, par Sara ko achha nahi laga.",
+    "paras": [
+      "Customer aapke shabd kam, aapka andaaz zyada dekhta hai.",
+      "Body language matlab aapke khade hone, haath aur chehre ka andaaz. Tone matlab aap kaise bolte ho: pyaar se ya rookhe tarike se. Dono bina bole bahut kuch keh dete hain."
+    ],
+    "quote": "Shabd ke saath, andaaz bhi bolta hai."
+  },
+  "why": [
+    {
+      "icon": "smile",
+      "t": "Customer ko apnapan lagta hai",
+      "d": "Khula andaaz aur garam awaaz customer ko aaram deti hai."
+    },
+    {
+      "icon": "chat",
+      "t": "Customer sawal poochhne se nahi darta",
+      "d": "Jab staff dosti bhara dikhe, customer aaram se madad maangta hai."
+    },
+    {
+      "icon": "store",
+      "t": "Store ka mahaul achha banta hai",
+      "d": "Har associate ka andaaz milkar store ki pehchaan banata hai."
+    }
+  ],
+  "terms": [
+    [
+      "Body language",
+      "Aapke khade hone, haath, chehre aur nazar ka andaaz."
+    ],
+    [
+      "Tone",
+      "Awaaz ka andaaz: pyaar se, gusse se, ya thake hue."
+    ],
+    [
+      "Aisle",
+      "Supermarket mein shelves ke beech ka raasta, jiska number hota hai."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Customer ki taraf mud kar khade ho",
+      "what": "Customer se baat karte waqt unki taraf mud jao. Haath khule rakho, bandhe hue nahi. Jebon mein haath ya kandhe jhuke hue achhe nahi lagte.",
+      "say": [
+        "(Pehle mudo, phir bolo.)",
+        "\"Ji, bataiye.\""
+      ],
+      "tip": "Bandhe haath 'mujhe pareshaan mat karo' jaisa lagta hai, chahe aapka matlab na ho."
+    },
+    {
+      "t": "Aankh milao, halki muskaan",
+      "what": "Baat karte waqt customer ki aankhon mein dekho. Halki si muskaan rakho. Ghoor kar mat dekho, bas aaram se.",
+      "say": [
+        "\"Ji, main batata hoon.\"",
+        "\"Haan ji, zaroor.\""
+      ],
+      "tip": "Thake ho tab bhi, customer ke saamne ek pal ke liye chehra halka rakho."
+    },
+    {
+      "t": "Awaaz shaant aur garam",
+      "what": "Pyaar se, aaram se bolo. Jaldi-jaldi ya rookhe tarike se mat bolo. Awaaz itni ho ki customer ko saaf sunaai de.",
+      "say": [
+        "\"Aaiye, main dikha deta hoon. Aisle paanch mein hai.\"",
+        "\"Koi baat nahi, main madad karta hoon.\""
+      ],
+      "tip": "Bheed ho tab bhi har customer se pehle customer ki tarah baat karo."
+    }
+  ],
+  "example": {
+    "setting": "Supermarket. Sara ko atta chahiye. Farhan paas khada hai.",
+    "bad": [
+      [
+        "Sara",
+        "Atta kahan milega?"
+      ],
+      [
+        "Farhan",
+        "(haath bandhe, bina dekhe, thaki awaaz mein) Aisle paanch."
+      ]
+    ],
+    "badNote": "Jawab sahi tha, par Sara ko laga ki use pareshaan kiya ja raha hai.",
+    "good": [
+      [
+        "Sara",
+        "Atta kahan milega?"
+      ],
+      [
+        "Farhan",
+        "(mud kar, muskura kar) Aaiye, main dikha deta hoon. Aisle paanch mein hai."
+      ],
+      [
+        "Sara",
+        "(muskura kar) Thank you!"
+      ]
+    ],
+    "goodNote": "Wahi jawab, par Sara ko laga ki yahan unki parwaah hai."
+  },
+  "lines": [
+    "Ji, bataiye, main kya madad karoon?",
+    "Aaiye, main dikha deta hoon.",
+    "Haan ji, zaroor.",
+    "Ek minute, main abhi aata hoon.",
+    "Koi baat nahi, main dhoondh deta hoon.",
+    "Aaram se dekhiye.",
+    "Aur kuch chahiye toh bataiye.",
+    "Thank you, aapka din achha rahe!"
+  ],
+  "dont": [
+    "Haath bandh kar baat karna",
+    "Bina dekhe jawab dena",
+    "Jaldi-jaldi, rookhi awaaz mein bolna",
+    "Jeb mein haath daal kar khade rehna"
+  ],
+  "careful": [
+    "Muskaan sachchi ho",
+    "Ghoor kar mat dekho",
+    "Bheed mein bhi awaaz garam rakho"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane aur kisi product ka raasta pooche. Doosra pehle galat andaaz mein, phir sahi andaaz mein jawab de. Dekho customer ko kya farak laga. Phir role badlo.",
+    "check": [
+      "Maine customer ki taraf mud kar baat ki",
+      "Mere haath khule the",
+      "Maine aankh milayi aur muskuraya/muskurayi",
+      "Meri awaaz shaant aur pyaar bhari thi",
+      "Maine jaldi-jaldi nahi bola"
+    ],
+    "write": "Aap kab thake hote ho aur andaaz bigad sakta hai? Us waqt ke liye ek yaad dilaane wali line likho:"
+  },
+  "rule": "Shabd ke saath, andaaz bhi bolta hai.",
+  "ruleHighlight": "andaaz bhi bolta hai",
+  "ruleSub": "Mud kar, muskura kar, shaanti se.",
+  "lesson": "Micro-lesson · Body Language and Tone of Voice"
+}

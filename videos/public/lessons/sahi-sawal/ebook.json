@@ -1,0 +1,144 @@
+{
+  "title": "Ask the Right Questions: Open Questions",
+  "subtitle": "Aise sawal poochna seekho jinse customer khul kar bataye ki use kya chahiye.",
+  "learn": [
+    "Closed aur open question mein farak",
+    "Open question kaise shuru karein",
+    "Do-teen sawal ke baad kya karein"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "'Kuch chahiye?' 'Nahi, bas dekh rahe hain.'",
+    "story": "Footwear store. Aman customer ke paas jaata hai aur poochta hai: 'Kuch chahiye?' Customer kehte hain: 'Nahi, thanks.' Baat wahin khatam ho jaati hai.",
+    "paras": [
+      "Ismein galti customer ki nahi, sawal ki hai. 'Kuch chahiye?' ka jawab sirf haan ya na hota hai.",
+      "Aise sawal ko closed question kehte hain. Open question customer ko bolne ka mauka deta hai, aur aapko pata chalta hai ki use kya chahiye."
+    ],
+    "quote": "Sawal kholo, need samjho."
+  },
+  "why": [
+    {
+      "icon": "ear",
+      "t": "Customer ki zaroorat pata chalti hai",
+      "d": "Open sawal se customer batata hai ki kis kaam ke liye, kis ke liye aur kaisa chahiye."
+    },
+    {
+      "icon": "tag",
+      "t": "Sahi product dikha paate ho",
+      "d": "Zaroorat pata ho toh poori dukaan nahi, bas 2-3 sahi options dikhane padte hain."
+    },
+    {
+      "icon": "chat",
+      "t": "Baat-cheet aage badhti hai",
+      "d": "'Nahi' par baat khatam nahi hoti, aaram se aage chalti hai."
+    }
+  ],
+  "terms": [
+    [
+      "Closed question",
+      "Jiska jawab sirf haan ya na ho. Jaise: 'Kuch chahiye?'"
+    ],
+    [
+      "Open question",
+      "Jiska jawab customer apne shabdon mein de. Jaise: 'Kis occasion ke liye?'"
+    ],
+    [
+      "Need",
+      "Customer ki asli zaroorat."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Closed sawal pehchano",
+      "what": "'Kuch chahiye?', 'Help karoon?', 'Yeh pasand aaya?': in sabka jawab haan ya na hota hai. Inse baat aage nahi badhti.",
+      "say": [
+        "Inke badle: \"Aaj kis occasion ke liye dekh rahe hain?\"",
+        "Inke badle: \"Kaisa style pasand hai aapko?\""
+      ],
+      "tip": "Apne roz ke sawal ek baar sun kar dekho. Kitne haan-na wale hain?"
+    },
+    {
+      "t": "Open sawal poochho",
+      "what": "Sawal in shabdon se shuru karo: kya, kaun sa, kaisa, kis liye. Inse customer ko bolna padta hai.",
+      "say": [
+        "\"Aaj kis occasion ke liye dekh rahe hain?\"",
+        "\"Kaisa fit pasand hai aapko?\""
+      ],
+      "tip": "Ek baar mein ek hi sawal poochho, sawalon ki line mat lagao."
+    },
+    {
+      "t": "Do-teen sawal, phir suno",
+      "what": "Do-teen sawal kaafi hain. Customer ka poora jawab suno, phir jawab ke hisaab se 2-3 options dikhao.",
+      "say": [
+        "\"Achha, office ke liye roz pehenne wale. Yeh teen dekhiye.\"",
+        "\"Kis ke liye le rahe hain?\""
+      ],
+      "tip": "Sawal interview jaisa na lage. Baat-cheet ki tarah poochho."
+    }
+  ],
+  "example": {
+    "setting": "Footwear store. Aman ek customer ki madad karna chahta hai.",
+    "bad": [
+      [
+        "Aman",
+        "Kuch chahiye?"
+      ],
+      [
+        "Customer",
+        "Nahi, thanks."
+      ]
+    ],
+    "badNote": "Baat khatam. Aman ko kuch pata nahi chala.",
+    "good": [
+      [
+        "Aman",
+        "Aaj kis occasion ke liye dekh rahe hain?"
+      ],
+      [
+        "Customer",
+        "Office ke liye, roz pehenne wale formal shoes chahiye."
+      ],
+      [
+        "Aman",
+        "Achha! Aaiye, yeh teen design dekhiye."
+      ]
+    ],
+    "goodNote": "Ab Aman ko pata hai ki kya dikhana hai."
+  },
+  "lines": [
+    "Aaj kis occasion ke liye dekh rahe hain?",
+    "Kis ke liye le rahe hain?",
+    "Kahan pehnenge ya use karenge?",
+    "Kaisa fit ya style pasand hai?",
+    "Kaun sa colour mann mein hai?",
+    "Pehle kya use kiya tha, kaisa laga?",
+    "Dono mein se kya achha laga, aur kyun?",
+    "Aur kuch dhyaan mein rakhna hai?"
+  ],
+  "dont": [
+    "\"Kuch chahiye?\"",
+    "\"Help karoon?\"",
+    "\"Yeh pasand aaya?\"",
+    "Ek saath paanch sawal"
+  ],
+  "careful": [
+    "Ek sawal, phir poora jawab suno",
+    "Do-teen sawal kaafi hain",
+    "Budget ka sawal pyaar se, aakhir mein"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane jo shoes dekh raha hai. Doosra sirf open sawal pooche aur jawab ke hisaab se 2-3 options bataye. Phir role badlo.",
+    "check": [
+      "Maine 'Kuch chahiye?' nahi poocha",
+      "Maine kya, kaun sa, kaisa ya kis liye se sawal shuru kiya",
+      "Maine ek baar mein ek hi sawal poocha",
+      "Maine customer ka poora jawab suna",
+      "Maine jawab ke hisaab se 2-3 options dikhaye"
+    ],
+    "write": "Apne store ke liye do open sawal likho jo aap kal se poochenge:"
+  },
+  "rule": "Sawal kholo, need samjho.",
+  "ruleHighlight": "need samjho",
+  "ruleSub": "Phir sahi product dikhao.",
+  "lesson": "Micro-lesson · Ask the Right Questions: Open Questions"
+}
