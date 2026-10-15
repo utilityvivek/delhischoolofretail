@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-g" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-h" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
@@ -290,7 +290,7 @@
     // Hang the three newest real courses on the hero shelf
     document.getElementById('shelf-tags').innerHTML = courses.slice(0, 3)
       .map((c, i) => `<div class="hang">${courseTagHtml(c, i, { showDesc: false })}</div>`).join('');
-    document.getElementById('popular-grid').innerHTML = courses.slice(0, 4)
+    document.getElementById('popular-grid').innerHTML = courses.slice(0, 3)
       .map(c => courseCardHtml(c)).join('');
     document.getElementById('popular').hidden = false;
     const cats = categoriesFrom(courses).slice(0, 6);
@@ -340,7 +340,7 @@
     const inProgress = enrollments.filter(e => !e.completed).sort((a, b) => ts(b) - ts(a));
     const completed = enrollments.filter(e => e.completed);
     const enrolledIds = new Set(enrollments.map(e => e.courseId));
-    const next = courses.filter(c => !enrolledIds.has(c.id)).slice(0, 4);
+    const next = courses.filter(c => !enrolledIds.has(c.id)).slice(0, 3);
     const days = activeStreak(userData?.streak);
 
     let resumeHtml;
