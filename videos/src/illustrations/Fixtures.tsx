@@ -6,12 +6,12 @@ import { P } from './palette';
 
 export const FLOOR = 820;
 
-export const Room: React.FC<{ width: number }> = ({ width }) => (
+export const Room: React.FC<{ width: number; wall?: string; floor?: string }> = ({ width, wall = P.wall, floor = P.floor }) => (
   <g>
-    <rect x={-400} y={-200} width={width + 800} height={FLOOR + 200} fill={P.wall} />
+    <rect x={-400} y={-200} width={width + 800} height={FLOOR + 200} fill={wall} />
     {/* skirting and floor */}
     <rect x={-400} y={FLOOR - 14} width={width + 800} height={14} fill={P.floorLine} />
-    <rect x={-400} y={FLOOR} width={width + 800} height={400} fill={P.floor} />
+    <rect x={-400} y={FLOOR} width={width + 800} height={400} fill={floor} />
     {Array.from({ length: Math.ceil((width + 800) / 160) }, (_, i) => (
       <line key={i} x1={-400 + i * 160} y1={FLOOR} x2={-400 + i * 160 - 60} y2={FLOOR + 400} stroke={P.floorLine} strokeWidth={2} />
     ))}
@@ -166,6 +166,151 @@ export const Bubble: React.FC<{ x: number; y: number; text: string; dark?: boole
       {lines.map((l, i) => (
         <text key={i} x={bx + 28} y={by + 62 + i * 50} fontFamily="Bricolage Grotesque" fontWeight={620} fontSize={38} fill={dark ? P.surface : P.ink}>{l}</text>
       ))}
+    </g>
+  );
+};
+
+// ---------- footwear store
+
+const SHOE_COLORS = [P.ink, '#8C6A4F', P.surface, P.denim[0], '#C9785B', '#B9BBC2', P.garment[0], '#5A5C66'];
+
+// Wall shelves lined with single shoes, plus one price tag.
+export const ShoeWall: React.FC<{ x: number; width?: number }> = ({ x, width = 600 }) => {
+  const rows = 4, top = FLOOR - 600;
+  const per = Math.floor(width / 110);
+  return (
+    <g>
+      <rect x={x - 20} y={top - 30} width={width + 40} height={590} rx={10} fill="#E9E1D3" />
+      {Array.from({ length: rows }, (_, r) => {
+        const y = top + 40 + r * 130;
+        return (
+          <g key={r}>
+            <rect x={x} y={y + 50} width={width} height={10} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+            {Array.from({ length: per }, (_, i) => {
+              const sx = x + 25 + i * 110, c = SHOE_COLORS[(r * 3 + i) % SHOE_COLORS.length];
+              return (
+                <g key={i}>
+                  <path d={`M${sx} ${y + 50} L${sx} ${y + 22} Q${sx + 4} ${y + 10} ${sx + 22} ${y + 14} L${sx + 40} ${y + 26} Q${sx + 72} ${y + 30} ${sx + 76} ${y + 44} L${sx + 76} ${y + 50} Z`} fill={c} stroke="rgba(21,23,28,0.18)" strokeWidth={2} />
+                  <rect x={sx} y={y + 45} width={76} height={6} rx={3} fill="rgba(21,23,28,0.25)" />
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+      <g transform={`translate(${x + width - 60} ${top + 110})`}>
+        <rect x={-40} y={0} width={80} height={56} rx={9} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+        <rect x={-40} y={0} width={80} height={16} rx={7} fill={P.lime} />
+        <rect x={-26} y={28} width={52} height={7} rx={3} fill={P.inkSoft} />
+        <rect x={-26} y={40} width={32} height={7} rx={3} fill={P.mutedSoft} />
+      </g>
+    </g>
+  );
+};
+
+// Try-on bench with a floor mirror.
+export const TrialBench: React.FC<{ x: number }> = ({ x }) => (
+  <g>
+    <rect x={x} y={FLOOR - 120} width={300} height={34} rx={12} fill="#8C6A4F" />
+    <rect x={x + 24} y={FLOOR - 90} width={16} height={84} fill={P.inkSoft} />
+    <rect x={x + 260} y={FLOOR - 90} width={16} height={84} fill={P.inkSoft} />
+    <g transform={`translate(${x + 330} 0)`}>
+      <rect x={0} y={FLOOR - 230} width={90} height={224} rx={12} fill={P.glass} stroke={P.inkSoft} strokeWidth={6} />
+      <line x1={18} y1={FLOOR - 200} x2={50} y2={FLOOR - 140} stroke={P.glassLine} strokeWidth={8} strokeLinecap="round" />
+    </g>
+  </g>
+);
+
+// ---------- supermarket
+
+const PACK = ['#C9785B', '#D9A441', '#8FA89A', P.denim[1], '#E2D6C3', P.surface, '#B9BBC2', '#6E80A0'];
+
+// Gondola shelving filled with boxes, jars and bottles.
+export const Gondola: React.FC<{ x: number; width?: number; seed?: number }> = ({ x, width = 520, seed = 0 }) => {
+  const top = FLOOR - 470, shelves = 4;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={470 - 10} rx={8} fill="#DFE3E1" />
+      <rect x={x} y={top} width={width} height={34} rx={8} fill={P.ink} />
+      <rect x={x + 18} y={top + 12} width={16} height={10} rx={3} fill={P.lime} />
+      {Array.from({ length: shelves }, (_, r) => {
+        const y = top + 120 + r * 100;
+        let cx = x + 16, k = 0;
+        const items: React.ReactNode[] = [];
+        while (cx < x + width - 40) {
+          const t = (r * 7 + k * 3 + seed) % 3, c = PACK[(r * 5 + k + seed) % PACK.length];
+          const w = t === 0 ? 48 : t === 1 ? 34 : 40, h = t === 0 ? 70 : t === 1 ? 78 : 52;
+          items.push(t === 1
+            ? <g key={k}><rect x={cx + 9} y={y - h} width={16} height={14} rx={4} fill={P.inkSoft} /><rect x={cx} y={y - h + 12} width={w} height={h - 12} rx={10} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} /></g>
+            : <rect key={k} x={cx} y={y - h} width={w} height={h} rx={t === 2 ? 14 : 4} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} />);
+          cx += w + 8; k++;
+        }
+        return (
+          <g key={r}>
+            {items}
+            <rect x={x} y={y} width={width} height={12} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+export const Trolley: React.FC<{ x: number }> = ({ x }) => (
+  <g stroke={P.steel} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" fill="none">
+    <path d={`M${x} ${FLOOR - 230} L${x + 30} ${FLOOR - 230} L${x + 60} ${FLOOR - 70} L${x + 240} ${FLOOR - 70} L${x + 270} ${FLOOR - 200} L${x + 40} ${FLOOR - 200}`} />
+    <path d={`M${x + 50} ${FLOOR - 150} L${x + 255} ${FLOOR - 150} M${x + 110} ${FLOOR - 200} L${x + 100} ${FLOOR - 70} M${x + 180} ${FLOOR - 200} L${x + 175} ${FLOOR - 70}`} strokeWidth={5} />
+    <circle cx={x + 80} cy={FLOOR - 26} r={18} fill={P.inkSoft} stroke="none" />
+    <circle cx={x + 225} cy={FLOOR - 26} r={18} fill={P.inkSoft} stroke="none" />
+  </g>
+);
+
+// ---------- electronics store
+
+export const TvWall: React.FC<{ x: number; width?: number }> = ({ x, width = 620 }) => {
+  const top = FLOOR - 640;
+  const tv = (tx: number, ty: number, w: number, h: number, i: number) => (
+    <g key={i}>
+      <rect x={tx} y={ty} width={w} height={h} rx={10} fill={P.ink} />
+      <rect x={tx + 10} y={ty + 10} width={w - 20} height={h - 20} rx={4} fill={['#2F3A4A', '#3A4862', '#2B3340'][i % 3]} />
+      <path d={`M${tx + 30} ${ty + h - 30} L${tx + w * 0.4} ${ty + h * 0.45} L${tx + w * 0.6} ${ty + h * 0.62} L${tx + w - 30} ${ty + 30}`} stroke={i === 0 ? P.lime : '#6E80A0'} strokeWidth={6} fill="none" strokeLinecap="round" />
+    </g>
+  );
+  return (
+    <g>
+      <rect x={x - 20} y={top - 20} width={width + 40} height={420} rx={14} fill="#E4E7EC" />
+      {tv(x, top, width * 0.58, 230, 0)}
+      {tv(x + width * 0.62, top, width * 0.38, 110, 1)}
+      {tv(x + width * 0.62, top + 120, width * 0.38, 110, 2)}
+      {tv(x + 20, top + 250, width * 0.45, 130, 1)}
+      {tv(x + width * 0.52, top + 250, width * 0.45, 130, 2)}
+    </g>
+  );
+};
+
+// Demo table with phones and a laptop on stands.
+export const DemoTable: React.FC<{ x: number; width?: number }> = ({ x, width = 400 }) => {
+  const top = FLOOR - 240;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={240 - 6} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x} y={top} width={width} height={18} rx={8} fill="#E4E7EC" />
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(${x + 40 + i * 70} ${top - 80})`}>
+          <rect x={0} y={0} width={44} height={80} rx={8} fill={P.ink} />
+          <rect x={4} y={6} width={36} height={64} rx={4} fill={['#3A4862', '#4B5D7C', '#2F3A4A'][i]} />
+        </g>
+      ))}
+      <g transform={`translate(${x + width - 150} ${top - 70})`}>
+        <rect x={0} y={0} width={120} height={70} rx={6} fill={P.ink} />
+        <rect x={6} y={6} width={108} height={58} rx={3} fill="#3A4862" />
+        <rect x={-14} y={68} width={148} height={10} rx={4} fill={P.steel} />
+      </g>
+      <g transform={`translate(${x + 70} ${top + 60})`}>
+        <rect x={-40} y={0} width={80} height={56} rx={9} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+        <rect x={-40} y={0} width={80} height={16} rx={7} fill={P.lime} />
+        <rect x={-26} y={28} width={52} height={7} rx={3} fill={P.inkSoft} />
+      </g>
     </g>
   );
 };

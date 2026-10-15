@@ -49,7 +49,12 @@ Every scene should carry a visual. Use the illustration engine
 with price tag) and `mall` (storefronts, `measure` marker). Actors:
 `associate` (ink uniform, lime lanyard, name badge) and `customer`, with `x`,
 `look`, `mouth`, `arms`, plus `folding`, `bubble` and `camera` beats keyed to
-script line ids. When a lesson needs a new place (POS counter, trial room,
+script line ids. **Vary people and places (owner rule): never reuse the same characters or the
+same setting in consecutive lessons.** Pick a cast per visual
+(`"cast": {"associate": "aman", "customer": "rahul"}`, names in
+`videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
+`supermarket`, `electronics`, `mall`), and optionally `wall` for a tint. Use the
+associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
 not stock clip-art.
 

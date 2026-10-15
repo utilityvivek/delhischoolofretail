@@ -21,7 +21,12 @@ export type PersonStyle = {
   skin: string;
   top: string;
   bottom: string;
-  hair: 'bun' | 'long' | 'short';
+  hair: 'bun' | 'long' | 'short' | 'ponytail' | 'curly' | 'side';
+  hairColor?: string;
+  beard?: boolean;
+  glasses?: boolean;
+  kurta?: boolean; // long top that falls below the hips
+  collar?: boolean; // shirt collar
 };
 
 const Limb: React.FC<{ x: number; y: number; angle: number; len: number; w: number; color: string; elbow?: number; hand?: string }> = ({
@@ -74,6 +79,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     );
 
   const isAssoc = style.role === 'associate';
+  const hc = style.hairColor ?? P.hair;
 
   return (
     <g transform={`translate(${x} ${y - bob}) scale(${flip ? -scale : scale} ${scale})`}>
@@ -98,9 +104,14 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       ) : null}
       {/* torso */}
       <path
-        d={`M-62 ${shoulderY} Q0 ${shoulderY - 16} 62 ${shoulderY} L58 ${hipY + 10} Q0 ${hipY + 22} -58 ${hipY + 10} Z`}
+        d={style.kurta
+          ? `M-62 ${shoulderY} Q0 ${shoulderY - 16} 62 ${shoulderY} L72 ${hipY + 80} Q0 ${hipY + 92} -72 ${hipY + 80} Z`
+          : `M-62 ${shoulderY} Q0 ${shoulderY - 16} 62 ${shoulderY} L58 ${hipY + 10} Q0 ${hipY + 22} -58 ${hipY + 10} Z`}
         fill={style.top}
       />
+      {style.collar ? (
+        <path d={`M-30 ${shoulderY - 8} L0 ${shoulderY + 34} L30 ${shoulderY - 8} M0 ${shoulderY + 34} L0 ${hipY + 10}`} stroke={P.surface} strokeOpacity={0.8} strokeWidth={5} strokeLinejoin="round" fill="none" />
+      ) : null}
       {isAssoc ? (
         <g>
           {/* lanyard and name badge: the lime accent */}
@@ -119,23 +130,38 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       <rect x={-13} y={shoulderY - 34} width={26} height={30} rx={8} fill={style.skin} />
       <g transform={`translate(0 ${headY}) rotate(${headTilt})`}>
         {/* hair behind */}
-        {style.hair === 'long' ? <path d="M-54 -6 Q-58 70 -40 86 L40 86 Q58 70 54 -6 Z" fill={P.hair} /> : null}
+        {style.hair === 'long' ? <path d="M-54 -6 Q-58 70 -40 86 L40 86 Q58 70 54 -6 Z" fill={hc} /> : null}
+        {style.hair === 'ponytail' ? <ellipse cx={52} cy={20} rx={16} ry={44} transform="rotate(-18 52 20)" fill={hc} /> : null}
         <circle cx={0} cy={0} r={50} fill={style.skin} />
         {/* hair on top */}
         {style.hair === 'short' ? (
-          <path d="M-50 -6 Q-48 -56 0 -56 Q48 -56 50 -6 Q34 -30 0 -30 Q-30 -30 -50 -6 Z" fill={P.hair} />
+          <path d="M-50 -6 Q-48 -56 0 -56 Q48 -56 50 -6 Q34 -30 0 -30 Q-30 -30 -50 -6 Z" fill={hc} />
+        ) : style.hair === 'side' ? (
+          <path d="M-50 -2 Q-52 -58 2 -58 Q50 -56 51 -8 Q40 -34 -6 -36 Q-30 -30 -50 -2 Z M-6 -36 Q-20 -44 -22 -56" fill={hc} />
+        ) : style.hair === 'curly' ? (
+          <g fill={hc}>
+            {[[-44, -16], [-36, -40], [-14, -54], [12, -56], [34, -44], [46, -20], [-50, 8], [50, 6]].map(([cx, cy], i) => (
+              <circle key={i} cx={cx} cy={cy} r={20} />
+            ))}
+          </g>
         ) : (
-          <path d="M-52 2 Q-52 -58 0 -58 Q52 -58 52 2 Q40 -26 6 -34 Q-24 -24 -52 2 Z" fill={P.hair} />
+          <path d="M-52 2 Q-52 -58 0 -58 Q52 -58 52 2 Q40 -26 6 -34 Q-24 -24 -52 2 Z" fill={hc} />
         )}
-        {style.hair === 'bun' ? <circle cx={0} cy={-66} r={22} fill={P.hair} /> : null}
+        {style.hair === 'bun' ? <circle cx={0} cy={-66} r={22} fill={hc} /> : null}
+        {style.beard ? <path d="M-44 4 Q-44 52 0 54 Q44 52 44 4 Q34 30 0 32 Q-34 30 -44 4 Z" fill={hc} /> : null}
         {/* eyes */}
         <ellipse cx={-17 + eyeDX} cy={-4 + eyeDY} rx={5.5} ry={look === 'down' ? 3 : 6.5} fill={P.ink} />
         <ellipse cx={17 + eyeDX} cy={-4 + eyeDY} rx={5.5} ry={look === 'down' ? 3 : 6.5} fill={P.ink} />
+        {style.glasses ? (
+          <g stroke={P.ink} strokeWidth={4} fill="none">
+            <circle cx={-17} cy={-4} r={14} />
+            <circle cx={17} cy={-4} r={14} />
+            <path d="M-3 -6 L3 -6" />
+          </g>
+        ) : null}
         <g transform={`translate(${eyeDX * 0.6} ${eyeDY * 0.6})`}>{mouthEl}</g>
       </g>
     </g>
   );
 };
 
-export const ASSOCIATE: PersonStyle = { role: 'associate', skin: P.skin[0], top: P.ink, bottom: P.inkSoft, hair: 'bun' };
-export const CUSTOMER: PersonStyle = { role: 'customer', skin: P.skin[2], top: P.customerTop, bottom: P.customerBottom, hair: 'long' };

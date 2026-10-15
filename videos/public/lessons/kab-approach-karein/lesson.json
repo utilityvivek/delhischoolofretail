@@ -202,7 +202,12 @@
               "look": "right"
             }
           }
-        ]
+        ],
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {
@@ -238,7 +243,12 @@
             }
           }
         ],
-        "zoom": 1
+        "zoom": 1,
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {
@@ -260,7 +270,12 @@
               "look": "right"
             }
           }
-        ]
+        ],
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {
@@ -297,7 +312,12 @@
               "look": "right"
             }
           }
-        ]
+        ],
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {
@@ -347,7 +367,12 @@
               "mouth": "smile"
             }
           }
-        ]
+        ],
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {
@@ -391,7 +416,12 @@
               "look": "left"
             }
           }
-        ]
+        ],
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {
@@ -434,7 +464,12 @@
               "arms": "bag"
             }
           }
-        ]
+        ],
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {
@@ -481,7 +516,12 @@
               "x": 740
             }
           }
-        ]
+        ],
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali"
+        },
+        "wall": "#F4F2EE"
       }
     },
     {

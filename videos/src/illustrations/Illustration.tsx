@@ -3,8 +3,9 @@ import { Easing, interpolate, spring } from 'remotion';
 import { C, FONT, SPRING } from '../brand';
 import { useScene } from '../context';
 import { P } from './palette';
-import { ASSOCIATE, CUSTOMER, Person, type Arms, type Look, type Mouth } from './Person';
-import { Bubble, Entrance, FLOOR, FoldTable, Rack, Room, Storefront } from './Fixtures';
+import { Person, type Arms, type Look, type Mouth } from './Person';
+import { CAST, DEFAULT_CAST } from './cast';
+import { Bubble, DemoTable, Entrance, FLOOR, FoldTable, Gondola, Rack, Room, ShoeWall, Storefront, TrialBench, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -20,15 +21,26 @@ export type Beat = {
   bubble?: { who: 'associate' | 'customer'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics';
 export type Visual = {
-  set: 'store' | 'mall';
+  set: SetName;
+  cast?: { associate?: string; customer?: string }; // names from cast.ts
+  wall?: string; // override the set's wall tint
   beats: Beat[];
   label?: string; // small pill in the corner, e.g. "Pehli baar"
   measure?: { x1: number; x2: number; text: string; at?: string };
   zoom?: number;
 };
 
-const WORLD = { store: 1600, mall: 2400 } as const;
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600 };
+// each set has its own wall/floor tint so lessons don't all look alike
+const THEME: Record<SetName, { wall: string; floor: string }> = {
+  store: { wall: P.wall, floor: P.floor },
+  mall: { wall: P.wall, floor: P.floor },
+  footwear: { wall: '#F7F2EA', floor: '#E8E1D5' },
+  supermarket: { wall: '#F1F5F3', floor: '#E3E8E5' },
+  electronics: { wall: '#F2F3F6', floor: '#E2E4E9' },
+};
 const SPEED = 330; // world units per second when walking
 
 type Resolved = { x: number; look: Look; mouth: Mouth; arms: Arms; visible: boolean; walk?: number };
@@ -65,8 +77,12 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
     .map((b) => ({ f: at(b.at, 0) + Math.round((b.delay ?? 0) * fps), b }))
     .sort((p, q) => p.f - q.f);
 
-  const isStore = visual.set === 'store';
-  const assocInit: Resolved = { x: isStore ? 740 : 400, look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
+  const isStore = visual.set !== 'mall';
+  const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
+  const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
+  const theme = THEME[visual.set];
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640 };
+  const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
   const cust = resolveActor('customer', beats, frame, fps, custInit);
@@ -98,11 +114,11 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const label = spring({ frame: frame - delay - 6, fps, config: SPRING.snappy });
 
   const assocEl = assoc.visible ? (
-    <Person style={ASSOCIATE} x={assoc.x} y={FLOOR}
+    <Person style={assocStyle} x={assoc.x} y={FLOOR}
       pose={{ look: folding ? 'down' : assoc.look, mouth: talk('associate') ?? assoc.mouth, arms: folding ? 'fold' : assoc.arms, walk: assoc.walk, talkPhase: frame * 0.9 }} />
   ) : null;
   const custEl = cust.visible ? (
-    <Person style={CUSTOMER} x={cust.x} y={FLOOR}
+    <Person style={custStyle} x={cust.x} y={FLOOR}
       pose={{ look: cust.look, mouth: talk('customer') ?? cust.mouth, arms: cust.arms, walk: cust.walk, talkPhase: frame * 0.9 }} />
   ) : null;
 
@@ -136,13 +152,37 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
       }}
     >
       <svg width={width} height={height} viewBox={`${cx - vw / 2} ${vy} ${vw} ${vh}`} style={{ display: 'block' }}>
-        <Room width={worldW} />
-        {isStore ? (
+        <Room width={worldW} wall={visual.wall ?? theme.wall} floor={theme.floor} />
+        {visual.set === 'store' ? (
           <>
             <Entrance x={60} />
             <Rack x={1100} />
             {assocEl}
             <FoldTable x={560} folding={folding ? frame * 0.16 : 0} />
+            {custEl}
+          </>
+        ) : visual.set === 'footwear' ? (
+          <>
+            <Entrance x={60} />
+            <ShoeWall x={880} width={640} />
+            <TrialBench x={420} />
+            {assocEl}
+            {custEl}
+          </>
+        ) : visual.set === 'supermarket' ? (
+          <>
+            <Gondola x={60} width={520} />
+            <Gondola x={1120} width={520} seed={3} />
+            <Trolley x={700} />
+            {assocEl}
+            {custEl}
+          </>
+        ) : visual.set === 'electronics' ? (
+          <>
+            <Entrance x={60} />
+            <TvWall x={900} width={620} />
+            {assocEl}
+            <DemoTable x={420} />
             {custEl}
           </>
         ) : (
