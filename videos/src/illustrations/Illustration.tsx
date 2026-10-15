@@ -30,6 +30,7 @@ export type Visual = {
   label?: string; // small pill in the corner, e.g. "Pehli baar"
   measure?: { x1: number; x2: number; text: string; at?: string };
   zoom?: number;
+  focusY?: number; // world y to centre vertically (default frames the whole set)
 };
 
 const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600 };
@@ -106,7 +107,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const follow = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : worldW / 2;
   const target = camera ?? follow;
   const cx = vw >= worldW ? worldW / 2 : Math.max(vw / 2 - 60, Math.min(worldW - vw / 2 + 60, target));
-  const vy = FLOOR + 150 - vh;
+  const vy = visual.focusY !== undefined ? visual.focusY - vh / 2 : FLOOR + 150 - vh;
 
   const talk = (who: 'associate' | 'customer'): Mouth | undefined => (bubble && bubble.who === who && frame - bubbleF < fps * 2.2 ? 'talk' : undefined);
   const bubbleP = spring({ frame: frame - bubbleF, fps, config: SPRING.pop });

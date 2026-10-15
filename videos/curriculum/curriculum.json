@@ -92,30 +92,39 @@
           "customer": "sara"
         },
         "wall": "#F7F5EF",
+        "zoom": 1.75,
+        "focusY": 535,
         "beats": [
           {
             "associate": {
-              "x": 960,
+              "x": 880,
               "look": "right",
               "mouth": "smile",
               "arms": "wave"
             },
             "customer": {
-              "x": 1220,
+              "x": 1090,
               "look": "left",
               "mouth": "smile"
             },
-            "camera": 820
-          },
-          {
-            "delay": 6.5,
-            "bubble": {
-              "who": "associate",
-              "text": "Welcome!"
-            }
+            "camera": 1110
           }
         ]
-      }
+      },
+      "heroChips": [
+        {
+          "icon": "smile",
+          "text": "Pehle 10 second"
+        },
+        {
+          "icon": "eye",
+          "text": "Signal padho"
+        },
+        {
+          "icon": "chat",
+          "text": "Sahi sawal"
+        }
+      ]
     },
     {
       "id": "bechna-bina-pressure",

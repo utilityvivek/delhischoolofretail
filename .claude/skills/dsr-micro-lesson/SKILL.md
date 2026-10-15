@@ -79,6 +79,16 @@ the course `category` as the lesson `course` (header tag), and set the topic's
 `status` to `done` when its videos ship. Topics with `review: true` touch safety,
 law, money or policy: keep claims general and list them for the owner to check.
 
+## Course hero images
+
+Each course in `curriculum.json` has a `hero` visual (set, cast, close-up via
+`zoom` + `focusY`) and `heroChips` (three lesson names with icons).
+`npm run hero -- <course-id>` writes `course-images/<id>.jpg` (1600×600): ink
+base, dot grid, lime ring, the store scene in a rounded window, the category as a
+hanging price tag, lesson chips. The left ~45% stays empty for the site's title;
+keep everything between x≈700 and x≈1320 so the 16:9 card crop works. Use a cast
+and set not used in that course's lessons.
+
 ## Steps
 
 1. Topic: take the owner's; if none was given, propose 3 (organised retail) and let them pick.

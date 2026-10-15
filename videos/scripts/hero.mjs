@@ -22,7 +22,7 @@ if (!course?.hero) {
 const outDir = join(ROOT, '..', 'course-images');
 mkdirSync(outDir, { recursive: true });
 const png = join(ROOT, 'out', `${id}-hero.png`);
-execFileSync('npx', ['remotion', 'still', 'CourseHero', png, '--frame=260', `--props=${JSON.stringify({ visual: course.hero })}`, '--log=error'], { stdio: 'inherit', cwd: ROOT });
+execFileSync('npx', ['remotion', 'still', 'CourseHero', png, '--frame=260', `--props=${JSON.stringify({ visual: course.hero, category: course.category, chips: course.heroChips ?? [] })}`, '--log=error'], { stdio: 'inherit', cwd: ROOT });
 const jpg = join(outDir, `${id}.jpg`);
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-q:v', '3', jpg]);
 
