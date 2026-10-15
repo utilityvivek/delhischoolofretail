@@ -4,7 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Course — Delhi School of Retail</title>
-<link rel="stylesheet" href="assets/style.css?v=20261014-c" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -887,7 +889,7 @@ body:has(.action-bar) .tabbar { display: none; }
 <div class="page">
   <nav class="nav">
     <a href="index.html" class="brand">
-      <span class="brand-mark">D</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span>Delhi School of Retail</span>
     </a>
     <ul class="nav-links">
@@ -1675,6 +1677,15 @@ async function mintCertId(recipientName, issuedAtMs) {
   return null;
 }
 
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
 async function drawAndDownloadCertificate({ certId, recipientName, courseTitle, instructorName, issuedAt }) {
   // Load QR library on demand. Cached after first load.
   await ensureQrLibrary();
@@ -1703,17 +1714,17 @@ async function drawAndDownloadCertificate({ certId, recipientName, courseTitle, 
   ctx.textBaseline = 'alphabetic';
 
   // ---- Top-left brand lockup
-  ctx.fillStyle = INK;
-  roundRect(ctx, PAD, 66, 44, 44, 12);
-  ctx.fill();
-  ctx.fillStyle = LIME;
-  ctx.font = `800 22px ${FONT}`;
-  ctx.textAlign = 'center';
-  ctx.fillText('D', PAD + 22, 96);
-  ctx.textAlign = 'left';
+  const logo = await loadImage('/assets/logo.svg').catch(() => null);
+  if (logo) {
+    ctx.drawImage(logo, PAD, 60, 56, 56);
+  } else {
+    ctx.fillStyle = INK;
+    roundRect(ctx, PAD, 60, 56, 56, 12);
+    ctx.fill();
+  }
   ctx.fillStyle = INK;
   ctx.font = `700 26px ${FONT}`;
-  ctx.fillText('Delhi School of Retail', PAD + 58, 97);
+  ctx.fillText('Delhi School of Retail', PAD + 72, 97);
 
   // ---- Top-right "Certified" badge
   ctx.font = `650 22px ${FONT}`;
