@@ -64,8 +64,9 @@
           "slug": "customer-ki-bhasha-mein-baat-karo",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Customer ki bhasha mein baat karo"
+          "status": "done",
+          "titleHi": "Customer ki bhasha mein baat karo",
+          "lessonSlug": "customer-ki-bhasha"
         },
         {
           "n": 7,

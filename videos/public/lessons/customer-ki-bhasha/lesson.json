@@ -1,0 +1,363 @@
+{
+  "title": "Speak the Customer's Language",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Customer ki bhasha mein baat karo",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Aapne product ke baare mein sab kuch bataya… par customer ko kuch samajh nahi aaya.",
+      "say": "आपने प्रोडक्ट के बारे में सब कुछ बताया… पर कस्टमर को कुछ समझ नहीं आया।",
+      "tag": "curious",
+      "start": 0,
+      "end": 4.687
+    },
+    {
+      "id": "l2",
+      "text": "Kyunki aapne apni bhasha boli, customer ki nahi.",
+      "say": "क्योंकि आपने अपनी भाषा बोली, कस्टमर की नहीं।",
+      "tag": "serious",
+      "start": 5.347,
+      "end": 8.421
+    },
+    {
+      "id": "l3",
+      "text": "Customer ki bhasha mein baat karne ke teen tarike.",
+      "say": "कस्टमर की भाषा में बात करने के तीन तरीके।",
+      "tag": "upbeat",
+      "pauseBefore": "long",
+      "start": 9.37,
+      "end": 11.871
+    },
+    {
+      "id": "l4",
+      "text": "Ek: technical shabd chhodo. Seedhe, aasaan shabd bolo.",
+      "say": "एक: टेक्निकल शब्द छोड़ो। सीधे, आसान शब्द बोलो।",
+      "tag": "friendly",
+      "start": 12.438,
+      "end": 16.445
+    },
+    {
+      "id": "l5",
+      "text": "Do: feature nahi, fayda batao. Customer ke liye isme kya hai?",
+      "say": "दो: फ़ीचर नहीं, फ़ायदा बताओ। कस्टमर के लिए इसमें क्या है?",
+      "tag": "friendly",
+      "start": 16.955,
+      "end": 21.322
+    },
+    {
+      "id": "l6",
+      "text": "Teen: customer jis bhasha mein baat kare, aap bhi usi mein jawab do.",
+      "say": "तीन: कस्टमर जिस भाषा में बात करे, आप भी उसी में जवाब दो।",
+      "tag": "friendly",
+      "start": 21.834,
+      "end": 25.929
+    },
+    {
+      "id": "l7",
+      "text": "Ek example dekhte hain.",
+      "say": "एक एग्ज़ाम्पल देखते हैं।",
+      "tag": "curious",
+      "pauseBefore": "long",
+      "start": 26.582,
+      "end": 27.767
+    },
+    {
+      "id": "l8",
+      "text": "Rahul ek shirt dekh rahe hain. Ritu kehti hai:",
+      "say": "राहुल एक शर्ट देख रहे हैं। रितु कहती है:",
+      "tag": "storytelling",
+      "start": 28.391,
+      "end": 31.102
+    },
+    {
+      "id": "l9",
+      "text": "'Sir, yeh two-ply, 120 count cotton hai.'",
+      "say": "सर, यह टू-प्लाई, वन-ट्वेंटी काउंट कॉटन है।",
+      "tag": "fast",
+      "start": 31.523,
+      "end": 34.036
+    },
+    {
+      "id": "l10",
+      "text": "Rahul bas sir hila dete hain. Kuch samajh nahi aaya.",
+      "say": "राहुल बस सिर हिला देते हैं। कुछ समझ नहीं आया।",
+      "tag": "calm",
+      "start": 34.543,
+      "end": 37.666
+    },
+    {
+      "id": "l11",
+      "text": "Ab wahi shirt, aasaan bhasha mein:",
+      "say": "अब वही शर्ट, आसान भाषा में:",
+      "tag": "excited",
+      "pauseBefore": "long",
+      "start": 38.363,
+      "end": 40.304
+    },
+    {
+      "id": "l12",
+      "text": "'Sir, kapda mulayam aur halka hai. Poore din aaram se pehen sakte hain.'",
+      "say": "सर, कपड़ा मुलायम और हल्का है। पूरे दिन आराम से पहन सकते हैं।",
+      "tag": "warmly",
+      "start": 40.766,
+      "end": 46.018
+    },
+    {
+      "id": "l13",
+      "text": "'Achha! Office ke liye ekdum sahi.'",
+      "say": "अच्छा! ऑफ़िस के लिए एकदम सही।",
+      "tag": "happy",
+      "start": 46.381,
+      "end": 49.142
+    },
+    {
+      "id": "l14",
+      "text": "Yaad rakho: aasaan shabd, saaf fayda.",
+      "say": "याद रखो: आसान शब्द… साफ़ फ़ायदा।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 49.642,
+      "end": 52.024
+    },
+    {
+      "id": "l15",
+      "text": "Customer samjhega, tabhi bharosa karega.",
+      "say": "कस्टमर समझेगा, तभी भरोसा करेगा।",
+      "tag": "happy",
+      "start": 52.395,
+      "end": 54.831
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Socho zara",
+      "text": "Customer ki bhasha bolo.",
+      "highlight": "Customer ki bhasha",
+      "visual": {
+        "set": "store",
+        "wall": "#EEF1EC",
+        "zoom": 1,
+        "cast": {
+          "associate": "ritu",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 960,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 0.1,
+            "bubble": {
+              "who": "associate",
+              "text": "Two-ply, 120 count…"
+            }
+          },
+          {
+            "at": "l2",
+            "bubble": null,
+            "associate": {
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "look": "down",
+              "arms": "fold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "points",
+      "from": "l3",
+      "title": "Teen tarike",
+      "items": [
+        {
+          "icon": "chat",
+          "text": "Aasaan shabd bolo",
+          "at": "l4"
+        },
+        {
+          "icon": "heart",
+          "text": "Feature nahi, fayda batao",
+          "at": "l5"
+        },
+        {
+          "icon": "user",
+          "text": "Customer ki bhasha mein jawab",
+          "at": "l6"
+        }
+      ],
+      "visual": {
+        "set": "store",
+        "wall": "#EEF1EC",
+        "cast": {
+          "associate": "ritu",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 960,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l7",
+      "visual": {
+        "set": "store",
+        "wall": "#EEF1EC",
+        "zoom": 1,
+        "label": "Pehli baar",
+        "cast": {
+          "associate": "ritu",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 960,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l9",
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, yeh two-ply, 120 count cotton hai."
+            },
+            "associate": {
+              "arms": "open",
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l10",
+            "bubble": null,
+            "associate": {
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "look": "down",
+              "arms": "fold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "from": "l11",
+      "visual": {
+        "set": "store",
+        "wall": "#EEF1EC",
+        "zoom": 1,
+        "label": "Doosri baar",
+        "cast": {
+          "associate": "ritu",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 960,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l12",
+            "bubble": {
+              "who": "associate",
+              "text": "Kapda mulayam aur halka hai. Poore din aaram se pehen sakte hain."
+            },
+            "associate": {
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l13",
+            "bubble": {
+              "who": "customer",
+              "text": "Achha! Office ke liye ekdum sahi."
+            },
+            "customer": {
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "associate": {
+              "arms": "down"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l14",
+      "head": "Yaad rakho",
+      "text": "Aasaan shabd, saaf fayda.",
+      "highlight": "saaf fayda"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}
