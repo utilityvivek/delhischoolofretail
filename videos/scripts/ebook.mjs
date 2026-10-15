@@ -2,7 +2,7 @@
 // public/lessons/<slug>/ebook.json, in one of three designs, plus a PNG of
 // every page.
 //
-//   npm run ebook -- <slug> [editorial|tag|workbook]
+//   npm run ebook -- <slug> [editorial|tag|workbook]   (editorial = owner's choice, default)
 //   → out/<slug>-ebook-<style>.pdf, out/<slug>-ebook-<style>-p<n>.png
 //
 // Uses the same headless Chrome as the renders (REMOTION_BROWSER_EXECUTABLE).

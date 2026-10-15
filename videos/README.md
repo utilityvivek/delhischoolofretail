@@ -148,7 +148,14 @@ and tag headers. Keep on-screen text short; the captions carry the full words.
 - Progress bar, header with course and lesson
 - SFX on transitions and arrivals; the music bed fades in, ducks under the voice, and fades out
 
-## Shareable PDFs
+## Mini ebooks (shareable PDFs)
+
+Each topic gets a 5-page A4 mini ebook in the **Editorial** design (the owner's choice):
+write `public/lessons/<slug>/ebook.json` (model: `out-of-stock`) and run
+`npm run ebook -- <slug>` → `out/<slug>-ebook-editorial.pdf` plus a PNG per page.
+The older one-page card below is kept for reference only.
+
+### One-page card (retired)
 
 Topics marked with a PDF in `curriculum/` get a one-page download (A4, phone-readable):
 

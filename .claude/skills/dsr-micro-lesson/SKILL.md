@@ -103,7 +103,12 @@ Check `out/<id>-hero-preview.png` before sending.
 2. Write `lesson.json` (lines and scenes with visuals), then `npm run estimate -- <slug>`.
 3. `npm run storyboard -- <slug>`; check the frames yourself and fix layout issues.
 4. Voice (above), retime, then `npm run render -- <slug>` (loudness-normalised to -16 LUFS).
-5. If the topic has a PDF in the plan: write `pdf.json` and run `npm run pdf -- <slug>`; check the preview PNG fits one page.
+5. Mini ebook (owner rule: 3–5 pages, like an ebook, design **A Editorial**): write
+   `ebook.json` (use `out-of-stock` as the model: cover + learn list, intro story,
+   why, simple terms, 3 steps with lines to say and a tip, bad/good example, 8 ready
+   lines, don'ts and cautions, role-play, checklist, rule) in the same newcomer-friendly
+   Hinglish, then `npm run ebook -- <slug>` (editorial is the default). Check every page
+   PNG: nothing may run into the footer. The old one-page `npm run pdf` is retired.
 6. Spot-check frames against captions, send both MP4s (and the PDF), and commit on the working branch (never `main`, no PR unless asked).
 
 Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell`.
