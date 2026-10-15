@@ -14,7 +14,7 @@ export const TagScene: React.FC<{ scene: Extract<Scene, { type: 'tag' }> }> = ({
   const s = L.isReel ? 1.2 : 1.15;
   return (
     <div style={{ transform: `scale(${interpolate(p, [0, 1], [0.82, 1])}) rotate(${interpolate(p, [0, 1], [-5, 0])}deg)`, opacity: Math.min(1, p * 2) }}>
-      <PriceTag head={scene.head} width={L.isReel ? 820 : 900} scale={s} headProgress={head}>
+      <PriceTag head={scene.head} width={L.isReel ? 820 : 1040} scale={s} headProgress={head}>
         <div style={{ padding: `${30 * s}px ${36 * s}px`, fontFamily: FONT }}>
           <div style={{ fontSize: 60 * s, fontWeight: 720, letterSpacing: '-0.035em', lineHeight: 1.08 }}>{scene.title}</div>
           <TagFoot scale={s}>

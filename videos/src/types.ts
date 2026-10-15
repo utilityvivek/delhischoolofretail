@@ -23,7 +23,7 @@ export type Scene = SceneBase &
     | {
         type: 'chat';
         setting: string;
-        messages: { who: 'customer' | 'staff'; text: string; at?: string }[];
+        messages: { who: 'customer' | 'staff'; text: string; at?: string; name?: string }[];
       }
     | {
         type: 'compare';

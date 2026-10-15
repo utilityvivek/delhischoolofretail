@@ -10,7 +10,8 @@
     "storyboard": "node scripts/storyboard.mjs",
     "render": "node scripts/render.mjs",
     "typecheck": "tsc --noEmit",
-    "voice": "node scripts/voice-sarvam.mjs"
+    "voice": "node scripts/voice-sarvam.mjs",
+    "estimate": "node scripts/estimate-timing.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",

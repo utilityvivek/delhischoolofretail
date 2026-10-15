@@ -11,10 +11,10 @@ export const chatDelay = (i: number) => 10 + i * 22;
 export const Chat: React.FC<{ scene: Extract<Scene, { type: 'chat' }> }> = ({ scene }) => {
   const { frame, fps, at } = useScene();
   const L = useLayout();
-  const size = L.isReel ? 48 : 46;
+  const size = L.isReel ? 48 : 54;
   const label = spring({ frame, fps, config: SPRING.snappy });
   return (
-    <div style={{ width: '100%', maxWidth: L.isReel ? 940 : 1240, display: 'flex', flexDirection: 'column', gap: L.isReel ? 34 : 26, fontFamily: FONT }}>
+    <div style={{ width: '100%', maxWidth: L.isReel ? 940 : 1400, display: 'flex', flexDirection: 'column', gap: L.isReel ? 34 : 26, fontFamily: FONT }}>
       <div
         style={{
           alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 14, fontSize: L.isReel ? 34 : 32,
@@ -47,7 +47,7 @@ export const Chat: React.FC<{ scene: Extract<Scene, { type: 'chat' }> }> = ({ sc
               <Icon name="user" size={size} progress={1} />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: staff ? 'flex-end' : 'flex-start', gap: 6, maxWidth: '78%' }}>
-              <div style={{ fontSize: size * 0.55, color: C.muted, fontWeight: 600, padding: '0 8px' }}>{staff ? 'Aap' : 'Customer'}</div>
+              <div style={{ fontSize: size * 0.55, color: C.muted, fontWeight: 600, padding: '0 8px' }}>{m.name ?? (staff ? 'Aap' : 'Customer')}</div>
               <div
                 style={{
                   fontSize: size, fontWeight: 620, letterSpacing: '-0.02em', lineHeight: 1.18,

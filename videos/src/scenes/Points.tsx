@@ -14,9 +14,9 @@ export const Points: React.FC<{ scene: Extract<Scene, { type: 'points' }> }> = (
   const L = useLayout();
   const starts = scene.items.map((it, i) => at(it.at, pointDelay(i)));
   const activeIdx = starts.reduce((acc, s, i) => (frame >= s ? i : acc), -1);
-  const size = L.isReel ? 56 : 58;
+  const size = L.isReel ? 56 : 68;
   return (
-    <div style={{ width: '100%', maxWidth: L.isReel ? 940 : 1300, display: 'flex', flexDirection: 'column', gap: L.isReel ? 34 : 30, fontFamily: FONT }}>
+    <div style={{ width: '100%', maxWidth: L.isReel ? 940 : 1400, display: 'flex', flexDirection: 'column', gap: L.isReel ? 34 : 30, fontFamily: FONT }}>
       {scene.title ? (
         <div style={{ fontSize: L.isReel ? 76 : 80, fontWeight: 740, letterSpacing: '-0.035em', lineHeight: 1.05, marginBottom: 10 }}>{scene.title}</div>
       ) : null}

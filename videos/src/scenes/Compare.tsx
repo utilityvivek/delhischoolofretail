@@ -16,7 +16,7 @@ export const Compare: React.FC<{ scene: Extract<Scene, { type: 'compare' }> }> =
   const pb = spring({ frame: frame - 2, fps, config: SPRING.snappy });
   const pg = spring({ frame: frame - goodAt, fps, config: SPRING.pop });
   const strike = interpolate(frame - goodAt, [4, 16], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const size = L.isReel ? 52 : 50;
+  const size = L.isReel ? 52 : 60;
 
   const card = (kind: 'bad' | 'good', p: number) => {
     const good = kind === 'good';
