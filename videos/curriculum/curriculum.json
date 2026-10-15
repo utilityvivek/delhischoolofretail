@@ -92,10 +92,11 @@
           "n": 9,
           "title": "The Last Impression: Thank You and Goodbye",
           "slug": "last-impression-thank-you-aur-goodbye",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Last impression: thank you aur goodbye"
+          "titleHi": "Last impression: thank you aur goodbye",
+          "lessonSlug": "last-impression"
         }
       ],
       "description": "Welcome every customer well, know when to approach and when to give space, ask the right questions, and help without pressure. Short, practical video lessons for store floor staff.",

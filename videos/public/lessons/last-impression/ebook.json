@@ -1,0 +1,144 @@
+{
+  "title": "The Last Impression: Thank You and Goodbye",
+  "subtitle": "Bill ke baad ke 10 second: customer ko kaise vida karein, taaki unka dobara aane ka mann kare.",
+  "learn": [
+    "Goodbye ko service ka hissa kyun maanein",
+    "Achhe goodbye ke teen aasaan kadam",
+    "Jo customer kuch nahi khareedte, unse kaise vida lein"
+  ],
+  "readTime": "5 minute",
+  "intro": {
+    "heading": "Aakhri pal, sabse badi yaad",
+    "story": "Customer ne kurta liya. Bill bana, bag diya. Associate ne agle customer ki taraf dekhna shuru kar diya. Customer chupchaap chala gaya. Na thank you, na 'phir aaiyega'.",
+    "paras": [
+      "Pehle 10 second mein hum customer ka swagat karte hain. Par aakhri 10 second bhi utne hi zaroori hain.",
+      "Customer aksar aakhri pal sabse zyada yaad rakhta hai. Achha goodbye poori visit ko achha bana deta hai."
+    ],
+    "quote": "Goodbye bhi service ka hissa hai."
+  },
+  "why": [
+    {
+      "icon": "heart",
+      "t": "Customer ko izzat mehsoos hoti hai",
+      "d": "Thank you sunkar customer ko lagta hai ki uska aana maayne rakhta tha."
+    },
+    {
+      "icon": "store",
+      "t": "Dobara aane ka mann karta hai",
+      "d": "Achhi yaad ke saath gaya customer agli baar bhi aapke store ke baare mein sochta hai."
+    },
+    {
+      "icon": "star",
+      "t": "Store ka naam banta hai",
+      "d": "Log apne doston ko batate hain ki store mein kaisa vyavhaar mila."
+    }
+  ],
+  "terms": [
+    [
+      "Last impression",
+      "Customer ke jaane se pehle ka aakhri pal, jo yaad reh jaata hai."
+    ],
+    [
+      "Bill",
+      "Khareedari ki parchi. Exchange ya warranty ke liye kaam aati hai."
+    ],
+    [
+      "Vida karna",
+      "Customer ko pyaar se alvida kehna."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Thank you, aankh mila kar",
+      "what": "Bag aur bill dono haath se do. Customer ki aankhon mein dekho aur muskura kar 'Thank you' bolo. Bag counter pe rakh kar mud mat jao.",
+      "say": [
+        "\"Thank you, ma'am! Aapka bag.\"",
+        "\"Bahut shukriya, sir. Aapka din achha rahe.\""
+      ],
+      "tip": "Customer ka naam pata ho, toh naam se bolo. 'Thank you, Sara ji!' aur bhi apnapan deta hai."
+    },
+    {
+      "t": "Ek kaam ki baat batao",
+      "what": "Jaane se pehle ek chhoti, kaam ki baat batao. Isse customer ko lagta hai ki aapko unki fikar hai.",
+      "say": [
+        "\"Bill isi bag mein rakh diya hai.\"",
+        "\"Koi bhi sawal ho, toh store pe call kar sakte hain.\""
+      ],
+      "tip": "Exchange ya warranty ki baat sirf tab karo jab aapko store ka rule pakka pata ho."
+    },
+    {
+      "t": "'Phir aaiyega' bolo",
+      "what": "Aakhir mein 'Phir aaiyega' bolo. Customer ke jaane tak unki taraf dekho. Agar mumkin ho, toh darwaze tak saath chalo.",
+      "say": [
+        "\"Phir aaiyega!\"",
+        "\"Nayi range aane par zaroor dekhne aaiyega.\""
+      ],
+      "tip": "Jo customer kuch nahi khareedte, unhe bhi 'Thank you, phir aaiyega' bolo. Agli baar woh khareed sakte hain."
+    }
+  ],
+  "example": {
+    "setting": "Fashion store. Sara ne ek kurta khareeda hai. Aman bag de raha hai.",
+    "bad": [
+      [
+        "Aman",
+        "(bag deta hai, doosri taraf dekhne lagta hai)"
+      ],
+      [
+        "Sara",
+        "(chupchaap chali jaati hain)"
+      ]
+    ],
+    "badNote": "Sale toh hui, par Sara ke paas koi achhi yaad nahi gayi.",
+    "good": [
+      [
+        "Aman",
+        "Thank you, ma'am! Bill isi bag mein rakh diya hai. Phir aaiyega!"
+      ],
+      [
+        "Sara",
+        "Zaroor! Thank you!"
+      ],
+      [
+        "Aman",
+        "(muskura kar haath hilata hai, jab tak Sara bahar na chali jaayein)"
+      ]
+    ],
+    "goodNote": "Sara muskurate hue gayin. Yahi achhi yaad unke saath ghar gayi."
+  },
+  "lines": [
+    "Thank you, ma'am! Aapka bag.",
+    "Bill isi bag mein rakh diya hai.",
+    "Aapka din achha rahe!",
+    "Koi sawal ho, toh store pe call kar lijiye.",
+    "Phir aaiyega!",
+    "Nayi range aane par zaroor aaiyega.",
+    "Aane ke liye shukriya. Phir milte hain!",
+    "Kuch nahi liya? Koi baat nahi, phir aaiyega!"
+  ],
+  "dont": [
+    "Bag counter pe rakh kar mud jaana",
+    "Phone ya doosre kaam mein lag jaana",
+    "Sirf 'Next!' bolna",
+    "Kuch na lene wale customer ko ignore karna"
+  ],
+  "careful": [
+    "Muskaan sachchi ho, zabardasti nahi",
+    "Exchange ki baat sirf store ka rule pata ho toh",
+    "Line lambi ho, tab bhi ek 'Thank you' zaroor"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice karo. Ek customer bane jo bag le kar ja raha hai. Doosra associate bane aur teeno kadam kare: thank you, ek kaam ki baat, 'phir aaiyega'. Phir role badlo.",
+    "check": [
+      "Maine bag aur bill haath mein diya",
+      "Maine aankh mila kar 'Thank you' bola",
+      "Maine ek kaam ki baat batayi",
+      "Maine 'Phir aaiyega' bola",
+      "Maine kuch na lene wale customer ko bhi thank you bola"
+    ],
+    "write": "Aapke store mein jaate hue customer ko aap kaun si ek kaam ki baat bata sakte hain? Yahan likho:"
+  },
+  "rule": "Thank you, kaam ki baat, aur 'phir aaiyega'.",
+  "ruleHighlight": "'phir aaiyega'",
+  "ruleSub": "Aakhri pal achha, toh dobara aane ka mann.",
+  "lesson": "Micro-lesson · The Last Impression: Thank You and Goodbye"
+}

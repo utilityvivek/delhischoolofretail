@@ -1,0 +1,39 @@
+{
+  "title": "The Last Impression: Thank You and Goodbye",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Last impression: thank you aur goodbye",
+  "lines": [
+    {"id":"l1","text":"Bill ho gaya, bag de diya… aur aap agle kaam mein lag gaye.","say":"बिल हो गया, बैग दे दिया… और आप अगले काम में लग गए।","tag":"curious","start":0.15,"end":5.88},
+    {"id":"l2","text":"Customer bina kuch sune chala gaya. Aakhri pal adhoora reh gaya.","say":"कस्टमर बिना कुछ सुने चला गया। आख़िरी पल अधूरा रह गया।","tag":"serious","start":6.23,"end":10.61},
+    {"id":"l3","text":"Customer aksar aakhri pal sabse zyada yaad rakhta hai. Isliye goodbye bhi service ka hissa hai.","say":"कस्टमर अक्सर आख़िरी पल सबसे ज़्यादा याद रखता है। इसलिए गुडबाय भी सर्विस का हिस्सा है।","tag":"warmly","pauseBefore":"long","start":11.51,"end":17.81},
+    {"id":"l4","text":"Achhe goodbye ke teen kadam.","say":"अच्छे गुडबाय के तीन कदम।","tag":"upbeat","start":18.16,"end":20.24},
+    {"id":"l5","text":"Ek: bag aur bill haath mein do, aankh milao, aur muskura kar 'Thank you' bolo.","say":"एक: बैग और बिल हाथ में दो, आँख मिलाओ, और मुस्कुरा कर थैंक यू बोलो।","tag":"friendly","start":20.59,"end":27.05},
+    {"id":"l6","text":"Do: ek kaam ki baat batao. Jaise: 'Bill isi bag mein rakh diya hai.'","say":"दो: एक काम की बात बताओ। जैसे: बिल इसी बैग में रख दिया है।","tag":"friendly","start":27.4,"end":33.29},
+    {"id":"l7","text":"Teen: 'Phir aaiyega' bolo. Customer ke jaane tak unki taraf hi dekho.","say":"तीन: फिर आइएगा बोलो। कस्टमर के जाने तक उनकी तरफ़ ही देखो।","tag":"friendly","start":33.64,"end":38.59},
+    {"id":"l8","text":"Aur agar customer ne kuch nahi liya? Tab bhi 'Thank you, phir aaiyega' bolo.","say":"और अगर कस्टमर ने कुछ नहीं लिया? तब भी थैंक यू, फिर आइएगा, बोलो।","tag":"warmly","start":38.94,"end":44.65},
+    {"id":"l9","text":"Ek example dekhte hain.","say":"एक एग्ज़ाम्पल देखते हैं।","tag":"curious","pauseBefore":"long","start":45.55,"end":47.24},
+    {"id":"l10","text":"Sara ne ek kurta liya. Pehli baar, Aman bag deta hai… aur doosri taraf dekhne lagta hai.","say":"सारा ने एक कुर्ता लिया। पहली बार, अमन बैग देता है… और दूसरी तरफ़ देखने लगता है।","tag":"storytelling","start":47.59,"end":54.86},
+    {"id":"l11","text":"Sara chupchaap chali jaati hain.","say":"सारा चुपचाप चली जाती हैं।","tag":"calm","start":55.21,"end":57.28},
+    {"id":"l12","text":"Ab wahi pal, sahi tarike se:","say":"अब वही पल, सही तरीके से:","tag":"excited","pauseBefore":"long","start":58.18,"end":61},
+    {"id":"l13","text":"'Thank you, ma'am! Bill isi bag mein rakh diya hai. Phir aaiyega!'","say":"थैंक यू, मैम! बिल इसी बैग में रख दिया है। फिर आइएगा!","tag":"warmly","start":61.35,"end":66.29},
+    {"id":"l14","text":"'Zaroor! Thank you!'","say":"ज़रूर! थैंक यू!","tag":"happy","start":66.64,"end":67.95},
+    {"id":"l15","text":"Sara muskurate hue jaati hain. Yahi achhi yaad unke saath ghar jaati hai.","say":"सारा मुस्कुराते हुए जाती हैं। यही अच्छी याद उनके साथ घर जाती है।","tag":"happy","start":68.3,"end":73.45},
+    {"id":"l16","text":"Yaad rakho: thank you, ek kaam ki baat, aur 'phir aaiyega'.","say":"याद रखो: थैंक यू… एक काम की बात… और फिर आइएगा।","tag":"warmly, slowly","pauseBefore":"long","start":74.35,"end":79.27},
+    {"id":"l17","text":"Aakhri pal achha ho, toh customer ka dobara aane ka mann karta hai.","say":"आख़िरी पल अच्छा हो, तो कस्टमर का दोबारा आने का मन करता है।","tag":"happy","start":79.62,"end":84.95}
+  ],
+  "scenes": [
+    {"type":"hook","from":"l1","kicker":"Socho zara","text":"Goodbye bhi service hai.","highlight":"Goodbye","visual":{"set":"store","wall":"#F2F0EA","cast":{"associate":"aman","customer":"sara"},"beats":[{"associate":{"x":960,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1250,"snap":true,"look":"left","arms":"bag"}},{"at":"l1","delay":1.6,"associate":{"look":"left","mouth":"neutral","arms":"down"}},{"at":"l2","delay":0.2,"customer":{"x":-250,"look":"left"}}],"zoom":1}},
+    {"type":"points","from":"l4","title":"Achha goodbye","items":[{"icon":"smile","text":"Aankh milao, 'Thank you' bolo","at":"l5"},{"icon":"chat","text":"Ek kaam ki baat batao","at":"l6"},{"icon":"wave","text":"'Phir aaiyega' bolo","at":"l7"},{"icon":"heart","text":"Kuch na liya ho, tab bhi","at":"l8"}],"visual":{"set":"store","wall":"#F2F0EA","cast":{"associate":"aman","customer":"sara"},"beats":[{"associate":{"x":960,"snap":true,"look":"right","mouth":"smile","arms":"wave"},"customer":{"x":1250,"snap":true,"look":"left","arms":"bag","mouth":"smile"}}]}},
+    {"type":"story","from":"l9","visual":{"set":"store","wall":"#F2F0EA","cast":{"associate":"aman","customer":"sara"},"beats":[{"associate":{"x":960,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1250,"snap":true,"look":"left","arms":"bag"}},{"at":"l10","delay":3,"associate":{"look":"left","mouth":"neutral","arms":"down"}},{"at":"l11","customer":{"x":-250,"look":"left","mouth":"neutral"}}],"zoom":1,"label":"Pehli baar"}},
+    {"type":"story","from":"l12","visual":{"set":"store","wall":"#F2F0EA","cast":{"associate":"aman","customer":"sara"},"beats":[{"associate":{"x":960,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1250,"snap":true,"look":"left","arms":"bag"}},{"at":"l13","bubble":{"who":"associate","text":"Thank you, ma'am! Bill isi bag mein hai. Phir aaiyega!"}},{"at":"l14","bubble":{"who":"customer","text":"Zaroor! Thank you!"},"customer":{"mouth":"smile"},"associate":{"arms":"wave"}},{"at":"l15","delay":0.6,"bubble":null,"customer":{"x":-250,"look":"left","mouth":"smile"}}],"zoom":1,"label":"Doosri baar"}},
+    {"type":"recap","from":"l16","head":"Yaad rakho","text":"Thank you, kaam ki baat, 'phir aaiyega'.","highlight":"'phir aaiyega'"}
+  ]
+}
