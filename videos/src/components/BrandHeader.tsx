@@ -6,7 +6,7 @@ import { bodyStartFrame } from '../timeline';
 
 // Lesson header: the logo plus the topic category. Shown during the lesson
 // body only (the intro and outro carry their own branding).
-export type HeaderVariant = 'chip' | 'rail' | 'minimal';
+export type HeaderVariant = 'brand' | 'chip' | 'rail' | 'minimal';
 
 const Logo: React.FC<{ size: number }> = ({ size }) => (
   <Img src={staticFile('brand/logo.png')} style={{ width: size, height: size, display: 'block', flexShrink: 0 }} />
@@ -42,6 +42,27 @@ export const BrandHeader: React.FC<{ variant: HeaderVariant; category: string; l
             <span style={{ width: 14 * s, height: 14 * s, borderRadius: '50%', background: C.paper, boxShadow: 'inset 0 0 0 2px rgba(21,23,28,0.2)' }} />
             {category}
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'brand') {
+    // default: logo, "Delhi School of Retail", and the category as a small lime tag
+    return (
+      <div style={{ position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'center', gap: 18 * s, opacity: o, transform: `translateY(${(1 - inP) * -12}px)` }}>
+        <Logo size={logo + 6 * s} />
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 * s, fontFamily: FONT }}>
+          <span style={{ fontSize: 28 * s, fontWeight: 720, letterSpacing: '-0.02em', color: C.ink, lineHeight: 1.05 }}>Delhi School of Retail</span>
+          <span
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8 * s, background: C.lime, borderRadius: 8 * s,
+              padding: `${3 * s}px ${12 * s}px ${3 * s}px ${8 * s}px`, fontSize: 20 * s, fontWeight: 650, color: C.ink,
+            }}
+          >
+            <span style={{ width: 9 * s, height: 9 * s, borderRadius: '50%', background: C.paper, boxShadow: 'inset 0 0 0 1.5px rgba(21,23,28,0.2)' }} />
+            {category}
+          </span>
         </div>
       </div>
     );

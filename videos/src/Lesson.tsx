@@ -66,10 +66,10 @@ export const Lesson: React.FC<LessonProps> = ({ data, header }) => {
         </Sequence>
       ))}
 
-      {(header ?? data.header ?? 'none') !== 'none' ? (
-        <BrandHeader variant={(header ?? data.header ?? 'none') as HeaderVariant} category={lesson.course} label={lesson.lessonLabel} />
+      {(header ?? data.header ?? 'brand') !== 'none' ? (
+        <BrandHeader variant={(header ?? data.header ?? 'brand') as HeaderVariant} category={lesson.course} label={lesson.lessonLabel} />
       ) : null}
-      {(header ?? data.header ?? 'none') !== 'rail' ? <ProgressBar /> : null}
+      {(header ?? data.header ?? 'brand') !== 'rail' ? <ProgressBar /> : null}
       <Captions lines={lesson.lines} />
 
       <Sequence from={durationInFrames - outroF} name="Outro">
