@@ -1,0 +1,29 @@
+import React from 'react';
+import { CalculateMetadataFunction, Composition, staticFile } from 'remotion';
+import { loadFont } from '@remotion/fonts';
+import { FONT } from './brand';
+import { Lesson, type LessonProps } from './Lesson';
+import { totalFrames } from './timeline';
+import type { Lesson as LessonT } from './types';
+
+loadFont({ family: FONT, url: staticFile('fonts/BricolageGrotesque.ttf'), weight: '200 800' });
+
+const FPS = 30;
+
+// Both compositions read the same lesson file: public/lessons/<slug>/lesson.json
+const calculateMetadata: CalculateMetadataFunction<LessonProps> = async ({ props }) => {
+  const res = await fetch(staticFile(`lessons/${props.lesson}/lesson.json`));
+  if (!res.ok) throw new Error(`No lesson at public/lessons/${props.lesson}/lesson.json`);
+  const data = (await res.json()) as LessonT;
+  data.slug = props.lesson;
+  return { durationInFrames: totalFrames(data, FPS), props: { ...props, data } };
+};
+
+const defaultProps: LessonProps = { lesson: 'sample' };
+
+export const Root: React.FC = () => (
+  <>
+    <Composition id="Landscape" component={Lesson} width={1920} height={1080} fps={FPS} durationInFrames={300} defaultProps={defaultProps} calculateMetadata={calculateMetadata} />
+    <Composition id="Reel" component={Lesson} width={1080} height={1920} fps={FPS} durationInFrames={300} defaultProps={defaultProps} calculateMetadata={calculateMetadata} />
+  </>
+);

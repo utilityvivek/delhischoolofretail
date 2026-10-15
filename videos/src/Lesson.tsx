@@ -1,0 +1,88 @@
+import React from 'react';
+import { AbsoluteFill, Html5Audio, Sequence, staticFile, useVideoConfig } from 'remotion';
+import { C, OUTRO_S } from './brand';
+import { SceneProvider } from './context';
+import { bodyStartFrame, sceneWindows } from './timeline';
+import { musicVolume, sfxCues } from './sound';
+import type { Lesson as LessonT, Scene } from './types';
+import { Intro } from './scenes/Intro';
+import { Outro } from './scenes/Outro';
+import { Shell } from './scenes/Shell';
+import { Hook } from './scenes/Hook';
+import { TagScene } from './scenes/TagScene';
+import { BigNumber } from './scenes/BigNumber';
+import { Points } from './scenes/Points';
+import { Chat } from './scenes/Chat';
+import { Compare } from './scenes/Compare';
+import { Recap } from './scenes/Recap';
+import { Captions } from './components/Captions';
+import { Header, ProgressBar } from './components/Chrome';
+
+export type LessonProps = { lesson: string; data?: LessonT };
+
+const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
+  switch (scene.type) {
+    case 'hook': return <Hook scene={scene} />;
+    case 'tag': return <TagScene scene={scene} />;
+    case 'bigNumber': return <BigNumber scene={scene} />;
+    case 'points': return <Points scene={scene} />;
+    case 'chat': return <Chat scene={scene} />;
+    case 'compare': return <Compare scene={scene} />;
+    case 'recap': return <Recap scene={scene} />;
+  }
+};
+
+function minutesLabel(seconds: number) {
+  if (seconds < 75) return '1 min';
+  return `${Math.round(seconds / 30) / 2} min`;
+}
+
+export const Lesson: React.FC<LessonProps> = ({ data }) => {
+  const { fps, durationInFrames } = useVideoConfig();
+  if (!data) return null;
+  const lesson = data;
+  const body0 = bodyStartFrame(fps);
+  const outroF = Math.round(OUTRO_S * fps);
+  const wins = sceneWindows(lesson, fps);
+  const cues = sfxCues(lesson, fps, durationInFrames);
+  const music = musicVolume(lesson, fps, durationInFrames);
+
+  return (
+    <AbsoluteFill style={{ background: C.paper }}>
+      <Sequence durationInFrames={body0 + 2} name="Intro">
+        <Intro lesson={lesson} minutes={minutesLabel(durationInFrames / fps)} />
+      </Sequence>
+
+      {lesson.scenes.map((scene, i) => (
+        <Sequence key={i} from={wins[i].startF} durationInFrames={wins[i].endF - wins[i].startF} name={`${i + 1}. ${scene.type}`}>
+          <SceneProvider value={{ lesson, ...wins[i] }}>
+            <Shell>
+              <SceneBody scene={scene} />
+            </Shell>
+          </SceneProvider>
+        </Sequence>
+      ))}
+
+      <Header course={lesson.course} label={lesson.lessonLabel} />
+      <ProgressBar />
+      <Captions lines={lesson.lines} />
+
+      <Sequence from={durationInFrames - outroF} name="Outro">
+        <Outro />
+      </Sequence>
+
+      {/* audio */}
+      <Html5Audio src={staticFile(lesson.music ?? 'music/bed-warm.wav')} loop volume={music} />
+      {lesson.voiceover ? (
+        <Sequence from={body0} name="Voiceover">
+          <Html5Audio src={staticFile(`lessons/${lesson.slug}/${lesson.voiceover}`)} />
+        </Sequence>
+      ) : null}
+      {cues.map((c, i) => (
+        <Sequence key={`sfx${i}`} from={c.frame} durationInFrames={Math.round(fps * 1.8)} name={`sfx ${c.src}`}>
+          <Html5Audio src={staticFile(c.src)} volume={c.volume} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};

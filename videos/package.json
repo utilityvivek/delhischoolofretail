@@ -1,0 +1,26 @@
+{
+  "name": "dsr-videos",
+  "private": true,
+  "type": "module",
+  "description": "Micro-lesson video pipeline for Delhi School of Retail (Remotion).",
+  "scripts": {
+    "studio": "remotion studio",
+    "sfx": "node scripts/synth-audio.mjs",
+    "retime": "node scripts/retime.mjs",
+    "storyboard": "node scripts/storyboard.mjs",
+    "render": "node scripts/render.mjs",
+    "typecheck": "tsc --noEmit",
+    "voice": "node scripts/voice-sarvam.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.535",
+    "@remotion/fonts": "^4.0.535",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.535"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
