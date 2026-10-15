@@ -1093,7 +1093,7 @@
           "slug": "abv-average-bill-value",
           "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
+          "status": "done",
           "titleHi": "ABV: ek bill ki average value",
           "lessonSlug": "abv"
         },
