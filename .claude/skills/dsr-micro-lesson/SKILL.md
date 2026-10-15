@@ -81,13 +81,14 @@ law, money or policy: keep claims general and list them for the owner to check.
 
 ## Course hero images
 
-Each course in `curriculum.json` has a `hero` visual (set, cast, close-up via
-`zoom` + `focusY`) and `heroChips` (three lesson names with icons).
-`npm run hero -- <course-id>` writes `course-images/<id>.jpg` (1600×600): ink
-base, dot grid, lime ring, the store scene in a rounded window, the category as a
-hanging price tag, lesson chips. The left ~45% stays empty for the site's title;
-keep everything between x≈700 and x≈1320 so the 16:9 card crop works. Use a cast
-and set not used in that course's lessons.
+**Text only, no characters (owner rule).** Each course in `curriculum.json` has
+`"heroStyle": "type"` and `heroLines` (three short lesson ideas, e.g.
+"Pehle 10 second.", "Signal padho.", "Sahi sawal."). `npm run hero -- <course-id>`
+writes `course-images/<id>.jpg` (1600×600): ink base, dot grid, lime ring in the
+top-right corner, the category as a lime tag with the logo and name, and the
+lines as a numbered stack (white, lime, outlined). The left ~45% stays empty for
+the site's title; keep text between x≈740 and x≈1300 so the 16:9 card crop works.
+Check `out/<id>-hero-preview.png` before sending.
 
 ## Steps
 

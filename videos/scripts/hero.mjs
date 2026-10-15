@@ -15,14 +15,14 @@ import { ROOT } from './lib/lesson.mjs';
 const id = process.argv[2];
 const plan = JSON.parse(readFileSync(join(ROOT, 'curriculum/curriculum.json'), 'utf8'));
 const course = plan.courses.find((c) => c.id === id);
-if (!course?.hero) {
+if (!course || (!course.hero && !course.heroLines && !course.heroChips)) {
   console.error(`usage: npm run hero -- <course-id>  (the course needs a "hero" visual in curriculum.json)`);
   process.exit(1);
 }
 const outDir = join(ROOT, '..', 'course-images');
 mkdirSync(outDir, { recursive: true });
 const png = join(ROOT, 'out', `${id}-hero.png`);
-execFileSync('npx', ['remotion', 'still', 'CourseHero', png, '--frame=260', `--props=${JSON.stringify({ visual: course.hero, category: course.category, chips: course.heroChips ?? [] })}`, '--log=error'], { stdio: 'inherit', cwd: ROOT });
+execFileSync('npx', ['remotion', 'still', 'CourseHero', png, '--frame=260', `--props=${JSON.stringify({ visual: course.heroStyle === 'type' ? null : course.hero, lines: course.heroLines, category: course.category, chips: course.heroChips ?? [] })}`, '--log=error'], { stdio: 'inherit', cwd: ROOT });
 const jpg = join(outDir, `${id}.jpg`);
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-q:v', '3', jpg]);
 

@@ -124,6 +124,12 @@
           "icon": "chat",
           "text": "Sahi sawal"
         }
+      ],
+      "heroStyle": "type",
+      "heroLines": [
+        "Pehle 10 second.",
+        "Signal padho.",
+        "Sahi sawal."
       ]
     },
     {
