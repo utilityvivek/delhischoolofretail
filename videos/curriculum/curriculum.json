@@ -1104,7 +1104,8 @@
           "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "UPT: ek bill mein kitne items"
+          "titleHi": "UPT: ek bill mein kitne items",
+          "lessonSlug": "upt"
         },
         {
           "n": 6,

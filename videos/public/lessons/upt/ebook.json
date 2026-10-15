@@ -1,0 +1,168 @@
+{
+  "title": "UPT: Units Per Transaction",
+  "subtitle": "UPT ki paribhasha, formula, ABV se uska sambandh, aur customer ki poori zaroorat samajhkar ise badhane ke tareeke.",
+  "learn": [
+    "UPT ki paribhasha aur formula",
+    "UPT aur ABV mein farak aur sambandh",
+    "Complete the look, judi zaroorat aur multi-buy se UPT badhana"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Ek jaisa bill, alag kahani",
+    "story": "Do customers ka bill ₹2,000-₹2,000 bana. Pehle ne sirf ek jacket li. Doosre ne shirt, belt aur socks liye. Bill ki value barabar thi, par doosre customer ki zyada zaroortein ek hi visit mein poori huin.",
+    "paras": [
+      "ABV batata hai ki bill ki value kitni hai. UPT batata hai ki ek bill mein kitne items hain.",
+      "UPT is baat ka maap hai ki associate ne customer ki poori zaroorat kitni achhi tarah samjhi. Jab customer ko ek hi jagah poora samaadhaan milta hai, tab UPT badhta hai."
+    ],
+    "quote": "Poori zaroorat samjhiye, UPT apne aap badhega."
+  },
+  "why": [
+    {
+      "icon": "bag",
+      "t": "Poori zaroorat, ek hi visit",
+      "d": "Customer ko alag-alag cheezon ke liye kahin aur nahi jaana padta."
+    },
+    {
+      "icon": "rupee",
+      "t": "ABV par asar",
+      "d": "Zyada items aksar bill ki value bhi badhate hain."
+    },
+    {
+      "icon": "star",
+      "t": "Product knowledge ka maap",
+      "d": "Kaun si cheez kis ke saath kaam aati hai, yeh jaankaari UPT mein dikhti hai."
+    }
+  ],
+  "terms": [
+    [
+      "UPT",
+      "Units Per Transaction: kul items ÷ bills. Ek bill mein ausat items."
+    ],
+    [
+      "Complete the look",
+      "Ek product ke saath match karne wale doosre products dikhana, jaise shirt ke saath trouser."
+    ],
+    [
+      "Multi-buy",
+      "Ek se zyada items par lagne wala offer, jaise 'buy 2'."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Formula aur gananaa",
+      "what": "UPT = kul items ÷ bills ki sankhya. Agar 100 bills mein 250 items bike, toh UPT 2.5 hai. Ise din, category ya associate-war bhi dekha ja sakta hai.",
+      "say": [
+        "250 items, 100 bills = 2.5 UPT.",
+        "200 items, 100 bills = 2.0 UPT."
+      ],
+      "tip": "Kuch stores free gift ya carry bag ko items mein nahi ginte. Apne store ki report ka niyam samjhiye."
+    },
+    {
+      "t": "Complete the look aur judi zaroorat",
+      "what": "Mukhya product ke baad sochiye ki customer ko use poora istemaal karne ke liye aur kya chahiye. Fashion mein matching items, electronics mein accessories.",
+      "say": [
+        "\"Is shirt ke saath yeh trouser aur belt achhe lagenge.\"",
+        "\"Phone ke saath cover aur screen guard bhi dekh lijiye.\""
+      ],
+      "tip": "Suggestion customer ki batayi zaroorat se judi ho. Jaise 'office ke liye' suna hai, toh office wear hi dikhaiye."
+    },
+    {
+      "t": "Multi-buy offers",
+      "what": "Agar store mein multi-buy ya combo offer chal raha hai aur customer ke kaam ka hai, toh uski saaf jaankari dijiye.",
+      "say": [
+        "\"In socks par 'buy 3' offer chal raha hai.\"",
+        "\"Aap do shirt le rahe hain, toh yeh offer aapke liye faydemand hai.\""
+      ],
+      "tip": "Offer ki shartein saaf bataiye. Sirf wahi offer bataiye jo sach mein lagu hai."
+    }
+  ],
+  "example": {
+    "setting": "Fashion store. Roz 100 bills, UPT 2.0, yaani roz 200 items.",
+    "bad": [
+      [
+        "Floor",
+        "Customer jo maange, sirf wahi dikhaya gaya."
+      ],
+      [
+        "Nateeja",
+        "UPT 2.0: 100 bills × 2 = 200 items."
+      ]
+    ],
+    "badNote": "Kai customers baad mein matching items ke liye doosre store gaye.",
+    "good": [
+      [
+        "Floor",
+        "Zaroorat samajhkar complete the look aur judi cheezein dikhayi gayin."
+      ],
+      [
+        "Nateeja",
+        "UPT 2.5: 100 bills × 2.5 = 250 items."
+      ],
+      [
+        "Farak",
+        "Roz 50 items zyada, bills wahi."
+      ]
+    ],
+    "goodNote": "Customer ki poori zaroorat ek hi visit mein poori hui."
+  },
+  "lines": [
+    "Aaj ka UPT ab tak kitna hai?",
+    "Kis category mein UPT sabse kam hai?",
+    "Is product ke saath sabse upyogi matching item kaun sa hai?",
+    "Kaun se multi-buy offers aaj lagu hain?",
+    "Kya hum customer ki poori zaroorat poochh rahe hain?",
+    "Trial room mein matching items kaise dikhayein?",
+    "Is hafte ka UPT pichhle hafte se kaisa hai?",
+    "UPT badhane ke liye aaj kaun sa ek kadam uthayenge?"
+  ],
+  "dont": [
+    "Bina zaroorat ke items jodna",
+    "Ek saath bahut saare products dikhana",
+    "Galat ya lagu na hone wala offer batana",
+    "Customer ke 'bas itna hi' ko nazarandaaz karna"
+  ],
+  "careful": [
+    "Har item customer ke kaam ka ho",
+    "Offer ki shartein saaf bataiye",
+    "Store ki report hi aadhikarik source"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek customer bane jo office ke liye formal shirt le raha hai. Doosra zaroorat poochhkar do matching items suggest kare, bina dabaav ke.",
+    "check": [
+      "Main UPT ka formula jaanta/jaanti hoon",
+      "Main UPT aur ABV mein farak samjha sakta/sakti hoon",
+      "Mujhe apni category ke matching items pata hain",
+      "Mujhe aaj ke multi-buy offers pata hain",
+      "Main sirf zaroorat se judi cheezein suggest karta/karti hoon"
+    ],
+    "write": "Abhyaas: 120 bills mein 264 items bike. UPT kitna hai, aur UPT 2.5 ho toh kitne items bikenge? (Uttar: 2.2 aur 300)"
+  },
+  "rule": "Poori zaroorat samjhiye, UPT badhega.",
+  "ruleHighlight": "Poori zaroorat",
+  "ruleSub": "Ek visit, poora samaadhaan.",
+  "lesson": "Micro-lesson · UPT: Units Per Transaction",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek store, do UPT",
+    "bad": "UPT 2.0",
+    "good": "UPT 2.5",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}
