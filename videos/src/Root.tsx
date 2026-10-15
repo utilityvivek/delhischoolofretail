@@ -5,6 +5,7 @@ import { FONT } from './brand';
 import { Lesson, type LessonProps } from './Lesson';
 import { totalFrames } from './timeline';
 import { CourseHero, type CourseHeroProps } from './CourseHero';
+import { CourseThumb, type CourseThumbProps } from './CourseThumb';
 import type { Lesson as LessonT } from './types';
 
 loadFont({ family: FONT, url: staticFile('fonts/BricolageGrotesque.ttf'), weight: '200 800' });
@@ -28,5 +29,7 @@ export const Root: React.FC = () => (
     <Composition id="Reel" component={Lesson} width={1080} height={1920} fps={FPS} durationInFrames={300} defaultProps={defaultProps} calculateMetadata={calculateMetadata} />
     <Composition id="CourseHero" component={CourseHero} width={1600} height={600} fps={FPS} durationInFrames={300}
       defaultProps={{ visual: { set: 'store', beats: [] } } as CourseHeroProps} />
+    <Composition id="CourseThumb" component={CourseThumb} width={1132} height={640} fps={FPS} durationInFrames={1}
+      defaultProps={{ title: 'Course title', category: 'Category', variant: 'ink' } as CourseThumbProps} />
   </>
 );
