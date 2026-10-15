@@ -6,7 +6,7 @@
 <title>Course — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-f" />
+<link rel="stylesheet" href="assets/style.css?v=20261015-g" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -1189,6 +1189,27 @@ function renderCurriculumItem(lesson, idx) {
 /* ======================================================
    PLAYER VIEW — for enrolled users
    ====================================================== */
+/** Links and PDFs the instructor attached to a lesson. */
+function lessonResourcesHtml(lesson) {
+  const items = (lesson.resources || []).filter(r => /^https?:\/\//i.test(r?.url || ''));
+  if (!items.length) return '';
+  return `
+    <section class="lesson-resources" aria-label="Lesson resources">
+      <h3>Resources</h3>
+      <ul>
+        ${items.map(r => {
+          let where = r.type === 'pdf' ? 'PDF' : '';
+          if (!where) { try { where = new URL(r.url).hostname.replace(/^www\./, ''); } catch {} }
+          return `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+            <span class="res-icon">${r.type === 'pdf' ? 'PDF' : 'Link'}</span>
+            <span class="res-meta"><strong>${escapeHtml(r.title || where)}</strong><span>${escapeHtml(where)}</span></span>
+            <span class="res-go" aria-hidden="true">↗</span>
+          </a></li>`;
+        }).join('')}
+      </ul>
+    </section>`;
+}
+
 function renderPlayerView() {
   const lessonCount = course.lessons.length;
 
@@ -1297,6 +1318,7 @@ function renderPlayerView() {
                 Next lesson <span class="arrow">→</span>
               </button>
             </div>
+            ${lessonResourcesHtml(lesson)}
           </div>
         </div>
 
