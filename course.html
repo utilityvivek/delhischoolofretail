@@ -847,6 +847,39 @@ body:has(.action-bar) .tabbar { display: none; }
   color: var(--muted);
 }
 .empty-state-card h3 { font-weight: 700; font-size: 22px; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.02em; }
+
+/* ---- Completion card: light, matches the certificate ---- */
+.completion-card { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--border); border-radius: 24px !important; }
+.completion-eyebrow { color: var(--ink-soft) !important; font-size: 14px !important; font-weight: 600; }
+.completion-eyebrow .dot { width: 10px !important; height: 10px !important; background: var(--accent) !important; box-shadow: 0 0 0 1px rgba(21,23,28,0.2); }
+.completion-card h3 { font-weight: 700 !important; }
+.completion-card .completion-sub { color: var(--ink-soft) !important; font-size: 15px !important; }
+.cert-id-chip { background: var(--bg) !important; border-color: var(--border) !important; border-radius: 10px !important; font-size: 14px !important; }
+.cert-id-chip .cert-id-label { color: var(--muted) !important; }
+.cert-id-chip strong { color: var(--ink) !important; font-family: ui-monospace, monospace; letter-spacing: .04em; }
+.completion-actions .btn { height: 46px; padding: 0 18px !important; font-size: 15px !important; }
+.completion-actions .btn-primary { background: var(--ink) !important; color: var(--surface) !important; }
+.completion-actions .btn-primary:hover { background: #2A2D35 !important; }
+.completion-actions .btn-secondary { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--border-strong) !important; }
+.completion-preview { background: var(--bg) !important; border-left: 1px solid var(--border); }
+@media (max-width: 760px) { .completion-preview { border-left: 0; border-top: 1px solid var(--border); } }
+.completion-preview::before { display: none; }
+.cert-mini {
+  position: relative; width: 100%; max-width: 320px; aspect-ratio: 1600 / 1131;
+  background: #FAFAF7; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden;
+  padding: 14px 16px 18px; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lift); transform: rotate(-1.5deg);
+}
+.cm-top { display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; }
+.cm-logo { display: inline-flex; align-items: center; gap: 4px; }
+.cm-logo span { width: 14px; height: 14px; border-radius: 4px; background: var(--ink); color: var(--accent); display: grid; place-items: center; font-size: 8px; }
+.cm-badge { background: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 8px; font-weight: 650; }
+.cm-label { margin-top: auto; font-size: 8px; color: var(--muted); }
+.cm-name { font-size: 26px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-course { margin-top: 6px; padding-left: 7px; border-left: 3px solid var(--accent); font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+.cm-foot { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border-strong); display: flex; justify-content: space-between; align-items: flex-end; font-size: 8px; font-family: ui-monospace, monospace; }
+.cm-qr { width: 22px; height: 22px; background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 6px 6px; border-radius: 2px; }
+.cm-band { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); }
 </style>
 </head>
 <body>
@@ -1191,7 +1224,7 @@ function renderPlayerView() {
       <div class="player-topbar">
         <a href="courses.html" class="back-link">←</a>
         <span class="course-title-mini">${escapeHtml(course.title)}</span>
-        <span class="lesson-counter">DONE</span>
+        <span class="lesson-counter">Completed</span>
       </div>
       <div class="completed-only-wrap">
         ${renderComplete()}
@@ -1505,30 +1538,28 @@ function renderComplete() {
     <div class="completion-card">
       <div class="completion-text">
         <div class="completion-eyebrow"><span class="dot"></span> Course completed</div>
-        <h3>You finished <em style="font-style: normal;">${escapeHtml(courseTitle)}</em>.</h3>
+        <h3>You finished ${escapeHtml(courseTitle.replace(/[.\s]+$/, ''))}</h3>
         <p class="completion-sub">All ${course.lessons.length} lessons done. Your progress is saved — revisit any lesson or quiz any time.</p>
         ${certId ? `
           <div class="cert-id-chip">
-            <span class="cert-id-label">CERT ID</span>
+            <span class="cert-id-label">Certificate ID</span>
             <strong>${formatCertId(certId)}</strong>
           </div>
         ` : ''}
         <div class="completion-actions">
-          <button id="download-cert-btn" class="btn btn-primary">↓ Download certificate</button>
-          ${certId ? `<a href="verify.html?id=${encodeURIComponent(certId)}" target="_blank" rel="noopener" class="btn btn-secondary">Verify online ↗</a>` : ''}
+          <button id="download-cert-btn" class="btn btn-primary">Download certificate</button>
+          ${certId ? `<a href="verify.html?id=${encodeURIComponent(certId)}" target="_blank" rel="noopener" class="btn btn-secondary">Verify online</a>` : ''}
           <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
         </div>
       </div>
       <div class="completion-preview" aria-hidden="true">
-        <div class="cert-mini-card">
-          <div class="cert-mini-eyebrow">Certificate</div>
-          <div class="cert-mini-line"></div>
-          <div class="cert-mini-name"><span class="cert-mini-name-bg">${escapeHtml(truncate(learnerName, 18))}</span></div>
-          <div class="cert-mini-course">${escapeHtml(truncate(courseTitle, 28))}</div>
-          <div class="cert-mini-foot">
-            <span>${certId ? formatCertId(certId).slice(0, 7) + '…' : 'PENDING'}</span>
-            <span>Delhi School of Retail</span>
-          </div>
+        <div class="cert-mini">
+          <div class="cm-top"><span class="cm-logo"><span>D</span>Delhi School of Retail</span><span class="cm-badge">Certified</span></div>
+          <div class="cm-label">Certificate of completion, awarded to</div>
+          <div class="cm-name">${escapeHtml(truncate(learnerName, 22))}</div>
+          <div class="cm-course">${escapeHtml(truncate(courseTitle.replace(/[.\s]+$/, ''), 34))}</div>
+          <div class="cm-foot"><span>${certId ? formatCertId(certId) : 'ID on download'}</span><span class="cm-qr"></span></div>
+          <div class="cm-band"></div>
         </div>
       </div>
     </div>
@@ -1584,7 +1615,7 @@ async function generateCertificate() {
   } catch (err) {
     console.error('[cert mint]', err);
     toast(err.message || 'Could not save certificate', 'error');
-    if (btn) { btn.disabled = false; btn.textContent = '↓ Download certificate'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Download certificate'; }
     return;
   }
 
@@ -1603,7 +1634,7 @@ async function generateCertificate() {
     toast(err.message || 'Could not generate certificate', 'error');
   }
 
-  if (btn) { btn.disabled = false; btn.textContent = '↓ Download certificate'; }
+  if (btn) { btn.disabled = false; btn.textContent = 'Download certificate'; }
 }
 
 async function mintCertId(recipientName, issuedAtMs) {
@@ -1657,253 +1688,124 @@ async function drawAndDownloadCertificate({ certId, recipientName, courseTitle, 
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
 
-  // ============ Background — warm off-white with subtle paper texture ============
-  ctx.fillStyle = '#F4F4EE';
+  // ============ Light "poster" layout (DSR design system) ============
+  const PAPER = '#FAFAF7', INK = '#15171C', INK2 = '#464852', MUTED = '#6A6C75', LINE = '#D6D6CF', LIME = '#C5F82A';
+  const FONT = '"Bricolage Grotesque", sans-serif';
+  const PAD = 96;
+
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, W, H);
+  // Lime band along the bottom edge
+  ctx.fillStyle = LIME;
+  ctx.fillRect(0, H - 16, W, 16);
 
-  // Paper texture: very faint diagonal hatching
-  ctx.strokeStyle = 'rgba(10, 10, 10, 0.025)';
-  ctx.lineWidth = 1;
-  for (let i = -H; i < W + H; i += 6) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i + H, H);
-    ctx.stroke();
-  }
-
-  // ============ Outer border (thin, refined) ============
-  ctx.strokeStyle = '#0A0A0A';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(40, 40, W - 80, H - 80);
-
-  // Inner thin line
-  ctx.strokeStyle = 'rgba(10, 10, 10, 0.15)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(60, 60, W - 120, H - 120);
-
-  // ============ LEFT VERTICAL BAND — golden yellow with rotated "CERTIFICATE" ============
-  const bandX = 70;
-  const bandY = 70;
-  const bandW = 140;
-  const bandH = H - 140;
-
-  ctx.fillStyle = '#F5B82E';
-  ctx.fillRect(bandX, bandY, bandW, bandH);
-
-  // Rotated "CERTIFICATE" text on the band
-  ctx.save();
-  ctx.translate(bandX + bandW / 2, bandY + bandH / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = '800 56px "Bricolage Grotesque", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('CERTIFICATE', 0, -16);
-
-  ctx.font = '500 18px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('OF COMPLETION', 0, 32);
-  ctx.restore();
-
-  // ============ TOP-RIGHT BRAND LOCKUP ============
-  // Black square mark with lime "D" + "Delhi School of Retail" wordmark next to it.
-  // Right-aligned at the top of the content area (mirrors the site nav).
-  const brandRightEdge = W - 110;
-  const brandY = 180;
-
-  // Measure the wordmark first so we can right-align the whole lockup
-  ctx.font = '800 38px "Bricolage Grotesque", sans-serif';
-  const wmRetail = ctx.measureText('Delhi School of Retail').width;
-  const wordmarkW = wmRetail;
-
-  const markSize = 56;
-  const gap = 14;
-  const lockupW = markSize + gap + wordmarkW;
-  const lockupX = brandRightEdge - lockupW;
-
-  // Black rounded square mark
-  ctx.fillStyle = '#0A0A0A';
-  roundRect(ctx, lockupX, brandY - markSize / 2, markSize, markSize, 12);
-  ctx.fill();
-
-  // Lime "D" inside the mark
-  ctx.fillStyle = '#C5F82A';
-  ctx.font = '800 38px "Bricolage Grotesque", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('D', lockupX + markSize / 2, brandY + 2);
-
-  // Wordmark: "Delhi School of Retail" in black
-  const wordmarkX = lockupX + markSize + gap;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = '800 38px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('Delhi School of Retail', wordmarkX, brandY);
-
-
-  // Tagline below the lockup
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#6B6B6B';
-  ctx.font = '500 12px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('FREE LEARNING · MADE FOR INDIA', brandRightEdge, brandY + 36);
-
-  // ============ MAIN BODY ============
-  const contentX = bandX + bandW + 60; // start of content column
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
-  // "This is to certify that"
-  ctx.fillStyle = '#6B6B6B';
-  ctx.font = '400 22px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('This is to certify that', contentX, 230);
+  // ---- Top-left brand lockup
+  ctx.fillStyle = INK;
+  roundRect(ctx, PAD, 66, 44, 44, 12);
+  ctx.fill();
+  ctx.fillStyle = LIME;
+  ctx.font = `800 22px ${FONT}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('D', PAD + 22, 96);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = INK;
+  ctx.font = `700 26px ${FONT}`;
+  ctx.fillText('Delhi School of Retail', PAD + 58, 97);
 
-  // Decorative line under eyebrow
-  ctx.strokeStyle = '#0A0A0A';
-  ctx.lineWidth = 1;
+  // ---- Top-right "Certified" badge
+  ctx.font = `650 22px ${FONT}`;
+  const badgeText = 'Certified';
+  const badgeW = 22 + 24 + 12 + ctx.measureText(badgeText).width + 22;
+  const badgeX = W - PAD - badgeW, badgeY = 62;
+  ctx.fillStyle = LIME;
+  roundRect(ctx, badgeX, badgeY, badgeW, 52, 14);
+  ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath();
-  ctx.moveTo(contentX, 250);
-  ctx.lineTo(contentX + 60, 250);
+  ctx.moveTo(badgeX + 22 + 5, badgeY + 26);
+  ctx.lineTo(badgeX + 22 + 10, badgeY + 31);
+  ctx.lineTo(badgeX + 22 + 19, badgeY + 21);
   ctx.stroke();
+  ctx.fillStyle = INK;
+  ctx.fillText(badgeText, badgeX + 22 + 24 + 12, badgeY + 34);
 
-  // Recipient name — large, bold, dark
-  ctx.fillStyle = '#0A0A0A';
-  let nameSize = 64;
-  ctx.font = `800 ${nameSize}px "Bricolage Grotesque", sans-serif`;
-  // Auto-shrink if name is too wide
-  const maxNameWidth = W - contentX - 280; // leave room for the seal area
-  while (ctx.measureText(recipientName).width > maxNameWidth && nameSize > 36) {
-    nameSize -= 2;
-    ctx.font = `800 ${nameSize}px "Bricolage Grotesque", sans-serif`;
+  // ---- Course title (wrapped, max 2 lines), measured first so the block sits low
+  const cleanTitle = String(courseTitle || 'Course').trim().replace(/[.\s]+$/, '');
+  ctx.font = `600 52px ${FONT}`;
+  const titleLines = wrapLines(ctx, cleanTitle, 860).slice(0, 2);
+
+  // Vertical layout, anchored above the facts row
+  const factsTop = H - 92 - 150;          // divider line y
+  const titleBottom = factsTop - 64;
+  const titleTop = titleBottom - titleLines.length * 58;
+  const nameBaseline = titleTop - 44;
+  const labelBaseline = nameBaseline - 140;
+
+  // ---- Label
+  ctx.fillStyle = MUTED;
+  ctx.font = `400 26px ${FONT}`;
+  ctx.fillText('Certificate of completion, awarded to', PAD, labelBaseline);
+
+  // ---- Recipient name (auto-shrink to fit)
+  let nameSize = 150;
+  ctx.font = `700 ${nameSize}px ${FONT}`;
+  while (ctx.measureText(recipientName).width > W - PAD * 2 && nameSize > 64) {
+    nameSize -= 4;
+    ctx.font = `700 ${nameSize}px ${FONT}`;
   }
-  ctx.fillText(recipientName, contentX, 320);
+  ctx.fillStyle = INK;
+  ctx.fillText(recipientName, PAD, nameBaseline);
 
-  // Description: "has successfully completed the course"
-  ctx.fillStyle = '#3a3a3a';
-  ctx.font = '400 18px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('has successfully completed the Delhi School of Retail course', contentX, 380);
+  // ---- Course title with lime marker
+  ctx.fillStyle = LIME;
+  roundRect(ctx, PAD, titleTop + 6, 12, titleLines.length * 58 - 4, 6);
+  ctx.fill();
+  ctx.fillStyle = INK2;
+  ctx.font = `600 52px ${FONT}`;
+  titleLines.forEach((line, i) => ctx.fillText(line, PAD + 34, titleTop + 48 + i * 58));
 
-  // ============ Course block — eyebrow + course title ============
-  ctx.fillStyle = '#6B6B6B';
-  ctx.font = '500 13px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('COURSE', contentX, 460);
+  // ---- Divider + facts row
+  ctx.fillStyle = LINE;
+  ctx.fillRect(PAD, factsTop, W - PAD * 2, 2);
 
-  // Course title — wrapped, bold
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = '700 36px "Bricolage Grotesque", sans-serif';
-  drawWrappedTextLeft(ctx, courseTitle, contentX, 500, W - contentX - 200, 44);
+  const lessons = Array.isArray(course?.lessons) ? course.lessons : [];
+  const minutes = lessons.reduce((s, l) => s + (parseInt(l?.duration, 10) || 0), 0);
+  const lengthText = `${lessons.length} lesson${lessons.length === 1 ? '' : 's'}${minutes ? `, ${minutes} min` : ''}`;
+  const issuedShort = issuedAt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const facts = [
+    ['Issued', issuedShort, FONT],
+    ['Course length', lengthText, FONT],
+    ['Instructor', instructorName || 'Delhi School of Retail', FONT],
+    ['Certificate ID', formatCertId(certId), 'ui-monospace, monospace']
+  ];
+  let fx = PAD;
+  const factsY = H - 92;
+  facts.forEach(([k, v, face]) => {
+    ctx.fillStyle = MUTED;
+    ctx.font = `400 17px ${FONT}`;
+    ctx.fillText(k, fx, factsY - 34);
+    ctx.fillStyle = INK;
+    ctx.font = `600 24px ${face}`;
+    ctx.fillText(v, fx, factsY);
+    fx += Math.max(ctx.measureText(v).width, 120) + 64;
+  });
 
-  // Description / mission line
-  ctx.fillStyle = '#6B6B6B';
-  ctx.font = '400 14px "Bricolage Grotesque", sans-serif';
-  const issuedDate = issuedAt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-  drawWrappedTextLeft(
-    ctx,
-    `Awarded on ${issuedDate} for completing the full course on Delhi School of Retail — free, practical, Hinglish-first learning for India's retail workforce.`,
-    contentX,
-    640,
-    W - contentX - 200,
-    20
-  );
-
-  // ============ VERIFIED BY SECTION ============
-  ctx.fillStyle = '#6B6B6B';
-  ctx.font = '500 13px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('VERIFIED BY', contentX, 800);
-
-  // Two signature blocks side by side — instructor + Delhi School of Retail
-  // Block 1: Instructor
-  const sig1X = contentX;
-  const sigBaselineY = 870;
-
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = 'italic 700 28px "Bricolage Grotesque", sans-serif';
-  ctx.fillText(instructorName, sig1X, sigBaselineY);
-
-  // Underline
-  ctx.strokeStyle = '#0A0A0A';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(sig1X, sigBaselineY + 16);
-  ctx.lineTo(sig1X + 220, sigBaselineY + 16);
-  ctx.stroke();
-
-  // Role
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = '700 13px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('INSTRUCTOR', sig1X, sigBaselineY + 38);
-
-  // Block 2: Delhi School of Retail platform
-  const sig2X = contentX + 320;
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = 'italic 700 28px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('Delhi School of Retail', sig2X, sigBaselineY);
-
-  ctx.strokeStyle = '#0A0A0A';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(sig2X, sigBaselineY + 16);
-  ctx.lineTo(sig2X + 220, sigBaselineY + 16);
-  ctx.stroke();
-
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = '700 13px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('ISSUING PLATFORM', sig2X, sigBaselineY + 38);
-
-  // ============ QR CODE in bottom-left (over the band area) ============
-  const qrSize = 110;
-  const qrX = bandX + bandW + 30;
-  const qrY = H - 200;
-
+  // ---- QR code, bottom-right
+  const qrSize = 130;
   try {
     const verifyUrl = `https://delhischoolofretail.com/verify.html?id=${certId}`;
     const qrDataUrl = await generateQrDataUrl(verifyUrl, qrSize * 2);
     if (qrDataUrl) {
       const qrImg = new Image();
-      await new Promise((resolve, reject) => {
-        qrImg.onload = resolve;
-        qrImg.onerror = reject;
-        qrImg.src = qrDataUrl;
-      });
-      // White backing for the QR
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
-      ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
-
-      // QR label
-      ctx.fillStyle = '#6B6B6B';
-      ctx.font = '500 10px "Bricolage Grotesque", sans-serif';
-      ctx.fillText('SCAN TO VERIFY', qrX, qrY + qrSize + 20);
+      await new Promise((resolve, reject) => { qrImg.onload = resolve; qrImg.onerror = reject; qrImg.src = qrDataUrl; });
+      ctx.drawImage(qrImg, W - PAD - qrSize, factsY - qrSize + 6, qrSize, qrSize);
     }
   } catch (err) {
     console.warn('[qr]', err);
-    // If QR generation fails, just skip it gracefully
   }
-
-  // ============ CERT ID box on bottom-right ============
-  const certBoxX = W - 380;
-  const certBoxY = H - 200;
-
-  ctx.fillStyle = '#6B6B6B';
-  ctx.font = '500 10px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('CERTIFICATE ID', certBoxX, certBoxY + 12);
-
-  ctx.fillStyle = '#0A0A0A';
-  ctx.font = '700 26px "Bricolage Grotesque", sans-serif';
-  ctx.fillText(formatCertId(certId), certBoxX, certBoxY + 50);
-
-  // Decorative line
-  ctx.strokeStyle = '#0A0A0A';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(certBoxX, certBoxY + 70);
-  ctx.lineTo(certBoxX + 280, certBoxY + 70);
-  ctx.stroke();
-
-  // Verification URL
-  ctx.fillStyle = '#6B6B6B';
-  ctx.font = '500 11px "Bricolage Grotesque", sans-serif';
-  ctx.fillText('Verify online at delhischoolofretail.com/verify', certBoxX, certBoxY + 92);
 
   // ============ Trigger PNG download ============
   canvas.toBlob((blob) => {
@@ -1958,9 +1860,9 @@ async function generateQrDataUrl(text, size) {
   off.width = finalSize;
   off.height = finalSize;
   const c = off.getContext('2d');
-  c.fillStyle = '#FFFFFF';
+  c.fillStyle = '#FAFAF7';
   c.fillRect(0, 0, finalSize, finalSize);
-  c.fillStyle = '#0A0A0A';
+  c.fillStyle = '#15171C';
   for (let r = 0; r < moduleCount; r++) {
     for (let col = 0; col < moduleCount; col++) {
       if (qr.isDark(r, col)) {
@@ -1971,23 +1873,19 @@ async function generateQrDataUrl(text, size) {
   return off.toDataURL('image/png');
 }
 
-function drawWrappedTextLeft(ctx, text, x, y, maxWidth, lineHeight) {
-  // Like drawWrappedText but left-aligned starting at x (not center)
-  const words = (text || '').split(' ');
+function wrapLines(ctx, text, maxWidth) {
+  const words = String(text).split(/\s+/);
   const lines = [];
   let line = '';
   for (const w of words) {
-    const tryLine = line ? line + ' ' + w : w;
-    if (ctx.measureText(tryLine).width > maxWidth && line) {
-      lines.push(line);
-      line = w;
-    } else {
-      line = tryLine;
-    }
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+    else line = test;
   }
   if (line) lines.push(line);
-  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+  return lines;
 }
+
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -1999,23 +1897,6 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
-  const words = text.split(' ');
-  const lines = [];
-  let line = '';
-  for (const w of words) {
-    const tryLine = line ? line + ' ' + w : w;
-    if (ctx.measureText(tryLine).width > maxWidth && line) {
-      lines.push(line);
-      line = w;
-    } else {
-      line = tryLine;
-    }
-  }
-  if (line) lines.push(line);
-  const offsetY = -((lines.length - 1) * lineHeight) / 2;
-  lines.forEach((l, i) => ctx.fillText(l, x, y + offsetY + i * lineHeight));
-}
 
 function certName() {
   // Best-effort name. Order of preference:
