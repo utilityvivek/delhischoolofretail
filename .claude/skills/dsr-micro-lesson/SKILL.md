@@ -19,6 +19,10 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   setting isn't given or verifiable, ask the owner (AskUserQuestion) or keep the
   line general. Don't invent statistics, prices or brand names. When the
   script makes a claim, say so in the hand-off so the owner can check it.
+- **Write for someone new to retail (owner rule).** Plain everyday words; explain any
+  store term the first time (e.g. "stockroom", "SOP", "POS") or avoid it; one
+  concrete example for every point; short lines; no step left implied. Before voicing,
+  re-read the script as a first-week associate and simplify anything they could miss.
 - One idea per video. Structure: hook in the first 3 s, the idea, one
   example from an organised-retail store, a one-line recap.
 - Hinglish the way floor staff talk; warm, friendly, real emotion.
