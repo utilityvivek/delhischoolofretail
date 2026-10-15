@@ -14,7 +14,8 @@
     "estimate": "node scripts/estimate-timing.mjs",
     "el-prompt": "node scripts/elevenlabs-prompt.mjs",
     "pdf": "node scripts/pdf.mjs",
-    "hero": "node scripts/hero.mjs"
+    "hero": "node scripts/hero.mjs",
+    "social": "node scripts/social.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",
