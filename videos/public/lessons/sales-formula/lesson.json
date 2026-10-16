@@ -2,7 +2,7 @@
   "title": "The Sales Formula: How the Numbers Connect",
   "course": "Management",
   "lessonLabel": "Micro-lesson",
-  "voiceover": null,
+  "voiceover": "voiceover.mp3",
   "voice": {
     "provider": "elevenlabs",
     "model": "eleven_v4",
@@ -16,16 +16,16 @@
       "text": "Store ki sales achanak nahi banti. Woh teen numbers ke guna se banti hai.",
       "say": "स्टोर की सेल्स अचानक नहीं बनती। वह तीन नंबर्स के गुणा से बनती है।",
       "tag": "curious",
-      "start": 0.15,
-      "end": 5.68
+      "start": 0,
+      "end": 4.653
     },
     {
       "id": "l2",
       "text": "Footfall, guna conversion rate, guna ABV.",
       "say": "फ़ुटफ़ॉल, गुणा कन्वर्ज़न रेट, गुणा ए-बी-वी।",
       "tag": "confident",
-      "start": 6.03,
-      "end": 8.85
+      "start": 5.18,
+      "end": 8.26
     },
     {
       "id": "l3",
@@ -33,32 +33,32 @@
       "say": "एक उदाहरण लेते हैं। एक दिन स्टोर में पाँच सौ कस्टमर आए।",
       "tag": "clear",
       "pauseBefore": "long",
-      "start": 9.75,
-      "end": 14.52
+      "start": 9.551,
+      "end": 13.852
     },
     {
       "id": "l4",
       "text": "Conversion rate bees pratishat raha, yaani sau bills bane.",
       "say": "कन्वर्ज़न रेट बीस प्रतिशत रहा, यानी सौ बिल्स बने।",
       "tag": "clear",
-      "start": 14.87,
-      "end": 18.66
+      "start": 14.425,
+      "end": 17.562
     },
     {
       "id": "l5",
       "text": "Aur ABV ek hazaar rupaye raha.",
       "say": "और ए-बी-वी एक हज़ार रुपये रहा।",
       "tag": "clear",
-      "start": 19.01,
-      "end": 21.47
+      "start": 18.067,
+      "end": 20.123
     },
     {
       "id": "l6",
       "text": "Toh sales hui: sau bills guna ek hazaar rupaye, yaani ek lakh rupaye.",
       "say": "तो सेल्स हुई: सौ बिल्स गुणा एक हज़ार रुपये, यानी एक लाख रुपये।",
       "tag": "confident",
-      "start": 21.82,
-      "end": 27.33
+      "start": 20.575,
+      "end": 24.947
     },
     {
       "id": "l7",
@@ -66,48 +66,48 @@
       "say": "अब देखिए, हर नंबर को सिर्फ़ दस प्रतिशत सुधारने का असर।",
       "tag": "curious",
       "pauseBefore": "long",
-      "start": 28.23,
-      "end": 32.79
+      "start": 25.795,
+      "end": 29.517
     },
     {
       "id": "l8",
       "text": "Footfall paanch sau se paanch sau pachaas.",
       "say": "फ़ुटफ़ॉल पाँच सौ से पाँच सौ पचास।",
       "tag": "clear",
-      "start": 33.14,
-      "end": 35.98
+      "start": 30.026,
+      "end": 32.319
     },
     {
       "id": "l9",
       "text": "Conversion bees se baais pratishat.",
       "say": "कन्वर्ज़न बीस से बाईस प्रतिशत।",
       "tag": "clear",
-      "start": 36.33,
-      "end": 38.4
+      "start": 32.702,
+      "end": 34.921
     },
     {
       "id": "l10",
       "text": "Aur ABV ek hazaar se gyaarah sau rupaye.",
       "say": "और ए-बी-वी एक हज़ार से ग्यारह सौ रुपये।",
       "tag": "clear",
-      "start": 38.75,
-      "end": 41.98
+      "start": 35.34,
+      "end": 37.954
     },
     {
       "id": "l11",
       "text": "Teeno saath sudhrein, toh sales ek lakh se badhkar lagbhag ek lakh taintees hazaar ho jaati hai.",
       "say": "तीनों साथ सुधरें, तो सेल्स एक लाख से बढ़कर लगभग एक लाख तैंतीस हज़ार हो जाती है।",
       "tag": "confident",
-      "start": 42.33,
-      "end": 49.2
+      "start": 38.46,
+      "end": 44.213
     },
     {
       "id": "l12",
       "text": "Yaani har number mein chhota sudhaar, sales mein bada farak.",
       "say": "यानी हर नंबर में छोटा सुधार, सेल्स में बड़ा फ़र्क।",
       "tag": "warmly",
-      "start": 49.55,
-      "end": 53.72
+      "start": 44.665,
+      "end": 48.271
     },
     {
       "id": "l13",
@@ -115,16 +115,16 @@
       "say": "और यू-पी-टी? वह ए-बी-वी के अंदर है।",
       "tag": "curious",
       "pauseBefore": "long",
-      "start": 54.62,
-      "end": 57.47
+      "start": 48.892,
+      "end": 51.755
     },
     {
       "id": "l14",
       "text": "ABV barabar hai UPT, guna ek item ki ausat keemat.",
       "say": "ए-बी-वी बराबर है यू-पी-टी, गुणा एक आइटम की औसत कीमत।",
       "tag": "clear",
-      "start": 57.82,
-      "end": 61.99
+      "start": 52.277,
+      "end": 56.379
     },
     {
       "id": "l15",
@@ -132,8 +132,8 @@
       "say": "फ़्लोर पर आपका हर काम इनमें से किसी न किसी नंबर को बढ़ाता है।",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 62.89,
-      "end": 68.43
+      "start": 56.995,
+      "end": 60.699
     },
     {
       "id": "l16",
@@ -141,16 +141,16 @@
       "say": "याद रखिए: सेल्स एक नंबर नहीं… तीन नंबर्स का नतीजा है।",
       "tag": "warmly, slowly",
       "pauseBefore": "long",
-      "start": 69.33,
-      "end": 74.07
+      "start": 61.362,
+      "end": 66.216
     },
     {
       "id": "l17",
       "text": "Agle module mein samjhenge daily target aur achievement.",
       "say": "अगले मॉड्यूल में समझेंगे डेली टारगेट और अचीवमेंट।",
       "tag": "confident",
-      "start": 74.42,
-      "end": 77.65
+      "start": 66.932,
+      "end": 70.067
     }
   ],
   "scenes": [
@@ -291,5 +291,12 @@
       "text": "Sales teen numbers ka nateeja hai.",
       "highlight": "teen numbers"
     }
-  ]
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
 }
