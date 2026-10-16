@@ -129,26 +129,50 @@
 /* ============================== POPULAR */
 .popular .section-head { margin-bottom: 20px; }
 
-/* ============================== HOW IT WORKS */
-.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--border); padding-top: 28px; }
-.how-grid b { display: block; font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 14px; }
-.how-grid h3 { font-size: 20px; font-weight: 650; letter-spacing: -0.015em; }
-.how-grid p { margin-top: 6px; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
-@media (max-width: 760px) { .how-grid { grid-template-columns: 1fr; gap: 24px; } }
-
-/* ============================== EMPLOYERS / CERTIFICATE */
-.cert-band {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 40px;
-}
-.cert-band h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
-.cert-band p { margin: 12px 0 22px; color: var(--ink-soft); font-size: 16px; max-width: 40ch; }
-.cert-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.cert-sample { max-width: 360px; justify-self: center; width: 100%; transform: rotate(-1.5deg); box-shadow: var(--shadow-lift); }
-.cert-sample .ptag-title { font-size: 22px; }
-@media (max-width: 760px) {
-  .cert-band { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
-  .cert-sample { order: -1; }
+/* ============================== HOW IT WORKS: steps, then learners | hiring managers */
+.how-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 16px; }
+.how-steps li { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.how-steps b { width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; background: var(--sunken); display: grid; place-items: center; font-size: 15px; }
+.how-steps strong { display: block; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.how-steps span { font-size: 13px; color: var(--muted); }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.side { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 340px; padding: 28px; border-radius: 26px; }
+.side-learn { background: var(--accent); color: var(--ink); }
+.side-hire { background: var(--ink); color: var(--surface); }
+.side-tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.side h3 { max-width: 14ch; margin: 10px 0 14px; font-size: clamp(26px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+.side-list { display: flex; flex-direction: column; gap: 9px; max-width: 32ch; font-size: 15px; font-weight: 500; position: relative; z-index: 1; }
+.side-list li { list-style: none; display: flex; align-items: center; gap: 10px; }
+.tick { width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--accent); }
+.side-learn .btn { align-self: flex-start; margin-top: 26px; position: relative; z-index: 1; }
+.side-art { position: absolute; right: -30px; bottom: -24px; width: 250px; height: 250px; pointer-events: none; }
+.side-art .pg { position: absolute; padding: 14px; border-radius: 12px; background: var(--surface); box-shadow: 0 20px 40px -20px rgba(21,23,28,.4); }
+.side-art .p1 { right: 40px; bottom: 20px; width: 170px; height: 220px; transform: rotate(6deg); }
+.side-art .p2 { right: 70px; bottom: 70px; width: 210px; height: 140px; transform: rotate(-5deg); border-bottom: 5px solid var(--ink); }
+.side-art .ln { height: 6px; margin: 6px 0; border-radius: 3px; background: var(--sunken); }
+.side-art small { display: block; font-size: 9px; color: var(--muted); }
+.side-art strong { display: block; margin: 2px 0; font-size: 19px; font-weight: 750; letter-spacing: -.03em; }
+.side-art em { display: block; padding-left: 5px; border-left: 3px solid var(--accent); font-style: normal; font-size: 10px; color: var(--ink-soft); }
+.side-art .id { margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--border); }
+.side-hire p { max-width: 38ch; font-size: 15px; color: rgba(255,255,255,.68); }
+.hire-form { display: flex; gap: 8px; margin-top: 22px; padding: 6px; border-radius: 16px; background: var(--surface); }
+.hire-form input { flex: 1; min-width: 0; padding: 0 12px; border: 0; outline: 0; background: none; color: var(--ink); font-family: ui-monospace, monospace; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; }
+.hire-form input::placeholder { color: var(--muted-soft); }
+.hire-form:focus-within { box-shadow: 0 0 0 3px rgba(197,248,42,.5); }
+.hire-form .btn { height: 48px; }
+.hire-eg { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 12px; margin-top: 12px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; }
+.hire-eg .tick { grid-row: span 2; width: 30px; height: 30px; background: var(--accent); color: var(--ink); }
+.hire-eg b { font-size: 15px; }
+.hire-eg small { font-size: 12.5px; color: rgba(255,255,255,.6); }
+.hire-eg .eg { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; }
+.hire-foot { margin-top: auto; padding-top: 16px; font-size: 13px; color: rgba(255,255,255,.5); }
+@media (max-width: 860px) {
+  .how-steps { grid-template-columns: 1fr; gap: 8px; }
+  .sides { grid-template-columns: 1fr; }
+  .side { min-height: 0; padding: 22px; }
+  .side-learn { padding-bottom: 170px; }
+  .side-art { right: -10px; transform: scale(.8); transform-origin: right bottom; }
+  .hire-form .btn { padding: 0 16px; }
 }
 
 /* ============================== PERSONAL HOME (signed in) */
@@ -280,35 +304,44 @@
     <div class="card-grid" id="popular-grid"></div>
   </section>
 
-  <!-- ============================== HOW IT WORKS -->
-  <section id="how">
-    <h2 class="h2" style="margin-bottom: 20px;">How it works</h2>
-    <div class="how-grid">
-      <div><b>1</b><h3>Sign in with Google</h3><p>No password, no card. Your account is ready in one tap.</p></div>
-      <div><b>2</b><h3>Watch a 10-minute lesson</h3><p>On your break, on your phone. Pick up where you left off.</p></div>
-      <div><b>3</b><h3>Pass the quiz, get certified</h3><p>Each certificate has an ID that employers can check online.</p></div>
-    </div>
-  </section>
-
-  <!-- ============================== CERTIFICATE / EMPLOYERS -->
-  <section>
-    <div class="cert-band">
-      <div>
-        <h2>A certificate your next employer can check</h2>
-        <p>Finish a course and you get a certificate with its own ID. Share it on WhatsApp or LinkedIn. Hiring managers can confirm it in seconds.</p>
-        <div class="cert-actions">
-          <a href="login.html?signup=1" class="btn btn-dark btn-lg">Start learning free</a>
-          <a href="verify.html" class="btn btn-ghost btn-lg">Verify a certificate</a>
+  <!-- ============================== HOW IT WORKS + LEARNERS / HIRING MANAGERS -->
+  <section id="how" aria-labelledby="how-title">
+    <h2 class="h2" id="how-title">How it works</h2>
+    <ol class="how-steps">
+      <li><b>1</b><p><strong>Sign in with Google</strong><span>One tap, no password</span></p></li>
+      <li><b>2</b><p><strong>Watch, then quiz</strong><span>Short Hinglish lessons</span></p></li>
+      <li><b>3</b><p><strong>Get certified</strong><span>With an ID anyone can check</span></p></li>
+    </ol>
+    <div class="sides">
+      <div class="side side-learn">
+        <span class="side-tag">For learners</span>
+        <h3>Learn it. Prove it. Get hired.</h3>
+        <ul class="side-list">
+          <li><i class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>A certificate for every course</li>
+          <li><i class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>A resume that lists them for you</li>
+          <li><i class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Share on WhatsApp or LinkedIn</li>
+        </ul>
+        <a href="login.html?signup=1" class="btn btn-dark btn-lg">Start learning free</a>
+        <div class="side-art" aria-hidden="true">
+          <div class="pg p1"><div class="ln" style="width:60%;height:9px;background:var(--ink)"></div><div class="ln" style="width:40%"></div><div class="ln" style="margin-top:14px"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="margin-top:14px;width:50%;background:var(--accent)"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+          <div class="pg p2"><small>Certificate of completion</small><strong>Your name here</strong><em>Handling difficult customers</em><small class="id">ID ABC-123-XYZ</small></div>
         </div>
       </div>
-      <div class="ptag cert-sample" aria-label="Sample certificate">
-        <span class="ptag-hole"></span>
-        <span class="ptag-head">Certificate of completion</span>
-        <span class="ptag-body">
-          <span class="ptag-title">Your name here</span>
-          <span class="ptag-desc">Handling difficult customers</span>
-          <span class="ptag-foot"><span class="ptag-meta" style="text-align:left">Delhi School of Retail</span><span class="ptag-meta">ID ABC-123-XYZ</span></span>
-        </span>
+      <div class="side side-hire">
+        <span class="side-tag">For hiring managers</span>
+        <h3>Check a candidate in seconds.</h3>
+        <p>Every certificate and resume has an ID. Type it in to see who earned it, which course and when.</p>
+        <form class="hire-form" action="verify.html" method="get" role="search">
+          <label for="hire-id" class="sr-only">Certificate or resume ID</label>
+          <input id="hire-id" name="id" type="text" placeholder="ABC-123-XYZ" maxlength="11" minlength="9" required autocomplete="off" spellcheck="false" />
+          <button type="submit" class="btn btn-accent">Verify</button>
+        </form>
+        <div class="hire-eg" aria-label="Example result">
+          <i class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>
+          <b><span class="eg">Example</span>Verified: Priya Sharma</b>
+          <small>From Welcome to Help · 8 lessons · 15 Oct 2026</small>
+        </div>
+        <p class="hire-foot">Free for employers. No sign-in needed.</p>
       </div>
     </div>
   </section>
@@ -372,6 +405,13 @@
         .map(c => `<a href="courses.html?cat=${encodeURIComponent(c)}">${escapeHtml(c)}</a>`).join('');
     }
   }
+
+  // ---------- hiring managers: format the ID as XXX-XXX-XXX while typing
+  const hireId = document.getElementById('hire-id');
+  hireId.addEventListener('input', () => {
+    const raw = hireId.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9);
+    hireId.value = raw.length > 6 ? `${raw.slice(0, 3)}-${raw.slice(3, 6)}-${raw.slice(6)}` : raw.length > 3 ? `${raw.slice(0, 3)}-${raw.slice(3)}` : raw;
+  });
 
   // ---------- signed in: personal home
   const playIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#15171C" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
