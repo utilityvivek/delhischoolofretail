@@ -10,6 +10,14 @@
     "name": "Viraj - Energetic & Clear Hindi Narrator"
   },
   "titleHi": "Upsell bina dabaav ke",
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  },
   "lines": [
     {
       "id": "l1",
@@ -17,13 +25,13 @@
       "say": "सारा को रोज़ के लिए वॉकिंग शूज़ चाहिए। उन्होंने तीन हज़ार का एक मॉडल पसंद भी कर लिया।",
       "tag": "calm",
       "start": 0,
-      "end": 5.276
+      "end": 5.272
     },
     {
       "id": "l2",
       "text": "Farhan ne poocha: Ma'am, aap din mein kitni der khadi rehti hain? Jawab mila: main teacher hoon, lagbhag poora din.",
       "say": "फ़रहान ने पूछा: मैम, आप दिन में कितनी देर खड़ी रहती हैं? जवाब मिला: मैं टीचर हूँ, लगभग पूरा दिन।",
-      "start": 5.917,
+      "start": 5.918,
       "end": 13.101
     },
     {
@@ -39,7 +47,7 @@
       "text": "Dhyaan dein: behtar version, sabse mehnga version nahi hai. Woh hai jo zaroorat se mel khaaye.",
       "say": "ध्यान दें: बेहतर वर्ज़न, सबसे महँगा वर्ज़न नहीं है। वह है जो ज़रूरत से मेल खाए।",
       "start": 21.647,
-      "end": 27.495
+      "end": 27.493
     },
     {
       "id": "l5",
@@ -61,7 +69,7 @@
       "text": "Farhan ne fark ko aasaan banaaya: agar aap inhe saal bhar roz pehnengi, toh yeh fark roz ke lagbhag do rupaye hai.",
       "say": "फ़रहान ने फ़र्क़ को आसान बनाया: अगर आप इन्हें साल भर रोज़ पहनेंगी, तो यह फ़र्क़ रोज़ के लगभग दो रुपये है।",
       "pauseBefore": "long",
-      "start": 36.446,
+      "start": 36.465,
       "end": 43.501
     },
     {
@@ -70,15 +78,15 @@
       "say": "और कहा: दोनों पहनकर चलिए, फिर जो आरामदायक लगे, वही लीजिए।",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 43.977,
-      "end": 48.201
+      "start": 45.477,
+      "end": 49.701
     },
     {
       "id": "l9",
       "text": "Sara ne fark khud mehsoos kiya, aur behtar model chuna. Nirnay unka tha.",
       "say": "सारा ने फ़र्क़ ख़ुद महसूस किया, और बेहतर मॉडल चुना। निर्णय उनका था।",
-      "start": 48.633,
-      "end": 53.214
+      "start": 50.133,
+      "end": 54.714
     },
     {
       "id": "l10",
@@ -86,37 +94,37 @@
       "say": "अपसेलिंग और दबाव में फ़र्क़ समझिए।",
       "tag": "serious",
       "pauseBefore": "long",
-      "start": 53.736,
-      "end": 56.171
+      "start": 55.236,
+      "end": 57.671
     },
     {
       "id": "l11",
       "text": "Hara signal: behtar version zaroorat poori karta hai, aur budget mein jagah hai. Sujhaav dijiye.",
       "say": "हरा सिग्नल: बेहतर वर्ज़न ज़रूरत पूरी करता है, और बजट में जगह है। सुझाव दीजिए।",
-      "start": 56.791,
-      "end": 62.427
+      "start": 58.291,
+      "end": 63.927
     },
     {
       "id": "l12",
       "text": "Peela signal: budget tight hai. Ek baar fark bataaiye, phir customer ki baat maaniye.",
       "say": "पीला सिग्नल: बजट टाइट है। एक बार फ़र्क़ बताइए, फिर कस्टमर की बात मानिए।",
-      "start": 62.944,
-      "end": 68.027
+      "start": 64.444,
+      "end": 69.514
     },
     {
       "id": "l13",
       "text": "Laal signal: behtar version ki zaroorat hi nahi, ya customer ne saaf mana kar diya. Tab upsell mat kijiye.",
       "say": "लाल सिग्नल: बेहतर वर्ज़न की ज़रूरत ही नहीं, या कस्टमर ने साफ़ मना कर दिया। तब अपसेल मत कीजिए।",
-      "start": 68.458,
-      "end": 75.122
+      "start": 69.958,
+      "end": 76.617
     },
     {
       "id": "l14",
       "text": "Aur pehle chune hue product ko kabhi bura mat bataaiye. Customer ne use pasand kiya tha.",
       "say": "और पहले चुने हुए प्रोडक्ट को कभी बुरा मत बताइए। कस्टमर ने उसे पसंद किया था।",
       "tag": "serious",
-      "start": 75.569,
-      "end": 80.59
+      "start": 77.069,
+      "end": 82.089
     },
     {
       "id": "l15",
@@ -124,8 +132,8 @@
       "say": "याद रखिए: अपसेलिंग तब सही है, जब कस्टमर को बेहतर मिले, सिर्फ़ स्टोर को नहीं।",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 81.109,
-      "end": 86.596
+      "start": 82.609,
+      "end": 88.111
     }
   ],
   "scenes": [
@@ -278,12 +286,12 @@
         "value": "≈ ₹2",
         "label": "roz",
         "at": "l7",
-        "delay": 6.5
+        "delay": 6.2
       },
       "note": {
         "text": "Agar saal bhar roz pehne jaayein (ek aasaan andaaza)",
         "at": "l7",
-        "delay": 7.3
+        "delay": 4.2
       }
     },
     {
@@ -381,13 +389,5 @@
       "text": "Upsell tab, jab customer ko behtar mile.",
       "highlight": "customer ko behtar mile."
     }
-  ],
-  "voiceUsed": {
-    "model": "eleven_v4",
-    "voice": "Viraj - Energetic & Clear Hindi Narrator",
-    "voice_id": "FmBhnvP58BK0vz65OOj7",
-    "take": 1,
-    "prompt": "voiceover.elevenlabs-prompt.txt",
-    "cleaned": true
-  }
+  ]
 }
