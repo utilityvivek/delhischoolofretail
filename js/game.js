@@ -12,8 +12,11 @@ import { XP, LEVELS, BADGES, levelFor, nextBadgeHint, applyEvent, backfillGame, 
 
 export { XP, LEVELS, BADGES, levelFor, nextBadgeHint, shortName, storeKeyFor, freezesAvailable };
 
+let serverOff = false;  // the server said it isn't set up yet; don't ask again on this page
+
 /** POST to our server with the learner's sign-in token. Returns { notConfigured: true } before setup. */
 async function api(path, body) {
+  if (serverOff) return { notConfigured: true };
   const user = auth.currentUser;
   if (!user) throw new Error('Sign in again to continue');
   let res;
@@ -28,7 +31,10 @@ async function api(path, body) {
   }
   const data = await res.json().catch(() => null);
   // 'not-configured' from our server, or no server code at all (static host answers 404/405/501)
-  if ((res.status === 503 && data?.error === 'not-configured') || (!data && [404, 405, 501].includes(res.status))) return { notConfigured: true };
+  if ((res.status === 503 && data?.error === 'not-configured') || (!data && [404, 405, 501].includes(res.status))) {
+    serverOff = true;
+    return { notConfigured: true };
+  }
   if (!res.ok) {
     const err = new Error(data?.error || `Something went wrong (${res.status})`);
     err.status = res.status;
@@ -98,7 +104,8 @@ export function showXpPop(amount) {
 async function legacyInit(uid, data) {
   const snap = await getDocs(query(collection(db, 'enrollments'), where('userId', '==', uid)));
   const game = backfillGame(snap.docs.map(d => d.data()));
-  await setDoc(doc(db, 'users', uid), { game }, { merge: true });
+  // Refused once the stricter rules are live; the XP still shows on the page
+  await setDoc(doc(db, 'users', uid), { game }, { merge: true }).catch(err => console.warn('[game init]', err.code || err.message));
   const user = { ...data, game };
   legacySyncBoard(uid, user).catch(() => {});
   return { user, game };

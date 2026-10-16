@@ -972,7 +972,7 @@ import {
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
 import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak } from './js/util.js?v=20261016-c';
-import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-d';
+import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-e';
 
 setupNav();
 
@@ -2211,7 +2211,7 @@ async function markLessonDone(lessonId) {
     }
     render();
   } catch (err) {
-    toast(err.message, 'error');
+    toast(err.code === 'permission-denied' ? "Progress can't be saved right now. Please try again in a little while." : err.message, 'error');
   } finally {
     markingLesson = false;
   }

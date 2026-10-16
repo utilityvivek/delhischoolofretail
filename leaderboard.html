@@ -108,7 +108,7 @@
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs } from './js/firebase.js?v=20261016-a';
   import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261016-c';
-  import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261016-d';
+  import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261016-e';
 
   setupNav();
   const root = document.getElementById('lb-root');
@@ -142,7 +142,8 @@
 
   async function refresh(sync) {
     try {
-      if (sync) await syncLeaderboard(me.uid, myDoc);
+      // Updating my own row is optional; the board still loads without it
+      if (sync) await syncLeaderboard(me.uid, myDoc).catch(err => console.warn('[leaderboard sync]', err.code || err.message));
       const snap = await getDocs(collection(db, 'leaderboard'));
       rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     } catch (err) {
