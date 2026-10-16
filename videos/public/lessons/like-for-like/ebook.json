@@ -1,0 +1,172 @@
+{
+  "title": "Like-for-Like Growth: Comparing Fairly",
+  "subtitle": "Kul growth aur like-for-like growth ka farak, aur apne store ke numbers ki nishpaksh tulna kaise karein.",
+  "learn": [
+    "Like-for-like (same-store) growth ki paribhasha",
+    "Kul growth aur LFL growth ka farak, udaharan ke saath",
+    "Ek store ke liye sahi period se tulna"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "25% growth, par kis wajah se?",
+    "story": "Ek retail chain ki sales pichhle saal se 25% badhi. Pehli nazar mein lagta hai ki har store ne behtar kiya. Par is saal chain ne do naye stores bhi khole the.",
+    "paras": [
+      "Jab naye stores khulte hain, toh kul sales apne aap badh jaati hai. Isse yeh pata nahi chalta ki purane stores ka performance sudhra ya nahi.",
+      "Isliye retail mein like-for-like growth dekhi jaati hai. Yeh sirf un stores ki tulna karti hai jo dono samay-avadhiyon mein khule the, aur hamesha same period se."
+    ],
+    "quote": "Sahi tulna se hi sahi nishkarsh nikalta hai."
+  },
+  "why": [
+    {
+      "icon": "eye",
+      "t": "Asli performance",
+      "d": "LFL batata hai ki maujooda stores sach mein kitna behtar kar rahe hain."
+    },
+    {
+      "icon": "clock",
+      "t": "Season ka asar alag",
+      "d": "Same period se tulna karne par festival aur season ka asar barabar ho jaata hai."
+    },
+    {
+      "icon": "check",
+      "t": "Sahi faisle",
+      "d": "Sahi tulna se pata chalta hai ki kya kaam kar raha hai aur kahan sudhaar chahiye."
+    }
+  ],
+  "terms": [
+    [
+      "Like-for-like (LFL)",
+      "Sirf un stores ki growth jo dono samay-avadhiyon mein khule the. Ise same-store growth bhi kehte hain."
+    ],
+    [
+      "YoY",
+      "Year-on-year: is saal ke kisi period ki pichhle saal ke same period se tulna."
+    ],
+    [
+      "Kul growth",
+      "Sabhi stores, naye stores sahit, ki kul sales mein badhotri."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Kul growth nikaaliye",
+      "what": "Is saal ki kul sales ko pichhle saal ki kul sales se milaaiye. Ismein naye stores ki sales bhi shaamil hoti hai.",
+      "say": [
+        "Pichhle saal: 10 stores, ₹10 crore.",
+        "Is saal: 12 stores, ₹12.5 crore = +25%."
+      ],
+      "tip": "Kul growth zaroori hai, par yeh akele poori kahani nahi batati."
+    },
+    {
+      "t": "LFL growth nikaaliye",
+      "what": "Naye stores ki sales hata dijiye. Sirf un stores ki sales ki tulna kijiye jo pichhle saal bhi khule the.",
+      "say": [
+        "Naye stores: ₹1.5 crore.",
+        "Purane 10 stores: ₹11 crore vs ₹10 crore = +10% LFL."
+      ],
+      "tip": "Kitne mahine purana store LFL mein gina jaaye, aur renovation ya band rahe din kaise gine jaayein, yeh har company tay karti hai."
+    },
+    {
+      "t": "Ek store ke liye sahi period",
+      "what": "Apne store ke numbers ki tulna hamesha same period se kijiye: Diwali ke mahine ki pichhle saal ke Diwali ke mahine se, Saturday ki pichhle Saturday se.",
+      "say": [
+        "Sahi: is Diwali month vs pichhla Diwali month.",
+        "Galat: Diwali month vs koi aam mahina."
+      ],
+      "tip": "Festival ki tareekh har saal badalti hai. Isliye store ki report jis tarah tulna karti hai, wahi follow kijiye."
+    }
+  ],
+  "example": {
+    "setting": "Ek retail chain. Pichhle saal 10 stores aur ₹10 crore sales. Is saal 2 naye stores khule.",
+    "bad": [
+      [
+        "Stores",
+        "12 (2 naye sahit)"
+      ],
+      [
+        "Sales",
+        "₹12.5 crore"
+      ],
+      [
+        "Growth",
+        "+25%"
+      ]
+    ],
+    "badNote": "Badhotri ka ek bada hissa naye stores se aaya.",
+    "good": [
+      [
+        "Stores",
+        "Wahi 10 purane stores"
+      ],
+      [
+        "Sales",
+        "₹11 crore vs ₹10 crore"
+      ],
+      [
+        "Growth",
+        "+10% LFL"
+      ]
+    ],
+    "goodNote": "Yahi maujooda stores ki asli growth hai."
+  },
+  "lines": [
+    "Kya yeh growth kul hai ya like-for-like?",
+    "Pichhle saal ke same period mein hamari sales kitni thi?",
+    "Is saal festival kis hafte mein tha, aur pichhle saal kab?",
+    "Kya pichhle saal store kisi din band ya renovation mein tha?",
+    "Hamara LFL growth chain ke average se kaisa hai?",
+    "Kaun si category LFL mein sabse zyada badh rahi hai?",
+    "Is Saturday ki sales pichhle Saturday se kaisi hai?",
+    "Sahi tulna ke liye report ka kaun sa column dekhein?"
+  ],
+  "dont": [
+    "Diwali month ki tulna aam mahine se",
+    "Naye stores ki sales ko purane stores mein milaana",
+    "Sirf kul growth dekhkar nishkarsh",
+    "Saturday ki tulna Monday se"
+  ],
+  "careful": [
+    "LFL ki paribhasha company tay karti hai",
+    "Festival ki tareekh har saal badalti hai",
+    "Store ki report hi aadhikarik source"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: pichhle saal 8 stores, ₹16 crore; is saal 10 stores, ₹21 crore, jismein naye stores ki sales ₹3 crore. Doosra kul growth aur LFL growth nikaale.",
+    "check": [
+      "Main like-for-like growth ki paribhasha jaanta/jaanti hoon",
+      "Main kul growth aur LFL growth mein farak samjha sakta/sakti hoon",
+      "Main LFL growth nikaal sakta/sakti hoon",
+      "Main apne store ki tulna same period se karta/karti hoon",
+      "Mujhe pata hai ki LFL ki paribhasha company tay karti hai"
+    ],
+    "write": "Abhyaas: pichhle saal 8 stores, ₹16 crore; is saal 10 stores, ₹21 crore (naye stores ₹3 crore). Kul aur LFL growth? (Uttar: 31.25% aur 12.5%)"
+  },
+  "rule": "Sahi tulna, sahi nishkarsh.",
+  "ruleHighlight": "sahi nishkarsh",
+  "ruleSub": "Same stores, same period.",
+  "lesson": "Micro-lesson · Like-for-Like Growth: Comparing Fairly",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek chain, do growth numbers",
+    "bad": "Kul growth",
+    "good": "Like-for-like",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}

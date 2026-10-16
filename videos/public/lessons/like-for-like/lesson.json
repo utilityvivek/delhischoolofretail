@@ -1,0 +1,40 @@
+{
+  "title": "Like-for-Like Growth: Comparing Fairly",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Like-for-like: sahi tulna kaise karein",
+  "lines": [
+    {"id":"l1","text":"Ek retail chain ki sales pichhle saal se pachchees pratishat badhi. Kya iska matlab hai ki har store ne behtar kiya?","say":"एक रिटेल चेन की सेल्स पिछले साल से पच्चीस प्रतिशत बढ़ी। क्या इसका मतलब है कि हर स्टोर ने बेहतर किया?","tag":"curious","start":0.15,"end":8.38},
+    {"id":"l2","text":"Zaroori nahi. Ho sakta hai yeh badhotri naye stores khulne se aayi ho.","say":"ज़रूरी नहीं। हो सकता है यह बढ़ोतरी नए स्टोर्स खुलने से आई हो।","tag":"serious","start":8.73,"end":13.88},
+    {"id":"l3","text":"Isliye retail mein like-for-like growth dekhi jaati hai, jise same-store growth bhi kehte hain.","say":"इसलिए रिटेल में लाइक-फ़ॉर-लाइक ग्रोथ देखी जाती है, जिसे सेम-स्टोर ग्रोथ भी कहते हैं।","tag":"clear","pauseBefore":"long","start":14.78,"end":20.49},
+    {"id":"l4","text":"Ismein sirf un stores ki tulna hoti hai jo dono samay-avadhiyon mein khule the.","say":"इसमें सिर्फ़ उन स्टोर्स की तुलना होती है जो दोनों समय-अवधियों में खुले थे।","tag":"clear","start":20.84,"end":26.38},
+    {"id":"l5","text":"Aur tulna hamesha same period se hoti hai, jaise is saal ka October, pichhle saal ke October se.","say":"और तुलना हमेशा सेम पीरियड से होती है, जैसे इस साल का अक्टूबर, पिछले साल के अक्टूबर से।","tag":"clear","start":26.73,"end":34.16},
+    {"id":"l6","text":"Ek udaharan lete hain.","say":"एक उदाहरण लेते हैं।","tag":"calm","pauseBefore":"long","start":35.06,"end":36.75},
+    {"id":"l7","text":"Pichhle saal chain ke das stores the, aur sales das crore rupaye rahi.","say":"पिछले साल चेन के दस स्टोर्स थे, और सेल्स दस करोड़ रुपये रही।","tag":"clear","start":37.1,"end":42.43},
+    {"id":"l8","text":"Is saal do naye stores khule, aur kul sales saadhe baarah crore ho gayi. Yaani pachchees pratishat growth.","say":"इस साल दो नए स्टोर्स खुले, और कुल सेल्स साढ़े बारह करोड़ हो गई। यानी पच्चीस प्रतिशत ग्रोथ।","tag":"clear","start":42.78,"end":50.03},
+    {"id":"l9","text":"Par inmein se dedh crore ki sales naye stores se aayi.","say":"पर इनमें से डेढ़ करोड़ की सेल्स नए स्टोर्स से आई।","tag":"clear","start":50.38,"end":54.76},
+    {"id":"l10","text":"Purane das stores ki sales gyaarah crore rahi. Yaani like-for-like growth sirf das pratishat.","say":"पुराने दस स्टोर्स की सेल्स ग्यारह करोड़ रही। यानी लाइक-फ़ॉर-लाइक ग्रोथ सिर्फ़ दस प्रतिशत।","tag":"confident","start":55.11,"end":60.65},
+    {"id":"l11","text":"Asli tasveer yahi hai: maujooda stores kitna behtar kar rahe hain.","say":"असली तस्वीर यही है: मौजूदा स्टोर्स कितना बेहतर कर रहे हैं।","tag":"confident","start":61,"end":65.56},
+    {"id":"l12","text":"Ek store ke liye bhi yahi niyam lagu hota hai.","say":"एक स्टोर के लिए भी यही नियम लागू होता है।","tag":"clear","pauseBefore":"long","start":66.46,"end":70.45},
+    {"id":"l13","text":"Diwali ke mahine ki tulna, pichhle saal ke Diwali ke mahine se kijiye, kisi aam mahine se nahi.","say":"दिवाली के महीने की तुलना, पिछले साल के दिवाली के महीने से कीजिए, किसी आम महीने से नहीं।","tag":"clear","start":70.8,"end":78.24},
+    {"id":"l14","text":"Aur Saturday ki tulna pichhle Saturday se kijiye, Monday se nahi.","say":"और सैटरडे की तुलना पिछले सैटरडे से कीजिए, मंडे से नहीं।","tag":"clear","start":78.59,"end":83.15},
+    {"id":"l15","text":"Like-for-like ki exact paribhasha, jaise store kitna purana ho, har company tay karti hai. Isliye apne store ki report ka niyam samjhiye.","say":"लाइक-फ़ॉर-लाइक की एग्ज़ैक्ट परिभाषा, जैसे स्टोर कितना पुराना हो, हर कंपनी तय करती है। इसलिए अपने स्टोर की रिपोर्ट का नियम समझिए।","tag":"serious","start":83.5,"end":92.47},
+    {"id":"l16","text":"Yaad rakhiye: sahi tulna se hi sahi nishkarsh nikalta hai.","say":"याद रखिए: सही तुलना से ही… सही निष्कर्ष निकलता है।","tag":"warmly, slowly","pauseBefore":"long","start":93.37,"end":97.54},
+    {"id":"l17","text":"Agle module mein samjhenge stock ke numbers: sell-through, stock cover aur out-of-stock.","say":"अगले मॉड्यूल में समझेंगे स्टॉक के नंबर्स: सेल-थ्रू, स्टॉक कवर और आउट-ऑफ़-स्टॉक।","tag":"confident","start":97.89,"end":103.02}
+  ],
+  "scenes": [
+    {"type":"hook","from":"l1","kicker":"Chain ki growth","text":"+25%. Par kaise?","highlight":"Par kaise?","visual":{"set":"supermarket","wall":"#EEF2F4","cast":{"associate":"priya","customer":"rahul"},"beats":[{"associate":{"x":900,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1200,"snap":true,"look":"left","arms":"down","mouth":"smile"}}],"zoom":1}},
+    {"type":"points","from":"l3","title":"Like-for-like growth","items":[{"icon":"store","text":"Sirf wahi stores jo dono samay khule the","at":"l4"},{"icon":"clock","text":"Same period se tulna: Oct vs pichhla Oct","at":"l5"}]},
+    {"type":"bigNumber","from":"l6","value":"10","unit":"stores","caption":"Pichhle saal: 10 stores, ₹10 crore sales","icon":"store"},
+    {"type":"compare","from":"l8","bad":{"label":"Kul growth (naye stores sahit)","text":"12 stores · ₹12.5 cr · +25%"},"good":{"label":"Like-for-like","text":"Wahi 10 stores · ₹11 cr · +10%","at":"l10"}},
+    {"type":"points","from":"l12","title":"Ek store ke liye","items":[{"icon":"star","text":"Diwali vs pichhli Diwali","at":"l13"},{"icon":"clock","text":"Saturday vs pichhla Saturday","at":"l14"},{"icon":"tag","text":"Store report ka niyam samjhiye","at":"l15"}],"visual":{"set":"supermarket","wall":"#EEF2F4","cast":{"associate":"priya","customer":"rahul"},"beats":[{"associate":{"x":900,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1200,"snap":true,"look":"left","arms":"down","mouth":"smile"}}]}},
+    {"type":"recap","from":"l16","head":"Yaad rakhiye","text":"Sahi tulna, sahi nishkarsh.","highlight":"sahi nishkarsh"}
+  ]
+}

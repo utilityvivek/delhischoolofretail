@@ -1144,7 +1144,8 @@
           "pdf": "Mini ebook",
           "review": true,
           "status": "todo",
-          "titleHi": "Like-for-like: sahi tulna kaise karein"
+          "titleHi": "Like-for-like: sahi tulna kaise karein",
+          "lessonSlug": "like-for-like"
         },
         {
           "n": 10,
