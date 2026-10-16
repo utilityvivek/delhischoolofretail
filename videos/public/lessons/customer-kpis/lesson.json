@@ -1,0 +1,361 @@
+{
+  "title": "Customer Numbers: Feedback, NPS and Repeat Customers",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Customer ke numbers: feedback, NPS, repeat customer",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Customer ne jaate hue kaha: bahut achha anubhav raha. Par kya woh dobara aayengi?",
+      "say": "कस्टमर ने जाते हुए कहा: बहुत अच्छा अनुभव रहा। पर क्या वह दोबारा आएँगी?",
+      "tag": "curious",
+      "start": 0,
+      "end": 6.115
+    },
+    {
+      "id": "l2",
+      "text": "Customer anubhav ke teen mukhya KPIs hain: feedback, NPS aur repeat customers.",
+      "say": "कस्टमर अनुभव के तीन मुख्य के-पी-आई हैं: फ़ीडबैक, एन-पी-एस और रिपीट कस्टमर्स।",
+      "tag": "clear",
+      "start": 6.723,
+      "end": 12.27
+    },
+    {
+      "id": "l3",
+      "text": "Pehla, feedback: customer ki seedhi raay, feedback form, SMS survey ya online review se.",
+      "say": "पहला, फ़ीडबैक: कस्टमर की सीधी राय, फ़ीडबैक फ़ॉर्म, एस-एम-एस सर्वे या ऑनलाइन रिव्यू से।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 13.391,
+      "end": 19.641
+    },
+    {
+      "id": "l4",
+      "text": "Kai stores ise ek se paanch ke scale par maapte hain, aur ise CSAT, yaani customer satisfaction score, kehte hain.",
+      "say": "कई स्टोर्स इसे एक से पाँच के स्केल पर मापते हैं, और इसे सी-सैट, यानी कस्टमर सैटिस्फ़ैक्शन स्कोर, कहते हैं।",
+      "tag": "clear",
+      "start": 20.215,
+      "end": 27.348
+    },
+    {
+      "id": "l5",
+      "text": "Doosra, NPS, yaani Net Promoter Score. Customer se ek sawal poocha jaata hai:",
+      "say": "दूसरा, एन-पी-एस, यानी नेट प्रमोटर स्कोर। कस्टमर से एक सवाल पूछा जाता है:",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 28.095,
+      "end": 33.494
+    },
+    {
+      "id": "l6",
+      "text": "Zero se das ke scale par, aap is store ko apne doston ko kitna recommend karenge?",
+      "say": "ज़ीरो से दस के स्केल पर, आप इस स्टोर को अपने दोस्तों को कितना रिकमेंड करेंगे?",
+      "tag": "curious",
+      "start": 34.259,
+      "end": 38.774
+    },
+    {
+      "id": "l7",
+      "text": "Nau ya das dene wale customers promoters kehlaate hain.",
+      "say": "नौ या दस देने वाले कस्टमर्स प्रमोटर्स कहलाते हैं।",
+      "tag": "clear",
+      "start": 39.463,
+      "end": 42.444
+    },
+    {
+      "id": "l8",
+      "text": "Saat ya aath dene wale, passives.",
+      "say": "सात या आठ देने वाले, पैसिव्स।",
+      "tag": "clear",
+      "start": 43.062,
+      "end": 45.326
+    },
+    {
+      "id": "l9",
+      "text": "Aur zero se chhah dene wale, detractors.",
+      "say": "और ज़ीरो से छह देने वाले, डिट्रैक्टर्स।",
+      "tag": "clear",
+      "start": 45.819,
+      "end": 48.416
+    },
+    {
+      "id": "l10",
+      "text": "NPS hai: promoters ka pratishat, minus detractors ka pratishat.",
+      "say": "एन-पी-एस है: प्रमोटर्स का प्रतिशत, माइनस डिट्रैक्टर्स का प्रतिशत।",
+      "tag": "clear",
+      "start": 49.05,
+      "end": 53.01
+    },
+    {
+      "id": "l11",
+      "text": "Sau mein se saath customers promoters hon aur das detractors, toh NPS hoga pachaas.",
+      "say": "सौ में से साठ कस्टमर्स प्रमोटर्स हों और दस डिट्रैक्टर्स, तो एन-पी-एस होगा पचास।",
+      "tag": "clear",
+      "start": 53.581,
+      "end": 58.993
+    },
+    {
+      "id": "l12",
+      "text": "NPS pratishat nahi, ek score hai, jo minus sau se plus sau tak ho sakta hai.",
+      "say": "एन-पी-एस प्रतिशत नहीं, एक स्कोर है, जो माइनस सौ से प्लस सौ तक हो सकता है।",
+      "tag": "clear",
+      "start": 59.528,
+      "end": 64.385
+    },
+    {
+      "id": "l13",
+      "text": "Teesra, repeat customers: woh customers jo dobara khareedari karne aate hain.",
+      "say": "तीसरा, रिपीट कस्टमर्स: वे कस्टमर्स जो दोबारा ख़रीदारी करने आते हैं।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 65.294,
+      "end": 69.948
+    },
+    {
+      "id": "l14",
+      "text": "Mahine ke ek hazaar customers mein se teen sau pehle bhi khareed chuke the. Repeat customer rate hua tees pratishat.",
+      "say": "महीने के एक हज़ार कस्टमर्स में से तीन सौ पहले भी ख़रीद चुके थे। रिपीट कस्टमर रेट हुआ तीस प्रतिशत।",
+      "tag": "clear",
+      "start": 70.476,
+      "end": 76.925
+    },
+    {
+      "id": "l15",
+      "text": "Floor par aapka vyavhaar in teenon numbers ko prabhavit karta hai.",
+      "say": "फ़्लोर पर आपका व्यवहार इन तीनों नंबर्स को प्रभावित करता है।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 77.763,
+      "end": 81.142
+    },
+    {
+      "id": "l16",
+      "text": "Har customer ka swagat kijiye, aur unki zaroorat dhyaan se suniye.",
+      "say": "हर कस्टमर का स्वागत कीजिए, और उनकी ज़रूरत ध्यान से सुनिए।",
+      "tag": "clear",
+      "start": 81.751,
+      "end": 85.432
+    },
+    {
+      "id": "l17",
+      "text": "Billing par, store ki process ke anusaar, feedback aur mobile number vinamrata se maangiye.",
+      "say": "बिलिंग पर, स्टोर की प्रोसेस के अनुसार, फ़ीडबैक और मोबाइल नंबर विनम्रता से माँगिए।",
+      "tag": "clear",
+      "start": 86.056,
+      "end": 91.123
+    },
+    {
+      "id": "l18",
+      "text": "Achhi rating ke liye kabhi dabaav mat daaliye. Sachchi raay hi store ke kaam aati hai.",
+      "say": "अच्छी रेटिंग के लिए कभी दबाव मत डालिए। सच्ची राय ही स्टोर के काम आती है।",
+      "tag": "serious",
+      "start": 91.685,
+      "end": 96.361
+    },
+    {
+      "id": "l19",
+      "text": "Shikayat mile toh dhyaan se suniye, aur turant manager ko soochit kijiye.",
+      "say": "शिकायत मिले तो ध्यान से सुनिए, और तुरंत मैनेजर को सूचित कीजिए।",
+      "tag": "clear",
+      "start": 96.919,
+      "end": 101.035
+    },
+    {
+      "id": "l20",
+      "text": "Yaad rakhiye: khush customer laut kar aata hai, aur doosron ko bhi saath laata hai.",
+      "say": "याद रखिए: ख़ुश कस्टमर लौटकर आता है… और दूसरों को भी साथ लाता है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 101.84,
+      "end": 107.385
+    },
+    {
+      "id": "l21",
+      "text": "Agle lesson mein seekhenge, daily store report kaise padhein.",
+      "say": "अगले लेसन में सीखेंगे, डेली स्टोर रिपोर्ट कैसे पढ़ें।",
+      "tag": "confident",
+      "start": 108.267,
+      "end": 111.412
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Customer anubhav",
+      "text": "Anubhav bhi ek number hai.",
+      "highlight": "ek number hai.",
+      "visual": {
+        "set": "store",
+        "wall": "#EEF1F4",
+        "cast": {
+          "associate": "ritu",
+          "customer": "anjali"
+        },
+        "zoom": 1,
+        "beats": [
+          {
+            "associate": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1280,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 2.2,
+            "bubble": {
+              "who": "customer",
+              "text": "Bahut achha anubhav raha!"
+            },
+            "customer": {
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l2",
+            "bubble": null,
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "bigNumber",
+      "from": "l3",
+      "value": "4.5",
+      "unit": "/5 CSAT",
+      "caption": "Udaharan: 1 se 5 ke scale par 4.5",
+      "icon": "star"
+    },
+    {
+      "type": "points",
+      "from": "l5",
+      "title": "NPS: Net Promoter Score",
+      "items": [
+        {
+          "icon": "chat",
+          "text": "Ek sawal: kitna recommend karenge? (0–10)",
+          "at": "l5"
+        },
+        {
+          "icon": "heart",
+          "text": "9–10: Promoters",
+          "at": "l7"
+        },
+        {
+          "icon": "user",
+          "text": "7–8: Passives",
+          "at": "l8"
+        },
+        {
+          "icon": "cross",
+          "text": "0–6: Detractors",
+          "at": "l9"
+        }
+      ]
+    },
+    {
+      "type": "tag",
+      "from": "l10",
+      "head": "NPS",
+      "title": "Promoters % − Detractors %",
+      "price": "50",
+      "unit": "",
+      "meta": "60% − 10% = 50"
+    },
+    {
+      "type": "bigNumber",
+      "from": "l13",
+      "value": "30",
+      "unit": "%",
+      "caption": "1,000 mein se 300 customers repeat",
+      "icon": "heart"
+    },
+    {
+      "type": "points",
+      "from": "l15",
+      "title": "Floor ki zimmedari",
+      "items": [
+        {
+          "icon": "smile",
+          "text": "Swagat aur dhyaan se sunna",
+          "at": "l15"
+        },
+        {
+          "icon": "chat",
+          "text": "Feedback vinamrata se maangna",
+          "at": "l17"
+        },
+        {
+          "icon": "check",
+          "text": "Rating par dabaav nahi",
+          "at": "l18"
+        },
+        {
+          "icon": "hands",
+          "text": "Shikayat: manager ko soochna",
+          "at": "l19"
+        }
+      ],
+      "visual": {
+        "set": "store",
+        "wall": "#EEF1F4",
+        "cast": {
+          "associate": "ritu",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1280,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l20",
+      "head": "Yaad rakhiye",
+      "text": "Khush customer laut kar aata hai.",
+      "highlight": "laut kar aata hai."
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

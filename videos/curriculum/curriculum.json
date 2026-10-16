@@ -1173,8 +1173,9 @@
           "slug": "customer-kpis",
           "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Customer ke numbers: feedback, NPS, repeat customer"
+          "status": "done",
+          "titleHi": "Customer ke numbers: feedback, NPS, repeat customer",
+          "lessonSlug": "customer-kpis"
         },
         {
           "n": 13,

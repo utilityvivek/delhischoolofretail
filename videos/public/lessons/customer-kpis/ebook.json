@@ -1,0 +1,172 @@
+{
+  "title": "Customer Numbers: Feedback, NPS and Repeat Customers",
+  "subtitle": "Customer anubhav ko maapne wale teen mukhya KPIs: feedback (CSAT), Net Promoter Score aur repeat customer rate, aur floor par inhe behtar banane ka tareeka.",
+  "learn": [
+    "Feedback aur CSAT ka arth aur maapne ka tareeka",
+    "NPS ki gananaa: promoters, passives aur detractors",
+    "Repeat customer rate, aur floor par in numbers ko behtar banana"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Anubhav bhi ek number hai",
+    "story": "Ek customer ne shopping ke baad jaate hue kaha: bahut achha anubhav raha. Store ke liye asli sawal yeh hai: kya woh dobara aayengi, aur kya woh doosron ko bhi is store ke baare mein batayengi?",
+    "paras": [
+      "Sales ke numbers batate hain ki aaj kitna bika. Customer ke numbers batate hain ki kal kitna bik sakta hai, kyunki khush customer laut kar aata hai aur doosron ko bhi saath laata hai.",
+      "Is ebook mein hum teen mukhya customer KPIs samjhenge: feedback (CSAT), Net Promoter Score (NPS) aur repeat customer rate."
+    ],
+    "quote": "Khush customer laut kar aata hai, aur doosron ko bhi saath laata hai."
+  },
+  "why": [
+    {
+      "icon": "heart",
+      "t": "Bharose ka maap",
+      "d": "Yeh numbers dikhate hain ki customers ka store par kitna bharosa hai."
+    },
+    {
+      "icon": "chat",
+      "t": "Sudhaar ka aadhaar",
+      "d": "Feedback batata hai ki kya achha chal raha hai aur kahan sudhaar zaroori hai."
+    },
+    {
+      "icon": "rupee",
+      "t": "Aage ki sales",
+      "d": "Repeat aur recommend karne wale customers bhavishya ki sales ka aadhaar hain."
+    }
+  ],
+  "terms": [
+    [
+      "CSAT",
+      "Customer satisfaction score: feedback rating par aadharit santushti ka maap."
+    ],
+    [
+      "NPS",
+      "Net Promoter Score: promoters % minus detractors %."
+    ],
+    [
+      "Repeat rate",
+      "Ek se zyada baar khareedne wale customers ka pratishat."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Feedback aur CSAT",
+      "what": "Feedback customer ki seedhi raay hai, jo form, SMS survey, QR code ya online review se milti hai. Kai stores ise 1 se 5 ke scale par maapte hain. CSAT ki gananaa company ke anusaar alag ho sakti hai.",
+      "say": [
+        "200 ratings ka average 4.5 (5 mein se).",
+        "Likhit comments bhi score jitne hi mahatvapurn hain."
+      ],
+      "tip": "Aapka store kaun sa feedback tool use karta hai aur CSAT kaise ginta hai, yeh store manager se jaaniye."
+    },
+    {
+      "t": "Net Promoter Score (NPS)",
+      "what": "Sawal: 0 se 10 ke scale par, aap is store ko kitna recommend karenge? 9–10 promoters, 7–8 passives, 0–6 detractors. NPS = promoters % − detractors %; yeh score −100 se +100 tak hota hai.",
+      "say": [
+        "100 mein 60 promoters, 10 detractors: NPS = 50.",
+        "100 mein 40 promoters, 30 detractors: NPS = 10."
+      ],
+      "tip": "Passives gananaa mein seedhe nahi aate, par achhi seva unhe promoter bana sakti hai."
+    },
+    {
+      "t": "Repeat customer rate",
+      "what": "Repeat rate = ek se zyada baar khareedne wale customers ÷ kul customers × 100. Ise aksar loyalty program ya billing par liye mobile number se track kiya jaata hai.",
+      "say": [
+        "Mahine ke 1,000 customers mein se 300 repeat: 30%.",
+        "Mobile number tabhi lein jab customer sahmat ho."
+      ],
+      "tip": "Customer ki jaankari privacy policy ke anusaar hi lijiye."
+    }
+  ],
+  "example": {
+    "setting": "Apparel store. Billing ke baad feedback ka anurodh.",
+    "bad": [
+      [
+        "Associate",
+        "Ma'am, please 10 hi dijiyega, mera target hai."
+      ],
+      [
+        "Customer",
+        "Trial room mein kaafi intezaar karna pada."
+      ],
+      [
+        "Associate",
+        "Ji, aaj bheed thi. Next customer, please."
+      ]
+    ],
+    "badNote": "Dabaav se mila score sachcha nahi hota, aur shikayat kahin darj nahi hui.",
+    "good": [
+      [
+        "Associate",
+        "Ma'am, aapki raay hamare liye mahatvapurn hai. Kya aap ek chhota feedback dengi?"
+      ],
+      [
+        "Customer",
+        "Trial room mein kaafi intezaar karna pada."
+      ],
+      [
+        "Associate",
+        "Maafi chahti hoon. Main yeh manager ko abhi bataati hoon."
+      ]
+    ],
+    "goodNote": "Sachchi raay mili, aur shikayat sudhaar tak pahunchi."
+  },
+  "lines": [
+    "Pichhle mahine hamare store ka NPS kitna tha?",
+    "Hum feedback kis tool se lete hain: form, SMS ya QR code?",
+    "Hamare store mein CSAT kaise gina jaata hai?",
+    "Customer ka mobile number lene ki process kya hai?",
+    "Sabse aam shikayatein kaun si hain?",
+    "Repeat customers kaise track kiye jaate hain?",
+    "Detractor customers se follow-up kaun karta hai?",
+    "Meri team ka feedback score kahan dekh sakte hain?"
+  ],
+  "dont": [
+    "Achhi rating ke liye dabaav daalna",
+    "Shikayat ko taal dena",
+    "Bina sahmati mobile number lena",
+    "Negative review par customer se behas"
+  ],
+  "careful": [
+    "Feedback tool aur CSAT ki paribhasha store-wise alag",
+    "Customer data privacy policy ke anusaar",
+    "Store report hi aadhikarik source"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek associate bane aur billing ke baad vinamrata se feedback maange. Doosra customer bane aur ek chhoti shikayat bataye. Associate shikayat dhyaan se sune aur bataye ki woh manager ko kaise soochit karega.",
+    "check": [
+      "Main CSAT aur NPS ka antar samjha sakta/sakti hoon",
+      "Main promoters, passives aur detractors pehchaan sakta/sakti hoon",
+      "Main NPS ki gananaa kar sakta/sakti hoon",
+      "Main repeat customer rate nikaal sakta/sakti hoon",
+      "Mujhe pata hai ki shikayat milne par kya karna hai"
+    ],
+    "write": "Abhyaas: 200 responses mein 120 promoters, 50 passives, 30 detractors. NPS kitna hai? (Uttar: 60% − 15% = 45)"
+  },
+  "rule": "Khush customer laut kar aata hai.",
+  "ruleHighlight": "laut kar aata hai",
+  "ruleSub": "Sachchi seva, sachcha score.",
+  "lesson": "Micro-lesson · Customer Numbers: Feedback, NPS and Repeat Customers",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Billing par feedback, do tareeke",
+    "bad": "Galat tareeka",
+    "good": "Sahi tareeka",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}
