@@ -78,6 +78,27 @@ export type Scene = SceneBase &
         badge?: { text: string; at?: string };
       }
     | { type: 'timeline'; title?: string; items: { time: string; title: string; text?: string; icon?: IconName; at?: string }[] }
+    | {
+        type: 'split';
+        left: { label: string; visual: Visual; tone?: 'bad' | 'good' };
+        right: { label: string; visual: Visual; tone?: 'bad' | 'good'; at?: string };
+        verdict?: { text: string; at: string; side: 'left' | 'right' };
+      }
+    | {
+        type: 'fab';
+        heads: { text: string; at?: string; delay?: number }[];
+        rows: { cells: { text: string; at?: string; delay?: number }[] }[];
+        ask?: { text: string; at?: string; delay?: number };
+      }
+    | { type: 'quiz'; kicker?: string; question: string; highlight?: string; answer: string; answerAt: string; answerLabel?: string }
+    | {
+        type: 'match';
+        leftHead: string;
+        rightHead: string;
+        pairs: { left: string; right: string; at?: string; delay?: number }[];
+        order?: number[]; // right-column slot for each pair
+      }
+    | { type: 'tiles'; title?: string; items: { icon: IconName; title: string; text?: string; at?: string; delay?: number }[] }
   );
 
 export type Lesson = {

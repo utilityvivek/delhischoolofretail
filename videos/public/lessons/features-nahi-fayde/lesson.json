@@ -1,0 +1,47 @@
+{
+  "title": "Product Knowledge: Sell Benefits, Not Features",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Product knowledge: feature nahi, fayda batao",
+  "lines": [
+    {"id":"l1","text":"Ek hi jacket, do associates.","say":"एक ही जैकेट, दो एसोसिएट्स।","tag":"calm","start":0.15,"end":2.4},
+    {"id":"l2","text":"Pehle ne kaha: Ma'am, yeh hundred percent polyester hai, water-resistant coating ke saath.","say":"पहले ने कहा: मैम, यह हंड्रेड परसेंट पॉलिएस्टर है, वॉटर-रेज़िस्टेंट कोटिंग के साथ।","start":2.75,"end":8.44},
+    {"id":"l3","text":"Doosre ne pehle poocha: aap office kaise jaati hain? Phir kaha: isse baarish mein bhi aap sukhi pahunchengi.","say":"दूसरे ने पहले पूछा: आप ऑफ़िस कैसे जाती हैं? फिर कहा: इससे बारिश में भी आप सूखी पहुँचेंगी।","start":8.79,"end":16.23},
+    {"id":"l4","text":"Customer ko doosri baat turant samajh aayi. Kyunki customer feature nahi, fayda khareedta hai.","say":"कस्टमर को दूसरी बात तुरंत समझ आई। क्योंकि कस्टमर फ़ीचर नहीं, फ़ायदा ख़रीदता है।","tag":"confident","start":16.58,"end":22.29},
+    {"id":"l5","text":"Feature batata hai ki product mein kya hai: jaise water-resistant fabric.","say":"फ़ीचर बताता है कि प्रोडक्ट में क्या है: जैसे वॉटर-रेज़िस्टेंट फ़ैब्रिक।","pauseBefore":"long","start":23.19,"end":27.75},
+    {"id":"l6","text":"Advantage batata hai ki woh feature kya karta hai: paani andar nahi jaata.","say":"एडवांटेज बताता है कि वह फ़ीचर क्या करता है: पानी अंदर नहीं जाता।","start":28.1,"end":33.43},
+    {"id":"l7","text":"Aur benefit batata hai ki customer ko usse kya fayda hoga: baarish mein bhi aap sukhe rahenge.","say":"और बेनिफ़िट बताता है कि कस्टमर को उससे क्या फ़ायदा होगा: बारिश में भी आप सूखे रहेंगे।","start":33.78,"end":40.65},
+    {"id":"l8","text":"Ise FAB kehte hain: feature, advantage, benefit.","say":"इसे एफ़-ए-बी कहते हैं: फ़ीचर, एडवांटेज, बेनिफ़िट।","tag":"confident","start":41,"end":44.38},
+    {"id":"l9","text":"Feature se benefit tak pahunchne ke liye khud se ek sawal poochhiye: toh customer ko kya fayda?","say":"फ़ीचर से बेनिफ़िट तक पहुँचने के लिए ख़ुद से एक सवाल पूछिए: तो कस्टमर को क्या फ़ायदा?","pauseBefore":"long","start":45.28,"end":52.15},
+    {"id":"l10","text":"Cushioned sole: chalne par jhatke kam. Toh fayda? Din bhar khade rehne par bhi pair kam thakenge.","say":"कुशन्ड सोल: चलने पर झटके कम। तो फ़ायदा? दिन भर खड़े रहने पर भी पैर कम थकेंगे।","start":52.5,"end":59.37},
+    {"id":"l11","text":"Paanch hazaar mAh battery: zyada der chalti hai. Toh fayda? Aam istemaal mein, din bhar charger ki zaroorat kam.","say":"पाँच हज़ार एम-ए-एच बैटरी: ज़्यादा देर चलती है। तो फ़ायदा? आम इस्तेमाल में, दिन भर चार्जर की ज़रूरत कम।","start":59.72,"end":67.54},
+    {"id":"l12","text":"Ab aap koshish kijiye. Feature: wrinkle-free shirt. Iska benefit kya hai?","say":"अब आप कोशिश कीजिए। फ़ीचर: रिंकल-फ़्री शर्ट। इसका बेनिफ़िट क्या है?","tag":"confident","pauseBefore":"long","start":68.44,"end":73},
+    {"id":"l13","text":"Sochiye.","say":"सोचिए।","tag":"calm","start":73.35,"end":73.88},
+    {"id":"l14","text":"Benefit: subah iron ki zaroorat kam, aur shirt din bhar saaf-suthri dikhegi.","say":"बेनिफ़िट: सुबह आयरन की ज़रूरत कम, और शर्ट दिन भर साफ़-सुथरी दिखेगी।","pauseBefore":"long","start":74.78,"end":79.91},
+    {"id":"l15","text":"Par dhyaan dein: benefit tabhi kaam karta hai jab woh customer ki zaroorat se jude.","say":"पर ध्यान दें: बेनिफ़िट तभी काम करता है जब वह कस्टमर की ज़रूरत से जुड़े।","tag":"serious","pauseBefore":"long","start":80.81,"end":86.91},
+    {"id":"l16","text":"Scooter se office jaane wali customer ke liye, sabse bada fayda: baarish mein sukhe rehna.","say":"स्कूटर से ऑफ़िस जाने वाली कस्टमर के लिए, सबसे बड़ा फ़ायदा: बारिश में सूखे रहना।","start":87.26,"end":93.54},
+    {"id":"l17","text":"Din bhar khade rehne wale ke liye: kam thakaan.","say":"दिन भर खड़े रहने वाले के लिए: कम थकान।","start":93.89,"end":97.68},
+    {"id":"l18","text":"Aur zyada travel karne wale ke liye: charger ki chinta kam.","say":"और ज़्यादा ट्रैवल करने वाले के लिए: चार्जर की चिंता कम।","start":98.03,"end":102.59},
+    {"id":"l19","text":"Isliye pehle zaroorat poochhiye, phir wahi benefit bataaiye jo uske kaam ka ho.","say":"इसलिए पहले ज़रूरत पूछिए, फिर वही बेनिफ़िट बताइए जो उसके काम का हो।","tag":"confident","start":102.94,"end":108.27},
+    {"id":"l20","text":"Aur yeh tabhi hoga jab aapko product ki poori jaankari ho.","say":"और यह तभी होगा जब आपको प्रोडक्ट की पूरी जानकारी हो।","pauseBefore":"long","start":109.17,"end":113.55},
+    {"id":"l21","text":"Product ka tag aur label dhyaan se padhiye.","say":"प्रोडक्ट का टैग और लेबल ध्यान से पढ़िए।","start":113.9,"end":117.13},
+    {"id":"l22","text":"Brand ki training aur product sheets se seekhiye.","say":"ब्रांड की ट्रेनिंग और प्रोडक्ट शीट्स से सीखिए।","start":117.48,"end":120.7},
+    {"id":"l23","text":"Aur jahan sambhav ho, product khud use karke dekhiye.","say":"और जहाँ संभव हो, प्रोडक्ट ख़ुद इस्तेमाल करके देखिए।","start":121.05,"end":124.84},
+    {"id":"l24","text":"Yaad rakhiye: customer feature nahi, fayda khareedta hai.","say":"याद रखिए: कस्टमर फ़ीचर नहीं, फ़ायदा ख़रीदता है।","tag":"warmly","pauseBefore":"long","start":125.74,"end":129.33}
+  ],
+  "scenes": [
+    {"type":"split","from":"l1","left":{"label":"Feature gine","tone":"bad","visual":{"set":"store","wall":"#F1EFEA","zoom":1,"cast":{"associate":"farhan","customer":"meera"},"beats":[{"associate":{"x":1000,"snap":true,"look":"right","mouth":"smile"},"customer":{"x":1280,"snap":true,"look":"left","arms":"bag","mouth":"neutral"}},{"at":"l2","delay":0.8,"bubble":{"who":"associate","text":"100% polyester, water-resistant coating."},"associate":{"mouth":"talk","arms":"open"}},{"at":"l3","bubble":null,"associate":{"mouth":"neutral","arms":"down"},"customer":{"look":"down"}}]}},"right":{"label":"Fayda bataaya","tone":"good","at":"l3","visual":{"set":"store","wall":"#F1EFEA","zoom":1,"cast":{"associate":"neha","customer":"meera"},"beats":[{"associate":{"x":1000,"snap":true,"look":"right","mouth":"smile"},"customer":{"x":1280,"snap":true,"look":"left","arms":"bag","mouth":"neutral"}},{"at":"l3","delay":0.7,"bubble":{"who":"associate","text":"Aap office kaise jaati hain?"},"associate":{"mouth":"talk"}},{"at":"l3","delay":2.6,"bubble":{"who":"customer","text":"Scooter se."},"associate":{"mouth":"smile"},"customer":{"mouth":"talk"}},{"at":"l3","delay":4,"bubble":{"who":"associate","text":"Baarish mein bhi aap sukhi pahunchengi."},"associate":{"mouth":"talk","arms":"open"},"customer":{"mouth":"neutral"}},{"at":"l4","bubble":null,"associate":{"mouth":"smile"},"customer":{"mouth":"smile"}}]}},"verdict":{"text":"Fayda","at":"l4","side":"right"}},
+    {"type":"fab","from":"l5","heads":[{"text":"Feature","at":"l5"},{"text":"Advantage","at":"l6"},{"text":"Benefit","at":"l7"}],"rows":[{"cells":[{"text":"Water-resistant fabric","at":"l5","delay":1.8},{"text":"Paani andar nahi jaata","at":"l6","delay":2.4},{"text":"Baarish mein bhi sukhe","at":"l7","delay":2.8}]},{"cells":[{"text":"Cushioned sole","at":"l10"},{"text":"Chalne par jhatke kam","at":"l10","delay":1.3},{"text":"Pair kam thakenge","at":"l10","delay":3.4}]},{"cells":[{"text":"5000 mAh battery","at":"l11"},{"text":"Zyada der chalti hai","at":"l11","delay":1.8},{"text":"Charger ki zaroorat kam","at":"l11","delay":4.2}]}],"ask":{"text":"Toh customer ko kya fayda?","at":"l9","delay":2.6}},
+    {"type":"quiz","from":"l12","kicker":"Aap bataaiye","question":"Wrinkle-free shirt: iska benefit kya hai?","highlight":"benefit","answer":"Subah iron ki zaroorat kam, aur shirt din bhar saaf-suthri.","answerAt":"l14"},
+    {"type":"match","from":"l15","leftHead":"Customer ki zaroorat","rightHead":"Sahi benefit","order":[1,2,0],"pairs":[{"left":"Scooter se office","right":"Baarish mein sukhe","at":"l16","delay":1.2},{"left":"Din bhar khade rehna","right":"Kam thakaan","at":"l17","delay":0.6},{"left":"Zyada travel","right":"Charger ki chinta kam","at":"l18","delay":0.8}]},
+    {"type":"tiles","from":"l20","title":"Product knowledge kahan se?","items":[{"icon":"tag","title":"Tag aur label","text":"Material, size, care, warranty","at":"l21"},{"icon":"chat","title":"Brand training","text":"Product sheets aur sessions","at":"l22"},{"icon":"hands","title":"Khud use karke","text":"Jahan sambhav ho","at":"l23"}]},
+    {"type":"recap","from":"l24","variant":"ink","head":"Yaad rakhiye","text":"Customer feature nahi, fayda khareedta hai.","highlight":"fayda khareedta hai.","chips":["Feature","Advantage","Benefit"]}
+  ]
+}

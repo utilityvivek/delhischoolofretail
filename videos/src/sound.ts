@@ -13,6 +13,8 @@ import { FIX_DELAY } from './scenes/Funnel';
 import { receiptDelay } from './scenes/Receipt';
 import { waterfallDelay } from './scenes/Waterfall';
 import { timelineDelay } from './scenes/Timeline';
+import { QUIZ_COUNT } from './scenes/Quiz';
+import { tileDelay } from './scenes/Tiles';
 
 export type Cue = { src: string; frame: number; volume: number };
 
@@ -100,6 +102,26 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       case 'timeline':
         s.items.forEach((it, j) => add('pop', at(it.at, startF, timelineDelay(j)) + 3, 0.42));
+        break;
+      case 'split':
+        add('whoosh-soft', at(s.right.at, startF, 30), 0.32);
+        if (s.verdict) add('pop-high', at(s.verdict.at, startF, 0) + 3, 0.45);
+        break;
+      case 'fab':
+        s.rows.forEach((r, ri) => r.cells.forEach((c, ci) => add(ci === r.cells.length - 1 ? 'pop' : 'click', at(c.at, startF, 20 + ri * 40 + ci * 12) + Math.round((c.delay ?? 0) * fps) + 2, 0.38)));
+        if (s.ask) add('pop-high', at(s.ask.at, startF, 0) + Math.round((s.ask.delay ?? 0) * fps) + 3, 0.4);
+        break;
+      case 'quiz': {
+        const ans = at(s.answerAt, startF, 120);
+        for (let k = QUIZ_COUNT; k >= 1; k--) add('tick', ans - k * fps, 0.26);
+        add('chime', ans + 2, 0.34);
+        break;
+      }
+      case 'match':
+        s.pairs.forEach((p, j) => add('pop', at(p.at, startF, 30 + j * 40) + Math.round((p.delay ?? 0) * fps) + 10, 0.4));
+        break;
+      case 'tiles':
+        s.items.forEach((it, j) => add('pop', at(it.at, startF, tileDelay(j)) + Math.round((it.delay ?? 0) * fps) + 3, 0.42));
         break;
       case 'checklist':
         s.items.forEach((it, j) => {

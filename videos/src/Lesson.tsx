@@ -27,6 +27,11 @@ import { Funnel } from './scenes/Funnel';
 import { Receipt } from './scenes/Receipt';
 import { Waterfall } from './scenes/Waterfall';
 import { Timeline } from './scenes/Timeline';
+import { Split } from './scenes/Split';
+import { Fab } from './scenes/Fab';
+import { Quiz } from './scenes/Quiz';
+import { Match } from './scenes/Match';
+import { Tiles } from './scenes/Tiles';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -54,6 +59,11 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'receipt': return <Receipt scene={scene} />;
     case 'waterfall': return <Waterfall scene={scene} />;
     case 'timeline': return <Timeline scene={scene} />;
+    case 'split': return <Split scene={scene} />;
+    case 'fab': return <Fab scene={scene} />;
+    case 'quiz': return <Quiz scene={scene} />;
+    case 'match': return <Match scene={scene} />;
+    case 'tiles': return <Tiles scene={scene} />;
   }
 };
 

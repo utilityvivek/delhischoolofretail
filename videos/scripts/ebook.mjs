@@ -299,6 +299,11 @@ const BLOCK = {
   checks: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="checks ${b.cols === 2 ? 'c2' : ''}">${b.items.map((c) => `<div class="ck"><span class="box"></span>${esc(c)}</div>`).join('')}</div>`,
   rule: (b) => `<div class="rule"><b>${mark(b.text, b.hl)}</b><span>${esc(b.sub ?? '')}</span></div>`,
   gap: (b) => `<div style="height:${b.h ?? 10}px"></div>`,
+  // Feature → Advantage → Benefit grid with arrows; last column lime
+  fab: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="fabg"><div class="fh">${b.heads.map((h, i) => `<span class="${i === b.heads.length - 1 ? 'last' : ''}">${esc(h)}</span>`).join('<i></i>')}</div>${b.rows.map((r) => `<div class="fr">${r.map((c, i) => `<div class="fc2 ${i === r.length - 1 ? 'last' : ''}">${esc(c)}</div>`).join('<i>→</i>')}</div>`).join('')}</div>`,
+  chips: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="chips">${b.items.map((c) => `<span>${esc(c)}</span>`).join('')}</div>`,
+  // practice rows: first column given, the rest blank to fill in
+  worksheet: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${b.text ? `<p class="body">${esc(b.text)}</p>` : ''}<table class="tbl ws"><tr>${b.head.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${b.rows.map((r) => `<tr><td>${esc(r)}</td>${b.head.slice(1).map(() => '<td></td>').join('')}</tr>`).join('')}</table>`,
   // KPI tree as an inline SVG (root, level 1, level 2 under its parent)
   tree: (b) => {
     const W = 600, NH = 40, rowY = [6, 82, 158];
@@ -487,6 +492,31 @@ const BLOCKS_CSS = `
 .wf-badge { position: absolute; right: -4px; top: -34px; background: #C5F82A; border: 1.5px solid #15171C; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; transform: rotate(-4deg); }
 .plan td { height: 25px; }
 .plan td:first-child { width: 14%; font-size: 12px; color: #464852; }
+.fabg { display: grid; gap: 6px; margin: 4px 0 8px; }
+.fh, .fr { display: grid; grid-template-columns: 1fr 16px 1fr 16px 1fr; align-items: stretch; }
+.fh span { text-align: center; font-size: 10.5px; font-weight: 760; letter-spacing: .1em; text-transform: uppercase; color: #6A6C75; }
+.fh span.last { color: #15171C; }
+.fh i { display: block; }
+.fr i { font-style: normal; align-self: center; text-align: center; font-weight: 700; color: #6A6C75; }
+.fc2 { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 10px; padding: 6px 8px; font-size: 12px; line-height: 1.3; text-align: center; display: grid; place-items: center; }
+.fc2.last { background: #C5F82A; border-color: #15171C; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: #15171C; color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 650; }
+.ws td { height: 30px; }
+.ws td:first-child { width: 30%; font-size: 12.5px; }
+/* paper cover */
+.cv-paper { background: #F6F6F2 !important; color: #15171C; }
+.cv-paper::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9mm; background: #C5F82A; }
+.cv-paper::after { content: ''; position: absolute; left: 16mm; right: 16mm; top: 58mm; height: 3px; background: #15171C; }
+.cv-paper .brand b { color: #15171C; }
+.cv-paper .brand { margin-top: 6mm; }
+.cv-paper .kicker { color: #464852; }
+.cv-paper h1 { font-size: 66px; }
+.cv-paper .sub { color: #33353D; }
+.cv-paper .learn { background: #15171C; color: #fff; }
+.cv-paper .learn-h { color: #C5F82A; }
+.cv-paper .learn-i span { background: #C5F82A; color: #15171C; }
+.cv-paper .cover-foot { color: #464852; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

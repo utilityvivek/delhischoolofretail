@@ -1,0 +1,256 @@
+{
+  "title": "Product Knowledge: Sell Benefits, Not Features",
+  "subtitle": "Feature ko customer ke fayde mein badalna seekhiye: FAB (Feature, Advantage, Benefit), \"Toh fayda?\" sawal, aur zaroorat ke hisaab se sahi benefit.",
+  "learn": [
+    "Feature, advantage aur benefit ka antar",
+    "\"Toh customer ko kya fayda?\" se benefit nikaalna",
+    "Zaroorat poochhkar wahi benefit bataana jo kaam ka ho"
+  ],
+  "readTime": "6 minute",
+  "cover": "paper",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Parichay",
+          "title": "Customer fayda khareedta hai"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Ek hi jacket, do associates. Pehle ne kaha: \"Yeh 100% polyester hai, water-resistant coating ke saath.\" Doosre ne poocha: \"Aap office kaise jaati hain?\" Jawab mila: \"Scooter se.\" Phir kaha: \"Isse baarish mein bhi aap sukhi pahunchengi.\" Customer ko doosri baat turant samajh aayi."
+        },
+        {
+          "t": "p",
+          "text": "Feature batata hai ki product mein kya hai. Advantage batata hai ki woh feature kya karta hai. Benefit batata hai ki customer ki zindagi mein usse kya fayda hoga. Sales mein ise FAB kaha jaata hai, aur customer aksar benefit sunkar hi nirnay leta hai."
+        },
+        {
+          "t": "fab",
+          "title": "FAB: chhe udaharan",
+          "heads": [
+            "Feature",
+            "Advantage",
+            "Benefit"
+          ],
+          "rows": [
+            [
+              "Water-resistant fabric (jacket)",
+              "Paani andar nahi jaata",
+              "Baarish mein bhi sukhe"
+            ],
+            [
+              "Cushioned sole (shoes)",
+              "Chalne par jhatke kam",
+              "Din bhar khade rehne par kam thakaan"
+            ],
+            [
+              "5000 mAh battery (phone)",
+              "Zyada der chalti hai",
+              "Aam istemaal mein charger ki zaroorat kam"
+            ],
+            [
+              "Non-stick coating (kadhai)",
+              "Khana chipakta nahi",
+              "Kam tel, aasaan safai"
+            ],
+            [
+              "Padded laptop sleeve (backpack)",
+              "Laptop ko jhatkon se bachaav",
+              "Roz ke safar mein laptop surakshit"
+            ],
+            [
+              "Wrinkle-free fabric (shirt)",
+              "Silvatein kam padti hain",
+              "Iron ki zaroorat kam, din bhar neat"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "\"Toh fayda?\" sawal",
+          "text": "Har feature ke baad khud se poochhiye: toh customer ko kya fayda? Jab jawab customer ki roz ki zindagi se jud jaaye, tab aap benefit tak pahunch gaye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Zaroorat se fayda tak"
+        },
+        {
+          "t": "flow",
+          "steps": [
+            {
+              "t": "Poochhiye",
+              "d": "Zaroorat samjhiye",
+              "q": [
+                "Kahan istemaal karenge?",
+                "Kitni baar, kitni der?",
+                "Abhi kya pareshaani hai?"
+              ]
+            },
+            {
+              "t": "Chuniye",
+              "d": "Sahi feature",
+              "q": [
+                "Zaroorat se juda feature",
+                "Ek-do, sab nahi",
+                "Jo product mein sach mein ho"
+              ]
+            },
+            {
+              "t": "Jodiye",
+              "d": "Benefit bataaiye",
+              "q": [
+                "Customer ke shabdon mein",
+                "Unki situation se jodkar",
+                "Chhota aur saaf"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "chips",
+          "title": "Feature ko benefit se jodne wale vaakya",
+          "items": [
+            "\"Iska matlab hai ki…\"",
+            "\"Isse aapko… milega\"",
+            "\"Aapke liye fayda yeh hai ki…\"",
+            "\"Isliye aap…\"",
+            "\"Aapne bataaya tha ki… toh yeh…\""
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Ek product, alag zaroorat, alag benefit",
+          "head": [
+            "Customer ki zaroorat",
+            "Sahi benefit (phone)"
+          ],
+          "rows": [
+            [
+              "Zyada travel karte hain",
+              "Aam istemaal mein din bhar charger ki zaroorat kam"
+            ],
+            [
+              "Photos lena pasand hai",
+              "Camera ke hisaab se benefit bataaiye (jo model mein ho)"
+            ],
+            [
+              "Bujurg maata-pita ke liye",
+              "Bada display aur aasaan setting, padhna aasaan"
+            ],
+            [
+              "Bachche ki online classes",
+              "Battery aur screen size, lambi class mein aaraam"
+            ]
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Feature dump (inse bachein)",
+          "rightTitle": "Sahi tareeka",
+          "left": [
+            "Ek saath saare specs gina dena",
+            "Technical shabd bina samjhaaye",
+            "Customer ki baat sune bina bolna"
+          ],
+          "right": [
+            "Pehle zaroorat ka sawal",
+            "Ek-do relevant benefit",
+            "Customer ki bhasha mein"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Feature se benefit tak"
+        },
+        {
+          "t": "worksheet",
+          "title": "1. Khaali boxes bhariye",
+          "text": "Apne store ke products ke liye advantage aur benefit likhiye. Neeche sample jawab diye gaye hain.",
+          "head": [
+            "Feature",
+            "Advantage",
+            "Benefit"
+          ],
+          "rows": [
+            "Stretchable denim",
+            "Breathable cotton",
+            "Anti-skid sole",
+            "Steel jar (mixer)",
+            "Extra-long warranty card"
+          ]
+        },
+        {
+          "t": "answers",
+          "title": "Sample jawab",
+          "items": [
+            [
+              "Denim:",
+              "aaraam se hilna-dulna, din bhar comfort"
+            ],
+            [
+              "Cotton:",
+              "paseena kam, garmi mein aaraam"
+            ],
+            [
+              "Anti-skid:",
+              "geeli zameen par fisalne ka dar kam"
+            ],
+            [
+              "Steel jar:",
+              "majboot aur saaf karna aasaan"
+            ],
+            [
+              "Warranty:",
+              "sharton ke anusaar repair, kam chinta (warranty ki sharten customer ko saaf bataaiye)"
+            ]
+          ]
+        },
+        {
+          "t": "quiz",
+          "type": "a",
+          "title": "2. Role-play (2 minute)",
+          "items": [
+            {
+              "q": "Saathi customer bane aur ek zaroorat bataaye (jaise \"roz gym jaata hoon\"). Aap ek product chunkar FAB ke saath sirf ek benefit bataaiye."
+            },
+            {
+              "q": "Phir roles badliye, aur product ki koi aisi baat bataaiye jo zaroorat se na jude. Customer ka reaction dekhiye."
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Self-check",
+          "cols": 2,
+          "items": [
+            "Main feature, advantage aur benefit ka antar samjha sakta/sakti hoon",
+            "Main \"Toh fayda?\" sawal ka istemaal karta/karti hoon",
+            "Main benefit se pehle zaroorat poochhta/poochhti hoon",
+            "Main sirf wahi kehta/kehti hoon jo product mein sach mein hai"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Customer feature nahi, fayda khareedta hai.",
+          "hl": "fayda khareedta hai.",
+          "sub": "Feature → Advantage → Benefit"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Product Knowledge: Sell Benefits, Not Features"
+}

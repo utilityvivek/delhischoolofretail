@@ -159,10 +159,11 @@
           "n": 1,
           "title": "Product Knowledge: Sell Benefits, Not Features",
           "slug": "product-knowledge-feature-nahi-fayda-batao",
-          "pdf": "Cheat sheet: feature vs benefit",
+          "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Product knowledge: feature nahi, fayda batao"
+          "titleHi": "Product knowledge: feature nahi, fayda batao",
+          "lessonSlug": "features-nahi-fayde"
         },
         {
           "n": 2,
