@@ -6,7 +6,7 @@
 //   <input id="x"> <div data-upload="video|pdf|image" data-target="x"
 //        data-title-from="lf-title" data-duration-target="lf-duration"></div>
 import { auth } from './firebase.js?v=20261016-a';
-import { toast } from './util.js?v=20261016-d';
+import { toast } from './util.js?v=20261016-e';
 
 const TUS_ENDPOINT = 'https://video.bunnycdn.com/tusupload';
 const CHUNK = 8 * 1024 * 1024;

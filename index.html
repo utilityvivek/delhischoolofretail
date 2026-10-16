@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-c" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
@@ -261,7 +261,7 @@
         <a href="courses.html?cat=Management">Leading a team</a>
       </div>
       <div class="trust">
-        <span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Free, always</span>
+        <span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Free courses to start</span>
         <span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Short lessons in Hinglish</span>
         <span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Certificate with an ID</span>
       </div>
@@ -341,7 +341,7 @@
           <b><span class="eg">Example</span>Verified: Priya Sharma</b>
           <small>From Welcome to Help · 8 lessons · 15 Oct 2026</small>
         </div>
-        <p class="hire-foot">Free for employers. No sign-in needed.</p>
+        <p class="hire-foot">Free for employers. No sign-in needed. Hiring several people? <a href="hire.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">See campus hiring</a></p>
       </div>
     </div>
   </section>
@@ -356,7 +356,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-d';
+  import { applyAuthToNav } from './js/util.js?v=20261016-e';
   applyAuthToNav(null, { currentPage: 'home' });
 </script>
 <script type="module">
@@ -364,7 +364,7 @@
     auth, db, onAuthStateChanged, signOut,
     doc, getDoc, collection, getDocs, query, where, orderBy
   } from './js/firebase.js?v=20261016-a';
-  import { applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, categoriesFrom } from './js/util.js?v=20261016-d';
+  import { applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, categoriesFrom } from './js/util.js?v=20261016-e';
 
   const me = document.getElementById('me');
   const marketing = document.getElementById('marketing');

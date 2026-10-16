@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Shipping and delivery policy — Delhi School of Retail</title>
+<meta name="description" content="Delhi School of Retail sells digital courses and services. Nothing is shipped; this is how and when you get access after paying." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="practice.html">Practice lab</a></li>
+      <li><a href="hire.html">For companies</a></li>
+      <li><a href="verify.html">Verify a certificate</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+  </div>
+
+  <main class="legal-wrap">
+    <span class="eyebrow">Shipping and delivery</span>
+    <h1>Shipping and delivery policy</h1>
+    <p class="last-updated">Last updated 16 October 2026</p>
+    <ul class="policy-nav" aria-label="Our policies"><li><a href="terms.html">Terms of use</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="refund.html">Cancellation & refunds</a></li><li><a href="shipping.html" aria-current="page">Shipping & delivery</a></li><li><a href="data-protection.html">Data protection (DPDP)</a></li></ul>
+    <p class="lede">Everything we sell is digital: online courses, practice-lab access, certificates and company training seats. <strong>Nothing is shipped to a physical address, and there are no shipping charges.</strong></p>
+
+    <h2>1. How you get what you bought</h2>
+    <table>
+      <thead><tr><th>What you buy</th><th>How it's delivered</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Paid course</td><td>Unlocked in your account. It appears under <a href="dashboard.html">My learning</a></td><td>Straight after your payment is confirmed, usually within a minute</td></tr>
+        <tr><td>Practice-lab plan</td><td>Unlocked in your account in the <a href="practice.html">practice lab</a></td><td>Straight after payment is confirmed</td></tr>
+        <tr><td>Certificate</td><td>Download it as a PDF, and anyone can check it online with its ID</td><td>As soon as you finish the course</td></tr>
+        <tr><td>Company order or sponsored seats</td><td>A sponsor link or codes, sent by email to the person who placed the order</td><td>Within 2 working days of payment being confirmed</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Payment confirmation</h2>
+    <p>Razorpay sends a payment receipt to the email or phone number you used at checkout. If you need an invoice, write to us with your payment ID and we'll send one within 2 working days.</p>
+
+    <h2>3. Where we deliver</h2>
+    <p>Our courses work anywhere in India with an internet connection, on a phone or a computer. You need to be signed in with the account you used to pay.</p>
+
+    <h2>4. If access doesn't arrive</h2>
+    <p>Sometimes a bank takes a few minutes to confirm a payment. If your course isn't unlocked within <strong>2 hours</strong> of paying:</p>
+    <ol>
+      <li>Check you're signed in with the same Google account you paid with.</li>
+      <li>Contact us with your Razorpay payment ID (it starts with <code>pay_</code>).</li>
+    </ol>
+    <p>We'll unlock your access within 1 working day, or refund you in full. See our <a href="refund.html">refund policy</a>.</p>
+
+    <h2>5. Contact</h2>
+    <div class="biz-card">
+      <div data-biz-if="legalName"><div class="label">Operated by</div><div class="value" data-biz="legalName"></div></div>
+      <div data-biz-if="address"><div class="label">Address</div><div class="value" data-biz="address"></div></div>
+      <div><div class="label">Email</div><div class="value"><a data-biz="emails.hello" href="mailto:hello@delhischoolofretail.com">hello@delhischoolofretail.com</a></div></div>
+      <div data-biz-if="phone"><div class="label">Phone</div><div class="value"><a data-biz="phone"></a></div></div>
+      <div><div class="label">Hours</div><div class="value" data-biz="hours">Monday to Saturday, 10am to 6pm IST</div></div>
+      <div data-biz-if="gstin"><div class="label">GSTIN</div><div class="value" data-biz="gstin"></div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
+  import { applyAuthToNav } from './js/util.js?v=20261016-e';
+  applyAuthToNav(null, { currentPage: 'shipping' });
+</script>
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { fillBusiness } from './js/business.js?v=20261016-a';
+  setupNav();
+  fillBusiness();
+
+  onAuthStateChanged(auth, async (user) => {
+    let data = {};
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) data = snap.data();
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role: data.role || 'learner', streak: data.streak, game: data.game, currentPage: 'shipping',
+      onSignOut: async () => { await signOut(auth); location.reload(); }
+    });
+  });
+
+</script>
+
+</body>
+</html>

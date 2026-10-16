@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Contact us — Delhi School of Retail</title>
-<meta name="description" content="Get in touch with the Delhi School of Retail team." />
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-c" />
+<meta name="description" content="Contact Delhi School of Retail: learners, payments and refunds, campus hiring, course sponsorship, instructors, and privacy requests." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 </head>
 <body>
 
@@ -21,12 +21,13 @@
     </a>
     <ul class="nav-links">
       <li><a href="courses.html">Courses</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html" class="is-current">Contact</a></li>
+      <li><a href="practice.html">Practice lab</a></li>
+      <li><a href="hire.html">For companies</a></li>
+      <li><a href="verify.html">Verify a certificate</a></li>
     </ul>
     <div class="nav-cta">
       <a href="login.html" class="btn btn-ghost">Sign in</a>
-      <a href="login.html?signup=1" class="btn btn-dark">Get started</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
       <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </nav>
@@ -35,66 +36,64 @@
   </div>
 
   <main class="legal-wrap">
-    <span class="eyebrow">Get in touch</span>
-    <h1>Reach <span class="hl">the team</span>.</h1>
-    <p class="lede">Questions, feedback, partnership inquiries, or just saying hi — we read every message.</p>
+    <span class="eyebrow">Contact us</span>
+    <h1>Talk to us</h1>
+    <p class="lede">Questions about a course, a payment, hiring or sponsorship? Send us a message and we’ll reply within 1 working day.</p>
 
-    <div class="contact-info-grid">
-      <div class="contact-info-item">
-        <div class="label">Email</div>
-        <div class="value"><a href="mailto:hello@delhischoolofretail.com" style="border:0;">hello@delhischoolofretail.com</a></div>
-      </div>
-      <div class="contact-info-item">
-        <div class="label">Response time</div>
-        <div class="value">Usually within 24 hours</div>
-      </div>
-      <div class="contact-info-item">
-        <div class="label">For brands & partnerships</div>
-        <div class="value"><a href="mailto:partners@delhischoolofretail.com" style="border:0;">partners@delhischoolofretail.com</a></div>
-      </div>
-      <div class="contact-info-item">
-        <div class="label">For instructors</div>
-        <div class="value"><a href="mailto:teach@delhischoolofretail.com" style="border:0;">teach@delhischoolofretail.com</a></div>
-      </div>
+    <div class="biz-card">
+      <div data-biz-if="legalName"><div class="label">Operated by</div><div class="value" data-biz="legalName"></div></div>
+      <div data-biz-if="address"><div class="label">Address</div><div class="value" data-biz="address"></div></div>
+      
+      <div data-biz-if="phone"><div class="label">Phone</div><div class="value"><a data-biz="phone"></a></div></div>
+      <div><div class="label">Hours</div><div class="value" data-biz="hours">Monday to Saturday, 10am to 6pm IST</div></div>
+      <div data-biz-if="gstin"><div class="label">GSTIN</div><div class="value" data-biz="gstin"></div></div>
     </div>
 
-    <div class="contact-card">
-      <h3>Send us a note</h3>
-      <p class="sub">Fill the form and your default mail app will open with the details pre-filled.</p>
+    <div class="contact-info-grid" style="margin-top:0">
+      <div class="contact-info-item"><div class="label">Learners, payments and refunds</div><div class="value"><a data-biz="emails.hello" href="mailto:hello@delhischoolofretail.com">hello@delhischoolofretail.com</a></div></div>
+      <div class="contact-info-item"><div class="label">Campus hiring and sponsorship</div><div class="value"><a data-biz="emails.partners" href="mailto:partners@delhischoolofretail.com">partners@delhischoolofretail.com</a></div></div>
+      <div class="contact-info-item"><div class="label">Privacy and grievances</div><div class="value"><a data-biz="emails.privacy" href="mailto:privacy@delhischoolofretail.com">privacy@delhischoolofretail.com</a></div></div>
+      <div class="contact-info-item"><div class="label">Instructors</div><div class="value"><a data-biz="emails.teach" href="mailto:teach@delhischoolofretail.com">teach@delhischoolofretail.com</a></div></div>
+    </div>
 
-      <form id="contact-form">
-        <div class="field">
-          <label for="c-name">Your name</label>
-          <input class="input" type="text" id="c-name" required placeholder="Your name" />
+    <div class="contact-card" id="message">
+      <h3>Send us a message</h3>
+      <p class="sub">Hiring or sponsoring? The <a href="hire.html">campus hiring</a> and <a href="sponsor.html">sponsor</a> pages have forms made for that.</p>
+      <form id="contact-form" class="mk-form" novalidate data-done="contact-done">
+        <div class="row2">
+          <div class="field"><label for="c-name">Your name</label><input class="input" id="c-name" name="name" required maxlength="80" autocomplete="name" /></div>
+          <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
         </div>
-        <div class="field">
-          <label for="c-email">Your email</label>
-          <input class="input" type="email" id="c-email" required placeholder="you@example.com" />
+        <div class="row2">
+          <div class="field"><label for="c-phone">Phone <span class="opt">(optional)</span></label><input class="input" id="c-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" /></div>
+          <div class="field"><label for="c-topic">Topic</label><select class="select" id="c-topic" data-field="topic"><option value="General question" data-key="general">General question</option>
+<option value="Payment or refund" data-key="refund">Payment or refund</option>
+<option value="Problem with a course or my account" data-key="access">Problem with a course or my account</option>
+<option value="Campus hiring" data-key="hiring">Campus hiring</option>
+<option value="Sponsor a course" data-key="sponsor">Sponsor a course</option>
+<option value="Become an instructor" data-key="instructor">Become an instructor</option>
+<option value="Something else" data-key="other">Something else</option></select></div>
         </div>
-        <div class="field">
-          <label for="c-topic">Topic</label>
-          <select class="select" id="c-topic">
-            <option value="General question">General question</option>
-            <option value="Bug or technical issue">Bug or technical issue</option>
-            <option value="Course suggestion">Course suggestion</option>
-            <option value="Partnership / brand">Partnership / brand</option>
-            <option value="Become an instructor">Become an instructor</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="c-message">Message</label>
-          <textarea class="textarea" id="c-message" required placeholder="Tell us what's on your mind..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-dark">Open in mail app <span class="arrow">→</span></button>
+        <div class="field"><label for="c-msg">Message</label><textarea class="textarea" id="c-msg" name="message" required minlength="5" maxlength="2000" placeholder="For a payment, include the payment ID from your Razorpay receipt (it starts with pay_)"></textarea></div>
+        <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that Delhi School of Retail can use these details to reply to you, as described in the <a href="privacy.html">privacy policy</a>. I can ask for them to be deleted at any time.</span></label>
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button type="submit" class="btn btn-dark btn-lg">Send message</button>
       </form>
+      <div class="form-done" id="contact-done" hidden tabindex="-1">
+          <div class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg></div>
+          <h3>Message sent</h3>
+          <p>Thanks. We’ll reply to your email within 1 working day.</p>
+        </div>
     </div>
 
-    <h2>Office</h2>
-    <p>Delhi School of Retail is built remotely by a distributed team across India. We don't have a walk-in office, but we'll happily get on a call.</p>
-
-    <h2>Press & media</h2>
-    <p>For press inquiries, write to <a href="mailto:press@delhischoolofretail.com" style="border:0;">press@delhischoolofretail.com</a>. We respond within 48 hours.</p>
+    <h2>Complaints</h2>
+    <p>If we haven’t solved a problem, write to our Grievance Officer. We acknowledge complaints within 48 hours and resolve them within 30 days.</p>
+    <div class="biz-card">
+      <div data-biz-if="grievanceOfficer"><div class="label">Grievance Officer</div><div class="value" data-biz="grievanceOfficer"></div></div>
+      <div><div class="label">Email</div><div class="value"><a data-biz="emails.privacy" href="mailto:privacy@delhischoolofretail.com">privacy@delhischoolofretail.com</a></div></div>
+      <div data-biz-if="address"><div class="label">Post</div><div class="value"><span data-biz="address"></span></div></div>
+      <div><div class="label">Online</div><div class="value"><a href="data-protection.html#request">Data request and complaint form</a></div></div>
+    </div>
   </main>
 
   <footer class="site-footer"></footer>
@@ -103,43 +102,45 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-d';
+  import { applyAuthToNav } from './js/util.js?v=20261016-e';
   applyAuthToNav(null, { currentPage: 'contact' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, toast } from './js/util.js?v=20261016-d';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { fillBusiness } from './js/business.js?v=20261016-a';
+  import { wireLeadForm } from './js/forms.js?v=20261016-a';
+  import { getQueryParam } from './js/util.js?v=20261016-e';
   setupNav();
+  fillBusiness();
 
   onAuthStateChanged(auth, async (user) => {
-    let role = 'learner';
+    let data = {};
     if (user) {
       try {
         const snap = await getDoc(doc(db, 'users', user.uid));
-        if (snap.exists() && snap.data().role) role = snap.data().role;
+        if (snap.exists()) data = snap.data();
       } catch {}
     }
     applyAuthToNav(user, {
-      role,
-      currentPage: 'contact',
-      onSignOut: async () => { await signOut(auth); window.location.reload(); }
+      role: data.role || 'learner', streak: data.streak, game: data.game, currentPage: 'contact',
+      onSignOut: async () => { await signOut(auth); location.reload(); }
     });
+    // Signed in: fill in name and email
+    if (user) {
+      document.querySelectorAll('form [name="name"]').forEach(el => { if (!el.value) el.value = user.displayName || ''; });
+      document.querySelectorAll('form [name="email"]').forEach(el => { if (!el.value) el.value = user.email || ''; });
+    }
   });
 
-  // Open default mail client with pre-filled subject/body
-  document.getElementById('contact-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('c-name').value.trim();
-    const email = document.getElementById('c-email').value.trim();
-    const topic = document.getElementById('c-topic').value;
-    const message = document.getElementById('c-message').value.trim();
-
-    const subject = encodeURIComponent(`[${topic}] from ${name}`);
-    const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
-    window.location.href = `mailto:hello@delhischoolofretail.com?subject=${subject}&body=${body}`;
-    toast('Opening your mail app…', 'info');
+  // ?topic=refund (from the refund policy) picks the matching topic
+  const pick = getQueryParam('topic');
+  const opt = pick && document.querySelector(`#c-topic option[data-key="${pick}"]`);
+  if (opt) opt.selected = true;
+  wireLeadForm(document.getElementById('contact-form'), {
+    type: 'contact', mailto: 'hello@delhischoolofretail.com',
+    subject: 'Message from delhischoolofretail.com'
   });
 </script>
 

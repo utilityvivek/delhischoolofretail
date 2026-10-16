@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Sponsor a course — Delhi School of Retail</title>
+<meta name="description" content="Sponsor paid courses so retail workers learn for free: your own staff, a city, or anyone in retail. Progress reports and verifiable certificates." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+<style>
+.sp-vis { display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-lift); }
+.sp-course { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; background: var(--ink); color: var(--surface); }
+.sp-course .pill { align-self: flex-start; }
+.sp-course b { font-size: 22px; letter-spacing: -.02em; }
+.sp-course small { color: rgba(255,255,255,.6); font-size: 13px; }
+.sp-mh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.sp-mh b { font-size: 20px; color: var(--ink); }
+.sp-mh small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.sp-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sp-nums div { background: var(--sunken); border-radius: 14px; padding: 10px 12px; }
+.sp-nums b { display: block; font-size: 22px; letter-spacing: -.02em; }
+.sp-nums small { font-size: 12px; color: var(--muted); }
+.sp-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mk-item .pill + h3 { margin-top: 12px; }
+@media (max-width: 960px) { .sp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .sp-steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="practice.html">Practice lab</a></li>
+      <li><a href="hire.html">For companies</a></li>
+      <li><a href="verify.html">Verify a certificate</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+  </div>
+
+  <main class="mk">
+    <nav class="mk-subnav" aria-label="For companies"><a href="hire.html">Campus hiring</a><a href="sponsor.html" class="is-current" aria-current="page">Sponsor a course</a><a href="verify.html">Verify a candidate</a></nav>
+    <section class="mk-hero" aria-labelledby="sp-title">
+      <div>
+        <span class="eyebrow">Sponsor a course</span>
+        <h1 id="sp-title">Pay for the course. Retail workers learn free.</h1>
+        <p class="lede">Sponsor seats in our paid courses for your own staff, for a city, or for anyone who works on a shop floor. You see the progress; they get the skills and a certificate.</p>
+        <div class="mk-actions">
+          <a href="#sponsor-form" class="btn btn-dark btn-lg">Talk to us about sponsoring</a>
+          <a href="courses.html" class="btn btn-ghost btn-lg">See courses</a>
+        </div>
+        <div class="mk-trust">
+          <span><i class="mk-tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Pay only for seats</span>
+          <span><i class="mk-tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Progress reports</span>
+          <span><i class="mk-tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Learners never pay</span>
+        </div>
+      </div>
+      <div class="mk-card sp-vis" aria-label="Example sponsorship">
+        <div class="sp-course"><span class="pill lime">Sponsored by Your brand</span><b>Selling Without Pressure</b><small>Sales · 6 lessons · Certificate</small></div>
+        <div class="sp-meter"><div class="sp-mh"><span>Seats used</span><b>412 <small>of 500</small></b></div><div class="lvl-bar"><span style="width:82%"></span></div></div>
+        <div class="sp-nums"><div><b>298</b><small>Finished</small></div><div><b>298</b><small>Certificates</small></div><div><b>88%</b><small>Quiz average</small></div></div>
+        <span class="pill" style="align-self:flex-start">Example report</span>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="who-sp">
+      <h2 class="mk-h2" id="who-sp">Who sponsors</h2>
+      <div class="mk-grid four">
+        <div class="mk-item"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11V9z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg></span><h3>Retail chains</h3><p>Train your own store teams without building a course from scratch.</p></div>
+        <div class="mk-item"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><h3>Consumer brands</h3><p>Train the staff who sell your products in other people’s stores.</p></div>
+        <div class="mk-item"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><h3>Malls and associations</h3><p>Lift service standards across every store in a mall or market.</p></div>
+        <div class="mk-item"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h3>Foundations</h3><p>Help retail workers build skills and better careers.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="how-sp">
+      <h2 class="mk-h2" id="how-sp">How sponsoring works</h2>
+      <ol class="mk-steps sp-steps">
+        <li><b>Choose courses and seats</b><span>Pick paid courses or a whole role path, and how many people to cover.</span></li>
+        <li><b>Pay online or by invoice</b><span>Pay through Razorpay, or by bank transfer against our invoice.</span></li>
+        <li><b>Get your sponsor link</b><span>We email you a link or codes within 2 working days.</span></li>
+        <li><b>Workers join free</b><span>They sign in with Google and the course unlocks. No payment, no card.</span></li>
+        <li><b>See the results</b><span>A monthly report of enrolments, completions and certificates.</span></li>
+      </ol>
+    </section>
+
+    <section class="mk-section" aria-labelledby="who-for">
+      <h2 class="mk-h2" id="who-for">Choose who it’s for</h2>
+      <div class="mk-grid">
+        <div class="mk-item"><span class="pill ink">Your team</span><h3>Your own staff</h3><p>Only people you invite can use the seats. You see each person’s progress and certificates.</p></div>
+        <div class="mk-item"><span class="pill ink">A city</span><h3>A city or region</h3><p>Any retail worker in the cities you choose can claim a seat. You see totals, not names.</p></div>
+        <div class="mk-item"><span class="pill ink">Open</span><h3>Anyone in retail</h3><p>Seats go to the first retail workers who claim them, anywhere in India. You see totals, not names.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="get-sp">
+      <h2 class="mk-h2" id="get-sp">What you get</h2>
+      <div class="mk-grid two">
+        <div class="mk-item"><span class="mk-icon soft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Progress you can see</h3><p>Enrolments, completions, quiz scores and certificates, every month.</p></div>
+        <div class="mk-item"><span class="mk-icon soft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><h3>Recognition, if you want it</h3><p>“Sponsored by” with your name on the course page while your seats last.</p></div>
+        <div class="mk-item"><span class="mk-icon soft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l2-4h4l2 4"/><path d="M7 8h10M7 11h6"/></svg></span><h3>Certificates that count</h3><p>Every learner who finishes gets a certificate with an ID that anyone can check.</p></div>
+        <div class="mk-item"><span class="mk-icon soft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg></span><h3>Your own course</h3><p>Want training on your products or SOPs? We can make a course just for your stores.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-section" id="sponsor-form" aria-labelledby="spf-title">
+      <div class="mk-form-wrap">
+        <div>
+          <h2 class="mk-h2" id="spf-title">Start a sponsorship</h2>
+          <p class="mk-sub">Tell us roughly what you have in mind. We’ll send a plan and a quote; nothing is charged until you agree.</p>
+          <div class="mk-next">
+            <div><i>1</i><p><b>We reply within 2 working days</b>with course suggestions and a price per seat.</p></div>
+            <div><i>2</i><p><b>You approve and pay</b>online or against an invoice.</p></div>
+            <div><i>3</i><p><b>Your link goes live</b>and workers can start straight away.</p></div>
+          </div>
+        </div>
+        <div class="mk-card">
+          <form id="sponsor-lead" class="mk-form" novalidate data-done="sponsor-done">
+            <div class="row2">
+              <div class="field"><label for="s-company">Organisation</label><input class="input" id="s-company" name="company" required maxlength="120" autocomplete="organization" /></div>
+              <div class="field"><label for="s-name">Your name</label><input class="input" id="s-name" name="name" required maxlength="80" autocomplete="name" /></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="s-email">Work email</label><input class="input" id="s-email" name="email" type="email" required maxlength="120" autocomplete="email" /></div>
+              <div class="field"><label for="s-phone">Phone</label><input class="input" id="s-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" /></div>
+            </div>
+            <div class="field"><label>Who should the seats be for?</label><div class="check-chips"><label><input type="radio" name="sponsorType" data-field="sponsorType" value="Our own staff" />Our own staff</label><label><input type="radio" name="sponsorType" data-field="sponsorType" value="A city or region" />A city or region</label><label><input type="radio" name="sponsorType" data-field="sponsorType" value="Anyone in retail" />Anyone in retail</label><label><input type="radio" name="sponsorType" data-field="sponsorType" value="Not sure yet" />Not sure yet</label></div></div>
+            <div class="row2">
+              <div class="field"><label for="s-seats">Number of seats</label><select class="select" id="s-seats" data-field="seats" required><option value="">Choose</option><option value="Up to 50">Up to 50</option><option value="51 to 200">51 to 200</option><option value="201 to 1,000">201 to 1,000</option><option value="More than 1,000">More than 1,000</option></select></div>
+              <div class="field"><label for="s-courses">Courses or topics <span class="opt">(optional)</span></label><input class="input" id="s-courses" data-field="courses" maxlength="300" placeholder="For example: customer service, billing" /></div>
+            </div>
+            <div class="field"><label for="s-msg">Anything else <span class="opt">(optional)</span></label><textarea class="textarea" id="s-msg" name="message" maxlength="2000" placeholder="Timeline, budget, cities, custom course needs"></textarea></div>
+            <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that Delhi School of Retail can use these details to contact me about sponsoring, as described in the <a href="privacy.html">privacy policy</a>. I can ask for them to be deleted at any time.</span></label>
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <button type="submit" class="btn btn-dark btn-lg">Send</button>
+          </form>
+          <div class="form-done" id="sponsor-done" hidden tabindex="-1">
+          <div class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg></div>
+          <h3>Thanks, we’ve got it</h3>
+          <p>We’ll email you a plan and a quote within 2 working days.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="faq-sp">
+      <h2 class="mk-h2" id="faq-sp">Questions sponsors ask</h2>
+      <div class="mk-faq">
+        <details><summary>How much does it cost?</summary><p>You pay per seat, and the price depends on the courses and the number of seats. Tell us what you need and we’ll send a quote. Seats that haven’t been used can be refunded within 30 days of payment (see our <a href="refund.html">refund policy</a>).</p></details>
+        <details><summary>What do we see about learners?</summary><p>If you sponsor your own staff, you see each person’s progress and certificates in the sponsored courses. For city or open sponsorships, you see totals only, never names. Learners are told this before they join.</p></details>
+        <details><summary>Do workers need to pay anything?</summary><p>No. A sponsored seat is completely free for the learner. They just need a phone and an internet connection.</p></details>
+        <details><summary>How do we pay?</summary><p>Online through Razorpay (UPI, card or net banking), or by bank transfer against our invoice.</p></details>
+        <details><summary>Can this be part of our CSR?</summary><p>That depends on your CSR policy and the rules that apply to it. Please check with your CSR team first, and talk to us about how the programme is set up.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
+  import { applyAuthToNav } from './js/util.js?v=20261016-e';
+  applyAuthToNav(null, { currentPage: 'sponsor' });
+</script>
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { fillBusiness } from './js/business.js?v=20261016-a';
+  import { wireLeadForm } from './js/forms.js?v=20261016-a';
+  setupNav();
+  fillBusiness();
+
+  onAuthStateChanged(auth, async (user) => {
+    let data = {};
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) data = snap.data();
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role: data.role || 'learner', streak: data.streak, game: data.game, currentPage: 'sponsor',
+      onSignOut: async () => { await signOut(auth); location.reload(); }
+    });
+    // Signed in: fill in name and email
+    if (user) {
+      document.querySelectorAll('form [name="name"]').forEach(el => { if (!el.value) el.value = user.displayName || ''; });
+      document.querySelectorAll('form [name="email"]').forEach(el => { if (!el.value) el.value = user.email || ''; });
+    }
+  });
+
+  wireLeadForm(document.getElementById('sponsor-lead'), {
+    type: 'sponsor', mailto: 'partners@delhischoolofretail.com', subject: 'Course sponsorship enquiry',
+    before(d) { if (!d.fields.sponsorType) throw new Error('Choose who the seats are for'); return d; }
+  });
+</script>
+
+</body>
+</html>

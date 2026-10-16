@@ -6,7 +6,7 @@
 <title>Course — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-c" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -961,7 +961,7 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261016-d';
+  import { setupNav } from './js/util.js?v=20261016-e';
   setupNav();
 </script>
 <script type="module">
@@ -971,8 +971,9 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak } from './js/util.js?v=20261016-d';
-import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-f';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261016-e';
+import { sendLead } from './js/forms.js?v=20261016-a';
+import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-g';
 
 setupNav();
 
@@ -1056,8 +1057,8 @@ async function loadCourse() {
 
     render();
 
-    // "Enroll free" on a course card lands here with ?enroll=1
-    if (getQueryParam('enroll') === '1') {
+    // "Enroll free" / "Buy" on a course card lands here with ?enroll=1 or ?buy=1
+    if (getQueryParam('enroll') === '1' || getQueryParam('buy') === '1') {
       history.replaceState(null, '', `course.html?id=${encodeURIComponent(courseId)}`);
       if (!enrollment) await enroll();
     }
@@ -1174,9 +1175,10 @@ function renderLandingView() {
     ? `style="--hero-img: url('${escapeHtml(course.heroImageUrl)}');"`
     : '';
 
+  const price = coursePrice(course);
   const enrollBtn = !currentUser
-    ? `<a href="login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&enroll=1`)}" class="btn btn-accent">Sign up to enroll <span class="arrow">→</span></a>`
-    : `<button id="enroll-btn" class="btn btn-accent">Enroll free <span class="arrow">→</span></button>`;
+    ? `<a href="login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&${price ? 'buy' : 'enroll'}=1`)}" class="btn btn-accent">${price ? `Sign up to buy · ${formatInr(price)}` : 'Sign up to enroll'} <span class="arrow">→</span></a>`
+    : `<button id="enroll-btn" class="btn btn-accent">${price ? `Buy for ${formatInr(price)}` : 'Enroll free'} <span class="arrow">→</span></button>`;
 
   root.innerHTML = `
     <section class="course-hero">
@@ -1190,7 +1192,7 @@ function renderLandingView() {
         <div class="stats">
           <div><span class="stat-num">${lessonCount}</span>Lessons</div>
           ${totalMin ? `<div><span class="stat-num">${totalMin}</span>Minutes</div>` : ''}
-          <div><span class="stat-num">₹0</span>Free forever</div>
+          ${price ? `<div><span class="stat-num">${formatInr(price)}</span>One-time payment</div>` : '<div><span class="stat-num">₹0</span>Free course</div>'}
         </div>
         <div class="course-hero-actions">
           ${enrollBtn}
@@ -2120,10 +2122,13 @@ function certName() {
 }
 
 async function enroll() {
+  const price = coursePrice(course);
   if (!currentUser) {
-    window.location.href = `login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&enroll=1`)}`;
+    window.location.href = `login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&${price ? 'buy' : 'enroll'}=1`)}`;
     return;
   }
+  // Paid courses are unlocked by a payment or a sponsor, never from the browser
+  if (price) { openBuySheet(price); return; }
   const btn = document.getElementById('enroll-btn');
   if (!btn || btn.disabled) return;
   btn.disabled = true;
@@ -2245,6 +2250,59 @@ async function legacyMarkLessonDone(lessonId, answers) {
     console.warn('[xp]', err.code || err.message);
     return null;
   }
+}
+
+/**
+ * Paid course: what it costs and what's included. Online payment (Razorpay)
+ * plugs in here; until it's live, learners can ask to be told when it opens
+ * or ask their employer to sponsor the course.
+ */
+function openBuySheet(price) {
+  let dlg = document.getElementById('buy-sheet');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'buy-sheet';
+    dlg.className = 'buy-sheet';
+    document.body.appendChild(dlg);
+  }
+  const tick = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7A12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  dlg.innerHTML = `
+    <div>
+      <button class="buy-close" type="button" aria-label="Close">✕</button>
+      <h2>${escapeHtml(course.title)}</h2>
+      <div class="buy-price"><b>${formatInr(price)}</b><span>one-time, taxes included</span></div>
+      <ul class="buy-incl">
+        <li>${tick}${course.lessons.length === 1 ? 'The full lesson' : `All ${course.lessons.length} lessons and quizzes`} for 12 months</li>
+        <li>${tick}A certificate employers can verify</li>
+        <li>${tick}Full refund within 7 days if you've done less than 25%</li>
+      </ul>
+      <p class="buy-note"><strong>Online payment opens soon.</strong> Tap below and we'll email you as soon as you can buy this course.</p>
+      <div class="buy-actions">
+        <button class="btn btn-dark btn-lg" type="button" id="buy-notify">Tell me when I can buy</button>
+        <a class="btn btn-ghost btn-lg" href="sponsor.html">Ask my employer to sponsor it</a>
+      </div>
+      <p class="buy-fine">By buying you agree to our <a href="terms.html">terms</a> and <a href="refund.html">refund policy</a>. Access starts as soon as payment is confirmed (<a href="shipping.html">delivery policy</a>).</p>
+    </div>`;
+  dlg.querySelector('.buy-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('#buy-notify').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const r = await sendLead('course-interest', { consent: true, fields: { courseId, courseTitle: course.title } });
+      if (r.notConfigured) {
+        location.href = `mailto:hello@delhischoolofretail.com?subject=${encodeURIComponent(`Notify me: ${course.title}`)}&body=${encodeURIComponent(`Please tell me when I can buy this course.\n\n${currentUser.displayName || ''} <${currentUser.email || ''}>`)}`;
+        btn.disabled = false;
+        return;
+      }
+      btn.textContent = "Done. We'll email you";
+      toast("We'll email you when you can buy this course", 'success');
+    } catch (err) {
+      btn.disabled = false;
+      toast(err.message, 'error');
+    }
+  });
+  dlg.showModal();
 }
 
 /** True when finishing this course completes every course in one of its role paths. */

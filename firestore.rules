@@ -89,7 +89,9 @@ service cloud.firestore {
         && request.resource.data.completedLessons is list
         && request.resource.data.completedLessons.size() == 0
         && request.resource.data.completed == false
-        && !request.resource.data.keys().hasAny(['certId', 'certIssuedAt', 'completedAt', 'quizScores']);
+        && !request.resource.data.keys().hasAny(['certId', 'certIssuedAt', 'completedAt', 'quizScores', 'paidAt', 'sponsorId'])
+        // Paid courses are unlocked only by the server, after payment or sponsorship
+        && get(/databases/$(database)/documents/courses/$(request.resource.data.courseId)).data.get('price', 0) == 0;
 
       allow update, delete: if false;
     }

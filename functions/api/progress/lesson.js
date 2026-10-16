@@ -34,6 +34,8 @@ export const onRequestPost = handle(async ({ request, env }) => {
   await inTransaction(db, async (tx) => {
     const enrollment = await db.get(enrollPath, tx);
     if (!enrollment || enrollment.userId !== user.uid) throw new HttpError(403, 'Enroll in the course first');
+    // Paid courses count only once a payment or a sponsor has unlocked them
+    if (Math.round(Number(course.price) || 0) > 0 && !enrollment.paidAt && !enrollment.sponsorId) throw new HttpError(403, 'This is a paid course. Buy it or use a sponsor link first.');
     const userDoc = (await db.get(`users/${user.uid}`, tx)) || {};
 
     const done = new Set(enrollment.completedLessons || []);

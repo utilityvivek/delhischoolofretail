@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Practice lab — Delhi School of Retail</title>
+<meta name="description" content="Practise POS billing, stockroom tasks, customer records and work emails on practice copies of store tools. Coming soon to Delhi School of Retail." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+<style>
+.pl-pos { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 18px; box-shadow: var(--shadow-lift); display: flex; flex-direction: column; gap: 14px; }
+.pl-pos-bar { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+.pl-bill { background: var(--bg); border-radius: 16px; padding: 6px 14px; }
+.pl-line { display: grid; grid-template-columns: 1fr auto 70px; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border-strong); font-size: 14px; }
+.pl-line span:nth-child(2) { color: var(--muted); font-size: 13px; }
+.pl-line b { text-align: right; }
+.pl-disc b, .pl-disc span:first-child { color: #2F7A12; }
+.pl-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 8px; }
+.pl-total span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.pl-total b { font-size: 30px; letter-spacing: -.03em; }
+.pl-pay { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pl-pay span { height: 44px; border-radius: 12px; border: 1px solid var(--border-strong); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.pl-pay span.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.pl-tip { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.pl-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.pl-tool { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); transition: border-color .2s, box-shadow .2s; }
+.pl-tool:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lift); }
+.pl-tool .mk-icon { margin-bottom: 6px; }
+.pl-tool b { font-size: 18px; font-weight: 650; letter-spacing: -.015em; }
+.pl-tool > span:not(.mk-icon) { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+.pl-tool em { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-style: normal; font-size: 13px; font-weight: 600; color: var(--muted); }
+.pl-secs { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+.pl-sec { margin: 0; max-width: none; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; scroll-margin-top: 20px; }
+.pl-sec-head { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; }
+.pl-sec-head h3 { font-size: 20px; font-weight: 650; letter-spacing: -.015em; }
+.pl-sec-head p { font-size: 14.5px; color: var(--ink-soft); }
+.pl-tasks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.pl-tasks li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--bg); font-size: 14.5px; }
+.pl-n { width: 26px; height: 26px; border-radius: 50%; background: var(--sunken); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.pl-lock { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.pl-sec .btn[disabled] { background: var(--accent); color: var(--ink); opacity: 1; }
+@media (max-width: 960px) { .pl-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .pl-tasks { grid-template-columns: 1fr; }
+  .pl-sec-head { grid-template-columns: 44px 1fr; }
+  .pl-sec-head .btn { grid-column: 1 / -1; width: 100%; }
+  .pl-line { grid-template-columns: 1fr 64px; }
+  .pl-line span:nth-child(2) { display: none; }
+}
+@media (max-width: 560px) { .pl-tools { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="practice.html">Practice lab</a></li>
+      <li><a href="hire.html">For companies</a></li>
+      <li><a href="verify.html">Verify a certificate</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+  </div>
+
+  <main class="mk">
+    <section class="mk-hero" aria-labelledby="pl-title">
+      <div>
+        <span class="eyebrow">Practice lab · coming soon</span>
+        <h1 id="pl-title">Practise store work without touching the real system</h1>
+        <p class="lede">Bill a customer, receive a delivery, log a complaint or write a work email on practice copies of real store tools. Make mistakes here, not at your store.</p>
+        <div class="mk-actions">
+          <button class="btn btn-dark btn-lg" data-waitlist="all">Get early access</button>
+          <a href="#how" class="btn btn-ghost btn-lg">How it works</a>
+        </div>
+        <div class="mk-trust">
+          <span><i class="mk-tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Practice data only</span>
+          <span><i class="mk-tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Instant feedback</span>
+          <span><i class="mk-tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Earn XP</span>
+        </div>
+      </div>
+      <div class="pl-pos" aria-label="Preview of the practice billing counter">
+        <div class="pl-pos-bar"><span>Practice till · Counter 2</span><span class="pill lime">Practice mode</span></div>
+        <div class="pl-bill">
+          <div class="pl-line"><span>Cotton shirt, M</span><span>1 × ₹899</span><b>₹899</b></div>
+          <div class="pl-line"><span>Denim jeans, 32</span><span>1 × ₹1,499</span><b>₹1,499</b></div>
+          <div class="pl-line"><span>Socks, pack of 3</span><span>2 × ₹199</span><b>₹398</b></div>
+          <div class="pl-line pl-disc"><span>Offer: 10% off</span><span></span><b>−₹280</b></div>
+          <div class="pl-total"><span>To pay</span><b>₹2,516</b></div>
+        </div>
+        <div class="pl-pay"><span>UPI</span><span class="on">Cash</span><span>Card</span><span>Split</span></div>
+        <div class="pl-tip"><i class="mk-tick ink"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Nice.</b> The discount was applied before tax, as store policy says.</span></div>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="tools-h">
+      <h2 class="mk-h2" id="tools-h">Four tools to practise on</h2>
+      <p class="mk-sub">Each tool comes with short tasks based on real store situations. Many lessons will end with a “Practise this” button that opens the right task.</p>
+      <div class="pl-tools"><a class="pl-tool" href="#pos"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11L21 8H7"/></svg></span><b>POS billing counter</b><span>Bill customers, apply offers, take payments and handle returns on a practice till.</span><em>6 practice tasks <span class="pill">Coming soon</span></em></a><a class="pl-tool" href="#warehouse"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><b>Stockroom control panel</b><span>Receive deliveries, put stock away, count it and move it between stores.</span><em>6 practice tasks <span class="pill">Coming soon</span></em></a><a class="pl-tool" href="#crm"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c0-2.9-1.6-4.9-4-5.7"/></svg></span><b>Customer records (CRM)</b><span>Add customers, manage loyalty points and follow up on complaints.</span><em>6 practice tasks <span class="pill">Coming soon</span></em></a><a class="pl-tool" href="#email"><span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>Work email</b><span>Write clear, polite emails to customers, your manager and head office.</span><em>6 practice tasks <span class="pill">Coming soon</span></em></a></div>
+    </section>
+
+    <section class="mk-section" id="how" aria-labelledby="how-pl">
+      <h2 class="mk-h2" id="how-pl">How practice works</h2>
+      <ol class="mk-steps">
+        <li><b>Pick a task</b><span>Choose a tool and a task, or start one from a lesson.</span></li>
+        <li><b>Do it on a practice copy</b><span>Sample products, customers and stock, set up for the task.</span></li>
+        <li><b>Get instant feedback</b><span>See what you did right, what to fix, and why it matters on the floor.</span></li>
+        <li><b>Earn XP and badges</b><span>Practice counts towards your level and streak. Reset and try again any time.</span></li>
+      </ol>
+      <div class="mk-grid" style="margin-top:14px">
+        <div class="mk-item"><span class="mk-icon soft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Separate from real systems</h3><p>Nothing in the lab connects to a real store, payment, stock or customer system. No real money moves.</p></div>
+        <div class="mk-item"><span class="mk-icon soft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 13a8 8 0 0 0 14.6 4.5"/><path d="M5 3v4h4M19 21v-4h-4"/></svg></span><h3>Reset any time</h3><p>Got it wrong? Start the task again from the beginning. Every attempt is a fresh copy.</p></div>
+        <div class="mk-item"><span class="mk-icon soft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Sample data only</h3><p>Use the practice customers and products provided. Never type in real customer details or passwords.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="tasks-h">
+      <h2 class="mk-h2" id="tasks-h">What you’ll practise</h2>
+      <p class="mk-sub" id="pl-signin-note">Sign in to join the early-access list for any tool.</p>
+      <div class="pl-secs"><section class="pl-sec" id="pos" aria-labelledby="pos-h">
+      <div class="pl-sec-head">
+        <span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11L21 8H7"/></svg></span>
+        <div><h3 id="pos-h">POS billing counter</h3><p>Bill customers, apply offers, take payments and handle returns on a practice till.</p></div>
+        <button class="btn btn-dark" data-waitlist="pos">Get early access</button>
+      </div>
+      <ol class="pl-tasks"><li><span class="pl-n">1</span><span class="pl-t">Bill a basket of 3 items and take cash</span><span class="pill lime">Free</span></li><li><span class="pl-n">2</span><span class="pl-t">Apply a percentage discount and a coupon correctly</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">3</span><span class="pl-t">Split a payment between UPI and cash</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">4</span><span class="pl-t">Process a return against an old bill</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">5</span><span class="pl-t">Exchange a size and collect the difference</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">6</span><span class="pl-t">Close the till: count cash and run the day-end report</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li></ol>
+    </section><section class="pl-sec" id="warehouse" aria-labelledby="warehouse-h">
+      <div class="pl-sec-head">
+        <span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+        <div><h3 id="warehouse-h">Stockroom control panel</h3><p>Receive deliveries, put stock away, count it and move it between stores.</p></div>
+        <button class="btn btn-dark" data-waitlist="warehouse">Get early access</button>
+      </div>
+      <ol class="pl-tasks"><li><span class="pl-n">1</span><span class="pl-t">Receive a delivery against a purchase order</span><span class="pill lime">Free</span></li><li><span class="pl-n">2</span><span class="pl-t">Record a short or damaged delivery</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">3</span><span class="pl-t">Put stock away in the right place</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">4</span><span class="pl-t">Do a cycle count and explain a mismatch</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">5</span><span class="pl-t">Send stock to another store</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">6</span><span class="pl-t">Read the stock report and plan a reorder</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li></ol>
+    </section><section class="pl-sec" id="crm" aria-labelledby="crm-h">
+      <div class="pl-sec-head">
+        <span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c0-2.9-1.6-4.9-4-5.7"/></svg></span>
+        <div><h3 id="crm-h">Customer records (CRM)</h3><p>Add customers, manage loyalty points and follow up on complaints.</p></div>
+        <button class="btn btn-dark" data-waitlist="crm">Get early access</button>
+      </div>
+      <ol class="pl-tasks"><li><span class="pl-n">1</span><span class="pl-t">Add a new customer, with their consent</span><span class="pill lime">Free</span></li><li><span class="pl-n">2</span><span class="pl-t">Find a customer and add loyalty points</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">3</span><span class="pl-t">Log a complaint and set a follow-up</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">4</span><span class="pl-t">Close a complaint with the right note</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">5</span><span class="pl-t">Choose customers for a festive offer</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">6</span><span class="pl-t">Read a customer’s history before a sale</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li></ol>
+    </section><section class="pl-sec" id="email" aria-labelledby="email-h">
+      <div class="pl-sec-head">
+        <span class="mk-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <div><h3 id="email-h">Work email</h3><p>Write clear, polite emails to customers, your manager and head office.</p></div>
+        <button class="btn btn-dark" data-waitlist="email">Get early access</button>
+      </div>
+      <ol class="pl-tasks"><li><span class="pl-n">1</span><span class="pl-t">Reply to a customer asking about stock</span><span class="pill lime">Free</span></li><li><span class="pl-n">2</span><span class="pl-t">Apologise for a late home delivery</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">3</span><span class="pl-t">Ask head office for a stock transfer</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">4</span><span class="pl-t">Report a shift incident to your manager</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">5</span><span class="pl-t">Answer a complaint without blaming anyone</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li><li><span class="pl-n">6</span><span class="pl-t">Write a short daily sales summary</span><span class="pl-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Paid or sponsored</span></li></ol>
+    </section></div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="access-h">
+      <h2 class="mk-h2" id="access-h">Who can use it</h2>
+      <div class="mk-grid">
+        <div class="mk-item"><span class="pill lime">Free</span><h3>Try it</h3><p>Sign in and do the first task in every tool, free.</p></div>
+        <div class="mk-item"><span class="pill ink">Full lab</span><h3>Every task</h3><p>All tasks in all four tools, with a paid plan or a seat sponsored by your employer. Prices will be shown before launch.</p></div>
+        <div class="mk-item"><span class="pill">Companies</span><h3>For your teams</h3><p>Sponsor lab seats for your staff, or ask for tasks built on your own SOPs. <a href="sponsor.html">Sponsor a course</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-section" aria-labelledby="faq-pl">
+      <h2 class="mk-h2" id="faq-pl">Questions</h2>
+      <div class="mk-faq">
+        <details><summary>When does the practice lab open?</summary><p>We’re building it now. Join the early-access list and we’ll email you as soon as your tool is ready.</p></details>
+        <details><summary>Is it the same software my store uses?</summary><p>The tools are practice versions modelled on common retail software. Button names may differ from your store’s system, but the steps and the thinking are the same.</p></details>
+        <details><summary>Can I break anything?</summary><p>No. The lab is completely separate from any real system, and every task can be reset.</p></details>
+        <details><summary>Will it work on my phone?</summary><p>Yes. Like our courses, the lab is designed for phones first, and works on computers too.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
+  import { applyAuthToNav } from './js/util.js?v=20261016-e';
+  applyAuthToNav(null, { currentPage: 'practice' });
+</script>
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { fillBusiness } from './js/business.js?v=20261016-a';
+  import { sendLead } from './js/forms.js?v=20261016-a';
+  import { toast, getQueryParam } from './js/util.js?v=20261016-e';
+  setupNav();
+  fillBusiness();
+
+  onAuthStateChanged(auth, async (user) => {
+    let data = {};
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) data = snap.data();
+      } catch {}
+    }
+    applyAuthToNav(user, {
+      role: data.role || 'learner', streak: data.streak, game: data.game, currentPage: 'practice',
+      onSignOut: async () => { await signOut(auth); location.reload(); }
+    });
+    me = user;
+    document.getElementById('pl-signin-note').textContent = user
+      ? 'Pick the tools you want and we’ll email you when they open.'
+      : 'Sign in to join the early-access list for any tool.';
+    paint();
+  });
+
+  let me = null;
+  const NAMES = { all: 'the practice lab', pos: 'POS billing', warehouse: 'the stockroom panel', crm: 'customer records', email: 'work email' };
+  const KEY = 'dsr-practice-waitlist';
+  const joined = new Set((() => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } })());
+  const remember = () => { try { localStorage.setItem(KEY, JSON.stringify([...joined])); } catch {} };
+
+  function paint() {
+    document.querySelectorAll('[data-waitlist]').forEach(btn => {
+      const t = btn.dataset.waitlist;
+      const on = me && (joined.has(t) || joined.has('all'));
+      btn.disabled = !!on;
+      btn.textContent = on ? 'You’re on the list ✓' : (me ? 'Get early access' : 'Sign in for early access');
+    });
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-waitlist]');
+    if (!btn || btn.disabled) return;
+    const tool = btn.dataset.waitlist;
+    if (!me) { location.href = `login.html?next=${encodeURIComponent(`practice.html?tool=${tool}`)}`; return; }
+    btn.disabled = true;
+    try {
+      const r = await sendLead('waitlist', { consent: true, fields: { tool } });
+      if (r.notConfigured) {
+        location.href = `mailto:hello@delhischoolofretail.com?subject=${encodeURIComponent(`Early access: ${NAMES[tool]}`)}&body=${encodeURIComponent(`Please add me to the early-access list.\n\n${me.displayName || ''} <${me.email || ''}>`)}`;
+        btn.disabled = false;
+        return;
+      }
+      joined.add(tool); remember(); paint();
+      toast(`You’re on the list for ${NAMES[tool]}. We’ll email you when it opens.`, 'success');
+    } catch (err) {
+      btn.disabled = false;
+      toast(err.message, 'error');
+    }
+  });
+
+  // Back from sign-in with ?tool=pos: jump to that tool
+  const back = getQueryParam('tool');
+  if (back && back !== 'all') document.getElementById(back)?.scrollIntoView({ block: 'start' });
+  paint();
+</script>
+
+</body>
+</html>

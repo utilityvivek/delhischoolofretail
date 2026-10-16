@@ -6,7 +6,7 @@
 <title>Instructor — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-c" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -407,7 +407,7 @@
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261016-d';
+  import { setupNav } from './js/util.js?v=20261016-e';
   setupNav();
 </script>
 <script type="module">
@@ -417,8 +417,8 @@ import {
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261016-d';
-import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261016-a';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261016-e';
+import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261016-b';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;
 // mount them whenever the editor re-renders.
@@ -864,6 +864,11 @@ function renderEditor() {
               ${LEVELS.map(l => `<option value="${l.id}" ${Number(c.level || 1) === l.id ? 'selected' : ''}>${l.label}</option>`).join('')}
             </select>
             <span class="hint">Paths list Starter courses first, then Core, then Advanced.</span>
+          </div>
+          <div class="field">
+            <label for="ed-price">Price (₹)</label>
+            <input class="input" id="ed-price" type="number" min="0" max="100000" step="1" inputmode="numeric" value="${Math.max(0, Math.round(Number(c.price) || 0))}" />
+            <span class="hint">0 means free. Learners pay once for 12 months of access. Buying opens once online payment is switched on.</span>
           </div>
           <div class="field">
             <label>Description</label>
@@ -1337,7 +1342,8 @@ async function saveMeta() {
       description: document.getElementById('ed-description').value.trim(),
       heroImageUrl: document.getElementById('ed-hero').value.trim(),
       roles: [...document.querySelectorAll('input[name="ed-roles"]:checked')].map(i => i.value),
-      level: Number(document.getElementById('ed-level').value) || 1
+      level: Number(document.getElementById('ed-level').value) || 1,
+      price: Math.min(100000, Math.max(0, Math.round(Number(document.getElementById('ed-price').value) || 0)))
     };
     if (!update.title) { toast('Title required', 'error'); btn.disabled = false; btn.textContent = 'Save details'; return; }
     await updateDoc(doc(db, 'courses', editingCourseId), update);

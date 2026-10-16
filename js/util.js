@@ -1,5 +1,7 @@
 // Shared UI utilities
 
+import { BUSINESS } from './business.js?v=20261016-a';
+
 export function toast(message, type = '') {
   const existing = document.querySelector('.toast');
   if (existing) existing.remove();
@@ -150,7 +152,7 @@ export function applyAuthToNav(user, options = {}) {
   const dashHref = isInstructor ? 'instructor.html' : 'dashboard.html';
   const dashLabel = isInstructor ? 'My courses' : 'My learning';
   const onDash = currentPage === 'dashboard' || currentPage === 'instructor';
-  const cur = (page) => (currentPage === page ? ' class="is-current"' : '');
+  const cur = (page) => ([].concat(page).includes(currentPage) ? ' class="is-current"' : '');
   const displayName = user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'You')) : '';
 
   // ---- DESKTOP LINKS
@@ -160,10 +162,11 @@ export function applyAuthToNav(user, options = {}) {
       ? `<li><a href="index.html"${cur('home')}>Home</a></li>
          <li><a href="courses.html"${cur('courses')}>Courses</a></li>
          <li><a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a></li>
-         ${isInstructor ? '' : `<li><a href="dashboard.html?tab=completed">Certificates</a></li>
+         ${isInstructor ? '' : `<li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
          <li><a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a></li>`}`
       : `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
-         <li><a href="index.html#how">How it works</a></li>
+         <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
+         <li><a href="hire.html"${cur(['hire', 'sponsor'])}>For companies</a></li>
          <li><a href="verify.html"${cur('verify')}>Verify a certificate</a></li>`;
   }
 
@@ -190,7 +193,7 @@ export function applyAuthToNav(user, options = {}) {
              <a href="dashboard.html#profile" role="menuitem">Profile &amp; settings</a>`}
              <a href="contact.html" role="menuitem">Help and contact</a>
              <button id="nav-signout-btn" class="profile-signout" role="menuitem">Sign out</button>
-             <div class="profile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
+             <div class="profile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="shipping.html">Shipping</a><a href="data-protection.html">Your data</a></div>
            </div>
          </div>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
@@ -222,8 +225,10 @@ export function applyAuthToNav(user, options = {}) {
         ? `<a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a>
            ${isInstructor ? '' : `<a href="dashboard.html?tab=completed">My certificates</a>
            <a href="resume.html"${cur('resume')}>My resume</a>
+           <a href="practice.html"${cur('practice')}>Practice lab</a>
            <a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a>`}`
-        : '<a href="index.html#how">How it works</a>'}
+        : `<a href="practice.html"${cur('practice')}>Practice lab</a>
+           <a href="index.html#how">How it works</a>`}
     </div>`;
 
     const secondaryHtml = user
@@ -232,12 +237,14 @@ export function applyAuthToNav(user, options = {}) {
           <a href="contact.html"${cur('contact')}>Help and contact</a>
         </div>`
       : `<div class="mobile-secondary">
-          <a href="about.html"${cur('about')}>About</a>
+          <a href="hire.html"${cur('hire')}>Campus hiring</a>
+          <a href="sponsor.html"${cur('sponsor')}>Sponsor a course</a>
           <a href="verify.html"${cur('verify')}>Verify a certificate</a>
+          <a href="about.html"${cur('about')}>About</a>
           <a href="contact.html"${cur('contact')}>Contact</a>
         </div>`;
     const legalHtml = user
-      ? '<div class="mobile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>'
+      ? '<div class="mobile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="shipping.html">Shipping</a><a href="data-protection.html">Your data</a></div>'
       : '';
 
     const actionsHtml = user
@@ -295,7 +302,7 @@ function renderFooter(signedIn) {
   footer.classList.toggle('is-slim', signedIn);
   footer.innerHTML = signedIn
     ? `<span>© ${year} Delhi School of Retail</span>
-       <span class="site-footer-slim-links"><a href="contact.html">Help</a><a href="verify.html">Verify a certificate</a></span>`
+       <span class="site-footer-slim-links"><a href="contact.html">Help</a><a href="verify.html">Verify a certificate</a><a href="terms.html">Policies</a></span>`
     : `<div class="sf-top">
          <h2 class="sf-title">Your next shift starts <span>smarter.</span></h2>
          <div class="sf-cta">
@@ -306,22 +313,27 @@ function renderFooter(signedIn) {
        <div class="sf-cols">
          <div class="sf-about">
            <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Delhi School of Retail</span></a>
-           <p>Free training for India's retail teams, built by people who have worked the floor.</p>
+           <p>Practical training for India's retail teams, built by people who have worked the floor.</p>
          </div>
          <div><h3>Learn</h3><ul>
            <li><a href="courses.html">All courses</a></li>
+           <li><a href="practice.html">Practice lab</a></li>
            <li><a href="verify.html">Verify a certificate</a></li>
            <li><a href="login.html">Sign in</a></li></ul></div>
+         <div><h3>For companies</h3><ul>
+           <li><a href="hire.html">Campus hiring</a></li>
+           <li><a href="sponsor.html">Sponsor a course</a></li>
+           <li><a href="verify.html">Verify a candidate</a></li></ul></div>
          <div><h3>Teach</h3><ul>
            <li><a href="instructor-login.html">Instructor sign in</a></li>
-           <li><a href="contact.html">Become an instructor</a></li></ul></div>
+           <li><a href="contact.html?topic=instructor">Become an instructor</a></li></ul></div>
          <div><h3>Company</h3><ul>
-           <li><a href="about.html">About</a></li>
-           <li><a href="contact.html">Contact</a></li></ul></div>
+           <li><a href="about.html">About us</a></li>
+           <li><a href="contact.html">Contact us</a></li></ul></div>
        </div>
        <div class="sf-bot">
-         <span>© ${year} Delhi School of Retail. Made in India, for India's stores.</span>
-         <span class="sf-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></span>
+         <span>© ${year} ${BUSINESS.legalName ? `${escapeHtml(BUSINESS.legalName)}. ` : ''}Delhi School of Retail. Made in India, for India's stores.</span>
+         <span class="sf-legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="shipping.html">Shipping</a><a href="data-protection.html">Data protection</a></span>
        </div>`;
 }
 
@@ -644,11 +656,19 @@ export function courseMinutes(c) {
  * opts.enrollment: the viewer's enrollment doc, to show progress and Continue.
  * opts.demo: sample course, buttons lead to sign-up.
  */
+/** Course price in whole rupees; 0 means free. */
+export function coursePrice(c) {
+  const p = Math.round(Number(c?.price) || 0);
+  return p > 0 ? p : 0;
+}
+export function formatInr(n) { return `₹${Number(n || 0).toLocaleString('en-IN')}`; }
+
 export function courseCardHtml(c, opts = {}) {
   const { enrollment = null, demo = false, showDesc = true } = opts;
   const id = encodeURIComponent(c.id);
   const preview = demo ? 'login.html?signup=1' : `course.html?id=${id}`;
-  const enrollHref = demo ? 'login.html?signup=1' : `course.html?id=${id}&enroll=1`;
+  const price = coursePrice(c);
+  const enrollHref = demo ? 'login.html?signup=1' : `course.html?id=${id}&${price ? 'buy' : 'enroll'}=1`;
   const n = Array.isArray(c.lessons) ? c.lessons.length : 0;
   const mins = courseMinutes(c);
   const done = enrollment ? new Set(enrollment.completedLessons || []) : null;
@@ -665,7 +685,7 @@ export function courseCardHtml(c, opts = {}) {
   } else if (enrollment) {
     actions = `<a href="${preview}" class="btn btn-accent ccard-wide">Continue${pct ? ` · ${pct}%` : ''}</a>`;
   } else {
-    actions = `<a href="${enrollHref}" class="btn btn-dark">Enroll free</a>
+    actions = `<a href="${enrollHref}" class="btn btn-dark">${price ? `Buy ${formatInr(price)}` : 'Enroll free'}</a>
       <a href="${preview}" class="btn btn-light">Preview</a>`;
   }
 
@@ -676,7 +696,7 @@ export function courseCardHtml(c, opts = {}) {
       <div class="ccard-body">
         <div class="ccard-meta">
           <span class="ccard-cat">${escapeHtml(c.category || 'General')}</span>${mins ? `<span class="ccard-time">${mins} min</span>` : ''}
-          ${enrollment ? '' : '<span class="ccard-free">Free</span>'}
+          ${enrollment ? '' : price ? `<span class="ccard-free is-paid">${formatInr(price)}</span>` : '<span class="ccard-free">Free</span>'}
         </div>
         <h3 class="ccard-title"><a href="${preview}">${escapeHtml(c.title || 'Untitled course')}</a></h3>
         ${showDesc && c.description ? `<p class="ccard-desc">${escapeHtml(c.description)}</p>` : ''}

@@ -145,6 +145,23 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 - `resume-view.html?id=…` is the employer view: it checks every listed certificate live against `certificates/{id}` (same owner) and marks it Verified; work history, education and contact details are labelled as written by the learner. `verify.html` accepts Resume IDs too.
 - Data: `resumes/{resumeId}` (public by ID, never listable) and `users/{uid}.resumeId` + `resumeContact`. Certificates are issued only by the server, so a Verified certificate on a resume is trustworthy. Phone and email are stored on the public doc only if the learner turns on "Show my phone and email"; the rules enforce this. **Publish the updated `firestore.rules`.**
 
+## Payments, policies and company pages
+
+### Business details (fill these in before applying to Razorpay)
+`js/business.js` holds the legal name, address, phone, GSTIN, Grievance Officer and support emails. Every policy page, the contact page and the footer read from it, and anything left empty stays hidden. Use the same legal name and address as on your PAN, GST and bank account.
+
+### Policy pages
+`terms.html`, `privacy.html` (written for the DPDP Act, 2023), `refund.html` (cancellation and refunds), `shipping.html` (digital delivery), `data-protection.html` (data rights and requests, Grievance Officer), plus `about.html` and `contact.html`. They link to each other at the top. **Have a lawyer review them** before you rely on them: refund windows, the 12-month access period, the 18+ age limit and New Delhi courts are defaults to confirm.
+
+### Forms → `leads` collection
+Contact, campus hiring (`hire.html`), sponsorship (`sponsor.html`), data requests, practice-lab waitlist and "tell me when I can buy" all post to `/api/lead` (`functions/api/lead.js`), which saves them to the `leads` collection with `status: "new"`. Read them in Firebase console → Firestore → `leads`. Browsers can't read or write that collection. The endpoint checks fields, requires the consent box, ignores bots (hidden `website` field), only accepts posts from this site, and allows 5 messages per visitor every 10 minutes (the IP is stored only as a hash in `rate/`). It needs `FIREBASE_SERVICE_ACCOUNT`; without it, forms open the visitor's email app instead.
+
+### Paid courses
+Instructors set **Price (₹)** on a course (0 = free). Paid courses show the price on cards and the course page; "Buy" opens a sheet that, until Razorpay is live, offers "Tell me when I can buy" and "Ask my employer to sponsor it". Firestore rules stop browsers enrolling in a course with a price, and the progress server refuses lessons in a paid course unless the enrollment has `paidAt` or `sponsorId` (set only by the server, after payment or sponsorship). **Before charging for a course**, lesson videos must be locked (Bunny token authentication with short-lived signed links); today a paid course's video links are still readable from the public course data.
+
+### Practice lab (`practice.html`)
+The page for the POS, stockroom, CRM and work-email practice tools: the flow, who can use what (first task free; full lab with a paid plan or sponsored seat), and an early-access list. The tools themselves aren't built yet.
+
 ## First-time Firebase setup
 
 1. https://console.firebase.google.com → project `retail-learning-marketplace`.
