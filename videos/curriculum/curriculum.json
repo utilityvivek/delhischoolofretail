@@ -1124,7 +1124,8 @@
           "pdf": "Mini ebook",
           "review": true,
           "status": "todo",
-          "titleHi": "Daily target: target vs achievement padhna"
+          "titleHi": "Daily target: target vs achievement padhna",
+          "lessonSlug": "daily-target"
         },
         {
           "n": 8,

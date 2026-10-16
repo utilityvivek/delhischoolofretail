@@ -1,0 +1,168 @@
+{
+  "title": "Your Daily Target: Reading Target vs Achievement",
+  "subtitle": "Target, achievement aur required run rate ko samajhna, aur din ke beech mein gap ko bharne ke liye sahi kadam uthaana.",
+  "learn": [
+    "Target aur achievement ki paribhasha aur formula",
+    "Plan ke saath achievement milaakar padhna",
+    "Required run rate nikaalna aur gap bharne ki yojana"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Shaam 5 baje: kya store sahi raaste par hai?",
+    "story": "Subah ke huddle mein manager ne bataya ki aaj ka target ₹1,20,000 hai. Shaam 5 baje tak sales ₹48,000 hui. Team ke saamne sawal hai: kya hum sahi raaste par hain, aur agar nahi, toh kya karein?",
+    "paras": [
+      "Target store ka disha-nirdesh hai. Par target ka asli upyog tab hota hai jab use din bhar dekha jaaye, sirf din ke ant mein nahi.",
+      "Is lesson mein teen cheezein samjhenge: achievement kaise nikaalein, use plan ke saath kaise milaayein, aur bachi hui sales ke liye har ghante kitna chahiye."
+    ],
+    "quote": "Target sirf din ke ant mein nahi, din bhar dekha jaata hai."
+  },
+  "why": [
+    {
+      "icon": "clock",
+      "t": "Samay par sudhaar",
+      "d": "Din ke beech mein gap pata chale, toh usi din kadam uthaaya ja sakta hai."
+    },
+    {
+      "icon": "check",
+      "t": "Team ka spasht focus",
+      "d": "Har shift ko pata rehta hai ki use kitna yogdaan dena hai."
+    },
+    {
+      "icon": "eye",
+      "t": "Sahi kaaran ki pehchaan",
+      "d": "Sales formula ke saath milaakar pata chalta hai ki footfall, conversion ya ABV mein se kya kam hai."
+    }
+  ],
+  "terms": [
+    [
+      "Target",
+      "Ek nishchit samay (din, hafta, mahina) ke liye tay sales lakshya."
+    ],
+    [
+      "Achievement",
+      "Target ka kitna pratishat poora hua: actual sales ÷ target × 100."
+    ],
+    [
+      "Required run rate",
+      "Bachi hui sales ÷ bache hue ghante: lakshya tak pahunchne ke liye har ghante kitna chahiye."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Achievement nikaaliye",
+      "what": "Achievement = actual sales ÷ target × 100. Yeh batata hai ki ab tak target ka kitna hissa poora hua.",
+      "say": [
+        "₹48,000 ÷ ₹1,20,000 × 100 = 40%.",
+        "₹90,000 ÷ ₹1,20,000 × 100 = 75%."
+      ],
+      "tip": "Achievement ko hamesha samay ke saath padhiye. Subah 11 baje 20% achha ho sakta hai, raat 9 baje nahi."
+    },
+    {
+      "t": "Plan ke saath milaaiye",
+      "what": "Kai stores target ko ghante-war ya shift-war baant-te hain, kyunki footfall din bhar ek jaisa nahi hota. Actual ko us samay ke plan se milaaiye.",
+      "say": [
+        "Plan 5 baje tak: 45% = ₹54,000.",
+        "Actual: 40% = ₹48,000. Gap: ₹6,000."
+      ],
+      "tip": "Aapke store mein target kaise baanta jaata hai, yeh apne store manager se zaroor samjhiye."
+    },
+    {
+      "t": "Required run rate aur yojana",
+      "what": "Bachi hui sales ko bache hue ghanton se bhaag dijiye. Phir sales formula ka upyog karke tay kijiye ki engagement (conversion) ya add-on (ABV) mein se kis par kaam karna hai.",
+      "say": [
+        "Bachi sales: ₹1,20,000 − ₹48,000 = ₹72,000.",
+        "₹72,000 ÷ 5 ghante = ₹14,400 per ghanta."
+      ],
+      "tip": "Gap bharne ke liye customer par dabaav nahi, peak hours mein behtar engagement aur sahi suggestion kijiye."
+    }
+  ],
+  "example": {
+    "setting": "Footwear store. Target ₹1,20,000. Shaam 5 baje tak sales ₹48,000. Store raat 10 baje band hota hai.",
+    "bad": [
+      [
+        "Shaam 5 baje",
+        "Kisi ne status nahi dekha."
+      ],
+      [
+        "Raat 10 baje",
+        "Achievement 85%. Gap ka pata der se chala."
+      ]
+    ],
+    "badNote": "Gap ka pata tab chala jab sudhaar ka samay nikal chuka tha.",
+    "good": [
+      [
+        "Shaam 5 baje",
+        "Achievement 40%, plan 45%, gap ₹6,000."
+      ],
+      [
+        "Yojana",
+        "₹14,400 per ghanta chahiye. Peak hours mein engagement aur zaroorat par add-on."
+      ],
+      [
+        "Raat 10 baje",
+        "Target ke kareeb ya poora."
+      ]
+    ],
+    "goodNote": "Samay par gap dekhne se team ko sudhaar ka poora mauka mila."
+  },
+  "lines": [
+    "Aaj ka target kitna hai, aur ab tak kitna achieve hua?",
+    "Is samay ke plan ke hisaab se hum aage hain ya peeche?",
+    "Bachi hui sales kitni hai?",
+    "Required run rate kitna hai?",
+    "Gap ka kaaran footfall, conversion ya ABV mein se kya hai?",
+    "Peak hours ke liye team ki kya yojana hai?",
+    "Meri shift ka target aur yogdaan kitna hai?",
+    "Kal ke target ke liye aaj se kya seekh sakte hain?"
+  ],
+  "dont": [
+    "Target sirf din ke ant mein dekhna",
+    "Gap ko kismat ya footfall par daalna",
+    "Target ke liye customer par dabaav",
+    "Plan ke bina sirf kul pratishat dekhna"
+  ],
+  "careful": [
+    "Target aur incentive ke niyam store-wise alag",
+    "Store ki target sheet hi aadhikarik source",
+    "Ghante-war plan manager se samjhiye"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: target ₹1,50,000, shaam 6 baje tak sales ₹81,000, plan 60%, store raat 10 baje band. Doosra achievement, gap aur required run rate nikaale.",
+    "check": [
+      "Main target aur achievement ki paribhasha jaanta/jaanti hoon",
+      "Main achievement pratishat nikaal sakta/sakti hoon",
+      "Main achievement ko plan ke saath milaakar padh sakta/sakti hoon",
+      "Main required run rate nikaal sakta/sakti hoon",
+      "Mujhe apne store ki target sheet samajh aati hai"
+    ],
+    "write": "Abhyaas: target ₹1,50,000, 6 baje tak ₹81,000, plan 60%, store 10 baje band. Achievement, gap aur run rate? (Uttar: 54%, ₹9,000 peeche, ₹17,250 per ghanta)"
+  },
+  "rule": "Target din bhar dekhiye.",
+  "ruleHighlight": "din bhar",
+  "ruleSub": "Achievement, plan aur run rate.",
+  "lesson": "Micro-lesson · Your Daily Target: Reading Target vs Achievement",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek din, do tarike",
+    "bad": "Der se dekha",
+    "good": "Samay par dekha",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}

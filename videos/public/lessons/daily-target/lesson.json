@@ -1,0 +1,283 @@
+{
+  "title": "Your Daily Target: Reading Target vs Achievement",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Daily target: target vs achievement padhna",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Subah ki team meeting, yaani huddle, mein manager batate hain: aaj ka target ek lakh bees hazaar rupaye.",
+      "say": "सुबह की टीम मीटिंग, यानी हडल, में मैनेजर बताते हैं: आज का टारगेट एक लाख बीस हज़ार रुपये।",
+      "tag": "clear",
+      "start": 0.15,
+      "end": 7.76
+    },
+    {
+      "id": "l2",
+      "text": "Shaam paanch baje tak sales hui adtaalees hazaar. Kya store sahi raaste par hai?",
+      "say": "शाम पाँच बजे तक सेल्स हुई अड़तालीस हज़ार। क्या स्टोर सही रास्ते पर है?",
+      "tag": "curious",
+      "start": 8.11,
+      "end": 13.65
+    },
+    {
+      "id": "l3",
+      "text": "Target woh sales lakshya hai jo ek nishchit samay ke liye tay kiya jaata hai: din, hafte ya mahine ke liye.",
+      "say": "टारगेट वह सेल्स लक्ष्य है जो एक निश्चित समय के लिए तय किया जाता है: दिन, हफ़्ते या महीने के लिए।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 14.55,
+      "end": 23.13
+    },
+    {
+      "id": "l4",
+      "text": "Achievement batata hai ki target ka kitna pratishat poora hua. Formula hai: actual sales, target se bhaag, guna sau.",
+      "say": "अचीवमेंट बताता है कि टारगेट का कितना प्रतिशत पूरा हुआ। फ़ॉर्मूला है: एक्चुअल सेल्स, टारगेट से भाग, गुणा सौ।",
+      "tag": "clear",
+      "start": 23.48,
+      "end": 31.48
+    },
+    {
+      "id": "l5",
+      "text": "Adtaalees hazaar, ek lakh bees hazaar ka chaalees pratishat hai.",
+      "say": "अड़तालीस हज़ार, एक लाख बीस हज़ार का चालीस प्रतिशत है।",
+      "tag": "clear",
+      "start": 31.83,
+      "end": 36.01
+    },
+    {
+      "id": "l6",
+      "text": "Par sirf achievement pratishat kaafi nahi. Use samay ke saath milaakar dekhna zaroori hai.",
+      "say": "पर सिर्फ़ अचीवमेंट प्रतिशत काफ़ी नहीं। उसे समय के साथ मिलाकर देखना ज़रूरी है।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 36.91,
+      "end": 42.44
+    },
+    {
+      "id": "l7",
+      "text": "Kai stores target ko ghante-war ya shift-war baant-te hain, kyunki shaam ko footfall zyada hota hai.",
+      "say": "कई स्टोर्स टारगेट को घंटे-वार या शिफ़्ट-वार बाँटते हैं, क्योंकि शाम को फ़ुटफ़ॉल ज़्यादा होता है।",
+      "tag": "clear",
+      "start": 42.79,
+      "end": 49.28
+    },
+    {
+      "id": "l8",
+      "text": "Agar plan ke hisaab se paanch baje tak paintaalees pratishat hona chahiye tha, toh store paanch point peeche hai.",
+      "say": "अगर प्लान के हिसाब से पाँच बजे तक पैंतालीस प्रतिशत होना चाहिए था, तो स्टोर पाँच पॉइंट पीछे है।",
+      "tag": "clear",
+      "start": 49.63,
+      "end": 57.26
+    },
+    {
+      "id": "l9",
+      "text": "Ab bachi hui sales nikaaliye: ek lakh bees hazaar mein se adtaalees hazaar, yaani bahattar hazaar.",
+      "say": "अब बची हुई सेल्स निकालिए: एक लाख बीस हज़ार में से अड़तालीस हज़ार, यानी बहत्तर हज़ार।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 58.16,
+      "end": 64.83
+    },
+    {
+      "id": "l10",
+      "text": "Agar store raat das baje band hota hai, toh paanch ghanton mein har ghante lagbhag chaudah hazaar chaar sau rupaye chahiye.",
+      "say": "अगर स्टोर रात दस बजे बंद होता है, तो पाँच घंटों में हर घंटे लगभग चौदह हज़ार चार सौ रुपये चाहिए।",
+      "tag": "clear",
+      "start": 65.18,
+      "end": 73.59
+    },
+    {
+      "id": "l11",
+      "text": "Ise required run rate kehte hain.",
+      "say": "इसे रिक्वायर्ड रन रेट कहते हैं।",
+      "tag": "confident",
+      "start": 73.94,
+      "end": 76.39
+    },
+    {
+      "id": "l12",
+      "text": "Gap pata chalne par sales formula ka upyog kijiye.",
+      "say": "गैप पता चलने पर सेल्स फ़ॉर्मूला का उपयोग कीजिए।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 77.29,
+      "end": 80.9
+    },
+    {
+      "id": "l13",
+      "text": "Peak hours mein har customer se engagement badhaiye, taaki conversion badhe.",
+      "say": "पीक आवर्स में हर कस्टमर से एंगेजमेंट बढ़ाइए, ताकि कन्वर्ज़न बढ़े।",
+      "tag": "clear",
+      "start": 81.25,
+      "end": 85.82
+    },
+    {
+      "id": "l14",
+      "text": "Aur zaroorat par aadharit add-on se ABV par kaam kijiye.",
+      "say": "और ज़रूरत पर आधारित ऐड-ऑन से ए-बी-वी पर काम कीजिए।",
+      "tag": "clear",
+      "start": 86.17,
+      "end": 90.16
+    },
+    {
+      "id": "l15",
+      "text": "Target aur incentive ke niyam har store mein alag hote hain, isliye apne store ki target sheet zaroor samjhiye.",
+      "say": "टारगेट और इंसेंटिव के नियम हर स्टोर में अलग होते हैं, इसलिए अपने स्टोर की टारगेट शीट ज़रूर समझिए।",
+      "tag": "serious",
+      "start": 90.51,
+      "end": 98.15
+    },
+    {
+      "id": "l16",
+      "text": "Yaad rakhiye: target sirf din ke ant mein nahi, din bhar dekha jaata hai.",
+      "say": "याद रखिए: टारगेट सिर्फ़ दिन के अंत में नहीं… दिन भर देखा जाता है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 99.05,
+      "end": 104.94
+    },
+    {
+      "id": "l17",
+      "text": "Agle lesson mein samjhenge sales per square foot aur sales per staff hour.",
+      "say": "अगले लेसन में समझेंगे सेल्स पर स्क्वेयर फ़ुट और सेल्स पर स्टाफ़ आवर।",
+      "tag": "confident",
+      "start": 105.29,
+      "end": 110.44
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Morning huddle",
+      "text": "Aaj ka target: ₹1,20,000",
+      "highlight": "₹1,20,000",
+      "visual": {
+        "set": "footwear",
+        "wall": "#EFF1F3",
+        "cast": {
+          "associate": "farhan",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "forward",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": -300,
+              "snap": true
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l3",
+      "head": "Achievement",
+      "title": "Actual ÷ Target × 100",
+      "price": "40",
+      "unit": "%",
+      "meta": "₹48,000 of ₹1,20,000 · 5 pm"
+    },
+    {
+      "type": "points",
+      "from": "l6",
+      "title": "Shaam 5 baje ka status",
+      "items": [
+        {
+          "icon": "clock",
+          "text": "Plan: 45% = ₹54,000",
+          "at": "l8"
+        },
+        {
+          "icon": "check",
+          "text": "Actual: 40% = ₹48,000",
+          "at": "l8"
+        },
+        {
+          "icon": "cross",
+          "text": "Gap: ₹6,000 (5 point)",
+          "at": "l8"
+        }
+      ]
+    },
+    {
+      "type": "bigNumber",
+      "from": "l9",
+      "value": "14.4",
+      "unit": "₹ hazaar/ghanta",
+      "caption": "Baaki ₹72,000 ÷ 5 ghante = required run rate",
+      "icon": "clock"
+    },
+    {
+      "type": "points",
+      "from": "l12",
+      "title": "Gap kaise bharein",
+      "items": [
+        {
+          "icon": "smile",
+          "text": "Peak hours mein engagement",
+          "at": "l13"
+        },
+        {
+          "icon": "bag",
+          "text": "Zaroorat par add-on: ABV",
+          "at": "l14"
+        },
+        {
+          "icon": "tag",
+          "text": "Store ki target sheet samjhiye",
+          "at": "l15"
+        }
+      ],
+      "visual": {
+        "set": "footwear",
+        "wall": "#EFF1F3",
+        "cast": {
+          "associate": "farhan",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l16",
+      "head": "Yaad rakhiye",
+      "text": "Target din bhar dekhiye.",
+      "highlight": "din bhar"
+    }
+  ]
+}
