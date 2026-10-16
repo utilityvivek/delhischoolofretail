@@ -15,7 +15,8 @@ export const KineticText: React.FC<{
   align?: 'left' | 'center';
   lineHeight?: number;
   maxWidth?: number | string;
-}> = ({ text, highlight, size, delay = 0, stagger = 3, weight = 720, color = C.ink, align = 'left', lineHeight = 1.06, maxWidth }) => {
+  hlColor?: string; // text colour on the marker, for dark backgrounds
+}> = ({ text, highlight, size, delay = 0, stagger = 3, weight = 720, color = C.ink, align = 'left', lineHeight = 1.06, maxWidth, hlColor }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const words = text.split(/\s+/).filter(Boolean);
@@ -72,7 +73,7 @@ export const KineticText: React.FC<{
             ) : null}
             <span
               style={{
-                position: 'relative', display: 'inline-block',
+                position: 'relative', display: 'inline-block', color: isHl && hlColor ? hlColor : undefined,
                 transform: `translateY(${interpolate(p, [0, 1], [size * 0.55, 0])}px)`,
                 opacity: interpolate(p, [0, 0.6], [0, 1], { extrapolateRight: 'clamp' }),
               }}

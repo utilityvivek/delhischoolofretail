@@ -1,6 +1,13 @@
-// Builds a 5-page mini ebook (A4) for a lesson from
-// public/lessons/<slug>/ebook.json, in one of three designs, plus a PNG of
-// every page.
+// Builds a mini ebook (A4) for a lesson from public/lessons/<slug>/ebook.json,
+// plus a PNG of every page.
+//
+// Two formats:
+//  - "pages" (current): the ebook lists its own pages as typed blocks
+//    (report, formula, flow, pace, table, fill, quiz, ...), so every topic
+//    gets a layout that suits it. A cover variant and a closing thank-you
+//    page with the website CTA and QR code are added automatically.
+//  - legacy: fixed five pages (intro, steps, case, practice) in one of
+//    three designs.
 //
 //   npm run ebook -- <slug> [editorial|tag|workbook]   (editorial = owner's choice, default)
 //   → out/<slug>-ebook-<style>.pdf, out/<slug>-ebook-<style>-p<n>.png
@@ -11,6 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import QRCode from 'qrcode';
 import { ROOT, lessonDir, readLesson } from './lib/lesson.mjs';
 
 const [slug, style = 'editorial'] = process.argv.slice(2);
@@ -45,7 +53,7 @@ const foot = (n) => `<footer><span>© Delhi School of Retail · delhischoolofret
 const sec = (num, label, title) => `<div class="sec"><span class="num">${num}</span><span class="lbl">${esc(label)}</span></div><h2>${esc(title)}</h2>`;
 const side = (label, n) => `<aside class="side"><img src="${file('public/brand/logo.png')}"><span class="vlabel">${esc(label)}</span><span class="pn">${n}</span></aside>`;
 
-const cover = `
+const cover = () => `
 <section class="page cover">
   ${style === 'workbook' ? '<div class="band"></div>' : ''}
   ${style === 'editorial' ? '<div class="ring"></div><div class="dots"></div>' : ''}
@@ -62,7 +70,7 @@ const cover = `
   <div class="cover-foot"><span>Building India's retail professionals.</span><span>delhischoolofretail.com</span></div>
 </section>`;
 
-const p2 = `
+const p2 = () => `
 <section class="page">${style === 'workbook' ? side('Shuruaat', 2) : ''}<div class="inner">
   ${sec('01', LB.s1, e.intro.heading)}
   <div class="story">${icon('chat', undefined, 26)}<p>${esc(e.intro.story)}</p></div>
@@ -74,7 +82,7 @@ const p2 = `
   <div class="terms">${e.terms.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
 </div>${foot(2)}</section>`;
 
-const p3 = `
+const p3 = () => `
 <section class="page">${style === 'workbook' ? side('Teen kadam', 3) : ''}<div class="inner">
   ${sec('02', LB.s2, LB.s2t)}
   <div class="steps">${e.steps.map((s, i) => `
@@ -87,7 +95,7 @@ const p3 = `
 </div>${foot(3)}</section>`;
 
 const dlg = (rows) => rows.map(([who, t]) => `<div class="d"><b>${esc(who)}:</b> ${esc(t)}</div>`).join('');
-const p4 = `
+const p4 = () => `
 <section class="page">${style === 'workbook' ? side('Example', 4) : ''}<div class="inner">
   ${sec('03', LB.s3, LB.s3t)}
   <p class="body setting">${esc(e.example.setting)}</p>
@@ -99,7 +107,7 @@ const p4 = `
   <ol class="lines">${e.lines.map((l) => `<li>"${esc(l)}"</li>`).join('')}</ol>
 </div>${foot(4)}</section>`;
 
-const p5 = `
+const p5 = () => `
 <section class="page">${style === 'workbook' ? side('Practice', 5) : ''}<div class="inner">
   ${sec('05', LB.s5, LB.s5t)}
   <div class="card role"><div class="ex-h">${icon('user', undefined, 18)} ${esc(LB.role)}</div><p>${esc(e.practice.roleplay)}</p></div>
@@ -261,7 +269,212 @@ blockquote { background: #15171C; color: #fff; border: 0; border-radius: 14px; p
 `,
 };
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME[style]}</style></head><body>${cover}${p2}${p3}${p4}${p5}</body></html>`;
+
+// ---------- "pages" format ----------
+const SITE = 'https://delhischoolofretail.com';
+const tone = (t) => (t === 'down' ? 'dn' : t === 'up' ? 'up' : '');
+const BLOCK = {
+  h: (b) => sec(b.num, b.label, b.title),
+  p: (b) => `<p class="body">${esc(b.text)}</p>`,
+  story: (b) => `<div class="story">${icon(b.icon ?? 'chat', undefined, 26)}<p>${esc(b.text)}</p></div>`,
+  quote: (b) => `<blockquote>${esc(b.text)}</blockquote>`,
+  h3: (b) => `<h3>${esc(b.text)}</h3>`,
+  tip: (b) => `<div class="tipbox"><b>${icon(b.icon ?? 'star', undefined, 16)} ${esc(b.title ?? 'Dhyaan dein')}</b><p>${esc(b.text)}</p></div>`,
+  cards: (b) => `<div class="why" style="grid-template-columns:repeat(${b.cols ?? b.items.length},1fr)">${b.items.map((w) => `<div class="card"><div class="ic">${icon(w.icon)}</div><b>${esc(w.t)}</b><p>${esc(w.d)}</p></div>`).join('')}</div>`,
+  terms: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="terms">${b.items.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>`,
+  // a sample report with numbered markers and a legend that explains them
+  report: (b) => `<div class="rep"><div class="rep-h"><div><b>${esc(b.title)}</b><span>${esc(b.sub ?? '')}</span></div><i>${esc(b.badge ?? 'DSR')}</i></div>
+    <table>${b.rows.map((r) => `<tr class="${r.hl ? 'hl' : ''}"><td>${r.mark ? `<span class="mk">${esc(r.mark)}</span>` : ''}${esc(r.label)}</td><td class="note">${esc(r.note ?? '')}</td><td class="val ${tone(r.status)}">${esc(r.value)}</td></tr>`).join('')}</table></div>
+    ${b.legend ? `<div class="legend">${b.legend.map(([m, t]) => `<div><span class="mk">${esc(m)}</span>${esc(t)}</div>`).join('')}</div>` : ''}`,
+  formula: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="formula">${b.nodes.map((n, i) => `<div class="fn ${n.hl ? 'hl' : ''}"><span>${esc(n.label)}</span><b>${esc(n.value)}</b></div>${n.op && i < b.nodes.length - 1 ? `<div class="fop">${esc(n.op)}</div>` : ''}`).join('')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`,
+  flow: (b) => `<div class="flow">${b.steps.map((st, i) => `${i ? '<div class="farr">' + icon('arrow', undefined, 18) + '</div>' : ''}<div class="fstep"><div class="fs-h"><span class="sn">${i + 1}</span><b>${esc(st.t)}</b></div><p>${esc(st.d)}</p>${st.q ? `<ul>${st.q.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`,
+  pace: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pace">${b.bars.map((x, i) => `<div class="pb"><div class="pb-h"><span>${esc(x.label)}</span><b>${esc(x.display ?? x.value + '%')}</b></div><div class="track"><div class="fill ${i ? 'lime' : ''}" style="width:${x.value}%"></div>${i && x.value < b.bars[0].value ? `<div class="gap" style="left:${x.value}%;width:${b.bars[0].value - x.value}%"></div>` : ''}${i ? `<div class="mark" style="left:${b.bars[0].value}%"></div>` : ''}</div></div>`).join('')}</div>${b.note ? `<p class="cap">${esc(b.note)}</p>` : ''}`,
+  table: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<table class="tbl"><tr>${b.head.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${b.rows.map((r, i) => `<tr class="${(b.hl ?? []).includes(i) ? 'hl' : ''}">${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${b.verdict ? `<div class="verdict">${icon('search', undefined, 18)}<p><b>${esc(b.verdictTitle ?? 'Nateeja')}:</b> ${esc(b.verdict)}</p></div>` : ''}`,
+  // practice report with blanks to fill in
+  fill: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${b.text ? `<p class="body">${esc(b.text)}</p>` : ''}<div class="fill-grid">${b.rows.map(([k, v]) => `<div class="fc"><span>${esc(k)}</span>${v ? `<b>${esc(v)}</b>` : '<i></i>'}</div>`).join('')}</div>`,
+  quiz: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<ol class="quiz" type="${b.type ?? '1'}">${b.items.map((x) => `<li>${esc(x.q)}</li>`).join('')}</ol>`,
+  // items: "text" (auto-numbered) or ["label", "text"]
+  answers: (b) => `<div class="answers"><b>${esc(b.title ?? 'Uttar')}</b> ${b.items.map((a, i) => `<span>${Array.isArray(a) ? `<u>${esc(a[0])}</u> ${esc(a[1])}` : `${i + 1}. ${esc(a)}`}</span>`).join('')}</div>`,
+  two: (b) => `<div class="two"><div class="card dont"><div class="ex-h">${icon('cross', undefined, 18)} ${esc(b.leftTitle ?? 'Inse bachein')}</div>${b.left.map((d) => `<div class="li">${esc(d)}</div>`).join('')}</div><div class="card care"><div class="ex-h">${icon('star', undefined, 18)} ${esc(b.rightTitle ?? 'Dhyaan dein')}</div>${b.right.map((d) => `<div class="li">${esc(d)}</div>`).join('')}</div></div>`,
+  checks: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="checks ${b.cols === 2 ? 'c2' : ''}">${b.items.map((c) => `<div class="ck"><span class="box"></span>${esc(c)}</div>`).join('')}</div>`,
+  rule: (b) => `<div class="rule"><b>${mark(b.text, b.hl)}</b><span>${esc(b.sub ?? '')}</span></div>`,
+  gap: (b) => `<div style="height:${b.h ?? 10}px"></div>`,
+};
+
+async function blocksBook() {
+  const total = e.pages.length + 2;
+  const footB = (n) => `<footer><span>© Delhi School of Retail · delhischoolofretail.com</span><span>${esc(e.title)} · ${n}/${total}</span></footer>`;
+  const cv = e.cover ?? 'ink';
+  const mini = e.coverReport
+    ? `<div class="cv-card"><div class="rep-h"><div><b>${esc(e.coverReport.title)}</b><span>${esc(e.coverReport.sub ?? '')}</span></div><i>DSR</i></div>${e.coverReport.rows.map(([k, v, t]) => `<div class="cv-row"><span>${esc(k)}</span><b class="${tone(t)}">${esc(v)}</b></div>`).join('')}</div>`
+    : '';
+  const coverB = `
+<section class="page cover cv-${cv}">
+  ${cv === 'ink' ? '<div class="ring"></div><div class="dots"></div>' : ''}
+  <div class="brand"><img src="${file('public/brand/logo.png')}"><div><b>Delhi School of Retail</b><span class="cat"><i></i>${esc(course)}</span></div></div>
+  ${mini}
+  <div class="cover-main">
+    <div class="kicker">Mini ebook · ${esc(e.readTime)} padhai</div>
+    <h1>${esc(e.title)}</h1>
+    <p class="sub">${esc(e.subtitle)}</p>
+  </div>
+  <div class="learn">
+    <div class="learn-h">Is ebook mein aap seekhenge</div>
+    ${e.learn.map((l, i) => `<div class="learn-i"><span>${i + 1}</span>${esc(l)}</div>`).join('')}
+  </div>
+  <div class="cover-foot"><span>Building India's retail professionals.</span><span>delhischoolofretail.com</span></div>
+</section>`;
+  const pagesB = e.pages.map((pg, i) => `
+<section class="page"><div class="inner">${pg.blocks.map((b) => {
+    const f = BLOCK[b.t];
+    if (!f) throw new Error(`ebook.json: unknown block type "${b.t}"`);
+    return f(b);
+  }).join('')}</div>${footB(i + 2)}</section>`).join('');
+  const qr = await QRCode.toString(SITE, { type: 'svg', margin: 0, color: { dark: '#15171C', light: '#FFFFFF' } });
+  const th = e.thanks ?? {};
+  const thanks = `
+<section class="page thanks">
+  <div class="ring"></div><div class="dots"></div>
+  <div class="brand"><img src="${file('public/brand/logo.png')}"><div><b>Delhi School of Retail</b><span class="cat"><i></i>${esc(course)}</span></div></div>
+  <div class="th-main">
+    <div class="kicker">Padhne ke liye</div>
+    <h1>Dhanyavaad!</h1>
+    <p class="th-lead">Aapne apne kaam ko behtar banane ke liye samay nikaala. Yahi ek retail professional ki pehchaan hai.</p>
+    <div class="th-about">
+      <b>Delhi School of Retail ke baare mein</b>
+      <p>Delhi School of Retail India ke organised retail professionals ke liye bana hai. Hum floor ki asli situations ko chhote, practical lessons mein badalte hain, taaki sales associate se store manager tak, har koi apna kaam aur behtar kar sake.</p>
+      <div class="th-tiles">
+        <div>${icon('sparkle', '#C5F82A', 22)}<b>Micro-lessons</b><span>1 se 3 minute ke Hinglish videos</span></div>
+        <div>${icon('check', '#C5F82A', 22)}<b>Mini ebooks</b><span>Har topic ka practical guide</span></div>
+        <div>${icon('user', '#C5F82A', 22)}<b>Role-based courses</b><span>Floor se management tak</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="th-cta">
+    <div class="qr">${qr}</div>
+    <div>
+      <span>Aur lessons aur courses dekhein</span>
+      <a href="${SITE}">delhischoolofretail.com</a>
+      ${th.next ? `<em class="next">Agla lesson: ${esc(th.next)}</em>` : ''}
+    </div>
+  </div>
+  <div class="cover-foot"><span>Building India's retail professionals.</span><span>© Delhi School of Retail</span></div>
+</section>`;
+  return coverB + pagesB + thanks;
+}
+
+const BLOCKS_CSS = `
+.tipbox { background: #fff; border: 1.5px solid #ECECE6; border-left: 5px solid #C5F82A; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.tipbox b { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 3px; }
+.tipbox p { font-size: 12.5px; line-height: 1.45; color: #464852; }
+.rep { background: #fff; border-radius: 14px; overflow: hidden; border: 1.5px solid #ECECE6; box-shadow: 0 10px 24px -18px rgba(21,23,28,.35); margin: 8px 0 10px; }
+.rep-h { background: #15171C; color: #fff; padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; }
+.rep-h b { font-size: 15px; display: block; }
+.rep-h span { font-size: 11px; color: #9A9CA3; }
+.rep-h i { font-style: normal; background: #C5F82A; color: #15171C; font-weight: 760; font-size: 11px; border-radius: 6px; padding: 2px 8px; }
+.rep table { width: 100%; border-collapse: collapse; }
+.rep td { font-size: 13px; padding: 6px 14px; border-top: 1px solid #F0F0EA; }
+.rep td:first-child { font-weight: 700; width: 34%; }
+.rep td.note { color: #6A6C75; font-size: 11.5px; }
+.rep td.val { text-align: right; font-weight: 760; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rep tr.hl td { background: rgba(197,248,42,.3); }
+.dn { color: #B4492F; }
+.mk { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #15171C; color: #C5F82A; font-size: 10px; font-weight: 760; margin-right: 7px; vertical-align: 1px; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin-bottom: 4px; }
+.legend div { font-size: 12px; line-height: 1.35; color: #33353D; display: flex; align-items: flex-start; }
+.legend .mk { flex: none; margin-top: 1px; }
+.formula { display: flex; align-items: stretch; gap: 5px; margin: 4px 0 6px; }
+.fn { flex: 1; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; padding: 8px 6px; text-align: center; }
+.fn span { display: block; font-size: 10.5px; color: #6A6C75; font-weight: 650; }
+.fn b { font-size: 16px; letter-spacing: -0.02em; }
+.fn.hl { background: #C5F82A; border-color: #15171C; }
+.fop { align-self: center; font-size: 18px; font-weight: 700; color: #6A6C75; }
+.cap { font-size: 12px; color: #6A6C75; line-height: 1.45; margin-top: 4px; }
+.flow { display: flex; align-items: stretch; gap: 4px; margin: 6px 0 4px; }
+.fstep { flex: 1; background: #fff; border: 1.5px solid #ECECE6; border-radius: 14px; padding: 11px 12px; box-shadow: 0 10px 24px -18px rgba(21,23,28,.35); }
+.fstep:last-child { background: #C5F82A; border-color: #C5F82A; }
+.fs-h { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.fs-h b { font-size: 16px; }
+.fs-h .sn { width: 24px; height: 24px; font-size: 12px; border-radius: 7px; }
+.fstep p { font-size: 12px; line-height: 1.4; color: #33353D; margin-bottom: 5px; }
+.fstep ul { list-style: none; }
+.fstep li { font-size: 11.5px; line-height: 1.35; padding: 2px 0 2px 12px; position: relative; font-weight: 600; }
+.fstep li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: #15171C; }
+.farr { align-self: center; flex: none; }
+.pace { display: grid; gap: 8px; }
+.pb-h { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 650; color: #464852; margin-bottom: 3px; }
+.pb-h b { color: #15171C; font-size: 14px; }
+.track { position: relative; height: 14px; border-radius: 7px; background: #EEEEE8; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: #15171C; }
+.fill.lime { background: #C5F82A; }
+.gap { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, rgba(180,73,47,.7) 0 4px, rgba(180,73,47,.15) 4px 8px); }
+.mark { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed #15171C; }
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1.5px solid #ECECE6; border-radius: 12px; overflow: hidden; }
+.tbl th { background: #F3F3EE; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6A6C75; text-align: left; padding: 7px 12px; }
+.tbl td { font-size: 13px; padding: 6px 12px; border-top: 1px solid #F0F0EA; }
+.tbl td:first-child { font-weight: 700; }
+.tbl tr.hl td { background: rgba(197,248,42,.35); font-weight: 700; }
+.verdict { display: flex; gap: 10px; align-items: flex-start; background: #15171C; color: #fff; border-radius: 12px; padding: 10px 14px; margin-top: 8px; }
+.verdict svg { flex: none; stroke: #C5F82A; margin-top: 2px; }
+.verdict svg path { stroke: #C5F82A; }
+.verdict p { font-size: 12.5px; line-height: 1.45; }
+.fill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+.fc { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 10px; padding: 7px 10px; min-height: 48px; }
+.fc span { display: block; font-size: 10.5px; color: #6A6C75; font-weight: 650; }
+.fc b { font-size: 15px; }
+.fc i { display: block; height: 18px; border-bottom: 1.5px dashed #9A9CA3; margin-top: 2px; }
+.quiz { padding-left: 18px; display: grid; gap: 5px; }
+.quiz li { font-size: 13px; line-height: 1.45; padding-left: 3px; }
+.answers { font-size: 11px; color: #6A6C75; margin: 8px 0 4px; padding-top: 6px; border-top: 1.5px dashed #D6D6CF; line-height: 1.5; }
+.answers b { color: #15171C; margin-right: 4px; }
+.answers span { margin-right: 10px; }
+.answers u { text-decoration: none; font-weight: 700; color: #15171C; }
+.checks.c2 { grid-template-columns: 1fr 1fr; gap: 7px 14px; }
+.checks + .rule { margin-top: 12px; }
+/* cover variants */
+.cv-lime { background: #C5F82A !important; color: #15171C; }
+.cv-lime .kicker { color: #15171C; opacity: .7; }
+.cv-lime .sub { color: #33353D; }
+.cv-lime .cat { background: #15171C; color: #C5F82A; }
+.cv-lime .cat i { background: #C5F82A; }
+.cv-lime .learn { background: #15171C; color: #fff; }
+.cv-lime .learn-h { color: #C5F82A; }
+.cv-lime .learn-i span { background: #C5F82A; color: #15171C; }
+.cv-lime .cover-foot { color: #33353D; }
+.cv-lime .brand b { color: #15171C; }
+.cv-card { position: absolute; right: 16mm; top: 34mm; width: 92mm; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 50px -28px rgba(21,23,28,.55); transform: rotate(4deg); }
+.cv-row { display: flex; justify-content: space-between; padding: 6px 14px; font-size: 13px; border-top: 1px solid #F0F0EA; }
+.cv-row span { color: #464852; font-weight: 600; }
+.cv-row b { font-variant-numeric: tabular-nums; }
+.cv-lime .cover-main { margin-top: auto; }
+/* thank-you page */
+.thanks { background: #15171C !important; color: #fff; padding: 16mm; display: flex; flex-direction: column; }
+.thanks .brand b { color: #fff; }
+.thanks .ring { position: absolute; right: -60mm; top: auto; bottom: -70mm; width: 160mm; height: 160mm; border-radius: 50%; border: 14mm solid #C5F82A; }
+.thanks .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1.5px, transparent 1.5px); background-size: 7mm 7mm; }
+.th-main { position: relative; margin-top: 22mm; }
+.thanks .kicker { color: #C5F82A; }
+.thanks h1 { font-size: 72px; }
+.th-lead { font-size: 18px; line-height: 1.45; color: #C9CBD2; margin-top: 12px; max-width: 150mm; }
+.th-about { margin-top: 14mm; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.12); border-radius: 18px; padding: 16px 18px; }
+.th-about > b { font-size: 15px; }
+.th-about p { font-size: 13.5px; line-height: 1.55; color: #C9CBD2; margin-top: 6px; }
+.th-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.th-tiles div { background: rgba(255,255,255,.05); border-radius: 12px; padding: 10px 12px; }
+.th-tiles b { display: block; font-size: 13.5px; margin-top: 6px; }
+.th-tiles span { font-size: 11.5px; color: #9A9CA3; }
+.th-cta { position: relative; margin-top: auto; display: flex; align-items: center; gap: 16px; background: #fff; color: #15171C; border-radius: 18px; padding: 14px 18px; width: 128mm; }
+.qr { width: 30mm; height: 30mm; flex: none; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.th-cta span { display: block; font-size: 12px; font-weight: 650; color: #6A6C75; }
+.th-cta a { display: inline-block; margin-top: 5px; background: #C5F82A; color: #15171C; text-decoration: none; font-weight: 780; font-size: 19px; letter-spacing: -0.02em; border-radius: 10px; padding: 6px 12px; }
+.th-cta .next { display: block; font-style: normal; font-size: 11.5px; color: #464852; margin-top: 7px; font-weight: 600; }
+.thanks .cover-foot { color: #9A9CA3; margin-top: 10mm; }
+`;
+
+const html = e.pages
+  ? `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME.editorial}${BLOCKS_CSS}</style></head><body>${await blocksBook()}</body></html>`
+  : `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME[style]}</style></head><body>${cover()}${p2()}${p3()}${p4()}${p5()}</body></html>`;
 
 mkdirSync(join(ROOT, 'out'), { recursive: true });
 const base = join(ROOT, 'out', `${slug}-ebook-${style}`);

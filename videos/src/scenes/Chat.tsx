@@ -25,7 +25,7 @@ export const Chat: React.FC<{ scene: Extract<Scene, { type: 'chat' }> }> = ({ sc
         {scene.setting}
       </div>
       {scene.messages.map((m, i) => {
-        const s = at(m.at, chatDelay(i));
+        const s = at(m.at, chatDelay(i)) + Math.round((m.delay ?? 0) * fps);
         const p = spring({ frame: frame - s, fps, config: SPRING.pop });
         const staff = m.who === 'staff';
         return (

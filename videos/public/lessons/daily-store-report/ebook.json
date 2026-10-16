@@ -1,0 +1,397 @@
+{
+  "title": "Reading the Daily Store Report",
+  "subtitle": "Daily store report (DSR) ko ek scorecard ki tarah padhna seekhiye: har KPI ka arth, MTD ki raftaar, aur Result → Kaaran → Action ka tareeka.",
+  "learn": [
+    "DSR ke mukhya KPIs aur unka aapas mein rishta",
+    "MTD achievement ko samay ke saath milaana",
+    "Result → Kaaran → Action se report ko floor ke plan mein badalna"
+  ],
+  "readTime": "7 minute",
+  "cover": "lime",
+  "coverReport": {
+    "title": "Daily Store Report",
+    "sub": "Kal",
+    "rows": [
+      [
+        "Sales",
+        "₹92,000",
+        "down"
+      ],
+      [
+        "Footfall",
+        "400"
+      ],
+      [
+        "Conversion",
+        "20%",
+        "down"
+      ],
+      [
+        "ABV",
+        "₹1,150"
+      ],
+      [
+        "UPT",
+        "2.1"
+      ],
+      [
+        "MTD",
+        "45%",
+        "down"
+      ]
+    ]
+  },
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Parichay",
+          "title": "Report: store ka roz ka scorecard"
+        },
+        {
+          "t": "story",
+          "text": "Subah, store khulne se pehle, team group mein manager ka message aata hai: \"Kal ka DSR: Target ₹1,00,000 · Sales ₹92,000 · 92%.\" Asli sawal yeh hai: ₹8,000 ka gap kahan se aaya, aur aaj kya alag karna hai?"
+        },
+        {
+          "t": "p",
+          "text": "Daily store report (DSR) store ke kal ke performance ka saar hai. Kai companies ise POS ya ERP system se nikaalti hain, aur iska format company ke anusaar alag hota hai. Par mukhya KPIs lagbhag har report mein milte hain. Neeche ek sample report hai; numbered points uske hisson ko samjhaate hain."
+        },
+        {
+          "t": "report",
+          "title": "Daily Store Report",
+          "sub": "Kal · Sample store",
+          "rows": [
+            {
+              "mark": "1",
+              "label": "Sales",
+              "note": "Target ₹1,00,000 · 92%",
+              "value": "₹92,000",
+              "status": "down"
+            },
+            {
+              "mark": "2",
+              "label": "Footfall",
+              "note": "Entry counter se",
+              "value": "400"
+            },
+            {
+              "mark": "3",
+              "label": "Bills",
+              "note": "POS se",
+              "value": "80"
+            },
+            {
+              "label": "Conversion",
+              "note": "80 ÷ 400 × 100",
+              "value": "20%"
+            },
+            {
+              "mark": "4",
+              "label": "ABV",
+              "note": "₹92,000 ÷ 80 bills",
+              "value": "₹1,150"
+            },
+            {
+              "label": "UPT",
+              "note": "168 units ÷ 80 bills",
+              "value": "2.1"
+            },
+            {
+              "mark": "5",
+              "label": "MTD",
+              "note": "Mahine ke target ka",
+              "value": "45%",
+              "status": "down",
+              "hl": true
+            }
+          ],
+          "legend": [
+            [
+              "1",
+              "Result: target ke muqable actual sales"
+            ],
+            [
+              "2",
+              "Traffic: kitne log store mein aaye"
+            ],
+            [
+              "3",
+              "Conversion: kitne logon ne khareeda"
+            ],
+            [
+              "4",
+              "Bill ki quality: ABV aur UPT"
+            ],
+            [
+              "5",
+              "Mahine ki raftaar: MTD achievement"
+            ]
+          ]
+        },
+        {
+          "t": "formula",
+          "title": "Sab numbers ek formula se jude hain",
+          "nodes": [
+            {
+              "label": "Footfall",
+              "value": "400",
+              "op": "×"
+            },
+            {
+              "label": "Conversion",
+              "value": "20%",
+              "op": "="
+            },
+            {
+              "label": "Bills",
+              "value": "80",
+              "op": "×"
+            },
+            {
+              "label": "ABV",
+              "value": "₹1,150",
+              "op": "="
+            },
+            {
+              "label": "Sales",
+              "value": "₹92,000",
+              "hl": true
+            }
+          ],
+          "caption": "Isliye sales badalne ka kaaran hamesha in teen mein se kisi number mein milta hai: footfall, conversion ya ABV. ABV khud UPT aur har item ki average keemat par nirbhar hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Padhne ka tareeka",
+          "title": "Result → Kaaran → Action"
+        },
+        {
+          "t": "flow",
+          "steps": [
+            {
+              "t": "Result",
+              "d": "Kya hua?",
+              "q": [
+                "Target poora hua?",
+                "Gap kitna hai, ₹ aur % mein?",
+                "MTD samay ke saath chal raha hai?"
+              ]
+            },
+            {
+              "t": "Kaaran",
+              "d": "Kyun hua?",
+              "q": [
+                "Footfall badla?",
+                "Conversion badla?",
+                "ABV ya UPT badla?"
+              ]
+            },
+            {
+              "t": "Action",
+              "d": "Aaj kya karein?",
+              "q": [
+                "Kaun sa ek number sudharna hai?",
+                "Floor par kaun sa kaam?",
+                "Shaam ko kaise check karenge?"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "pace",
+          "title": "MTD ki raftaar",
+          "bars": [
+            {
+              "label": "Mahine ke din beete",
+              "value": 50
+            },
+            {
+              "label": "MTD target achieved",
+              "value": 45
+            }
+          ],
+          "note": "Aadha mahina beeta, par target ka sirf 45% hua: store 5% peeche hai. Agar company har din ka target alag (phased) rakhti hai, toh MTD ko us phased target se milaaiye."
+        },
+        {
+          "t": "table",
+          "title": "Case study: kal ka gap kahan se aaya?",
+          "head": [
+            "KPI",
+            "Pichhle hafte, isi din",
+            "Kal",
+            "Badlav"
+          ],
+          "rows": [
+            [
+              "Footfall",
+              "400",
+              "400",
+              "Same"
+            ],
+            [
+              "Conversion",
+              "25%",
+              "20%",
+              "−5 points"
+            ],
+            [
+              "Bills",
+              "100",
+              "80",
+              "−20"
+            ],
+            [
+              "ABV",
+              "₹1,150",
+              "₹1,150",
+              "Same"
+            ],
+            [
+              "Sales",
+              "₹1,15,000",
+              "₹92,000",
+              "−₹23,000"
+            ]
+          ],
+          "hl": [
+            1
+          ],
+          "verdict": "Footfall aur ABV same rahe; sirf conversion gira. Isliye aaj ka focus: har customer ka swagat, zaroorat samajhna, aur trial room par size aur matching options ke saath madad.",
+          "verdictTitle": "Nateeja"
+        },
+        {
+          "t": "tip",
+          "title": "Sahi tulna",
+          "text": "Kal ko pichhle hafte ke isi din se milaaiye (Monday se Monday). Weekday ki tulna weekend se karne par galat nateeja nikal sakta hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Ab report aap padhiye"
+        },
+        {
+          "t": "fill",
+          "title": "1. Khaali boxes bhariye",
+          "text": "Ek din ka data: footfall 500, bills 90, sales ₹99,000, units 198. Conversion, ABV aur UPT nikaaliye.",
+          "rows": [
+            [
+              "Footfall",
+              "500"
+            ],
+            [
+              "Bills",
+              "90"
+            ],
+            [
+              "Sales",
+              "₹99,000"
+            ],
+            [
+              "Units",
+              "198"
+            ],
+            [
+              "Conversion",
+              ""
+            ],
+            [
+              "ABV",
+              ""
+            ],
+            [
+              "UPT",
+              ""
+            ],
+            [
+              "Kaaran / action",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "2. Report ko samjhiye",
+          "items": [
+            {
+              "q": "Footfall 20% badha, par sales lagbhag same rahi. Sabse pehle kaun se numbers dekhenge?"
+            },
+            {
+              "q": "Mahine ke 60% din beete hain aur MTD achievement 66% hai. Store target ke hisaab se kaisa chal raha hai?"
+            },
+            {
+              "q": "ABV badha, par UPT gira. Iska kya matlab ho sakta hai?"
+            }
+          ],
+          "type": "a"
+        },
+        {
+          "t": "answers",
+          "items": [
+            [
+              "1.",
+              "Conversion 18%, ABV ₹1,100, UPT 2.2"
+            ],
+            [
+              "2a.",
+              "Conversion aur ABV: log zyada aaye par kam khareeda, ya bill chhote bane"
+            ],
+            [
+              "2b.",
+              "Simple pace ke hisaab se target se aage"
+            ],
+            [
+              "2c.",
+              "Customers ne kam items liye, par mehnge items liye"
+            ]
+          ]
+        },
+        {
+          "t": "two",
+          "left": [
+            "Sirf sales dekhkar nateeja nikaalna",
+            "Ek hi din ke data par bada nirnay",
+            "Weekday ki tulna weekend se"
+          ],
+          "right": [
+            "Report ka format company-wise alag hota hai",
+            "Tulna hamesha same din ya same period se",
+            "Store ka aadhikarik report hi source"
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Self-check",
+          "cols": 2,
+          "items": [
+            "Main DSR ke mukhya KPIs pehchaan sakta/sakti hoon",
+            "Main conversion, ABV aur UPT nikaal sakta/sakti hoon",
+            "Main MTD ko samay ke saath mila sakta/sakti hoon",
+            "Main report se aaj ka action bana sakta/sakti hoon"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Report sirf numbers nahi, aaj ka plan hai.",
+          "hl": "aaj ka plan hai.",
+          "sub": "Result → Kaaran → Action"
+        }
+      ]
+    }
+  ],
+  "thanks": {
+    "next": "Small Actions That Move Each Number"
+  },
+  "lesson": "Micro-lesson · Reading the Daily Store Report"
+}

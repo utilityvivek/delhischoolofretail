@@ -17,6 +17,11 @@ import { Chat } from './scenes/Chat';
 import { Compare } from './scenes/Compare';
 import { Recap } from './scenes/Recap';
 import { Story } from './scenes/Story';
+import { Report } from './scenes/Report';
+import { Pace } from './scenes/Pace';
+import { Flow } from './scenes/Flow';
+import { Chain } from './scenes/Chain';
+import { Checklist } from './scenes/Checklist';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -34,6 +39,11 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'compare': return <Compare scene={scene} />;
     case 'recap': return <Recap scene={scene} />;
     case 'story': return <Story scene={scene} />;
+    case 'report': return <Report scene={scene} />;
+    case 'pace': return <Pace scene={scene} />;
+    case 'flow': return <Flow scene={scene} />;
+    case 'chain': return <Chain scene={scene} />;
+    case 'checklist': return <Checklist scene={scene} />;
   }
 };
 

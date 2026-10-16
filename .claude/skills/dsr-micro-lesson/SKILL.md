@@ -1,6 +1,6 @@
 ---
 name: dsr-micro-lesson
-description: Make a Delhi School of Retail micro-lesson video (1–2 min, Hinglish, landscape 16:9 + reel 9:16) for organised-retail floor staff, using the Remotion pipeline in videos/. Use when asked for a new training video, lesson, reel, script or voiceover for delhischoolofretail.com, or to change an existing one.
+description: Make a Delhi School of Retail micro-lesson video (1–3 min, Hinglish, landscape 16:9 + reel 9:16) for organised-retail floor staff, using the Remotion pipeline in videos/. Use when asked for a new training video, lesson, reel, script or voiceover for delhischoolofretail.com, or to change an existing one.
 ---
 
 # DSR micro-lesson
@@ -25,8 +25,18 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   confident, trainer-like voice: no slang, no fillers ("arre", "bas", "na?"), no jokey
   lines. Hinglish stays, but in a polished register ("aapko", "kijiye", complete
   sentences). One concrete store example per point; worked numbers where relevant.
-- One idea per video. Structure: hook in the first 3 s, the idea, one
-  example from an organised-retail store, a one-line recap.
+- One idea per video, **1 to 3 minutes (owner rule)**: take the time needed to
+  explain it well. Hook in the first 3 s, the idea, a worked store example,
+  a recap.
+- **Research, then design for the topic; never repeat a formula (owner rule).**
+  Before writing, research the topic (WebSearch) for correct definitions and
+  how it works in organised retail, and design the lesson around how the idea is
+  best understood: a report that fills in, a formula that flips from last week
+  to today, a method as connected steps, a pace meter, a chat, a checklist, an
+  illustrated store moment. Don't reuse the previous lesson's scene sequence or
+  its look (hook → tag → points → points → recap every time gets boring). Mix
+  scene types, vary the opener and the recap style, and build a new scene type
+  when the topic deserves one.
 - Hinglish in a professional register; warm but business-like.
 - **Never mention the cost of courses** (no prices, "free", ₹0) anywhere in a
   video: script, captions, intro, outro.
@@ -49,6 +59,15 @@ is just "Micro-lesson" (no number). The outro line under the site address is
 the tagline **"Building India's retail professionals."** (owner rule).
 
 ## Visuals
+
+Scene types (`videos/src/types.ts`): `hook`, `story`, `points`, `bigNumber`,
+`tag`, `compare`, `chat` (messages, with optional `delay` seconds after `at`),
+`report` (a report card that fills row by row, values count up, `focus` cues),
+`pace` (progress bars against a pace line, hatched shortfall, note),
+`flow` (numbered steps joined by arrows), `chain` (a formula as number cards;
+`prev` values flip to `value` at `switchAt`, `flag` picks out the cause),
+`checklist` (clipboard plan, items tick on their lines, optional `visual`) and
+`recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 
 Every scene should carry a visual. Use the illustration engine
 (`videos/src/illustrations/`): `story` scenes, or `visual` on `hook` and
@@ -107,12 +126,19 @@ three for a new course and let the owner pick:
 2. Write `lesson.json` (lines and scenes with visuals), then `npm run estimate -- <slug>`.
 3. `npm run storyboard -- <slug>`; check the frames yourself and fix layout issues.
 4. Voice (above), retime, then `npm run render -- <slug>` (loudness-normalised to -16 LUFS).
-5. Mini ebook (owner rule: 3–5 pages, like an ebook, design **A Editorial**): write
-   `ebook.json` (use `out-of-stock` as the model: cover + learn list, intro story,
-   why, simple terms, 3 steps with lines to say and a tip, bad/good example, 8 ready
-   lines, don'ts and cautions, role-play, checklist, rule) in the same newcomer-friendly
-   Hinglish, then `npm run ebook -- <slug>` (editorial is the default). Check every page
-   PNG: nothing may run into the footer. The old one-page `npm run pdf` is retired.
+5. Mini ebook (owner rules: like a real ebook, Editorial look, **varied layout per
+   topic**, and **always a closing thank-you page** about Delhi School of Retail with
+   the website CTA). Write `ebook.json` in the `pages` format (model:
+   `daily-store-report`): `cover` (`ink` or `lime`, optional `coverReport` card),
+   `title`, `subtitle`, `learn`, `readTime`, then `pages`: 3 content pages, each a
+   list of typed blocks — `h`, `h3`, `p`, `story`, `quote`, `tip`, `cards`, `terms`,
+   `report` (with `legend`), `formula`, `flow`, `pace`, `table` (with `verdict`),
+   `fill`, `quiz` + `answers`, `two`, `checks`, `rule`, `gap`. Pick blocks that suit
+   the topic and don't copy the previous ebook's page plan. The thank-you page
+   (about DSR, clickable delhischoolofretail.com, QR code, `thanks.next` teaser) is
+   added automatically, so the book is 5 pages. `npm run ebook -- <slug>`, then check
+   every page PNG: nothing may run into the footer. The fixed legacy layout and the
+   one-page `npm run pdf` are retired.
 6. Spot-check frames against captions, send both MP4s (and the PDF), and commit on the working branch (never `main`, no PR unless asked).
 
 Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell`.

@@ -1184,7 +1184,8 @@
           "pdf": "Mini ebook",
           "review": true,
           "status": "todo",
-          "titleHi": "Daily store report kaise padhein"
+          "titleHi": "Daily store report kaise padhein",
+          "lessonSlug": "daily-store-report"
         },
         {
           "n": 14,

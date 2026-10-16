@@ -4,6 +4,10 @@ import type { Lesson } from './types';
 import { pointDelay } from './scenes/Points';
 import { chatDelay } from './scenes/Chat';
 import { COMPARE_GOOD_DELAY } from './scenes/Compare';
+import { reportDelay } from './scenes/Report';
+import { paceDelay } from './scenes/Pace';
+import { flowDelay } from './scenes/Flow';
+import { CHECK_TICK, checkDelay } from './scenes/Checklist';
 
 export type Cue = { src: string; frame: number; volume: number };
 
@@ -44,13 +48,37 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         s.items.forEach((it, j) => add('click', at(it.at, startF, pointDelay(j)) + 2, 0.45));
         break;
       case 'chat':
-        s.messages.forEach((m, j) => add('pop-high', at(m.at, startF, chatDelay(j)) + 3, 0.34));
+        s.messages.forEach((m, j) => add('pop-high', at(m.at, startF, chatDelay(j)) + Math.round((m.delay ?? 0) * fps) + 3, 0.34));
         break;
       case 'compare':
         add('pop', at(s.good.at, startF, COMPARE_GOOD_DELAY) + 4, 0.48);
         break;
       case 'recap':
         add('chime', startF + 4, 0.32);
+        break;
+      case 'report':
+        add('pop', startF + 4, 0.4);
+        s.rows.forEach((r, j) => add('click', at(r.at, startF, reportDelay(j)) + 2, 0.4));
+        s.focus?.forEach((x) => add('pop-high', at(x.at, startF, 0) + 2, 0.3));
+        break;
+      case 'pace':
+        s.bars.forEach((b, j) => add('whoosh-soft', at(b.at, startF, paceDelay(j)), 0.3));
+        if (s.note) add('pop', at(s.note.at, startF, 0) + 3, 0.45);
+        break;
+      case 'flow':
+        s.steps.forEach((st, j) => add('pop', at(st.at, startF, flowDelay(j)) + 3, 0.42));
+        break;
+      case 'chain':
+        add('pop', startF + 8, 0.4);
+        if (s.switchAt) add('whoosh-soft', at(s.switchAt, startF, 0), 0.34);
+        if (s.flag) add('pop-high', at(s.flag.at, startF, 0) + 3, 0.42);
+        break;
+      case 'checklist':
+        s.items.forEach((it, j) => {
+          const f = at(it.at, startF, checkDelay(j));
+          add('click', f + 2, 0.38);
+          add('tick', f + CHECK_TICK + 2, 0.3);
+        });
         break;
     }
     // speech bubbles inside illustrations get a soft pop

@@ -25,14 +25,32 @@ export type Scene = SceneBase &
     | {
         type: 'chat';
         setting: string;
-        messages: { who: 'customer' | 'staff'; text: string; at?: string; name?: string }[];
+        messages: { who: 'customer' | 'staff'; text: string; at?: string; delay?: number; name?: string }[]; // delay: seconds after `at`
       }
     | {
         type: 'compare';
         bad: { label: string; text: string };
         good: { label: string; text: string; at?: string };
       }
-    | { type: 'recap'; head: string; text: string; highlight?: string }
+    | { type: 'recap'; head: string; text: string; highlight?: string; variant?: 'tag' | 'ink'; chips?: string[] }
+    | {
+        type: 'report';
+        title: string;
+        sub?: string;
+        badge?: string;
+        rows: { label: string; value: string; note?: string; status?: 'up' | 'down' | 'flat'; at?: string }[];
+        focus?: { row: number; at: string }[];
+      }
+    | { type: 'pace'; title?: string; bars: { label: string; value: number; display?: string; at?: string }[]; note?: { text: string; at?: string } }
+    | { type: 'flow'; title?: string; steps: { title: string; text: string; at?: string }[] }
+    | {
+        type: 'chain';
+        labels?: [string, string]; // pill above: before / after switchAt
+        switchAt?: string;
+        nodes: { label: string; value: string; prev?: string; dir?: 'up' | 'down'; op?: string }[]; // op: sign after the node
+        flag?: { node: number; at: string; note: string };
+      }
+    | { type: 'checklist'; title: string; badge?: string; items: { text: string; at?: string }[]; visual?: Visual }
   );
 
 export type Lesson = {
