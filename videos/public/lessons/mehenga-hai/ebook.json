@@ -1,0 +1,261 @@
+{
+  "title": "“It’s Too Expensive”: Handling Price Objections",
+  "subtitle": "\"Mehenga hai\" sunkar behas ya turant discount nahi: pehle wajah samajhiye, phir usi ke hisaab se jawab dijiye.",
+  "learn": [
+    "\"Mehenga hai\" ke chaar sambhavit matlab",
+    "Chaar kadam: suniye, maaniye, poochhiye, jawab dijiye",
+    "Counter ke liye script card: har wajah ka jawab"
+  ],
+  "readTime": "6 minute",
+  "cover": "lime",
+  "coverReport": {
+    "title": "Script card",
+    "sub": "\"Mehenga hai\" sunne par",
+    "rows": [
+      [
+        "1 · Suniye",
+        "Poori baat"
+      ],
+      [
+        "2 · Maaniye",
+        "\"Samajh mein aati hai\""
+      ],
+      [
+        "3 · Poochhiye",
+        "\"Kis kaam ke liye?\""
+      ],
+      [
+        "4 · Jawab",
+        "Wajah ke hisaab se",
+        "up"
+      ]
+    ]
+  },
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Parichay",
+          "title": "Ek line, chaar matlab"
+        },
+        {
+          "t": "story",
+          "icon": "tag",
+          "text": "Rahul ko ek trolley bag pasand aaya. Price tag dekha, aur bole: \"₹6,999? Yeh toh mehenga hai.\" Neha ne na behas ki, na discount ka vaada. Unhone baat maani aur poocha ki Rahul kitna safar karte hain. Pata chala: saal mein do-teen baar, budget lagbhag ₹4,000. Neha ne ₹3,899 ka bag dikhaya jo unke safar ke liye kaafi tha, aur saaf bataaya ki mehenga bag zyada safar karne walon ke liye hai. Rahul ne apne budget mein sahi bag liya."
+        },
+        {
+          "t": "p",
+          "text": "\"Mehenga hai\" ek hi line hai, par iske peeche alag-alag wajah ho sakti hai. Jab tak wajah pata nahi, tab tak sahi jawab bhi nahi diya ja sakta."
+        },
+        {
+          "t": "cards",
+          "cols": 2,
+          "items": [
+            {
+              "icon": "rupee",
+              "t": "Budget se zyada",
+              "d": "Keemat customer ki tay range se upar hai. Product pasand hai, par jeb ki seema hai."
+            },
+            {
+              "icon": "search",
+              "t": "Wajah saaf nahi",
+              "d": "Customer ko nahi pata ki keemat kis baat ki hai: material, banaavat ya warranty."
+            },
+            {
+              "icon": "store",
+              "t": "Kahin aur sasta",
+              "d": "Online ya kisi doosre store mein milta-julta product kam keemat par dekha hai."
+            },
+            {
+              "icon": "clock",
+              "t": "Zaroorat pakki nahi",
+              "d": "Abhi sirf dekh rahe hain, ya kharidne ka faisla abhi nahi kiya."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "search",
+          "title": "Pehle wajah, phir jawab",
+          "text": "Sales training ki kai sources ek hi baat kehti hain: jawab dene se pehle sawaal poochh kar objection ki asli wajah samajhiye. Seedha jawab aksar galat wajah ka jawab ban jaata hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Chaar kadam, suniye se jawab tak"
+        },
+        {
+          "t": "flow",
+          "steps": [
+            {
+              "t": "Suniye",
+              "d": "Customer ki poori baat, bina beech mein toke.",
+              "q": [
+                "Aankh milaiye",
+                "Bolne dijiye"
+              ]
+            },
+            {
+              "t": "Maaniye",
+              "d": "Chinta ko jaayaz maaniye, behas nahi.",
+              "q": [
+                "\"Ji, aapki baat samajh mein aati hai.\""
+              ]
+            },
+            {
+              "t": "Poochhiye",
+              "d": "Ek-do khule sawaal, wajah jaanne ke liye.",
+              "q": [
+                "\"Kis kaam ke liye?\"",
+                "\"Kis range mein?\""
+              ]
+            },
+            {
+              "t": "Jawab dijiye",
+              "d": "Wajah ke hisaab se, ek saaf jawab.",
+              "q": [
+                "Agla page dekhiye"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Sales training mein is kram ko aksar LAER kaha jaata hai: Listen, Acknowledge, Explore, Respond. Naam yaad rakhna zaroori nahi; kram yaad rakhiye: pehle samjhiye, phir samjhaaiye."
+        },
+        {
+          "t": "two",
+          "leftTitle": "Inse bachein",
+          "left": [
+            "Behas: \"Nahi sir, yeh mehenga bilkul nahi hai.\"",
+            "Apni taraf se discount ka vaada",
+            "Doosre store ya online ki burai",
+            "Ek hi baat ko baar-baar dohraana"
+          ],
+          "rightTitle": "Iske badle",
+          "right": [
+            "Baat maaniye, phir sawaal poochhiye",
+            "Offer ya EMI sirf store policy ke andar",
+            "Barabar ki tulna: model, warranty, service",
+            "Ek baar samjhaaiye, faisla customer ka"
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Shabdon ka fark",
+          "head": [
+            "Iski jagah",
+            "Yeh kahiye"
+          ],
+          "rows": [
+            [
+              "\"Nahi sir, yeh mehenga nahi hai.\"",
+              "\"Ji, aapki baat samajh mein aati hai. Aapne kis range ka socha tha?\""
+            ],
+            [
+              "\"Chaliye, discount karwa dete hain.\"",
+              "\"Abhi store mein jo offer chal raha hai, woh bata dete hain.\""
+            ],
+            [
+              "\"Online wala nakli hoga.\"",
+              "\"Model number aur warranty ek baar mila lijiye.\""
+            ]
+          ]
+        },
+        {
+          "t": "quote",
+          "text": "Discount keemat ghataata hai; sahi sawaal wajah dhoondhta hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Script card",
+          "title": "Har wajah ke liye ek jawab"
+        },
+        {
+          "t": "script",
+          "head": "\"Mehenga hai\" sunne par",
+          "rows": [
+            {
+              "tag": "Budget",
+              "cue": "\"Mera budget itna nahi hai.\"",
+              "reply": "\"Aapne kis range ka socha tha? Is range mein yeh do vikalp aapke kaam ke hain.\""
+            },
+            {
+              "tag": "Wajah saaf nahi",
+              "cue": "\"Itna kyon?\"",
+              "reply": "\"Is fark ki wajah yeh hai: material aur banaavat. Ek baar haath mein dekhiye.\""
+            },
+            {
+              "tag": "Kahin aur sasta",
+              "cue": "\"Online isse sasta hai.\"",
+              "reply": "\"Kya hum model number ek baar mila lein? Warranty aur service bhi dekh lijiye.\""
+            },
+            {
+              "tag": "Zaroorat pakki nahi",
+              "cue": "\"Abhi sirf dekh raha hoon.\"",
+              "reply": "\"Bilkul. Yeh rahi details, aaram se sochiye.\""
+            },
+            {
+              "tag": "Offer / EMI",
+              "cue": "\"Koi offer hai?\"",
+              "reply": "\"Abhi store mein yeh offer chal raha hai.\" (Sirf wahi, jo store policy mein ho.)"
+            }
+          ],
+          "foot": "Suniye · Maaniye · Poochhiye · Jawab dijiye"
+        },
+        {
+          "t": "quiz",
+          "title": "Abhyaas: wajah pehchaaniye",
+          "items": [
+            {
+              "q": "\"Yeh jacket achhi hai, par mere paas abhi itne paise nahi hain.\""
+            },
+            {
+              "q": "\"Doosre mall mein yahi brand ₹500 kam mein tha.\""
+            },
+            {
+              "q": "\"Dono pressure cooker ek jaise hi lagte hain, yeh mehenga kyon hai?\""
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "title": "Uttar:",
+          "items": [
+            [
+              "1. Budget:",
+              "range ke andar vikalp dikhaiye."
+            ],
+            [
+              "2. Kahin aur sasta:",
+              "model aur warranty milaaiye."
+            ],
+            [
+              "3. Wajah saaf nahi:",
+              "fark haath mein dikhaiye."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "\"Mehenga hai\" sunkar behas nahi, sawaal kijiye.",
+          "hl": "sawaal kijiye.",
+          "sub": "Wajah samajhiye · Phir jawab dijiye"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · “It’s Too Expensive”: Handling Price Objections"
+}

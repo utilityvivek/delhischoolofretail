@@ -1,0 +1,447 @@
+{
+  "title": "“It’s Too Expensive”: Handling Price Objections",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "'Mehenga hai': price objection ka jawab",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Customer kehte hain: “Yeh toh mehenga hai.” Store ke floor par yeh baat roz sunaai deti hai.",
+      "say": "कस्टमर कहते हैं: ये तो महँगा है। स्टोर के फ़्लोर पर यह बात रोज़ सुनाई देती है।",
+      "tag": "confident",
+      "start": 0.15,
+      "end": 7.02
+    },
+    {
+      "id": "l2",
+      "text": "Par is ek line ke peeche, chaar alag wajah ho sakti hain.",
+      "say": "पर इस एक लाइन के पीछे, चार अलग वजहें हो सकती हैं।",
+      "tag": "calm",
+      "start": 7.37,
+      "end": 12.31
+    },
+    {
+      "id": "l3",
+      "text": "Shayad keemat budget se zyada hai. Ya shayad keemat ki wajah saaf nahi hui.",
+      "say": "शायद कीमत बजट से ज़्यादा है। या शायद कीमत की वजह साफ़ नहीं हुई।",
+      "start": 12.66,
+      "end": 18.2
+    },
+    {
+      "id": "l4",
+      "text": "Shayad unhone kahin aur sasta dekha hai. Ya abhi zaroorat hi pakki nahi hai.",
+      "say": "शायद उन्होंने कहीं और सस्ता देखा है। या अभी ज़रूरत ही पक्की नहीं है।",
+      "start": 18.55,
+      "end": 24.08
+    },
+    {
+      "id": "l5",
+      "text": "Isliye jawab dene se pehle, do aadaton se bachiye.",
+      "say": "इसलिए जवाब देने से पहले, दो आदतों से बचिए।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 24.98,
+      "end": 28.77
+    },
+    {
+      "id": "l6",
+      "text": "Pehli: behas karna. Customer ko lagta hai ki unki baat kaati ja rahi hai.",
+      "say": "पहली: बहस करना। कस्टमर को लगता है कि उनकी बात काटी जा रही है।",
+      "start": 29.12,
+      "end": 34.84
+    },
+    {
+      "id": "l7",
+      "text": "Doosri: turant discount ka vaada. Discount store policy se tay hota hai, aur jaldi discount dene se product ki keemat par hi shak hone lagta hai.",
+      "say": "दूसरी: तुरंत डिस्काउंट का वादा। डिस्काउंट स्टोर पॉलिसी से तय होता है, और जल्दी डिस्काउंट देने से प्रोडक्ट की कीमत पर ही शक होने लगता है।",
+      "start": 35.19,
+      "end": 45.7
+    },
+    {
+      "id": "l8",
+      "text": "Iske badle, chaar kadam apnaaiye.",
+      "say": "इसके बदले, चार कदम अपनाइए।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 46.6,
+      "end": 48.85
+    },
+    {
+      "id": "l9",
+      "text": "Ek: suniye. Customer ki poori baat, bina beech mein toke.",
+      "say": "एक: सुनिए। कस्टमर की पूरी बात, बिना बीच में टोके।",
+      "start": 49.2,
+      "end": 53.56
+    },
+    {
+      "id": "l10",
+      "text": "Do: maaniye. Kahiye: ji, aapki baat samajh mein aati hai. Yeh soch-samajh kar lene wali kharid hai.",
+      "say": "दो: मानिए। कहिए: जी, आपकी बात समझ में आती है। यह सोच-समझकर लेने वाली ख़रीद है।",
+      "start": 53.91,
+      "end": 61.14
+    },
+    {
+      "id": "l11",
+      "text": "Teen: poochhiye. Aap ise kis kaam ke liye le rahe hain? Aapne kis range ka socha tha?",
+      "say": "तीन: पूछिए। आप इसे किस काम के लिए ले रहे हैं? आपने किस रेंज का सोचा था?",
+      "start": 61.49,
+      "end": 68.36
+    },
+    {
+      "id": "l12",
+      "text": "Aur chaar: wajah ke hisaab se jawab dijiye.",
+      "say": "और चार: वजह के हिसाब से जवाब दीजिए।",
+      "start": 68.71,
+      "end": 72.11
+    },
+    {
+      "id": "l13",
+      "text": "Ek udaaharan dekhiye. Rahul ko ek trolley bag pasand aaya, par price tag dekhkar woh ruk gaye.",
+      "say": "एक उदाहरण देखिए। राहुल को एक ट्रॉली बैग पसंद आया, पर प्राइस टैग देखकर वह रुक गए।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 73.01,
+      "end": 79.88
+    },
+    {
+      "id": "l14",
+      "text": "Neha ne pehle unki baat maani, phir poocha. Pata chala: saal mein do-teen safar, aur budget lagbhag chaar hazaar.",
+      "say": "नेहा ने पहले उनकी बात मानी, फिर पूछा। पता चला: साल में दो-तीन सफ़र, और बजट लगभग चार हज़ार।",
+      "start": 80.23,
+      "end": 88.23
+    },
+    {
+      "id": "l15",
+      "text": "Toh Neha ne unke budget ke andar ek bag dikhaya, jo unke safar ke liye kaafi hai. Aur saaf bataaya ki mehenga bag zyada safar karne walon ke liye bana hai.",
+      "say": "तो नेहा ने उनके बजट के अंदर एक बैग दिखाया, जो उनके सफ़र के लिए काफ़ी है। और साफ़ बताया कि महँगा बैग ज़्यादा सफ़र करने वालों के लिए बना है।",
+      "start": 88.58,
+      "end": 100.83
+    },
+    {
+      "id": "l16",
+      "text": "Na behas, na discount. Rahul ne apne budget mein, sahi bag liya.",
+      "say": "न बहस, न डिस्काउंट। राहुल ने अपने बजट में, सही बैग लिया।",
+      "tag": "warmly",
+      "start": 101.18,
+      "end": 106.31
+    },
+    {
+      "id": "l17",
+      "text": "Har wajah ka jawab alag hai.",
+      "say": "हर वजह का जवाब अलग है।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 107.21,
+      "end": 109.66
+    },
+    {
+      "id": "l18",
+      "text": "Budget kam ho, toh us range mein woh vikalp dikhaiye jo zaroorat poori kare.",
+      "say": "बजट कम हो, तो उस रेंज में वह विकल्प दिखाइए जो ज़रूरत पूरी करे।",
+      "start": 110.01,
+      "end": 115.73
+    },
+    {
+      "id": "l19",
+      "text": "Wajah saaf na ho, toh keemat ka kaaran dikhaiye: material, banaavat, ya warranty.",
+      "say": "वजह साफ़ न हो, तो कीमत का कारण दिखाइए: मटीरियल, बनावट, या वारंटी।",
+      "start": 116.08,
+      "end": 121.95
+    },
+    {
+      "id": "l20",
+      "text": "Kahin aur sasta dekha ho, toh barabar ki tulna kijiye: wahi model, wahi warranty, wahi service. Doosre store ki burai mat kijiye.",
+      "say": "कहीं और सस्ता देखा हो, तो बराबर की तुलना कीजिए: वही मॉडल, वही वारंटी, वही सर्विस। दूसरे स्टोर की बुराई मत कीजिए।",
+      "start": 122.3,
+      "end": 131.63
+    },
+    {
+      "id": "l21",
+      "text": "Aur zaroorat pakki na ho, toh dabaav mat daaliye. Jaankari dijiye, aur sochne ka samay.",
+      "say": "और ज़रूरत पक्की न हो, तो दबाव मत डालिए। जानकारी दीजिए, और सोचने का समय।",
+      "start": 131.98,
+      "end": 138.26
+    },
+    {
+      "id": "l22",
+      "text": "Agar store mein koi chalu offer ya EMI ho, toh bataaiye. Par sirf wahi, jo store policy mein hai.",
+      "say": "अगर स्टोर में कोई चालू ऑफ़र या ईएमआई हो, तो बताइए। पर सिर्फ़ वही, जो स्टोर पॉलिसी में है।",
+      "tag": "serious",
+      "start": 138.61,
+      "end": 146.43
+    },
+    {
+      "id": "l23",
+      "text": "Yaad rakhiye: “mehenga hai” sunkar behas nahi, sawaal kijiye. Wajah samajhiye, phir jawab dijiye.",
+      "say": "याद रखिए: महँगा है सुनकर बहस नहीं, सवाल कीजिए। वजह समझिए, फिर जवाब दीजिए।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 147.33,
+      "end": 153.4
+    }
+  ],
+  "scenes": [
+    {
+      "type": "decode",
+      "from": "l1",
+      "quote": "Yeh toh mehenga hai.",
+      "items": [
+        {
+          "icon": "rupee",
+          "title": "Budget se zyada",
+          "text": "Keemat unki range se upar",
+          "at": "l3",
+          "delay": 0.3
+        },
+        {
+          "icon": "search",
+          "title": "Wajah saaf nahi",
+          "text": "Keemat kis baat ki, pata nahi",
+          "at": "l3",
+          "delay": 2.6
+        },
+        {
+          "icon": "store",
+          "title": "Kahin aur sasta",
+          "text": "Online ya doosre store mein",
+          "at": "l4",
+          "delay": 0.3
+        },
+        {
+          "icon": "clock",
+          "title": "Zaroorat pakki nahi",
+          "text": "Abhi sirf dekh rahe hain",
+          "at": "l4",
+          "delay": 2.6
+        }
+      ]
+    },
+    {
+      "type": "strike",
+      "from": "l5",
+      "title": "Do aadaton se bachiye",
+      "items": [
+        {
+          "quote": "Nahi sir, yeh mehenga bilkul nahi hai.",
+          "reason": "Behas",
+          "at": "l6",
+          "delay": 0.2,
+          "strike": {
+            "at": "l6",
+            "delay": 1.6
+          }
+        },
+        {
+          "quote": "Chaliye, aapke liye discount karwa dete hain.",
+          "reason": "Policy ke bina vaada",
+          "at": "l7",
+          "delay": 0.2,
+          "strike": {
+            "at": "l7",
+            "delay": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "scriptcard",
+      "from": "l8",
+      "title": "Iske badle: chaar kadam",
+      "head": "“Mehenga hai” sunne par",
+      "rows": [
+        {
+          "step": "Suniye",
+          "line": "Poori baat, bina beech mein toke",
+          "at": "l9"
+        },
+        {
+          "step": "Maaniye",
+          "line": "“Ji, aapki baat samajh mein aati hai.”",
+          "at": "l10"
+        },
+        {
+          "step": "Poochhiye",
+          "line": "“Kis kaam ke liye? Kis range mein?”",
+          "at": "l11"
+        },
+        {
+          "step": "Jawab dijiye",
+          "line": "Wajah ke hisaab se",
+          "at": "l12"
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "from": "l13",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1,
+        "label": "Udaaharan",
+        "cast": {
+          "associate": "neha",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 700,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l13",
+            "delay": 4,
+            "bubble": {
+              "who": "customer",
+              "text": "₹6,999? Yeh toh mehenga hai."
+            },
+            "customer": {
+              "look": "right",
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 0.3,
+            "bubble": {
+              "who": "associate",
+              "text": "Ji, samajh sakti hoon. Aap kitna travel karte hain?"
+            },
+            "associate": {
+              "arms": "open"
+            },
+            "customer": {
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 3.6,
+            "bubble": {
+              "who": "customer",
+              "text": "Saal mein do-teen baar. Budget ₹4,000 ke aas-paas."
+            },
+            "associate": {
+              "arms": "down",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l15",
+            "delay": 0.2,
+            "bubble": null,
+            "associate": {
+              "x": 1200,
+              "look": "left"
+            },
+            "customer": {
+              "x": 930,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l15",
+            "delay": 2.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Aapke safar ke liye yeh ₹3,899 wala sahi rahega."
+            },
+            "associate": {
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 1.6,
+            "bubble": {
+              "who": "customer",
+              "text": "Yeh theek hai. Yahi le lete hain."
+            },
+            "associate": {
+              "arms": "down",
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "tabs",
+      "from": "l17",
+      "title": "Wajah ke hisaab se jawab",
+      "tabs": [
+        {
+          "label": "Budget",
+          "icon": "rupee",
+          "title": "Range ke andar vikalp",
+          "text": "Us budget mein woh product dikhaiye jo zaroorat poori kare.",
+          "say": "Is range mein yeh do vikalp aapke kaam ke hain.",
+          "at": "l18"
+        },
+        {
+          "label": "Wajah",
+          "icon": "search",
+          "title": "Keemat ka kaaran dikhaiye",
+          "text": "Material, banaavat, warranty: fark haath mein dikhaiye.",
+          "say": "Is fark ki wajah yeh hai, ek baar haath mein dekhiye.",
+          "at": "l19"
+        },
+        {
+          "label": "Sasta",
+          "icon": "store",
+          "title": "Barabar ki tulna",
+          "text": "Wahi model, wahi warranty, wahi service? Doosre store ki burai nahi.",
+          "say": "Kya hum model number ek baar mila lein?",
+          "at": "l20"
+        },
+        {
+          "label": "Soch",
+          "icon": "clock",
+          "title": "Dabaav nahi, jaankari",
+          "text": "Details dijiye aur sochne ka samay. Lautne ka raasta khula rakhiye.",
+          "say": "Yeh rahi details. Aaram se sochiye.",
+          "at": "l21"
+        }
+      ],
+      "note": {
+        "text": "Offer ya EMI: sirf jo store policy mein ho",
+        "at": "l22",
+        "delay": 0.4
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l23",
+      "variant": "ink",
+      "head": "Yaad rakhiye",
+      "text": "“Mehenga hai” sunkar behas nahi, sawaal kijiye.",
+      "highlight": "sawaal kijiye.",
+      "chips": [
+        "Suniye",
+        "Maaniye",
+        "Poochhiye",
+        "Jawab dijiye"
+      ]
+    }
+  ]
+}

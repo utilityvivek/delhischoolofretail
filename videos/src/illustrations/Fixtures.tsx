@@ -349,3 +349,76 @@ export const TrialRooms: React.FC<{ x: number; count?: number; open?: number }> 
     </g>
   );
 };
+
+// ---------- luggage store
+
+const CASE_COLORS = ['#4B5D7C', P.ink, '#C9785B', '#8FA89A', '#B9BBC2', '#D9A441', '#6E80A0', '#5A5C66'];
+
+// One upright hard-shell suitcase standing on `y` (its base line).
+const Suitcase: React.FC<{ x: number; y: number; w: number; h: number; color: string; handle?: number }> = ({ x, y, w, h, color, handle = 0 }) => (
+  <g>
+    {handle > 0 ? (
+      <g stroke={P.steel} strokeWidth={6} strokeLinecap="round" fill="none">
+        <path d={`M${x + w * 0.35} ${y - h} L${x + w * 0.35} ${y - h - handle} L${x + w * 0.65} ${y - h - handle} L${x + w * 0.65} ${y - h}`} />
+      </g>
+    ) : (
+      <rect x={x + w * 0.36} y={y - h - 12} width={w * 0.28} height={16} rx={7} fill={P.inkSoft} />
+    )}
+    <rect x={x} y={y - h} width={w} height={h - 10} rx={16} fill={color} stroke="rgba(21,23,28,0.18)" strokeWidth={2} />
+    {[0.28, 0.5, 0.72].map((f) => (
+      <line key={f} x1={x + w * f} y1={y - h + 16} x2={x + w * f} y2={y - 26} stroke="rgba(255,255,255,0.16)" strokeWidth={5} strokeLinecap="round" />
+    ))}
+    <rect x={x + 4} y={y - h / 2 - 4} width={w - 8} height={7} rx={3} fill="rgba(21,23,28,0.14)" />
+    <circle cx={x + 16} cy={y - 6} r={7} fill={P.inkSoft} />
+    <circle cx={x + w - 16} cy={y - 6} r={7} fill={P.inkSoft} />
+  </g>
+);
+
+// Wall unit: three tiers of suitcases in mixed sizes, one price tag.
+export const LuggageWall: React.FC<{ x: number; width?: number }> = ({ x, width = 640 }) => {
+  const top = FLOOR - 620;
+  const tiers = [top + 200, top + 410, FLOOR - 6];
+  return (
+    <g>
+      <rect x={x - 20} y={top - 20} width={width + 40} height={620 + 14} rx={12} fill="#E7E3DC" />
+      <rect x={x - 20} y={top - 20} width={width + 40} height={30} rx={10} fill={P.ink} />
+      <rect x={x + 10} y={top - 10} width={22} height={11} rx={3} fill={P.lime} />
+      {tiers.map((ty, r) => {
+        const sizes = r === 2 ? [[130, 190], [118, 170], [130, 190], [118, 170]] : [[96, 150], [86, 136], [96, 150], [86, 136], [96, 150]];
+        let cx = x + 18;
+        return (
+          <g key={r}>
+            {sizes.map(([w, h], i) => {
+              const el = cx + w <= x + width - 10 ? <Suitcase key={i} x={cx} y={ty - 2} w={w} h={h} color={CASE_COLORS[(r * 3 + i) % CASE_COLORS.length]} /> : null;
+              cx += w + 22;
+              return el;
+            })}
+            {r < 2 ? <rect x={x} y={ty} width={width} height={12} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} /> : null}
+          </g>
+        );
+      })}
+      <g transform={`translate(${x + width - 70} ${top + 40})`}>
+        <rect x={-40} y={0} width={80} height={56} rx={9} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+        <rect x={-40} y={0} width={80} height={16} rx={7} fill={P.lime} />
+        <rect x={-26} y={28} width={52} height={7} rx={3} fill={P.inkSoft} />
+        <rect x={-26} y={40} width={32} height={7} rx={3} fill={P.mutedSoft} />
+      </g>
+    </g>
+  );
+};
+
+// Low display plinth with a featured suitcase (handle up) and its price tag.
+export const LuggagePlinth: React.FC<{ x: number }> = ({ x }) => (
+  <g>
+    <rect x={x} y={FLOOR - 110} width={300} height={104} rx={12} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+    <rect x={x} y={FLOOR - 110} width={300} height={14} rx={7} fill="#E7E3DC" />
+    <Suitcase x={x + 60} y={FLOOR - 110} w={150} h={220} color="#4B5D7C" handle={90} />
+    <g transform={`translate(${x + 250} ${FLOOR - 200})`}>
+      <line x1={0} y1={-40} x2={0} y2={0} stroke={P.steel} strokeWidth={4} />
+      <rect x={-34} y={0} width={68} height={48} rx={8} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={-34} y={0} width={68} height={14} rx={6} fill={P.lime} />
+      <rect x={-22} y={24} width={44} height={6} rx={3} fill={P.inkSoft} />
+      <rect x={-22} y={34} width={28} height={6} rx={3} fill={P.mutedSoft} />
+    </g>
+  </g>
+);

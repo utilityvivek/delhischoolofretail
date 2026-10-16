@@ -143,6 +143,7 @@ em { font-style: normal; background: #C5F82A; padding: 0 6px; border-radius: 6px
 .card { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 14px; padding: 13px 15px; }
 .story { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; border: 1.5px solid #E4E4DE; }
 .story p { font-size: 14.5px; line-height: 1.55; }
+.story svg { flex: none; margin-top: 2px; }
 blockquote { font-size: 21px; font-weight: 720; letter-spacing: -0.02em; line-height: 1.25; padding: 4px 0 4px 16px; border-left: 5px solid #C5F82A; margin: 14px 0 4px; }
 .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .why .card b { display: block; font-size: 13.5px; margin: 8px 0 5px; line-height: 1.25; }
@@ -335,6 +336,8 @@ const BLOCK = {
   },
   // good → better → best as rising steps; `fit` is the step that matches the need
   ladder: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lad">${b.steps.map((st, i) => `<div class="ls ${i === b.fit ? 'fit' : ''} ${i === b.steps.length - 1 && i !== b.fit ? 'top' : ''}" style="height:${(b.base ?? 104) + i * (b.rise ?? 26)}px">${i === b.fit && b.fitLabel ? `<i class="lf">${icon('user', undefined, 12)} ${esc(b.fitLabel)}</i>` : ''}<span>${esc(st.tier)}</span><b>${esc(st.label)}</b>${st.sub ? `<p>${esc(st.sub)}</p>` : ''}<strong>${esc(st.price)}</strong></div>`).join('')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`,
+  // a printable index card: reason chip, what the customer says, the reply; dashed cut line around it
+  script: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="scut"><span class="scis">✂ ${esc(b.cut ?? 'Kaat kar counter ke paas rakhiye')}</span><div class="scard"><div class="sc-h"><i>Script card</i><b>${esc(b.head)}</b></div>${b.rows.map((r) => `<div class="sc-r"><span class="sc-tag">${esc(r.tag)}</span><div><em class="sc-cue">${esc(r.cue)}</em><p>${esc(r.reply)}</p></div></div>`).join('')}${b.foot ? `<div class="sc-f">${esc(b.foot)}</div>` : ''}</div></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -579,6 +582,17 @@ const BLOCKS_CSS = `
 .sg b { font-size: 14px; }
 .sg p { font-size: 12.5px; line-height: 1.4; color: #33353D; margin-top: 1px; }
 .sg q { display: block; font-size: 12px; font-weight: 650; margin-top: 4px; quotes: '"' '"'; }
+.scut { border: 1.5px dashed #9A9CA3; border-radius: 18px; padding: 14px 12px 12px; position: relative; margin-top: 6px; }
+.scis { position: absolute; top: -9px; left: 18px; background: #F6F6F2; padding: 0 8px; font-size: 10.5px; font-weight: 700; color: #6A6C75; letter-spacing: .04em; }
+.scard { background: #fff; border-radius: 10px; box-shadow: 0 12px 28px -18px rgba(21,23,28,.45); overflow: hidden; background-image: repeating-linear-gradient(#fff 0 39px, #DCE5F1 39px 40px); }
+.sc-h { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 2px solid #E3A9A0; background: #fff; }
+.sc-h i { font-style: normal; background: #15171C; color: #C5F82A; border-radius: 6px; padding: 2px 8px; font-size: 10px; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+.sc-h b { font-size: 15px; letter-spacing: -0.01em; }
+.sc-r { display: grid; grid-template-columns: 37mm 1fr; gap: 10px; align-items: start; padding: 8px 14px; border-bottom: 1px solid #DCE5F1; background: #fff; }
+.sc-tag { justify-self: start; background: #C5F82A; border: 1.5px solid #15171C; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 760; white-space: nowrap; }
+.sc-cue { display: block; background: none; padding: 0; font-size: 11px; color: #6A6C75; font-weight: 600; }
+.sc-r p { font-size: 13px; line-height: 1.4; font-weight: 650; margin-top: 1px; }
+.sc-f { padding: 7px 14px; font-size: 11.5px; color: #464852; background: #F6F6F2; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

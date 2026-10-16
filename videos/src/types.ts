@@ -166,6 +166,28 @@ export type Scene = SceneBase &
         items: { color: 'green' | 'yellow' | 'red'; title: string; text: string; at?: string }[];
         note?: { text: string; at?: string };
       }
+    | {
+        type: 'decode';
+        quote: string;
+        items: { icon?: IconName; title: string; text?: string; at?: string; delay?: number }[];
+      }
+    | {
+        type: 'strike';
+        title?: string;
+        items: { quote: string; reason: string; at?: string; delay?: number; strike?: { at?: string; delay?: number } }[];
+      }
+    | {
+        type: 'scriptcard';
+        title?: string;
+        head: string;
+        rows: { step: string; line: string; at?: string; delay?: number }[];
+      }
+    | {
+        type: 'tabs';
+        title?: string;
+        tabs: { label: string; icon?: IconName; title: string; text: string; say?: string; at?: string; delay?: number }[];
+        note?: { text: string; at?: string; delay?: number };
+      }
   );
 
 export type Lesson = {

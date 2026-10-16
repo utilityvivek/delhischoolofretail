@@ -17,6 +17,7 @@ import { QUIZ_COUNT } from './scenes/Quiz';
 import { tileDelay } from './scenes/Tiles';
 import { optionDelay } from './scenes/Options';
 import { STAMP_DELAY, stampDelay } from './scenes/Stamps';
+import { STRIKE_AFTER } from './scenes/Strike';
 
 export type Cue = { src: string; frame: number; volume: number };
 
@@ -189,6 +190,28 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
       case 'signals':
         s.items.forEach((it, j) => add('pop-high', at(it.at, startF, 10 + j * 40) + 2, 0.4));
         if (s.note) add('pop', at(s.note.at, startF, 0) + 3, 0.4);
+        break;
+      case 'decode': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('pop', startF + 3, 0.42);
+        s.items.forEach((it, j) => add(j === 0 ? 'pop-high' : 'click', d(it, 40 + j * 24) + 2, 0.4));
+        break;
+      }
+      case 'strike': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.items.forEach((it, j) => {
+          const f = d(it, 10 + j * 60);
+          add('pop', f + 2, 0.38);
+          add('whoosh-soft', (it.strike ? d(it.strike, f - startF + STRIKE_AFTER * fps) : f + STRIKE_AFTER * fps) + 1, 0.3);
+        });
+        break;
+      }
+      case 'scriptcard':
+        s.rows.forEach((r, j) => add('tick', at(r.at, startF, 20 + j * 50) + Math.round((r.delay ?? 0) * fps) + 3, 0.34));
+        break;
+      case 'tabs':
+        s.tabs.forEach((t, j) => add('click', at(t.at, startF, 30 + j * 60) + Math.round((t.delay ?? 0) * fps) + 1, 0.42));
+        if (s.note) add('pop-high', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);
         break;
       case 'checklist':
         s.items.forEach((it, j) => {

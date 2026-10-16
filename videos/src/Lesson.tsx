@@ -42,6 +42,10 @@ import { Ladder } from './scenes/Ladder';
 import { Balance } from './scenes/Balance';
 import { Calc } from './scenes/Calc';
 import { Signals } from './scenes/Signals';
+import { Decode } from './scenes/Decode';
+import { Strike } from './scenes/Strike';
+import { ScriptCard } from './scenes/ScriptCard';
+import { Tabs } from './scenes/Tabs';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -84,6 +88,10 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'balance': return <Balance scene={scene} />;
     case 'calc': return <Calc scene={scene} />;
     case 'signals': return <Signals scene={scene} />;
+    case 'decode': return <Decode scene={scene} />;
+    case 'strike': return <Strike scene={scene} />;
+    case 'scriptcard': return <ScriptCard scene={scene} />;
+    case 'tabs': return <Tabs scene={scene} />;
   }
 };
 
