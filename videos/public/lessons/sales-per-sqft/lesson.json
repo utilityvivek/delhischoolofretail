@@ -1,0 +1,290 @@
+{
+  "title": "Sales per Square Foot and Sales per Staff Hour",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Sales per sq ft aur sales per staff hour",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Do stores. Ek ki mahine ki sales tees lakh, doosre ki bees lakh. Kaun sa store behtar perform kar raha hai?",
+      "say": "दो स्टोर्स। एक की महीने की सेल्स तीस लाख, दूसरे की बीस लाख। कौन सा स्टोर बेहतर परफ़ॉर्म कर रहा है?",
+      "tag": "curious",
+      "start": 0.15,
+      "end": 8.56
+    },
+    {
+      "id": "l2",
+      "text": "Jawab sirf sales se nahi milta. Dekhna hoga ki kitni jagah aur kitne staff ke saath yeh sales hui.",
+      "say": "जवाब सिर्फ़ सेल्स से नहीं मिलता। देखना होगा कि कितनी जगह और कितने स्टाफ़ के साथ यह सेल्स हुई।",
+      "tag": "serious",
+      "start": 8.91,
+      "end": 16.36
+    },
+    {
+      "id": "l3",
+      "text": "Sales per square foot batata hai ki store ki har square foot jagah ne kitni sales di.",
+      "say": "सेल्स पर स्क्वेयर फ़ुट बताता है कि स्टोर की हर स्क्वेयर फ़ुट जगह ने कितनी सेल्स दी।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 17.26,
+      "end": 23.95
+    },
+    {
+      "id": "l4",
+      "text": "Formula hai: kul sales, store ke area se bhaag.",
+      "say": "फ़ॉर्मूला है: कुल सेल्स, स्टोर के एरिया से भाग।",
+      "tag": "clear",
+      "start": 24.3,
+      "end": 28.27
+    },
+    {
+      "id": "l5",
+      "text": "Store A: tees lakh sales, do hazaar square foot. Yaani pandrah sau rupaye per square foot.",
+      "say": "स्टोर ए: तीस लाख सेल्स, दो हज़ार स्क्वेयर फ़ुट। यानी पंद्रह सौ रुपये पर स्क्वेयर फ़ुट।",
+      "tag": "clear",
+      "start": 28.62,
+      "end": 35.29
+    },
+    {
+      "id": "l6",
+      "text": "Store B: bees lakh sales, ek hazaar square foot. Yaani do hazaar rupaye per square foot.",
+      "say": "स्टोर बी: बीस लाख सेल्स, एक हज़ार स्क्वेयर फ़ुट। यानी दो हज़ार रुपये पर स्क्वेयर फ़ुट।",
+      "tag": "clear",
+      "start": 35.64,
+      "end": 42.3
+    },
+    {
+      "id": "l7",
+      "text": "Kam sales ke bawajood, Store B apni jagah ka behtar upyog kar raha hai.",
+      "say": "कम सेल्स के बावजूद, स्टोर बी अपनी जगह का बेहतर उपयोग कर रहा है।",
+      "tag": "confident",
+      "start": 42.65,
+      "end": 48.37
+    },
+    {
+      "id": "l8",
+      "text": "Doosra number hai sales per staff hour: har staff ghante mein kitni sales hui.",
+      "say": "दूसरा नंबर है सेल्स पर स्टाफ़ आवर: हर स्टाफ़ घंटे में कितनी सेल्स हुई।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 49.27,
+      "end": 54.98
+    },
+    {
+      "id": "l9",
+      "text": "Formula hai: kul sales, kul staff hours se bhaag.",
+      "say": "फ़ॉर्मूला है: कुल सेल्स, कुल स्टाफ़ आवर्स से भाग।",
+      "tag": "clear",
+      "start": 55.33,
+      "end": 59.3
+    },
+    {
+      "id": "l10",
+      "text": "Ek din ki sales ek lakh bees hazaar rahi, aur aath staff ne das-das ghante kaam kiya. Yaani assi staff hours.",
+      "say": "एक दिन की सेल्स एक लाख बीस हज़ार रही, और आठ स्टाफ़ ने दस-दस घंटे काम किया। यानी अस्सी स्टाफ़ आवर्स।",
+      "tag": "clear",
+      "start": 59.65,
+      "end": 68.06
+    },
+    {
+      "id": "l11",
+      "text": "Sales per staff hour hua pandrah sau rupaye.",
+      "say": "सेल्स पर स्टाफ़ आवर हुआ पंद्रह सौ रुपये।",
+      "tag": "confident",
+      "start": 68.41,
+      "end": 71.64
+    },
+    {
+      "id": "l12",
+      "text": "Floor par aap dono numbers ko prabhavit karte hain.",
+      "say": "फ़्लोर पर आप दोनों नंबर्स को प्रभावित करते हैं।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 72.54,
+      "end": 76.15
+    },
+    {
+      "id": "l13",
+      "text": "Shelves bhari aur saaf rakhiye, aur best-selling products ko sahi jagah par display kijiye.",
+      "say": "शेल्व्स भरी और साफ़ रखिए, और बेस्ट-सेलिंग प्रोडक्ट्स को सही जगह पर डिस्प्ले कीजिए।",
+      "tag": "clear",
+      "start": 76.5,
+      "end": 82.21
+    },
+    {
+      "id": "l14",
+      "text": "Peak hours mein floor par rahiye, aur kam footfall ke samay restocking aur display ka kaam kijiye.",
+      "say": "पीक आवर्स में फ़्लोर पर रहिए, और कम फ़ुटफ़ॉल के समय रीस्टॉकिंग और डिस्प्ले का काम कीजिए।",
+      "tag": "clear",
+      "start": 82.56,
+      "end": 89.43
+    },
+    {
+      "id": "l15",
+      "text": "Area aur staff hours ginne ka tareeka har store mein alag ho sakta hai, isliye store ki report hi aadhikarik maaniye.",
+      "say": "एरिया और स्टाफ़ आवर्स गिनने का तरीका हर स्टोर में अलग हो सकता है, इसलिए स्टोर की रिपोर्ट ही आधिकारिक मानिए।",
+      "tag": "serious",
+      "start": 89.78,
+      "end": 98.19
+    },
+    {
+      "id": "l16",
+      "text": "Yaad rakhiye: jagah aur samay, dono store ke sabse keemti sansaadhan hain.",
+      "say": "याद रखिए: जगह और समय… दोनों स्टोर के सबसे कीमती संसाधन हैं।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 99.09,
+      "end": 104.21
+    },
+    {
+      "id": "l17",
+      "text": "Agle lesson mein samjhenge like-for-like growth, yaani sahi tulna kaise karein.",
+      "say": "अगले लेसन में समझेंगे लाइक-फ़ॉर-लाइक ग्रोथ, यानी सही तुलना कैसे करें।",
+      "tag": "confident",
+      "start": 104.56,
+      "end": 109.12
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "₹30 lakh vs ₹20 lakh",
+      "text": "Kaun sa store behtar?",
+      "highlight": "behtar?",
+      "visual": {
+        "set": "store",
+        "wall": "#F4EFEA",
+        "cast": {
+          "associate": "aman",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1030,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1300,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l3",
+      "head": "Sales per sq ft",
+      "title": "Kul sales ÷ Area",
+      "price": "₹1,500",
+      "unit": "per sq ft",
+      "meta": "₹30 lakh · 2,000 sq ft"
+    },
+    {
+      "type": "compare",
+      "from": "l5",
+      "bad": {
+        "label": "Store A",
+        "text": "₹30 lakh ÷ 2,000 sq ft = ₹1,500"
+      },
+      "good": {
+        "label": "Store B",
+        "text": "₹20 lakh ÷ 1,000 sq ft = ₹2,000",
+        "at": "l6"
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l8",
+      "head": "Sales per staff hour",
+      "title": "Kul sales ÷ Staff hours",
+      "price": "₹1,500",
+      "unit": "per hour",
+      "meta": "₹1,20,000 · 80 staff hours"
+    },
+    {
+      "type": "bigNumber",
+      "from": "l10",
+      "value": "80",
+      "unit": "staff hours",
+      "caption": "8 staff × 10 ghante · ₹1,20,000 ÷ 80 = ₹1,500",
+      "icon": "user"
+    },
+    {
+      "type": "points",
+      "from": "l12",
+      "title": "Jagah aur samay",
+      "items": [
+        {
+          "icon": "sparkle",
+          "text": "Shelves bhari aur saaf",
+          "at": "l13"
+        },
+        {
+          "icon": "star",
+          "text": "Best sellers sahi jagah",
+          "at": "l13"
+        },
+        {
+          "icon": "clock",
+          "text": "Peak hours: floor par",
+          "at": "l14"
+        },
+        {
+          "icon": "bag",
+          "text": "Slow hours: restocking, display",
+          "at": "l14"
+        }
+      ],
+      "visual": {
+        "set": "store",
+        "wall": "#F4EFEA",
+        "cast": {
+          "associate": "aman",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1030,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1300,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l16",
+      "head": "Yaad rakhiye",
+      "text": "Jagah aur samay, dono keemti hain.",
+      "highlight": "dono keemti"
+    }
+  ]
+}

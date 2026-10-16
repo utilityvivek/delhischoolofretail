@@ -1,0 +1,172 @@
+{
+  "title": "Sales per Square Foot and Sales per Staff Hour",
+  "subtitle": "Store ki jagah aur staff ke samay ki productivity maapne wale do mukhya numbers, aur floor par unhe sudhaarne ke tareeke.",
+  "learn": [
+    "Sales per square foot ki paribhasha aur formula",
+    "Staff hours aur sales per staff hour ki gananaa",
+    "Jagah aur samay ka behtar upyog floor par kaise karein"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Badi sales, ya behtar performance?",
+    "story": "Do stores ki mahine ki sales hai: Store A ₹30 lakh, Store B ₹20 lakh. Pehli nazar mein Store A behtar lagta hai. Par Store A ka area do guna hai, aur staff bhi zyada.",
+    "paras": [
+      "Alag-alag size ke stores ki tulna sirf kul sales se nahi ho sakti. Isliye retail mein do productivity numbers dekhe jaate hain: sales per square foot aur sales per staff hour.",
+      "Yeh batate hain ki store apne do sabse keemti sansaadhan, yaani jagah aur samay, ka kitna achha upyog kar raha hai."
+    ],
+    "quote": "Jagah aur samay, dono store ke sabse keemti sansaadhan hain."
+  },
+  "why": [
+    {
+      "icon": "store",
+      "t": "Jagah ka sahi upyog",
+      "d": "Har square foot ka kiraya aur kharcha hota hai. Productive jagah, achha business."
+    },
+    {
+      "icon": "clock",
+      "t": "Samay ka sahi upyog",
+      "d": "Staff sahi samay par sahi jagah ho, toh har ghante ki sales badhti hai."
+    },
+    {
+      "icon": "eye",
+      "t": "Nishpaksh tulna",
+      "d": "Bade aur chhote store ki tulna in numbers se hoti hai, sirf kul sales se nahi."
+    }
+  ],
+  "terms": [
+    [
+      "Sales per sq ft",
+      "Kul sales ÷ store ka area (square foot). Aksar mahine ya saal ke liye."
+    ],
+    [
+      "Staff hours",
+      "Sabhi staff ke kaam ke ghanton ka jod. Jaise 8 staff × 10 ghante = 80."
+    ],
+    [
+      "Sales per staff hour",
+      "Kul sales ÷ kul staff hours."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Sales per square foot",
+      "what": "Kul sales ko store ke area se bhaag dijiye. Yeh number batata hai ki har square foot jagah ne kitni sales di, aur alag size ke stores ki tulna mein madad karta hai.",
+      "say": [
+        "Store A: ₹30,00,000 ÷ 2,000 sq ft = ₹1,500.",
+        "Store B: ₹20,00,000 ÷ 1,000 sq ft = ₹2,000."
+      ],
+      "tip": "Kuch stores poore area ke bajaye sirf selling area ginte hain. Apne store ki report ka niyam samjhiye."
+    },
+    {
+      "t": "Sales per staff hour",
+      "what": "Pehle staff hours nikaaliye: har staff ke kaam ke ghanton ka jod. Phir kul sales ko staff hours se bhaag dijiye.",
+      "say": [
+        "8 staff × 10 ghante = 80 staff hours.",
+        "₹1,20,000 ÷ 80 = ₹1,500 per staff hour."
+      ],
+      "tip": "Yeh number staff kam karne ke liye nahi, balki sahi samay par sahi staff rakhne ke liye hai."
+    },
+    {
+      "t": "Floor par dono numbers sudhaariye",
+      "what": "Jagah: shelves bhari aur saaf rakhiye, best-selling products ko achhi jagah par display kijiye, aur khaali ya bikhre corners na chhodiye. Samay: peak hours mein floor par rahiye, aur kam footfall ke samay restocking aur display ka kaam kijiye.",
+      "say": [
+        "Jagah: best sellers aur naye products entrance ke paas.",
+        "Samay: peak hours mein floor par, slow hours mein restocking."
+      ],
+      "tip": "Khaali shelf ya band pada corner bhi keemti jagah ka nuksaan hai."
+    }
+  ],
+  "example": {
+    "setting": "Do stores, ek mahine ke numbers.",
+    "bad": [
+      [
+        "Sales",
+        "₹30,00,000"
+      ],
+      [
+        "Area",
+        "2,000 sq ft → ₹1,500/sq ft"
+      ],
+      [
+        "Staff hours",
+        "2,400 → ₹1,250/hour"
+      ]
+    ],
+    "badNote": "Zyada sales, par jagah aur staff ka upyog kam productive.",
+    "good": [
+      [
+        "Sales",
+        "₹20,00,000"
+      ],
+      [
+        "Area",
+        "1,000 sq ft → ₹2,000/sq ft"
+      ],
+      [
+        "Staff hours",
+        "1,250 → ₹1,600/hour"
+      ]
+    ],
+    "goodNote": "Kam sales, par har square foot aur har staff hour se zyada sales."
+  },
+  "lines": [
+    "Hamara sales per square foot pichhle mahine se kaisa hai?",
+    "Store ka kaun sa hissa sabse kam sales de raha hai?",
+    "Best-selling products sahi jagah par display hain?",
+    "Kya koi shelf ya corner khaali ya bikhra hai?",
+    "Aaj kitne staff hours lage, aur sales per staff hour kitna raha?",
+    "Kya peak hours mein floor par paryaapt staff hai?",
+    "Slow hours mein kaun se kaam karne chahiye?",
+    "Breaks peak hours se pehle plan hain?"
+  ],
+  "dont": [
+    "Sirf kul sales se stores ki tulna",
+    "Peak hours mein back area mein rehna",
+    "Shelves khaali ya bikhri chhodna",
+    "Staff hours kam karne ko hi lakshya maanna"
+  ],
+  "careful": [
+    "Area ginne ka tareeka store-wise alag",
+    "Staff hours mein kaun shaamil, store tay karta hai",
+    "Store ki report hi aadhikarik source"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: store 1,500 sq ft, mahine ki sales ₹27,00,000; ek din ki sales ₹96,000, 6 staff × 10 ghante. Doosra dono numbers nikaale aur ek-ek sudhaar ka sujhaav de.",
+    "check": [
+      "Main sales per square foot ka formula jaanta/jaanti hoon",
+      "Main staff hours nikaal sakta/sakti hoon",
+      "Main sales per staff hour nikaal sakta/sakti hoon",
+      "Main jagah ka behtar upyog karne ke do tareeke bata sakta/sakti hoon",
+      "Main peak aur slow hours ke kaam alag kar sakta/sakti hoon"
+    ],
+    "write": "Abhyaas: 1,500 sq ft, ₹27,00,000 mahine ki sales; din ki sales ₹96,000, 6 staff × 10 ghante. Dono numbers? (Uttar: ₹1,800/sq ft aur ₹1,600/staff hour)"
+  },
+  "rule": "Jagah aur samay, dono keemti hain.",
+  "ruleHighlight": "dono keemti",
+  "ruleSub": "Sales per sq ft aur per staff hour.",
+  "lesson": "Micro-lesson · Sales per Square Foot and Sales per Staff Hour",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Do stores, ek tulna",
+    "bad": "Store A",
+    "good": "Store B",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}

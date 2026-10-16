@@ -1134,7 +1134,8 @@
           "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Sales per sq ft aur sales per staff hour"
+          "titleHi": "Sales per sq ft aur sales per staff hour",
+          "lessonSlug": "sales-per-sqft"
         },
         {
           "n": 9,
