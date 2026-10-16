@@ -1,0 +1,242 @@
+{
+  "title": "Add-ons and Cross-selling That Help",
+  "subtitle": "Mukhya product ke saath woh add-on suggest karna jo sach mein kaam aaye: sahi product, sahi samay, aur sahi shabd, bina dabaav ke.",
+  "learn": [
+    "Cross-selling ka arth aur sahi add-on ki teen kasautiyan",
+    "Sujhaav ka sahi samay: nirnay ke baad, billing se pehle",
+    "Fayda bataakar poochhna, aur \"nahi\" ka samman"
+  ],
+  "readTime": "6 minute",
+  "cover": "ink",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Parichay",
+          "title": "Ek chhooti hui zaroorat"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Anjali ne ek kurta pasand kiya aur trial ke baad seedhe billing ki taraf chal padi. Ghar jaakar yaad aaya: is kurte ke saath pehnungi kya? Matching dupatta toh tha hi nahi. Ek sahi samay par diya gaya sahi sujhaav unka yeh kaam store mein hi poora kar deta."
+        },
+        {
+          "t": "terms",
+          "title": "Mukhya shabd",
+          "items": [
+            [
+              "Cross-selling",
+              "Mukhya product ke saath, uske kaam aane wala doosra product suggest karna."
+            ],
+            [
+              "Add-on",
+              "Woh chhota, juda hua product jo mukhya product ka istemaal behtar banaaye."
+            ],
+            [
+              "Upselling",
+              "Usi product ka behtar ya bada version suggest karna (cross-selling se alag)."
+            ]
+          ]
+        },
+        {
+          "t": "pairs",
+          "title": "Sahi jodiyan: alag-alag categories",
+          "items": [
+            {
+              "cat": "Apparel",
+              "main": "Kurta",
+              "adds": [
+                "Matching dupatta",
+                "Leggings"
+              ]
+            },
+            {
+              "cat": "Apparel",
+              "main": "Formal shirt",
+              "adds": [
+                "Belt",
+                "Tie"
+              ]
+            },
+            {
+              "cat": "Footwear",
+              "main": "Leather shoes",
+              "adds": [
+                "Polish",
+                "Socks"
+              ]
+            },
+            {
+              "cat": "Electronics",
+              "main": "Smartphone",
+              "adds": [
+                "Screen guard",
+                "Back cover"
+              ]
+            },
+            {
+              "cat": "Electronics",
+              "main": "Laptop",
+              "adds": [
+                "Laptop bag",
+                "Mouse"
+              ]
+            },
+            {
+              "cat": "Grocery",
+              "main": "Pasta",
+              "adds": [
+                "Pasta sauce",
+                "Cheese"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Ek ya do, bas",
+          "text": "Ek ya do sahi add-on kaafi hain. Bahut saare sujhaav customer ko uljhaate hain, aur asli sujhaav ka asar bhi kam kar dete hain."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Kya, kab aur kaise"
+        },
+        {
+          "t": "cards",
+          "cols": 3,
+          "items": [
+            {
+              "icon": "check",
+              "t": "1. Juda ho",
+              "d": "Mukhya product se seedha juda ho, aur uska istemaal behtar banaaye."
+            },
+            {
+              "icon": "user",
+              "t": "2. Mauke se mel",
+              "d": "Customer ki zaroorat aur mauke se mel khaaye: office ke kurte ke saath party earrings nahi."
+            },
+            {
+              "icon": "rupee",
+              "t": "3. Chhota aur saaf",
+              "d": "Aam taur par mukhya product se kaafi kam keemat, aur fayda ek line mein."
+            }
+          ]
+        },
+        {
+          "t": "journey",
+          "title": "Sujhaav ka sahi samay",
+          "stages": [
+            "Swagat",
+            "Zaroorat",
+            "Trial",
+            "Nirnay",
+            "Billing"
+          ],
+          "from": 3,
+          "to": 4,
+          "label": "Sahi samay: nirnay ke baad, billing se pehle",
+          "early": true,
+          "earlyLabel": "Nirnay se pehle: dhyaan bat sakta hai"
+        },
+        {
+          "t": "table",
+          "title": "Kaise kahein",
+          "head": [
+            "Yeh nahi",
+            "Balki"
+          ],
+          "rows": [
+            [
+              "\"Yeh dupatta bhi le lijiye, offer hai.\"",
+              "\"Aapne office ke liye bataaya tha. Yeh dupatta is rang se match karta hai. Dekhna chahengi?\""
+            ],
+            [
+              "\"Screen guard laga doon?\"",
+              "\"Naya phone roz jeb aur bag mein rahega. Screen guard se scratch ka khatra kam hota hai. Dikhaun?\""
+            ],
+            [
+              "\"Socks bhi le lo.\"",
+              "\"Running ke liye cushioned socks se aaram rehta hai. Ek pair try karenge?\""
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "\"Nahi\" ka samman",
+          "text": "Customer mana kare toh muskura kar sweekaar kijiye aur mukhya product ki billing aage badhaaiye. Dobara zor dene se bharosa toot-ta hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Apne store ke add-ons"
+        },
+        {
+          "t": "worksheet",
+          "title": "1. Har product ke liye ek sahi add-on",
+          "text": "Apne department ke products ke liye likhiye: kaun sa add-on, uska ek line ka fayda, aur aap kaise poochhenge.",
+          "head": [
+            "Mukhya product",
+            "Sahi add-on",
+            "Ek line ka fayda",
+            "Aap kaise poochhenge"
+          ],
+          "rows": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Inse bachiye",
+          "rightTitle": "Iske bajaay",
+          "left": [
+            "Har customer ko wahi add-on",
+            "Nirnay se pehle add-on dikhaana",
+            "\"Offer hai\" ko hi kaaran banaana",
+            "Mana karne par dobara zor"
+          ],
+          "right": [
+            "Customer ki baat se juda add-on",
+            "Nirnay ke baad, billing se pehle",
+            "Customer ke liye fayda",
+            "Muskura kar sweekaar"
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Self-check",
+          "cols": 2,
+          "items": [
+            "Main add-on ko teen kasautiyon par parakhta/parakhti hoon",
+            "Main sahi samay par hi sujhaav deta/deti hoon",
+            "Main fayda bataakar poochhta/poochhti hoon",
+            "Main \"nahi\" ka samman karta/karti hoon"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Achha add-on madad karta hai, sirf bill nahi badhaata.",
+          "hl": "madad karta hai,",
+          "sub": "Juda ho · Mauke se mel · Sahi samay"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Add-ons and Cross-selling That Help"
+}

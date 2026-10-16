@@ -35,6 +35,9 @@ import { Tiles } from './scenes/Tiles';
 import { Filter } from './scenes/Filter';
 import { Options } from './scenes/Options';
 import { Stamps } from './scenes/Stamps';
+import { Orbit } from './scenes/Orbit';
+import { Journey } from './scenes/Journey';
+import { Rewrite } from './scenes/Rewrite';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -70,6 +73,9 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'filter': return <Filter scene={scene} />;
     case 'options': return <Options scene={scene} />;
     case 'stamps': return <Stamps scene={scene} />;
+    case 'orbit': return <Orbit scene={scene} />;
+    case 'journey': return <Journey scene={scene} />;
+    case 'rewrite': return <Rewrite scene={scene} />;
   }
 };
 

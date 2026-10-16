@@ -179,10 +179,11 @@
           "n": 3,
           "title": "Add-ons and Cross-selling That Help",
           "slug": "add-on-aur-cross-sell-jo-kaam-ka-ho",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Add-on aur cross-sell: jo kaam ka ho"
+          "titleHi": "Add-on aur cross-sell: jo kaam ka ho",
+          "lessonSlug": "add-on-jo-madad-kare"
         },
         {
           "n": 4,

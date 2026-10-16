@@ -115,6 +115,30 @@ export type Scene = SceneBase &
         pick: { index: number; at: string; label: string; reasons?: string[] };
       }
     | { type: 'stamps'; title?: string; stamp?: string; items: { text: string; at?: string; delay?: number }[] }
+    | {
+        type: 'orbit';
+        title?: string;
+        center: { label: string; icon?: IconName };
+        items: { label: string; out?: number; win?: boolean }[]; // out: index of the test it fails
+        itemsAt?: string;
+        tests?: { text: string; at?: string; delay?: number }[];
+        examples?: { text: string; at?: string; delay?: number }[];
+        win?: { caption: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'journey';
+        title?: string;
+        stages: { label: string; icon?: IconName }[];
+        window: { from: number; to: number; label: string; at?: string; delay?: number };
+        early?: { from: number; to: number; label: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'rewrite';
+        title?: string;
+        bad: { text: string; label?: string; at?: string };
+        good: { text: string; label?: string; at?: string; highlights?: string[] };
+        note?: { text: string; at?: string };
+      }
   );
 
 export type Lesson = {

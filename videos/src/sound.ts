@@ -146,6 +146,27 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
           add('pop', t + Math.round(STAMP_DELAY * fps) + 1, 0.5);
         });
         break;
+      case 'orbit': {
+        const d = (c?: { at?: string; delay?: number }, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('pop', startF + 4, 0.4);
+        s.examples?.forEach((e, j) => add('pop-high', d(e, 20 + j * 12) + 2, 0.32));
+        s.tests?.forEach((t, j) => { const f = d(t, 40 + j * 40); add('click', f + 2, 0.38); add('tick', f + 8, 0.3); });
+        if (s.win) add('chime', d(s.win) + 3, 0.34);
+        break;
+      }
+      case 'journey':
+        add('whoosh-soft', startF + 12, 0.28);
+        add('pop', at(s.window.at, startF, 60) + Math.round((s.window.delay ?? 0) * fps) + 3, 0.45);
+        if (s.early) add('pop-high', at(s.early.at, startF, 0) + Math.round((s.early.delay ?? 0) * fps) + 3, 0.4);
+        break;
+      case 'rewrite': {
+        add('pop', at(s.bad.at, startF, 8) + 3, 0.36);
+        const g = at(s.good.at, startF, 60);
+        add('whoosh-soft', g, 0.32);
+        for (let k = 0; k < Math.min(10, Math.ceil(s.good.text.length / 12)); k++) add('tick', g + 12 + k * 10, 0.14);
+        if (s.note) add('pop-high', at(s.note.at, startF, 0) + 3, 0.4);
+        break;
+      }
       case 'checklist':
         s.items.forEach((it, j) => {
           const f = at(it.at, startF, checkDelay(j));

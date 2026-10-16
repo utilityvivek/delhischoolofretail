@@ -299,6 +299,10 @@ const BLOCK = {
   checks: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="checks ${b.cols === 2 ? 'c2' : ''}">${b.items.map((c) => `<div class="ck"><span class="box"></span>${esc(c)}</div>`).join('')}</div>`,
   rule: (b) => `<div class="rule"><b>${mark(b.text, b.hl)}</b><span>${esc(b.sub ?? '')}</span></div>`,
   gap: (b) => `<div style="height:${b.h ?? 10}px"></div>`,
+  // main product → sensible add-ons, as a grid of cards
+  pairs: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pairs">${b.items.map((it) => `<div class="pr"><span class="pc">${esc(it.cat)}</span><b>${esc(it.main)}</b><i>→</i><div>${it.adds.map((a) => `<em>${esc(a)}</em>`).join('')}</div></div>`).join('')}</div>`,
+  // the customer's path with the right-moment window highlighted
+  journey: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="jr">${b.stages.map((st, i) => `<div class="js ${i >= b.from && i <= b.to ? 'on' : ''} ${b.early && i < b.from ? 'early' : ''}"><span>${i + 1}</span>${esc(st)}</div>`).join('')}</div><div class="jl"><span class="ok">${esc(b.label)}</span>${b.earlyLabel ? `<span class="no">${esc(b.earlyLabel)}</span>` : ''}</div>`,
   // big numbered steps with an example line each
   numbered: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="numd">${b.items.map((it, i) => `<div class="nd"><b class="ndn">${i + 1}</b><div><b>${esc(it.t)}</b><p>${esc(it.d)}</p>${it.ex ? `<q>${esc(it.ex)}</q>` : ''}</div></div>`).join('')}</div>`,
   // scenario cards with ruled lines to answer on
@@ -533,6 +537,20 @@ const BLOCKS_CSS = `
 .sl { display: flex; align-items: flex-end; gap: 8px; margin-top: 11px; }
 .sl span { font-size: 11px; font-weight: 700; color: #6A6C75; white-space: nowrap; }
 .sl i { flex: 1; border-bottom: 1.5px dashed #9A9CA3; height: 18px; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.pr { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; padding: 7px 10px; position: relative; padding-top: 16px; }
+.pc { position: absolute; left: 10px; top: 3px; font-size: 9px; font-weight: 760; letter-spacing: .1em; text-transform: uppercase; color: #6A6C75; }
+.pr b { font-size: 13px; }
+.pr i { font-style: normal; color: #6A6C75; font-weight: 700; }
+.pr em { font-style: normal; display: inline-block; background: #C5F82A; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 650; margin: 2px 3px 2px 0; }
+.jr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 4px; }
+.js { position: relative; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 10px; padding: 7px 6px; text-align: center; font-size: 12px; font-weight: 650; }
+.js span { display: block; font-size: 10px; color: #6A6C75; font-weight: 760; }
+.js.on { background: #C5F82A; border-color: #15171C; }
+.js.early { background: repeating-linear-gradient(45deg, rgba(180,73,47,.10) 0 6px, #fff 6px 12px); }
+.jl { display: flex; gap: 8px; margin-top: 6px; font-size: 12px; }
+.jl .ok { background: #15171C; color: #C5F82A; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+.jl .no { border: 1.5px solid #B4492F; color: #B4492F; border-radius: 999px; padding: 2px 10px; font-weight: 700; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }
