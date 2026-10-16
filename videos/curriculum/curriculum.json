@@ -1163,8 +1163,9 @@
           "slug": "shrinkage-kpi",
           "pdf": "Mini ebook",
           "review": true,
-          "status": "todo",
-          "titleHi": "Shrinkage: nuksaan dikhane wala number"
+          "status": "done",
+          "titleHi": "Shrinkage: nuksaan dikhane wala number",
+          "lessonSlug": "shrinkage"
         },
         {
           "n": 12,

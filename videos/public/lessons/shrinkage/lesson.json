@@ -1,0 +1,302 @@
+{
+  "title": "Shrinkage: The Number That Shows Loss",
+  "course": "Management",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Shrinkage: nuksaan dikhane wala number",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "System ke hisaab se shelf par sau headphones hone chahiye. Ginti mein nikle ninyaanve. Ek kahan gaya?",
+      "say": "सिस्टम के हिसाब से शेल्फ़ पर सौ हेडफ़ोन्स होने चाहिए। गिनती में निकले निन्यानवे। एक कहाँ गया?",
+      "tag": "curious",
+      "start": 0,
+      "end": 6.854
+    },
+    {
+      "id": "l2",
+      "text": "Is antar ko shrinkage kehte hain: woh stock jo records mein hai, par store mein nahi.",
+      "say": "इस अंतर को श्रिंकेज कहते हैं: वह स्टॉक जो रिकॉर्ड्स में है, पर स्टोर में नहीं।",
+      "tag": "serious",
+      "start": 7.46,
+      "end": 12.192
+    },
+    {
+      "id": "l3",
+      "text": "Shrinkage ko aksar sales ke pratishat mein maapa jaata hai.",
+      "say": "श्रिंकेज को अक्सर सेल्स के प्रतिशत में मापा जाता है।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 13.1,
+      "end": 16.653
+    },
+    {
+      "id": "l4",
+      "text": "Formula hai: nuksaan ki value, sales se bhaag, guna sau.",
+      "say": "फ़ॉर्मूला है: नुकसान की वैल्यू, सेल्स से भाग, गुणा सौ।",
+      "tag": "clear",
+      "start": 17.29,
+      "end": 21.836
+    },
+    {
+      "id": "l5",
+      "text": "Ek mahine ki sales pachaas lakh rahi, aur stock ginti mein pachaas hazaar ka nuksaan nikla. Yaani shrinkage ek pratishat.",
+      "say": "एक महीने की सेल्स पचास लाख रही, और स्टॉक गिनती में पचास हज़ार का नुकसान निकला। यानी श्रिंकेज एक प्रतिशत।",
+      "tag": "clear",
+      "start": 22.466,
+      "end": 30.206
+    },
+    {
+      "id": "l6",
+      "text": "Yeh nuksaan seedha store ke munafe se kam hota hai.",
+      "say": "यह नुकसान सीधा स्टोर के मुनाफ़े से कम होता है।",
+      "tag": "serious",
+      "start": 30.64,
+      "end": 33.577
+    },
+    {
+      "id": "l7",
+      "text": "Shrinkage ke chaar mukhya kaaran hote hain.",
+      "say": "श्रिंकेज के चार मुख्य कारण होते हैं।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 34.398,
+      "end": 36.363
+    },
+    {
+      "id": "l8",
+      "text": "Damage: toota ya kharab hua maal.",
+      "say": "डैमेज: टूटा या ख़राब हुआ माल।",
+      "tag": "clear",
+      "start": 37.014,
+      "end": 39.331
+    },
+    {
+      "id": "l9",
+      "text": "Process errors: galat billing, galat entry, ya galat price tag.",
+      "say": "प्रोसेस एरर्स: ग़लत बिलिंग, ग़लत एंट्री, या ग़लत प्राइस टैग।",
+      "tag": "clear",
+      "start": 39.935,
+      "end": 44.129
+    },
+    {
+      "id": "l10",
+      "text": "Chori: bahar se, ya andar se.",
+      "say": "चोरी: बाहर से, या अंदर से।",
+      "tag": "clear",
+      "start": 44.571,
+      "end": 46.769
+    },
+    {
+      "id": "l11",
+      "text": "Aur expiry, jab maal samay par nahi bikta.",
+      "say": "और एक्सपायरी, जब माल समय पर नहीं बिकता।",
+      "tag": "clear",
+      "start": 47.231,
+      "end": 50.081
+    },
+    {
+      "id": "l12",
+      "text": "Floor par aap shrinkage kam karne mein bada yogdaan dete hain.",
+      "say": "फ़्लोर पर आप श्रिंकेज कम करने में बड़ा योगदान देते हैं।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 50.657,
+      "end": 53.644
+    },
+    {
+      "id": "l13",
+      "text": "Maal dhyaan se sambhaaliye, aur damage ki soochna SOP ke hisaab se turant dijiye.",
+      "say": "माल ध्यान से सँभालिए, और डैमेज की सूचना एस-ओ-पी के हिसाब से तुरंत दीजिए।",
+      "tag": "clear",
+      "start": 54.166,
+      "end": 58.732
+    },
+    {
+      "id": "l14",
+      "text": "Har item sahi scan kijiye, aur aane wale stock ko documents se milaaiye.",
+      "say": "हर आइटम सही स्कैन कीजिए, और आने वाले स्टॉक को डॉक्यूमेंट्स से मिलाइए।",
+      "tag": "clear",
+      "start": 59.24,
+      "end": 63.25
+    },
+    {
+      "id": "l15",
+      "text": "Har customer ka swagat kijiye. Achhi service aur satark staff, chori ko bhi rokte hain.",
+      "say": "हर कस्टमर का स्वागत कीजिए। अच्छी सर्विस और सतर्क स्टाफ़, चोरी को भी रोकते हैं।",
+      "tag": "clear",
+      "start": 63.7,
+      "end": 68.79
+    },
+    {
+      "id": "l16",
+      "text": "Kisi bhi shak ki soochna manager ko dijiye, aur store ke loss prevention SOP ka paalan kijiye.",
+      "say": "किसी भी शक की सूचना मैनेजर को दीजिए, और स्टोर के लॉस प्रिवेंशन एस-ओ-पी का पालन कीजिए।",
+      "tag": "serious",
+      "start": 69.331,
+      "end": 74.435
+    },
+    {
+      "id": "l17",
+      "text": "Yaad rakhiye: har bachaaya hua rupaya, store ka kamaaya hua rupaya hai.",
+      "say": "याद रखिए: हर बचाया हुआ रुपया… स्टोर का कमाया हुआ रुपया है।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 74.967,
+      "end": 79.934
+    },
+    {
+      "id": "l18",
+      "text": "Agle lesson mein samjhenge customer ke numbers: feedback, NPS aur repeat customers.",
+      "say": "अगले लेसन में समझेंगे कस्टमर के नंबर्स: फ़ीडबैक, एन-पी-एस और रिपीट कस्टमर्स।",
+      "tag": "confident",
+      "start": 80.606,
+      "end": 86.282
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Stock ginti",
+      "text": "100 hone the, 99 mile.",
+      "highlight": "99 mile.",
+      "visual": {
+        "set": "electronics",
+        "wall": "#F3F0F2",
+        "cast": {
+          "associate": "farhan",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "forward",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1200,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "neutral"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l3",
+      "head": "Shrinkage",
+      "title": "Nuksaan ÷ Sales × 100",
+      "price": "1",
+      "unit": "%",
+      "meta": "₹50,000 of ₹50 lakh · 1 mahina"
+    },
+    {
+      "type": "points",
+      "from": "l7",
+      "title": "Chaar mukhya kaaran",
+      "items": [
+        {
+          "icon": "cross",
+          "text": "Damage: toota ya kharab maal",
+          "at": "l8"
+        },
+        {
+          "icon": "tag",
+          "text": "Process errors: billing, entry, tag",
+          "at": "l9"
+        },
+        {
+          "icon": "eye",
+          "text": "Chori: bahar se ya andar se",
+          "at": "l10"
+        },
+        {
+          "icon": "clock",
+          "text": "Expiry: samay par na bikna",
+          "at": "l11"
+        }
+      ]
+    },
+    {
+      "type": "points",
+      "from": "l12",
+      "title": "Floor par roktham",
+      "items": [
+        {
+          "icon": "hands",
+          "text": "Maal dhyaan se, damage ki soochna",
+          "at": "l13"
+        },
+        {
+          "icon": "check",
+          "text": "Sahi scan, stock ka milaan",
+          "at": "l14"
+        },
+        {
+          "icon": "smile",
+          "text": "Har customer ka swagat",
+          "at": "l15"
+        },
+        {
+          "icon": "chat",
+          "text": "Shak ho toh manager ko batayein",
+          "at": "l16"
+        }
+      ],
+      "visual": {
+        "set": "electronics",
+        "wall": "#F3F0F2",
+        "cast": {
+          "associate": "farhan",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1200,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l17",
+      "head": "Yaad rakhiye",
+      "text": "Har bachaaya rupaya, kamaaya rupaya.",
+      "highlight": "kamaaya rupaya"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "title": "Shrinkage: The Number That Shows Loss",
+  "subtitle": "Shrinkage ki paribhasha, use maapne ka tareeka, iske mukhya kaaran, aur floor par nuksaan kam karne ki aadatein.",
+  "learn": [
+    "Shrinkage ki paribhasha: book stock aur physical stock ka antar",
+    "Shrinkage % ki gananaa aur iske chaar mukhya kaaran",
+    "Floor par nuksaan kam karne ki roz ki aadatein"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "100 hone the, 99 mile",
+    "story": "Stock ginti ke din system ke hisaab se shelf par 100 headphones hone chahiye the. Ginti mein 99 mile. Ek piece kahan gaya, yeh kisi ko nahi pata.",
+    "paras": [
+      "Records mein darj stock aur asli stock ke is antar ko shrinkage kehte hain. Har organised store mein shrinkage ko dhyaan se maapa aur track kiya jaata hai.",
+      "Shrinkage ka har rupaya seedha munafe se kam hota hai. Achhi baat yeh hai ki iske kai kaaran floor team ki roz ki aadaton se kam kiye ja sakte hain."
+    ],
+    "quote": "Har bachaaya hua rupaya, store ka kamaaya hua rupaya hai."
+  },
+  "why": [
+    {
+      "icon": "rupee",
+      "t": "Munafe par seedha asar",
+      "d": "Shrinkage ka nuksaan sales se nahi, seedha munafe se kam hota hai."
+    },
+    {
+      "icon": "cart",
+      "t": "Stock ki sahi jaankari",
+      "d": "Records aur asli stock mein antar ho toh restock aur planning galat ho jaati hai."
+    },
+    {
+      "icon": "check",
+      "t": "Process ki gunvatta",
+      "d": "Kam shrinkage dikhata hai ki receiving, billing aur handling sahi ho rahi hai."
+    }
+  ],
+  "terms": [
+    [
+      "Shrinkage",
+      "Book stock aur physical stock ka antar, jo nuksaan dikhata hai."
+    ],
+    [
+      "Book stock",
+      "System ya records mein darj stock."
+    ],
+    [
+      "Physical stock",
+      "Asli ginti mein mila stock."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Shrinkage kaise maapein",
+      "what": "Stock ginti ke baad nuksaan ki value nikaali jaati hai. Shrinkage % = nuksaan ki value ÷ sales × 100. Kuch companies ise alag tareeke se bhi ginti hain.",
+      "say": [
+        "₹50,000 nuksaan, ₹50 lakh sales = 1% shrinkage.",
+        "₹90,000 nuksaan, ₹1.2 crore sales = 0.75%."
+      ],
+      "tip": "Aapke store mein shrinkage kaise gina aur report hota hai, yeh store manager se samjhiye."
+    },
+    {
+      "t": "Chaar mukhya kaaran",
+      "what": "Damage (toota ya kharab maal), process errors (galat billing, entry ya price tag), chori (bahar se ya andar se), aur expiry (maal samay par na bikna).",
+      "say": [
+        "Damage aur process errors aksar sahi aadaton se kaafi kam ho jaate hain.",
+        "Expiry wale products ke liye FIFO, yaani pehle aaya maal pehle becho."
+      ],
+      "tip": "Har kaaran ka record rakhna zaroori hai, taaki pata chale ki nuksaan kahan se aa raha hai."
+    },
+    {
+      "t": "Floor par roktham",
+      "what": "Maal dhyaan se sambhaaliye aur damage ki soochna SOP ke hisaab se turant dijiye. Har item sahi scan kijiye, aur aane wale stock ko documents se milaaiye. Har customer ka swagat kijiye: achhi service aur satark staff chori ko bhi rokte hain.",
+      "say": [
+        "Receiving: har carton ko document se milaaiye.",
+        "Floor: har customer ka swagat aur madad."
+      ],
+      "tip": "Kisi par shak ho toh khud saamna mat kijiye. Manager ko soochna dijiye aur store ke loss prevention SOP ka paalan kijiye."
+    }
+  ],
+  "example": {
+    "setting": "Electronics store. Mahine ke ant mein stock ginti.",
+    "bad": [
+      [
+        "Receiving",
+        "Aane wala stock documents se nahi milaaya gaya."
+      ],
+      [
+        "Damage",
+        "Toota maal shelf ke peeche rakha, soochna nahi di."
+      ],
+      [
+        "Stock ginti",
+        "₹50,000 ka antar, kaaran ka pata nahi."
+      ]
+    ],
+    "badNote": "Nuksaan hua, par kahan se hua yeh pata nahi chala.",
+    "good": [
+      [
+        "Receiving",
+        "Har carton document se milaaya gaya."
+      ],
+      [
+        "Damage",
+        "Turant entry aur manager ko soochna."
+      ],
+      [
+        "Stock ginti",
+        "Antar kam, aur har kaaran ka record."
+      ]
+    ],
+    "goodNote": "SOP ke paalan se nuksaan kam hua aur kaaran spasht rahe."
+  },
+  "lines": [
+    "Pichhli stock ginti mein shrinkage kitna tha?",
+    "Hamare store mein shrinkage ka sabse bada kaaran kya hai?",
+    "Damage ki soochna kis tarah aur kise deni hai?",
+    "Aane wale stock ko kaise milaaya jaata hai?",
+    "Kya koi price tag ya billing error baar-baar ho raha hai?",
+    "Expiry ke paas wale products kaun se hain?",
+    "Store ka loss prevention SOP kya kehta hai?",
+    "Shak hone par mujhe kya karna chahiye?"
+  ],
+  "dont": [
+    "Damage ko chhupana ya der se batana",
+    "Item bina scan kiye bag mein daalna",
+    "Customer par seedha ilzaam lagana",
+    "Aane wala stock bina ginti ke lena"
+  ],
+  "careful": [
+    "Loss prevention SOP store-wise alag",
+    "Shak ho toh manager ko soochna, khud action nahi",
+    "Store report hi aadhikarik source"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: teen mahine ki sales ₹1.2 crore, stock ginti mein nuksaan ₹90,000. Doosra shrinkage % nikaale aur do aise kaaran bataye jo floor par roke ja sakte hain.",
+    "check": [
+      "Main shrinkage ki paribhasha jaanta/jaanti hoon",
+      "Main shrinkage % nikaal sakta/sakti hoon",
+      "Main shrinkage ke chaar mukhya kaaran bata sakta/sakti hoon",
+      "Mujhe damage ki soochna ka SOP pata hai",
+      "Mujhe pata hai ki shak hone par kya karna hai"
+    ],
+    "write": "Abhyaas: sales ₹1.2 crore, nuksaan ₹90,000. Shrinkage % kitna hai? (Uttar: 0.75%)"
+  },
+  "rule": "Har bachaaya rupaya, kamaaya rupaya.",
+  "ruleHighlight": "kamaaya rupaya",
+  "ruleSub": "SOP ka paalan, nuksaan kam.",
+  "lesson": "Micro-lesson · Shrinkage: The Number That Shows Loss",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek store, do tarike",
+    "bad": "SOP ke bina",
+    "good": "SOP ke saath",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}
