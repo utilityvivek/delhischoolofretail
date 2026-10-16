@@ -6,7 +6,7 @@
 <title>Dashboard — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-h" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -236,6 +236,31 @@
   flex-shrink: 0;
 }
 .welcome-card .btn { margin-top: 14px; }
+/* ---- progress panel + badges */
+.game-panel { max-width: var(--max-w); margin: 0 auto; padding: 4px 28px 8px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
+.gp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.gp-card b { font-size: 24px; font-weight: 750; letter-spacing: -.03em; }
+.gp-card p { font-size: 13px; color: var(--muted); }
+.gp-k { font-size: 12px; font-weight: 650; color: var(--muted); }
+.gp-level { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.gp-level .gp-k, .gp-level p { color: rgba(255,255,255,.65); }
+.gp-level .lvl-bar { background: rgba(255,255,255,.14); margin: 4px 0 2px; }
+.gp-level .lvl-bar span { background: var(--accent); }
+.gp-link:hover { border-color: var(--ink); }
+.badge-shelf { max-width: var(--max-w); margin: 0 auto; padding: 22px 28px 8px; }
+.bs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.bs-head h2 { font-size: 20px; letter-spacing: -.02em; }
+.bs-head .count { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+.bs-head p { font-size: 13px; color: var(--ink-soft); }
+.badge-shelf ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge-shelf li { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.badge-shelf li b { font-size: 14px; font-weight: 650; margin-top: 8px; }
+.badge-shelf li > span:last-child { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.badge-shelf li:not(.is-earned) b { color: var(--muted); }
+.check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 4px 0 14px; cursor: pointer; }
+.check-row input { margin-top: 3px; accent-color: var(--ink); width: 16px; height: 16px; }
+@media (max-width: 860px) { .game-panel { grid-template-columns: 1fr 1fr; } .gp-level { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .game-panel, .badge-shelf { padding-left: 20px; padding-right: 20px; } .badge-shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -272,7 +297,7 @@
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261015-e';
+  import { setupNav } from './js/util.js?v=20261016-a';
   setupNav();
 </script>
 <script type="module">
@@ -280,8 +305,9 @@ import {
   auth, db,
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
-} from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, bumpStreak, todayKey, courseTagHtml, courseCardHtml } from './js/util.js?v=20261015-e';
+} from './js/firebase.js?v=20261016-a';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, courseCardHtml, activeStreak, freezesAvailable, weekKey } from './js/util.js?v=20261016-a';
+import { loadGame, levelFor, BADGES, badgeHtml, nextBadgeHint, syncLeaderboard } from './js/game.js?v=20261016-a';
 
 setupNav();
 
@@ -304,10 +330,11 @@ onAuthStateChanged(auth, async (u) => {
   // yet, default to learner.
   let role = 'learner';
   let streak = null;
+  let game = null;
   try {
     const snap = await getDoc(doc(db, 'users', u.uid));
     if (snap.exists() && snap.data().role) role = snap.data().role;
-    if (snap.exists()) streak = snap.data().streak || null;
+    if (snap.exists()) { streak = snap.data().streak || null; game = snap.data().game || null; }
   } catch (err) {
     console.warn('[dash role]', err.code);
   }
@@ -315,6 +342,7 @@ onAuthStateChanged(auth, async (u) => {
   applyAuthToNav(u, {
     role,
     streak,
+    game,
     currentPage: 'dashboard',
     onSignOut: doSignOut
   });
@@ -324,8 +352,20 @@ onAuthStateChanged(auth, async (u) => {
 
 async function loadAll() {
   try {
-    const userSnap = await getDoc(doc(db, 'users', user.uid));
-    userDoc = userSnap.exists() ? userSnap.data() : { email: user.email, phone: '', city: '', role: 'learner' };
+    // loadGame also gives existing learners XP for what they already finished
+    let loaded = null;
+    try { loaded = await loadGame(user.uid); } catch (err) { console.warn('[game]', err.code || err.message); }
+    if (loaded?.user && Object.keys(loaded.user).length) {
+      userDoc = loaded.user;
+      // First visit after the XP launch: show the freshly counted XP in the nav
+      if (!document.querySelector('.xp-chip') && userDoc.game?.xp) {
+        applyAuthToNav(user, { role: userDoc.role || 'learner', streak: userDoc.streak, game: userDoc.game, currentPage: 'dashboard', onSignOut: doSignOut });
+      }
+    }
+    else {
+      const userSnap = await getDoc(doc(db, 'users', user.uid));
+      userDoc = userSnap.exists() ? userSnap.data() : { email: user.email, phone: '', city: '', role: 'learner' };
+    }
 
     // If somehow an instructor lands here, route them to the right place
     if (userDoc.role === 'instructor') {
@@ -406,6 +446,8 @@ function render() {
     </section>
 
 
+    ${renderProgressPanel()}
+
     ${isNewUser ? `
       <div class="welcome-empty">
         <div class="welcome-card">
@@ -483,20 +525,47 @@ function render() {
 }
 
 function renderStreakStat() {
-  const streak = userDoc?.streak;
-  if (!streak || !streak.current) return '';
-  const today = todayKey();
-  // If streak is from a date older than yesterday, the user broke it but Firestore
-  // still has the old number. Show 0 in that case.
-  let display = streak.current;
-  if (streak.lastDate) {
-    const last = new Date(streak.lastDate + 'T00:00:00');
-    const now = new Date(today + 'T00:00:00');
-    const diff = Math.round((now - last) / 86400000);
-    if (diff > 1) display = 0;
-  }
-  if (display === 0) return '';
-  return `<div class="s streak"><div class="num" data-target="${display}">0</div><div class="lbl">Day streak</div></div>`;
+  const days = activeStreak(userDoc?.streak, userDoc?.game);
+  if (!days) return '';
+  return `<div class="s streak"><div class="num" data-target="${days}">0</div><div class="lbl">Day streak</div></div>`;
+}
+
+/** Level, streak freezes, weekly XP and the badge shelf. */
+function renderProgressPanel() {
+  const game = userDoc?.game || {};
+  const lvl = levelFor(game.xp || 0);
+  const days = activeStreak(userDoc?.streak, game);
+  const freezes = freezesAvailable(game);
+  const weekXp = game.weekKey === weekKey() ? game.weekXp || 0 : 0;
+  const earned = game.badges || {};
+  const hint = nextBadgeHint(game, days);
+  return `
+    <section class="game-panel" aria-label="Your progress">
+      <div class="gp-card gp-level">
+        <span class="gp-k">Level ${lvl.n}</span>
+        <b>${escapeHtml(lvl.name)}</b>
+        <div class="lvl-bar"><span style="width:${Math.round(lvl.progress * 100)}%"></span></div>
+        <p>${game.xp || 0} XP${lvl.next ? ` · ${lvl.toNext} to ${escapeHtml(lvl.next.name)}` : ' · top level'}</p>
+      </div>
+      <div class="gp-card">
+        <span class="gp-k">Streak</span>
+        <b>${days} day${days === 1 ? '' : 's'}</b>
+        <p>${freezes ? `${freezes} streak freeze${freezes === 1 ? '' : 's'} ready. If you miss a day, a freeze keeps your streak alive.` : 'No freezes left. You get a new one every Monday.'}</p>
+      </div>
+      <a class="gp-card gp-link" href="leaderboard.html">
+        <span class="gp-k">This week</span>
+        <b>${weekXp} XP</b>
+        <p>See where you rank on the leaderboard</p>
+      </a>
+    </section>
+    <section class="badge-shelf" aria-label="Badges">
+      <div class="bs-head"><h2>Badges <span class="count">${Object.keys(earned).length} of ${BADGES.length}</span></h2>${hint ? `<p>${escapeHtml(hint)}</p>` : ''}</div>
+      <ul>
+        ${BADGES.map(b => `<li class="${earned[b.id] ? 'is-earned' : ''}" title="${escapeHtml(b.desc)}">
+          ${earned[b.id] ? badgeHtml(b.id) : `<span class="gbadge is-locked"><span>${escapeHtml(b.code)}</span></span>`}
+          <b>${escapeHtml(b.name)}</b><span>${escapeHtml(b.desc)}</span></li>`).join('')}
+      </ul>
+    </section>`;
 }
 
 
@@ -564,23 +633,35 @@ function renderProfileForm() {
       <label>City</label>
       <input class="input" type="text" id="p-city" value="${escapeHtml(userDoc.city || '')}" placeholder="Bengaluru" />
     </div>
+    <div class="field">
+      <label for="p-store">Store or company</label>
+      <input class="input" type="text" id="p-store" maxlength="60" value="${escapeHtml(userDoc.store || '')}" placeholder="e.g. Trends Lajpat Nagar" />
+      <span class="hint">Your XP counts for this store on the store leaderboard.</span>
+    </div>
+    <label class="check-row">
+      <input type="checkbox" id="p-board" ${userDoc.showOnBoard === false ? '' : 'checked'} />
+      <span>Show me on the leaderboard <span class="hint">(first name and initial only)</span></span>
+    </label>
     <button id="save-profile" class="btn btn-dark" style="margin-top: 8px;">Save changes</button>
   `;
 }
 
 async function saveProfile() {
   const phone = document.getElementById('p-phone').value.trim();
-  const city = document.getElementById('p-city').value.trim();
+  const city = document.getElementById('p-city').value.trim().slice(0, 40);
+  const store = document.getElementById('p-store').value.trim().slice(0, 60);
+  const showOnBoard = document.getElementById('p-board').checked;
   const btn = document.getElementById('save-profile');
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
+    // Only the profile fields: writing the whole doc back could undo XP earned in another tab
     await setDoc(doc(db, 'users', user.uid), {
-      ...userDoc,
       email: userDoc.email || user.email,
-      phone, city,
+      phone, city, store, showOnBoard,
       role: userDoc.role || 'learner'
     }, { merge: true });
-    userDoc.phone = phone; userDoc.city = city;
+    Object.assign(userDoc, { phone, city, store, showOnBoard });
+    syncLeaderboard(user.uid, userDoc).catch(err => console.warn('[leaderboard sync]', err.code || err.message));
     toast('Profile saved', 'success');
   } catch (err) {
     toast(err.message, 'error');

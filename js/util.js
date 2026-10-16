@@ -86,11 +86,32 @@ export function setupNav() {
   }
 }
 
-/** Current streak length, or 0 if the user missed a day since lastDate. */
-export function activeStreak(streak) {
+/**
+ * Current streak length, or 0 if it has lapsed. Missed days are covered by
+ * streak freezes (pass the user's game object to count them).
+ */
+export function activeStreak(streak, game) {
   if (!streak || !streak.current || !streak.lastDate) return 0;
-  return daysBetween(streak.lastDate, todayKey()) > 1 ? 0 : streak.current;
+  const missed = daysBetween(streak.lastDate, todayKey()) - 1;
+  if (missed <= 0) return streak.current;
+  return missed <= freezesAvailable(game) ? streak.current : 0;
 }
+
+/** Monday of the current week as YYYY-MM-DD (the weekly leaderboard key). */
+export function weekKey(date = new Date()) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Streak freezes ready to use: one is added each week, up to two banked. */
+export const MAX_FREEZES = 2;
+export function freezesAvailable(game) {
+  const banked = Number(game?.freezes) || 0;
+  return game?.freezeWeek === weekKey() ? banked : Math.min(MAX_FREEZES, banked + 1);
+}
+
+export function daysBetweenKeys(a, b) { return daysBetween(a, b); }
 
 const ICONS = {
   home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
@@ -121,9 +142,10 @@ function avatarHtml(user, cls) {
  *   - onSignOut: function called when "Sign out" is clicked
  *   - currentPage: 'home'|'courses'|'dashboard'|'instructor'|'about'|'verify'|'contact'
  *   - streak: the user doc's streak object, to show a streak chip
+ *   - game: the user doc's game object (XP chip, streak freezes)
  */
 export function applyAuthToNav(user, options = {}) {
-  const { role = 'learner', onSignOut, currentPage, streak } = options;
+  const { role = 'learner', onSignOut, currentPage, streak, game } = options;
   const isInstructor = role === 'instructor';
   const dashHref = isInstructor ? 'instructor.html' : 'dashboard.html';
   const dashLabel = isInstructor ? 'My courses' : 'My learning';
@@ -138,7 +160,8 @@ export function applyAuthToNav(user, options = {}) {
       ? `<li><a href="index.html"${cur('home')}>Home</a></li>
          <li><a href="courses.html"${cur('courses')}>Courses</a></li>
          <li><a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a></li>
-         ${isInstructor ? '' : `<li><a href="dashboard.html?tab=completed">Certificates</a></li>`}`
+         ${isInstructor ? '' : `<li><a href="dashboard.html?tab=completed">Certificates</a></li>
+         <li><a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a></li>`}`
       : `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
          <li><a href="index.html#how">How it works</a></li>
          <li><a href="verify.html"${cur('verify')}>Verify a certificate</a></li>`;
@@ -147,9 +170,9 @@ export function applyAuthToNav(user, options = {}) {
   // ---- DESKTOP CTA / PROFILE MENU
   const navCta = document.querySelector('.nav-cta');
   if (navCta) {
-    const days = activeStreak(streak);
+    const days = activeStreak(streak, game);
     navCta.innerHTML = user
-      ? `${days ? `<span class="streak-chip" title="Day streak">${icon('flame', 16)} ${days} day${days === 1 ? '' : 's'}</span>` : ''}
+      ? `${!isInstructor && game?.xp ? `<a href="leaderboard.html" class="xp-chip" title="Your XP. See the leaderboard">${Math.round(game.xp)} XP</a>` : ''}${days ? `<span class="streak-chip" title="Day streak">${icon('flame', 16)} ${days} day${days === 1 ? '' : 's'}</span>` : ''}
          <div class="profile-wrap">
            <button class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open profile menu">
              ${avatarHtml(user, 'nav-avatar')}
@@ -196,7 +219,8 @@ export function applyAuthToNav(user, options = {}) {
       <a href="courses.html"${cur('courses')}>Courses</a>
       ${user
         ? `<a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a>
-           ${isInstructor ? '' : '<a href="dashboard.html?tab=completed">My certificates</a>'}`
+           ${isInstructor ? '' : `<a href="dashboard.html?tab=completed">My certificates</a>
+           <a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a>`}`
         : '<a href="index.html#how">How it works</a>'}
     </div>`;
 

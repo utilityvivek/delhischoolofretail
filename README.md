@@ -104,6 +104,27 @@ If a variable is missing, the upload shows "Server is missing settings: …" nam
 
 ---
 
+## Gamification (XP, levels, badges, leaderboards)
+
+Code: `js/game.js`. Learners earn XP the first time they finish something:
+
+| Action | XP |
+|---|---|
+| Lesson finished | 10 |
+| Quiz answer right on the first try | 5 each, +10 if all right |
+| Course finished | 100 |
+| First lesson of the day (streak) | 5 |
+
+- **Levels:** Trainee (0), Floor Pro (200), Store Star (600), Shift Lead (1200), Store Captain (2000), Retail Legend (3500).
+- **Badges:** First step, Certified, Hat-trick, Five star, Sharp shooter, Week warrior, Month master, Specialist, Path finisher.
+- **Streak freezes:** one is added every Monday (up to 2 banked). A missed day uses one automatically.
+- **Leaderboards** (`leaderboard.html`): people and stores, this week (resets Monday) or all time. Learners set their store in My learning → Profile, and can hide themselves.
+- Learners who joined before XP existed get 10 XP per finished lesson and 100 per finished course the first time they open the site.
+
+Data: `users/{uid}.game` holds XP, badges, stats and freezes; `leaderboard/{uid}` is the public row (first name + initial, store, city, XP). **Publish the updated `firestore.rules`** or the leaderboard shows "not switched on yet".
+
+XP is counted in the browser, so the rules only sanity-check rows (shape, sizes, at most +1000 XP per write). Before attaching prizes, move XP awards to a server function with a Firebase service account.
+
 ## First-time Firebase setup
 
 1. https://console.firebase.google.com → project `retail-learning-marketplace`.

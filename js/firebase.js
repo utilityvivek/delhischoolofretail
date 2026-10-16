@@ -23,7 +23,8 @@ import {
   getDocs,
   serverTimestamp,
   arrayUnion,
-  deleteDoc
+  deleteDoc,
+  limit
 } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -50,5 +51,5 @@ export {
   signInWithPopup, signInWithRedirect, getRedirectResult,
   signOut,
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
-  query, where, orderBy, getDocs, serverTimestamp, arrayUnion, deleteDoc
+  query, where, orderBy, getDocs, serverTimestamp, arrayUnion, deleteDoc, limit
 };

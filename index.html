@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-h" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
@@ -248,15 +248,15 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-e';
+  import { applyAuthToNav } from './js/util.js?v=20261016-a';
   applyAuthToNav(null, { currentPage: 'home' });
 </script>
 <script type="module">
   import {
     auth, db, onAuthStateChanged, signOut,
     doc, getDoc, collection, getDocs, query, where, orderBy
-  } from './js/firebase.js?v=20261014-c';
-  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261015-e';
+  } from './js/firebase.js?v=20261016-a';
+  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261016-a';
 
   const me = document.getElementById('me');
   const marketing = document.getElementById('marketing');
@@ -341,7 +341,7 @@
     const completed = enrollments.filter(e => e.completed);
     const enrolledIds = new Set(enrollments.map(e => e.courseId));
     const next = courses.filter(c => !enrolledIds.has(c.id)).slice(0, 3);
-    const days = activeStreak(userData?.streak);
+    const days = activeStreak(userData?.streak, userData?.game);
 
     let resumeHtml;
     const cur = inProgress[0];
@@ -421,6 +421,7 @@
     applyAuthToNav(user, {
       role,
       streak: userData?.streak,
+      game: userData?.game,
       currentPage: 'home',
       onSignOut: async () => {
         await signOut(auth);

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Leaderboard — Delhi School of Retail</title>
+<meta name="description" content="This week's top learners and stores at Delhi School of Retail." />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.lb { max-width: 880px; margin: 0 auto; padding: 0 28px 64px; }
+.lb-head { padding: 36px 0 20px; }
+.lb-head h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1; letter-spacing: -.04em; font-weight: 750; }
+.lb-head p { color: var(--ink-soft); margin-top: 10px; font-size: 16px; }
+
+.lb-controls { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.seg { display: inline-flex; background: var(--sunken); border-radius: 12px; padding: 4px; gap: 2px; }
+.seg button { padding: 8px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(21,23,28,.08); }
+
+.me {
+  background: var(--ink); color: var(--surface);
+  border-radius: 22px; padding: 20px 22px; margin-bottom: 18px;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
+}
+.me-rank { width: 64px; height: 64px; border-radius: 18px; background: var(--accent); color: var(--ink); display: grid; place-items: center; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+.me-rank.none { background: rgba(255,255,255,.1); color: var(--surface); font-size: 16px; }
+.me h2 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+.me p { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 3px; }
+.me .lvl-bar { background: rgba(255,255,255,.14); margin-top: 10px; max-width: 360px; }
+.me .lvl-bar span { background: var(--accent); }
+.me-side { text-align: right; }
+.me-side b { display: block; font-size: 26px; font-weight: 750; letter-spacing: -.03em; }
+.me-side span { font-size: 12px; color: rgba(255,255,255,.6); }
+
+.store-cta {
+  background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 18px;
+  padding: 16px 18px; margin-bottom: 18px;
+}
+.store-cta h3 { font-size: 15px; font-weight: 650; }
+.store-cta p { font-size: 13px; color: var(--muted); margin: 2px 0 12px; }
+.store-form { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; }
+
+.rows { list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.row { display: grid; grid-template-columns: 44px 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--border); }
+.row:first-child { border-top: 0; }
+.row.is-me { background: var(--accent-soft); }
+.rk { font-size: 15px; font-weight: 700; color: var(--muted); text-align: center; }
+.row:nth-child(-n+3) .rk { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; margin: 0 auto; background: var(--ink); color: var(--accent); }
+.row:nth-child(1) .rk { background: var(--accent); color: var(--ink); }
+.av { width: 40px; height: 40px; border-radius: 50%; background: var(--sunken); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.row.is-me .av { background: var(--ink); color: var(--accent); }
+.who b { display: block; font-size: 15px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who span { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pts { text-align: right; font-size: 16px; font-weight: 750; letter-spacing: -.02em; }
+.pts small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+.lb-empty { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 40px 24px; text-align: center; }
+.lb-empty h3 { font-size: 18px; margin-bottom: 6px; }
+.lb-empty p { color: var(--muted); font-size: 14px; }
+.lb-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.lb-foot button { text-decoration: underline; text-underline-offset: 3px; color: var(--ink-soft); font-size: 13px; }
+
+@media (max-width: 700px) {
+  .lb { padding: 0 16px 48px; }
+  .lb-head { padding: 24px 4px 16px; }
+  .me { grid-template-columns: auto 1fr; padding: 16px; }
+  .me-side { grid-column: 1 / -1; text-align: left; display: flex; gap: 8px; align-items: baseline; }
+  .me-side b { font-size: 20px; }
+  .store-form { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 34px 34px minmax(0, 1fr) auto; gap: 10px; padding: 11px 12px; }
+  .av { width: 34px; height: 34px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links"></ul>
+    <div class="nav-cta"></div>
+  </nav>
+  <div class="mobile-menu"></div>
+
+  <main class="lb">
+    <header class="lb-head">
+      <h1>Leaderboard</h1>
+      <p>Earn XP for every lesson, quiz and course. The weekly board starts fresh every Monday.</p>
+    </header>
+    <div id="lb-root"><div class="page-loader"><span class="spinner"></span></div></div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { applyAuthToNav } from './js/util.js?v=20261016-a';
+  applyAuthToNav(null, { currentPage: 'leaderboard' });
+</script>
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs } from './js/firebase.js?v=20261016-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261016-a';
+  import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261016-a';
+
+  setupNav();
+  const root = document.getElementById('lb-root');
+
+  let me = null;          // auth user
+  let myDoc = {};         // users/{uid}
+  let rows = [];          // all leaderboard docs
+  let period = 'week';    // 'week' | 'all'
+  let view = 'people';    // 'people' | 'stores'
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      root.innerHTML = `<div class="lb-empty"><h3>Sign in to see the leaderboard</h3>
+        <p>Learn a lesson, earn XP and see how you rank against learners and stores across India.</p>
+        <a href="login.html?next=leaderboard.html" class="btn btn-dark" style="margin-top:16px">Sign in</a></div>`;
+      return;
+    }
+    me = user;
+    try {
+      const { user: data } = await loadGame(user.uid);
+      myDoc = data;
+    } catch (err) {
+      console.warn('[game]', err.code || err.message);
+    }
+    applyAuthToNav(user, {
+      role: myDoc.role || 'learner', streak: myDoc.streak, game: myDoc.game, currentPage: 'leaderboard',
+      onSignOut: async () => { await signOut(auth); location.href = 'index.html'; }
+    });
+    await refresh(true);
+  });
+
+  async function refresh(sync) {
+    try {
+      if (sync) await syncLeaderboard(me.uid, myDoc);
+      const snap = await getDocs(collection(db, 'leaderboard'));
+      rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (err) {
+      console.error('[leaderboard]', err.code, err.message);
+      root.innerHTML = `<div class="lb-empty"><h3>Couldn't load the leaderboard</h3><p>${escapeHtml(err.code === 'permission-denied' ? 'The leaderboard is not switched on yet. Please check back soon.' : err.message)}</p></div>`;
+      return;
+    }
+    render();
+  }
+
+  const score = (r) => period === 'week' ? (r.weekKey === weekKey() ? r.weekXp || 0 : 0) : (r.xp || 0);
+
+  function peopleRanking() {
+    return rows.map(r => ({ ...r, pts: score(r) })).filter(r => r.pts > 0)
+      .sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
+  }
+
+  function storeRanking() {
+    const map = new Map();
+    rows.forEach(r => {
+      const pts = score(r);
+      if (!r.storeKey || pts <= 0) return;
+      const s = map.get(r.storeKey) || { key: r.storeKey, name: r.store, city: r.city, pts: 0, members: 0, top: null };
+      s.pts += pts; s.members += 1;
+      if (!s.top || pts > s.top.pts) s.top = { name: r.name, pts };
+      map.set(r.storeKey, s);
+    });
+    return [...map.values()].sort((a, b) => b.pts - a.pts);
+  }
+
+  function render() {
+    const hidden = myDoc.showOnBoard === false;
+    const game = myDoc.game || {};
+    const lvl = levelFor(game.xp || 0);
+    const people = peopleRanking();
+    const stores = storeRanking();
+    const myPts = period === 'week' ? (game.weekKey === weekKey() ? game.weekXp || 0 : 0) : (game.xp || 0);
+    const myKey = storeKeyFor(myDoc.store, myDoc.city);
+    const myRank = view === 'people'
+      ? people.findIndex(r => r.id === me.uid) + 1
+      : stores.findIndex(s => s.key === myKey) + 1;
+
+    const meCard = `
+      <section class="me" aria-label="Your standing">
+        <div class="me-rank${myRank ? '' : ' none'}">${myRank ? '#' + myRank : '–'}</div>
+        <div>
+          <h2>${hidden ? "You're hidden from the leaderboard" : view === 'stores'
+            ? (myDoc.store ? escapeHtml(myDoc.store) : 'Your store is not on the board yet')
+            : `Level ${lvl.n} · ${escapeHtml(lvl.name)}`}</h2>
+          <p>${hidden ? 'Your XP still counts. Switch it back on below to appear.'
+            : view === 'stores' ? (myRank ? `Your store is #${myRank} ${period === 'week' ? 'this week' : 'of all time'}.` : 'Add your store below and your XP counts for your team.')
+            : (lvl.next ? `${lvl.toNext} XP to ${escapeHtml(lvl.next.name)}` : 'You reached the top level.')}</p>
+          ${view === 'people' && !hidden ? `<div class="lvl-bar"><span style="width:${Math.round(lvl.progress * 100)}%"></span></div>` : ''}
+        </div>
+        <div class="me-side"><b>${myPts} XP</b><span>${period === 'week' ? 'this week' : 'all time'}</span></div>
+      </section>`;
+
+    const storeCta = !myDoc.store ? `
+      <section class="store-cta">
+        <h3>Where do you work?</h3>
+        <p>Add your store or company to join the store leaderboard. Only the store name and city are shown.</p>
+        <form class="store-form" id="store-form">
+          <label class="sr-only" for="st-name">Store or company</label>
+          <input class="input" id="st-name" maxlength="60" placeholder="Store or company, e.g. Trends Lajpat Nagar" required />
+          <label class="sr-only" for="st-city">City</label>
+          <input class="input" id="st-city" maxlength="40" placeholder="City" value="${escapeHtml(myDoc.city || '')}" />
+          <button class="btn btn-dark">Save</button>
+        </form>
+      </section>` : '';
+
+    const list = view === 'people'
+      ? (people.length ? `<ol class="rows">${people.slice(0, 50).map((r, i) => `
+          <li class="row${r.id === me.uid ? ' is-me' : ''}">
+            <span class="rk">${i + 1}</span>
+            <span class="av" aria-hidden="true">${escapeHtml((r.name || '?')[0].toUpperCase())}</span>
+            <span class="who"><b>${escapeHtml(r.name)}${r.id === me.uid ? ' (you)' : ''}</b><span>${escapeHtml([r.store, r.city].filter(Boolean).join(', ') || `Level ${r.level || 1}`)}</span></span>
+            <span class="pts">${r.pts}<small>XP</small></span>
+          </li>`).join('')}</ol>` : empty())
+      : (stores.length ? `<ol class="rows">${stores.slice(0, 50).map((s, i) => `
+          <li class="row${s.key === myKey ? ' is-me' : ''}">
+            <span class="rk">${i + 1}</span>
+            <span class="av" aria-hidden="true">${escapeHtml((s.name || '?')[0].toUpperCase())}</span>
+            <span class="who"><b>${escapeHtml(s.name)}</b><span>${escapeHtml([s.city, `${s.members} learner${s.members === 1 ? '' : 's'}`, s.top ? `top: ${s.top.name}` : ''].filter(Boolean).join(' · '))}</span></span>
+            <span class="pts">${s.pts}<small>XP</small></span>
+          </li>`).join('')}</ol>` : empty());
+
+    root.innerHTML = `
+      <div class="lb-controls">
+        <div class="seg" role="group" aria-label="Period">
+          <button data-period="week" aria-pressed="${period === 'week'}">This week</button>
+          <button data-period="all" aria-pressed="${period === 'all'}">All time</button>
+        </div>
+        <div class="seg" role="group" aria-label="Board">
+          <button data-view="people" aria-pressed="${view === 'people'}">People</button>
+          <button data-view="stores" aria-pressed="${view === 'stores'}">Stores</button>
+        </div>
+      </div>
+      ${meCard}
+      ${view === 'stores' ? storeCta : ''}
+      ${list}
+      <div class="lb-foot">
+        <span>Names show as first name and initial. ${period === 'week' ? 'Resets every Monday.' : ''}</span>
+        <button id="toggle-vis">${hidden ? 'Show me on the leaderboard' : 'Hide me from the leaderboard'}</button>
+      </div>`;
+
+    root.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => { period = b.dataset.period; render(); }));
+    root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; render(); }));
+    document.getElementById('toggle-vis').addEventListener('click', toggleVisibility);
+    document.getElementById('store-form')?.addEventListener('submit', saveStore);
+  }
+
+  function empty() {
+    return `<div class="lb-empty"><h3>${period === 'week' ? 'Nobody has scored this week yet' : 'No scores yet'}</h3>
+      <p>Finish a lesson to put ${view === 'stores' ? 'your store' : 'yourself'} at the top.</p>
+      <a href="courses.html" class="btn btn-dark" style="margin-top:16px">Find a course</a></div>`;
+  }
+
+  async function saveStore(e) {
+    e.preventDefault();
+    const store = document.getElementById('st-name').value.trim().slice(0, 60);
+    const city = document.getElementById('st-city').value.trim().slice(0, 40);
+    if (!store) return;
+    try {
+      await setDoc(doc(db, 'users', me.uid), { store, city }, { merge: true });
+      myDoc = { ...myDoc, store, city };
+      toast('Store saved', 'success');
+      await refresh(true);
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  async function toggleVisibility() {
+    const showOnBoard = myDoc.showOnBoard === false;
+    try {
+      await setDoc(doc(db, 'users', me.uid), { showOnBoard }, { merge: true });
+      myDoc = { ...myDoc, showOnBoard };
+      toast(showOnBoard ? "You're on the leaderboard" : "You're hidden from the leaderboard", 'success');
+      await refresh(true);
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+</script>
+</body>
+</html>

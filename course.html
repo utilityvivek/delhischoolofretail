@@ -6,7 +6,7 @@
 <title>Course — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-h" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -642,6 +642,49 @@ body:has(.action-bar) .tabbar { display: none; }
 }
 .quiz-nav-row .btn { flex: 0 0 auto; }
 
+/* ---------- Completion scoreboard ---------- */
+.scoreboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.sb-score {
+  background: var(--ink); color: var(--surface);
+  border-radius: 24px; padding: 30px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.sb-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
+.sb-score h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.02; letter-spacing: -.04em; font-weight: 750; }
+.sb-score h1 span { color: var(--accent); }
+.sb-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sb-tile { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 14px 16px; }
+.sb-tile b { display: block; font-size: 28px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
+.sb-tile span { font-size: 12px; color: rgba(255,255,255,.62); }
+.sb-level { display: flex; flex-direction: column; gap: 8px; }
+.sb-level-row { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.7); }
+.sb-level-row b { color: var(--surface); font-weight: 650; }
+.sb-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+.sb-bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .8s cubic-bezier(.2,.9,.3,1); }
+.sb-badge { display: flex; gap: 14px; align-items: center; background: rgba(197,248,42,.08); border: 1px solid rgba(197,248,42,.32); border-radius: 16px; padding: 14px; }
+.sb-badge b { display: block; font-size: 15px; font-weight: 650; }
+.sb-badge p { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 2px; }
+.sb-score .btn-accent { justify-content: center; white-space: normal; text-align: center; height: auto; min-height: 52px; padding: 12px 18px; }
+.sb-cert { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.sb-cert-img {
+  aspect-ratio: 1600 / 1131; border-radius: 10px; background: var(--sunken);
+  box-shadow: 0 2px 4px rgba(21,23,28,.05), 0 24px 48px -28px rgba(21,23,28,.45);
+  overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 13px;
+}
+.sb-cert-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sb-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sb-actions .btn { justify-content: center; min-width: 0; padding-left: 10px; padding-right: 10px; }
+@media (max-width: 420px) { .sb-actions .btn { font-size: 14px; } }
+.btn-wa { background: #1FAF5A; color: #fff; border-color: #1FAF5A; }
+.btn-wa:hover { background: #18994e; border-color: #18994e; }
+.sb-id { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-top: 1px dashed var(--border-strong); padding-top: 14px; }
+.sb-id code { font-family: ui-monospace, monospace; font-weight: 700; color: var(--ink); letter-spacing: .04em; }
+@media (max-width: 860px) {
+  .scoreboard { grid-template-columns: minmax(0, 1fr); }
+  .sb-score { padding: 22px; }
+  .sb-cert { padding: 16px; }
+}
+
 /* ---------- Completion card ---------- */
 
 /* Completed-only view: shown when course is done and user hasn't entered review mode */
@@ -918,16 +961,18 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261015-e';
+  import { setupNav } from './js/util.js?v=20261016-a';
   setupNav();
 </script>
 <script type="module">
 import {
   auth, db,
   onAuthStateChanged, signOut,
-  doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp
-} from './js/firebase.js?v=20261014-c';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, bumpStreak, confettiBurst, generateCertId, formatCertId } from './js/util.js?v=20261015-e';
+  doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
+  collection, query, where, getDocs
+} from './js/firebase.js?v=20261016-a';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak } from './js/util.js?v=20261016-a';
+import { loadGame, recordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-a';
 
 setupNav();
 
@@ -939,20 +984,32 @@ let course = null;
 let enrollment = null;
 let activeLessonIdx = 0;
 let reviewMode = false;  // when course is complete, set to true to re-show the lesson player for review
+let gameReady = Promise.resolve(null);  // { user, game } once loaded
+let gameState = null;
+let lastCompletion = null;  // XP, level-up and badges from the moment the course was finished
 
 onAuthStateChanged(auth, async (user) => {
   currentUser = user;
+  if (user) {
+    gameReady = loadGame(user.uid)
+      .then(g => (gameState = g))
+      .catch(err => { console.warn('[game load]', err.code || err.message); return null; });
+  }
   let role = 'learner';
+  let userData = {};
   if (user) {
     try {
       const snap = await getDoc(doc(db, 'users', user.uid));
-      if (snap.exists() && snap.data().role) role = snap.data().role;
+      userData = snap.exists() ? snap.data() : {};
+      if (userData.role) role = userData.role;
     } catch (err) {
       console.warn('[course role check]', err.code);
     }
   }
   applyAuthToNav(user, {
     role,
+    streak: userData.streak,
+    game: userData.game,
     currentPage: 'course',
     onSignOut: async () => {
       await signOut(auth);
@@ -1243,7 +1300,7 @@ function renderPlayerView() {
         <span class="lesson-counter">Completed</span>
       </div>
       <div class="completed-only-wrap">
-        ${renderComplete()}
+        ${renderScoreboard()}
         <div class="completed-review-row">
           <button id="review-lessons-btn" class="btn btn-light btn-sm">Review lessons</button>
           <a href="courses.html" class="btn btn-light btn-sm">Browse more courses</a>
@@ -1252,6 +1309,7 @@ function renderPlayerView() {
     `;
 
     document.getElementById('download-cert-btn')?.addEventListener('click', generateCertificate);
+    hydrateScoreboard();
     document.getElementById('review-lessons-btn')?.addEventListener('click', () => {
       reviewMode = true;
       activeLessonIdx = 0;  // start review from the first lesson
@@ -1489,6 +1547,7 @@ function renderQuiz(lesson, done) {
     questions,
     currentIdx: 0,
     answeredInSession: new Set(),  // tracks indices answered in current session
+    firstTry: new Map(),           // index -> correct on the first attempt (for XP)
     wasAlreadyDone: done
   };
 
@@ -1547,46 +1606,159 @@ function renderQuestionContent(q, idx, total, done) {
   `;
 }
 
-function renderComplete() {
-  const courseTitle = course.title || 'Course';
-  const learnerName = certName();
-  const certId = enrollment?.certId;
-  return `
-    <div class="completion-card">
-      <div class="completion-text">
-        <div class="completion-eyebrow"><span class="dot"></span> Course completed</div>
-        <h3>You finished ${escapeHtml(courseTitle.replace(/[.\s]+$/, ''))}</h3>
-        <p class="completion-sub">All ${course.lessons.length} lessons done. Your progress is saved — revisit any lesson or quiz any time.</p>
-        ${certId ? `
-          <div class="cert-id-chip">
-            <span class="cert-id-label">Certificate ID</span>
-            <strong>${formatCertId(certId)}</strong>
-          </div>
-        ` : ''}
-        <div class="completion-actions">
-          <button id="download-cert-btn" class="btn btn-primary">Download certificate</button>
-          ${certId ? `<a href="verify.html?id=${encodeURIComponent(certId)}" target="_blank" rel="noopener" class="btn btn-secondary">Verify online</a>` : ''}
-          <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
-        </div>
-      </div>
-      <div class="completion-preview" aria-hidden="true">
-        <div class="cert-mini">
-          <div class="cm-top"><span class="cm-logo"><span>D</span>Delhi School of Retail</span><span class="cm-badge">Certified</span></div>
-          <div class="cm-label">Certificate of completion, awarded to</div>
-          <div class="cm-name">${escapeHtml(truncate(learnerName, 22))}</div>
-          <div class="cm-course">${escapeHtml(truncate(courseTitle.replace(/[.\s]+$/, ''), 34))}</div>
-          <div class="cm-foot"><span>${certId ? formatCertId(certId) : 'ID on download'}</span><span class="cm-qr"></span></div>
-          <div class="cm-band"></div>
-        </div>
-      </div>
-    </div>
-  `;
+/** XP this course earned: lessons, quiz answers and the completion bonus. */
+function courseXp() {
+  const lessons = (enrollment?.completedLessons || []).length * XP.lesson;
+  const quiz = Object.values(enrollment?.quizScores || {}).reduce((t, q) =>
+    t + (q.correct || 0) * XP.quizCorrect + (q.total && q.correct === q.total ? XP.quizPerfect : 0), 0);
+  return lessons + quiz + XP.course;
 }
 
-function truncate(s, n) {
-  if (!s) return '';
-  return s.length > n ? s.slice(0, n - 1) + '…' : s;
+function quizTotals() {
+  const scores = Object.values(enrollment?.quizScores || {});
+  if (!scores.length) return null;
+  return scores.reduce((t, q) => ({ correct: t.correct + (q.correct || 0), total: t.total + (q.total || 0) }), { correct: 0, total: 0 });
 }
+
+function renderScoreboard() {
+  const title = (course.title || 'Course').replace(/[.\s]+$/, '');
+  const game = gameState?.game || {};
+  const xpTotal = game.xp || 0;
+  const level = levelFor(xpTotal);
+  const streak = activeStreak(gameState?.user?.streak, game);
+  const quiz = quizTotals();
+  const mins = courseMinutes(course);
+  const fresh = lastCompletion?.newBadges?.[0];
+  const certId = enrollment?.certId;
+
+  const badgeBlock = fresh
+    ? `<div class="sb-badge">${badgeHtml(fresh.id)}<div><b>Badge unlocked: ${escapeHtml(fresh.name)}</b><p>${escapeHtml(fresh.desc)}.${
+        lastCompletion.newBadges.length > 1 ? ` You also unlocked ${escapeHtml(lastCompletion.newBadges.slice(1).map(x => x.name).join(' and '))}.` : ''}</p></div></div>`
+    : (() => {
+        const hint = nextBadgeHint(game, streak);
+        const owned = Object.keys(game.badges || {});
+        if (!hint && !owned.length) return '';
+        return `<div class="sb-badge">${owned.length ? badgeHtml(owned[owned.length - 1]) : '<span class="gbadge is-locked"><span>?</span></span>'}
+          <div><b>${owned.length} of ${BADGES.length} badges earned</b><p>${escapeHtml(hint || 'You have every badge. Legend.')}</p></div></div>`;
+      })();
+
+  return `
+    <div class="scoreboard">
+      <section class="sb-score" aria-label="Your results">
+        <span class="sb-eyebrow">COURSE COMPLETE</span>
+        <h1>${escapeHtml(title)}, <span>done.</span></h1>
+        <div class="sb-tiles">
+          <div class="sb-tile"><b>+${courseXp()}</b><span>XP earned · ${xpTotal} total</span></div>
+          <div class="sb-tile"><b>${quiz ? `${quiz.correct}/${quiz.total}` : course.lessons.length}</b><span>${quiz ? 'Quiz score, first try' : 'Lessons finished'}</span></div>
+          <div class="sb-tile"><b>${mins ? `${mins} min` : course.lessons.length}</b><span>${mins ? 'Learning time' : 'Lessons'}</span></div>
+          <div class="sb-tile"><b>${streak || 1} day${(streak || 1) === 1 ? '' : 's'}</b><span>Streak</span></div>
+        </div>
+        <div class="sb-level">
+          <div class="sb-level-row"><b>Level ${level.n} · ${escapeHtml(level.name)}</b><span>${level.next ? `${level.toNext} XP to ${escapeHtml(level.next.name)}` : 'Top level'}</span></div>
+          <div class="sb-bar"><span style="width:0" data-w="${Math.round(level.progress * 100)}"></span></div>
+        </div>
+        ${badgeBlock}
+        <a id="sb-next" href="courses.html" class="btn btn-accent btn-lg">Find your next course</a>
+      </section>
+
+      <section class="sb-cert" aria-label="Your certificate">
+        <div class="sb-cert-img" id="sb-cert-img">Preparing your certificate…</div>
+        <div class="sb-actions">
+          <button id="download-cert-btn" class="btn btn-dark">Download</button>
+          <a id="sb-wa" class="btn btn-wa" target="_blank" rel="noopener" href="#">Share on WhatsApp</a>
+          <a id="sb-li" class="btn btn-light" target="_blank" rel="noopener" href="#">Add to LinkedIn</a>
+          <a id="sb-verify" class="btn btn-light" target="_blank" rel="noopener" href="verify.html">Verify online</a>
+        </div>
+        <div class="sb-id"><span>Certificate ID <code id="sb-cert-id">${certId ? formatCertId(certId) : '…'}</code></span><span id="sb-issued"></span></div>
+      </section>
+    </div>`;
+}
+
+/** Fill in the parts of the scoreboard that need the network: certificate, share links, next course. */
+async function hydrateScoreboard() {
+  requestAnimationFrame(() => document.querySelectorAll('.sb-bar span[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; }));
+  if (lastCompletion?.levelUp) toast(`Level up! You're now a ${lastCompletion.levelUp.name}`, 'success');
+  lastCompletion = null;
+
+  pickNextCourse().then(next => {
+    const a = document.getElementById('sb-next');
+    if (a && next) { a.href = `course.html?id=${encodeURIComponent(next.id)}`; a.textContent = `Start next: ${next.title}`; }
+  });
+
+  // Every finished course gets a certificate ID straight away, so it can be shared
+  try {
+    if (!enrollment.certId) {
+      const id = await mintCertId(certName(), Date.now());
+      if (id) { enrollment.certId = id; enrollment.certIssuedAt = new Date(); }
+    }
+  } catch (err) {
+    console.warn('[cert mint]', err.code || err.message);
+  }
+  const certId = enrollment.certId;
+  if (!certId) { const box = document.getElementById('sb-cert-img'); if (box) box.textContent = 'Use Download to create your certificate.'; return; }
+
+  const issued = toDate(enrollment.certIssuedAt) || new Date();
+  const verifyUrl = `https://delhischoolofretail.com/verify.html?id=${certId}`;
+  const title = (course.title || 'Course').replace(/[.\s]+$/, '');
+  const set = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };
+  set('sb-cert-id', el => { el.textContent = formatCertId(certId); });
+  set('sb-issued', el => { el.textContent = `Issued ${issued.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`; });
+  set('sb-verify', el => { el.href = `verify.html?id=${encodeURIComponent(certId)}`; });
+  set('sb-wa', el => {
+    el.href = 'https://wa.me/?text=' + encodeURIComponent(`I just finished "${title}" at Delhi School of Retail and earned my certificate. Check it here: ${verifyUrl}`);
+  });
+  set('sb-li', el => {
+    el.href = 'https://www.linkedin.com/profile/add?' + new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME', name: title, organizationName: 'Delhi School of Retail',
+      issueYear: String(issued.getFullYear()), issueMonth: String(issued.getMonth() + 1),
+      certUrl: verifyUrl, certId: formatCertId(certId)
+    });
+  });
+
+  try {
+    try { await Promise.all(['400 18px', '700 36px', '800 38px'].map(w => document.fonts.load(`${w} "Bricolage Grotesque"`))); } catch {}
+    const canvas = await drawCertificate({
+      certId, recipientName: certName(), courseTitle: course.title || 'Course',
+      instructorName: course.instructorName || 'Delhi School of Retail', issuedAt: issued
+    });
+    const box = document.getElementById('sb-cert-img');
+    if (box) box.innerHTML = `<img src="${canvas.toDataURL('image/jpeg', 0.86)}" alt="Your certificate for ${escapeHtml(title)}" />`;
+  } catch (err) {
+    console.warn('[cert preview]', err.message);
+    const box = document.getElementById('sb-cert-img'); if (box) box.textContent = 'Preview unavailable. Download still works.';
+  }
+}
+
+function toDate(v) {
+  if (!v) return null;
+  if (v instanceof Date) return v;
+  if (typeof v.toDate === 'function') return v.toDate();
+  if (v.seconds) return new Date(v.seconds * 1000);
+  return null;
+}
+
+/** Next course: the learner's role path first, then the same category, then anything new. */
+async function pickNextCourse() {
+  try {
+    const [cSnap, eSnap] = await Promise.all([
+      getDocs(collection(db, 'courses')),
+      getDocs(query(collection(db, 'enrollments'), where('userId', '==', currentUser.uid)))
+    ]);
+    const done = new Set(eSnap.docs.filter(d => d.data().completed).map(d => d.data().courseId));
+    done.add(course.id);
+    const open = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => !done.has(c.id) && (c.lessons || []).length);
+    let role = '';
+    try { role = localStorage.getItem('dsr-role') || ''; } catch {}
+    const roles = role ? [role] : (course.roles || []);
+    const inPath = open.filter(c => (c.roles || []).some(r => roles.includes(r)))
+      .sort((a, b) => (Number(a.level) || 1) - (Number(b.level) || 1));
+    return inPath[0] || open.find(c => c.category === course.category) || open[0] || null;
+  } catch (err) {
+    console.warn('[next course]', err.code || err.message);
+    return null;
+  }
+}
+
 
 /* ============================================================
    Generate a course completion certificate as a PNG.
@@ -1614,7 +1786,8 @@ async function generateCertificate() {
   }
 
   const btn = document.getElementById('download-cert-btn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Preparing certificate…'; }
+  const label = btn?.textContent || 'Download';
+  if (btn) { btn.disabled = true; btn.textContent = 'Preparing…'; }
 
   let certId = enrollment.certId;
   const recipientName = certName();
@@ -1632,7 +1805,7 @@ async function generateCertificate() {
   } catch (err) {
     console.error('[cert mint]', err);
     toast(err.message || 'Could not save certificate', 'error');
-    if (btn) { btn.disabled = false; btn.textContent = 'Download certificate'; }
+    if (btn) { btn.disabled = false; btn.textContent = label; }
     return;
   }
 
@@ -1642,16 +1815,14 @@ async function generateCertificate() {
       recipientName,
       courseTitle: course.title || 'Course',
       instructorName: course.instructorName || 'Delhi School of Retail',
-      issuedAt: enrollment.certIssuedAt instanceof Date
-        ? enrollment.certIssuedAt
-        : new Date(issuedAtMs)
+      issuedAt: toDate(enrollment.certIssuedAt) || new Date(issuedAtMs)
     });
   } catch (err) {
     console.error('[cert draw]', err);
     toast(err.message || 'Could not generate certificate', 'error');
   }
 
-  if (btn) { btn.disabled = false; btn.textContent = 'Download certificate'; }
+  if (btn) { btn.disabled = false; btn.textContent = label; }
 }
 
 async function mintCertId(recipientName, issuedAtMs) {
@@ -1701,7 +1872,27 @@ function loadImage(src) {
   });
 }
 
-async function drawAndDownloadCertificate({ certId, recipientName, courseTitle, instructorName, issuedAt }) {
+async function drawAndDownloadCertificate(opts) {
+  const canvas = await drawCertificate(opts);
+  canvas.toBlob((blob) => {
+    if (!blob) { toast("Couldn't generate certificate", 'error'); return; }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const safeTitle = (opts.courseTitle || 'course').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    a.download = `delhischoolofretail-${safeTitle}-${opts.certId}.png`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 100);
+    toast('Certificate downloaded', 'success');
+  }, 'image/png');
+}
+
+/** Draw the certificate and return the canvas (used for the preview and the download). */
+async function drawCertificate({ certId, recipientName, courseTitle, instructorName, issuedAt }) {
   // Load QR library on demand. Cached after first load.
   await ensureQrLibrary();
 
@@ -1833,22 +2024,7 @@ async function drawAndDownloadCertificate({ certId, recipientName, courseTitle, 
     console.warn('[qr]', err);
   }
 
-  // ============ Trigger PNG download ============
-  canvas.toBlob((blob) => {
-    if (!blob) { toast("Couldn't generate certificate", 'error'); return; }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const safeTitle = (courseTitle || 'course').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    a.download = `delhischoolofretail-${safeTitle}-${certId}.png`;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 100);
-    toast('Certificate downloaded', 'success');
-  }, 'image/png');
+  return canvas;
 }
 
 /* Lazy-load the qrcode-generator library from cdnjs.
@@ -1983,6 +2159,7 @@ async function markCurrentLessonDone() {
 async function markLessonDone(lessonId) {
   if (!currentUser || !enrollment) return;
   if (completedLessons().has(lessonId)) return;
+  await gameReady;
   try {
     const eid = enrollment.id;
     const newCompleted = [...(enrollment.completedLessons || []), lessonId];
@@ -1992,28 +2169,60 @@ async function markLessonDone(lessonId) {
       completed: allDone
     };
     if (allDone) update.completedAt = serverTimestamp();
+
+    // First-try quiz score, kept for XP and the course scoreboard
+    const lesson = course.lessons.find(l => l.id === lessonId);
+    let quiz = null;
+    if (lesson?.type === 'quiz' && quizState?.lessonId === lessonId) {
+      quiz = { correct: [...quizState.firstTry.values()].filter(Boolean).length, total: quizState.questions.length };
+      update[`quizScores.${lessonId}`] = quiz;
+      enrollment.quizScores = { ...(enrollment.quizScores || {}), [lessonId]: quiz };
+    }
+
     await updateDoc(doc(db, 'enrollments', eid), update);
     enrollment.completedLessons = newCompleted;
     enrollment.completed = allDone;
 
-    // Update the user's streak. Read the current streak object from users/{uid},
-    // bump it, write back via merge. Tolerate failure — it's not critical.
+    // XP, streak and badges. Not critical: progress is already saved.
+    let result = null;
     try {
-      const userRef = doc(db, 'users', currentUser.uid);
-      const userSnap = await getDoc(userRef);
-      const prevStreak = userSnap.exists() ? userSnap.data().streak : null;
-      const newStreak = bumpStreak(prevStreak);
-      await setDoc(userRef, { streak: newStreak }, { merge: true });
+      result = await recordProgress(currentUser.uid, { type: 'lesson', quiz });
+      if (allDone) {
+        const courseResult = await recordProgress(currentUser.uid, {
+          type: 'course',
+          category: course.category,
+          pathComplete: await finishesAPath()
+        });
+        result = {
+          ...courseResult,
+          gained: result.gained + courseResult.gained,
+          levelUp: courseResult.levelUp || result.levelUp,
+          newBadges: [...result.newBadges, ...courseResult.newBadges]
+        };
+      }
+      gameState = { user: { ...(gameState?.user || {}), game: result.game, streak: result.streak }, game: result.game };
+      const chip = document.querySelector('.xp-chip');
+      if (chip) chip.textContent = `${result.xp} XP`;
+      const streakChip = document.querySelector('.streak-chip');
+      if (streakChip?.lastChild) streakChip.lastChild.textContent = ` ${result.streak.current} day${result.streak.current === 1 ? '' : 's'}`;
     } catch (err) {
-      console.warn('[streak update]', err.code);
+      console.warn('[xp]', err.code || err.message);
     }
 
     if (allDone) {
-      toast('Course completed!', 'success');
-      // Burst of confetti on full course completion
+      lastCompletion = result;
       try { confettiBurst(); } catch {}
+      if (result) showXpPop(result.gained);
     } else {
-      toast('Lesson marked done', 'success');
+      if (result) {
+        showXpPop(result.gained);
+        if (result.levelUp) toast(`Level up! You're now a ${result.levelUp.name}`, 'success');
+        else if (result.newBadges.length) toast(`Badge unlocked: ${result.newBadges[0].name}`, 'success');
+        else if (result.usedFreezes) toast(`Streak saved with a freeze. ${result.streak.current} days and counting`, 'success');
+        else toast('Lesson marked done', 'success');
+      } else {
+        toast('Lesson marked done', 'success');
+      }
       // auto-advance
       if (activeLessonIdx < course.lessons.length - 1) {
         activeLessonIdx++;
@@ -2022,6 +2231,28 @@ async function markLessonDone(lessonId) {
     render();
   } catch (err) {
     toast(err.message, 'error');
+  }
+}
+
+/** True when finishing this course completes every course in one of its role paths. */
+async function finishesAPath() {
+  const roles = Array.isArray(course.roles) ? course.roles : [];
+  if (!roles.length) return false;
+  try {
+    const [cSnap, eSnap] = await Promise.all([
+      getDocs(collection(db, 'courses')),
+      getDocs(query(collection(db, 'enrollments'), where('userId', '==', currentUser.uid)))
+    ]);
+    const done = new Set(eSnap.docs.filter(d => d.data().completed).map(d => d.data().courseId));
+    done.add(course.id);
+    const all = cSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    return roles.some(r => {
+      const inPath = all.filter(c => Array.isArray(c.roles) && c.roles.includes(r));
+      return inPath.length > 1 && inPath.every(c => done.has(c.id));
+    });
+  } catch (err) {
+    console.warn('[path check]', err.code || err.message);
+    return false;
   }
 }
 
@@ -2050,6 +2281,7 @@ async function handleQuizAnswer(btn) {
 
   // Mark this question as answered in the current session
   quizState.answeredInSession.add(quizState.currentIdx);
+  if (!quizState.firstTry.has(quizState.currentIdx)) quizState.firstTry.set(quizState.currentIdx, isCorrect);
 
   // Update progress dots
   const progressEl = document.getElementById('quiz-progress');

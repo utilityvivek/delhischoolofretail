@@ -7,7 +7,7 @@
 <meta name="description" content="Verify a Delhi School of Retail certificate by its 9-character ID." />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261015-h" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -218,7 +218,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261015-e';
+  import { applyAuthToNav } from './js/util.js?v=20261016-a';
   applyAuthToNav(null, { currentPage: 'verify' });
 </script>
 <script type="module">
@@ -226,8 +226,8 @@
     auth, db,
     onAuthStateChanged, signOut,
     doc, getDoc
-  } from './js/firebase.js?v=20261014-c';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261015-e';
+  } from './js/firebase.js?v=20261016-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261016-a';
 
   setupNav();
 
