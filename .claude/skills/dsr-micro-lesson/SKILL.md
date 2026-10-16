@@ -69,8 +69,15 @@ Scene types (`videos/src/types.ts`): `hook`, `story`, `points`, `bigNumber`,
 `pace` (progress bars against a pace line, hatched shortfall, note),
 `flow` (numbered steps joined by arrows), `chain` (a formula as number cards;
 `prev` values flip to `value` at `switchAt`, `flag` picks out the cause),
-`checklist` (clipboard plan, items tick on their lines, optional `visual`) and
-`recap` (`variant: "ink"` poster with `chips`, or the default price tag).
+`checklist` (clipboard plan, items tick on their lines, optional `visual`),
+`tree`, `funnel`, `receipt`, `waterfall`, `timeline`, `split`, `fab`, `quiz`,
+`match`, `tiles`, `filter`, `options`, `stamps`, `orbit`, `journey`, `rewrite`,
+`ladder` (good/better/best steps, arrow + pin on the step that fits the need),
+`balance` (extra price on one pan, benefits tip it back), `calc` (a worked sum
+as tiles, result counts up), `signals` (traffic light: green/yellow/red cards)
+and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
+Optional cues that may be absent must be guarded (`Number.isFinite`) before
+they reach `spring`.
 
 Every scene should carry a visual. Use the illustration engine
 (`videos/src/illustrations/`): `story` scenes, or `visual` on `hook` and
@@ -147,7 +154,10 @@ three for a new course and let the owner pick:
    `title`, `subtitle`, `learn`, `readTime`, then `pages`: 3 content pages, each a
    list of typed blocks — `h`, `h3`, `p`, `story`, `quote`, `tip`, `cards`, `terms`,
    `report` (with `legend`), `formula`, `flow`, `pace`, `table` (with `verdict`),
-   `fill`, `quiz` + `answers`, `two`, `checks`, `rule`, `gap`. Pick blocks that suit
+   `fill`, `quiz` + `answers`, `two`, `checks`, `rule`, `gap`, `dialog`, `numbered`,
+   `scenario`, `fab`, `chips`, `worksheet`, `pairs`, `journey`, `tree`, `receipt`,
+   `side`, `bars`, `planner`, `ladder` (`fit`, `fitLabel`) and `signals` (with `say`).
+   Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is
    added automatically, so the book is 5 pages. `npm run ebook -- <slug>`, then check

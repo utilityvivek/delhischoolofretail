@@ -189,10 +189,11 @@
           "n": 4,
           "title": "Upselling Without Pushing",
           "slug": "upsell-bina-dabaav-ke",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Upsell bina dabaav ke"
+          "status": "done",
+          "titleHi": "Upsell bina dabaav ke",
+          "lessonSlug": "upsell-bina-dabaav"
         },
         {
           "n": 5,

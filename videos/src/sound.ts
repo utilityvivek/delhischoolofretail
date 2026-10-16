@@ -167,6 +167,29 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.note) add('pop-high', at(s.note.at, startF, 0) + 3, 0.4);
         break;
       }
+      case 'ladder': {
+        const d = (c?: { at?: string; delay?: number }, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.steps.forEach((st, j) => add('whoosh-soft', d(st, 8 + j * 12), 0.26));
+        if (s.marker) add('pop-high', d(s.marker, 60) + 3, 0.42);
+        break;
+      }
+      case 'balance': {
+        const d = (c?: { at?: string; delay?: number }, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('pop', d(s.left, 10) + 2, 0.45);
+        s.right.forEach((it, j) => add('click', d(it, 40 + j * 30) + 2, 0.42));
+        if (s.verdict) add('chime', d(s.verdict) + 3, 0.34);
+        break;
+      }
+      case 'calc': {
+        const d = (c?: { at?: string; delay?: number }, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.terms.forEach((t, j) => add('pop', d(t, 10 + j * 20) + 2, 0.4));
+        add('chime', d(s.result, 10 + s.terms.length * 20) + 3, 0.36);
+        break;
+      }
+      case 'signals':
+        s.items.forEach((it, j) => add('pop-high', at(it.at, startF, 10 + j * 40) + 2, 0.4));
+        if (s.note) add('pop', at(s.note.at, startF, 0) + 3, 0.4);
+        break;
       case 'checklist':
         s.items.forEach((it, j) => {
           const f = at(it.at, startF, checkDelay(j));

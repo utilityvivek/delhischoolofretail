@@ -1,0 +1,244 @@
+{
+  "title": "Upselling Without Pushing",
+  "subtitle": "Customer ki zaroorat ke liye usi product ka behtar version dikhana: ek chhota kadam, saaf fayda, aur faisla customer ka.",
+  "learn": [
+    "Upselling ka arth, aur \"behtar\" aur \"sabse mehnga\" ka fark",
+    "Paanch kadam: zaroorat se faisle tak, bina dabaav ke",
+    "Hara, peela, laal: kab upsell karein aur kab nahi"
+  ],
+  "readTime": "6 minute",
+  "cover": "paper",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Parichay",
+          "title": "Ek kadam upar, zaroorat ke liye"
+        },
+        {
+          "t": "dialog",
+          "lines": [
+            [
+              "Sara",
+              "Mujhe roz ke liye walking shoes chahiye. Yeh ₹2,999 wala achha laga."
+            ],
+            [
+              "Farhan",
+              "Bilkul. Ek baat poochhun, aap din mein kitni der khadi rehti hain?",
+              "r"
+            ],
+            [
+              "Sara",
+              "Main teacher hoon, lagbhag poora din."
+            ],
+            [
+              "Farhan",
+              "Tab ek aur model dekh lijiye. Isme zyada cushioning aur arch support hai. Dono pehenkar chaliye, jo aaraamdayak lage wahi lijiye.",
+              "r"
+            ]
+          ]
+        },
+        {
+          "t": "gap",
+          "h": 8
+        },
+        {
+          "t": "p",
+          "text": "Yahi upselling hai: customer ki zaroorat ke liye, usi product ka behtar version dikhana. Cross-selling mein saath ka product judta hai; upselling mein product khud ek kadam upar jaata hai."
+        },
+        {
+          "t": "ladder",
+          "title": "Behtar ka matlab sabse mehnga nahi",
+          "fit": 1,
+          "fitLabel": "Sara ki zaroorat",
+          "steps": [
+            {
+              "tier": "Good",
+              "label": "Walking shoes",
+              "sub": "Aam walking ke liye",
+              "price": "₹2,999"
+            },
+            {
+              "tier": "Better",
+              "label": "Comfort walking",
+              "sub": "Zyada cushioning, arch support",
+              "price": "₹3,699"
+            },
+            {
+              "tier": "Best",
+              "label": "Premium",
+              "sub": "Pro running ke liye",
+              "price": "₹5,499"
+            }
+          ],
+          "caption": "Sara ke liye \"Better\" sahi tha. \"Best\" running ke liye bana hai, jo unki zaroorat hi nahi; use dikhana sirf bill badhaata."
+        },
+        {
+          "t": "quote",
+          "text": "Sawaal \"kya mehnga hai?\" nahi, \"kya behtar fit hai?\" hai."
+        },
+        {
+          "t": "tip",
+          "icon": "chart",
+          "title": "Kitna bada kadam?",
+          "text": "Kai retail trainers ka anubhav hai ki mool keemat se lagbhag 25% tak ka kadam customer aasaani se samajh leta hai. Sara ke case mein ₹700 ka fark lagbhag 23% tha. Yeh pakka niyam nahi; customer ka budget aur zaroorat hi asli paimaana hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Paanch kadam, bina dabaav"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Pehle zaroorat poochhiye",
+              "d": "Upsell sawaal se shuru hota hai, product se nahi. Istemaal, samay aur pareshaani samjhiye.",
+              "ex": "Aap ise kahaan aur kitni der istemaal karenge?"
+            },
+            {
+              "t": "Sirf ek kadam upar",
+              "d": "Ek behtar vikalp dikhaiye, poori range nahi. Chhota kadam samajhna aur maanna aasaan hota hai."
+            },
+            {
+              "t": "Fark ko fayde mein badliye",
+              "d": "Keemat ka fark akela mat bataaiye; batayiye ki usse customer ko kya milta hai.",
+              "ex": "Isme arch support hai, jo din bhar khade rehne mein madad karta hai."
+            },
+            {
+              "t": "Anubhav karne dijiye",
+              "d": "Dono product try karwaaiye. Jo fark customer khud mehsoos kare, woh sabse bharosemand hota hai."
+            },
+            {
+              "t": "Faisla customer ka",
+              "d": "Ek baar sujhaav dijiye, phir unki pasand ka samman kijiye, chahe woh pehla product hi chunein."
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "title": "Fark ko aasaan banaaiye",
+          "nodes": [
+            {
+              "label": "Keemat ka fark",
+              "value": "₹700",
+              "op": "÷"
+            },
+            {
+              "label": "Din (saal bhar roz)",
+              "value": "365",
+              "op": "="
+            },
+            {
+              "label": "Roz ka fark",
+              "value": "≈ ₹2",
+              "hl": true
+            }
+          ],
+          "caption": "Yeh ek aasaan andaaza hai, jo tabhi theek hai jab product sach mein roz istemaal ho. Aankde badha-chadha kar mat bataaiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Upsell ya nahi? Signal padhiye"
+        },
+        {
+          "t": "signals",
+          "items": [
+            {
+              "color": "green",
+              "title": "Hara: sujhaav dijiye",
+              "text": "Behtar version zaroorat poori karta hai, aur budget mein jagah hai.",
+              "say": "Aapke istemaal ke liye yeh zyada aaraam dega. Ek baar pehenkar dekhiye."
+            },
+            {
+              "color": "yellow",
+              "title": "Peela: ek baar bataaiye",
+              "text": "Budget tight hai. Fark ek baar samjhaaiye, phir customer ki baat maaniye.",
+              "say": "Fark bas itna hai. Agar pehla wala theek lage, toh woh bhi achha vikalp hai."
+            },
+            {
+              "color": "red",
+              "title": "Laal: upsell nahi",
+              "text": "Behtar version ki zaroorat nahi, ya customer ne saaf mana kiya. Pehle chune product ko kabhi bura mat bataaiye."
+            }
+          ]
+        },
+        {
+          "t": "scenario",
+          "title": "Aap kya karenge?",
+          "items": [
+            {
+              "who": "Customer 1",
+              "text": "College student, ₹1,500 ka backpack: \"Mera budget bas itna hi hai.\"",
+              "asks": [
+                "Signal aur aapka jawaab:"
+              ]
+            },
+            {
+              "who": "Customer 2",
+              "text": "Delivery rider, roz kai ghante bike chalata hai, sabse sasta helmet dekh raha hai.",
+              "asks": [
+                "Signal aur aapka jawaab:"
+              ]
+            },
+            {
+              "who": "Customer 3",
+              "text": "Gift ke liye basic mixer chun liya: \"Yahi chahiye, pack kar dijiye.\"",
+              "asks": [
+                "Signal aur aapka jawaab:"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "title": "Sambhavit uttar:",
+          "items": [
+            [
+              "1. Peela:",
+              "fark ek baar bataaiye, phir unka budget maaniye."
+            ],
+            [
+              "2. Hara:",
+              "roz lamba istemaal hai; behtar fit aur suraksha wala ek kadam upar dikhaiye."
+            ],
+            [
+              "3. Laal:",
+              "customer ne saaf kaha; seedhe pack kijiye."
+            ]
+          ]
+        },
+        {
+          "t": "checks",
+          "cols": 2,
+          "items": [
+            "Pehle zaroorat poochhi",
+            "Sirf ek kadam upar dikhaya",
+            "Fark ko fayde ke saath bataaya",
+            "\"Nahi\" sunkar baat wahin chhodi"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Upsell tab, jab customer ko behtar mile.",
+          "hl": "customer ko behtar mile.",
+          "sub": "Zaroorat · Ek kadam · Faisla customer ka"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Upselling Without Pushing"
+}

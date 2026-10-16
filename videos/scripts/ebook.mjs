@@ -333,6 +333,10 @@ const BLOCK = {
       return `<rect x="${p.x - p.w / 2}" y="${p.y}" width="${p.w}" height="${NH}" rx="10" fill="${root ? '#15171C' : hl ? '#C5F82A' : '#fff'}" stroke="${root || hl ? '#15171C' : '#D6D6CF'}" stroke-width="1.5"/><text x="${p.x}" y="${p.y + (n.sub ? 17 : 25)}" text-anchor="middle" font-size="${d === 2 ? 13 : 15}" font-weight="760" fill="${root ? '#C5F82A' : '#15171C'}">${esc(n.label)}</text>${n.sub ? `<text x="${p.x}" y="${p.y + 32}" text-anchor="middle" font-size="10" font-weight="600" fill="${root ? '#9A9CA3' : '#6A6C75'}">${esc(n.sub)}</text>` : ''}`; }).join('');
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg class="treeg" viewBox="0 0 ${W} ${H}" width="100%">${lines}${boxes}</svg>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`;
   },
+  // good → better → best as rising steps; `fit` is the step that matches the need
+  ladder: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lad">${b.steps.map((st, i) => `<div class="ls ${i === b.fit ? 'fit' : ''} ${i === b.steps.length - 1 && i !== b.fit ? 'top' : ''}" style="height:${(b.base ?? 104) + i * (b.rise ?? 26)}px">${i === b.fit && b.fitLabel ? `<i class="lf">${icon('user', undefined, 12)} ${esc(b.fitLabel)}</i>` : ''}<span>${esc(st.tier)}</span><b>${esc(st.label)}</b>${st.sub ? `<p>${esc(st.sub)}</p>` : ''}<strong>${esc(st.price)}</strong></div>`).join('')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`,
+  // traffic-light decision rows
+  signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
   receipt: (b) => { const tot = b.items.reduce((s, [, p]) => s + (parseFloat(String(p).replace(/[^\d.]/g, '')) || 0), 0);
     return `<div class="rcpt"><div class="rc-h"><b>${esc(b.title ?? 'TAX INVOICE')}</b>${b.sub ? `<span>${esc(b.sub)}</span>` : ''}</div>${b.items.map(([n, p]) => `<div class="rc-r"><span>${esc(n)}</span><b>${esc(p)}</b></div>`).join('')}<div class="rc-t"><span>Items: ${b.items.length}</span><b>₹${Math.round(tot).toLocaleString('en-IN')}</b></div></div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`; },
@@ -551,6 +555,30 @@ const BLOCKS_CSS = `
 .jl { display: flex; gap: 8px; margin-top: 6px; font-size: 12px; }
 .jl .ok { background: #15171C; color: #C5F82A; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
 .jl .no { border: 1.5px solid #B4492F; color: #B4492F; border-radius: 999px; padding: 2px 10px; font-weight: 700; }
+.lad { display: flex; align-items: flex-end; gap: 8px; margin: 26px 0 4px; }
+.ls { flex: 1; position: relative; background: #fff; border: 1.5px solid #D6D6CF; border-radius: 14px 14px 5px 5px; padding: 9px 11px; display: flex; flex-direction: column; }
+.ls span { font-size: 9.5px; font-weight: 760; letter-spacing: .1em; text-transform: uppercase; color: #6A6C75; }
+.ls b { font-size: 14px; line-height: 1.15; margin-top: 1px; }
+.ls p { font-size: 11px; line-height: 1.3; color: #464852; margin-top: 2px; }
+.ls strong { margin-top: auto; font-size: 17px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ls.fit { background: #C5F82A; border: 2.5px solid #15171C; }
+.ls.top { background: #15171C; color: #fff; border-color: #15171C; }
+.ls.top span, .ls.top p { color: #B9BBC2; }
+.lf { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); white-space: nowrap; font-style: normal; background: #15171C; color: #C5F82A; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 720; display: flex; align-items: center; gap: 4px; }
+.lf svg path, .lf svg circle { stroke: #C5F82A; }
+.sig { display: grid; gap: 7px; }
+.sg { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 13px; padding: 9px 12px; }
+.sg.green { border-left: 7px solid #3FAE5A; }
+.sg.yellow { border-left: 7px solid #E6B422; }
+.sg.red { border-left: 7px solid #B4492F; }
+.lamp { flex: none; display: grid; gap: 3px; background: #15171C; border-radius: 9px; padding: 5px; }
+.lamp i { display: block; width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.14); }
+.lamp i.on.green { background: #3FAE5A; box-shadow: 0 0 6px #3FAE5A; }
+.lamp i.on.yellow { background: #E6B422; box-shadow: 0 0 6px #E6B422; }
+.lamp i.on.red { background: #B4492F; box-shadow: 0 0 6px #B4492F; }
+.sg b { font-size: 14px; }
+.sg p { font-size: 12.5px; line-height: 1.4; color: #33353D; margin-top: 1px; }
+.sg q { display: block; font-size: 12px; font-weight: 650; margin-top: 4px; quotes: '"' '"'; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

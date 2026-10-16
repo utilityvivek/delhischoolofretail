@@ -139,6 +139,33 @@ export type Scene = SceneBase &
         good: { text: string; label?: string; at?: string; highlights?: string[] };
         note?: { text: string; at?: string };
       }
+    | {
+        type: 'ladder';
+        title?: string;
+        steps: { tier: string; label: string; sub?: string; price?: string; at?: string; delay?: number }[];
+        marker?: { from?: number; step: number; text: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'balance';
+        title?: string;
+        left: { label: string; sub?: string; at?: string; delay?: number };
+        right: { text: string; at?: string; delay?: number }[];
+        verdict?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'calc';
+        title?: string;
+        terms: { value: string; label?: string; at?: string; delay?: number }[];
+        ops: string[];
+        result: { value: string; label?: string; at?: string; delay?: number };
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'signals';
+        title?: string;
+        items: { color: 'green' | 'yellow' | 'red'; title: string; text: string; at?: string }[];
+        note?: { text: string; at?: string };
+      }
   );
 
 export type Lesson = {
