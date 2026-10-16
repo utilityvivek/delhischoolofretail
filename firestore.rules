@@ -23,9 +23,12 @@ service cloud.firestore {
       // Any signed-in user can read profiles (instructor name lookup, role check, etc.)
       allow read: if isSignedIn();
 
-      // Self-signup only, defaulting to learner.
+      // Self-signup only, defaulting to learner. XP ('game') and the streak
+      // are written only by the server (functions/api), never by the browser.
       allow create: if isOwner(userId)
-        && request.resource.data.role == 'learner';
+        && request.resource.data.role == 'learner'
+        && !('game' in request.resource.data)
+        && !('streak' in request.resource.data);
 
       // Self-update — role cannot be changed by the user themselves.
       // Allows backfilling 'role' on legacy docs (undefined -> 'learner').
@@ -33,7 +36,8 @@ service cloud.firestore {
         && (
           (resource.data.role == request.resource.data.role)
           || (!('role' in resource.data) && request.resource.data.role == 'learner')
-        );
+        )
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['game', 'streak']);
 
       allow delete: if false;
     }
@@ -76,44 +80,28 @@ service cloud.firestore {
       allow list: if isSignedIn()
         && resource.data.userId == request.auth.uid;
 
+      // Enrolling starts with no progress. Progress, quiz scores, completion
+      // and certificate IDs are written only by the server, and enrollments
+      // can't be deleted (that would let a course be redone for XP again).
       allow create: if isSignedIn()
         && request.resource.data.userId == request.auth.uid
-        && enrollmentId == request.auth.uid + '_' + request.resource.data.courseId;
+        && enrollmentId == request.auth.uid + '_' + request.resource.data.courseId
+        && request.resource.data.completedLessons is list
+        && request.resource.data.completedLessons.size() == 0
+        && request.resource.data.completed == false
+        && !request.resource.data.keys().hasAny(['certId', 'certIssuedAt', 'completedAt', 'quizScores']);
 
-      allow update: if isSignedIn()
-        && resource.data.userId == request.auth.uid
-        && request.resource.data.userId == resource.data.userId;
-
-      allow delete: if isSignedIn()
-        && resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
     }
 
     // =========================================================
     // LEADERBOARD
     // =========================================================
-    // One small public row per learner, mirrored from users/{uid}.game:
-    // first name + initial, store, city and XP. Signed-in users can read
-    // the whole board; each learner writes only their own row.
-    // XP is earned in the browser, so these checks are sanity limits
-    // (shape, sizes, no huge jumps), not proof the XP was earned.
-    function validBoardRow() {
-      let d = request.resource.data;
-      return d.keys().hasOnly(['name', 'xp', 'weekXp', 'weekKey', 'level', 'store', 'city', 'storeKey', 'updatedAt'])
-        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
-        && d.xp is int && d.xp >= 0 && d.xp <= 1000000
-        && d.weekXp is int && d.weekXp >= 0 && d.weekXp <= d.xp
-        && d.weekKey is string && d.weekKey.size() == 10
-        && d.level is int && d.level >= 1 && d.level <= 10
-        && d.store is string && d.store.size() <= 60
-        && d.city is string && d.city.size() <= 40
-        && d.storeKey is string && d.storeKey.size() <= 120
-        && (resource == null || d.xp - resource.data.xp <= 1000);
-    }
-
+    // One small public row per learner (first name + initial, store, city,
+    // XP). Signed-in users can read the board. Only the server writes it.
     match /leaderboard/{uid} {
       allow read: if isSignedIn();
-      allow create, update: if isOwner(uid) && validBoardRow();
-      allow delete: if isOwner(uid);
+      allow write: if false;
     }
 
     // =========================================================
@@ -163,24 +151,9 @@ service cloud.firestore {
       allow get: if true;
       allow list: if false;  // can't enumerate certs
 
-      // The learner can create their own certificate after completing
-      // a course. We verify that:
-      //   - the cert is for the calling user
-      //   - certId field on the doc matches the doc id
-      //   - the corresponding enrollment exists, belongs to them, and
-      //     is marked complete
-      //   - required string fields are non-empty and reasonable length
-      allow create: if isSignedIn()
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.certId == certId
-        && certId.size() == 9
-        && certId.matches('^[A-Z2-9]+$')
-        && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + request.resource.data.courseId))
-        && get(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + request.resource.data.courseId)).data.completed == true
-        && request.resource.data.courseTitle is string
-        && request.resource.data.courseTitle.size() <= 200
-        && request.resource.data.recipientName is string
-        && request.resource.data.recipientName.size() <= 100;
+      // Issued only by the server when a course is finished, so a
+      // certificate (and a resume that lists it) can be trusted.
+      allow create: if false;
 
       // Permanent records — no updates or deletes.
       allow update, delete: if false;

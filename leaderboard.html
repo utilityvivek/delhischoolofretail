@@ -102,13 +102,13 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { applyAuthToNav } from './js/util.js?v=20261016-b';
+  import { applyAuthToNav } from './js/util.js?v=20261016-c';
   applyAuthToNav(null, { currentPage: 'leaderboard' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261016-b';
-  import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261016-b';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261016-c';
+  import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261016-d';
 
   setupNav();
   const root = document.getElementById('lb-root');

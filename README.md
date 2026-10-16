@@ -121,16 +121,29 @@ Code: `js/game.js`. Learners earn XP the first time they finish something:
 - **Leaderboards** (`leaderboard.html`): people and stores, this week (resets Monday) or all time. Learners set their store in My learning → Profile, and can hide themselves.
 - Learners who joined before XP existed get 10 XP per finished lesson and 100 per finished course the first time they open the site.
 
-Data: `users/{uid}.game` holds XP, badges, stats and freezes; `leaderboard/{uid}` is the public row (first name + initial, store, city, XP). **Publish the updated `firestore.rules`** or the leaderboard shows "not switched on yet".
+Rules live in `js/game-rules.js`, shared by the browser and the server.
 
-XP is counted in the browser, so the rules only sanity-check rows (shape, sizes, at most +1000 XP per write). Before attaching prizes, move XP awards to a server function with a Firebase service account.
+### Progress is recorded by the server
+
+Once set up, only the server writes lesson progress, quiz scores, XP, streaks, badges, certificates and leaderboard rows (`functions/api/progress/lesson.js`, `functions/api/game/sync.js`, `functions/api/certificate/issue.js`). It checks the learner is enrolled, grades quizzes itself, counts each lesson once (in a transaction, so a double tap can't count twice), and refuses a lesson finished within 10 seconds of the previous one. The Firestore rules block browsers from writing any of this.
+
+**One-time setup (about 5 minutes):**
+1. Google Cloud console → project **retail-learning-marketplace** → **IAM & Admin → Service accounts → Create service account**. Name it `dsr-progress`, give it the role **Cloud Datastore User** (nothing else), finish.
+2. Open it → **Keys → Add key → Create new key → JSON**. A `.json` file downloads.
+3. Open the file in Notepad/TextEdit, select all, copy.
+4. Cloudflare → Workers & Pages → the project → **Settings → Variables and Secrets → Add**: type **Secret**, name `FIREBASE_SERVICE_ACCOUNT`, paste, save. Then **Deployments → Retry deployment** on the latest one.
+5. Open `https://delhischoolofretail.com/api/status`. It should say **Server progress is on**.
+6. Publish the updated `firestore.rules` in Firebase (Firestore → Rules → Publish).
+7. Delete the downloaded `.json` file. The key now lives only in Cloudflare.
+
+Until step 4, the server answers "not-configured" and the site saves progress the older, in-browser way, so nothing breaks during the switch. If the key ever leaks, delete it under Service accounts → Keys and create a new one.
 
 ## Resumes (verifiable by employers)
 
 - `resume.html`: learners build a resume. Their Delhi School of Retail certificates are added automatically; they add summary, work experience, education, skills, languages and job preferences. Three A4 templates (Classic, Modern, Minimal) in `assets/resume.css`, rendered by `js/resume.js`. **Download PDF** uses the browser's print dialog ("Save as PDF"), so text stays sharp and selectable; the preview shows where pages break and warns past 2 pages.
 - Each saved resume gets a **Resume ID** (`R` + 8 characters, e.g. `RVP-7EM-5YJ`), printed with a QR code on the PDF.
 - `resume-view.html?id=…` is the employer view: it checks every listed certificate live against `certificates/{id}` (same owner) and marks it Verified; work history, education and contact details are labelled as written by the learner. `verify.html` accepts Resume IDs too.
-- Data: `resumes/{resumeId}` (public by ID, never listable) and `users/{uid}.resumeId` + `resumeContact`. Phone and email are stored on the public doc only if the learner turns on "Show my phone and email"; the rules enforce this. **Publish the updated `firestore.rules`.**
+- Data: `resumes/{resumeId}` (public by ID, never listable) and `users/{uid}.resumeId` + `resumeContact`. Certificates are issued only by the server, so a Verified certificate on a resume is trustworthy. Phone and email are stored on the public doc only if the learner turns on "Show my phone and email"; the rules enforce this. **Publish the updated `firestore.rules`.**
 
 ## First-time Firebase setup
 

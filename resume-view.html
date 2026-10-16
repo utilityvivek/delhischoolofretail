@@ -67,12 +67,12 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { applyAuthToNav } from './js/util.js?v=20261016-b';
+  import { applyAuthToNav } from './js/util.js?v=20261016-c';
   applyAuthToNav(null, { currentPage: 'verify' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261016-b';
+  import { setupNav, applyAuthToNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261016-c';
   import { renderResume, qrSvg, loadQrLibrary, verifyUrl } from './js/resume.js?v=20261016-b';
 
   setupNav();

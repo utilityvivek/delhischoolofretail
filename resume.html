@@ -119,13 +119,13 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { applyAuthToNav } from './js/util.js?v=20261016-b';
+  import { applyAuthToNav } from './js/util.js?v=20261016-c';
   applyAuthToNav(null, { currentPage: 'resume' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, query, where, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261016-b';
-  import { levelFor } from './js/game.js?v=20261016-b';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261016-c';
+  import { levelFor } from './js/game.js?v=20261016-d';
   import { renderResume, TEMPLATES, qrSvg, loadQrLibrary, verifyUrl, paginate } from './js/resume.js?v=20261016-b';
 
   setupNav();

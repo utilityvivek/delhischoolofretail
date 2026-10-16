@@ -1,0 +1,173 @@
+// Firestore with admin rights from a Cloudflare Function.
+//
+// Signs in as a Google service account (the key lives only in the
+// FIREBASE_SERVICE_ACCOUNT secret on Cloudflare) and talks to the Firestore
+// REST API. Admin access skips the security rules, which is the point: the
+// rules stop learners from writing XP, progress and certificates, and only
+// this server code can.
+import { HttpError } from './auth.js';
+
+const SCOPE = 'https://www.googleapis.com/auth/datastore';
+let tokenCache = { token: '', exp: 0, email: '' };
+
+export function adminConfigured(env) {
+  return !!(env.FIRESTORE_EMULATOR_HOST || env.FIREBASE_SERVICE_ACCOUNT);
+}
+
+function serviceAccount(env) {
+  let sa;
+  try { sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT); } catch { sa = null; }
+  if (!sa?.client_email || !sa?.private_key) {
+    throw new HttpError(500, 'FIREBASE_SERVICE_ACCOUNT is not a valid key. Paste the whole downloaded .json file.');
+  }
+  return sa;
+}
+
+const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+function pemToDer(pem) {
+  const b64 = pem.replace(/-----[^-]+-----/g, '').replace(/\\n/g, '').replace(/\s+/g, '');
+  return Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+}
+
+/** Signed JWT for the service account (exported for tests). */
+export async function signServiceJwt(sa, now = Math.floor(Date.now() / 1000)) {
+  const enc = (o) => b64url(new TextEncoder().encode(JSON.stringify(o)));
+  const unsigned = `${enc({ alg: 'RS256', typ: 'JWT' })}.${enc({ iss: sa.client_email, scope: SCOPE, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
+  const key = await crypto.subtle.importKey('pkcs8', pemToDer(sa.private_key), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(unsigned));
+  return `${unsigned}.${b64url(new Uint8Array(sig))}`;
+}
+
+async function accessToken(env) {
+  if (env.FIRESTORE_EMULATOR_HOST) return 'owner';
+  const sa = serviceAccount(env);
+  const now = Math.floor(Date.now() / 1000);
+  if (tokenCache.token && tokenCache.email === sa.client_email && tokenCache.exp - 120 > now) return tokenCache.token;
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: await signServiceJwt(sa, now) })
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.access_token) throw new HttpError(500, 'Google refused the service account key. Check FIREBASE_SERVICE_ACCOUNT on Cloudflare.');
+  tokenCache = { token: body.access_token, exp: now + (body.expires_in || 3600), email: sa.client_email };
+  return tokenCache.token;
+}
+
+/* ---------------------------------------------------------- value encoding */
+
+export function toValue(v) {
+  if (v === null || v === undefined) return { nullValue: null };
+  if (typeof v === 'boolean') return { booleanValue: v };
+  if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  if (typeof v === 'string') return { stringValue: v };
+  if (v instanceof Date) return { timestampValue: v.toISOString() };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(toValue) } };
+  return { mapValue: { fields: toFields(v) } };
+}
+export function toFields(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) if (v !== undefined) out[k] = toValue(v);
+  return out;
+}
+export function fromValue(v) {
+  if (!v) return null;
+  if ('stringValue' in v) return v.stringValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return v.doubleValue;
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('nullValue' in v) return null;
+  if ('timestampValue' in v) return new Date(v.timestampValue);
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fromValue);
+  if ('mapValue' in v) return fromFields(v.mapValue.fields || {});
+  if ('referenceValue' in v) return v.referenceValue;
+  return null;
+}
+export function fromFields(fields) {
+  const out = {};
+  for (const [k, v] of Object.entries(fields || {})) out[k] = fromValue(v);
+  return out;
+}
+
+/* ---------------------------------------------------------- client */
+
+export function firestore(env) {
+  const projectId = env.FIREBASE_PROJECT_ID || 'retail-learning-marketplace';
+  const root = `projects/${projectId}/databases/(default)/documents`;
+  const base = env.FIRESTORE_EMULATOR_HOST
+    ? `http://${env.FIRESTORE_EMULATOR_HOST}/v1/${root}`
+    : `https://firestore.googleapis.com/v1/${root}`;
+  const name = (path) => `${root}/${path}`;
+
+  async function call(url, init = {}) {
+    const res = await fetch(url, {
+      ...init,
+      headers: { Authorization: `Bearer ${await accessToken(env)}`, 'Content-Type': 'application/json', ...(init.headers || {}) }
+    });
+    if (res.status === 404 && (init.method || 'GET') === 'GET') return null;
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new HttpError(res.status === 409 ? 409 : 502, body?.error?.message || `Database error (${res.status})`);
+      err.dbStatus = body?.error?.status || '';
+      throw err;
+    }
+    return body;
+  }
+
+  return {
+    name,
+    /** Read one doc as a plain object, or null if missing. */
+    async get(path, tx) {
+      if (tx) {
+        // Reads inside a transaction go through batchGet so they take its locks
+        const body = await call(`${base}:batchGet`, { method: 'POST', body: JSON.stringify({ documents: [name(path)], transaction: tx }) });
+        const found = (body || [])[0]?.found;
+        return found ? fromFields(found.fields) : null;
+      }
+      const body = await call(`${base}/${path}`);
+      return body ? fromFields(body.fields) : null;
+    },
+    /** Docs in a collection where field == value (or array-contains). */
+    async where(collectionId, field, value, op = 'EQUAL') {
+      const body = await call(`${base}:runQuery`, {
+        method: 'POST',
+        body: JSON.stringify({ structuredQuery: { from: [{ collectionId }], where: { fieldFilter: { field: { fieldPath: field }, op, value: toValue(value) } } } })
+      });
+      return (body || []).filter(r => r.document).map(r => ({ id: r.document.name.split('/').pop(), ...fromFields(r.document.fields) }));
+    },
+    async begin() {
+      const body = await call(`${base}:beginTransaction`, { method: 'POST', body: JSON.stringify({ options: { readWrite: {} } }) });
+      return body.transaction;
+    },
+    async commit(writes, tx) {
+      return call(`${base}:commit`, { method: 'POST', body: JSON.stringify(tx ? { writes, transaction: tx } : { writes }) });
+    },
+    async rollback(tx) {
+      try { await call(`${base}:rollback`, { method: 'POST', body: JSON.stringify({ transaction: tx }) }); } catch {}
+    },
+    /* write builders */
+    set: (path, data) => ({ update: { name: name(path), fields: toFields(data) } }),
+    create: (path, data) => ({ update: { name: name(path), fields: toFields(data) }, currentDocument: { exists: false } }),
+    /** Change only the listed top-level fields; creates the doc if it is missing. */
+    patch: (path, data) => ({ update: { name: name(path), fields: toFields(data) }, updateMask: { fieldPaths: Object.keys(data) } }),
+    remove: (path) => ({ delete: name(path) })
+  };
+}
+
+/** Run fn(tx) in a transaction, retrying when Firestore reports a conflict. */
+export async function inTransaction(db, fn, attempts = 3) {
+  for (let i = 0; i < attempts; i++) {
+    const tx = await db.begin();
+    try {
+      const writes = await fn(tx);
+      if (writes?.length) await db.commit(writes, tx);
+      else await db.rollback(tx);
+      return;
+    } catch (err) {
+      // Conflicts, and the rare certificate ID clash (fn makes a new ID each attempt)
+      const retry = (err.status === 409 || ['ABORTED', 'FAILED_PRECONDITION', 'ALREADY_EXISTS'].includes(err.dbStatus)) && i < attempts - 1;
+      if (!retry) { await db.rollback(tx); throw err; }
+    }
+  }
+}

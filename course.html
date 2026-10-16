@@ -961,7 +961,7 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261016-b';
+  import { setupNav } from './js/util.js?v=20261016-c';
   setupNav();
 </script>
 <script type="module">
@@ -971,8 +971,8 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak } from './js/util.js?v=20261016-b';
-import { loadGame, recordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-b';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak } from './js/util.js?v=20261016-c';
+import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-d';
 
 setupNav();
 
@@ -987,6 +987,7 @@ let reviewMode = false;  // when course is complete, set to true to re-show the 
 let gameReady = Promise.resolve(null);  // { user, game } once loaded
 let gameState = null;
 let lastCompletion = null;  // XP, level-up and badges from the moment the course was finished
+let markingLesson = false;   // stops double taps while the server is saving
 
 onAuthStateChanged(auth, async (user) => {
   currentUser = user;
@@ -1547,7 +1548,7 @@ function renderQuiz(lesson, done) {
     questions,
     currentIdx: 0,
     answeredInSession: new Set(),  // tracks indices answered in current session
-    firstTry: new Map(),           // index -> correct on the first attempt (for XP)
+    firstPick: new Map(),          // index -> first option picked (graded on the server)
     wasAlreadyDone: done
   };
 
@@ -1688,7 +1689,7 @@ async function hydrateScoreboard() {
   // Every finished course gets a certificate ID straight away, so it can be shared
   try {
     if (!enrollment.certId) {
-      const id = await mintCertId(certName(), Date.now());
+      const id = await ensureCertId();
       if (id) { enrollment.certId = id; enrollment.certIssuedAt = new Date(); }
     }
   } catch (err) {
@@ -1795,8 +1796,7 @@ async function generateCertificate() {
 
   try {
     if (!certId) {
-      // Generate a new ID, retry up to 3 times if collision (extremely rare)
-      certId = await mintCertId(recipientName, issuedAtMs);
+      certId = await ensureCertId(recipientName, issuedAtMs);
       if (!certId) throw new Error('Could not assign certificate ID');
       // Update local cache
       enrollment.certId = certId;
@@ -1823,6 +1823,13 @@ async function generateCertificate() {
   }
 
   if (btn) { btn.disabled = false; btn.textContent = label; }
+}
+
+/** Certificate ID for this finished course: issued by the server, or in the browser before setup. */
+async function ensureCertId(recipientName = certName(), issuedAtMs = Date.now()) {
+  const fromServer = await issueCertificate(courseId);
+  if (fromServer) return fromServer;
+  return mintCertId(recipientName, issuedAtMs);
 }
 
 async function mintCertId(recipientName, issuedAtMs) {
@@ -2158,79 +2165,85 @@ async function markCurrentLessonDone() {
 
 async function markLessonDone(lessonId) {
   if (!currentUser || !enrollment) return;
-  if (completedLessons().has(lessonId)) return;
-  await gameReady;
+  if (completedLessons().has(lessonId) || markingLesson) return;
+  markingLesson = true;
   try {
-    const eid = enrollment.id;
-    const newCompleted = [...(enrollment.completedLessons || []), lessonId];
-    const allDone = newCompleted.length >= course.lessons.length;
-    const update = {
-      completedLessons: arrayUnion(lessonId),
-      completed: allDone
-    };
-    if (allDone) update.completedAt = serverTimestamp();
-
-    // First-try quiz score, kept for XP and the course scoreboard
+    await gameReady;
     const lesson = course.lessons.find(l => l.id === lessonId);
-    let quiz = null;
-    if (lesson?.type === 'quiz' && quizState?.lessonId === lessonId) {
-      quiz = { correct: [...quizState.firstTry.values()].filter(Boolean).length, total: quizState.questions.length };
-      update[`quizScores.${lessonId}`] = quiz;
-      enrollment.quizScores = { ...(enrollment.quizScores || {}), [lessonId]: quiz };
+    const isQuiz = lesson?.type === 'quiz' && quizState?.lessonId === lessonId;
+    // First answer picked for each question; the server grades them
+    const answers = isQuiz ? quizState.questions.map((_, i) => quizState.firstPick.get(i) || '') : undefined;
+
+    let result = await completeLesson(courseId, lessonId, answers);
+    if (result.notConfigured) {
+      result = await legacyMarkLessonDone(lessonId, isQuiz ? answers : null);
+    } else {
+      // The server saved everything; mirror it on this page
+      enrollment.completedLessons = [...new Set([...(enrollment.completedLessons || []), lessonId])];
+      enrollment.completed = !!result.completed;
+      if (isQuiz && result.quiz) enrollment.quizScores = { ...(enrollment.quizScores || {}), [lessonId]: result.quiz };
+      if (result.certId && !enrollment.certId) { enrollment.certId = result.certId; enrollment.certIssuedAt = new Date(); }
     }
 
-    await updateDoc(doc(db, 'enrollments', eid), update);
-    enrollment.completedLessons = newCompleted;
-    enrollment.completed = allDone;
-
-    // XP, streak and badges. Not critical: progress is already saved.
-    let result = null;
-    try {
-      result = await recordProgress(currentUser.uid, { type: 'lesson', quiz });
-      if (allDone) {
-        const courseResult = await recordProgress(currentUser.uid, {
-          type: 'course',
-          category: course.category,
-          pathComplete: await finishesAPath()
-        });
-        result = {
-          ...courseResult,
-          gained: result.gained + courseResult.gained,
-          levelUp: courseResult.levelUp || result.levelUp,
-          newBadges: [...result.newBadges, ...courseResult.newBadges]
-        };
-      }
+    if (result?.game) {
       gameState = { user: { ...(gameState?.user || {}), game: result.game, streak: result.streak }, game: result.game };
       const chip = document.querySelector('.xp-chip');
-      if (chip) chip.textContent = `${result.xp} XP`;
+      if (chip) chip.textContent = `${result.game.xp} XP`;
       const streakChip = document.querySelector('.streak-chip');
-      if (streakChip?.lastChild) streakChip.lastChild.textContent = ` ${result.streak.current} day${result.streak.current === 1 ? '' : 's'}`;
-    } catch (err) {
-      console.warn('[xp]', err.code || err.message);
+      if (streakChip?.lastChild && result.streak) streakChip.lastChild.textContent = ` ${result.streak.current} day${result.streak.current === 1 ? '' : 's'}`;
     }
 
-    if (allDone) {
+    if (enrollment.completed) {
       lastCompletion = result;
       try { confettiBurst(); } catch {}
-      if (result) showXpPop(result.gained);
+      if (result?.gained) showXpPop(result.gained);
     } else {
-      if (result) {
+      if (result?.gained) {
         showXpPop(result.gained);
         if (result.levelUp) toast(`Level up! You're now a ${result.levelUp.name}`, 'success');
-        else if (result.newBadges.length) toast(`Badge unlocked: ${result.newBadges[0].name}`, 'success');
+        else if (result.newBadges?.length) toast(`Badge unlocked: ${result.newBadges[0].name}`, 'success');
         else if (result.usedFreezes) toast(`Streak saved with a freeze. ${result.streak.current} days and counting`, 'success');
         else toast('Lesson marked done', 'success');
       } else {
         toast('Lesson marked done', 'success');
       }
-      // auto-advance
-      if (activeLessonIdx < course.lessons.length - 1) {
-        activeLessonIdx++;
-      }
+      if (activeLessonIdx < course.lessons.length - 1) activeLessonIdx++;
     }
     render();
   } catch (err) {
     toast(err.message, 'error');
+  } finally {
+    markingLesson = false;
+  }
+}
+
+/** Before the server key is set up: save progress from the browser (older path). */
+async function legacyMarkLessonDone(lessonId, answers) {
+  const newCompleted = [...(enrollment.completedLessons || []), lessonId];
+  const allDone = newCompleted.length >= course.lessons.length;
+  const update = { completedLessons: arrayUnion(lessonId), completed: allDone };
+  if (allDone) update.completedAt = serverTimestamp();
+  let quiz = null;
+  if (answers) {
+    const lesson = course.lessons.find(l => l.id === lessonId);
+    const qs = getQuizQuestions(lesson);
+    quiz = { correct: qs.filter((q, i) => (answers[i] || '') === String(q.correct || 'A').toUpperCase()).length, total: qs.length };
+    update[`quizScores.${lessonId}`] = quiz;
+    enrollment.quizScores = { ...(enrollment.quizScores || {}), [lessonId]: quiz };
+  }
+  await updateDoc(doc(db, 'enrollments', enrollment.id), update);
+  enrollment.completedLessons = newCompleted;
+  enrollment.completed = allDone;
+  try {
+    let result = await legacyRecordProgress(currentUser.uid, { type: 'lesson', quiz });
+    if (allDone) {
+      const c = await legacyRecordProgress(currentUser.uid, { type: 'course', category: course.category, pathComplete: await finishesAPath() });
+      result = { ...c, gained: result.gained + c.gained, levelUp: c.levelUp || result.levelUp, newBadges: [...result.newBadges, ...c.newBadges] };
+    }
+    return result;
+  } catch (err) {
+    console.warn('[xp]', err.code || err.message);
+    return null;
   }
 }
 
@@ -2281,7 +2294,7 @@ async function handleQuizAnswer(btn) {
 
   // Mark this question as answered in the current session
   quizState.answeredInSession.add(quizState.currentIdx);
-  if (!quizState.firstTry.has(quizState.currentIdx)) quizState.firstTry.set(quizState.currentIdx, isCorrect);
+  if (!quizState.firstPick.has(quizState.currentIdx)) quizState.firstPick.set(quizState.currentIdx, chosen);
 
   // Update progress dots
   const progressEl = document.getElementById('quiz-progress');

@@ -57,12 +57,22 @@ async function verifyIdToken(token, projectId) {
   return payload;
 }
 
-/** Returns { uid } if the request carries a valid instructor's ID token, else throws HttpError. */
-export async function requireInstructor(request, env) {
+// Swappable in tests only; production always uses the real check above.
+export const deps = { verifyIdToken };
+
+/** Returns { uid, name, email, token } for a valid Firebase ID token, else throws HttpError(401). */
+export async function requireUser(request, env) {
   const projectId = env.FIREBASE_PROJECT_ID || 'retail-learning-marketplace';
   const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token) throw new HttpError(401, 'Sign in required');
-  const claims = await verifyIdToken(token, projectId);
+  const claims = await deps.verifyIdToken(token, projectId);
+  return { uid: claims.sub, name: claims.name || '', email: claims.email || '', token, claims };
+}
+
+/** Returns { uid } if the request carries a valid instructor's ID token, else throws HttpError. */
+export async function requireInstructor(request, env) {
+  const projectId = env.FIREBASE_PROJECT_ID || 'retail-learning-marketplace';
+  const { token, claims } = await requireUser(request, env);
 
   const res = await fetch(
     `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${claims.sub}`,
