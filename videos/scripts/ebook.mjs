@@ -299,6 +299,36 @@ const BLOCK = {
   checks: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="checks ${b.cols === 2 ? 'c2' : ''}">${b.items.map((c) => `<div class="ck"><span class="box"></span>${esc(c)}</div>`).join('')}</div>`,
   rule: (b) => `<div class="rule"><b>${mark(b.text, b.hl)}</b><span>${esc(b.sub ?? '')}</span></div>`,
   gap: (b) => `<div style="height:${b.h ?? 10}px"></div>`,
+  // KPI tree as an inline SVG (root, level 1, level 2 under its parent)
+  tree: (b) => {
+    const W = 600, NH = 40, rowY = [6, 82, 158];
+    const depth = (id) => { const n = b.nodes.find((x) => x.id === id); return n.parent ? depth(n.parent) + 1 : 0; };
+    const pos = {};
+    for (const l of [0, 1]) {
+      const row = b.nodes.filter((n) => depth(n.id) === l);
+      row.forEach((n, i) => (pos[n.id] = { x: (W * (2 * i + 1)) / (2 * row.length), y: rowY[l], w: 150 }));
+    }
+    for (const pid of [...new Set(b.nodes.filter((n) => depth(n.id) === 2).map((n) => n.parent))]) {
+      const kids = b.nodes.filter((n) => n.parent === pid);
+      const w = 112, gap = 10, span = kids.length * w + (kids.length - 1) * gap;
+      const left = Math.max(0, Math.min(W - span, pos[pid].x - span / 2));
+      kids.forEach((k, i) => (pos[k.id] = { x: left + w / 2 + i * (w + gap), y: rowY[2], w }));
+    }
+    const H = Math.max(...Object.values(pos).map((p) => p.y)) + NH + 6;
+    const lines = b.nodes.filter((n) => n.parent).map((n) => { const a = pos[n.parent], c = pos[n.id], m = (a.y + NH + c.y) / 2; return `<path d="M${a.x} ${a.y + NH} C${a.x} ${m} ${c.x} ${m} ${c.x} ${c.y}" stroke="#D6D6CF" stroke-width="2" fill="none"/>`; }).join('');
+    const boxes = b.nodes.map((n) => { const p = pos[n.id], d = depth(n.id), root = d === 0, hl = (b.hl ?? []).includes(n.id);
+      return `<rect x="${p.x - p.w / 2}" y="${p.y}" width="${p.w}" height="${NH}" rx="10" fill="${root ? '#15171C' : hl ? '#C5F82A' : '#fff'}" stroke="${root || hl ? '#15171C' : '#D6D6CF'}" stroke-width="1.5"/><text x="${p.x}" y="${p.y + (n.sub ? 17 : 25)}" text-anchor="middle" font-size="${d === 2 ? 13 : 15}" font-weight="760" fill="${root ? '#C5F82A' : '#15171C'}">${esc(n.label)}</text>${n.sub ? `<text x="${p.x}" y="${p.y + 32}" text-anchor="middle" font-size="10" font-weight="600" fill="${root ? '#9A9CA3' : '#6A6C75'}">${esc(n.sub)}</text>` : ''}`; }).join('');
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<svg class="treeg" viewBox="0 0 ${W} ${H}" width="100%">${lines}${boxes}</svg>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`;
+  },
+  dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
+  receipt: (b) => { const tot = b.items.reduce((s, [, p]) => s + (parseFloat(String(p).replace(/[^\d.]/g, '')) || 0), 0);
+    return `<div class="rcpt"><div class="rc-h"><b>${esc(b.title ?? 'TAX INVOICE')}</b>${b.sub ? `<span>${esc(b.sub)}</span>` : ''}</div>${b.items.map(([n, p]) => `<div class="rc-r"><span>${esc(n)}</span><b>${esc(p)}</b></div>`).join('')}<div class="rc-t"><span>Items: ${b.items.length}</span><b>₹${Math.round(tot).toLocaleString('en-IN')}</b></div></div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`; },
+  side: (b) => `<div class="side2" style="grid-template-columns:${b.cols ?? '1fr 1fr'}"><div>${[].concat(b.left).map((x) => BLOCK[x.t](x)).join('')}</div><div>${[].concat(b.right).map((x) => BLOCK[x.t](x)).join('')}</div></div>`,
+  // waterfall: base, steps on the running total, total; zero baseline
+  bars: (b) => { let run = 0; const g = b.bars.map((x) => { const from = x.kind === 'step' ? run : 0; const to = x.kind === 'step' ? run + x.value : x.value; run = x.kind === 'total' ? x.value : to; return { ...x, from, to }; });
+    const max = Math.max(...g.map((x) => x.to)) * 1.05, H = 130;
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="wf" style="height:${H + 40}px">${g.map((x, i) => `<div class="wf-c" style="left:${(i * 100) / g.length}%;width:${100 / g.length}%"><div class="wf-v" style="bottom:${(x.to / max) * H + 30}px">${esc(x.display)}</div><div class="wf-b ${x.kind}" style="bottom:${(x.from / max) * H + 24}px;height:${Math.max(3, ((x.to - x.from) / max) * H)}px"></div><div class="wf-l">${esc(x.label)}</div></div>`).join('')}<div class="wf-axis"></div>${b.badge ? `<div class="wf-badge">${esc(b.badge)}</div>` : ''}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`; },
+  planner: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<table class="tbl plan"><tr>${b.head.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${Array.from({ length: b.rows ?? 7 }, (_, i) => `<tr><td>${esc((b.rowLabel ?? 'Din') + ' ' + (i + 1))}</td>${b.head.slice(1).map(() => '<td></td>').join('')}</tr>`).join('')}</table>`,
 };
 
 async function blocksBook() {
@@ -331,7 +361,6 @@ async function blocksBook() {
     return f(b);
   }).join('')}</div>${footB(i + 2)}</section>`).join('');
   const qr = await QRCode.toString(SITE, { type: 'svg', margin: 0, color: { dark: '#15171C', light: '#FFFFFF' } });
-  const th = e.thanks ?? {};
   const thanks = `
 <section class="page thanks">
   <div class="ring"></div><div class="dots"></div>
@@ -355,7 +384,6 @@ async function blocksBook() {
     <div>
       <span>Aur lessons aur courses dekhein</span>
       <a href="${SITE}">delhischoolofretail.com</a>
-      ${th.next ? `<em class="next">Agla lesson: ${esc(th.next)}</em>` : ''}
     </div>
   </div>
   <div class="cover-foot"><span>Building India's retail professionals.</span><span>© Delhi School of Retail</span></div>
@@ -431,6 +459,34 @@ const BLOCKS_CSS = `
 .answers u { text-decoration: none; font-weight: 700; color: #15171C; }
 .checks.c2 { grid-template-columns: 1fr 1fr; gap: 7px 14px; }
 .checks + .rule { margin-top: 12px; }
+.treeg { display: block; margin: 4px 0 2px; font-family: 'Bricolage Grotesque', sans-serif; }
+.dialog { display: grid; gap: 6px; }
+.bub { max-width: 86%; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px 12px 12px 4px; padding: 6px 10px; }
+.bub.r { justify-self: end; background: #15171C; color: #fff; border-color: #15171C; border-radius: 12px 12px 4px 12px; }
+.bub span { display: block; font-size: 10px; font-weight: 700; color: #6A6C75; text-transform: uppercase; letter-spacing: .08em; }
+.bub.r span { color: #C5F82A; }
+.bub p { font-size: 12.5px; line-height: 1.4; }
+.rcpt { background: #fff; border-radius: 6px 6px 0 0; padding: 12px 14px 10px; box-shadow: 0 10px 24px -16px rgba(21,23,28,.4); position: relative; margin-bottom: 14px; }
+.rcpt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: linear-gradient(-45deg, transparent 6px, #fff 0) 0 0 / 12px 8px repeat-x, linear-gradient(45deg, transparent 6px, #fff 0) 0 0 / 12px 8px repeat-x; }
+.rc-h { text-align: center; border-bottom: 1.5px dashed #D6D6CF; padding-bottom: 6px; margin-bottom: 4px; }
+.rc-h b { font-size: 12px; letter-spacing: .18em; display: block; }
+.rc-h span { font-size: 10px; color: #6A6C75; }
+.rc-r { display: flex; justify-content: space-between; font-size: 12.5px; padding: 3px 0; }
+.rc-t { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px dashed #D6D6CF; margin-top: 4px; padding-top: 6px; font-size: 11px; color: #464852; }
+.rc-t b { font-size: 18px; color: #15171C; }
+.side2 { display: grid; gap: 14px; align-items: start; }
+.wf { position: relative; margin: 30px 0 4px; }
+.wf-c { position: absolute; top: 0; bottom: 0; }
+.wf-b { position: absolute; left: 22%; right: 22%; border-radius: 4px; }
+.wf-b.base { background: #D6D6CF; }
+.wf-b.step { background: #C5F82A; border: 1.5px solid #15171C; }
+.wf-b.total { background: #15171C; }
+.wf-v { position: absolute; left: 0; right: 0; text-align: center; font-size: 12.5px; font-weight: 760; }
+.wf-l { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 10.5px; color: #464852; font-weight: 600; line-height: 1.2; }
+.wf-axis { position: absolute; left: 0; right: 0; bottom: 23px; height: 1.5px; background: #15171C; }
+.wf-badge { position: absolute; right: -4px; top: -34px; background: #C5F82A; border: 1.5px solid #15171C; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; transform: rotate(-4deg); }
+.plan td { height: 25px; }
+.plan td:first-child { width: 14%; font-size: 12px; color: #464852; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

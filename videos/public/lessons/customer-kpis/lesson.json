@@ -175,14 +175,6 @@
       "pauseBefore": "long",
       "start": 101.84,
       "end": 107.385
-    },
-    {
-      "id": "l21",
-      "text": "Agle lesson mein seekhenge, daily store report kaise padhein.",
-      "say": "अगले लेसन में सीखेंगे, डेली स्टोर रिपोर्ट कैसे पढ़ें।",
-      "tag": "confident",
-      "start": 108.267,
-      "end": 111.412
     }
   ],
   "scenes": [

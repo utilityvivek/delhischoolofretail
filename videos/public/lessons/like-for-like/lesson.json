@@ -142,14 +142,6 @@
       "pauseBefore": "long",
       "start": 78.251,
       "end": 82.553
-    },
-    {
-      "id": "l17",
-      "text": "Agle module mein samjhenge stock ke numbers: sell-through, stock cover aur out-of-stock.",
-      "say": "अगले मॉड्यूल में समझेंगे स्टॉक के नंबर्स: सेल-थ्रू, स्टॉक कवर और आउट-ऑफ़-स्टॉक।",
-      "tag": "confident",
-      "start": 83.469,
-      "end": 89.313
     }
   ],
   "scenes": [

@@ -150,14 +150,6 @@
       "pauseBefore": "long",
       "start": 74.967,
       "end": 79.934
-    },
-    {
-      "id": "l18",
-      "text": "Agle lesson mein samjhenge customer ke numbers: feedback, NPS aur repeat customers.",
-      "say": "अगले लेसन में समझेंगे कस्टमर के नंबर्स: फ़ीडबैक, एन-पी-एस और रिपीट कस्टमर्स।",
-      "tag": "confident",
-      "start": 80.606,
-      "end": 86.282
     }
   ],
   "scenes": [

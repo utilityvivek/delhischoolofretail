@@ -1194,7 +1194,8 @@
           "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Har number badhane ke chhote kaam"
+          "titleHi": "Har number badhane ke chhote kaam",
+          "lessonSlug": "numbers-badhane-ke-kaam"
         }
       ]
     }

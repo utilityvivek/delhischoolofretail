@@ -38,6 +38,9 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   scene types, vary the opener and the recap style, and build a new scene type
   when the topic deserves one.
 - Hinglish in a professional register; warm but business-like.
+- **Never mention the next topic (owner rule)** anywhere: no "agle lesson mein…",
+  "next module", or teaser line at the end of a video, and nothing about the next
+  lesson in the ebook. Each lesson stands alone and ends on its recap.
 - **Never mention the cost of courses** (no prices, "free", ₹0) anywhere in a
   video: script, captions, intro, outro.
 - **Build directly.** The owner wants finished videos: write the script,
@@ -135,7 +138,7 @@ three for a new course and let the owner pick:
    `report` (with `legend`), `formula`, `flow`, `pace`, `table` (with `verdict`),
    `fill`, `quiz` + `answers`, `two`, `checks`, `rule`, `gap`. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
-   (about DSR, clickable delhischoolofretail.com, QR code, `thanks.next` teaser) is
+   (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is
    added automatically, so the book is 5 pages. `npm run ebook -- <slug>`, then check
    every page PNG: nothing may run into the footer. The fixed legacy layout and the
    one-page `npm run pdf` are retired.

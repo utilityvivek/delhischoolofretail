@@ -22,6 +22,11 @@ import { Pace } from './scenes/Pace';
 import { Flow } from './scenes/Flow';
 import { Chain } from './scenes/Chain';
 import { Checklist } from './scenes/Checklist';
+import { Tree } from './scenes/Tree';
+import { Funnel } from './scenes/Funnel';
+import { Receipt } from './scenes/Receipt';
+import { Waterfall } from './scenes/Waterfall';
+import { Timeline } from './scenes/Timeline';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -44,6 +49,11 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'flow': return <Flow scene={scene} />;
     case 'chain': return <Chain scene={scene} />;
     case 'checklist': return <Checklist scene={scene} />;
+    case 'tree': return <Tree scene={scene} />;
+    case 'funnel': return <Funnel scene={scene} />;
+    case 'receipt': return <Receipt scene={scene} />;
+    case 'waterfall': return <Waterfall scene={scene} />;
+    case 'timeline': return <Timeline scene={scene} />;
   }
 };
 

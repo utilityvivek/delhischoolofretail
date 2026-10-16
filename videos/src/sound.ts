@@ -8,6 +8,11 @@ import { reportDelay } from './scenes/Report';
 import { paceDelay } from './scenes/Pace';
 import { flowDelay } from './scenes/Flow';
 import { CHECK_TICK, checkDelay } from './scenes/Checklist';
+import { treeDelay } from './scenes/Tree';
+import { FIX_DELAY } from './scenes/Funnel';
+import { receiptDelay } from './scenes/Receipt';
+import { waterfallDelay } from './scenes/Waterfall';
+import { timelineDelay } from './scenes/Timeline';
 
 export type Cue = { src: string; frame: number; volume: number };
 
@@ -72,6 +77,29 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('pop', startF + 8, 0.4);
         if (s.switchAt) add('whoosh-soft', at(s.switchAt, startF, 0), 0.34);
         if (s.flag) add('pop-high', at(s.flag.at, startF, 0) + 3, 0.42);
+        break;
+      case 'tree':
+        s.nodes.forEach((nd, j) => add('click', at(nd.at, startF, treeDelay(j)) + Math.round((nd.delay ?? 0) * fps) + 2, 0.32));
+        s.focus?.forEach((f) => add('pop', at(f.at, startF, 0) + 3, 0.42));
+        s.chips?.forEach((c) => add('click', at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) + 2, 0.4));
+        break;
+      case 'funnel':
+        s.leaks.forEach((l, j) => {
+          const f = at(l.at, startF, 20 + j * 40);
+          add('tick', f + 2, 0.3);
+          add('pop-high', f + Math.round((l.fixDelay ?? FIX_DELAY) * fps) + 3, 0.4);
+        });
+        break;
+      case 'receipt':
+        s.items.forEach((it, j) => add('click', at(it.at, startF, receiptDelay(j)) + Math.round((it.delay ?? 0) * fps) + 2, 0.42));
+        s.stats?.forEach((st, j) => add('pop', at(st.at, startF, 40 + j * 12) + Math.round((st.delay ?? 0) * fps) + 3, 0.4));
+        break;
+      case 'waterfall':
+        s.bars.forEach((b, j) => add('whoosh-soft', at(b.at, startF, waterfallDelay(j)), 0.3));
+        if (s.badge) add('pop-high', at(s.badge.at, startF, 0) + 3, 0.45);
+        break;
+      case 'timeline':
+        s.items.forEach((it, j) => add('pop', at(it.at, startF, timelineDelay(j)) + 3, 0.42));
         break;
       case 'checklist':
         s.items.forEach((it, j) => {

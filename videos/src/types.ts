@@ -51,6 +51,33 @@ export type Scene = SceneBase &
         flag?: { node: number; at: string; note: string };
       }
     | { type: 'checklist'; title: string; badge?: string; items: { text: string; at?: string }[]; visual?: Visual }
+    | {
+        type: 'tree';
+        nodes: { id: string; label: string; sub?: string; parent?: string; at?: string; delay?: number }[]; // delay: seconds after `at`
+        focus?: { node: string; at: string; title?: string }[];
+        chips?: { node: string; text: string; icon?: IconName; at: string; delay?: number }[];
+      }
+    | {
+        type: 'funnel';
+        top: { value: string; label: string };
+        bottom: { value: string; label: string };
+        leaks: { text: string; fix: string; at?: string; fixDelay?: number }[]; // fixDelay: seconds
+      }
+    | {
+        type: 'receipt';
+        title?: string;
+        sub?: string;
+        items: { name: string; price: string; at?: string; delay?: number }[];
+        stats?: { label: string; text: string; at?: string; delay?: number }[];
+        note?: { text: string; at?: string };
+      }
+    | {
+        type: 'waterfall';
+        title?: string;
+        bars: { label: string; value: number; display: string; kind: 'base' | 'step' | 'total'; at?: string }[];
+        badge?: { text: string; at?: string };
+      }
+    | { type: 'timeline'; title?: string; items: { time: string; title: string; text?: string; icon?: IconName; at?: string }[] }
   );
 
 export type Lesson = {

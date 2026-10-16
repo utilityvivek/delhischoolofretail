@@ -1,0 +1,284 @@
+{
+  "title": "Small Actions That Move Each Number",
+  "subtitle": "Footfall, conversion, ABV aur UPT ko floor par behtar banane ke chhote, roz ke kaam, aur unka sales par asar.",
+  "learn": [
+    "Har KPI ke liye floor ke practical kaam",
+    "Zaroorat ke hisaab se suggestion, bina dabaav ke",
+    "Chhote badlav ka sales par asar, aur roz ka tareeka"
+  ],
+  "readTime": "7 minute",
+  "cover": "ink",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Parichay",
+          "title": "Har number ka apna lever"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Do stores, ek jaisa footfall. Phir bhi ek ki sales zyada. Aksar fark bade badlav mein nahi, chhote roz ke kaamon mein hota hai: samay par swagat, sahi sawal, aur zaroorat ke hisaab se sahi suggestion."
+        },
+        {
+          "t": "tree",
+          "title": "Sales kin numbers se banti hai",
+          "nodes": [
+            {
+              "id": "s",
+              "label": "Sales"
+            },
+            {
+              "id": "f",
+              "label": "Footfall",
+              "parent": "s"
+            },
+            {
+              "id": "c",
+              "label": "Conversion",
+              "parent": "s"
+            },
+            {
+              "id": "a",
+              "label": "ABV",
+              "parent": "s"
+            },
+            {
+              "id": "u",
+              "label": "UPT",
+              "sub": "units / bill",
+              "parent": "a"
+            },
+            {
+              "id": "p",
+              "label": "Avg price",
+              "sub": "per item",
+              "parent": "a"
+            }
+          ],
+          "caption": "Sales = Footfall × Conversion × ABV, aur ABV = UPT × har item ki average keemat. Kisi bhi ek number ka sudhaar sales badhaata hai."
+        },
+        {
+          "t": "table",
+          "title": "Action map: kaun sa kaam, kaun sa number",
+          "head": [
+            "Number",
+            "Floor par chhote kaam",
+            "Report mein kaise dikhega"
+          ],
+          "rows": [
+            [
+              "Footfall",
+              "Saaf entrance aur window display (VM guidelines ke anusaar); raasta roke bina swagat",
+              "Entry counter ki ginti"
+            ],
+            [
+              "Conversion",
+              "Pehle kuch second mein swagat; zaroorat ke sawal; stock check aur alternative; lambi line par manager ko soochna",
+              "Bills ÷ footfall"
+            ],
+            [
+              "ABV",
+              "Zaroorat ke hisaab se behtar option dikhaana, bina dabaav ke",
+              "Sales ÷ bills"
+            ],
+            [
+              "UPT",
+              "Matching ya complementary item suggest karna (jaise shoes ke saath socks)",
+              "Units ÷ bills"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Footfall par seemit asar",
+          "text": "Footfall par marketing, location aur season ka bada asar hota hai. Floor team ka kaam hai ki jo customer aaye, unka anubhav itna achha ho ki woh khareedein aur dobara aayein."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Udaharan",
+          "title": "Ek sawal, teen items"
+        },
+        {
+          "t": "side",
+          "cols": "1.15fr 1fr",
+          "left": [
+            {
+              "t": "dialog",
+              "lines": [
+                [
+                  "Priya",
+                  "Sir, aap roz run karte hain?"
+                ],
+                [
+                  "Rahul",
+                  "Haan, roz subah.",
+                  "r"
+                ],
+                [
+                  "Priya",
+                  "Roz ki running ke liye cushioned socks se aaram rehta hai, aur yeh spray shoes ko saaf rakhta hai. Dekhna chahenge?"
+                ],
+                [
+                  "Rahul",
+                  "Haan, dikhaaiye.",
+                  "r"
+                ]
+              ]
+            }
+          ],
+          "right": [
+            {
+              "t": "receipt",
+              "sub": "Footwear store · Udaharan",
+              "items": [
+                [
+                  "Running shoes",
+                  "₹2,500"
+                ],
+                [
+                  "Running socks",
+                  "₹300"
+                ],
+                [
+                  "Shoe-care spray",
+                  "₹350"
+                ]
+              ],
+              "caption": "UPT 1 se 3, bill ₹2,500 se ₹3,150."
+            }
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Zabardasti (inse bachein)",
+          "rightTitle": "Sahi suggestion",
+          "left": [
+            "Har customer ko wahi add-on, bina pooche",
+            "\"Sir, yeh bhi le lijiye\" baar-baar",
+            "Mehnga option zabardasti dikhaana"
+          ],
+          "right": [
+            "Pehle zaroorat ka sawal",
+            "Suggestion ka kaaran bataaiye",
+            "\"Nahi\" ko izzat se sweekaar kijiye"
+          ]
+        },
+        {
+          "t": "bars",
+          "title": "Chhote badlav, bada asar",
+          "bars": [
+            {
+              "label": "Abhi",
+              "value": 92000,
+              "display": "₹92,000",
+              "kind": "base"
+            },
+            {
+              "label": "+2 pts conversion",
+              "value": 9200,
+              "display": "+₹9,200",
+              "kind": "step"
+            },
+            {
+              "label": "+₹50 ABV",
+              "value": 4400,
+              "display": "+₹4,400",
+              "kind": "step"
+            },
+            {
+              "label": "Naya",
+              "value": 105600,
+              "display": "₹1,05,600",
+              "kind": "total"
+            }
+          ],
+          "badge": "+14.8%",
+          "caption": "Store: 400 footfall, 20% conversion, ₹1,150 ABV = ₹92,000. Conversion 22% (88 bills) aur ABV ₹1,200 hone par sales ₹1,05,600, yaani lagbhag 15% zyada."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Aapka 7-din ka plan"
+        },
+        {
+          "t": "p",
+          "text": "Har subah report dekhkar ek focus number chuniye, din mein uske liye do chhote kaam kijiye, aur shaam ko result likhiye."
+        },
+        {
+          "t": "planner",
+          "head": [
+            "Din",
+            "Focus number",
+            "Do chhote kaam",
+            "Shaam ka result"
+          ],
+          "rows": 7
+        },
+        {
+          "t": "quiz",
+          "type": "a",
+          "title": "Socho aur jawab do",
+          "items": [
+            {
+              "q": "Store mein bheed hai, par bills kam ban rahe hain. Kaun sa number gir raha hai, aur aap kya karenge?"
+            },
+            {
+              "q": "Customer sirf ek shirt le raha hai. UPT badhaane ka sahi tareeka kya hai?"
+            },
+            {
+              "q": "Footfall 400, conversion 20%, ABV ₹1,000. Conversion 22% ho jaaye toh sales kitni badhegi?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            [
+              "a.",
+              "Conversion: swagat, zaroorat ke sawal, alternative, aur line par manager ko soochna"
+            ],
+            [
+              "b.",
+              "Zaroorat poochhkar matching item (jaise trousers ya belt) suggest kijiye, bina dabaav"
+            ],
+            [
+              "c.",
+              "₹80,000 se ₹88,000: ₹8,000 (10%) zyada"
+            ]
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Self-check",
+          "cols": 2,
+          "items": [
+            "Main har KPI ke liye do floor kaam bata sakta/sakti hoon",
+            "Main zaroorat ke hisaab se suggestion de sakta/sakti hoon",
+            "Main chhote badlav ka asar nikaal sakta/sakti hoon",
+            "Main roz ek focus number chun sakta/sakti hoon"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Bade numbers, chhote kaamon se bante hain.",
+          "hl": "chhote kaamon se",
+          "sub": "Har din thoda behtar."
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Small Actions That Move Each Number"
+}
