@@ -1114,7 +1114,8 @@
           "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Sales formula: footfall × conversion × ABV"
+          "titleHi": "Sales formula: footfall × conversion × ABV",
+          "lessonSlug": "sales-formula"
         },
         {
           "n": 7,

@@ -1,0 +1,180 @@
+{
+  "title": "The Sales Formula: How the Numbers Connect",
+  "subtitle": "Footfall, conversion rate, ABV aur UPT kaise milkar sales banate hain, aur chhote sudhaar ka bada asar kyun hota hai.",
+  "learn": [
+    "Sales formula: footfall × conversion rate × ABV",
+    "Har number mein 10% sudhaar ka sales par asar",
+    "ABV ke andar UPT ki bhoomika"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Sales teen numbers ka nateeja hai",
+    "story": "Ek din store mein 500 customer aaye. 20% ne khareedari ki, yaani 100 bills bane. Har bill ki ausat value ₹1,000 rahi. Us din ki sales hui ₹1,00,000.",
+    "paras": [
+      "Pichhle lessons mein humne footfall, conversion rate, ABV aur UPT ko alag-alag samjha. Is lesson mein dekhenge ki yeh sab ek formula mein kaise judte hain.",
+      "Jab aap formula samajh lete hain, tab pata chalta hai ki sales kam kyun hui, aur use badhane ke liye kis number par kaam karna hai."
+    ],
+    "quote": "Sales ek number nahi, teen numbers ka nateeja hai."
+  },
+  "why": [
+    {
+      "icon": "eye",
+      "t": "Kaaran ki pehchaan",
+      "d": "Sales giri toh formula batata hai ki footfall, conversion ya ABV mein se kya badla."
+    },
+    {
+      "icon": "check",
+      "t": "Sahi number par kaam",
+      "d": "Har din ka focus usi number par rakhiye jo sabse zyada sudhaar maangta hai."
+    },
+    {
+      "icon": "star",
+      "t": "Chhote sudhaar, bada asar",
+      "d": "Teeno numbers guna hote hain, isliye chhote sudhaar milkar bada farak laate hain."
+    }
+  ],
+  "terms": [
+    [
+      "Sales formula",
+      "Sales = footfall × conversion rate × ABV."
+    ],
+    [
+      "Average item price",
+      "Ek item ki ausat keemat: kul sales ÷ kul items."
+    ],
+    [
+      "ABV aur UPT",
+      "ABV = UPT × average item price."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Formula ko padhiye",
+      "what": "Footfall × conversion rate se bills milte hain. Bills × ABV se sales milti hai. Yaani sales = footfall × conversion rate × ABV.",
+      "say": [
+        "500 footfall × 20% = 100 bills.",
+        "100 bills × ₹1,000 ABV = ₹1,00,000 sales."
+      ],
+      "tip": "Sales kam ho, toh pehle dekhiye ki teeno mein se kaun sa number kam hua."
+    },
+    {
+      "t": "Chhote sudhaar ka bada asar",
+      "what": "Teeno numbers guna hote hain. Isliye har ek mein 10% sudhaar se sales lagbhag 33% badhti hai, 30% nahi.",
+      "say": [
+        "550 footfall × 22% = 121 bills.",
+        "121 bills × ₹1,100 ABV = ₹1,33,100 sales."
+      ],
+      "tip": "Ek hi number par sab kuch daanv par lagaane ke bajaye, teeno par chhota-chhota kaam kijiye."
+    },
+    {
+      "t": "ABV ke andar UPT",
+      "what": "ABV do cheezon se banta hai: ek bill mein kitne items (UPT), aur ek item ki ausat keemat. ABV = UPT × average item price.",
+      "say": [
+        "2.5 items × ₹400 = ₹1,000 ABV.",
+        "3 items × ₹400 = ₹1,200 ABV."
+      ],
+      "tip": "ABV badhane ke do raaste hain: zyada items (UPT) ya behtar quality (item price). Dono customer ki zaroorat par aadharit hon."
+    }
+  ],
+  "example": {
+    "setting": "Electronics store. Ek din: 500 footfall, 20% conversion, ₹1,000 ABV = ₹1,00,000 sales.",
+    "bad": [
+      [
+        "Footfall",
+        "500"
+      ],
+      [
+        "Conversion",
+        "20% (100 bills)"
+      ],
+      [
+        "ABV",
+        "₹1,000"
+      ],
+      [
+        "Sales",
+        "₹1,00,000"
+      ]
+    ],
+    "badNote": "Yeh store ka base din hai.",
+    "good": [
+      [
+        "Footfall",
+        "550 (+10%)"
+      ],
+      [
+        "Conversion",
+        "22% (121 bills)"
+      ],
+      [
+        "ABV",
+        "₹1,100 (+10%)"
+      ],
+      [
+        "Sales",
+        "₹1,33,100 (+33%)"
+      ]
+    ],
+    "goodNote": "Teeno numbers mein 10% sudhaar se sales mein 33% badhotri."
+  },
+  "lines": [
+    "Aaj ki sales mein footfall, conversion aur ABV kitna raha?",
+    "Kal se sales kam hai, toh kaun sa number gira?",
+    "Aaj kis number par sabse zyada dhyaan dena hai?",
+    "Conversion 2 point badhe toh kitne bills zyada banenge?",
+    "ABV badhane ke liye UPT par kaam karein ya item price par?",
+    "Kya peak hours mein conversion gir raha hai?",
+    "Is hafte ka sales trend kis number ki wajah se hai?",
+    "Kal ke liye har number ka chhota lakshya kya hoga?"
+  ],
+  "dont": [
+    "Sirf kul sales dekhkar nishkarsh nikaalna",
+    "Ek hi number par saara dhyaan",
+    "Footfall kam hone ka bahana banana",
+    "Numbers badhane ke liye customer par dabaav"
+  ],
+  "careful": [
+    "Formula samajhne ke liye hai, store report hi aadhikarik",
+    "Har number ka ginti ka niyam store-wise alag",
+    "Trend dekhiye, sirf ek din nahi"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: footfall 400, conversion 25%, ABV ₹1,200. Doosra sales nikaale, aur bataye ki conversion 30% hone par sales kitni hogi.",
+    "check": [
+      "Main sales formula bata sakta/sakti hoon",
+      "Main footfall aur conversion se bills nikaal sakta/sakti hoon",
+      "Main bills aur ABV se sales nikaal sakta/sakti hoon",
+      "Mujhe pata hai ki UPT, ABV ke andar kaise kaam karta hai",
+      "Main bata sakta/sakti hoon ki sales giri toh kaun sa number dekhna hai"
+    ],
+    "write": "Abhyaas: footfall 400, conversion 25%, ABV ₹1,200. Sales kitni hai, aur conversion 30% ho toh kitni hogi? (Uttar: ₹1,20,000 aur ₹1,44,000)"
+  },
+  "rule": "Sales teen numbers ka nateeja hai.",
+  "ruleHighlight": "teen numbers",
+  "ruleSub": "Footfall × conversion × ABV.",
+  "lesson": "Micro-lesson · The Sales Formula: How the Numbers Connect",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek store, do din",
+    "bad": "Base din",
+    "good": "Har number +10%",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}
