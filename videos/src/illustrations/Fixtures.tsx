@@ -412,8 +412,8 @@ export const LuggagePlinth: React.FC<{ x: number }> = ({ x }) => (
   <g>
     <rect x={x} y={FLOOR - 110} width={300} height={104} rx={12} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
     <rect x={x} y={FLOOR - 110} width={300} height={14} rx={7} fill="#E7E3DC" />
-    <Suitcase x={x + 60} y={FLOOR - 110} w={150} h={220} color="#4B5D7C" handle={90} />
-    <g transform={`translate(${x + 250} ${FLOOR - 200})`}>
+    <Suitcase x={x + 80} y={FLOOR - 110} w={150} h={220} color="#4B5D7C" handle={90} />
+    <g transform={`translate(${x + 20} ${FLOOR - 200})`}>
       <line x1={0} y1={-40} x2={0} y2={0} stroke={P.steel} strokeWidth={4} />
       <rect x={-34} y={0} width={68} height={48} rx={8} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
       <rect x={-34} y={0} width={68} height={14} rx={6} fill={P.lime} />
