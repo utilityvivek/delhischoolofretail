@@ -199,10 +199,11 @@
           "n": 5,
           "title": "\"It's Too Expensive\": Handling Price Objections",
           "slug": "mehenga-hai-price-objection-ka-jawab",
-          "pdf": "Script card: price objection replies",
+          "pdf": "Mini ebook + script card",
           "review": false,
-          "status": "todo",
-          "titleHi": "'Mehenga hai': price objection ka jawab"
+          "status": "done",
+          "titleHi": "'Mehenga hai': price objection ka jawab",
+          "lessonSlug": "mehenga-hai"
         },
         {
           "n": 6,

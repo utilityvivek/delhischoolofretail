@@ -74,7 +74,11 @@ Scene types (`videos/src/types.ts`): `hook`, `story`, `points`, `bigNumber`,
 `match`, `tiles`, `filter`, `options`, `stamps`, `orbit`, `journey`, `rewrite`,
 `ladder` (good/better/best steps, arrow + pin on the step that fits the need),
 `balance` (extra price on one pan, benefits tip it back), `calc` (a worked sum
-as tiles, result counts up), `signals` (traffic light: green/yellow/red cards)
+as tiles, result counts up), `signals` (traffic light: green/yellow/red cards),
+`decode` (a customer phrase branching into its possible meanings), `strike`
+(reflex replies struck through, with the reason), `scriptcard` (ruled index
+card, highlighter on the row being spoken), `tabs` (one tab per case, the panel
+swaps to that case's answer)
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -89,7 +93,7 @@ script line ids. **Vary people and places (owner rule): never reuse the same cha
 same setting in consecutive lessons.** Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
-`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `mall`), and optionally `wall` for a tint. Use the
+`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
 not stock clip-art. Use `"snap": true` on an actor's first beat to place them
@@ -156,7 +160,8 @@ three for a new course and let the owner pick:
    `report` (with `legend`), `formula`, `flow`, `pace`, `table` (with `verdict`),
    `fill`, `quiz` + `answers`, `two`, `checks`, `rule`, `gap`, `dialog`, `numbered`,
    `scenario`, `fab`, `chips`, `worksheet`, `pairs`, `journey`, `tree`, `receipt`,
-   `side`, `bars`, `planner`, `ladder` (`fit`, `fitLabel`) and `signals` (with `say`).
+   `side`, `bars`, `planner`, `ladder` (`fit`, `fitLabel`), `signals` (with `say`) and
+   `script` (printable index card: `head`, rows of `tag`/`cue`/`reply`, `foot`).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is
