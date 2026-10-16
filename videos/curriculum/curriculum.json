@@ -1133,7 +1133,7 @@
           "slug": "sales-per-sqft-per-hour",
           "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
+          "status": "done",
           "titleHi": "Sales per sq ft aur sales per staff hour",
           "lessonSlug": "sales-per-sqft"
         },
