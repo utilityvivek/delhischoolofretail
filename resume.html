@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>My resume — Delhi School of Retail</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-b" />
+<link rel="stylesheet" href="assets/resume.css?v=20261016-d" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+.rb-head { max-width: var(--max-w); margin: 0 auto; padding: 32px 28px 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.rb-head h1 { font-size: clamp(34px, 4.6vw, 48px); line-height: 1; letter-spacing: -.04em; font-weight: 750; }
+.rb-head p { color: var(--ink-soft); margin-top: 8px; }
+.rb-status { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.rb-id { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 7px 11px; font-size: 13px; }
+.rb-id b { font-family: ui-monospace, monospace; letter-spacing: .04em; color: var(--ink); }
+.rb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 6px; }
+.rb-dot.dirty { background: #F0A23B; }
+
+.rb-bar { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.tpl-pick { display: flex; gap: 8px; flex-wrap: wrap; }
+.tpl-pick button { text-align: left; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 14px; padding: 9px 14px; }
+.tpl-pick button b { display: block; font-size: 14px; font-weight: 650; }
+.tpl-pick button span { font-size: 12px; color: var(--muted); }
+.tpl-pick button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.rb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.rb { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 64px; display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 24px; align-items: start; }
+.rb-form { display: flex; flex-direction: column; gap: 12px; }
+.rb-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+.rb-card > summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; }
+.rb-card > summary::-webkit-details-marker { display: none; }
+.rb-card > summary small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.rb-card > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-top: -4px; flex-shrink: 0; transition: transform .2s; }
+.rb-card[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.rb-inner { padding: 0 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+.rb-inner .field { margin: 0; }
+.rb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rb-entry { border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+.rb-entry-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; color: var(--ink-soft); }
+.rb-entry-tools { display: flex; gap: 4px; }
+.rb-entry-tools button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; }
+.rb-entry-tools button:hover { border-color: var(--ink); }
+.rb-entry-tools button.danger:hover { border-color: var(--danger); color: var(--danger); }
+.rb-check { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; cursor: pointer; }
+.rb-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--ink); flex-shrink: 0; }
+.rb-check small { display: block; color: var(--muted); font-size: 12px; }
+.rb-chipbox { display: flex; flex-wrap: wrap; gap: 6px; }
+.rb-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: var(--surface); border-radius: 999px; padding: 6px 8px 6px 12px; font-size: 13px; font-weight: 500; }
+.rb-chip button { width: 20px; height: 20px; border-radius: 50%; color: var(--surface); font-size: 12px; line-height: 1; background: rgba(255,255,255,.15); }
+.rb-suggest { display: flex; flex-wrap: wrap; gap: 6px; }
+.rb-suggest button { border: 1px dashed var(--border-strong); border-radius: 999px; padding: 5px 11px; font-size: 13px; color: var(--ink-soft); background: var(--surface); }
+.rb-suggest button:hover { border-color: var(--ink); color: var(--ink); }
+.rb-course { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.rb-course b { display: block; font-size: 14px; font-weight: 600; }
+.rb-course small { color: var(--muted); font-size: 12px; }
+.rb-empty { font-size: 14px; color: var(--muted); }
+.rb-empty a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hint-count { font-size: 12px; color: var(--muted); text-align: right; }
+
+.rb-preview { position: sticky; top: 16px; }
+.rb-preview-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+.rb-pages.warn { color: #B4540A; font-weight: 600; }
+.rb-stage { background: var(--sunken); border-radius: 20px; padding: 18px; overflow: hidden; }
+.rb-scale { transform-origin: top left; margin: 0 auto; }
+
+.rb-tabs { display: none; }
+@media (max-width: 1100px) {
+  .rb { grid-template-columns: minmax(0, 1fr); }
+  .rb-tabs { display: inline-flex; background: var(--sunken); border-radius: 12px; padding: 4px; gap: 2px; }
+  .rb-tabs button { padding: 8px 16px; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--ink-soft); }
+  .rb-tabs button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
+  .rb[data-tab="edit"] .rb-preview { display: none; }
+  .rb[data-tab="preview"] .rb-form { display: none; }
+  .rb-preview { position: static; }
+}
+@media (max-width: 700px) {
+  .rb-head, .rb-bar, .rb { padding-left: 16px; padding-right: 16px; }
+  .rb-two { grid-template-columns: 1fr; }
+  .rb-stage { padding: 10px; border-radius: 14px; }
+  .tpl-pick { width: 100%; }
+  .tpl-pick button { flex: 1; padding: 8px 10px; }
+  .tpl-pick button span { display: none; }
+  .rb-actions { width: 100%; }
+  .rb-actions .btn { flex: 1; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links"></ul>
+    <div class="nav-cta"></div>
+  </nav>
+  <div class="mobile-menu"></div>
+
+  <header class="rb-head">
+    <div>
+      <h1>My resume</h1>
+      <p>Your certificates are added for you. Employers can check them with your Resume ID.</p>
+    </div>
+    <div class="rb-status" id="rb-status"></div>
+  </header>
+
+  <div id="rb-root"><div class="page-loader"><span class="spinner"></span></div></div>
+
+  <footer class="site-footer"></footer>
+</div>
+
+<div id="print-root"></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { applyAuthToNav } from './js/util.js?v=20261016-b';
+  applyAuthToNav(null, { currentPage: 'resume' });
+</script>
+<script type="module">
+  import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, query, where, getDocs } from './js/firebase.js?v=20261016-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261016-b';
+  import { levelFor } from './js/game.js?v=20261016-b';
+  import { renderResume, TEMPLATES, qrSvg, loadQrLibrary, verifyUrl, paginate } from './js/resume.js?v=20261016-b';
+
+  setupNav();
+  const root = document.getElementById('rb-root');
+  const PAGE_PX = 1017;   // printable height of an A4 page with 14 mm top and bottom margins
+  const SHEET_PAD = 53;   // the same margin shown in the preview
+
+  const SKILL_SUGGESTIONS = ['Customer service', 'Billing and POS', 'Cash handling', 'Upselling', 'Visual merchandising',
+    'Stock receiving', 'Inventory counts', 'Store opening and closing', 'Returns and exchanges', 'Team coordination', 'MS Excel', 'Hindi and English communication'];
+  const HEADLINES = ['Retail sales associate', 'Cashier', 'Store supervisor', 'Assistant store manager', 'Store manager', 'Visual merchandiser', 'Inventory associate'];
+  const SHIFTS = ['Morning', 'Evening', 'Full day', 'Night', 'Weekends'];
+  const LEVELS = ['Basic', 'Conversational', 'Fluent', 'Native'];
+
+  let me = null;
+  let userDoc = {};
+  let available = [];   // completed courses: { certId, title, category, issued, courseId }
+  let state = null;
+  let dirty = false;
+  let tab = 'edit';
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { location.href = 'login.html?next=resume.html'; return; }
+    me = user;
+    try {
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      userDoc = snap.exists() ? snap.data() : {};
+    } catch (err) { console.warn('[user]', err.code); }
+    applyAuthToNav(user, {
+      role: userDoc.role || 'learner', streak: userDoc.streak, game: userDoc.game, currentPage: 'resume',
+      onSignOut: async () => { await signOut(auth); location.href = 'index.html'; }
+    });
+    if (userDoc.role === 'instructor') {
+      root.innerHTML = `<div class="rb"><div class="rb-empty">Resumes are for learners. <a href="instructor.html">Go to My courses</a></div></div>`;
+      return;
+    }
+    await load();
+  });
+
+  async function load() {
+    // Completed courses with a certificate are what the resume can prove
+    try {
+      const eSnap = await getDocs(query(collection(db, 'enrollments'), where('userId', '==', me.uid)));
+      const done = eSnap.docs.map(d => d.data()).filter(x => x.completed);
+      available = done.map(x => ({
+        certId: x.certId || '',
+        courseId: x.courseId,
+        title: x.courseTitle || 'Course',
+        category: x.courseCategory || '',
+        issued: isoDate(x.certIssuedAt || x.completedAt)
+      }));
+    } catch (err) { console.warn('[enrollments]', err.code); }
+
+    let saved = null;
+    if (userDoc.resumeId) {
+      try {
+        const r = await getDoc(doc(db, 'resumes', userDoc.resumeId));
+        if (r.exists()) saved = r.data();
+      } catch (err) { console.warn('[resume]', err.code); }
+    }
+    const contact = userDoc.resumeContact || {};
+    state = saved ? {
+      ...saved,
+      phone: contact.phone ?? saved.phone ?? '',
+      email: contact.email ?? saved.email ?? '',
+      photoURL: me.photoURL || saved.photoURL || '',
+      // Certificates earned since the last save are added automatically
+      courseIds: [...(saved.courses || []).map(c => c.certId), ...available.filter(c => c.certId && !(saved.excluded || []).includes(c.certId) && !(saved.courses || []).some(s => s.certId === c.certId)).map(c => c.certId)],
+      excluded: saved.excluded || []
+    } : {
+      resumeId: '',
+      template: 'classic',
+      name: me.displayName || userDoc.displayName || '',
+      headline: 'Retail sales associate',
+      city: userDoc.city || '',
+      phone: userDoc.phone || '',
+      email: me.email || '',
+      showContact: false,
+      showPhoto: false,
+      photoURL: me.photoURL || '',
+      summary: '',
+      experience: [],
+      education: [],
+      skills: [...new Set(available.map(c => c.category).filter(Boolean))].slice(0, 6),
+      languages: [{ name: 'Hindi', level: 'Fluent' }, { name: 'English', level: 'Conversational' }],
+      prefs: { roles: '', locations: userDoc.city || '', shifts: [], joining: 'Immediately', openToWork: true },
+      showStats: true,
+      courseIds: available.filter(c => c.certId).map(c => c.certId),
+      excluded: []
+    };
+    state.prefs = { shifts: [], ...(state.prefs || {}) };
+    renderPage();
+    try { await loadQrLibrary(); } catch {}
+    renderPreview();
+  }
+
+  function isoDate(v) {
+    const d = v?.toDate ? v.toDate() : v?.seconds ? new Date(v.seconds * 1000) : v instanceof Date ? v : null;
+    return d ? d.toISOString().slice(0, 10) : '';
+  }
+
+  /** The resume as shown and stored. contact: include phone/email regardless of the public setting (PDF). */
+  function resumeData({ contact = true } = {}) {
+    const game = userDoc.game || {};
+    const lvl = levelFor(game.xp || 0);
+    const courses = state.courseIds.map(id => available.find(c => c.certId === id)).filter(Boolean)
+      .map(({ certId, title, category, issued }) => ({ certId, title, category, issued }));
+    const showContact = contact || state.showContact;
+    return {
+      resumeId: state.resumeId,
+      userId: me.uid,
+      template: state.template,
+      name: clip(state.name, 80),
+      headline: clip(state.headline, 80),
+      city: clip(state.city, 40),
+      phone: showContact ? clip(state.phone, 20) : '',
+      email: showContact ? clip(state.email, 80) : '',
+      showContact: !!state.showContact,
+      showPhoto: !!state.showPhoto,
+      photoURL: state.showPhoto ? (state.photoURL || '') : '',
+      summary: clip(state.summary, 500),
+      experience: state.experience.slice(0, 8).map(x => ({ role: clip(x.role, 80), company: clip(x.company, 80), place: clip(x.place, 40), from: x.from || '', to: x.current ? '' : (x.to || ''), current: !!x.current, details: clip(x.details, 600) })),
+      education: state.education.slice(0, 5).map(x => ({ title: clip(x.title, 80), place: clip(x.place, 80), year: clip(x.year, 12) })),
+      skills: state.skills.slice(0, 20).map(s => clip(s, 40)),
+      languages: state.languages.slice(0, 6).map(l => ({ name: clip(l.name, 30), level: l.level || '' })),
+      prefs: { roles: clip(state.prefs.roles, 120), locations: clip(state.prefs.locations, 120), shifts: state.prefs.shifts || [], joining: state.prefs.joining || '', openToWork: !!state.prefs.openToWork },
+      courses,
+      excluded: available.filter(c => c.certId && !state.courseIds.includes(c.certId)).map(c => c.certId),
+      showStats: !!state.showStats,
+      stats: { level: lvl.n, levelName: lvl.name, xp: Math.round(game.xp || 0), badges: Object.keys(game.badges || {}).length }
+    };
+  }
+  const clip = (s, n) => String(s || '').trim().slice(0, n);
+
+  /* ---------------------------------------------------------- page */
+
+  function renderPage() {
+    root.innerHTML = `
+      <div class="rb-bar">
+        <div class="tpl-pick" role="group" aria-label="Template">
+          ${TEMPLATES.map(t => `<button data-tpl="${t.id}" aria-pressed="${state.template === t.id}"><b>${t.name}</b><span>${t.desc}</span></button>`).join('')}
+        </div>
+        <div class="rb-actions">
+          <button class="btn btn-light" id="rb-save">Save</button>
+          <button class="btn btn-dark" id="rb-pdf">Download PDF</button>
+          <button class="btn btn-light" id="rb-share">Share link</button>
+        </div>
+      </div>
+      <div class="rb" data-tab="${tab}">
+        <div class="rb-tabs" role="group" aria-label="View">
+          <button data-tab="edit" aria-pressed="${tab === 'edit'}">Edit</button>
+          <button data-tab="preview" aria-pressed="${tab === 'preview'}">Preview</button>
+        </div>
+        <form class="rb-form" id="rb-form" autocomplete="on" onsubmit="return false">${formHtml()}</form>
+        <div class="rb-preview">
+          <div class="rb-preview-top"><span>Preview, A4</span><span class="rb-pages" id="rb-pages"></span></div>
+          <div class="rb-stage" id="rb-stage"><div class="rb-scale" id="rb-scale"></div></div>
+        </div>
+      </div>`;
+    renderStatus();
+    wire();
+  }
+
+  function renderStatus() {
+    document.getElementById('rb-status').innerHTML = `
+      ${state.resumeId ? `<span class="rb-id">Resume ID <b>${formatCertId(state.resumeId)}</b></span>` : ''}
+      <span><span class="rb-dot${dirty ? ' dirty' : ''}"></span>${dirty ? 'Unsaved changes' : state.resumeId ? 'Saved' : 'Not saved yet'}</span>`;
+  }
+
+  const val = (v) => escapeHtml(v ?? '');
+  const inp = (k, label, ph = '', extra = '') => `<div class="field"><label for="f-${k}">${label}</label><input class="input" id="f-${k}" data-k="${k}" value="${val(get(k))}" placeholder="${val(ph)}" ${extra} /></div>`;
+  function get(path) { return path.split('.').reduce((o, p) => o?.[p], state); }
+  function set(path, v) {
+    const parts = path.split('.'); let o = state;
+    while (parts.length > 1) { const p = parts.shift(); o[p] = o[p] ?? {}; o = o[p]; }
+    o[parts[0]] = v;
+  }
+
+  function formHtml() {
+    const certs = available.filter(c => c.certId);
+    const noCert = available.filter(c => !c.certId);
+    return `
+      <details class="rb-card" open>
+        <summary>About you</summary>
+        <div class="rb-inner">
+          ${inp('name', 'Full name', 'As on your ID', 'maxlength="80" autocomplete="name"')}
+          <div class="field"><label for="f-headline">Job title you want</label>
+            <input class="input" id="f-headline" data-k="headline" list="headline-list" value="${val(state.headline)}" maxlength="80" />
+            <datalist id="headline-list">${HEADLINES.map(h => `<option value="${h}"></option>`).join('')}</datalist></div>
+          <div class="rb-two">
+            ${inp('city', 'City', 'Delhi', 'maxlength="40" autocomplete="address-level2"')}
+            ${inp('phone', 'Phone', '98XXXXXXXX', 'maxlength="20" inputmode="tel" autocomplete="tel"')}
+          </div>
+          ${inp('email', 'Email', '', 'maxlength="80" type="email" autocomplete="email"')}
+          <div class="field"><label for="f-summary">Short summary</label>
+            <textarea class="textarea" id="f-summary" data-k="summary" maxlength="500" rows="4" placeholder="2–3 lines: your experience, what you're good at, and the job you want.">${val(state.summary)}</textarea>
+            <div class="hint-count" id="summary-count">${(state.summary || '').length}/500</div></div>
+          ${me.photoURL ? `<label class="rb-check"><input type="checkbox" data-k="showPhoto" ${state.showPhoto ? 'checked' : ''} /><span>Add my Google profile photo</span></label>` : ''}
+        </div>
+      </details>
+
+      <details class="rb-card" open>
+        <summary>Delhi School of Retail certificates <small>${certs.length} verified</small></summary>
+        <div class="rb-inner">
+          ${certs.length ? certs.map(c => `<label class="rb-course"><input type="checkbox" data-course="${c.certId}" ${state.courseIds.includes(c.certId) ? 'checked' : ''} style="margin-top:3px;width:16px;height:16px;accent-color:var(--ink)" />
+              <span><b>${val(c.title)}</b><small>${val([c.category, `ID ${formatCertId(c.certId)}`].filter(Boolean).join(' · '))}</small></span></label>`).join('')
+            : `<p class="rb-empty">Finish a course to add your first verified certificate. <a href="courses.html">Find a course</a></p>`}
+          ${noCert.map(c => `<p class="rb-empty">${val(c.title)}: <a href="course.html?id=${encodeURIComponent(c.courseId)}">open the course to issue its certificate</a>, then come back.</p>`).join('')}
+          <label class="rb-check"><input type="checkbox" data-k="showStats" ${state.showStats ? 'checked' : ''} /><span>Show my level, XP and badges</span></label>
+        </div>
+      </details>
+
+      <details class="rb-card" ${state.experience.length ? 'open' : ''}>
+        <summary>Work experience <small>${state.experience.length || 'Optional'}</small></summary>
+        <div class="rb-inner">
+          ${state.experience.map((x, i) => `
+            <div class="rb-entry">
+              <div class="rb-entry-head"><span>Job ${i + 1}</span>${tools('experience', i)}</div>
+              <div class="rb-two">
+                ${listInp('experience', i, 'role', 'Role', 'Sales associate')}
+                ${listInp('experience', i, 'company', 'Store or company', 'Trends')}
+              </div>
+              ${listInp('experience', i, 'place', 'City or area', 'Lajpat Nagar, Delhi')}
+              <div class="rb-two">
+                ${listInp('experience', i, 'from', 'From', '', 'type="month"')}
+                ${x.current ? `<div class="field"><label>To</label><input class="input" value="Present" disabled /></div>` : listInp('experience', i, 'to', 'To', '', 'type="month"')}
+              </div>
+              <label class="rb-check"><input type="checkbox" data-list="experience" data-i="${i}" data-f="current" ${x.current ? 'checked' : ''} /><span>I work here now</span></label>
+              <div class="field"><label>What you did <span class="hint">(one point per line)</span></label>
+                <textarea class="textarea" rows="3" maxlength="600" data-list="experience" data-i="${i}" data-f="details" placeholder="Handled billing for 150+ customers a day&#10;Kept the menswear section stocked and tidy">${val(x.details)}</textarea></div>
+            </div>`).join('')}
+          ${state.experience.length < 8 ? `<button type="button" class="btn btn-light btn-sm" data-add="experience">+ Add a job</button>` : ''}
+          ${!state.experience.length ? `<p class="rb-empty">No experience yet? That's fine. Your certificates show what you can do.</p>` : ''}
+        </div>
+      </details>
+
+      <details class="rb-card" ${state.education.length ? 'open' : ''}>
+        <summary>Education <small>${state.education.length || 'Optional'}</small></summary>
+        <div class="rb-inner">
+          ${state.education.map((x, i) => `
+            <div class="rb-entry">
+              <div class="rb-entry-head"><span>Education ${i + 1}</span>${tools('education', i)}</div>
+              ${listInp('education', i, 'title', 'Qualification', '12th pass, B.Com, Diploma in retail')}
+              <div class="rb-two">
+                ${listInp('education', i, 'place', 'School, college or board', 'CBSE')}
+                ${listInp('education', i, 'year', 'Year', '2023', 'inputmode="numeric" maxlength="12"')}
+              </div>
+            </div>`).join('')}
+          ${state.education.length < 5 ? `<button type="button" class="btn btn-light btn-sm" data-add="education">+ Add education</button>` : ''}
+        </div>
+      </details>
+
+      <details class="rb-card" open>
+        <summary>Skills and languages</summary>
+        <div class="rb-inner">
+          <div class="field"><label for="skill-in">Skills</label>
+            <div class="rb-chipbox">${state.skills.map((s, i) => `<span class="rb-chip">${val(s)}<button type="button" data-rm-skill="${i}" aria-label="Remove ${val(s)}">✕</button></span>`).join('')}</div>
+            <input class="input" id="skill-in" placeholder="Type a skill and press Enter" maxlength="40" /></div>
+          <div class="rb-suggest">${SKILL_SUGGESTIONS.filter(s => !state.skills.includes(s)).slice(0, 8).map(s => `<button type="button" data-add-skill="${val(s)}">+ ${val(s)}</button>`).join('')}</div>
+          <div class="field"><label>Languages</label>
+            ${state.languages.map((l, i) => `<div class="rb-two" style="grid-template-columns: 1fr 1fr auto; align-items: center">
+                <input class="input" data-list="languages" data-i="${i}" data-f="name" value="${val(l.name)}" placeholder="Language" maxlength="30" aria-label="Language" />
+                <select class="select" data-list="languages" data-i="${i}" data-f="level" aria-label="Level">${LEVELS.map(v => `<option ${l.level === v ? 'selected' : ''}>${v}</option>`).join('')}</select>
+                <span class="rb-entry-tools"><button type="button" class="danger" data-rm="languages" data-i="${i}" aria-label="Remove language">✕</button></span>
+              </div>`).join('')}
+            ${state.languages.length < 6 ? `<button type="button" class="btn btn-light btn-sm" data-add="languages" style="align-self:flex-start">+ Add language</button>` : ''}
+          </div>
+        </div>
+      </details>
+
+      <details class="rb-card">
+        <summary>Job preferences</summary>
+        <div class="rb-inner">
+          ${inp('prefs.roles', 'Roles you want', 'Sales associate, Cashier', 'maxlength="120"')}
+          ${inp('prefs.locations', 'Where you can work', 'South Delhi, Noida', 'maxlength="120"')}
+          <div class="field"><label>Shifts</label><div class="rb-suggest">${SHIFTS.map(s => `<label class="rb-check" style="margin-right:10px"><input type="checkbox" data-shift="${s}" ${state.prefs.shifts.includes(s) ? 'checked' : ''} /><span>${s}</span></label>`).join('')}</div></div>
+          <div class="field"><label for="f-joining">Can join</label>
+            <select class="select" id="f-joining" data-k="prefs.joining">${['Immediately', 'Within 15 days', 'Within 30 days', 'Within 60 days'].map(v => `<option ${state.prefs.joining === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+          <label class="rb-check"><input type="checkbox" data-k="prefs.openToWork" ${state.prefs.openToWork ? 'checked' : ''} /><span>I'm open to new jobs<small>We'll use this when employers start hiring through Delhi School of Retail.</small></span></label>
+        </div>
+      </details>
+
+      <details class="rb-card">
+        <summary>Privacy</summary>
+        <div class="rb-inner">
+          <label class="rb-check"><input type="checkbox" data-k="showContact" ${state.showContact ? 'checked' : ''} /><span>Show my phone and email on my online resume
+            <small>Anyone with your Resume ID can open your online resume. Your PDF always includes your contact details, because you choose who to send it to.</small></span></label>
+        </div>
+      </details>`;
+  }
+
+  const listInp = (list, i, f, label, ph = '', extra = '') =>
+    `<div class="field"><label>${label}</label><input class="input" data-list="${list}" data-i="${i}" data-f="${f}" value="${val(state[list][i][f])}" placeholder="${val(ph)}" maxlength="80" ${extra} /></div>`;
+  const tools = (list, i) => `<span class="rb-entry-tools">
+      ${i > 0 ? `<button type="button" data-up="${list}" data-i="${i}" aria-label="Move up">↑</button>` : ''}
+      <button type="button" class="danger" data-rm="${list}" data-i="${i}" aria-label="Remove">✕</button></span>`;
+
+  /* ---------------------------------------------------------- events */
+
+  function changed({ form = false } = {}) {
+    if (!dirty) { dirty = true; renderStatus(); }
+    if (form) {
+      const open = [...document.querySelectorAll('.rb-card')].map(d => d.open);
+      document.getElementById('rb-form').innerHTML = formHtml();
+      document.querySelectorAll('.rb-card').forEach((d, i) => { if (open[i] !== undefined) d.open = open[i]; });
+    }
+    schedulePreview();
+  }
+
+  function wire() {
+    const form = document.getElementById('rb-form');
+    form.addEventListener('input', (ev) => {
+      const t = ev.target;
+      if (t.dataset.k) {
+        set(t.dataset.k, t.type === 'checkbox' ? t.checked : t.value);
+        if (t.dataset.k === 'summary') document.getElementById('summary-count').textContent = `${t.value.length}/500`;
+        changed();
+      } else if (t.dataset.list) {
+        state[t.dataset.list][Number(t.dataset.i)][t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value;
+        changed({ form: t.dataset.f === 'current' });
+      } else if (t.dataset.course) {
+        state.courseIds = t.checked ? [...state.courseIds, t.dataset.course] : state.courseIds.filter(id => id !== t.dataset.course);
+        changed();
+      } else if (t.dataset.shift) {
+        const s = new Set(state.prefs.shifts); t.checked ? s.add(t.dataset.shift) : s.delete(t.dataset.shift);
+        state.prefs.shifts = SHIFTS.filter(x => s.has(x));
+        changed();
+      }
+    });
+    form.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      const i = Number(b.dataset.i);
+      if (b.dataset.add) {
+        const blank = { experience: { role: '', company: '', place: '', from: '', to: '', current: false, details: '' }, education: { title: '', place: '', year: '' }, languages: { name: '', level: 'Conversational' } }[b.dataset.add];
+        state[b.dataset.add].push(blank);
+        changed({ form: true });
+        const cards = form.querySelectorAll('.rb-card');
+        cards.forEach(c => { if (c.contains(form.querySelector(`[data-add="${b.dataset.add}"]`))) c.open = true; });
+      } else if (b.dataset.rm) {
+        state[b.dataset.rm].splice(i, 1); changed({ form: true });
+      } else if (b.dataset.up) {
+        const a = state[b.dataset.up]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; changed({ form: true });
+      } else if (b.dataset.rmSkill !== undefined) {
+        state.skills.splice(Number(b.dataset.rmSkill), 1); changed({ form: true });
+      } else if (b.dataset.addSkill) {
+        addSkill(b.dataset.addSkill);
+      }
+    });
+    form.addEventListener('keydown', (ev) => {
+      if (ev.target.id === 'skill-in' && (ev.key === 'Enter' || ev.key === ',')) {
+        ev.preventDefault(); addSkill(ev.target.value);
+      }
+    });
+    // Selects fire 'change', not always 'input'
+    form.addEventListener('change', (ev) => {
+      const t = ev.target;
+      if (t.tagName !== 'SELECT') return;
+      if (t.dataset.k) set(t.dataset.k, t.value);
+      else if (t.dataset.list) state[t.dataset.list][Number(t.dataset.i)][t.dataset.f] = t.value;
+      changed();
+    });
+
+    root.querySelectorAll('[data-tpl]').forEach(b => b.addEventListener('click', () => {
+      state.template = b.dataset.tpl;
+      root.querySelectorAll('[data-tpl]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      changed();
+    }));
+    root.querySelectorAll('.rb-tabs [data-tab]').forEach(b => b.addEventListener('click', () => {
+      tab = b.dataset.tab;
+      root.querySelector('.rb').dataset.tab = tab;
+      root.querySelectorAll('.rb-tabs [data-tab]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      renderPreview();
+    }));
+    document.getElementById('rb-save').addEventListener('click', () => save());
+    document.getElementById('rb-pdf').addEventListener('click', downloadPdf);
+    document.getElementById('rb-share').addEventListener('click', share);
+    window.addEventListener('resize', fitPreview);
+    window.addEventListener('beforeunload', (ev) => { if (dirty) { ev.preventDefault(); ev.returnValue = ''; } });
+  }
+
+  function addSkill(v) {
+    const s = String(v || '').replace(/,/g, '').trim().slice(0, 40);
+    if (!s || state.skills.some(x => x.toLowerCase() === s.toLowerCase())) return;
+    if (state.skills.length >= 20) { toast('Up to 20 skills', 'error'); return; }
+    state.skills.push(s);
+    changed({ form: true });
+    document.getElementById('skill-in')?.focus();
+  }
+
+  /* ---------------------------------------------------------- preview */
+
+  let previewTimer = null;
+  let lastPages = 1;
+  function schedulePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 120); }
+
+  function qrFor(id) {
+    try { return id && window.qrcode ? qrSvg(verifyUrl(id)) : ''; } catch { return ''; }
+  }
+
+  function renderPreview() {
+    const box = document.getElementById('rb-scale');
+    if (!box) return;
+    const data = resumeData({ contact: true });
+    box.innerHTML = `<div class="rz-sheet">${renderResume(data, { qr: qrFor(data.resumeId) })}</div>`;
+    // Page breaks where the PDF will split
+    const sheet = box.querySelector('.rz-sheet');
+    const { pages, breaks } = paginate(sheet, PAGE_PX);
+    lastPages = pages;
+    breaks.forEach((y, i) => {
+      const line = document.createElement('div');
+      line.className = 'rz-pagebreak';
+      line.style.top = `${SHEET_PAD + y}px`;
+      line.innerHTML = `<span>Page ${i + 2}</span>`;
+      sheet.appendChild(line);
+    });
+    const label = document.getElementById('rb-pages');
+    label.textContent = pages > 2 ? `${pages} pages. Shorten it to 2 pages` : `${pages} page${pages === 1 ? '' : 's'}`;
+    label.classList.toggle('warn', pages > 2);
+    fitPreview();
+  }
+
+  function fitPreview() {
+    const stage = document.getElementById('rb-stage');
+    const box = document.getElementById('rb-scale');
+    const sheet = box?.querySelector('.rz-sheet');
+    if (!stage || !sheet || !stage.clientWidth) return;
+    const avail = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) * 2;
+    const scale = Math.min(1, avail / 794);
+    box.style.transform = `scale(${scale})`;
+    box.style.width = '794px';
+    box.style.height = `${sheet.offsetHeight * scale}px`;
+    box.parentElement.style.height = `${sheet.offsetHeight * scale + parseFloat(getComputedStyle(stage).paddingTop) * 2}px`;
+  }
+
+  /* ---------------------------------------------------------- save / share */
+
+  async function newResumeId() {
+    for (let i = 0; i < 4; i++) {
+      const id = 'R' + generateCertId().slice(1);
+      const exists = await getDoc(doc(db, 'resumes', id)).then(s => s.exists()).catch(() => false);
+      if (!exists) return id;
+    }
+    throw new Error('Could not create a Resume ID. Please try again.');
+  }
+
+  async function save({ quiet = false } = {}) {
+    if (!state.name.trim()) { toast('Add your full name first', 'error'); return false; }
+    const btn = document.getElementById('rb-save');
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      const isNew = !state.resumeId;
+      if (isNew) state.resumeId = await newResumeId();
+      const pub = resumeData({ contact: false });
+      pub.updatedAt = Date.now();
+      if (isNew) pub.createdAt = Date.now();
+      await setDoc(doc(db, 'resumes', state.resumeId), pub, { merge: !isNew });
+      await setDoc(doc(db, 'users', me.uid), { resumeId: state.resumeId, resumeContact: { phone: clip(state.phone, 20), email: clip(state.email, 80) } }, { merge: true });
+      userDoc.resumeId = state.resumeId;
+      dirty = false;
+      renderStatus();
+      renderPreview();
+      if (!quiet) toast(isNew ? `Saved. Your Resume ID is ${formatCertId(state.resumeId)}` : 'Resume saved', 'success');
+      return true;
+    } catch (err) {
+      console.error('[resume save]', err.code, err.message);
+      if (!state.resumeId || err.code === 'permission-denied') toast(err.code === 'permission-denied' ? 'Resumes are not switched on yet. Please try again later.' : err.message, 'error');
+      else toast(err.message, 'error');
+      return false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Save';
+    }
+  }
+
+  async function downloadPdf() {
+    if (lastPages > 2 && !confirm(`Your resume is ${lastPages} pages. Employers prefer 1 or 2. Download anyway?`)) return;
+    if ((dirty || !state.resumeId) && !(await save({ quiet: true }))) return;
+    try { await loadQrLibrary(); } catch {}
+    const data = resumeData({ contact: true });
+    document.getElementById('print-root').innerHTML = renderResume(data, { qr: qrFor(data.resumeId) });
+    const title = document.title;
+    document.title = `${data.name} - Resume`;
+    toast('Choose "Save as PDF" in the print window', 'info');
+    try { await document.fonts.ready; } catch {}
+    setTimeout(() => {
+      window.print();
+      document.title = title;
+    }, 300);
+  }
+
+  async function share() {
+    if ((dirty || !state.resumeId) && !(await save({ quiet: true }))) return;
+    const url = verifyUrl(state.resumeId);
+    const text = `My resume from Delhi School of Retail, with verified certificates: ${url}`;
+    if (navigator.share) {
+      try { await navigator.share({ title: `${state.name} - Resume`, text, url }); return; } catch { /* cancelled */ }
+    }
+    try { await navigator.clipboard.writeText(url); toast('Link copied', 'success'); }
+    catch { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
+  }
+</script>
+</body>
+</html>

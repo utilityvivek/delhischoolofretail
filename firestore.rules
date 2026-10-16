@@ -117,6 +117,39 @@ service cloud.firestore {
     }
 
     // =========================================================
+    // RESUMES (public by ID, like certificates)
+    // =========================================================
+    // Doc id = the Resume ID: 'R' + 8 characters from the certificate
+    // alphabet. Anyone with the ID can read it (employers verify with it);
+    // nobody can list them. Only the owner writes. Phone and email are
+    // stored only when the learner chose to show them.
+    function validResume(rid) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['resumeId', 'userId', 'template', 'name', 'headline', 'city', 'phone', 'email',
+          'showContact', 'showPhoto', 'photoURL', 'summary', 'experience', 'education', 'skills', 'languages',
+          'prefs', 'courses', 'excluded', 'showStats', 'stats', 'updatedAt', 'createdAt'])
+        && d.userId == request.auth.uid
+        && d.resumeId == rid
+        && d.template in ['classic', 'modern', 'minimal']
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.summary is string && d.summary.size() <= 500
+        && d.experience is list && d.experience.size() <= 8
+        && d.education is list && d.education.size() <= 5
+        && d.skills is list && d.skills.size() <= 20
+        && d.languages is list && d.languages.size() <= 6
+        && d.courses is list && d.courses.size() <= 60
+        && (d.showContact == true || (d.phone == '' && d.email == ''));
+    }
+
+    match /resumes/{rid} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isSignedIn() && rid.matches('^R[A-Z2-9]{8}$') && validResume(rid);
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid && validResume(rid);
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // =========================================================
     // CERTIFICATES (public verification)
     // =========================================================
     // A small mirror doc per completed course, written by the learner

@@ -125,6 +125,13 @@ Data: `users/{uid}.game` holds XP, badges, stats and freezes; `leaderboard/{uid}
 
 XP is counted in the browser, so the rules only sanity-check rows (shape, sizes, at most +1000 XP per write). Before attaching prizes, move XP awards to a server function with a Firebase service account.
 
+## Resumes (verifiable by employers)
+
+- `resume.html`: learners build a resume. Their Delhi School of Retail certificates are added automatically; they add summary, work experience, education, skills, languages and job preferences. Three A4 templates (Classic, Modern, Minimal) in `assets/resume.css`, rendered by `js/resume.js`. **Download PDF** uses the browser's print dialog ("Save as PDF"), so text stays sharp and selectable; the preview shows where pages break and warns past 2 pages.
+- Each saved resume gets a **Resume ID** (`R` + 8 characters, e.g. `RVP-7EM-5YJ`), printed with a QR code on the PDF.
+- `resume-view.html?id=…` is the employer view: it checks every listed certificate live against `certificates/{id}` (same owner) and marks it Verified; work history, education and contact details are labelled as written by the learner. `verify.html` accepts Resume IDs too.
+- Data: `resumes/{resumeId}` (public by ID, never listable) and `users/{uid}.resumeId` + `resumeContact`. Phone and email are stored on the public doc only if the learner turns on "Show my phone and email"; the rules enforce this. **Publish the updated `firestore.rules`.**
+
 ## First-time Firebase setup
 
 1. https://console.firebase.google.com → project `retail-learning-marketplace`.

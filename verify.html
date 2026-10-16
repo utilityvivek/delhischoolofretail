@@ -7,7 +7,7 @@
 <meta name="description" content="Verify a Delhi School of Retail certificate by its 9-character ID." />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -183,8 +183,8 @@
 
   <main class="verify-wrap">
     <span class="eyebrow">Certificate verification</span>
-    <h1>Verify a certificate</h1>
-    <p class="lede">Paste a 9-character Delhi School of Retail certificate ID below to confirm it's authentic. IDs look like <code style="background: var(--sunken); padding: 2px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.9em;">XXX-XXX-XXX</code>.</p>
+    <h1>Verify a certificate or resume</h1>
+    <p class="lede">Paste a 9-character Delhi School of Retail certificate or Resume ID below to confirm it's authentic. IDs look like <code style="background: var(--sunken); padding: 2px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.9em;">XXX-XXX-XXX</code>.</p>
 
     <div class="verify-card">
       <form id="verify-form" autocomplete="off">
@@ -218,7 +218,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-a';
+  import { applyAuthToNav } from './js/util.js?v=20261016-b';
   applyAuthToNav(null, { currentPage: 'verify' });
 </script>
 <script type="module">
@@ -227,7 +227,7 @@
     onAuthStateChanged, signOut,
     doc, getDoc
   } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261016-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261016-b';
 
   setupNav();
 
@@ -262,7 +262,7 @@
     e.preventDefault();
     const id = normalizeCertId(input.value);
     if (id.length !== 9) {
-      toast('Certificate ID must be 9 characters', 'error');
+      toast('IDs are 9 characters', 'error');
       return;
     }
     await verify(id);
@@ -285,6 +285,9 @@
     try {
       const snap = await getDoc(doc(db, 'certificates', id));
       if (!snap.exists()) {
+        // Not a certificate: it may be a Resume ID
+        const resume = await getDoc(doc(db, 'resumes', id)).catch(() => null);
+        if (resume?.exists()) { location.href = `resume-view.html?id=${id}`; return; }
         resultArea.innerHTML = renderInvalid(id);
         return;
       }
@@ -358,8 +361,8 @@
             </svg>
           </div>
           <div>
-            <h3>Certificate not found</h3>
-            <p>No certificate matches the ID <strong>${escapeHtml(formatCertId(id))}</strong>.</p>
+            <h3>Nothing found</h3>
+            <p>No certificate or resume matches the ID <strong>${escapeHtml(formatCertId(id))}</strong>.</p>
           </div>
         </div>
         <p style="font-size: 14px; color: var(--muted); line-height: 1.5;">

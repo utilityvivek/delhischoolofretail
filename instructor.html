@@ -6,7 +6,7 @@
 <title>Instructor — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -407,7 +407,7 @@
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261016-a';
+  import { setupNav } from './js/util.js?v=20261016-b';
   setupNav();
 </script>
 <script type="module">
@@ -417,7 +417,7 @@ import {
   doc, getDoc, setDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261016-a';
+import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261016-b';
 import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261015-f';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;

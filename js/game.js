@@ -5,7 +5,7 @@
 // signed-in learners can read. XP is only awarded the first time a lesson or
 // course is finished, so repeating content earns nothing.
 import { db, auth, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs } from './firebase.js?v=20261016-a';
-import { todayKey, weekKey, freezesAvailable, daysBetweenKeys, MAX_FREEZES, escapeHtml } from './util.js?v=20261016-a';
+import { todayKey, weekKey, freezesAvailable, daysBetweenKeys, MAX_FREEZES, escapeHtml } from './util.js?v=20261016-b';
 
 export const XP = { lesson: 10, quizCorrect: 5, quizPerfect: 10, course: 100, streakDay: 5 };
 

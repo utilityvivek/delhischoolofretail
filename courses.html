@@ -7,7 +7,7 @@
 <meta name="description" content="Browse free retail learning courses. Customer service, operations, billing, merchandising, management." />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -152,12 +152,12 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-a';
+  import { applyAuthToNav } from './js/util.js?v=20261016-b';
   applyAuthToNav(null, { currentPage: 'courses' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, where, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom, courseMinutes, ROLES } from './js/util.js?v=20261016-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom, courseMinutes, ROLES } from './js/util.js?v=20261016-b';
 
   setupNav();
 

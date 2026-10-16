@@ -1,0 +1,106 @@
+/* =========================================================
+   Resume templates: Classic, Modern, Minimal.
+   One A4 sheet (794 px = 210 mm at 96 dpi). The browser's print
+   engine paginates it into a 1–2 page PDF (@page margins below).
+   ========================================================= */
+.rz {
+  --ink: #15171C; --ink2: #464852; --muted: #6A6C75; --line: #E4E4DE; --soft: #F3F3EE; --lime: #C5F82A;
+  width: 794px;
+  box-sizing: border-box;
+  padding: 0 56px;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.rz *, .rz *::before, .rz *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---- shared pieces */
+.rz-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.rz h1 { font-size: 32px; line-height: 1.05; font-weight: 750; letter-spacing: -.035em; }
+.rz-headline { font-size: 15px; font-weight: 600; color: var(--ink2); margin-top: 6px; }
+.rz-contact { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; color: var(--ink2); font-size: 12.5px; }
+.rz-photo { width: 84px; height: 84px; border-radius: 16px; object-fit: cover; flex-shrink: 0; }
+.rz-sec { margin-top: 16px; }
+.rz-a { break-inside: avoid; }
+.rz-sec h2 { font-size: 13px; font-weight: 750; letter-spacing: -.005em; margin-bottom: 8px; }
+.rz-item { margin-top: 10px; }
+.rz-keep > h2 + .rz-item, .rz-body > .rz-a:first-child, .rz-body > .rz-a:first-child > .rz-item { margin-top: 0; }
+.rz-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rz-row b { font-size: 13.5px; font-weight: 650; }
+.rz-date { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.rz-meta { color: var(--muted); font-size: 12px; margin-top: 1px; }
+.rz-stats { margin-top: 10px; }
+.rz-muted { color: var(--muted); }
+.rz-p { color: var(--ink2); }
+.rz-ul { margin: 5px 0 0 16px; color: var(--ink2); }
+.rz-ul li + li { margin-top: 2px; }
+.rz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rz-chips span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 500; }
+.rz-dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; }
+.rz-dl dt { color: var(--muted); }
+.rz-dl dd { color: var(--ink2); }
+.rz-ver { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; background: var(--lime); color: var(--ink); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+.rz-ver.is-bad { background: #FBE3DF; color: #9A2B1B; }
+.rz-tick { width: 11px; height: 11px; }
+.rz-verify { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.rz-qrbox { width: 54px; height: 54px; flex-shrink: 0; }
+.rz-qr { width: 100%; height: 100%; display: block; }
+.rz-vk { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 12.5px; }
+.rz-logo { width: 18px; height: 18px; background: url('/assets/logo.svg') center / cover; display: inline-block; }
+.rz-vt { margin-top: 3px; font-size: 12.5px; }
+.rz-vt b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .03em; }
+.rz-vs { color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+
+/* ---- 1. Classic: one column, lime rule under the header */
+.rz-classic { padding-top: 0; }
+.rz-classic .rz-rule { height: 4px; width: 56px; background: var(--lime); border-radius: 2px; margin: 16px 0 0; }
+.rz-classic .rz-sec { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); }
+.rz-classic .rz-sec:first-of-type { border-top: 0; padding-top: 4px; }
+
+/* ---- 2. Modern: dark header band, main + side columns */
+.rz-modern { padding: 0; }
+.rz-modern .rz-band { background: var(--ink); color: #fff; padding: 34px 56px 28px; }
+.rz-modern .rz-band .rz-headline { color: var(--lime); }
+.rz-modern .rz-band .rz-contact { color: rgba(255,255,255,.75); }
+.rz-modern .rz-cols { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; padding: 6px 56px 0; }
+.rz-modern .rz-side { border-left: 1px solid var(--line); padding-left: 24px; }
+.rz-modern .rz-sec h2 { display: flex; align-items: center; gap: 8px; }
+.rz-modern .rz-sec h2::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--lime); box-shadow: inset 0 0 0 1px rgba(21,23,28,.15); }
+.rz-modern .rz-side .rz-chips span { background: var(--soft); border-color: var(--soft); }
+.rz-modern .rz-lang { display: flex; justify-content: space-between; gap: 8px; }
+.rz-modern .rz-lang + .rz-lang { margin-top: 3px; }
+.rz-modern .rz-lang span { color: var(--muted); font-size: 12px; }
+.rz-modern .rz-side .rz-dl { grid-template-columns: 1fr; gap: 0; }
+.rz-modern .rz-side .rz-dl dd { margin-bottom: 6px; }
+.rz-modern .rz-side .rz-verify { flex-direction: column; align-items: flex-start; }
+.rz-modern .rz-side .rz-qrbox { width: 72px; height: 72px; }
+
+/* ---- 3. Minimal: labels in a left column, hairlines between rows */
+.rz-minimal h1 { font-weight: 650; font-size: 34px; }
+.rz-minimal .rz-head { padding-bottom: 22px; border-bottom: 1px solid var(--ink); }
+.rz-minimal .rz-mrow { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.rz-minimal .rz-mrow h2 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 1px 0 0; }
+.rz-minimal .rz-mfoot { border-bottom: 0; }
+.rz-minimal .rz-verify { margin-top: 4px; border: 0; padding: 0; }
+.rz-minimal .rz-ver { background: none; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 2px; }
+
+/* ---- screen preview: show the vertical page margins print adds */
+.rz-sheet { background: #fff; padding: 53px 0; box-shadow: 0 1px 2px rgba(21,23,28,.06), 0 24px 60px -30px rgba(21,23,28,.35); position: relative; width: 794px; }
+.rz-pagebreak { position: absolute; left: 0; right: 0; border-top: 2px dashed #C9C9C2; pointer-events: none; }
+.rz-pagebreak span { position: absolute; right: 10px; top: -11px; background: #fff; color: #8a8c93; font: 600 11px/1 'Bricolage Grotesque', sans-serif; padding: 4px 6px; border-radius: 6px; }
+
+/* ---- print: only the resume, A4 */
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  html, body { background: #fff !important; }
+  /* The print page is narrower than the phone breakpoint: drop the tab-bar padding and full-height body */
+  body, body.has-tabbar { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+  body > *:not(#print-root) { display: none !important; }
+  #print-root { display: block !important; }
+  #print-root .rz { margin: 0 auto; }
+}
+#print-root { display: none; }

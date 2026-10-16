@@ -186,6 +186,7 @@ export function applyAuthToNav(user, options = {}) {
              </div>
              <a href="${dashHref}" role="menuitem">${isInstructor ? 'My courses' : 'My dashboard'}</a>
              ${isInstructor ? '' : `<a href="dashboard.html?tab=completed" role="menuitem">My certificates</a>
+             <a href="resume.html" role="menuitem">My resume</a>
              <a href="dashboard.html#profile" role="menuitem">Profile &amp; settings</a>`}
              <a href="contact.html" role="menuitem">Help and contact</a>
              <button id="nav-signout-btn" class="profile-signout" role="menuitem">Sign out</button>
@@ -220,6 +221,7 @@ export function applyAuthToNav(user, options = {}) {
       ${user
         ? `<a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a>
            ${isInstructor ? '' : `<a href="dashboard.html?tab=completed">My certificates</a>
+           <a href="resume.html"${cur('resume')}>My resume</a>
            <a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a>`}`
         : '<a href="index.html#how">How it works</a>'}
     </div>`;
