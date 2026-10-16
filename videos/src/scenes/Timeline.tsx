@@ -16,7 +16,7 @@ export const Timeline: React.FC<{ scene: Extract<Scene, { type: 'timeline' }> }>
   const L = useLayout();
   const R = L.isReel;
   const n = scene.items.length;
-  const starts = scene.items.map((it, i) => at(it.at, timelineDelay(i)));
+  const starts = scene.items.map((it, i) => at(it.at, timelineDelay(i)) + Math.round((it.delay ?? 0) * fps));
   const active = starts.reduce((acc, s, i) => (frame >= s ? i : acc), -1);
   // progress along the track, 0..n-1, easing from stop to stop
   const prog = starts.reduce((acc, s, i) => acc + (i === 0 ? 0 : interpolate(frame - s, [0, 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) })), 0);

@@ -1,0 +1,200 @@
+{
+  "title": "Suggesting the Right Product",
+  "subtitle": "Zaroorat samajhkar options ko do-teen tak laana, ek saaf sujhaav dena, aur customer ko khud nirnay lene mein madad karna.",
+  "learn": [
+    "Zaroorat ke sawal jo shortlist banaate hain",
+    "Do-teen options aur ek kaaran sahit sujhaav",
+    "Sujhaav dete waqt aam galtiyon se bachna"
+  ],
+  "readTime": "6 minute",
+  "cover": "lime",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Parichay",
+          "title": "Baarah models, ek customer"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Sharma ji ko mixer grinder chahiye. Shelf par baarah models hain. Agar associate sab ek-ek karke dikhaaye, toh Sharma ji thak jaayenge aur shayad kahenge: \"Main soch kar aata hoon.\""
+        },
+        {
+          "t": "p",
+          "text": "Research ke anusaar, bahut zyada options hone par customer aksar nirnay taal deta hai. Wahi, sirf ek option dikhane se tulna ka mauka nahi milta. Isliye floor par ek achha tareeka hai: zaroorat samjhiye, options ko do-teen tak laaiye, aur ek saaf sujhaav dijiye."
+        },
+        {
+          "t": "numbered",
+          "title": "Sahi sujhaav ke teen kadam",
+          "items": [
+            {
+              "t": "Zaroorat samjhiye",
+              "d": "Istemaal, istemaal karne wale, maatra aur budget ke baare mein khule sawal poochhiye.",
+              "ex": "Sir, ise zyada tar kis kaam ke liye istemaal karenge?"
+            },
+            {
+              "t": "Do-teen options chuniye",
+              "d": "Har jawab ke saath jo zaroorat se mel na khaaye, use hataaiye. Do-teen relevant options rakhiye.",
+              "ex": "Aapki zaroorat ke hisaab se yeh teen sahi rahenge."
+            },
+            {
+              "t": "Ek saaf sujhaav dijiye",
+              "d": "Sabse sahi option ki sifaarish kijiye, aur customer ki apni baat dohraakar kaaran bataaiye.",
+              "ex": "Aapne roz batter ki baat ki thi, isliye yeh wala sabse sahi rahega."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Customer ko khud dekhne dijiye",
+          "text": "Product haath mein dijiye, demo ya trial (jahan store ki policy ho) karne dijiye, aur poochhiye: kya yeh aapki zaroorat poori karta hai?"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Shortlist",
+          "title": "Sawal jo options kam karte hain"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Sawal",
+            "Isse kya pata chalta hai",
+            "Shortlist par asar"
+          ],
+          "rows": [
+            [
+              "Kis kaam ke liye istemaal karenge?",
+              "Mukhya zaroorat",
+              "Zaroori features (jaise motor ki taakat)"
+            ],
+            [
+              "Kaun istemaal karega, kitne log?",
+              "Size aur maatra",
+              "Jar, size ya capacity"
+            ],
+            [
+              "Kitni baar istemaal hoga?",
+              "Mazbooti ki zaroorat",
+              "Build aur warranty"
+            ],
+            [
+              "Budget kya socha hai?",
+              "Keemat ki seema",
+              "Price range"
+            ],
+            [
+              "Pehle kaun sa istemaal kiya tha?",
+              "Pasand aur shikayat",
+              "Kya dobara nahi chahiye"
+            ]
+          ],
+          "hl": [
+            0
+          ]
+        },
+        {
+          "t": "chips",
+          "title": "Sujhaav dene ke vaakya",
+          "items": [
+            "\"Aapne bataaya ki…, isliye…\"",
+            "\"Aapki zaroorat ke hisaab se yeh teen sahi rahenge\"",
+            "\"Main yeh wala suggest karunga/karungi, kyunki…\"",
+            "\"Ek baar haath mein lekar dekhiye\"",
+            "\"Kya yeh aapki zaroorat poori karta hai?\""
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Inse bachiye",
+          "rightTitle": "Iske bajaay",
+          "left": [
+            "Sirf mehnga hone ki wajah se mehnga product",
+            "Apni pasand thopna",
+            "Ek saath bahut saare options",
+            "Doosre brands ki burai"
+          ],
+          "right": [
+            "Zaroorat ke hisaab se sahi range",
+            "Customer ki zaroorat ke kaaran",
+            "Do-teen chune hue options",
+            "Apne product ke sach fayde"
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Budget ka samman",
+          "text": "Agar budget se thoda upar ka option sach mein behtar hai, toh kaaran ke saath bataaiye, aur nirnay customer par chhodiye. Budget ke andar ka achha option hamesha saath mein rakhiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Aap sujhaav dijiye"
+        },
+        {
+          "t": "scenario",
+          "title": "1. Teen customer, teen shortlist",
+          "items": [
+            {
+              "who": "Customer 1",
+              "text": "\"Mujhe office ke liye formal shoes chahiye, din bhar pehenne hain.\"",
+              "asks": [
+                "Aapke 2 sawal:",
+                "Shortlist (2-3):",
+                "Sujhaav aur kaaran:"
+              ]
+            },
+            {
+              "who": "Customer 2",
+              "text": "\"Beti ke liye pehla phone lena hai, online classes ke liye.\"",
+              "asks": [
+                "Aapke 2 sawal:",
+                "Shortlist (2-3):",
+                "Sujhaav aur kaaran:"
+              ]
+            },
+            {
+              "who": "Customer 3",
+              "text": "\"Ghar ke liye pressure cooker chahiye, hum chaar log hain.\"",
+              "asks": [
+                "Aapke 2 sawal:",
+                "Shortlist (2-3):",
+                "Sujhaav aur kaaran:"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Self-check",
+          "cols": 2,
+          "items": [
+            "Main sujhaav se pehle zaroorat ke sawal poochhta/poochhti hoon",
+            "Main do-teen options tak shortlist karta/karti hoon",
+            "Main sujhaav ka kaaran customer ki baat se jodta/jodti hoon",
+            "Main nirnay customer par chhodta/chhodti hoon"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Sahi product woh hai jo zaroorat poori kare.",
+          "hl": "zaroorat poori kare.",
+          "sub": "Na ki sabse mehnga."
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Suggesting the Right Product"
+}

@@ -169,10 +169,11 @@
           "n": 2,
           "title": "Suggesting the Right Product",
           "slug": "sahi-product-suggest-karna",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Sahi product suggest karna"
+          "titleHi": "Sahi product suggest karna",
+          "lessonSlug": "sahi-product"
         },
         {
           "n": 3,

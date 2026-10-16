@@ -15,6 +15,8 @@ import { waterfallDelay } from './scenes/Waterfall';
 import { timelineDelay } from './scenes/Timeline';
 import { QUIZ_COUNT } from './scenes/Quiz';
 import { tileDelay } from './scenes/Tiles';
+import { optionDelay } from './scenes/Options';
+import { STAMP_DELAY, stampDelay } from './scenes/Stamps';
 
 export type Cue = { src: string; frame: number; volume: number };
 
@@ -101,7 +103,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.badge) add('pop-high', at(s.badge.at, startF, 0) + 3, 0.45);
         break;
       case 'timeline':
-        s.items.forEach((it, j) => add('pop', at(it.at, startF, timelineDelay(j)) + 3, 0.42));
+        s.items.forEach((it, j) => add('pop', at(it.at, startF, timelineDelay(j)) + Math.round((it.delay ?? 0) * fps) + 3, 0.42));
         break;
       case 'split':
         add('whoosh-soft', at(s.right.at, startF, 30), 0.32);
@@ -122,6 +124,27 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       case 'tiles':
         s.items.forEach((it, j) => add('pop', at(it.at, startF, tileDelay(j)) + Math.round((it.delay ?? 0) * fps) + 3, 0.42));
+        break;
+      case 'filter':
+        add('pop', startF + 6, 0.36);
+        if (s.wobble) add('whoosh-soft', at(s.wobble, startF, 0), 0.3);
+        s.filters?.forEach((f, j) => {
+          const t = at(f.at, startF, 40 + j * 40) + Math.round((f.delay ?? 0) * fps);
+          add('pop-high', t + 2, 0.4);
+          add('click', t + 6, 0.32);
+        });
+        if (s.pick) add('chime', at(s.pick.at, startF, 0) + Math.round((s.pick.delay ?? 0) * fps) + 3, 0.34);
+        break;
+      case 'options':
+        s.items.forEach((it, j) => add('pop', at(it.at, startF, optionDelay(j)) + 3, 0.38));
+        add('chime', at(s.pick.at, startF, 60) + 3, 0.34);
+        break;
+      case 'stamps':
+        s.items.forEach((it, j) => {
+          const t = at(it.at, startF, stampDelay(j)) + Math.round((it.delay ?? 0) * fps);
+          add('click', t + 2, 0.34);
+          add('pop', t + Math.round(STAMP_DELAY * fps) + 1, 0.5);
+        });
         break;
       case 'checklist':
         s.items.forEach((it, j) => {

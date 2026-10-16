@@ -16,7 +16,7 @@ export const Fab: React.FC<{ scene: Extract<Scene, { type: 'fab' }> }> = ({ scen
   const cols = scene.heads.length;
   const cue = (c: { at?: string; delay?: number }, fallback: number) => at(c.at, fallback) + Math.round((c.delay ?? 0) * fps);
   const askF = scene.ask ? cue(scene.ask, 0) : Infinity;
-  const ask = spring({ frame: frame - askF, fps, config: SPRING.pop });
+  const ask = spring({ frame: Number.isFinite(askF) ? frame - askF : -1, fps, config: SPRING.pop });
   const fs = R ? 30 : 36;
   const arrowW = R ? 26 : 50;
 

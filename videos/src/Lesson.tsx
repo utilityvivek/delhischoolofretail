@@ -32,6 +32,9 @@ import { Fab } from './scenes/Fab';
 import { Quiz } from './scenes/Quiz';
 import { Match } from './scenes/Match';
 import { Tiles } from './scenes/Tiles';
+import { Filter } from './scenes/Filter';
+import { Options } from './scenes/Options';
+import { Stamps } from './scenes/Stamps';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -64,6 +67,9 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'quiz': return <Quiz scene={scene} />;
     case 'match': return <Match scene={scene} />;
     case 'tiles': return <Tiles scene={scene} />;
+    case 'filter': return <Filter scene={scene} />;
+    case 'options': return <Options scene={scene} />;
+    case 'stamps': return <Stamps scene={scene} />;
   }
 };
 

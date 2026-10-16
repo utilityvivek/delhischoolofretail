@@ -299,6 +299,10 @@ const BLOCK = {
   checks: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="checks ${b.cols === 2 ? 'c2' : ''}">${b.items.map((c) => `<div class="ck"><span class="box"></span>${esc(c)}</div>`).join('')}</div>`,
   rule: (b) => `<div class="rule"><b>${mark(b.text, b.hl)}</b><span>${esc(b.sub ?? '')}</span></div>`,
   gap: (b) => `<div style="height:${b.h ?? 10}px"></div>`,
+  // big numbered steps with an example line each
+  numbered: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="numd">${b.items.map((it, i) => `<div class="nd"><b class="ndn">${i + 1}</b><div><b>${esc(it.t)}</b><p>${esc(it.d)}</p>${it.ex ? `<q>${esc(it.ex)}</q>` : ''}</div></div>`).join('')}</div>`,
+  // scenario cards with ruled lines to answer on
+  scenario: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="scn">${b.items.map((it) => `<div class="sc"><p><b>${esc(it.who)}:</b> ${esc(it.text)}</p>${(it.asks ?? []).map((a) => `<div class="sl"><span>${esc(a)}</span><i></i></div>`).join('')}</div>`).join('')}</div>`,
   // Feature → Advantage → Benefit grid with arrows; last column lime
   fab: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="fabg"><div class="fh">${b.heads.map((h, i) => `<span class="${i === b.heads.length - 1 ? 'last' : ''}">${esc(h)}</span>`).join('<i></i>')}</div>${b.rows.map((r) => `<div class="fr">${r.map((c, i) => `<div class="fc2 ${i === r.length - 1 ? 'last' : ''}">${esc(c)}</div>`).join('<i>→</i>')}</div>`).join('')}</div>`,
   chips: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="chips">${b.items.map((c) => `<span>${esc(c)}</span>`).join('')}</div>`,
@@ -517,6 +521,18 @@ const BLOCKS_CSS = `
 .cv-paper .learn-h { color: #C5F82A; }
 .cv-paper .learn-i span { background: #C5F82A; color: #15171C; }
 .cv-paper .cover-foot { color: #464852; }
+.numd { display: grid; gap: 8px; }
+.nd { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1.5px solid #ECECE6; border-radius: 14px; padding: 10px 14px; }
+.ndn { font-size: 34px; line-height: 0.9; font-weight: 800; color: #15171C; background: #C5F82A; border-radius: 10px; min-width: 44px; text-align: center; padding: 4px 0 6px; }
+.nd b { font-size: 15px; }
+.nd p { font-size: 12.5px; line-height: 1.45; color: #33353D; margin-top: 2px; }
+.nd q { display: block; font-size: 12.5px; font-weight: 650; margin-top: 4px; quotes: '"' '"'; }
+.scn { display: grid; gap: 8px; }
+.sc { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; padding: 9px 12px; }
+.sc p { font-size: 12.5px; line-height: 1.4; margin-bottom: 4px; }
+.sl { display: flex; align-items: flex-end; gap: 8px; margin-top: 11px; }
+.sl span { font-size: 11px; font-weight: 700; color: #6A6C75; white-space: nowrap; }
+.sl i { flex: 1; border-bottom: 1.5px dashed #9A9CA3; height: 18px; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

@@ -22,7 +22,7 @@ export const Pace: React.FC<{ scene: Extract<Scene, { type: 'pace' }> }> = ({ sc
   const bench = scene.bars[0].value;
   const mark = interpolate(frame - starts[0], [24, 34], [0, 1], clamp);
   const noteAt = scene.note ? at(scene.note.at, starts[starts.length - 1] + 40) : Infinity;
-  const np = spring({ frame: frame - noteAt, fps, config: SPRING.pop });
+  const np = spring({ frame: Number.isFinite(noteAt) ? frame - noteAt : -1, fps, config: SPRING.pop });
   const title = spring({ frame, fps, config: SPRING.snappy });
   const trackH = R ? 72 : 62;
 

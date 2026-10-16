@@ -31,7 +31,7 @@ export const Waterfall: React.FC<{ scene: Extract<Scene, { type: 'waterfall' }> 
   const starts = scene.bars.map((b, i) => at(b.at, waterfallDelay(i)));
   const title = spring({ frame, fps, config: SPRING.snappy });
   const badgeF = scene.badge ? at(scene.badge.at, starts[n - 1] + 20) : Infinity;
-  const badge = spring({ frame: frame - badgeF, fps, config: SPRING.pop });
+  const badge = spring({ frame: Number.isFinite(badgeF) ? frame - badgeF : -1, fps, config: SPRING.pop });
 
   return (
     <div style={{ width: W, fontFamily: FONT, display: 'flex', flexDirection: 'column', gap: R ? 40 : 30 }}>

@@ -16,7 +16,7 @@ export const Split: React.FC<{ scene: Extract<Scene, { type: 'split' }> }> = ({ 
   const R = L.isReel;
   const rightF = at(scene.right.at, 30);
   const verdictF = scene.verdict ? at(scene.verdict.at, 0) : Infinity;
-  const vp = spring({ frame: frame - verdictF, fps, config: SPRING.pop });
+  const vp = spring({ frame: Number.isFinite(verdictF) ? frame - verdictF : -1, fps, config: SPRING.pop });
   const W = R ? 940 : 790;
   const H = R ? 400 : 540;
 

@@ -77,7 +77,7 @@ export type Scene = SceneBase &
         bars: { label: string; value: number; display: string; kind: 'base' | 'step' | 'total'; at?: string }[];
         badge?: { text: string; at?: string };
       }
-    | { type: 'timeline'; title?: string; items: { time: string; title: string; text?: string; icon?: IconName; at?: string }[] }
+    | { type: 'timeline'; title?: string; items: { time: string; title: string; text?: string; icon?: IconName; at?: string; delay?: number }[] }
     | {
         type: 'split';
         left: { label: string; visual: Visual; tone?: 'bad' | 'good' };
@@ -99,6 +99,22 @@ export type Scene = SceneBase &
         order?: number[]; // right-column slot for each pair
       }
     | { type: 'tiles'; title?: string; items: { icon: IconName; title: string; text?: string; at?: string; delay?: number }[] }
+    | {
+        type: 'filter';
+        title?: string;
+        countLabel?: string;
+        cards: { label: string; sub?: string; price?: string; out?: number }[]; // out: index of the filter that rules it out
+        filters?: { text: string; at?: string; delay?: number }[];
+        wobble?: string; // line id: shake the wall (too many choices)
+        pick?: { index: number; at?: string; delay?: number; label?: string };
+      }
+    | {
+        type: 'options';
+        title?: string;
+        items: { name: string; points: string[]; at?: string }[];
+        pick: { index: number; at: string; label: string; reasons?: string[] };
+      }
+    | { type: 'stamps'; title?: string; stamp?: string; items: { text: string; at?: string; delay?: number }[] }
   );
 
 export type Lesson = {
