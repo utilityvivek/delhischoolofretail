@@ -1,0 +1,168 @@
+{
+  "title": "Stock Numbers: Sell-Through, Stock Cover and Out-of-Stock",
+  "subtitle": "Teen stock KPIs ki paribhasha aur formula, aur floor par stock ko sahi jagah, sahi samay aur sahi matra mein rakhne ke tareeke.",
+  "learn": [
+    "Sell-through, stock cover aur out-of-stock ki paribhasha",
+    "Har number ka formula aur udaharan",
+    "Floor par stock numbers sudhaarne ke kadam"
+  ],
+  "readTime": "6 minute",
+  "intro": {
+    "heading": "Shelf bhari hai, par kya sahi bhari hai?",
+    "story": "Ek footwear store mein shelves bhari dikhti hain. Par weekend par popular sneakers ka size 8 khatam ho jaata hai, aur kuch purane designs mahino se nahi bike.",
+    "paras": [
+      "Sales numbers batate hain ki kitna bika. Stock numbers batate hain ki jo maal store mein hai, woh sahi hai ya nahi, aur kitne din chalega.",
+      "Teen mukhya stock KPIs hain: sell-through, stock cover aur out-of-stock. Inhe samajhkar floor team stock ko behtar sambhaal sakti hai."
+    ],
+    "quote": "Sahi stock, sahi jagah, sahi samay par."
+  },
+  "why": [
+    {
+      "icon": "cart",
+      "t": "Sales ka avsar bachta hai",
+      "d": "Out-of-stock kam ho toh customer ko maangi hui cheez milti hai."
+    },
+    {
+      "icon": "rupee",
+      "t": "Paisa ruka nahi rehta",
+      "d": "Zarurat se zyada stock mein store ka paisa phansa rehta hai."
+    },
+    {
+      "icon": "eye",
+      "t": "Maang ki pehchaan",
+      "d": "Sell-through batata hai ki kaun se products tez bik rahe hain aur kaun dheere."
+    }
+  ],
+  "terms": [
+    [
+      "Sell-through",
+      "Aaye hue stock ka kitna pratishat bika: bika ÷ aaya × 100."
+    ],
+    [
+      "Stock cover",
+      "Maujooda stock kitne hafte chalega: stock ÷ average weekly sales."
+    ],
+    [
+      "SKU",
+      "Stock Keeping Unit: har product, size aur colour ka alag code."
+    ]
+  ],
+  "steps": [
+    {
+      "t": "Sell-through",
+      "what": "Ek samay-avadhi mein jitna stock aaya, uska kitna pratishat bika. Zyada sell-through maang dikhata hai, kam sell-through dheere bikne wala product.",
+      "say": [
+        "200 pairs aaye, 150 bike = 75% sell-through.",
+        "300 units aaye, 90 bike = 30%: slow mover."
+      ],
+      "tip": "Season ke beech mein kam sell-through wale products ki jaankari manager ko dijiye, taaki samay par kadam uthaaya ja sake."
+    },
+    {
+      "t": "Stock cover",
+      "what": "Maujooda stock ko average weekly sales se bhaag dijiye. Yeh batata hai ki stock kitne hafte chalega.",
+      "say": [
+        "60 pairs ÷ 20 per hafta = 3 hafte ka cover.",
+        "10 pairs ÷ 20 per hafta = aadha hafta: restock zaroori."
+      ],
+      "tip": "Kitna cover sahi hai, yeh category aur store ki supply par nirbhar karta hai. Apne store ka lakshya samjhiye."
+    },
+    {
+      "t": "Out-of-stock",
+      "what": "Range ke kitne pratishat SKUs shelf par uplabdh nahi hain. Har out-of-stock SKU ek chhoota hua sales avsar hai.",
+      "say": [
+        "200 SKUs mein se 10 uplabdh nahi = 5% out-of-stock.",
+        "System mein stock hai par shelf par nahi: yeh bhi out-of-stock hai."
+      ],
+      "tip": "Shelf aur stockroom ka stock regular milaaiye, taaki system aur asli stock mein farak na rahe."
+    }
+  ],
+  "example": {
+    "setting": "Footwear store. Popular sneakers, size 8. Har hafte lagbhag 20 pairs bikte hain.",
+    "bad": [
+      [
+        "Monday",
+        "Stock 10 pairs. Kisi ne cover nahi dekha."
+      ],
+      [
+        "Weekend",
+        "Size 8 khatam, customers laut gaye."
+      ]
+    ],
+    "badNote": "Stock cover dekha hota toh khatra pehle pata chal jaata.",
+    "good": [
+      [
+        "Monday",
+        "Stock 10 pairs, cover aadha hafta. Manager ko turant soochna."
+      ],
+      [
+        "Wednesday",
+        "Restock aa gaya."
+      ],
+      [
+        "Weekend",
+        "Size 8 uplabdh, sales hui."
+      ]
+    ],
+    "goodNote": "Samay par stock number dekhne se sales ka avsar bacha."
+  },
+  "lines": [
+    "Is hafte kaun se products sabse tez bik rahe hain?",
+    "Kis product ka sell-through sabse kam hai?",
+    "Fast movers ka stock cover kitne hafte ka hai?",
+    "Kya koi SKU system mein hai par shelf par nahi?",
+    "Aaj kitne SKUs out-of-stock hain?",
+    "Restock ka order kab aur kaise jaata hai?",
+    "Kaun se slow movers ki jaankari manager ko deni hai?",
+    "Shelf aur stockroom ka stock aakhri baar kab milaaya?"
+  ],
+  "dont": [
+    "Kam stock ki soochna der se dena",
+    "Stockroom ka maal shelf par na laana",
+    "System ke number par bina check kiye bharosa",
+    "Slow movers ko nazarandaaz karna"
+  ],
+  "careful": [
+    "Sahi cover ka lakshya category-wise alag",
+    "Stock ginti store ke SOP ke hisaab se",
+    "Store ka system hi aadhikarik source"
+  ],
+  "practice": {
+    "roleplay": "Apne saathi ke saath 2 minute practice kijiye. Ek supervisor bane aur yeh data de: 300 units aaye, 180 bike; maujooda stock 100, har hafte 25 bikte hain; range 150 SKUs, 6 uplabdh nahi. Doosra teeno numbers nikaale.",
+    "check": [
+      "Main sell-through ka formula jaanta/jaanti hoon",
+      "Main stock cover nikaal sakta/sakti hoon",
+      "Main SKU aur out-of-stock ka matlab samjha sakta/sakti hoon",
+      "Main kam stock ki soochna samay par deta/deti hoon",
+      "Main shelf aur system ka stock milaata/milaati hoon"
+    ],
+    "write": "Abhyaas: 300 aaye, 180 bike; stock 100, 25 per hafta; 150 SKUs mein 6 uplabdh nahi. Teeno numbers? (Uttar: 60%, 4 hafte, 4%)"
+  },
+  "rule": "Sahi stock, sahi jagah, sahi samay.",
+  "ruleHighlight": "sahi samay",
+  "ruleSub": "Sell-through, cover, out-of-stock.",
+  "lesson": "Micro-lesson · Stock Numbers: Sell-Through, Stock Cover and Out-of-Stock",
+  "labels": {
+    "s1": "Parichay",
+    "why": "Yeh kyun mahatvapurn hai",
+    "terms": "Mukhya shabdavali",
+    "s2": "Mukhya concepts",
+    "s2t": "Teen mukhya concepts",
+    "say": "Udaharan",
+    "tip": "Dhyaan dein:",
+    "s3": "Case study",
+    "s3t": "Ek size, do hafte",
+    "bad": "Cover nahi dekha",
+    "good": "Cover dekha",
+    "s4": "Floor ke sawal",
+    "s4t": "KPI par 8 upyogi sawal",
+    "s5": "Abhyaas",
+    "s5t": "Abhyaas aur self-check",
+    "role": "Role-play (2 minute)",
+    "keep": "Mukhya baatein",
+    "dont": "Inse bachein",
+    "care": "Dhyaan dein",
+    "check": "Self-check",
+    "write": "Abhyaas prashn",
+    "writeLines": 0
+  }
+}

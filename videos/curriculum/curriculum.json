@@ -1154,7 +1154,8 @@
           "pdf": "Mini ebook",
           "review": false,
           "status": "todo",
-          "titleHi": "Stock ke numbers: sell-through, stock cover, out-of-stock"
+          "titleHi": "Stock ke numbers: sell-through, stock cover, out-of-stock",
+          "lessonSlug": "stock-kpis"
         },
         {
           "n": 11,
