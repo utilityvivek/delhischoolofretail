@@ -10,285 +10,38 @@
     "name": "Viraj - Energetic & Clear Hindi Narrator"
   },
   "titleHi": "Sales formula: footfall × conversion × ABV",
-  "lines": [
-    {
-      "id": "l1",
-      "text": "Store ki sales achanak nahi banti. Woh teen numbers ke guna se banti hai.",
-      "say": "स्टोर की सेल्स अचानक नहीं बनती। वह तीन नंबर्स के गुणा से बनती है।",
-      "tag": "curious",
-      "start": 0,
-      "end": 4.653
-    },
-    {
-      "id": "l2",
-      "text": "Footfall, guna conversion rate, guna ABV.",
-      "say": "फ़ुटफ़ॉल, गुणा कन्वर्ज़न रेट, गुणा ए-बी-वी।",
-      "tag": "confident",
-      "start": 5.18,
-      "end": 8.26
-    },
-    {
-      "id": "l3",
-      "text": "Ek udaharan lete hain. Ek din store mein paanch sau customer aaye.",
-      "say": "एक उदाहरण लेते हैं। एक दिन स्टोर में पाँच सौ कस्टमर आए।",
-      "tag": "clear",
-      "pauseBefore": "long",
-      "start": 9.551,
-      "end": 13.852
-    },
-    {
-      "id": "l4",
-      "text": "Conversion rate bees pratishat raha, yaani sau bills bane.",
-      "say": "कन्वर्ज़न रेट बीस प्रतिशत रहा, यानी सौ बिल्स बने।",
-      "tag": "clear",
-      "start": 14.425,
-      "end": 17.562
-    },
-    {
-      "id": "l5",
-      "text": "Aur ABV ek hazaar rupaye raha.",
-      "say": "और ए-बी-वी एक हज़ार रुपये रहा।",
-      "tag": "clear",
-      "start": 18.067,
-      "end": 20.123
-    },
-    {
-      "id": "l6",
-      "text": "Toh sales hui: sau bills guna ek hazaar rupaye, yaani ek lakh rupaye.",
-      "say": "तो सेल्स हुई: सौ बिल्स गुणा एक हज़ार रुपये, यानी एक लाख रुपये।",
-      "tag": "confident",
-      "start": 20.575,
-      "end": 24.947
-    },
-    {
-      "id": "l7",
-      "text": "Ab dekhiye, har number ko sirf das pratishat sudhaarne ka asar.",
-      "say": "अब देखिए, हर नंबर को सिर्फ़ दस प्रतिशत सुधारने का असर।",
-      "tag": "curious",
-      "pauseBefore": "long",
-      "start": 25.795,
-      "end": 29.517
-    },
-    {
-      "id": "l8",
-      "text": "Footfall paanch sau se paanch sau pachaas.",
-      "say": "फ़ुटफ़ॉल पाँच सौ से पाँच सौ पचास।",
-      "tag": "clear",
-      "start": 30.026,
-      "end": 32.319
-    },
-    {
-      "id": "l9",
-      "text": "Conversion bees se baais pratishat.",
-      "say": "कन्वर्ज़न बीस से बाईस प्रतिशत।",
-      "tag": "clear",
-      "start": 32.702,
-      "end": 34.921
-    },
-    {
-      "id": "l10",
-      "text": "Aur ABV ek hazaar se gyaarah sau rupaye.",
-      "say": "और ए-बी-वी एक हज़ार से ग्यारह सौ रुपये।",
-      "tag": "clear",
-      "start": 35.34,
-      "end": 37.954
-    },
-    {
-      "id": "l11",
-      "text": "Teeno saath sudhrein, toh sales ek lakh se badhkar lagbhag ek lakh taintees hazaar ho jaati hai.",
-      "say": "तीनों साथ सुधरें, तो सेल्स एक लाख से बढ़कर लगभग एक लाख तैंतीस हज़ार हो जाती है।",
-      "tag": "confident",
-      "start": 38.46,
-      "end": 44.213
-    },
-    {
-      "id": "l12",
-      "text": "Yaani har number mein chhota sudhaar, sales mein bada farak.",
-      "say": "यानी हर नंबर में छोटा सुधार, सेल्स में बड़ा फ़र्क।",
-      "tag": "warmly",
-      "start": 44.665,
-      "end": 48.271
-    },
-    {
-      "id": "l13",
-      "text": "Aur UPT? Woh ABV ke andar hai.",
-      "say": "और यू-पी-टी? वह ए-बी-वी के अंदर है।",
-      "tag": "curious",
-      "pauseBefore": "long",
-      "start": 48.892,
-      "end": 51.755
-    },
-    {
-      "id": "l14",
-      "text": "ABV barabar hai UPT, guna ek item ki ausat keemat.",
-      "say": "ए-बी-वी बराबर है यू-पी-टी, गुणा एक आइटम की औसत कीमत।",
-      "tag": "clear",
-      "start": 52.277,
-      "end": 56.379
-    },
-    {
-      "id": "l15",
-      "text": "Floor par aapka har kaam inmein se kisi na kisi number ko badhata hai.",
-      "say": "फ़्लोर पर आपका हर काम इनमें से किसी न किसी नंबर को बढ़ाता है।",
-      "tag": "warmly",
-      "pauseBefore": "long",
-      "start": 56.995,
-      "end": 60.699
-    },
-    {
-      "id": "l16",
-      "text": "Yaad rakhiye: sales ek number nahi, teen numbers ka nateeja hai.",
-      "say": "याद रखिए: सेल्स एक नंबर नहीं… तीन नंबर्स का नतीजा है।",
-      "tag": "warmly, slowly",
-      "pauseBefore": "long",
-      "start": 61.362,
-      "end": 66.216
-    }
-  ],
-  "scenes": [
-    {
-      "type": "hook",
-      "from": "l1",
-      "kicker": "Sales ka formula",
-      "text": "Teen numbers, ek sales.",
-      "highlight": "ek sales",
-      "visual": {
-        "set": "electronics",
-        "wall": "#F0F2EE",
-        "cast": {
-          "associate": "neha",
-          "customer": "anjali"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 900,
-              "snap": true,
-              "look": "right",
-              "mouth": "smile",
-              "arms": "open"
-            },
-            "customer": {
-              "x": 1200,
-              "snap": true,
-              "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
-            }
-          }
-        ],
-        "zoom": 1
-      }
-    },
-    {
-      "type": "tag",
-      "from": "l2",
-      "head": "Sales formula",
-      "title": "Footfall × Conversion × ABV",
-      "price": "₹1,00,000",
-      "unit": "per din",
-      "meta": "500 × 20% × ₹1,000"
-    },
-    {
-      "type": "points",
-      "from": "l7",
-      "title": "Har number +10%",
-      "items": [
-        {
-          "icon": "user",
-          "text": "Footfall: 500 → 550",
-          "at": "l8"
-        },
-        {
-          "icon": "check",
-          "text": "Conversion: 20% → 22%",
-          "at": "l9"
-        },
-        {
-          "icon": "rupee",
-          "text": "ABV: ₹1,000 → ₹1,100",
-          "at": "l10"
-        }
-      ]
-    },
-    {
-      "type": "bigNumber",
-      "from": "l11",
-      "value": "+33",
-      "unit": "% sales",
-      "caption": "₹1,00,000 → ₹1,33,100 per din",
-      "icon": "rupee"
-    },
-    {
-      "type": "tag",
-      "from": "l13",
-      "head": "ABV ke andar",
-      "title": "ABV = UPT × average item price",
-      "price": "₹1,000",
-      "unit": "ABV",
-      "meta": "2.5 items × ₹400"
-    },
-    {
-      "type": "points",
-      "from": "l15",
-      "title": "Aapka kaam, aapka number",
-      "items": [
-        {
-          "icon": "smile",
-          "text": "Swagat: customer rukta hai",
-          "at": "l15"
-        },
-        {
-          "icon": "chat",
-          "text": "Sahi sawal: conversion",
-          "at": "l15"
-        },
-        {
-          "icon": "bag",
-          "text": "Add-on: UPT aur ABV",
-          "at": "l15"
-        }
-      ],
-      "visual": {
-        "set": "electronics",
-        "wall": "#F0F2EE",
-        "cast": {
-          "associate": "neha",
-          "customer": "anjali"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 900,
-              "snap": true,
-              "look": "right",
-              "mouth": "smile",
-              "arms": "open"
-            },
-            "customer": {
-              "x": 1200,
-              "snap": true,
-              "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "recap",
-      "from": "l16",
-      "head": "Yaad rakhiye",
-      "text": "Sales teen numbers ka nateeja hai.",
-      "highlight": "teen numbers"
-    }
-  ],
   "voiceUsed": {
     "model": "eleven_v4",
     "voice": "Viraj - Energetic & Clear Hindi Narrator",
     "voice_id": "FmBhnvP58BK0vz65OOj7",
     "take": 1,
     "prompt": "voiceover.elevenlabs-prompt.txt"
-  }
+  },
+  "lines": [
+    {"id":"l1","text":"Store ki sales achanak nahi banti. Woh teen numbers ke guna se banti hai.","say":"स्टोर की सेल्स अचानक नहीं बनती। वह तीन नंबर्स के गुणा से बनती है।","tag":"curious","start":0,"end":4.653},
+    {"id":"l2","text":"Footfall, guna conversion rate, guna ABV.","say":"फ़ुटफ़ॉल, गुणा कन्वर्ज़न रेट, गुणा ए-बी-वी।","tag":"confident","start":5.18,"end":8.26},
+    {"id":"l3","text":"Ek udaharan lete hain. Ek din store mein paanch sau customer aaye.","say":"एक उदाहरण लेते हैं। एक दिन स्टोर में पाँच सौ कस्टमर आए।","tag":"clear","pauseBefore":"long","start":10.039,"end":13.852},
+    {"id":"l4","text":"Conversion rate bees pratishat raha, yaani sau bills bane.","say":"कन्वर्ज़न रेट बीस प्रतिशत रहा, यानी सौ बिल्स बने।","tag":"clear","start":14.425,"end":17.562},
+    {"id":"l5","text":"Aur ABV ek hazaar rupaye raha.","say":"और ए-बी-वी एक हज़ार रुपये रहा।","tag":"clear","start":18.067,"end":20.123},
+    {"id":"l6","text":"Toh sales hui: sau bills guna ek hazaar rupaye, yaani ek lakh rupaye.","say":"तो सेल्स हुई: सौ बिल्स गुणा एक हज़ार रुपये, यानी एक लाख रुपये।","tag":"confident","start":20.575,"end":24.947},
+    {"id":"l7","text":"Ab dekhiye, har number ko sirf das pratishat sudhaarne ka asar.","say":"अब देखिए, हर नंबर को सिर्फ़ दस प्रतिशत सुधारने का असर।","tag":"curious","pauseBefore":"long","start":25.795,"end":29.505},
+    {"id":"l8","text":"Footfall paanch sau se paanch sau pachaas.","say":"फ़ुटफ़ॉल पाँच सौ से पाँच सौ पचास।","tag":"clear","start":30.026,"end":32.319},
+    {"id":"l9","text":"Conversion bees se baais pratishat.","say":"कन्वर्ज़न बीस से बाईस प्रतिशत।","tag":"clear","start":32.702,"end":34.921},
+    {"id":"l10","text":"Aur ABV ek hazaar se gyaarah sau rupaye.","say":"और ए-बी-वी एक हज़ार से ग्यारह सौ रुपये।","tag":"clear","start":35.345,"end":37.954},
+    {"id":"l11","text":"Teeno saath sudhrein, toh sales ek lakh se badhkar lagbhag ek lakh taintees hazaar ho jaati hai.","say":"तीनों साथ सुधरें, तो सेल्स एक लाख से बढ़कर लगभग एक लाख तैंतीस हज़ार हो जाती है।","tag":"confident","start":38.46,"end":44.213},
+    {"id":"l12","text":"Yaani har number mein chhota sudhaar, sales mein bada farak.","say":"यानी हर नंबर में छोटा सुधार, सेल्स में बड़ा फ़र्क।","tag":"warmly","start":44.665,"end":48.271},
+    {"id":"l13","text":"Aur UPT? Woh ABV ke andar hai.","say":"और यू-पी-टी? वह ए-बी-वी के अंदर है।","tag":"curious","pauseBefore":"long","start":48.892,"end":51.755},
+    {"id":"l14","text":"ABV barabar hai UPT, guna ek item ki ausat keemat.","say":"ए-बी-वी बराबर है यू-पी-टी, गुणा एक आइटम की औसत कीमत।","tag":"clear","start":52.277,"end":56.369},
+    {"id":"l15","text":"Floor par aapka har kaam inmein se kisi na kisi number ko badhata hai.","say":"फ़्लोर पर आपका हर काम इनमें से किसी न किसी नंबर को बढ़ाता है।","tag":"warmly","pauseBefore":"long","start":57.002,"end":60.698},
+    {"id":"l16","text":"Yaad rakhiye: sales ek number nahi, teen numbers ka nateeja hai.","say":"याद रखिए: सेल्स एक नंबर नहीं… तीन नंबर्स का नतीजा है।","tag":"warmly, slowly","pauseBefore":"long","start":61.363,"end":66.216}
+  ],
+  "scenes": [
+    {"type":"hook","from":"l1","kicker":"Sales ka formula","text":"Teen numbers, ek sales.","highlight":"ek sales","visual":{"set":"electronics","wall":"#F0F2EE","cast":{"associate":"neha","customer":"anjali"},"beats":[{"associate":{"x":900,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1200,"snap":true,"look":"left","arms":"bag","mouth":"smile"}}],"zoom":1}},
+    {"type":"tag","from":"l2","head":"Sales formula","title":"Footfall × Conversion × ABV","price":"₹1,00,000","unit":"per din","meta":"500 × 20% × ₹1,000"},
+    {"type":"points","from":"l7","title":"Har number +10%","items":[{"icon":"user","text":"Footfall: 500 → 550","at":"l8"},{"icon":"check","text":"Conversion: 20% → 22%","at":"l9"},{"icon":"rupee","text":"ABV: ₹1,000 → ₹1,100","at":"l10"}]},
+    {"type":"bigNumber","from":"l11","value":"+33","unit":"% sales","caption":"₹1,00,000 → ₹1,33,100 per din","icon":"rupee"},
+    {"type":"tag","from":"l13","head":"ABV ke andar","title":"ABV = UPT × average item price","price":"₹1,000","unit":"ABV","meta":"2.5 items × ₹400"},
+    {"type":"points","from":"l15","title":"Aapka kaam, aapka number","items":[{"icon":"smile","text":"Swagat: customer rukta hai","at":"l15"},{"icon":"chat","text":"Sahi sawal: conversion","at":"l15"},{"icon":"bag","text":"Add-on: UPT aur ABV","at":"l15"}],"visual":{"set":"electronics","wall":"#F0F2EE","cast":{"associate":"neha","customer":"anjali"},"beats":[{"associate":{"x":900,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1200,"snap":true,"look":"left","arms":"bag","mouth":"smile"}}]}},
+    {"type":"recap","from":"l16","head":"Yaad rakhiye","text":"Sales teen numbers ka nateeja hai.","highlight":"teen numbers"}
+  ]
 }

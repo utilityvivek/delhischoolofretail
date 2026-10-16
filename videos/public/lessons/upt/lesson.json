@@ -10,274 +10,37 @@
     "name": "Viraj - Energetic & Clear Hindi Narrator"
   },
   "titleHi": "UPT: ek bill mein kitne items",
-  "lines": [
-    {
-      "id": "l1",
-      "text": "Do customers. Dono ka bill do hazaar rupaye. Ek ne sirf ek jacket li, doosre ne shirt, belt aur socks.",
-      "say": "दो कस्टमर्स। दोनों का बिल दो हज़ार रुपये। एक ने सिर्फ़ एक जैकेट ली, दूसरे ने शर्ट, बेल्ट और सॉक्स।",
-      "tag": "curious",
-      "start": 0,
-      "end": 8.216
-    },
-    {
-      "id": "l2",
-      "text": "Bill ki value ek jaisi, par items ki sankhya alag. Isi ko UPT maapta hai.",
-      "say": "बिल की वैल्यू एक जैसी, पर आइटम्स की संख्या अलग। इसी को यू-पी-टी मापता है।",
-      "tag": "clear",
-      "start": 8.706,
-      "end": 13.638
-    },
-    {
-      "id": "l3",
-      "text": "UPT, yaani Units Per Transaction: ek bill mein ausatan kitne items bike.",
-      "say": "यू-पी-टी, यानी यूनिट्स पर ट्रांज़ैक्शन: एक बिल में औसतन कितने आइटम्स बिके।",
-      "tag": "clear",
-      "pauseBefore": "long",
-      "start": 14.382,
-      "end": 20.272
-    },
-    {
-      "id": "l4",
-      "text": "Formula hai: kul items, bills ki sankhya se bhaag.",
-      "say": "फ़ॉर्मूला है: कुल आइटम्स, बिल्स की संख्या से भाग।",
-      "tag": "clear",
-      "start": 20.872,
-      "end": 24.766
-    },
-    {
-      "id": "l5",
-      "text": "Sau bills mein do sau pachaas items bike, yaani UPT dhai.",
-      "say": "सौ बिल्स में दो सौ पचास आइटम्स बिके, यानी यू-पी-टी ढाई।",
-      "tag": "clear",
-      "start": 25.427,
-      "end": 29.909
-    },
-    {
-      "id": "l6",
-      "text": "UPT batata hai ki customer ki zaroorat kitni poori tarah samjhi gayi.",
-      "say": "यू-पी-टी बताता है कि कस्टमर की ज़रूरत कितनी पूरी तरह समझी गई।",
-      "tag": "calm",
-      "pauseBefore": "long",
-      "start": 30.578,
-      "end": 34.577
-    },
-    {
-      "id": "l7",
-      "text": "Jab UPT badhta hai, toh aksar ABV bhi badhta hai.",
-      "say": "जब यू-पी-टी बढ़ता है, तो अक्सर ए-बी-वी भी बढ़ता है।",
-      "tag": "clear",
-      "start": 35.129,
-      "end": 38.424
-    },
-    {
-      "id": "l8",
-      "text": "UPT badhane ke teen professional tareeke hain.",
-      "say": "यू-पी-टी बढ़ाने के तीन प्रोफ़ेशनल तरीके हैं।",
-      "tag": "confident",
-      "pauseBefore": "long",
-      "start": 38.979,
-      "end": 41.48
-    },
-    {
-      "id": "l9",
-      "text": "Pehla: complete the look. Shirt ke saath matching trouser ya belt dikhana.",
-      "say": "पहला: कम्प्लीट द लुक। शर्ट के साथ मैचिंग ट्राउज़र या बेल्ट दिखाना।",
-      "tag": "clear",
-      "start": 41.978,
-      "end": 46.57
-    },
-    {
-      "id": "l10",
-      "text": "Doosra: zaroorat se judi cheezein. Jaise phone ke saath cover aur screen guard.",
-      "say": "दूसरा: ज़रूरत से जुड़ी चीज़ें। जैसे फ़ोन के साथ कवर और स्क्रीन गार्ड।",
-      "tag": "clear",
-      "start": 47.044,
-      "end": 51.73
-    },
-    {
-      "id": "l11",
-      "text": "Teesra: multi-buy offers ki jaankari, agar woh store mein lagu hon.",
-      "say": "तीसरा: मल्टी-बाय ऑफ़र्स की जानकारी, अगर वो स्टोर में लागू हों।",
-      "tag": "clear",
-      "start": 52.216,
-      "end": 56.021
-    },
-    {
-      "id": "l12",
-      "text": "Har item customer ke kaam ka ho. Zaroorat se zyada bechna, bharosa todta hai.",
-      "say": "हर आइटम कस्टमर के काम का हो। ज़रूरत से ज़्यादा बेचना, भरोसा तोड़ता है।",
-      "tag": "serious",
-      "start": 56.509,
-      "end": 61.63
-    },
-    {
-      "id": "l13",
-      "text": "Ek udaharan lete hain.",
-      "say": "एक उदाहरण लेते हैं।",
-      "tag": "calm",
-      "pauseBefore": "long",
-      "start": 62.575,
-      "end": 63.634
-    },
-    {
-      "id": "l14",
-      "text": "Ek fashion store mein roz sau bills bante hain, aur UPT do hai.",
-      "say": "एक फ़ैशन स्टोर में रोज़ सौ बिल्स बनते हैं, और यू-पी-टी दो है।",
-      "tag": "clear",
-      "start": 64.328,
-      "end": 68.316
-    },
-    {
-      "id": "l15",
-      "text": "Agar UPT dhai ho jaaye, toh roz pachaas items zyada bikenge.",
-      "say": "अगर यू-पी-टी ढाई हो जाए, तो रोज़ पचास आइटम्स ज़्यादा बिकेंगे।",
-      "tag": "confident",
-      "start": 68.89,
-      "end": 72.864
-    },
-    {
-      "id": "l16",
-      "text": "Yaad rakhiye: customer ki poori zaroorat samjhiye. UPT apne aap badhega.",
-      "say": "याद रखिए: कस्टमर की पूरी ज़रूरत समझिए… यू-पी-टी अपने आप बढ़ेगा।",
-      "tag": "warmly, slowly",
-      "pauseBefore": "long",
-      "start": 73.473,
-      "end": 78.745
-    }
-  ],
-  "scenes": [
-    {
-      "type": "hook",
-      "from": "l1",
-      "kicker": "Same bill value",
-      "text": "Bill mein kitne items?",
-      "highlight": "kitne items?",
-      "visual": {
-        "set": "trialroom",
-        "cast": {
-          "associate": "priya",
-          "customer": "sara"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 600,
-              "snap": true,
-              "look": "right",
-              "mouth": "smile",
-              "arms": "open"
-            },
-            "customer": {
-              "x": 880,
-              "snap": true,
-              "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
-            }
-          }
-        ],
-        "zoom": 1
-      }
-    },
-    {
-      "type": "points",
-      "from": "l2",
-      "title": "₹2,000 ke do bills",
-      "items": [
-        {
-          "icon": "bag",
-          "text": "Bill 1: jacket · 1 item",
-          "at": "l2"
-        },
-        {
-          "icon": "cart",
-          "text": "Bill 2: shirt, belt, socks · 3 items",
-          "at": "l2"
-        }
-      ]
-    },
-    {
-      "type": "tag",
-      "from": "l3",
-      "head": "UPT",
-      "title": "Kul items ÷ Bills",
-      "price": "2.5",
-      "unit": "items per bill",
-      "meta": "250 items · 100 bills"
-    },
-    {
-      "type": "points",
-      "from": "l8",
-      "title": "UPT kaise badhayein",
-      "items": [
-        {
-          "icon": "sparkle",
-          "text": "Complete the look",
-          "at": "l9"
-        },
-        {
-          "icon": "phone",
-          "text": "Zaroorat se judi cheezein",
-          "at": "l10"
-        },
-        {
-          "icon": "tag",
-          "text": "Multi-buy offers ki jaankari",
-          "at": "l11"
-        },
-        {
-          "icon": "heart",
-          "text": "Har item kaam ka ho",
-          "at": "l12"
-        }
-      ],
-      "visual": {
-        "set": "trialroom",
-        "cast": {
-          "associate": "priya",
-          "customer": "sara"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 600,
-              "snap": true,
-              "look": "right",
-              "mouth": "smile",
-              "arms": "open"
-            },
-            "customer": {
-              "x": 880,
-              "snap": true,
-              "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "bigNumber",
-      "from": "l13",
-      "value": "+50",
-      "unit": "items/din",
-      "caption": "100 bills: UPT 2 → 2.5",
-      "icon": "bag"
-    },
-    {
-      "type": "recap",
-      "from": "l16",
-      "head": "Yaad rakhiye",
-      "text": "Poori zaroorat samjhiye, UPT badhega.",
-      "highlight": "Poori zaroorat"
-    }
-  ],
   "voiceUsed": {
     "model": "eleven_v4",
     "voice": "Viraj - Energetic & Clear Hindi Narrator",
     "voice_id": "FmBhnvP58BK0vz65OOj7",
     "take": 1,
     "prompt": "voiceover.elevenlabs-prompt.txt"
-  }
+  },
+  "lines": [
+    {"id":"l1","text":"Do customers. Dono ka bill do hazaar rupaye. Ek ne sirf ek jacket li, doosre ne shirt, belt aur socks.","say":"दो कस्टमर्स। दोनों का बिल दो हज़ार रुपये। एक ने सिर्फ़ एक जैकेट ली, दूसरे ने शर्ट, बेल्ट और सॉक्स।","tag":"curious","start":0,"end":7.416},
+    {"id":"l2","text":"Bill ki value ek jaisi, par items ki sankhya alag. Isi ko UPT maapta hai.","say":"बिल की वैल्यू एक जैसी, पर आइटम्स की संख्या अलग। इसी को यू-पी-टी मापता है।","tag":"clear","start":8.706,"end":13.638},
+    {"id":"l3","text":"UPT, yaani Units Per Transaction: ek bill mein ausatan kitne items bike.","say":"यू-पी-टी, यानी यूनिट्स पर ट्रांज़ैक्शन: एक बिल में औसतन कितने आइटम्स बिके।","tag":"clear","pauseBefore":"long","start":15.14,"end":20.303},
+    {"id":"l4","text":"Formula hai: kul items, bills ki sankhya se bhaag.","say":"फ़ॉर्मूला है: कुल आइटम्स, बिल्स की संख्या से भाग।","tag":"clear","start":21.579,"end":24.766},
+    {"id":"l5","text":"Sau bills mein do sau pachaas items bike, yaani UPT dhai.","say":"सौ बिल्स में दो सौ पचास आइटम्स बिके, यानी यू-पी-टी ढाई।","tag":"clear","start":26.092,"end":29.909},
+    {"id":"l6","text":"UPT batata hai ki customer ki zaroorat kitni poori tarah samjhi gayi.","say":"यू-पी-टी बताता है कि कस्टमर की ज़रूरत कितनी पूरी तरह समझी गई।","tag":"calm","pauseBefore":"long","start":30.578,"end":34.577},
+    {"id":"l7","text":"Jab UPT badhta hai, toh aksar ABV bhi badhta hai.","say":"जब यू-पी-टी बढ़ता है, तो अक्सर ए-बी-वी भी बढ़ता है।","tag":"clear","start":35.129,"end":38.424},
+    {"id":"l8","text":"UPT badhane ke teen professional tareeke hain.","say":"यू-पी-टी बढ़ाने के तीन प्रोफ़ेशनल तरीके हैं।","tag":"confident","pauseBefore":"long","start":38.979,"end":41.48},
+    {"id":"l9","text":"Pehla: complete the look. Shirt ke saath matching trouser ya belt dikhana.","say":"पहला: कम्प्लीट द लुक। शर्ट के साथ मैचिंग ट्राउज़र या बेल्ट दिखाना।","tag":"clear","start":41.978,"end":46.57},
+    {"id":"l10","text":"Doosra: zaroorat se judi cheezein. Jaise phone ke saath cover aur screen guard.","say":"दूसरा: ज़रूरत से जुड़ी चीज़ें। जैसे फ़ोन के साथ कवर और स्क्रीन गार्ड।","tag":"clear","start":47.044,"end":51.73},
+    {"id":"l11","text":"Teesra: multi-buy offers ki jaankari, agar woh store mein lagu hon.","say":"तीसरा: मल्टी-बाय ऑफ़र्स की जानकारी, अगर वो स्टोर में लागू हों।","tag":"clear","start":52.216,"end":56.021},
+    {"id":"l12","text":"Har item customer ke kaam ka ho. Zaroorat se zyada bechna, bharosa todta hai.","say":"हर आइटम कस्टमर के काम का हो। ज़रूरत से ज़्यादा बेचना, भरोसा तोड़ता है।","tag":"serious","start":56.509,"end":61.63},
+    {"id":"l13","text":"Ek udaharan lete hain.","say":"एक उदाहरण लेते हैं।","tag":"calm","pauseBefore":"long","start":62.575,"end":63.634},
+    {"id":"l14","text":"Ek fashion store mein roz sau bills bante hain, aur UPT do hai.","say":"एक फ़ैशन स्टोर में रोज़ सौ बिल्स बनते हैं, और यू-पी-टी दो है।","tag":"clear","start":64.328,"end":68.316},
+    {"id":"l15","text":"Agar UPT dhai ho jaaye, toh roz pachaas items zyada bikenge.","say":"अगर यू-पी-टी ढाई हो जाए, तो रोज़ पचास आइटम्स ज़्यादा बिकेंगे।","tag":"confident","start":68.89,"end":72.864},
+    {"id":"l16","text":"Yaad rakhiye: customer ki poori zaroorat samjhiye. UPT apne aap badhega.","say":"याद रखिए: कस्टमर की पूरी ज़रूरत समझिए… यू-पी-टी अपने आप बढ़ेगा।","tag":"warmly, slowly","pauseBefore":"long","start":73.474,"end":78.745}
+  ],
+  "scenes": [
+    {"type":"hook","from":"l1","kicker":"Same bill value","text":"Bill mein kitne items?","highlight":"kitne items?","visual":{"set":"trialroom","cast":{"associate":"priya","customer":"sara"},"beats":[{"associate":{"x":600,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":880,"snap":true,"look":"left","arms":"bag","mouth":"smile"}}],"zoom":1}},
+    {"type":"points","from":"l2","title":"₹2,000 ke do bills","items":[{"icon":"bag","text":"Bill 1: jacket · 1 item","at":"l2"},{"icon":"cart","text":"Bill 2: shirt, belt, socks · 3 items","at":"l2"}]},
+    {"type":"tag","from":"l3","head":"UPT","title":"Kul items ÷ Bills","price":"2.5","unit":"items per bill","meta":"250 items · 100 bills"},
+    {"type":"points","from":"l8","title":"UPT kaise badhayein","items":[{"icon":"sparkle","text":"Complete the look","at":"l9"},{"icon":"phone","text":"Zaroorat se judi cheezein","at":"l10"},{"icon":"tag","text":"Multi-buy offers ki jaankari","at":"l11"},{"icon":"heart","text":"Har item kaam ka ho","at":"l12"}],"visual":{"set":"trialroom","cast":{"associate":"priya","customer":"sara"},"beats":[{"associate":{"x":600,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":880,"snap":true,"look":"left","arms":"bag","mouth":"smile"}}]}},
+    {"type":"bigNumber","from":"l13","value":"+50","unit":"items/din","caption":"100 bills: UPT 2 → 2.5","icon":"bag"},
+    {"type":"recap","from":"l16","head":"Yaad rakhiye","text":"Poori zaroorat samjhiye, UPT badhega.","highlight":"Poori zaroorat"}
+  ]
 }

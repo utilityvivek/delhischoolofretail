@@ -95,12 +95,23 @@ without a walk-in.
 - Each line in `lesson.json` has `text` (Roman Hinglish caption), `say`
   (Devanagari for the voice), `tag` (audio tag such as warmly or curious),
   and optional `"pauseBefore": "long"`.
+- **No "hmm" or throat sounds (owner rule).** The `[clear]` tag is read as
+  "clear throat" and `[curious]`/`[sighs]`/`[slowly]` add hums and breaths
+  between lines. Use only `confident`, `warmly`, `serious`, `calm` (and no tag
+  for neutral lines); `el-prompt` drops anything else and turns "…" into commas.
 - `npm run el-prompt -- <slug>` builds the prompt (tags plus [pause] between
   lines). Generate with `creative_generate_speech` and **`generations_count: 1`
   (owner rule: one take only)**; price it first with `estimate_only` and never
   re-run a generation to retry. Download the
-  take to `public/lessons/<slug>/voiceover.mp3`, then
-  `npm run retime -- <slug> voiceover.mp3` and check the printed timings.
+  take to `public/lessons/<slug>/voiceover.mp3`.
+- **Clean the take before retiming.** Run `creative_transcribe_audio`
+  (eleven_scribe_v1) with `connect_from` = the speech node of the take (a
+  forced alignment against the prompt: 0 credits; never transcribe an uploaded
+  file, that is a paid ASR run), download its `words_download_url`, then
+  `npm run clean-voice -- <slug> words.json`. It mutes everything between one
+  line's last word and the next line's first word (throat clears, hums,
+  breaths) without touching speech. Then `npm run retime -- <slug>
+  voiceover.mp3` and check the printed timings.
 
 ## Course plan
 

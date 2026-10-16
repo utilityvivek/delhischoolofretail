@@ -10,267 +10,37 @@
     "name": "Viraj - Energetic & Clear Hindi Narrator"
   },
   "titleHi": "Conversion rate: kitno ne khareeda",
-  "lines": [
-    {
-      "id": "l1",
-      "text": "Do stores. Dono mein aaj sau customer aaye. Ek ne pachees bills banaye, doosre ne sirf das.",
-      "say": "दो स्टोर्स। दोनों में आज सौ कस्टमर आए। एक ने पच्चीस बिल्स बनाए, दूसरे ने सिर्फ़ दस।",
-      "tag": "curious",
-      "start": 0,
-      "end": 6.393
-    },
-    {
-      "id": "l2",
-      "text": "Footfall ek jaisa tha. Farak conversion rate ka hai.",
-      "say": "फ़ुटफ़ॉल एक जैसा था। फ़र्क कन्वर्ज़न रेट का है।",
-      "tag": "serious",
-      "start": 6.911,
-      "end": 10.332
-    },
-    {
-      "id": "l3",
-      "text": "Conversion rate batata hai ki store mein aaye customers mein se kitne pratishat ne khareedari ki.",
-      "say": "कन्वर्ज़न रेट बताता है कि स्टोर में आए कस्टमर्स में से कितने प्रतिशत ने ख़रीदारी की।",
-      "tag": "clear",
-      "pauseBefore": "long",
-      "start": 11.115,
-      "end": 16.534
-    },
-    {
-      "id": "l4",
-      "text": "Formula hai: bills ki sankhya, footfall se bhaag, guna sau.",
-      "say": "फ़ॉर्मूला है: बिल्स की संख्या, फ़ुटफ़ॉल से भाग, गुणा सौ।",
-      "tag": "clear",
-      "start": 17.099,
-      "end": 21.612
-    },
-    {
-      "id": "l5",
-      "text": "Sau footfall aur pachees bills, yaani pachees pratishat conversion.",
-      "say": "सौ फ़ुटफ़ॉल और पच्चीस बिल्स, यानी पच्चीस प्रतिशत कन्वर्ज़न।",
-      "tag": "clear",
-      "start": 22.13,
-      "end": 26.39
-    },
-    {
-      "id": "l6",
-      "text": "Conversion rate store ki service aur selling ki quality ka seedha maap hai.",
-      "say": "कन्वर्ज़न रेट स्टोर की सर्विस और सेलिंग की क्वालिटी का सीधा माप है।",
-      "tag": "confident",
-      "pauseBefore": "long",
-      "start": 27.015,
-      "end": 30.983
-    },
-    {
-      "id": "l7",
-      "text": "Jab customer andar aakar bhi bina khareede laut jaata hai, toh ek avsar chhoot jaata hai.",
-      "say": "जब कस्टमर अंदर आकर भी बिना ख़रीदे लौट जाता है, तो एक अवसर छूट जाता है।",
-      "tag": "serious",
-      "start": 31.526,
-      "end": 36.158
-    },
-    {
-      "id": "l8",
-      "text": "Conversion badhane ke teen mukhya tareeke hain.",
-      "say": "कन्वर्ज़न बढ़ाने के तीन मुख्य तरीके हैं।",
-      "tag": "confident",
-      "pauseBefore": "long",
-      "start": 36.813,
-      "end": 39.059
-    },
-    {
-      "id": "l9",
-      "text": "Pehla: har customer ka samay par swagat aur engagement.",
-      "say": "पहला: हर कस्टमर का समय पर स्वागत और एंगेजमेंट।",
-      "tag": "clear",
-      "start": 39.58,
-      "end": 42.922
-    },
-    {
-      "id": "l10",
-      "text": "Doosra: open questions se zaroorat samajhkar sahi product dikhana.",
-      "say": "दूसरा: ओपन क्वेश्चन्स से ज़रूरत समझकर सही प्रोडक्ट दिखाना।",
-      "tag": "clear",
-      "start": 43.377,
-      "end": 47.18
-    },
-    {
-      "id": "l11",
-      "text": "Teesra: trial aur out-of-stock jaise mauqon par customer ka saath dena.",
-      "say": "तीसरा: ट्रायल और आउट-ऑफ़-स्टॉक जैसे मौक़ों पर कस्टमर का साथ देना।",
-      "tag": "clear",
-      "start": 47.651,
-      "end": 51.842
-    },
-    {
-      "id": "l12",
-      "text": "Ek udaharan lete hain.",
-      "say": "एक उदाहरण लेते हैं।",
-      "tag": "calm",
-      "pauseBefore": "long",
-      "start": 52.426,
-      "end": 53.476
-    },
-    {
-      "id": "l13",
-      "text": "Ek footwear store mein roz teen sau footfall aata hai, aur conversion bees pratishat hai.",
-      "say": "एक फ़ुटवियर स्टोर में रोज़ तीन सौ फ़ुटफ़ॉल आता है, और कन्वर्ज़न बीस प्रतिशत है।",
-      "tag": "clear",
-      "start": 54.189,
-      "end": 58.858
-    },
-    {
-      "id": "l14",
-      "text": "Agar conversion paanch point badhkar pachees pratishat ho jaaye, toh roz pandrah bills zyada banenge.",
-      "say": "अगर कन्वर्ज़न पाँच पॉइंट बढ़कर पच्चीस प्रतिशत हो जाए, तो रोज़ पंद्रह बिल्स ज़्यादा बनेंगे।",
-      "tag": "clear",
-      "start": 59.42,
-      "end": 64.961
-    },
-    {
-      "id": "l15",
-      "text": "Footfall wahi, par sales mein seedhi badhotri.",
-      "say": "फ़ुटफ़ॉल वही, पर सेल्स में सीधी बढ़ोतरी।",
-      "tag": "confident",
-      "start": 65.411,
-      "end": 68.1
-    },
-    {
-      "id": "l16",
-      "text": "Yaad rakhiye: footfall avsar laata hai, conversion use sale mein badalta hai.",
-      "say": "याद रखिए: फ़ुटफ़ॉल अवसर लाता है… कन्वर्ज़न उसे सेल में बदलता है।",
-      "tag": "warmly, slowly",
-      "pauseBefore": "long",
-      "start": 68.726,
-      "end": 73.95
-    }
-  ],
-  "scenes": [
-    {
-      "type": "hook",
-      "from": "l1",
-      "kicker": "Ek jaisa footfall",
-      "text": "Sales alag kyun?",
-      "highlight": "alag kyun?",
-      "visual": {
-        "set": "footwear",
-        "wall": "#F1F3EC",
-        "cast": {
-          "associate": "aman",
-          "customer": "anjali"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 760,
-              "snap": true,
-              "look": "right",
-              "mouth": "talk",
-              "arms": "open"
-            },
-            "customer": {
-              "x": 1060,
-              "snap": true,
-              "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
-            }
-          }
-        ],
-        "zoom": 1
-      }
-    },
-    {
-      "type": "compare",
-      "from": "l2",
-      "bad": {
-        "label": "Store A",
-        "text": "100 footfall · 10 bills = 10%"
-      },
-      "good": {
-        "label": "Store B",
-        "text": "100 footfall · 25 bills = 25%",
-        "at": "l2"
-      }
-    },
-    {
-      "type": "tag",
-      "from": "l3",
-      "head": "Conversion rate",
-      "title": "Bills ÷ Footfall × 100",
-      "price": "25",
-      "unit": "%",
-      "meta": "100 footfall · 25 bills"
-    },
-    {
-      "type": "points",
-      "from": "l8",
-      "title": "Conversion kaise badhayein",
-      "items": [
-        {
-          "icon": "smile",
-          "text": "Samay par swagat aur engagement",
-          "at": "l9"
-        },
-        {
-          "icon": "chat",
-          "text": "Open questions, sahi product",
-          "at": "l10"
-        },
-        {
-          "icon": "hands",
-          "text": "Trial aur out-of-stock par saath",
-          "at": "l11"
-        }
-      ],
-      "visual": {
-        "set": "footwear",
-        "wall": "#F1F3EC",
-        "cast": {
-          "associate": "aman",
-          "customer": "anjali"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 760,
-              "snap": true,
-              "look": "right",
-              "mouth": "smile",
-              "arms": "open"
-            },
-            "customer": {
-              "x": 1060,
-              "snap": true,
-              "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "bigNumber",
-      "from": "l12",
-      "value": "+15",
-      "unit": "bills/din",
-      "caption": "300 footfall: 20% → 25% conversion",
-      "icon": "cart"
-    },
-    {
-      "type": "recap",
-      "from": "l16",
-      "head": "Yaad rakhiye",
-      "text": "Conversion avsar ko sale mein badalta hai.",
-      "highlight": "sale mein badalta hai"
-    }
-  ],
   "voiceUsed": {
     "model": "eleven_v4",
     "voice": "Viraj - Energetic & Clear Hindi Narrator",
     "voice_id": "FmBhnvP58BK0vz65OOj7",
     "take": 1,
     "prompt": "voiceover.elevenlabs-prompt.txt"
-  }
+  },
+  "lines": [
+    {"id":"l1","text":"Do stores. Dono mein aaj sau customer aaye. Ek ne pachees bills banaye, doosre ne sirf das.","say":"दो स्टोर्स। दोनों में आज सौ कस्टमर आए। एक ने पच्चीस बिल्स बनाए, दूसरे ने सिर्फ़ दस।","tag":"curious","start":0,"end":6.394},
+    {"id":"l2","text":"Footfall ek jaisa tha. Farak conversion rate ka hai.","say":"फ़ुटफ़ॉल एक जैसा था। फ़र्क कन्वर्ज़न रेट का है।","tag":"serious","start":6.911,"end":10.332},
+    {"id":"l3","text":"Conversion rate batata hai ki store mein aaye customers mein se kitne pratishat ne khareedari ki.","say":"कन्वर्ज़न रेट बताता है कि स्टोर में आए कस्टमर्स में से कितने प्रतिशत ने ख़रीदारी की।","tag":"clear","pauseBefore":"long","start":11.864,"end":16.534},
+    {"id":"l4","text":"Formula hai: bills ki sankhya, footfall se bhaag, guna sau.","say":"फ़ॉर्मूला है: बिल्स की संख्या, फ़ुटफ़ॉल से भाग, गुणा सौ।","tag":"clear","start":17.524,"end":21.612},
+    {"id":"l5","text":"Sau footfall aur pachees bills, yaani pachees pratishat conversion.","say":"सौ फ़ुटफ़ॉल और पच्चीस बिल्स, यानी पच्चीस प्रतिशत कन्वर्ज़न।","tag":"clear","start":22.518,"end":26.39},
+    {"id":"l6","text":"Conversion rate store ki service aur selling ki quality ka seedha maap hai.","say":"कन्वर्ज़न रेट स्टोर की सर्विस और सेलिंग की क्वालिटी का सीधा माप है।","tag":"confident","pauseBefore":"long","start":27.015,"end":30.983},
+    {"id":"l7","text":"Jab customer andar aakar bhi bina khareede laut jaata hai, toh ek avsar chhoot jaata hai.","say":"जब कस्टमर अंदर आकर भी बिना ख़रीदे लौट जाता है, तो एक अवसर छूट जाता है।","tag":"serious","start":31.526,"end":36.158},
+    {"id":"l8","text":"Conversion badhane ke teen mukhya tareeke hain.","say":"कन्वर्ज़न बढ़ाने के तीन मुख्य तरीके हैं।","tag":"confident","pauseBefore":"long","start":36.813,"end":39.058},
+    {"id":"l9","text":"Pehla: har customer ka samay par swagat aur engagement.","say":"पहला: हर कस्टमर का समय पर स्वागत और एंगेजमेंट।","tag":"clear","start":39.58,"end":42.921},
+    {"id":"l10","text":"Doosra: open questions se zaroorat samajhkar sahi product dikhana.","say":"दूसरा: ओपन क्वेश्चन्स से ज़रूरत समझकर सही प्रोडक्ट दिखाना।","tag":"clear","start":43.377,"end":47.18},
+    {"id":"l11","text":"Teesra: trial aur out-of-stock jaise mauqon par customer ka saath dena.","say":"तीसरा: ट्रायल और आउट-ऑफ़-स्टॉक जैसे मौक़ों पर कस्टमर का साथ देना।","tag":"clear","start":47.651,"end":51.842},
+    {"id":"l12","text":"Ek udaharan lete hain.","say":"एक उदाहरण लेते हैं।","tag":"calm","pauseBefore":"long","start":52.426,"end":53.476},
+    {"id":"l13","text":"Ek footwear store mein roz teen sau footfall aata hai, aur conversion bees pratishat hai.","say":"एक फ़ुटवियर स्टोर में रोज़ तीन सौ फ़ुटफ़ॉल आता है, और कन्वर्ज़न बीस प्रतिशत है।","tag":"clear","start":54.189,"end":58.859},
+    {"id":"l14","text":"Agar conversion paanch point badhkar pachees pratishat ho jaaye, toh roz pandrah bills zyada banenge.","say":"अगर कन्वर्ज़न पाँच पॉइंट बढ़कर पच्चीस प्रतिशत हो जाए, तो रोज़ पंद्रह बिल्स ज़्यादा बनेंगे।","tag":"clear","start":59.42,"end":64.961},
+    {"id":"l15","text":"Footfall wahi, par sales mein seedhi badhotri.","say":"फ़ुटफ़ॉल वही, पर सेल्स में सीधी बढ़ोतरी।","tag":"confident","start":65.411,"end":68.1},
+    {"id":"l16","text":"Yaad rakhiye: footfall avsar laata hai, conversion use sale mein badalta hai.","say":"याद रखिए: फ़ुटफ़ॉल अवसर लाता है… कन्वर्ज़न उसे सेल में बदलता है।","tag":"warmly, slowly","pauseBefore":"long","start":68.726,"end":74.501}
+  ],
+  "scenes": [
+    {"type":"hook","from":"l1","kicker":"Ek jaisa footfall","text":"Sales alag kyun?","highlight":"alag kyun?","visual":{"set":"footwear","wall":"#F1F3EC","cast":{"associate":"aman","customer":"anjali"},"beats":[{"associate":{"x":760,"snap":true,"look":"right","mouth":"talk","arms":"open"},"customer":{"x":1060,"snap":true,"look":"left","arms":"bag","mouth":"smile"}}],"zoom":1}},
+    {"type":"compare","from":"l2","bad":{"label":"Store A","text":"100 footfall · 10 bills = 10%"},"good":{"label":"Store B","text":"100 footfall · 25 bills = 25%","at":"l2"}},
+    {"type":"tag","from":"l3","head":"Conversion rate","title":"Bills ÷ Footfall × 100","price":"25","unit":"%","meta":"100 footfall · 25 bills"},
+    {"type":"points","from":"l8","title":"Conversion kaise badhayein","items":[{"icon":"smile","text":"Samay par swagat aur engagement","at":"l9"},{"icon":"chat","text":"Open questions, sahi product","at":"l10"},{"icon":"hands","text":"Trial aur out-of-stock par saath","at":"l11"}],"visual":{"set":"footwear","wall":"#F1F3EC","cast":{"associate":"aman","customer":"anjali"},"beats":[{"associate":{"x":760,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1060,"snap":true,"look":"left","arms":"bag","mouth":"smile"}}]}},
+    {"type":"bigNumber","from":"l12","value":"+15","unit":"bills/din","caption":"300 footfall: 20% → 25% conversion","icon":"cart"},
+    {"type":"recap","from":"l16","head":"Yaad rakhiye","text":"Conversion avsar ko sale mein badalta hai.","highlight":"sale mein badalta hai"}
+  ]
 }
