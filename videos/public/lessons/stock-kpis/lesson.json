@@ -2,7 +2,7 @@
   "title": "Stock Numbers: Sell-Through, Stock Cover and Out-of-Stock",
   "course": "Management",
   "lessonLabel": "Micro-lesson",
-  "voiceover": null,
+  "voiceover": "voiceover.mp3",
   "voice": {
     "provider": "elevenlabs",
     "model": "eleven_v4",
@@ -11,30 +11,275 @@
   },
   "titleHi": "Stock ke numbers: sell-through, stock cover, out-of-stock",
   "lines": [
-    {"id":"l1","text":"Shelf par maal rakha hai. Par kya yeh sahi maal hai, aur sahi matra mein?","say":"शेल्फ़ पर माल रखा है। पर क्या यह सही माल है, और सही मात्रा में?","tag":"curious","start":0.15,"end":6.25},
-    {"id":"l2","text":"Iska jawab teen stock numbers dete hain: sell-through, stock cover aur out-of-stock.","say":"इसका जवाब तीन स्टॉक नंबर्स देते हैं: सेल-थ्रू, स्टॉक कवर और आउट-ऑफ़-स्टॉक।","tag":"serious","start":6.6,"end":11.72},
-    {"id":"l3","text":"Pehla, sell-through: jitna stock aaya, uska kitna pratishat bika.","say":"पहला, सेल-थ्रू: जितना स्टॉक आया, उसका कितना प्रतिशत बिका।","tag":"clear","pauseBefore":"long","start":12.62,"end":16.78},
-    {"id":"l4","text":"Season ki shuruaat mein do sau pairs aaye, aur chaar hafton mein ek sau pachaas bik gaye. Yaani sell-through pachattar pratishat.","say":"सीज़न की शुरुआत में दो सौ पेयर्स आए, और चार हफ़्तों में एक सौ पचास बिक गए। यानी सेल-थ्रू पचहत्तर प्रतिशत।","tag":"clear","start":17.13,"end":25.53},
-    {"id":"l5","text":"Zyada sell-through matlab product ki maang hai. Kam sell-through matlab product dheere bik raha hai.","say":"ज़्यादा सेल-थ्रू मतलब प्रोडक्ट की माँग है। कम सेल-थ्रू मतलब प्रोडक्ट धीरे बिक रहा है।","tag":"clear","start":25.88,"end":31.8},
-    {"id":"l6","text":"Doosra, stock cover: maujooda stock kitne hafte chalega.","say":"दूसरा, स्टॉक कवर: मौजूदा स्टॉक कितने हफ़्ते चलेगा।","tag":"clear","pauseBefore":"long","start":32.7,"end":36.29},
-    {"id":"l7","text":"Formula hai: maujooda stock, average weekly sales se bhaag.","say":"फ़ॉर्मूला है: मौजूदा स्टॉक, एवरेज वीकली सेल्स से भाग।","tag":"clear","start":36.64,"end":40.61},
-    {"id":"l8","text":"Saath pairs stock mein hain, aur har hafte bees bikte hain. Yaani teen hafte ka stock cover.","say":"साठ पेयर्स स्टॉक में हैं, और हर हफ़्ते बीस बिकते हैं। यानी तीन हफ़्ते का स्टॉक कवर।","tag":"clear","start":40.96,"end":47.83},
-    {"id":"l9","text":"Cover bahut kam ho toh stock khatam hone ka khatra hai. Bahut zyada ho toh paisa stock mein ruka rehta hai.","say":"कवर बहुत कम हो तो स्टॉक ख़त्म होने का ख़तरा है। बहुत ज़्यादा हो तो पैसा स्टॉक में रुका रहता है।","tag":"serious","start":48.18,"end":56.41},
-    {"id":"l10","text":"Teesra, out-of-stock: range ke kitne pratishat items shelf par uplabdh nahi hain.","say":"तीसरा, आउट-ऑफ़-स्टॉक: रेंज के कितने प्रतिशत आइटम्स शेल्फ़ पर उपलब्ध नहीं हैं।","tag":"clear","pauseBefore":"long","start":57.31,"end":62.43},
-    {"id":"l11","text":"Har product ka ek alag code hota hai, jise SKU kehte hain. Do sau SKUs mein se das uplabdh nahi, yaani paanch pratishat out-of-stock.","say":"हर प्रोडक्ट का एक अलग कोड होता है, जिसे एस-के-यू कहते हैं। दो सौ एस-के-यूज़ में से दस उपलब्ध नहीं, यानी पाँच प्रतिशत आउट-ऑफ़-स्टॉक।","tag":"clear","start":62.78,"end":72.52},
-    {"id":"l12","text":"Har out-of-stock item ek chhoota hua sales avsar hai.","say":"हर आउट-ऑफ़-स्टॉक आइटम एक छूटा हुआ सेल्स अवसर है।","tag":"serious","start":72.87,"end":76.48},
-    {"id":"l13","text":"Floor par aap teeno numbers ko behtar bana sakte hain.","say":"फ़्लोर पर आप तीनों नंबर्स को बेहतर बना सकते हैं।","tag":"warmly","pauseBefore":"long","start":77.38,"end":81.38},
-    {"id":"l14","text":"Fast-moving products ko samay par restock kijiye, aur kam stock ki soochna turant dijiye.","say":"फ़ास्ट-मूविंग प्रोडक्ट्स को समय पर रीस्टॉक कीजिए, और कम स्टॉक की सूचना तुरंत दीजिए।","tag":"clear","start":81.73,"end":87.44},
-    {"id":"l15","text":"System aur shelf ka stock milaaiye, aur dheere bikne wale products ki jaankari manager ko dijiye.","say":"सिस्टम और शेल्फ़ का स्टॉक मिलाइए, और धीरे बिकने वाले प्रोडक्ट्स की जानकारी मैनेजर को दीजिए।","tag":"clear","start":87.79,"end":94.28},
-    {"id":"l16","text":"Yaad rakhiye: sahi stock, sahi jagah, sahi samay par.","say":"याद रखिए: सही स्टॉक… सही जगह… सही समय पर।","tag":"warmly, slowly","pauseBefore":"long","start":95.18,"end":99.33},
-    {"id":"l17","text":"Agle lesson mein samjhenge shrinkage, yaani nuksaan dikhane wala number.","say":"अगले लेसन में समझेंगे श्रिंकेज, यानी नुकसान दिखाने वाला नंबर।","tag":"confident","start":99.68,"end":103.86}
+    {
+      "id": "l1",
+      "text": "Shelf par maal rakha hai. Par kya yeh sahi maal hai, aur sahi matra mein?",
+      "say": "शेल्फ़ पर माल रखा है। पर क्या यह सही माल है, और सही मात्रा में?",
+      "tag": "curious",
+      "start": 0,
+      "end": 4.677
+    },
+    {
+      "id": "l2",
+      "text": "Iska jawab teen stock numbers dete hain: sell-through, stock cover aur out-of-stock.",
+      "say": "इसका जवाब तीन स्टॉक नंबर्स देते हैं: सेल-थ्रू, स्टॉक कवर और आउट-ऑफ़-स्टॉक।",
+      "tag": "serious",
+      "start": 5.326,
+      "end": 10.445
+    },
+    {
+      "id": "l3",
+      "text": "Pehla, sell-through: jitna stock aaya, uska kitna pratishat bika.",
+      "say": "पहला, सेल-थ्रू: जितना स्टॉक आया, उसका कितना प्रतिशत बिका।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 11.107,
+      "end": 16.448
+    },
+    {
+      "id": "l4",
+      "text": "Season ki shuruaat mein do sau pairs aaye, aur chaar hafton mein ek sau pachaas bik gaye. Yaani sell-through pachattar pratishat.",
+      "say": "सीज़न की शुरुआत में दो सौ पेयर्स आए, और चार हफ़्तों में एक सौ पचास बिक गए। यानी सेल-थ्रू पचहत्तर प्रतिशत।",
+      "tag": "clear",
+      "start": 17.035,
+      "end": 24.33
+    },
+    {
+      "id": "l5",
+      "text": "Zyada sell-through matlab product ki maang hai. Kam sell-through matlab product dheere bik raha hai.",
+      "say": "ज़्यादा सेल-थ्रू मतलब प्रोडक्ट की माँग है। कम सेल-थ्रू मतलब प्रोडक्ट धीरे बिक रहा है।",
+      "tag": "clear",
+      "start": 24.869,
+      "end": 30.395
+    },
+    {
+      "id": "l6",
+      "text": "Doosra, stock cover: maujooda stock kitne hafte chalega.",
+      "say": "दूसरा, स्टॉक कवर: मौजूदा स्टॉक कितने हफ़्ते चलेगा।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 31.048,
+      "end": 35.546
+    },
+    {
+      "id": "l7",
+      "text": "Formula hai: maujooda stock, average weekly sales se bhaag.",
+      "say": "फ़ॉर्मूला है: मौजूदा स्टॉक, एवरेज वीकली सेल्स से भाग।",
+      "tag": "clear",
+      "start": 36.145,
+      "end": 40.234
+    },
+    {
+      "id": "l8",
+      "text": "Saath pairs stock mein hain, aur har hafte bees bikte hain. Yaani teen hafte ka stock cover.",
+      "say": "साठ पेयर्स स्टॉक में हैं, और हर हफ़्ते बीस बिकते हैं। यानी तीन हफ़्ते का स्टॉक कवर।",
+      "tag": "clear",
+      "start": 40.788,
+      "end": 45.763
+    },
+    {
+      "id": "l9",
+      "text": "Cover bahut kam ho toh stock khatam hone ka khatra hai. Bahut zyada ho toh paisa stock mein ruka rehta hai.",
+      "say": "कवर बहुत कम हो तो स्टॉक ख़त्म होने का ख़तरा है। बहुत ज़्यादा हो तो पैसा स्टॉक में रुका रहता है।",
+      "tag": "serious",
+      "start": 46.343,
+      "end": 52.474
+    },
+    {
+      "id": "l10",
+      "text": "Teesra, out-of-stock: range ke kitne pratishat items shelf par uplabdh nahi hain.",
+      "say": "तीसरा, आउट-ऑफ़-स्टॉक: रेंज के कितने प्रतिशत आइटम्स शेल्फ़ पर उपलब्ध नहीं हैं।",
+      "tag": "clear",
+      "pauseBefore": "long",
+      "start": 53.169,
+      "end": 58.857
+    },
+    {
+      "id": "l11",
+      "text": "Har product ka ek alag code hota hai, jise SKU kehte hain. Do sau SKUs mein se das uplabdh nahi, yaani paanch pratishat out-of-stock.",
+      "say": "हर प्रोडक्ट का एक अलग कोड होता है, जिसे एस-के-यू कहते हैं। दो सौ एस-के-यूज़ में से दस उपलब्ध नहीं, यानी पाँच प्रतिशत आउट-ऑफ़-स्टॉक।",
+      "tag": "clear",
+      "start": 59.459,
+      "end": 68.109
+    },
+    {
+      "id": "l12",
+      "text": "Har out-of-stock item ek chhoota hua sales avsar hai.",
+      "say": "हर आउट-ऑफ़-स्टॉक आइटम एक छूटा हुआ सेल्स अवसर है।",
+      "tag": "serious",
+      "start": 68.637,
+      "end": 71.94
+    },
+    {
+      "id": "l13",
+      "text": "Floor par aap teeno numbers ko behtar bana sakte hain.",
+      "say": "फ़्लोर पर आप तीनों नंबर्स को बेहतर बना सकते हैं।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 72.908,
+      "end": 75.564
+    },
+    {
+      "id": "l14",
+      "text": "Fast-moving products ko samay par restock kijiye, aur kam stock ki soochna turant dijiye.",
+      "say": "फ़ास्ट-मूविंग प्रोडक्ट्स को समय पर रीस्टॉक कीजिए, और कम स्टॉक की सूचना तुरंत दीजिए।",
+      "tag": "clear",
+      "start": 76.201,
+      "end": 80.988
+    },
+    {
+      "id": "l15",
+      "text": "System aur shelf ka stock milaaiye, aur dheere bikne wale products ki jaankari manager ko dijiye.",
+      "say": "सिस्टम और शेल्फ़ का स्टॉक मिलाइए, और धीरे बिकने वाले प्रोडक्ट्स की जानकारी मैनेजर को दीजिए।",
+      "tag": "clear",
+      "start": 81.49,
+      "end": 86.808
+    },
+    {
+      "id": "l16",
+      "text": "Yaad rakhiye: sahi stock, sahi jagah, sahi samay par.",
+      "say": "याद रखिए: सही स्टॉक… सही जगह… सही समय पर।",
+      "tag": "warmly, slowly",
+      "pauseBefore": "long",
+      "start": 87.367,
+      "end": 91.569
+    },
+    {
+      "id": "l17",
+      "text": "Agle lesson mein samjhenge shrinkage, yaani nuksaan dikhane wala number.",
+      "say": "अगले लेसन में समझेंगे श्रिंकेज, यानी नुकसान दिखाने वाला नंबर।",
+      "tag": "confident",
+      "start": 92.278,
+      "end": 96.366
+    }
   ],
   "scenes": [
-    {"type":"hook","from":"l1","kicker":"Stock ke numbers","text":"Sahi maal, sahi matra?","highlight":"sahi matra?","visual":{"set":"footwear","wall":"#F1EFEA","cast":{"associate":"neha","customer":"sharmaji"},"beats":[{"associate":{"x":760,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1060,"snap":true,"look":"left","arms":"down","mouth":"smile"}}],"zoom":1}},
-    {"type":"tag","from":"l3","head":"Sell-through","title":"Bika ÷ Aaya × 100","price":"75","unit":"%","meta":"150 of 200 pairs · 4 hafte"},
-    {"type":"bigNumber","from":"l6","value":"3","unit":"hafte ka cover","caption":"60 pairs ÷ 20 per hafta = stock cover","icon":"clock"},
-    {"type":"tag","from":"l10","head":"Out-of-stock","title":"Uplabdh nahi ÷ Kul SKUs × 100","price":"5","unit":"%","meta":"10 of 200 SKUs"},
-    {"type":"points","from":"l13","title":"Floor par aapka kaam","items":[{"icon":"bag","text":"Fast movers samay par restock","at":"l14"},{"icon":"chat","text":"Kam stock ki turant soochna","at":"l14"},{"icon":"check","text":"System aur shelf stock milaaiye","at":"l15"},{"icon":"eye","text":"Slow movers ki jaankari","at":"l15"}],"visual":{"set":"footwear","wall":"#F1EFEA","cast":{"associate":"neha","customer":"sharmaji"},"beats":[{"associate":{"x":760,"snap":true,"look":"right","mouth":"smile","arms":"open"},"customer":{"x":1060,"snap":true,"look":"left","arms":"down","mouth":"smile"}}]}},
-    {"type":"recap","from":"l16","head":"Yaad rakhiye","text":"Sahi stock, sahi jagah, sahi samay.","highlight":"sahi samay"}
-  ]
+    {
+      "type": "hook",
+      "from": "l1",
+      "kicker": "Stock ke numbers",
+      "text": "Sahi maal, sahi matra?",
+      "highlight": "sahi matra?",
+      "visual": {
+        "set": "footwear",
+        "wall": "#F1EFEA",
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1
+      }
+    },
+    {
+      "type": "tag",
+      "from": "l3",
+      "head": "Sell-through",
+      "title": "Bika ÷ Aaya × 100",
+      "price": "75",
+      "unit": "%",
+      "meta": "150 of 200 pairs · 4 hafte"
+    },
+    {
+      "type": "bigNumber",
+      "from": "l6",
+      "value": "3",
+      "unit": "hafte ka cover",
+      "caption": "60 pairs ÷ 20 per hafta = stock cover",
+      "icon": "clock"
+    },
+    {
+      "type": "tag",
+      "from": "l10",
+      "head": "Out-of-stock",
+      "title": "Uplabdh nahi ÷ Kul SKUs × 100",
+      "price": "5",
+      "unit": "%",
+      "meta": "10 of 200 SKUs"
+    },
+    {
+      "type": "points",
+      "from": "l13",
+      "title": "Floor par aapka kaam",
+      "items": [
+        {
+          "icon": "bag",
+          "text": "Fast movers samay par restock",
+          "at": "l14"
+        },
+        {
+          "icon": "chat",
+          "text": "Kam stock ki turant soochna",
+          "at": "l14"
+        },
+        {
+          "icon": "check",
+          "text": "System aur shelf stock milaaiye",
+          "at": "l15"
+        },
+        {
+          "icon": "eye",
+          "text": "Slow movers ki jaankari",
+          "at": "l15"
+        }
+      ],
+      "visual": {
+        "set": "footwear",
+        "wall": "#F1EFEA",
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l16",
+      "head": "Yaad rakhiye",
+      "text": "Sahi stock, sahi jagah, sahi samay.",
+      "highlight": "sahi samay"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt"
+  }
 }
