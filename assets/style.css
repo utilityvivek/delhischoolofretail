@@ -600,18 +600,12 @@ body.has-tabbar .site-footer.is-slim { padding-bottom: calc(96px + env(safe-area
   background: var(--ink) center / cover no-repeat;
 }
 .ccard-cover.is-empty { background: var(--ink) url('/assets/logo.svg') center / 64px no-repeat; }
-.ccard-pill, .ccard-free, .ccard-time {
-  position: absolute; z-index: 1;
-  font-size: 12px; font-weight: 650; line-height: 1;
-}
-.ccard-pill {
-  left: 10px; top: 10px; max-width: calc(100% - 90px);
-  background: var(--surface); color: var(--ink);
-  border-radius: 999px; padding: 7px 11px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.ccard-free { right: 10px; top: 10px; background: var(--accent); color: var(--ink); border-radius: 8px; padding: 6px 9px; font-weight: 750; }
-.ccard-time { right: 10px; bottom: 10px; background: rgba(21,23,28,.82); color: var(--surface); border-radius: 999px; padding: 6px 10px; }
+/* Labels sit under the image: course images often carry their own text */
+.ccard-meta { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 22px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.ccard-cat { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ccard-time { flex-shrink: 0; }
+.ccard-time::before { content: "·"; margin-right: 8px; }
+.ccard-free { margin-left: auto; flex-shrink: 0; background: var(--accent); color: var(--ink); border-radius: 6px; padding: 3px 8px; font-size: 11.5px; font-weight: 750; }
 .ccard-body { padding: 14px 8px 6px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .ccard-title { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; }
 .ccard-title a:hover { text-decoration: underline; text-underline-offset: 3px; }

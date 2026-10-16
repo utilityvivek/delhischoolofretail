@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-c" />
 <link rel="stylesheet" href="assets/resume.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,14 +119,14 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { applyAuthToNav } from './js/util.js?v=20261016-c';
+  import { applyAuthToNav } from './js/util.js?v=20261016-d';
   applyAuthToNav(null, { currentPage: 'resume' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, query, where, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261016-c';
-  import { levelFor } from './js/game.js?v=20261016-e';
-  import { renderResume, TEMPLATES, qrSvg, loadQrLibrary, verifyUrl, paginate } from './js/resume.js?v=20261016-b';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261016-d';
+  import { levelFor } from './js/game.js?v=20261016-f';
+  import { renderResume, TEMPLATES, qrSvg, loadQrLibrary, verifyUrl, paginate } from './js/resume.js?v=20261016-c';
 
   setupNav();
   const root = document.getElementById('rb-root');

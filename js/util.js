@@ -672,12 +672,12 @@ export function courseCardHtml(c, opts = {}) {
   return `
     <article class="ccard">
       <a href="${preview}" class="ccard-cover${c.heroImageUrl ? '' : ' is-empty'}" tabindex="-1" aria-hidden="true"
-        ${c.heroImageUrl ? `style="background-image:url('${escapeHtml(c.heroImageUrl)}')"` : ''}>
-        <span class="ccard-pill">${escapeHtml(c.category || 'General')}</span>
-        ${enrollment ? '' : '<span class="ccard-free">FREE</span>'}
-        ${mins ? `<span class="ccard-time">${mins} min</span>` : ''}
-      </a>
+        ${c.heroImageUrl ? `style="background-image:url('${escapeHtml(c.heroImageUrl)}')"` : ''}></a>
       <div class="ccard-body">
+        <div class="ccard-meta">
+          <span class="ccard-cat">${escapeHtml(c.category || 'General')}</span>${mins ? `<span class="ccard-time">${mins} min</span>` : ''}
+          ${enrollment ? '' : '<span class="ccard-free">Free</span>'}
+        </div>
         <h3 class="ccard-title"><a href="${preview}">${escapeHtml(c.title || 'Untitled course')}</a></h3>
         ${showDesc && c.description ? `<p class="ccard-desc">${escapeHtml(c.description)}</p>` : ''}
         <div class="ccard-who">${by ? `<span class="ccard-av" aria-hidden="true">${initial}</span>${by} · ` : ''}${n} lesson${n === 1 ? '' : 's'}</div>

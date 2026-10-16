@@ -7,7 +7,7 @@
 <meta name="description" content="This week's top learners and stores at Delhi School of Retail." />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-c" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -102,13 +102,13 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { applyAuthToNav } from './js/util.js?v=20261016-c';
+  import { applyAuthToNav } from './js/util.js?v=20261016-d';
   applyAuthToNav(null, { currentPage: 'leaderboard' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261016-c';
-  import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261016-e';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261016-d';
+  import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261016-f';
 
   setupNav();
   const root = document.getElementById('lb-root');

@@ -9,16 +9,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/logo-180.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261016-c" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 48px 28px 72px;
+  padding: 40px 28px 16px;
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  gap: 64px;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
   align-items: center;
 }
 .hero > * { min-width: 0; }
@@ -28,6 +28,7 @@
   line-height: .98;
   letter-spacing: -0.035em;
   font-variation-settings: "opsz" 96;
+  text-wrap: balance;
 }
 .hero .lede { margin: 22px 0 28px; max-width: 32em; }
 .hero-search {
@@ -53,24 +54,76 @@
 }
 .topics a:hover { border-color: var(--ink); }
 
-.shelf .tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 2px; }
-.shelf .hang:nth-child(1) { transform: rotate(-2.5deg); transform-origin: 18px 0; }
-.shelf .hang:nth-child(2) { transform: rotate(1.5deg); transform-origin: 18px 0; margin-top: 10px; }
-.shelf .hang:nth-child(3) { transform: rotate(-1deg); transform-origin: 18px 0; }
-.shelf .ptag-title { font-size: 17px; }
-.shelf-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+.trust span { display: inline-flex; align-items: center; gap: 8px; }
+.trust i { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+
+/* Product demo: a lesson playing on a phone (illustration, not live data) */
+.demo { position: relative; height: 560px; display: grid; place-items: center; }
+.demo::before { content: ""; position: absolute; inset: 30px 20px 10px 60px; border-radius: 32px; background: var(--sunken); }
+.demo-phone { position: relative; margin-left: 90px; width: 286px; height: 560px; padding: 10px; border-radius: 44px; background: var(--ink); box-shadow: 0 40px 60px -30px rgba(21,23,28,.45); }
+.demo-screen { height: 100%; border-radius: 35px; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; }
+.demo-top { display: flex; align-items: center; gap: 8px; padding: 16px 16px 10px; font-size: 12px; font-weight: 600; }
+.demo-video { position: relative; aspect-ratio: 16 / 10.5; background: var(--ink); color: var(--surface); padding: 14px 16px; overflow: hidden; }
+.demo-label { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; background: var(--accent); color: var(--ink); padding: 2px 6px; border-radius: 4px; }
+.demo-num { display: block; margin-top: 8px; font-size: 46px; font-weight: 750; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+.demo-unit { display: block; margin-top: 2px; font-size: 11px; color: rgba(255,255,255,.7); }
+.demo-door { position: absolute; right: 14px; top: 16px; display: flex; gap: 4px; }
+.demo-door i { width: 9px; height: 22px; border-radius: 5px 5px 2px 2px; background: rgba(255,255,255,.22); }
+.demo-door i:nth-child(-n+3) { background: var(--surface); }
+.demo-cap { position: absolute; left: 10px; right: 10px; bottom: 12px; text-align: center; }
+.demo-cap span { background: rgba(21,23,28,.86); color: var(--surface); font-size: 11.5px; font-weight: 500; padding: 3px 7px; border-radius: 5px; line-height: 1.7; }
+.demo-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.3); }
+.demo-bar i { display: block; height: 100%; width: 46%; background: var(--accent); }
+.demo-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
+.demo-body small { font-size: 11px; font-weight: 600; color: var(--muted); }
+.demo-body b { font-size: 16px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2; }
+.demo-list { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+.demo-list span { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; }
+.demo-list em { width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid var(--border-strong); display: grid; place-items: center; font-style: normal; font-size: 10px; color: var(--muted); }
+.demo-list .done em { background: var(--ink); border-color: var(--ink); color: var(--accent); }
+.demo-list .now { background: var(--surface); box-shadow: 0 0 0 1px var(--border); font-weight: 600; }
+.demo-list .now em { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.demo-btn { margin-top: auto; height: 44px; border-radius: 12px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+.demo-float { position: absolute; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lift); font-size: 13px; }
+.demo-xp { top: 70px; left: 30px; padding: 10px 16px; background: var(--accent); border-color: var(--accent); font-size: 22px; font-weight: 750; letter-spacing: -.02em; transform: rotate(-4deg); }
+.demo-xp small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+.demo-streak { top: 170px; right: 0; display: flex; align-items: center; gap: 10px; }
+.demo-streak b { display: block; font-size: 24px; letter-spacing: -.03em; line-height: 1; }
+.demo-streak small { font-size: 11px; font-weight: 600; color: var(--muted); }
+.demo-cert { bottom: 96px; left: 0; width: 210px; transform: rotate(-2deg); }
+.demo-cert small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+.demo-cert b { display: block; margin: 3px 0 8px; font-size: 15px; letter-spacing: -.01em; line-height: 1.2; }
+.demo-cert em { display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border-strong); font-style: normal; font-size: 11px; color: var(--ink-soft); }
+.demo-cert em span:last-child { color: #2F7A12; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo-bar i { animation: demo-play 9s linear infinite; }
+  .demo-xp { animation: demo-pop .5s cubic-bezier(.2,1.4,.4,1) .8s both; }
+  .demo-streak { animation: demo-in .5s ease-out 1.3s both; }
+  .demo-cert { animation: demo-in .5s ease-out 1.8s both; }
+}
+@keyframes demo-play { from { width: 8%; } to { width: 96%; } }
+@keyframes demo-pop { from { opacity: 0; transform: translateY(10px) rotate(-4deg) scale(.85); } to { opacity: 1; transform: rotate(-4deg); } }
+@keyframes demo-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 
 @media (max-width: 940px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 20px 20px 40px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 20px 20px 8px; }
   .hero .lede { margin: 14px 0 20px; font-size: 16px; }
   .hero-search { height: 56px; border-radius: 14px; padding: 0 6px 0 16px; }
   .hero-search input { font-size: 16px; }
   .hero-search .btn { height: 44px; padding: 0 16px; }
   .topics { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
   .topics::-webkit-scrollbar { display: none; }
-  .shelf { margin-right: -20px; overflow: hidden; }
-  .shelf .rail { border-radius: 5px 0 0 5px; }
-  .shelf .tags { grid-template-columns: repeat(3, 210px); }
+  .trust { margin-top: 18px; gap: 8px 16px; font-size: 13px; }
+  .demo { max-width: 600px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .demo { height: 476px; place-items: start center; }
+  .demo::before { inset: 24px 0 0; }
+  .demo-phone { margin: 20px 0 0; transform: scale(.8); transform-origin: center top; }
+  .demo-xp { top: auto; bottom: 40px; left: 0; font-size: 18px; }
+  .demo-streak { top: 6px; right: 0; padding: 10px 12px; }
+  .demo-cert { display: none; }
 }
 
 /* ============================== POPULAR */
@@ -169,7 +222,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <div>
       <h1 id="hero-title">Get better at the job you do on the floor.</h1>
-      <p class="lede">Short video lessons for store associates, cashiers and managers. In Hinglish, on your phone, finished in one break. Free, with a certificate at the end.</p>
+      <p class="lede">Short video lessons for store associates, cashiers and managers. In Hinglish, on your phone, finished in one break.</p>
       <form class="hero-search" action="courses.html" method="get" role="search">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <label for="home-search" class="sr-only">Search courses</label>
@@ -183,16 +236,38 @@
         <a href="courses.html?cat=Operations">Store operations</a>
         <a href="courses.html?cat=Management">Leading a team</a>
       </div>
+      <div class="trust">
+        <span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Free, always</span>
+        <span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Short lessons in Hinglish</span>
+        <span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Certificate with an ID</span>
+      </div>
     </div>
 
-    <div class="shelf" aria-label="Featured courses">
-      <div class="rail" aria-hidden="true"></div>
-      <div class="tags" id="shelf-tags">
-        <div class="hang"><a href="courses.html?cat=Customer%20service" class="ptag"><span class="ptag-hole"></span><span class="ptag-head">Customer service</span><span class="ptag-body"><span class="ptag-title">Handling difficult customers</span><span class="ptag-foot"><span class="price"><sup>₹</sup>0</span><span class="ptag-meta">Short lessons</span></span></span></a></div>
-        <div class="hang"><a href="courses.html?cat=Billing" class="ptag ink"><span class="ptag-hole"></span><span class="ptag-head">Billing</span><span class="ptag-body"><span class="ptag-title">Billing faster, with fewer mistakes</span><span class="ptag-foot"><span class="price"><sup>₹</sup>0</span><span class="ptag-meta">Short lessons</span></span></span></a></div>
-        <div class="hang"><a href="courses.html?cat=Operations" class="ptag sand"><span class="ptag-hole"></span><span class="ptag-head">Operations</span><span class="ptag-body"><span class="ptag-title">Opening the store right</span><span class="ptag-foot"><span class="price"><sup>₹</sup>0</span><span class="ptag-meta">Short lessons</span></span></span></a></div>
-      </div>
-      <p class="shelf-note">Every course is free. The price tag is real.</p>
+    <div class="demo" role="img" aria-label="A short Hinglish lesson playing on a phone, with XP for finishing it, a learning streak and a verified certificate">
+      <div class="demo-phone"><div class="demo-screen">
+        <div class="demo-top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Know Your Numbers</div>
+        <div class="demo-video">
+          <span class="demo-label">FOOTFALL</span>
+          <span class="demo-num">128</span>
+          <span class="demo-unit">customers walked in today</span>
+          <span class="demo-door"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="demo-cap"><span>Footfall = aaj kitne log store mein aaye</span></span>
+          <span class="demo-bar"><i></i></span>
+        </div>
+        <div class="demo-body">
+          <small>Lesson 2 of 3 · 4 min</small>
+          <b>Footfall: How Many Customers Walked In</b>
+          <div class="demo-list">
+            <span class="done"><em>✓</em>What Is a KPI?</span>
+            <span class="now"><em>▶</em>Footfall</span>
+            <span><em>3</em>Conversion Rate</span>
+          </div>
+          <span class="demo-btn">Mark as done</span>
+        </div>
+      </div></div>
+      <div class="demo-float demo-xp">+10 XP<small>Lesson done</small></div>
+      <div class="demo-float demo-streak"><svg width="22" height="26" viewBox="0 0 24 28"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 1 3 2 4 3 4 0-4-1-7 1-11z" fill="#C5F82A" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>6</b><small>day streak</small></span></div>
+      <div class="demo-float demo-cert"><small>Certificate of completion</small><b>From Welcome to Help</b><em><span>ID ABC-123-XYZ</span><span>✓ Verified</span></em></div>
     </div>
   </section>
 
@@ -248,7 +323,7 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-c';
+  import { applyAuthToNav } from './js/util.js?v=20261016-d';
   applyAuthToNav(null, { currentPage: 'home' });
 </script>
 <script type="module">
@@ -256,7 +331,7 @@
     auth, db, onAuthStateChanged, signOut,
     doc, getDoc, collection, getDocs, query, where, orderBy
   } from './js/firebase.js?v=20261016-a';
-  import { applyAuthToNav, escapeHtml, activeStreak, courseTagHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261016-c';
+  import { applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, categoriesFrom } from './js/util.js?v=20261016-d';
 
   const me = document.getElementById('me');
   const marketing = document.getElementById('marketing');
@@ -283,13 +358,11 @@
 
   const lessonCount = (c) => (Array.isArray(c.lessons) ? c.lessons.length : 0);
 
-  // ---------- signed out: shelf + popular courses
+  // ---------- signed out: popular courses
   async function renderPopular() {
-    const courses = await loadCourses();
+    // Only courses with lessons are worth featuring
+    const courses = (await loadCourses()).filter(c => lessonCount(c) > 0);
     if (!courses.length) return;
-    // Hang the three newest real courses on the hero shelf
-    document.getElementById('shelf-tags').innerHTML = courses.slice(0, 3)
-      .map((c, i) => `<div class="hang">${courseTagHtml(c, i, { showDesc: false })}</div>`).join('');
     document.getElementById('popular-grid').innerHTML = courses.slice(0, 3)
       .map(c => courseCardHtml(c)).join('');
     document.getElementById('popular').hidden = false;
@@ -340,7 +413,7 @@
     const inProgress = enrollments.filter(e => !e.completed).sort((a, b) => ts(b) - ts(a));
     const completed = enrollments.filter(e => e.completed);
     const enrolledIds = new Set(enrollments.map(e => e.courseId));
-    const next = courses.filter(c => !enrolledIds.has(c.id)).slice(0, 3);
+    const next = courses.filter(c => !enrolledIds.has(c.id) && lessonCount(c) > 0).slice(0, 3);
     const days = activeStreak(userData?.streak, userData?.game);
 
     let resumeHtml;
