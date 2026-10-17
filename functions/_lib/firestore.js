@@ -136,6 +136,16 @@ export function firestore(env) {
       });
       return (body || []).filter(r => r.document).map(r => ({ id: r.document.name.split('/').pop(), ...fromFields(r.document.fields) }));
     },
+    /** How many docs match all the equality filters, e.g. [['courseId', id], ['completed', true]]. */
+    async count(collectionId, filters) {
+      const f = ([field, value]) => ({ fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: toValue(value) } });
+      const where = filters.length === 1 ? f(filters[0]) : { compositeFilter: { op: 'AND', filters: filters.map(f) } };
+      const body = await call(`${base}:runAggregationQuery`, {
+        method: 'POST',
+        body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId }], where }, aggregations: [{ alias: 'n', count: {} }] } })
+      });
+      return Number(body?.[0]?.result?.aggregateFields?.n?.integerValue || 0);
+    },
     async begin() {
       const body = await call(`${base}:beginTransaction`, { method: 'POST', body: JSON.stringify({ options: { readWrite: {} } }) });
       return body.transaction;

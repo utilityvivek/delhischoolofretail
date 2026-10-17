@@ -8,7 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#F6F6F2" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="DSR" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <style>
 .sp-vis { display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-lift); }
@@ -177,14 +183,14 @@
 
 <script type="module">
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { applyAuthToNav } from './js/util.js?v=20261017-a';
   applyAuthToNav(null, { currentPage: 'sponsor' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261017-a';
   import { fillBusiness } from './js/business.js?v=20261016-a';
-  import { wireLeadForm } from './js/forms.js?v=20261016-a';
+  import { wireLeadForm } from './js/forms.js?v=20261017-a';
   setupNav();
   fillBusiness();
 

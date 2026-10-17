@@ -7,7 +7,13 @@
 <meta name="description" content="Check a resume and its certificates issued by Delhi School of Retail." />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#F6F6F2" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="DSR" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <link rel="stylesheet" href="assets/resume.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,13 +73,13 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { applyAuthToNav } from './js/util.js?v=20261017-a';
   applyAuthToNav(null, { currentPage: 'verify' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261016-e';
-  import { renderResume, qrSvg, loadQrLibrary, verifyUrl } from './js/resume.js?v=20261016-d';
+  import { setupNav, applyAuthToNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261017-a';
+  import { renderResume, qrSvg, loadQrLibrary, verifyUrl } from './js/resume.js?v=20261017-a';
 
   setupNav();
   const root = document.getElementById('rv-root');

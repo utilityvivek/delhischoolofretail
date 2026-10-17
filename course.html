@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Course — Delhi School of Retail</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#F6F6F2" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="DSR" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -961,7 +967,7 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261016-e';
+  import { setupNav } from './js/util.js?v=20261017-a';
   setupNav();
 </script>
 <script type="module">
@@ -971,9 +977,9 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261016-e';
-import { sendLead } from './js/forms.js?v=20261016-a';
-import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261016-g';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261017-a';
+import { sendLead } from './js/forms.js?v=20261017-a';
+import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261017-a';
 
 setupNav();
 
@@ -2318,7 +2324,7 @@ async function finishesAPath() {
     done.add(course.id);
     const all = cSnap.docs.map(d => ({ id: d.id, ...d.data() }));
     return roles.some(r => {
-      const inPath = all.filter(c => Array.isArray(c.roles) && c.roles.includes(r));
+      const inPath = all.filter(c => Array.isArray(c.roles) && c.roles.includes(r) && Array.isArray(c.lessons) && c.lessons.length > 0);
       return inPath.length > 1 && inPath.every(c => done.has(c.id));
     });
   } catch (err) {

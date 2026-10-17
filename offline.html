@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You're offline — Delhi School of Retail</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#F6F6F2" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<style>
+  /* Self-contained so it shows even when nothing else is saved on the phone */
+  :root { --bg: #F6F6F2; --ink: #15171C; --muted: #6A6C75; --accent: #C5F82A; --border: #D6D6CF; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font-family: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width: 420px; text-align: center; }
+  img { width: 72px; height: 72px; margin: 0 auto 24px; display: block; }
+  h1 { font-size: 30px; letter-spacing: -.03em; line-height: 1.1; }
+  p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  a, button { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  button { background: var(--ink); color: #fff; border: 0; }
+  a { border: 1px solid var(--border); color: var(--ink); background: #fff; }
+</style>
+</head>
+<body>
+  <main>
+    <img src="/assets/icons/icon-192.png" alt="Delhi School of Retail" />
+    <h1>You're offline</h1>
+    <p>Check your internet connection and try again. Pages you've opened recently may still work.</p>
+    <div class="actions">
+      <button type="button" onclick="location.reload()">Try again</button>
+      <a href="/learn.html">Go to my home</a>
+    </div>
+  </main>
+</body>
+</html>

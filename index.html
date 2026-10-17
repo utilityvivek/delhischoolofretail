@@ -8,7 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#F6F6F2" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="DSR" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <style>
 /* ============================== HERO (signed out) */
@@ -175,41 +181,6 @@
   .hire-form .btn { padding: 0 16px; }
 }
 
-/* ============================== PERSONAL HOME (signed in) */
-.me { max-width: var(--max-w); margin: 0 auto; padding: 24px 28px 40px; }
-.me h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
-.me-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 20px; }
-.resume {
-  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px;
-  padding: 20px; display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center;
-}
-.resume-thumb {
-  aspect-ratio: 16 / 10; border-radius: 14px; background: var(--ink) center / cover no-repeat;
-  display: grid; place-items: center;
-}
-.resume-play { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
-.resume-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.resume-sub { font-size: 14px; color: var(--muted); }
-.resume-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
-.resume-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-.week-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
-.week-card h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.015em; }
-.week-card p { font-size: 15px; color: var(--ink-soft); }
-.week-nums { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); padding-top: 16px; }
-.week-nums b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-.week-nums span { font-size: 13px; color: var(--muted); }
-.streak-big { display: flex; align-items: baseline; gap: 10px; }
-.streak-big b { font-size: 48px; line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
-.me-next { padding: 48px 0 0; max-width: none; }
-@media (max-width: 860px) {
-  .me { padding: 8px 20px 32px; }
-  .me-grid { grid-template-columns: 1fr; gap: 14px; }
-  .resume { grid-template-columns: 1fr; padding: 16px; gap: 14px; border-radius: 20px; }
-  .resume-thumb { aspect-ratio: 16 / 7; }
-  .resume-actions .btn { flex: 1; }
-  .resume-actions .btn-ghost { display: none; }
-  .me-next { padding-top: 32px; }
-}
 </style>
 </head>
 <body>
@@ -237,8 +208,6 @@
     <button class="mobile-close" aria-label="Close menu">✕</button>
   </div>
 
-  <!-- ============================== PERSONAL HOME (signed in; filled by JS) -->
-  <main id="me" class="me" hidden></main>
 
   <div id="marketing">
 
@@ -356,18 +325,15 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-e';
-  applyAuthToNav(null, { currentPage: 'home' });
+  import { applyAuthToNav } from './js/util.js?v=20261017-a';
+  applyAuthToNav(null, { currentPage: 'landing' });
 </script>
 <script type="module">
   import {
     auth, db, onAuthStateChanged, signOut,
-    doc, getDoc, collection, getDocs, query, where, orderBy
+    doc, getDoc, collection, getDocs, query, orderBy
   } from './js/firebase.js?v=20261016-a';
-  import { applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, categoriesFrom } from './js/util.js?v=20261016-e';
-
-  const me = document.getElementById('me');
-  const marketing = document.getElementById('marketing');
+  import { applyAuthToNav, escapeHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261017-a';
 
   // ---------- data
   let coursesPromise = null;
@@ -413,106 +379,12 @@
     hireId.value = raw.length > 6 ? `${raw.slice(0, 3)}-${raw.slice(3, 6)}-${raw.slice(6)}` : raw.length > 3 ? `${raw.slice(0, 3)}-${raw.slice(3)}` : raw;
   });
 
-  // ---------- signed in: personal home
-  const playIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#15171C" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-
-  function firstName(user) {
-    const n = user.displayName || (user.email ? user.email.split('@')[0] : '');
-    return (n.split(/[ ._-]/)[0] || 'there');
-  }
-  function greeting() {
-    const h = new Date().getHours();
-    return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-  }
-
-  function renderInstructorHome(user) {
-    me.innerHTML = `
-      <h1>${greeting()}, ${escapeHtml(firstName(user))}</h1>
-      <div class="me-grid" style="grid-template-columns: 1fr;">
-        <div class="resume" style="grid-template-columns: 1fr;">
-          <div class="resume-body">
-            <span class="resume-sub">Instructor</span>
-            <span class="resume-title">Manage your courses and lessons</span>
-            <div class="resume-actions"><a href="instructor.html" class="btn btn-dark btn-lg">Open instructor portal</a></div>
-          </div>
-        </div>
-      </div>`;
-  }
-
-  async function renderLearnerHome(user, userData) {
-    let enrollments = [];
-    try {
-      const snap = await getDocs(query(collection(db, 'enrollments'), where('userId', '==', user.uid)));
-      enrollments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    } catch (err) {
-      console.warn('[home enrollments]', err.code);
-    }
-    const courses = await loadCourses();
-    const byId = new Map(courses.map(c => [c.id, c]));
-    const ts = (e) => e.enrolledAt?.toMillis?.() || 0;
-    const inProgress = enrollments.filter(e => !e.completed).sort((a, b) => ts(b) - ts(a));
-    const completed = enrollments.filter(e => e.completed);
-    const enrolledIds = new Set(enrollments.map(e => e.courseId));
-    const next = courses.filter(c => !enrolledIds.has(c.id) && lessonCount(c) > 0).slice(0, 3);
-    const days = activeStreak(userData?.streak, userData?.game);
-
-    let resumeHtml;
-    const cur = inProgress[0];
-    if (cur) {
-      const c = byId.get(cur.courseId) || {};
-      const lessons = Array.isArray(c.lessons) ? c.lessons : [];
-      const doneIds = new Set(cur.completedLessons || []);
-      const nextIdx = Math.max(0, lessons.findIndex(l => !doneIds.has(l.id)));
-      const nextLesson = lessons[nextIdx];
-      const total = lessons.length;
-      const pct = total ? Math.round((doneIds.size / total) * 100) : 0;
-      const thumb = c.heroImageUrl ? ` style="background-image:url('${escapeHtml(c.heroImageUrl)}')"` : '';
-      resumeHtml = `
-        <div class="resume">
-          <a href="course.html?id=${encodeURIComponent(cur.courseId)}" class="resume-thumb"${thumb} aria-label="Continue ${escapeHtml(cur.courseTitle || c.title || 'course')}"><span class="resume-play">${playIcon}</span></a>
-          <div class="resume-body">
-            <span class="resume-sub">${escapeHtml(cur.courseTitle || c.title || 'Your course')}${total ? `, lesson ${nextIdx + 1} of ${total}` : ''}</span>
-            <span class="resume-title">${escapeHtml(nextLesson?.title || 'Pick up where you left off')}</span>
-            <div class="pbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><span style="width:${pct}%"></span></div>
-            <div class="resume-actions">
-              <a href="course.html?id=${encodeURIComponent(cur.courseId)}" class="btn btn-dark btn-lg">${doneIds.size ? 'Continue lesson' : 'Start first lesson'}</a>
-              <a href="dashboard.html" class="btn btn-ghost btn-lg">My learning</a>
-            </div>
-          </div>
-        </div>`;
-    } else {
-      resumeHtml = `
-        <div class="resume" style="grid-template-columns: 1fr;">
-          <div class="resume-body">
-            <span class="resume-sub">${completed.length ? 'All caught up' : 'Welcome'}</span>
-            <span class="resume-title">${completed.length ? 'Nice work. Pick your next skill.' : 'Start your first course. It takes about 10 minutes.'}</span>
-            <div class="resume-actions"><a href="courses.html" class="btn btn-dark btn-lg">Browse courses</a></div>
-          </div>
-        </div>`;
-    }
-
-    const weekHtml = `
-      <aside class="week-card" aria-label="Your progress">
-        <h2>Your progress</h2>
-        ${days
-          ? `<div class="streak-big"><b>${days}</b><span>day streak</span></div><p>One lesson today keeps it going.</p>`
-          : `<p>Finish a lesson today to start a streak.</p>`}
-        <div class="week-nums">
-          <div><b>${inProgress.length}</b><span>In progress</span></div>
-          <a href="dashboard.html?tab=completed"><b>${completed.length}</b><span>Certificates</span></a>
-        </div>
-      </aside>`;
-
-    const nextHtml = next.length ? `
-      <section class="me-next">
-        <div class="section-head"><h2 class="h2">Next for you</h2><a href="courses.html" class="text-link">Browse all</a></div>
-        <div class="card-grid">${next.map(c => courseCardHtml(c)).join('')}</div>
-      </section>` : '';
-
-    me.innerHTML = `
-      <h1>${greeting()}, ${escapeHtml(firstName(user))}</h1>
-      <div class="me-grid">${resumeHtml}${weekHtml}</div>
-      ${nextHtml}`;
+  // ---------- signed in: the page stays the same; a few buttons lead to their own home
+  function personalise(user, role) {
+    const btn = document.querySelector('.side-learn .btn');
+    if (!btn) return;
+    if (role === 'instructor') { btn.href = 'instructor.html'; btn.textContent = 'Open the instructor portal'; }
+    else { btn.href = 'learn.html'; btn.textContent = 'Go to my learning home'; }
   }
 
   // ---------- auth
@@ -535,22 +407,13 @@
       role,
       streak: userData?.streak,
       game: userData?.game,
-      currentPage: 'home',
+      currentPage: 'landing',
       onSignOut: async () => {
         await signOut(auth);
         window.location.reload();
       }
     });
-
-    if (!user) {
-      me.hidden = true;
-      marketing.hidden = false;
-      return;
-    }
-    if (role === 'instructor') renderInstructorHome(user);
-    else await renderLearnerHome(user, userData);
-    marketing.hidden = true;
-    me.hidden = false;
+    if (user) personalise(user, role);
   });
 </script>
 

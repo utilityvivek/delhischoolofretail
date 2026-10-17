@@ -2,6 +2,21 @@
 
 import { BUSINESS } from './business.js?v=20261016-a';
 
+// Installable app: register the service worker (live site only) and keep the
+// browser's "install" offer so the learner home can show its own button.
+if (typeof window !== 'undefined' && !window.__dsrPwa) {
+  window.__dsrPwa = true;
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    const register = () => navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[sw]', err.message));
+    if (document.readyState === 'complete') register(); else window.addEventListener('load', register);
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    window.dsrInstallPrompt = e;
+    window.dispatchEvent(new Event('dsr-install-ready'));
+  });
+  window.addEventListener('appinstalled', () => { window.dsrInstallPrompt = null; });
+}
+
 export function toast(message, type = '') {
   const existing = document.querySelector('.toast');
   if (existing) existing.remove();
@@ -149,21 +164,25 @@ function avatarHtml(user, cls) {
 export function applyAuthToNav(user, options = {}) {
   const { role = 'learner', onSignOut, currentPage, streak, game } = options;
   const isInstructor = role === 'instructor';
-  const dashHref = isInstructor ? 'instructor.html' : 'dashboard.html';
-  const dashLabel = isInstructor ? 'My courses' : 'My learning';
-  const onDash = currentPage === 'dashboard' || currentPage === 'instructor';
   const cur = (page) => ([].concat(page).includes(currentPage) ? ' class="is-current"' : '');
+  // Each role has its own home: the public page, the learner home, or the instructor portal
+  const homeHref = !user ? 'index.html' : isInstructor ? 'instructor.html' : 'learn.html';
+  document.querySelectorAll('.nav .brand').forEach(a => a.setAttribute('href', homeHref));
   const displayName = user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'You')) : '';
 
   // ---- DESKTOP LINKS
   const navLinks = document.querySelector('.nav-links');
   if (navLinks) {
-    navLinks.innerHTML = user
-      ? `<li><a href="index.html"${cur('home')}>Home</a></li>
+    navLinks.innerHTML = user && isInstructor
+      ? `<li><a href="instructor.html"${cur('instructor')}>Home</a></li>
+         <li><a href="courses.html"${cur('courses')}>Course catalogue</a></li>
+         <li><a href="contact.html?topic=instructor"${cur('contact')}>Help</a></li>`
+      : user
+      ? `<li><a href="learn.html"${cur('home')}>Home</a></li>
          <li><a href="courses.html"${cur('courses')}>Courses</a></li>
-         <li><a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a></li>
-         ${isInstructor ? '' : `<li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
-         <li><a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a></li>`}`
+         <li><a href="dashboard.html"${cur('dashboard')}>My learning</a></li>
+         <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
+         <li><a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a></li>`
       : `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
          <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
          <li><a href="hire.html"${cur(['hire', 'sponsor'])}>For companies</a></li>
@@ -187,7 +206,8 @@ export function applyAuthToNav(user, options = {}) {
                <strong>${escapeHtml(displayName)}</strong>
                <span>${escapeHtml(user.email || '')} · ${isInstructor ? 'Instructor' : 'Learner'}</span>
              </div>
-             <a href="${dashHref}" role="menuitem">${isInstructor ? 'My courses' : 'My dashboard'}</a>
+             <a href="${homeHref}" role="menuitem">Home</a>
+             ${isInstructor ? '<a href="instructor.html?profile=1" role="menuitem">Instructor profile</a>' : '<a href="dashboard.html" role="menuitem">My learning</a>'}
              ${isInstructor ? '' : `<a href="dashboard.html?tab=completed" role="menuitem">My certificates</a>
              <a href="resume.html" role="menuitem">My resume</a>
              <a href="dashboard.html#profile" role="menuitem">Profile &amp; settings</a>`}
@@ -210,7 +230,7 @@ export function applyAuthToNav(user, options = {}) {
   const menu = document.querySelector('.mobile-menu');
   if (menu) {
     const identityHtml = user ? `
-      <a class="mobile-identity" href="${isInstructor ? dashHref : 'dashboard.html#profile'}">
+      <a class="mobile-identity" href="${isInstructor ? 'instructor.html?profile=1' : 'dashboard.html#profile'}">
         <div class="mobile-avatar">${avatarHtml(user, 'mobile-avatar-letter')}</div>
         <div class="mobile-identity-text">
           <div class="mobile-identity-name">${escapeHtml(displayName)}</div>
@@ -219,11 +239,11 @@ export function applyAuthToNav(user, options = {}) {
       </a>` : '';
 
     const linksHtml = `<div class="mobile-links">
-      <a href="index.html"${cur('home')}>Home</a>
-      <a href="courses.html"${cur('courses')}>Courses</a>
+      <a href="${homeHref}"${cur(!user ? 'landing' : isInstructor ? 'instructor' : 'home')}>Home</a>
+      <a href="courses.html"${cur('courses')}>${isInstructor ? 'Course catalogue' : 'Courses'}</a>
       ${user
-        ? `<a href="${dashHref}"${onDash ? ' class="is-current"' : ''}>${dashLabel}</a>
-           ${isInstructor ? '' : `<a href="dashboard.html?tab=completed">My certificates</a>
+        ? `${isInstructor ? '' : `<a href="dashboard.html"${cur('dashboard')}>My learning</a>
+           <a href="dashboard.html?tab=completed">My certificates</a>
            <a href="resume.html"${cur('resume')}>My resume</a>
            <a href="practice.html"${cur('practice')}>Practice lab</a>
            <a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a>`}`
@@ -278,9 +298,11 @@ export function applyAuthToNav(user, options = {}) {
     const tab = (href, ic, label, active) =>
       `<a href="${href}" class="tab-item${active ? ' is-current' : ''}"${active ? ' aria-current="page"' : ''}><span class="tab-icon">${icon(ic)}</span>${label}</a>`;
     tabbar.innerHTML = `
-      ${tab('index.html', 'home', 'Home', currentPage === 'home')}
+      ${tab(homeHref, 'home', 'Home', currentPage === (isInstructor ? 'instructor' : 'home'))}
       ${tab('courses.html', 'search', 'Courses', currentPage === 'courses')}
-      ${tab(dashHref, 'book', dashLabel, onDash)}
+      ${isInstructor
+        ? tab('contact.html?topic=instructor', 'book', 'Help', currentPage === 'contact')
+        : tab('dashboard.html', 'book', 'My learning', currentPage === 'dashboard')}
       <button class="tab-item" data-open-menu><span class="tab-icon">${icon('user')}</span>Profile</button>`;
     document.body.classList.add('has-tabbar');
   } else {

@@ -45,7 +45,8 @@ export async function finishesAPath(db, uid, course, courseId, enrollments) {
   const done = new Set((enrollments || await db.where('enrollments', 'userId', uid)).filter(e => e.completed).map(e => e.courseId));
   done.add(courseId);
   for (const role of roles) {
-    const inPath = await db.where('courses', 'roles', role, 'ARRAY_CONTAINS');
+    // Drafts (courses with no lessons yet) don't count towards a path
+    const inPath = (await db.where('courses', 'roles', role, 'ARRAY_CONTAINS')).filter(c => Array.isArray(c.lessons) && c.lessons.length > 0);
     if (inPath.length > 1 && inPath.every(c => done.has(c.id))) return true;
   }
   return false;

@@ -6,7 +6,13 @@
 <title>Courses — Delhi School of Retail</title>
 <meta name="description" content="Browse free retail learning courses. Customer service, operations, billing, merchandising, management." />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/assets/logo-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#F6F6F2" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="DSR" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,12 +158,12 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261016-e';
+  import { applyAuthToNav } from './js/util.js?v=20261017-a';
   applyAuthToNav(null, { currentPage: 'courses' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, where, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom, courseMinutes, ROLES } from './js/util.js?v=20261016-e';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom, courseMinutes, ROLES } from './js/util.js?v=20261017-a';
 
   setupNav();
 
@@ -365,7 +371,8 @@
 
   // boot
   (async () => {
-    const live = await loadCourses();
+    // Drafts (no lessons yet) stay hidden until the instructor adds a lesson
+    const live = (await loadCourses()).filter(c => Array.isArray(c.lessons) && c.lessons.length > 0);
     allCourses = live.length ? live : SEED_COURSES;
     renderChips();
     renderRoles();

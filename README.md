@@ -145,6 +145,33 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 - `resume-view.html?id=…` is the employer view: it checks every listed certificate live against `certificates/{id}` (same owner) and marks it Verified; work history, education and contact details are labelled as written by the learner. `verify.html` accepts Resume IDs too.
 - Data: `resumes/{resumeId}` (public by ID, never listable) and `users/{uid}.resumeId` + `resumeContact`. Certificates are issued only by the server, so a Verified certificate on a resume is trustworthy. Phone and email are stored on the public doc only if the learner turns on "Show my phone and email"; the rules enforce this. **Publish the updated `firestore.rules`.**
 
+## Who lands where
+
+| Who | Home | Logo, "Home" link and app start go to |
+|---|---|---|
+| Visitor (signed out) | `index.html`, the public home page | `index.html` |
+| Learner | `learn.html`: next lesson, streak, level, shortcuts, next courses | `learn.html` |
+| Instructor | `instructor.html`: numbers, getting-started checklist, courses with Live/Draft status | `instructor.html` |
+
+`index.html` looks the same for everyone; signed-in people just see their own menu, and the "Start learning" button points to their home. After sign-in, `login.html` sends learners to `learn.html` and instructors to `instructor.html` (or back to the page they came from). `learn.html` sends signed-out visitors to `index.html` and instructors to their portal.
+
+Courses with no lessons are drafts: they're hidden from the Courses page and from paths until a lesson is added. Instructor numbers (learners and certificates per course) come from `/api/instructor/stats`, which returns counts only.
+
+## Installable app (PWA) and app stores
+
+- `manifest.webmanifest`: name, colours, start page (`/learn.html`), icons (`assets/icons/`, including maskable ones for Android), screenshots (`assets/screens/`) and shortcuts.
+- `sw.js`: pages load from the network first and fall back to the last saved copy or `offline.html`; our CSS, JS and images load from the saved copy and refresh in the background. It never touches other websites (Firebase, videos, payments) or `/api/`. Bump `VERSION` in `sw.js` to clear old saved files.
+- Every page links the manifest and sets the theme colour and iPhone home-screen tags. The learner home shows an "Install" card when the browser offers it (on iPhone it explains Share → Add to Home Screen).
+
+**Making store apps with PWABuilder**
+1. Open [pwabuilder.com](https://www.pwabuilder.com), enter `https://delhischoolofretail.com` and start. The manifest, service worker and security checks should all pass.
+2. Choose **Package for stores → Android**. Use a package ID like `com.delhischoolofretail.app`. Download the zip; it has the app bundle (`.aab`), a **signing key** and `assetlinks.json`.
+3. Keep the signing key and its passwords somewhere safe and private. You need them for every future update, and they must never go into this repo or a chat.
+4. Put `assetlinks.json` in this repo at `.well-known/assetlinks.json` and deploy, so the Android app opens without a browser bar. (`_headers` already serves it as JSON.)
+5. Upload the `.aab` in Google Play Console. PWABuilder can also make Microsoft Store and iOS packages.
+
+To refresh the screenshots or icons after a redesign, regenerate the PNGs at the same sizes (phone 1080×1920, wide 1920×1080; icons 96, 192, 512, 1024 and maskable 192/512 with the logo inside the middle 80%).
+
 ## Payments, policies and company pages
 
 ### Business details (fill these in before applying to Razorpay)
