@@ -1,0 +1,211 @@
+{
+  "title": "Explaining Policy Without Being Rude",
+  "subtitle": "Policy wahi rehti hai. Badalta hai sirf lehja: pehle samjhiye, phir wajah bataaiye, phir jo ho sakta hai, woh kijiye.",
+  "learn": [
+    "“Policy hai” kyon ek band darwaaza lagta hai",
+    "Wajah batane ka asar, research ke saath",
+    "Policy ke andar rehkar raasta kaise dhoondhein"
+  ],
+  "readTime": "6 minute",
+  "cover": "lime",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Ghatna",
+          "title": "Bill kho gaya, ab kya?"
+        },
+        {
+          "t": "story",
+          "icon": "bag",
+          "text": "Ravivaar ki shaam. Sneha ji ek dress exchange karne aayi hain, par bill kho gaya hai. Counter par Vikram hain. Store ki policy saaf hai: exchange pandrah din ke andar, bill ke saath."
+        },
+        {
+          "t": "policymemo",
+          "head": "EXCHANGE POLICY",
+          "tag": "Udaaharan",
+          "lines": [
+            "Exchange: 15 din ke andar",
+            "Bill zaroori hai",
+            "Tags lage hone chahiye",
+            "Sale items: sirf exchange"
+          ],
+          "marks": [
+            {
+              "line": 1,
+              "note": "Kyon? Bill se tareekh aur daam pakka hota hai"
+            }
+          ]
+        },
+        {
+          "t": "dialog",
+          "title": "Vikram ne kaise kaha",
+          "lines": [
+            [
+              "Sneha ji",
+              "Bill kho gaya hai. Exchange ho jaayega na?",
+              "r"
+            ],
+            [
+              "Vikram",
+              "Bill kho jaana pareshaani ki baat hai, main samajh sakta hoon.",
+              ""
+            ],
+            [
+              "Vikram",
+              "Bill se pata chalta hai dress kab aur kis daam par li gayi, taaki exchange sahi daam par ho.",
+              ""
+            ],
+            [
+              "Vikram",
+              "Aapka mobile number dijiye. Agar payment card ya UPI se hua tha, ya e-bill aaya tha, toh main system mein dhoondh leta hoon.",
+              ""
+            ],
+            [
+              "Sneha ji",
+              "Haan, UPI se kiya tha. Yeh raha number.",
+              "r"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Pehle samjhiye, phir wajah, phir raasta"
+        },
+        {
+          "t": "formula",
+          "nodes": [
+            {
+              "label": "Pehle",
+              "value": "Samjhiye",
+              "op": "+"
+            },
+            {
+              "label": "Phir",
+              "value": "Wajah",
+              "op": "+"
+            },
+            {
+              "label": "Phir",
+              "value": "Raasta",
+              "op": "="
+            },
+            {
+              "label": "Nateeja",
+              "value": "Policy jo chubhe nahi",
+              "hl": true
+            }
+          ],
+          "caption": "Teeno ek saath, isi kram mein. Sirf wajah, ya sirf “nahi”, adhoora jawab hai."
+        },
+        {
+          "t": "stats",
+          "title": "Wajah batane ka asar",
+          "vs": true,
+          "items": [
+            {
+              "value": "60%",
+              "label": "bina wajah ki guzarish",
+              "sub": "maani gayi"
+            },
+            {
+              "value": "94%",
+              "label": "wajah ke saath",
+              "sub": "maani gayi",
+              "hl": true
+            }
+          ],
+          "caption": "Langer, Blank & Chanowitz (1978): photocopy machine ki line par ek prayog. Yeh retail ki research nahi, par seekh saaf hai: wajah sunkar log baat aasaani se maante hain."
+        },
+        {
+          "t": "doors",
+          "title": "Band darwaaza ya khula darwaaza",
+          "closed": [
+            "“Policy hai, kuch nahi ho sakta.”",
+            "“Bill nahi toh kuch nahi.”",
+            "“Main kya karoon, upar se order hai.”"
+          ],
+          "open": [
+            "“Main samajh sakta hoon, yeh pareshaani ki baat hai.”",
+            "“Bill se sahi daam pakka hota hai, isliye zaroori hai.”",
+            "“Yeh ho sakta hai: main system mein dhoondh leta hoon.”"
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Har jawab mein yeh chaar cheezein",
+          "cols": 2,
+          "items": [
+            "Pehle unki pareshaani maani",
+            "Wajah ek line mein, aasaan shabdon mein",
+            "Kam se kam ek raasta bataaya",
+            "Zaroorat ho toh supervisor ka vikalp"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Apne store ki policy par abhyaas"
+        },
+        {
+          "t": "worksheet",
+          "title": "Har policy ke liye teen line taiyaar rakhiye",
+          "text": "Apne store ki policy ke hisaab se bhariye. Jo aapke store mein lagoo nahi, use chhod dijiye.",
+          "head": [
+            "Sthiti",
+            "Samjhiye",
+            "Wajah",
+            "Jo ho sakta hai"
+          ],
+          "rows": [
+            "Bill nahi hai",
+            "Exchange window nikal gayi",
+            "Sale item par refund",
+            "Product pehna ya dhula hua"
+          ]
+        },
+        {
+          "t": "scenario",
+          "title": "Role-play: ek saathi ke saath",
+          "items": [
+            {
+              "who": "Customer",
+              "text": "“Sale mein liya tha, ab size chhota hai. Mujhe paise wapas chahiye.”",
+              "asks": [
+                "Samjhiye:",
+                "Wajah:",
+                "Jo ho sakta hai:"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "user",
+          "title": "Jab koi raasta na bache",
+          "text": "Vinamrata se saaf mana kijiye, aur supervisor se baat karne ka vikalp dijiye. Aisa vaada mat kijiye jo policy mein nahi hai: aaj ka “haan” kal ki badi shikayat ban sakta hai."
+        },
+        {
+          "t": "rule",
+          "text": "Policy wahi, lehja naya.",
+          "hl": "lehja naya",
+          "sub": "Samjhiye · Wajah · Raasta"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Explaining Policy Without Being Rude"
+}

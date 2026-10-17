@@ -371,6 +371,8 @@ const BLOCK = {
   // a printable customer card with blank lines to fill
   custcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cc2"><div class="cc2-h"><i></i><b>${esc(b.head ?? 'Customer card')}</b><em>${esc(b.badge ?? 'Sirf kaam ki baatein')}</em></div><div class="cc2-g">${b.fields.map((f) => `<div class="${f.wide ? 'w' : ''}"><span>${esc(f.k)}</span><i></i></div>`).join('')}</div>${b.consent ? `<div class="cc2-c">${b.consent.map((c) => `<span><u></u>${esc(c)}</span>`).join('')}</div>` : ''}</div>`,
   // a case-file dossier: stamped header, fact rows, and the incident in brief
+  policymemo: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pm"><div class="pm-sheet"><div class="pm-h">${esc(b.head)}</div>${b.lines.map((l, i) => { const m = (b.marks ?? []).find((x) => x.line === i); return `<div class="pm-l ${m ? 'on' : ''}"><i></i><span>${esc(l)}</span>${m ? `<span class="pm-n">← ${esc(m.note)}</span>` : ''}</div>`; }).join('')}</div>${b.tag ? `<div class="pm-tag">${esc(b.tag)}</div>` : ''}</div>`,
+  doors: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dr"><div class="dr-c no"><div class="dr-h"><span class="dr-i">▮</span>${esc(b.closedTitle ?? 'Band darwaaza')}</div>${b.closed.map((t) => `<p>${esc(t)}</p>`).join('')}</div><div class="dr-c ok"><div class="dr-h"><span class="dr-i">▯</span>${esc(b.openTitle ?? 'Khula darwaaza')}</div>${b.open.map((t) => `<p>${esc(t)}</p>`).join('')}</div></div>`,
   takes: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tk">${b.takes.map((t) => `<div class="tk-c ${t.good ? 'ok' : 'no'}"><div class="tk-clap"></div><div class="tk-h"><b>Take ${t.n}</b><em>${esc(t.label)}</em></div><p class="tk-l">${esc(t.line)}</p><ul>${t.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`,
   picker: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pk2">${b.rows.map((r) => `<div class="pk2-r"><span class="pk2-s">${esc(r.sit)}</span><span class="pk2-a">→</span><span class="pk2-c k-${r.kind}"><i>${r.kind === 'thanks' ? 'Shukriya' : 'Maafi + hal'}</i>${esc(r.say)}</span></div>`).join('')}</div>`,
   heat: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="heat">${b.rows.map((r, i) => `<div class="ht-r" style="--c:${['#D9534F', '#E0855A', '#E8B04A', '#9CC94A'][i] ?? '#9CC94A'}"><div class="ht-l"><b>${b.rows.length - i}</b><span>${esc(r.level)}</span></div><div class="ht-s"><span class="ht-k">Kya dikhta hai</span>${esc(r.sign)}</div><div class="ht-d"><span class="ht-k">Aap kya karein</span>${esc(r.act)}</div></div>`).join('')}</div>`,
@@ -748,6 +750,24 @@ const BLOCKS_CSS = `
 .cc2-c { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; font-weight: 650; }
 .cc2-c span { display: flex; align-items: center; gap: 6px; }
 .cc2-c u { width: 14px; height: 14px; border: 1.5px solid #15171C; border-radius: 4px; display: inline-block; }
+.pm { position: relative; background: #E6DED2; border-radius: 14px; padding: 18px 18px 14px; margin-bottom: 10px; }
+.pm-sheet { background: #fff; border-radius: 4px; padding: 12px 16px 10px; transform: rotate(-0.8deg); box-shadow: 0 14px 26px -18px rgba(0,0,0,.5); }
+.pm-h { background: #15171C; color: #C5F82A; font-size: 13px; font-weight: 800; letter-spacing: .08em; padding: 6px 10px; border-radius: 4px; margin-bottom: 6px; }
+.pm-l { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; font-size: 13px; font-weight: 650; flex-wrap: wrap; }
+.pm-l i { width: 7px; height: 7px; border-radius: 50%; background: #15171C; flex: none; transform: translateY(-1px); }
+.pm-l.on span:not(.pm-n) { background: linear-gradient(transparent 20%, rgba(197,248,42,.7) 20%, rgba(197,248,42,.7) 92%, transparent 92%); padding: 0 3px; }
+.pm-n { font-style: italic; font-weight: 700; color: #B4492F; font-size: 12px; }
+.tbl.ws td { height: 58px; vertical-align: top; }
+.pm-tag { position: absolute; right: 14px; top: 8px; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: rgba(21,23,28,.7); color: #fff; padding: 2px 8px; border-radius: 4px; }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.dr-c { border-radius: 12px; padding: 10px 12px; border: 1.5px solid #E4E4DE; background: #fff; }
+.dr-c.no { border-top: 5px solid #D9534F; }
+.dr-c.ok { border-top: 5px solid #C5F82A; }
+.dr-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+.dr-i { font-size: 16px; line-height: 1; }
+.dr-c.no .dr-i { color: #D9534F; }
+.dr-c.ok .dr-i { color: #7FB069; }
+.dr-c p { margin: 0; padding: 5px 0; border-top: 1px dashed #E4E4DE; font-size: 12px; font-weight: 650; line-height: 1.4; }
 .tk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .tk-c { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .tk-clap { height: 12px; background: repeating-linear-gradient(115deg, #15171C 0 12px, #F4F4F0 12px 24px); }

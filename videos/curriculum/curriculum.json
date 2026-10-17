@@ -312,8 +312,10 @@
           "slug": "policy-samjhana-bina-rude-huye",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Policy samjhana, bina rude huye"
+          "status": "done",
+          "titleHi": "Policy samjhana, bina rude huye",
+          "lessonSlug": "policy-pyaar-se",
+          "format": "documentary"
         },
         {
           "n": 6,
