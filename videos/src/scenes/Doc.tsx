@@ -63,12 +63,12 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
         <Illustration visual={framed} width={width} height={height} bare />
       </div>
       {scene.tag ? (
-        <div style={{ position: 'absolute', right: pad, top: imgTop + (R ? 330 : 30), fontFamily: FONT, fontSize: R ? 26 : 22, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', background: 'rgba(14,15,18,0.55)', borderRadius: 6, padding: '6px 12px' }}>{scene.tag}</div>
+        <div style={{ position: 'absolute', right: pad, top: imgTop + (R ? 236 : 30), fontFamily: FONT, fontSize: R ? 26 : 22, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', background: 'rgba(14,15,18,0.55)', borderRadius: 6, padding: '6px 12px' }}>{scene.tag}</div>
       ) : null}
       {scene.stamp && frame >= stampF ? (() => {
         const chars = Math.floor(interpolate(frame - stampF, [0, 22], [0, scene.stamp.text.length], clamp));
         return (
-          <div style={{ position: 'absolute', left: pad, top: imgTop + (R ? 330 : 30), fontFamily: FONT, fontSize: R ? 30 : 28, fontWeight: 650, letterSpacing: '0.04em', color: C.surface, background: 'rgba(14,15,18,0.72)', borderRadius: 8, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ position: 'absolute', left: pad, top: imgTop + (R ? 236 : 30), fontFamily: FONT, fontSize: R ? 30 : 28, fontWeight: 650, letterSpacing: '0.04em', color: C.surface, background: 'rgba(14,15,18,0.72)', borderRadius: 8, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ width: 12, height: 12, borderRadius: '50%', background: C.lime }} />
             {scene.stamp.text.slice(0, chars)}
           </div>
@@ -249,7 +249,8 @@ export const DocChrome: React.FC<{ category: string }> = ({ category }) => {
         </>
       ) : null}
       {/* small brand mark */}
-      <div style={{ position: 'absolute', left: L.isReel ? 60 : 96, top: bar ? (bar - 44) / 2 : 150, display: 'flex', alignItems: 'center', gap: 12, fontFamily: FONT, opacity: 0.9 }}>
+      {/* reels have no letterbox, so the mark sits on its own dark pill */}
+      <div style={{ position: 'absolute', left: L.isReel ? 48 : 96, top: bar ? (bar - 44) / 2 : 140, display: 'flex', alignItems: 'center', gap: 12, fontFamily: FONT, opacity: 0.92, ...(bar ? {} : { background: 'rgba(14,15,18,0.72)', borderRadius: 999, padding: '8px 18px 8px 10px' }) }}>
         <Img src={staticFile('brand/logo.png')} style={{ width: L.isReel ? 52 : 44, height: L.isReel ? 52 : 44 }} />
         <span style={{ fontSize: L.isReel ? 26 : 22, fontWeight: 700, color: C.surface, letterSpacing: '0.02em' }}>Delhi School of Retail</span>
         <span style={{ fontSize: L.isReel ? 22 : 18, fontWeight: 700, color: C.ink, background: C.lime, borderRadius: 6, padding: '2px 10px' }}>{category}</span>
