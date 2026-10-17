@@ -9,7 +9,7 @@ import { P } from './palette';
 
 export type Look = 'forward' | 'down' | 'left' | 'right';
 export type Mouth = 'neutral' | 'smile' | 'talk';
-export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill';
+export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp';
 export type Variant = 'soft' | 'ink';
 export type Outfit = 'polo' | 'shirt' | 'tee' | 'kurta' | 'kurti' | 'jacket';
 export type Hair = 'bun' | 'long' | 'short' | 'ponytail' | 'curly' | 'side' | 'bob' | 'braid' | 'grey' | 'turban';
@@ -109,11 +109,35 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
   if (arms === 'bill') { rArm = { angle: 30, elbow: 130 }; }
 
   const ax = sw - 8, ay = shY + 16;
-  const L = limb(-ax, ay, lArm.angle, G.armLen, lArm.elbow);
-  const Rt = limb(ax, ay, rArm.angle, G.armLen, rArm.elbow);
+  let L = limb(-ax, ay, lArm.angle, G.armLen, lArm.elbow);
+  let Rt = limb(ax, ay, rArm.angle, G.armLen, rArm.elbow);
+
+  // talking gestures: elbow and hand are placed directly, so a forearm held
+  // toward the viewer reads short (foreshortened) instead of crossing the body
+  const talking = mouth === 'talk';
+  const g = talkPhase * 0.17; // beat phase, about 1.2 s per beat at 30 fps
+  const beat = (o: number) => (talking ? Math.sin(g + o) : 0);
+  const k = G.armLen / 165;
+  const place = (sx: number, ex: number, ey: number, hx: number, hy: number): Pt =>
+    ({ x: sx, y: ay, ex: sx + ex * k, ey: ay + ey * k, hx: sx + hx * k, hy: ay + hy * k });
+  if (arms === 'explain') {
+    // both hands open in front, palms up, rising and falling in turn
+    const bl = beat(0), br = beat(Math.PI);
+    L = place(-ax, -12, 78, 22 - 8 * bl, 92 - 14 * bl);
+    Rt = place(ax, 12, 78, -22 + 8 * br, 92 - 14 * br);
+  } else if (arms === 'emphasis') {
+    // one hand marks the beats; every few seconds it opens out in a sweep
+    const b = beat(0), sweep = talking ? Math.max(0, Math.sin(g * 0.35)) : 0;
+    Rt = place(ax, 14, 78, 26 + 6 * b + 34 * sweep, 60 - 14 * Math.abs(b) - 10 * sweep);
+  } else if (arms === 'clasp') {
+    // hands held together at the waist; they part and lift a little on the beat
+    const b = Math.max(0, beat(0));
+    L = place(-ax, -6, 82, 46 - 14 * b, 118 - 12 * b);
+    Rt = place(ax, 6, 82, -46 + 14 * b, 118 - 12 * b);
+  }
   const sleeve = outfit === 'polo' || outfit === 'tee' ? 0.32 : outfit === 'kurti' ? 0.78 : 1; // share of the arm in sleeve
 
-  const arm = (p: Pt, key: string, withWatch = false) => {
+  const arm = (p: Pt, key: string, withWatch = false, palm = false) => {
     const w = G.armW;
     const full = seg(p, 0, 1);
     const cov = sleeve < 1 ? seg(p, 0, sleeve) : full;
@@ -131,8 +155,18 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
           <path d={seg(p, 0.86, 0.93)} stroke={shade(style.top, 0.2)} strokeWidth={w + 2} strokeLinecap="butt" fill="none" />
         ) : null}
         {withWatch && style.watch ? <rect x={wp.x - 9} y={wp.y - 7} width={18} height={14} rx={4} fill={INK} stroke={ink ? INK : '#D9A441'} strokeWidth={2} /> : null}
-        <circle cx={p.hx} cy={p.hy} r={G.handR} fill={style.skin} {...ol} />
-        {!ink ? <path d={`M${p.hx - 8} ${p.hy - 6} q 6 -6 12 0`} stroke={skinSh} strokeWidth={3} fill="none" strokeLinecap="round" /> : null}
+        {palm ? (
+          // open hand, palm up
+          <g>
+            <ellipse cx={p.hx} cy={p.hy} rx={G.handR * 1.25} ry={G.handR * 0.8} fill={style.skin} {...ol} />
+            {!ink ? <ellipse cx={p.hx} cy={p.hy - 2} rx={G.handR * 0.8} ry={G.handR * 0.42} fill={tint(style.skin, 0.22)} /> : null}
+          </g>
+        ) : (
+          <>
+            <circle cx={p.hx} cy={p.hy} r={G.handR} fill={style.skin} {...ol} />
+            {!ink ? <path d={`M${p.hx - 8} ${p.hy - 6} q 6 -6 12 0`} stroke={skinSh} strokeWidth={3} fill="none" strokeLinecap="round" /> : null}
+          </>
+        )}
       </g>
     );
   };
@@ -245,12 +279,14 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
 
   // ---------- head: local coords centred on the face, drawn for R=47, Ry=51 and scaled for ink
   const kx = G.R / 47, ky = G.Ry / 51;
-  const headTilt = look === 'down' ? 10 : look === 'left' ? -5 : look === 'right' ? 5 : 0;
+  // while talking the head nods and tilts a little with the beat
+  const headTilt = (look === 'down' ? 10 : look === 'left' ? -5 : look === 'right' ? 5 : 0) + (talking ? 2.5 * Math.sin(g * 2 + 0.5) : 0);
+  const nod = talking ? 1.8 * Math.sin(g * 2) : 0;
   const eyeDX = look === 'left' ? -8 : look === 'right' ? 8 : 0;
   const eyeDY = look === 'down' ? 8 : 0;
   const nss = { vectorEffect: 'non-scaling-stroke' as const };
   const hol = ink ? { ...ol, ...nss } : {};
-  const brow = mouth === 'smile' ? -3 : mouth === 'talk' ? -2 : 0;
+  const brow = mouth === 'smile' ? -3 : talking ? -2 - 2 * Math.max(0, Math.sin(g * 2)) : 0;
   const browCol = ink ? INK : style.hair === 'grey' ? '#8E9098' : hc;
   const beard = style.beard === true ? 'full' : style.beard || null;
 
@@ -368,7 +404,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
 
   // long hair falls behind the shoulders, so it is drawn before the body
   const backBehind = style.hair === 'long';
-  const headT = `translate(0 ${G.headY}) rotate(${headTilt}) scale(${kx} ${ky})`;
+  const headT = `translate(0 ${G.headY + nod}) rotate(${headTilt}) scale(${kx} ${ky})`;
   const head = (
     <g transform={headT}>
       {!backBehind ? hairBack : null}
@@ -391,7 +427,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     </g>
   );
 
-  const foldFront = arms === 'fold';
+  const foldFront = arms === 'fold' || arms === 'explain' || arms === 'clasp'; // left arm drawn in front of the body
   const bill = arms === 'bill' ? (
     <g transform={`translate(${Rt.hx - 4} ${Rt.hy - 6}) rotate(8)`}>
       <rect x={-8} y={-88} width={58} height={92} rx={4} fill={P.surface} stroke={ink ? INK : P.borderStrong} strokeWidth={ink ? 3 : 2} />
@@ -423,11 +459,11 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       {outfitDetail}
       {dupatta}
       {lanyard}
-      {foldFront ? arm(L, 'al', true) : null}
-      {arm(Rt, 'ar')}
+      {foldFront ? arm(L, 'al', true, arms === 'explain') : null}
+      {arm(Rt, 'ar', false, arms === 'explain' || arms === 'emphasis')}
       {bill}
       {head}
-      {braid ? <g transform={`translate(0 ${G.headY}) scale(${kx} ${ky})`}>{braid}</g> : null}
+      {braid ? <g transform={`translate(0 ${G.headY + nod}) scale(${kx} ${ky})`}>{braid}</g> : null}
     </g>
   );
 };
