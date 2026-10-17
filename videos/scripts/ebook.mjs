@@ -413,6 +413,14 @@ const BLOCK = {
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lm"><div class="lm-c no"><span>✕ ${esc(b.wrong)}</span>${map(false)}<p>${esc(b.wrongWhy)}</p></div><div class="lm-c ok"><span>✓ ${esc(b.right)}</span>${map(true)}<p>${esc(b.rightWhy)}</p></div></div>`; },
   // a printable queue card for the till, with blanks for the store's own numbers
   queuecard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="qc"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, till ke paas lagaaiye')}</span><div class="qc-in"><div class="qc-h"><i></i><b>${esc(b.head)}</b></div>${b.rows.map((r) => `<div class="qc-r"><b>${esc(r.when)}</b><span>${esc(r.do)}</span></div>`).join('')}<div class="qc-f">${esc(b.foot ?? '')}</div></div></div>`,
+  // a working week as two rows (without / with follow-up), one entry per day
+  weekstrip: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="wk"><div class="wk-h"><span></span>${b.days.map((d) => `<b>${esc(d)}</b>`).join('')}</div>${b.rows.map((r) => `<div class="wk-r ${r.tone ?? ''}"><span>${esc(r.label)}</span>${b.days.map((_, i) => `<div>${r.cells[i] ? `<em>${esc(r.cells[i])}</em>` : ''}</div>`).join('')}</div>`).join('')}</div>`,
+  // a trust scale: broken / kept / exceeded promises as pins on one line
+  trustscale: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ts"><div class="ts-bar"></div>${b.pins.map((p, i) => `<div class="ts-pin ${p.tone}" style="left:${((p.pos + 1) / 2) * 100}%;--h:${28 + (i % 2) * 30}px"><i></i><span>${esc(p.label)}</span></div>`).join('')}<div class="ts-e l">← ${esc(b.ends[0])}</div><div class="ts-e r">${esc(b.ends[1])} →</div>${b.note ? `<p class="ts-n">${esc(b.note)}</p>` : ''}${b.source ? `<p class="ts-s">${esc(b.source)}</p>` : ''}</div>`,
+  // the delay call as a strip of parts, each with a line to say
+  callflow: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cfl"><div class="cfl-ph">☎</div>${b.parts.map((p, i) => `<div class="cfl-c"><b><span>${i + 1}</span>${esc(p.t)}</b><q>${esc(p.say)}</q></div>`).join('')}</div>`,
+  // a printable promise log: one row per promise, with tick boxes
+  promiselog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="plg"><span class="scis">✂ ${esc(b.cut ?? 'Print karke counter par rakhiye')}</span><table><tr>${b.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${(b.example ? [b.example] : []).map((r) => `<tr class="plg-ex">${r.map((c) => `<td>${c === true ? '☑' : c === false ? '☐' : esc(c)}</td>`).join('')}</tr>`).join('')}${Array.from({ length: b.rows ?? 4 }, () => `<tr>${b.head.map((_, j) => `<td>${j >= b.head.length - (b.boxes ?? 2) ? '☐' : ''}</td>`).join('')}</tr>`).join('')}</table></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -1034,6 +1042,40 @@ const BLOCKS_CSS = `
 .qc-r { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #ECEAE3; font-size: 12px; line-height: 1.4; }
 .qc-r b { font-weight: 800; }
 .qc-f { font-size: 10px; font-weight: 700; color: #8E9098; padding: 6px 12px; text-align: right; }
+.wk { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.wk-h, .wk-r { display: grid; grid-template-columns: 96px repeat(5, 1fr); }
+.wk-h b { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #6A6C75; padding: 6px 6px; border-left: 1px solid #ECEAE3; }
+.wk-r { border-top: 1px solid #ECEAE3; min-height: 54px; }
+.wk-r > span { font-size: 11px; font-weight: 800; padding: 8px 8px; display: flex; align-items: center; }
+.wk-r.no > span { color: #B4492F; }
+.wk-r.ok > span { color: #3E6B12; }
+.wk-r > div { border-left: 1px solid #ECEAE3; padding: 5px; }
+.wk-r em { display: block; font-style: normal; font-size: 10.5px; font-weight: 750; line-height: 1.3; padding: 4px 6px; border-radius: 6px; background: #F6F6F2; }
+.wk-r.no em { background: #FBE1D9; }
+.wk-r.ok em { background: #E9F8B8; }
+.ts { position: relative; background: #15171C; border-radius: 14px; padding: 74px 24px 14px; margin-bottom: 10px; }
+.ts-bar { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #E08A6B, #5A5C66 50%, #C5F82A); }
+.ts-pin { position: absolute; top: calc(74px - var(--h)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.ts-pin i { order: 2; width: 2px; height: var(--h); background: currentColor; }
+.ts-pin span { order: 1; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+.ts-pin.red { color: #E08A6B; } .ts-pin.red span { background: #E08A6B; color: #15171C; }
+.ts-pin.lime { color: #C5F82A; } .ts-pin.lime span { background: #C5F82A; color: #15171C; }
+.ts-pin.grey { color: #9A9CA3; } .ts-pin.grey span { background: #5A5C66; color: #fff; }
+.ts-e { position: absolute; top: 92px; font-size: 10.5px; font-weight: 800; }
+.ts-e.l { left: 24px; color: #E08A6B; } .ts-e.r { right: 24px; color: #C5F82A; }
+.ts-n { margin: 26px 0 0; color: #fff; font-size: 12.5px; font-weight: 650; line-height: 1.45; }
+.ts-s { margin: 4px 0 0; color: rgba(255,255,255,.5); font-size: 10px; }
+.cfl { display: grid; grid-template-columns: 40px repeat(4, 1fr); gap: 6px; align-items: stretch; margin-bottom: 10px; }
+.cfl-ph { display: grid; place-items: center; background: #15171C; color: #C5F82A; border-radius: 10px; font-size: 20px; }
+.cfl-c { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 10px; padding: 8px 9px; display: flex; flex-direction: column; gap: 5px; }
+.cfl-c b { font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.cfl-c b span { width: 18px; height: 18px; border-radius: 50%; background: #C5F82A; display: grid; place-items: center; font-size: 10px; flex: none; }
+.cfl-c q { font-size: 11px; font-weight: 650; line-height: 1.35; color: #33353D; }
+.plg { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 12px 10px; margin: 14px 0 12px; }
+.plg table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.plg th { background: #15171C; color: #fff; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 6px; text-align: left; }
+.plg td { border: 1px solid #E4E4DE; height: 30px; padding: 4px 6px; font-weight: 650; }
+.plg tr.plg-ex td { background: #F2FBD3; font-style: italic; }
 `;
 
 const html = e.pages

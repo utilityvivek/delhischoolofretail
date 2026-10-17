@@ -309,6 +309,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.options?.pick) add('pop-high', at(s.options.pick.at, startF, 0) + Math.round((s.options.pick.delay ?? 0) * fps) + 2, 0.34);
         if (s.rewind) add('whoosh', at(s.rewind.at, startF, 0) + Math.round((s.rewind.delay ?? 0) * fps), 0.36);
         if (s.clock) { const f = at(s.clock.at, startF, 10) + Math.round((s.clock.delay ?? 0) * fps); for (let j = 0; j < Math.floor(s.clock.seconds); j++) add('tick', f + j * fps, 0.16); }
+        if (s.promise) add('pop', at(s.promise.at, startF, 20) + Math.round((s.promise.delay ?? 0) * fps) + 4, 0.3);
         (s.flags?.items ?? []).forEach((x, j) => add('pop', at(x.at, startF, 20 + j * 30) + Math.round((x.delay ?? 0) * fps) + 2, 0.3));
         (s.trip?.legs ?? []).forEach((x, j) => add('whoosh-soft', at(x.at, startF, 20 + j * 40) + Math.round((x.delay ?? 0) * fps), 0.22));
         if (s.freeze) {
@@ -406,6 +407,20 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
       case 'docreceipt':
         s.items.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 30) + Math.round((x.delay ?? 0) * fps) + 1, 0.3));
         if (s.total) add('chime', at(s.total.at, startF, 0) + Math.round((s.total.delay ?? 0) * fps) + 2, 0.28);
+        break;
+      case 'docphone': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('whoosh-soft', startF + 2, 0.22);
+        s.lines.forEach((l, j) => add(s.mode === 'message' ? 'pop-high' : 'tick', d(l, 20 + j * 40) + 2, 0.3));
+        (s.side?.items ?? []).forEach((x, j) => add('click', d(x, 40 + j * 40) + 2, 0.26));
+        break;
+      }
+      case 'docaxis':
+        s.pins.forEach((p, j) => add('pop', at(p.at, startF, 20 + j * 40) + Math.round((p.delay ?? 0) * fps) + 10, 0.34));
+        if (s.bracket) add('tick', at(s.bracket.at, startF, 0) + Math.round((s.bracket.delay ?? 0) * fps) + 2, 0.28);
+        break;
+      case 'docweek':
+        s.entries.forEach((e, j) => add('pop', at(e.at, startF, 20 + j * 30) + Math.round((e.delay ?? 0) * fps) + 2, 0.3));
         break;
       case 'slate':
         add('whoosh-soft', startF, 0.22);

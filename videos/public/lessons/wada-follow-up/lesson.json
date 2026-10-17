@@ -1,0 +1,616 @@
+{
+  "title": "Keep Your Promise: Follow-up",
+  "titleHi": "Wada kiya hai toh nibhao: follow-up",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Somvaar ki shaam. Ek eyewear store. Sharma ji naye chashme ka order dete hain.",
+      "say": "सोमवार की शाम। एक आईवियर स्टोर। शर्मा जी नए चश्मे का ऑर्डर देते हैं।",
+      "tag": "calm",
+      "start": 0.12,
+      "end": 5.663
+    },
+    {
+      "id": "l2",
+      "text": "Counter par Neha hain. Woh kehti hain: “Sharma ji, Guruvaar shaam paanch baje tak aapka chashma ready ho jaayega.”",
+      "say": "काउंटर पर नेहा हैं। वो कहती हैं: “शर्मा जी, गुरुवार शाम पाँच बजे तक आपका चश्मा रेडी हो जाएगा।”",
+      "tag": "warmly",
+      "start": 5.713,
+      "end": 12.31
+    },
+    {
+      "id": "l3",
+      "text": "Yeh ek wada hai. Aur customer ise yaad rakhte hain, chahe hum bhool jaayein.",
+      "say": "ये एक वादा है। और कस्टमर इसे याद रखते हैं, चाहे हम भूल जाएँ।",
+      "tag": "serious",
+      "start": 12.36,
+      "end": 17.19
+    },
+    {
+      "id": "l4",
+      "text": "Budhvaar ko lab se message aata hai: lens ek din der se aayenge.",
+      "say": "बुधवार को लैब से मैसेज आता है: लेंस एक दिन देर से आएँगे।",
+      "tag": "calm",
+      "start": 17.24,
+      "end": 21.35
+    },
+    {
+      "id": "l5",
+      "text": "Aksar aise mein kuch nahi hota. Guruvaar ko Sharma ji aate hain, aur pata chalta hai ki chashma ready nahi hai.",
+      "say": "अक्सर ऐसे में कुछ नहीं होता। गुरुवार को शर्मा जी आते हैं, और पता चलता है कि चश्मा रेडी नहीं है।",
+      "tag": "serious",
+      "start": 21.4,
+      "end": 27.91
+    },
+    {
+      "id": "l6",
+      "text": "Unka chakkar bekaar gaya. Aur thoda bharosa bhi.",
+      "say": "उनका चक्कर बेकार गया। और थोड़ा भरोसा भी।",
+      "tag": "serious",
+      "start": 27.96,
+      "end": 31.19
+    },
+    {
+      "id": "l7",
+      "text": "Ek research ka dilchasp nateeja hai: wada todne ka nuksaan bada hota hai. Par wade se zyaada dene ka faayda, wada nibhaane se zyaada nahi milta.",
+      "say": "एक रिसर्च का दिलचस्प नतीजा है: वादा तोड़ने का नुकसान बड़ा होता है। पर वादे से ज़्यादा देने का फ़ायदा, वादा निभाने से ज़्यादा नहीं मिलता।",
+      "tag": "confident",
+      "start": 31.24,
+      "end": 40.31
+    },
+    {
+      "id": "l8",
+      "text": "Yaani sabse zaroori hai: jo kaha, woh kijiye. Aur na ho sake, toh samay rehte bataaiye.",
+      "say": "यानी सबसे ज़रूरी है: जो कहा, वो कीजिए। और ना हो सके, तो समय रहते बताइए।",
+      "tag": "confident",
+      "start": 40.36,
+      "end": 46.31
+    },
+    {
+      "id": "l9",
+      "text": "Neha teen kaam karti hain. Pehla: wada likh leti hain. Order slip par, aur phone ke reminder mein.",
+      "say": "नेहा तीन काम करती हैं। पहला: वादा लिख लेती हैं। ऑर्डर स्लिप पर, और फ़ोन के रिमाइंडर में।",
+      "tag": "calm",
+      "start": 46.36,
+      "end": 52.63
+    },
+    {
+      "id": "l10",
+      "text": "Doosra: der ka pata chalte hi, Budhvaar ko hi, khud call karti hain.",
+      "say": "दूसरा: देर का पता चलते ही, बुधवार को ही, ख़ुद कॉल करती हैं।",
+      "tag": "calm",
+      "start": 52.68,
+      "end": 57.023
+    },
+    {
+      "id": "l11",
+      "text": "“Sharma ji, aapke lens ek din der se aa rahe hain. Maafi chahti hoon. Shukravaar shaam paanch baje tak chashma pakka ready hoga. Main subah confirm kar doongi.”",
+      "say": "“शर्मा जी, आपके लेंस एक दिन देर से आ रहे हैं। माफ़ी चाहती हूँ। शुक्रवार शाम पाँच बजे तक चश्मा पक्का रेडी होगा। मैं सुबह कन्फ़र्म कर दूँगी।”",
+      "tag": "warmly",
+      "start": 57.073,
+      "end": 65.823
+    },
+    {
+      "id": "l12",
+      "text": "Teesra: naya wada bhi nibhaati hain. Shukravaar subah phir call: “Sharma ji, aapka chashma ready hai.”",
+      "say": "तीसरा: नया वादा भी निभाती हैं। शुक्रवार सुबह फिर कॉल: “शर्मा जी, आपका चश्मा रेडी है।”",
+      "tag": "warmly",
+      "start": 65.873,
+      "end": 72.23
+    },
+    {
+      "id": "l13",
+      "text": "Der hui. Par Sharma ji ko sab pehle se pata tha, aur unka ek bhi chakkar bekaar nahi gaya.",
+      "say": "देर हुई। पर शर्मा जी को सब पहले से पता था, और उनका एक भी चक्कर बेकार नहीं गया।",
+      "tag": "warmly",
+      "start": 72.28,
+      "end": 78.07
+    },
+    {
+      "id": "l14",
+      "text": "Wada likhiye. Der ho, toh pehle bataaiye. Naya samay dijiye. Aur us wade ko bhi nibhaaiye.",
+      "say": "वादा लिखिए। देर हो, तो पहले बताइए। नया समय दीजिए। और उस वादे को भी निभाइए।",
+      "tag": "confident",
+      "start": 78.12,
+      "end": 84.53
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "stamp": {
+        "text": "Eyewear store · Somvaar, shaam 6:10",
+        "delay": 0.2
+      },
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 300,
+              "snap": true,
+              "look": "right"
+            },
+            "camera": 1300
+          },
+          {
+            "at": "l1",
+            "delay": 0.5,
+            "customer": {
+              "x": 1440
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 3.12,
+            "associate": {
+              "look": "left"
+            }
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1600,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1.02,
+        1.07
+      ],
+      "lowerThird": {
+        "name": "Neha",
+        "role": "Optical associate",
+        "side": "right",
+        "at": "l2",
+        "delay": 0.3
+      },
+      "promise": {
+        "text": "Guruvaar · shaam 5 baje",
+        "at": "l2",
+        "delay": 3.33
+      },
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right"
+            },
+            "camera": 1600
+          }
+        ],
+        "zoom": 1.6,
+        "focusY": 440
+      },
+      "reel": {
+        "zoom": 0.95,
+        "camera": 1600,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "grade": "warm",
+      "push": [
+        1,
+        1.04
+      ],
+      "promise": {
+        "text": "Guruvaar · shaam 5 baje",
+        "delay": 0.1
+      },
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1250
+          },
+          {
+            "at": "l3",
+            "delay": 0.3,
+            "customer": {
+              "x": 420,
+              "look": "left"
+            }
+          }
+        ],
+        "zoom": 1,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1500,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "docphone",
+      "from": "l4",
+      "mode": "message",
+      "title": "LensLab · Orders",
+      "sub": "Budhvaar, 11:20",
+      "lines": [
+        {
+          "text": "Order #2481 (Sharma ji): lens 1 din late. Shukravaar subah tak pahunchenge.",
+          "from": "them",
+          "at": "l4",
+          "delay": 1.12
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l5",
+      "grade": "mono",
+      "push": [
+        1,
+        1.06
+      ],
+      "tag": "Bina follow-up",
+      "stamp": {
+        "text": "Guruvaar, shaam 5:00",
+        "at": "l5",
+        "delay": 2.28
+      },
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 600,
+              "snap": true,
+              "look": "right"
+            },
+            "camera": 1500
+          },
+          {
+            "at": "l5",
+            "delay": 2.28,
+            "customer": {
+              "x": 1440
+            }
+          },
+          {
+            "at": "l5",
+            "delay": 4.16,
+            "associate": {
+              "look": "left",
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l5",
+            "delay": 4.36,
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, abhi ready nahi hua."
+            }
+          },
+          {
+            "at": "l6",
+            "delay": 0.4,
+            "customer": {
+              "look": "down"
+            }
+          }
+        ],
+        "zoom": 1.3,
+        "focusY": 410
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1600,
+        "focusY": 440
+      }
+    },
+    {
+      "type": "docaxis",
+      "from": "l7",
+      "kicker": "Research · wade ka hisaab",
+      "ends": [
+        "Bharosa ghata",
+        "Bharosa badha"
+      ],
+      "pins": [
+        {
+          "label": "Wada toda",
+          "pos": -0.72,
+          "tone": "red",
+          "at": "l7",
+          "delay": 2.84
+        },
+        {
+          "label": "Wade se zyaada",
+          "pos": 0.62,
+          "tone": "grey",
+          "at": "l7",
+          "delay": 5.04
+        },
+        {
+          "label": "Wada nibhaaya",
+          "pos": 0.5,
+          "tone": "lime",
+          "at": "l7",
+          "delay": 7.48
+        }
+      ],
+      "bracket": {
+        "from": 2,
+        "to": 1,
+        "text": "Lagbhag barabar",
+        "at": "l7",
+        "delay": 8.52
+      },
+      "source": "Gneezy & Epley (2014), Social Psychological and Personality Science · lab experiments"
+    },
+    {
+      "type": "docphone",
+      "from": "l9",
+      "mode": "reminder",
+      "title": "Sharma ji ko call: chashma status",
+      "sub": "4:00",
+      "lines": [
+        {
+          "text": "Order #2481 · naye chashme",
+          "at": "l9",
+          "delay": 0.6
+        },
+        {
+          "text": "Wada: Guruvaar, shaam 5 baje",
+          "at": "l9",
+          "delay": 1.2
+        }
+      ],
+      "side": {
+        "title": "Wada register",
+        "items": [
+          {
+            "text": "Order slip par likha",
+            "at": "l9",
+            "delay": 3.84
+          },
+          {
+            "text": "Phone reminder lagaaya",
+            "at": "l9",
+            "delay": 5.4
+          }
+        ]
+      }
+    },
+    {
+      "type": "docphone",
+      "from": "l10",
+      "mode": "call",
+      "title": "Sharma ji",
+      "sub": "Outgoing call · Budhvaar",
+      "lines": [
+        {
+          "text": "Sharma ji, aapke lens ek din der se aa rahe hain.",
+          "at": "l11",
+          "delay": 0.1
+        },
+        {
+          "text": "Maafi chahti hoon.",
+          "at": "l11",
+          "delay": 3.06
+        },
+        {
+          "text": "Shukravaar shaam paanch baje tak chashma pakka ready hoga.",
+          "at": "l11",
+          "delay": 4.09
+        },
+        {
+          "text": "Main subah confirm kar doongi.",
+          "at": "l11",
+          "delay": 7.21
+        }
+      ],
+      "side": {
+        "title": "Call mein",
+        "items": [
+          {
+            "text": "Der ki wajah",
+            "at": "l11",
+            "delay": 1.89
+          },
+          {
+            "text": "Maafi",
+            "at": "l11",
+            "delay": 3.06
+          },
+          {
+            "text": "Naya, pakka samay",
+            "at": "l11",
+            "delay": 6.13
+          },
+          {
+            "text": "Agla update kab",
+            "at": "l11",
+            "delay": 7.61
+          }
+        ]
+      }
+    },
+    {
+      "type": "docphone",
+      "from": "l12",
+      "mode": "call",
+      "title": "Sharma ji",
+      "sub": "Shukravaar · subah 10:05",
+      "lines": [
+        {
+          "text": "Sharma ji, aapka chashma ready hai.",
+          "at": "l12",
+          "delay": 4.15
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l13",
+      "grade": "warm",
+      "push": [
+        1,
+        1.05
+      ],
+      "stamp": {
+        "text": "Shukravaar, shaam 5:00",
+        "delay": 0.2
+      },
+      "promise": {
+        "label": "WADA PURA",
+        "text": "Shukravaar · 5 baje ✓",
+        "delay": 0.8
+      },
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "camera": 1580
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 440
+      },
+      "reel": {
+        "zoom": 0.95,
+        "camera": 1600,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "docweek",
+      "from": "l14",
+      "title": "Sharma ji ka order · is hafte",
+      "days": [
+        "Som",
+        "Mangal",
+        "Budh",
+        "Guru",
+        "Shukra"
+      ],
+      "entries": [
+        {
+          "day": 0,
+          "text": "Wada likha: Guru, 5 baje",
+          "tone": "lime",
+          "at": "l14",
+          "delay": 0.05
+        },
+        {
+          "day": 2,
+          "text": "Der? Pehle call kiya",
+          "tone": "coral",
+          "at": "l14",
+          "delay": 1.16
+        },
+        {
+          "day": 2,
+          "text": "Naya samay: Shukra, 5 baje",
+          "tone": "lime",
+          "at": "l14",
+          "delay": 3.16
+        },
+        {
+          "day": 4,
+          "text": "Wada nibhaaya ✓",
+          "tone": "ink",
+          "at": "l14",
+          "delay": 4.65
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

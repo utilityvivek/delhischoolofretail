@@ -1293,3 +1293,66 @@ export const ImpulseRack: React.FC<{ x: number; width?: number }> = ({ x, width 
     </g>
   );
 };
+
+// ---------- eyewear store
+
+// Eye-test corner: a letter chart on the wall and an exam chair.
+export const EyeTestCorner: React.FC<{ x: number }> = ({ x }) => (
+  <g>
+    <rect x={x} y={FLOOR - 620} width={190} height={250} rx={10} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+    {['E', 'F P', 'T O Z', 'L P E D', 'P E C F D'].map((r, i) => (
+      <text key={i} x={x + 95} y={FLOOR - 560 + i * 44} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={46 - i * 8} letterSpacing={2} fill={P.ink}>{r}</text>
+    ))}
+    <g transform={`translate(${x + 230} 0)`}>
+      <rect x={0} y={FLOOR - 250} width={120} height={150} rx={18} fill="#4B5D7C" />
+      <rect x={-10} y={FLOOR - 110} width={150} height={40} rx={14} fill="#3E4E6A" />
+      <rect x={60} y={FLOOR - 70} width={14} height={64} fill={P.steel} />
+      <rect x={20} y={FLOOR - 10} width={94} height={10} rx={4} fill={P.inkSoft} />
+    </g>
+  </g>
+);
+
+// Pickup shelf: cubbies of order envelopes with name labels, under a sign.
+export const PickupShelf: React.FC<{ x: number; width?: number }> = ({ x, width = 400 }) => {
+  const top = FLOOR - 560, cols = 4, rows = 3, cw = width / cols, rh = 82;
+  return (
+    <g>
+      <rect x={x - 10} y={top - 70} width={width + 20} height={56} rx={10} fill={P.ink} />
+      <rect x={x + 10} y={top - 56} width={26} height={26} rx={6} fill={P.lime} />
+      <text x={x + 48} y={top - 34} fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={24} letterSpacing={2} fill={P.surface}>READY FOR PICKUP</text>
+      <rect x={x - 10} y={top - 10} width={width + 20} height={rows * rh + 20} rx={8} fill="#D8CDBB" />
+      {Array.from({ length: rows * cols }, (_, i) => {
+        const cx = x + (i % cols) * cw, cy = top + Math.floor(i / cols) * rh;
+        return (
+          <g key={i}>
+            <rect x={cx + 4} y={cy + 4} width={cw - 8} height={rh - 10} rx={4} fill="#EFE7DA" />
+            {(i * 7) % 3 !== 0 ? <rect x={cx + 14} y={cy + 22} width={cw - 28} height={rh - 30} rx={3} fill={['#F5E6C8', '#E2D6C3', '#FFFFFF'][i % 3]} stroke="rgba(21,23,28,0.15)" strokeWidth={2} /> : null}
+            {(i * 7) % 3 !== 0 ? <rect x={cx + 22} y={cy + 32} width={cw - 60} height={8} rx={3} fill={P.inkSoft} /> : null}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// Order desk: counter with order slips, a desk phone and a small POS.
+export const OrderDesk: React.FC<{ x: number; width?: number }> = ({ x, width = 420 }) => {
+  const top = FLOOR - 230;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={224} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x - 10} y={top - 14} width={width + 20} height={22} rx={8} fill="#E3E1DA" stroke={P.borderStrong} strokeWidth={2} />
+      <rect x={x + 30} y={top + 40} width={width - 60} height={56} rx={10} fill="#2F3A4A" />
+      <rect x={x + 46} y={top + 60} width={30} height={14} rx={4} fill={P.lime} />
+      {/* order slips */}
+      {[0, 1, 2].map((i) => <rect key={i} x={x + 40 + i * 8} y={top - 28 - i * 4} width={86} height={14} rx={2} fill={['#FFFFFF', '#F5E6C8', '#FFFFFF'][i]} stroke="rgba(21,23,28,0.2)" strokeWidth={1.5} transform={`rotate(${-4 + i * 3} ${x + 80} ${top - 20})`} />)}
+      {/* desk phone */}
+      <g transform={`translate(${x + width - 120} ${top - 14})`}>
+        <path d="M-40 0 L-30 -34 L40 -34 L50 0 Z" fill={P.ink} />
+        <rect x={-36} y={-50} width={80} height={20} rx={10} fill="#2F3238" />
+        <rect x={-10} y={-26} width={30} height={14} rx={3} fill="#9DB4CF" />
+      </g>
+      <Specs x={x + 170} y={top - 22} c="#8C6A4F" s={0.7} round />
+    </g>
+  );
+};

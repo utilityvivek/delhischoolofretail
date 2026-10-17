@@ -11,7 +11,7 @@ import { STORE_BRANDING } from './branding';
 
 export type Look = 'forward' | 'down' | 'left' | 'right';
 export type Mouth = 'neutral' | 'smile' | 'talk';
-export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box';
+export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box' | 'phone';
 export type Variant = 'soft' | 'ink';
 export type Outfit = 'polo' | 'shirt' | 'tee' | 'kurta' | 'kurti' | 'jacket';
 export type Hair = 'bun' | 'long' | 'short' | 'ponytail' | 'curly' | 'side' | 'bob' | 'braid' | 'grey' | 'turban';
@@ -134,6 +134,9 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     // one hand marks the beats; every few seconds it opens out in a sweep
     const b = beat(0), sweep = talking ? Math.max(0, Math.sin(g * 0.35)) : 0;
     Rt = place(ax, 14, 78, 26 + 6 * b + 34 * sweep, 60 - 14 * Math.abs(b) - 10 * sweep);
+  } else if (arms === 'phone') {
+    // right hand up at the ear holding a phone
+    Rt = place(ax, 40, 34, -10, (G.headY + 4 - ay) / k);
   } else if (arms === 'box') {
     // carrying a shoebox in front at the waist, a hand on each end
     L = place(-ax, -14, 80, 22, 120);
@@ -492,6 +495,13 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       {arm(Rt, 'ar', false, arms === 'explain' || arms === 'emphasis')}
       {bill}
       {head}
+      {arms === 'phone' ? (
+        <g transform={`translate(${Rt.hx + 2} ${Rt.hy - 4}) rotate(-12)`}>
+          <rect x={-11} y={-34} width={22} height={52} rx={6} fill={P.ink} />
+          <rect x={-7} y={-28} width={14} height={36} rx={3} fill="#2F3A4A" />
+          <circle cx={0} cy={6} r={G.handR} fill={style.skin} {...ol} />
+        </g>
+      ) : null}
       {braid ? <g transform={`translate(0 ${G.headY + nod}) scale(${kx} ${ky})`}>{braid}</g> : null}
     </g>
   );

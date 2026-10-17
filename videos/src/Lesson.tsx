@@ -59,7 +59,7 @@ import { Swipe } from './scenes/Swipe';
 import { Loop } from './scenes/Loop';
 import { Tower } from './scenes/Tower';
 import { NoteCard } from './scenes/NoteCard';
-import { Chapter, DocBox, DocHourglass, DocQueue, DocReceipt, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
+import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -145,6 +145,9 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'docqueue': return <DocQueue scene={scene} />;
     case 'dochourglass': return <DocHourglass scene={scene} />;
     case 'docreceipt': return <DocReceipt scene={scene} />;
+    case 'docphone': return <DocPhone scene={scene} />;
+    case 'docaxis': return <DocAxis scene={scene} />;
+    case 'docweek': return <DocWeek scene={scene} />;
   }
 };
 

@@ -293,6 +293,8 @@ export type Scene = SceneBase &
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
         tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
         rewind?: { at?: string; delay?: number }; // from this cue the shot plays backwards at 3x under a VHS rewind look
+        // a hanging tag with the promise made in this shot
+        promise?: { label?: string; text: string; at?: string; delay?: number };
         // warning flags pinned to the shot (what makes this a case to escalate)
         flags?: { items: { text: string; icon: IconName; tone?: 'red' | 'amber'; at?: string; delay?: number }[] };
         // stopwatch counting up (in minutes, sped up) while the fix happens
@@ -500,6 +502,32 @@ export type Scene = SceneBase &
         items: { text: string; at?: string; delay?: number }[];
         total?: { label: string; value: string; at?: string; delay?: number };
         foot?: string;
+      }
+    | {
+        // a phone close-up: a message thread, a call screen with live transcript, or a reminder;
+        // an optional side card ticks off points as they are said
+        type: 'docphone';
+        mode: 'message' | 'call' | 'reminder';
+        title: string;
+        sub?: string;
+        lines: { text: string; from?: 'them' | 'me'; at?: string; delay?: number }[];
+        side?: { title: string; items: { text: string; at?: string; delay?: number }[] };
+      }
+    | {
+        // a scale from losing trust to gaining it; pins drop at their positions, a bracket can join two
+        type: 'docaxis';
+        kicker?: string;
+        ends: [string, string];
+        pins: { label: string; pos: number; tone: 'red' | 'lime' | 'grey'; at?: string; delay?: number }[];
+        bracket?: { from: number; to: number; text: string; at?: string; delay?: number };
+        source?: string;
+      }
+    | {
+        // a week planner page as the recap: entries pinned to days on cue
+        type: 'docweek';
+        title?: string;
+        days: string[];
+        entries: { day: number; text: string; tone?: 'lime' | 'coral' | 'ink'; at?: string; delay?: number }[];
       }
     | {
         type: 'chapter';

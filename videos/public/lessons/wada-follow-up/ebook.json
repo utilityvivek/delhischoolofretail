@@ -1,0 +1,231 @@
+{
+  "title": "Keep Your Promise: Follow-up",
+  "subtitle": "Customer ko diya har samay ek wada hai. Use likhiye, nibhaaiye, aur na nibha sakein toh samay rehte bataaiye.",
+  "learn": [
+    "Wada todne, nibhaane aur usse zyaada dene ka asar",
+    "Der ho toh follow-up call kaise karein",
+    "Wade likhne aur yaad rakhne ka tareeka"
+  ],
+  "readTime": "6 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Keep Your Promise: Follow-up",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Ghatna",
+          "title": "Guruvaar, paanch baje"
+        },
+        {
+          "t": "story",
+          "icon": "clock",
+          "text": "Somvaar ki shaam, ek eyewear store. Sharma ji naye chashme ka order dete hain. Neha kehti hain: “Guruvaar shaam paanch baje tak ready ho jaayega.” Budhvaar ko lab ka message aata hai: lens ek din der se aayenge. Ab kya hoga, yeh Neha par hai."
+        },
+        {
+          "t": "weekstrip",
+          "title": "Ek hi hafta, do tareeke",
+          "days": [
+            "Som",
+            "Mangal",
+            "Budh",
+            "Guru",
+            "Shukra"
+          ],
+          "rows": [
+            {
+              "label": "Bina follow-up",
+              "tone": "no",
+              "cells": [
+                "Wada: Guru 5 baje",
+                "",
+                "Lab ka message, kisi ko nahi bataaya",
+                "Sharma ji aaye: chashma ready nahi",
+                "Phir aana pada"
+              ]
+            },
+            {
+              "label": "Neha ka tareeka",
+              "tone": "ok",
+              "cells": [
+                "Wada likha, reminder lagaaya",
+                "",
+                "Turant call: der, maafi, naya samay",
+                "Koi bekaar chakkar nahi",
+                "Subah confirm call, shaam ko chashma"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "trustscale",
+          "title": "Research: wade ka hisaab",
+          "ends": [
+            "Bharosa ghata",
+            "Bharosa badha"
+          ],
+          "pins": [
+            {
+              "label": "Wada toda",
+              "pos": -0.72,
+              "tone": "red"
+            },
+            {
+              "label": "Wada nibhaaya",
+              "pos": 0.48,
+              "tone": "lime"
+            },
+            {
+              "label": "Wade se zyaada",
+              "pos": 0.62,
+              "tone": "grey"
+            }
+          ],
+          "note": "Wada todne ka nuksaan bada tha. Par wade se zyaada karne ka faayda, wada nibhaane se zyaada nahi nikla. Isliye bada vaada mat kijiye; jo kahein, woh pakka kijiye.",
+          "source": "Gneezy & Epley (2014), Social Psychological and Personality Science. Lab experiments, retail store mein nahi."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Wada nibhaane ke teen kaam"
+        },
+        {
+          "t": "trio",
+          "items": [
+            {
+              "t": "Wada likhiye",
+              "d": "Order slip par, aur phone ke reminder mein. Yaad ke bharose mat rahiye.",
+              "ex": "Reminder: Guru 4 baje · Sharma ji ko call"
+            },
+            {
+              "t": "Der ho, toh pehle bataaiye",
+              "d": "Der ka pata chalte hi customer ko khud call kijiye. Unke aane ka intezaar mat kijiye.",
+              "ex": "Sharma ji, lens ek din der se aa rahe hain."
+            },
+            {
+              "t": "Naya wada bhi nibhaaiye",
+              "d": "Naya samay dijiye jo pakka ho, aur us din khud confirm kijiye.",
+              "ex": "Sharma ji, aapka chashma ready hai."
+            }
+          ]
+        },
+        {
+          "t": "callflow",
+          "title": "Der wali call: chaar hisse",
+          "parts": [
+            {
+              "t": "Wajah",
+              "say": "Aapke lens ek din der se aa rahe hain."
+            },
+            {
+              "t": "Maafi",
+              "say": "Maafi chahti hoon."
+            },
+            {
+              "t": "Naya, pakka samay",
+              "say": "Shukravaar shaam paanch baje tak ready hoga."
+            },
+            {
+              "t": "Agla update kab",
+              "say": "Main subah confirm kar doongi."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Wada chhota, par pakka",
+          "text": "Samay thoda aage ka bataaiye, jo aap pakka nibha sakein. “Shaayad kal tak” se behtar hai “Parson shaam tak, pakka.” Aur agar jaldi ho jaaye, toh ek call kar dijiye."
+        },
+        {
+          "t": "quiz",
+          "title": "Jaldi jaanchiye: wada pakka hai ya kachcha?",
+          "items": [
+            {
+              "q": "“Kal tak ho jaayega, shaayad.”"
+            },
+            {
+              "q": "“Shukravaar shaam paanch baje tak. Main subah confirm karungi.”"
+            },
+            {
+              "q": "Lab ki der ka pata tha, par customer ke aane par bataaya."
+            },
+            {
+              "q": "Naya samay diya, aur us din khud call karke bataaya."
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Kachcha: samay saaf nahi",
+            "Pakka: samay + agla update",
+            "Kachcha: samay rehte nahi bataaya",
+            "Pakka: naya wada nibhaaya"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Wada register"
+        },
+        {
+          "t": "p",
+          "text": "Har wada jo aap customer ko dete hain, ek line mein likhiye. Shift ke shuru mein dekhiye ki aaj kaunse wade pure karne hain, aur shift ke ant mein tick kijiye."
+        },
+        {
+          "t": "promiselog",
+          "head": [
+            "Customer",
+            "Kya wada",
+            "Kab tak",
+            "Reminder",
+            "Update diya",
+            "Pura"
+          ],
+          "example": [
+            "Sharma ji",
+            "Chashma ready",
+            "Guru 5 baje",
+            "Guru 4 baje",
+            true,
+            true
+          ],
+          "rows": 6,
+          "boxes": 2
+        },
+        {
+          "t": "scenario",
+          "title": "Abhyaas",
+          "items": [
+            {
+              "who": "Customer",
+              "text": "“Mera alteration kal shaam tak ho jaayega na?” Tailor ne bataaya hai ki kal dopahar tak kaam khatam hoga.",
+              "asks": [
+                "Aap kya wada karenge, aur kis samay ka?",
+                "Use kahan likhenge?",
+                "Agar der ho jaaye, toh kab aur kaise bataayenge?"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Jo kaha, woh kijiye. Na ho sake, toh pehle bataaiye.",
+          "hl": "Jo kaha, woh kijiye.",
+          "sub": "Likhiye · Pehle bataaiye · Naya samay · Nibhaaiye"
+        }
+      ]
+    }
+  ]
+}
