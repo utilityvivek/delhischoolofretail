@@ -142,14 +142,16 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
     const mp = interpolate(frame - at(m.at, 0), [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
     const y = m.y ?? FLOOR + 70;
     const x2 = m.x1 + (m.x2 - m.x1) * mp;
+    // a short line would vanish under the pill, so the pill sits above it
+    const py = m.x2 - m.x1 < 400 ? y - 66 : y;
     measureEl = mp > 0 ? (
       <g>
         <line x1={m.x1} y1={y} x2={x2} y2={y} stroke={P.ink} strokeWidth={6} strokeDasharray="18 12" strokeLinecap="round" />
         <line x1={m.x1} y1={y - 22} x2={m.x1} y2={y + 22} stroke={P.ink} strokeWidth={6} strokeLinecap="round" />
         {mp > 0.95 ? <line x1={m.x2} y1={y - 22} x2={m.x2} y2={y + 22} stroke={P.ink} strokeWidth={6} strokeLinecap="round" /> : null}
         <g opacity={Math.max(0, (mp - 0.6) / 0.4)}>
-          <rect x={(m.x1 + m.x2) / 2 - 130} y={y - 36} width={260} height={72} rx={36} fill={P.lime} />
-          <text x={(m.x1 + m.x2) / 2} y={y + 13} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={38} fill={P.ink}>{m.text}</text>
+          <rect x={(m.x1 + m.x2) / 2 - 130} y={py - 36} width={260} height={72} rx={36} fill={P.lime} />
+          <text x={(m.x1 + m.x2) / 2} y={py + 13} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={38} fill={P.ink}>{m.text}</text>
         </g>
       </g>
     ) : null;

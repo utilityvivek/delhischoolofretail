@@ -614,13 +614,13 @@
             "x1": 1585,
             "x2": 1775,
             "text": "~1 haath",
-            "y": 490
+            "y": 480
           }
         },
         "reel": {
-          "zoom": 1.3,
+          "zoom": 1.2,
           "camera": 1680,
-          "focusY": 520
+          "focusY": 640
         }
       },
       "focus": [
