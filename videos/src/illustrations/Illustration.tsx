@@ -4,7 +4,7 @@ import { C, FONT, SPRING } from '../brand';
 import { useScene } from '../context';
 import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
-import { CAST, DEFAULT_CAST } from './cast';
+import { CAST, DEFAULT_CAST, PERSON_VARIANT } from './cast';
 import { AisleShelf, ApplianceWall, BillingCounter, HangSign, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
@@ -127,11 +127,11 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const label = spring({ frame: frame - delay - 6, fps, config: SPRING.snappy });
 
   const assocEl = assoc.visible ? (
-    <Person style={assocStyle} x={assoc.x} y={FLOOR}
+    <Person variant={PERSON_VARIANT} style={assocStyle} x={assoc.x} y={FLOOR}
       pose={{ look: folding ? 'down' : assoc.look, mouth: talk('associate') ?? assoc.mouth, arms: folding ? 'fold' : assoc.arms, walk: assoc.walk, talkPhase: frame * 0.9 }} />
   ) : null;
   const custEl = cust.visible ? (
-    <Person style={custStyle} x={cust.x} y={FLOOR}
+    <Person variant={PERSON_VARIANT} style={custStyle} x={cust.x} y={FLOOR}
       pose={{ look: cust.look, mouth: talk('customer') ?? cust.mouth, arms: cust.arms, walk: cust.walk, talkPhase: frame * 0.9 }} />
   ) : null;
 

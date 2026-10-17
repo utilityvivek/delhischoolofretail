@@ -114,7 +114,12 @@ with price tag) and `mall` (storefronts, `measure` marker). Actors:
 `associate` (ink uniform, lime lanyard, name badge) and `customer`, with `x`,
 `look`, `mouth`, `arms` (down, fold, wave, open, bag, bill), plus `folding`, `bubble` and `camera` beats keyed to
 script line ids. **Vary people and places (owner rule): never reuse the same characters or the
-same setting in consecutive lessons.** Pick a cast per visual
+same setting in consecutive lessons.** **Non-Muslim characters only (owner rule).** Castable: associates Ritu,
+Neha, Priya, Rohit, Vikram, Harpreet; customers Meera, Anjali, Sneha, Kavita, Rahul, Arjun,
+Sharma ji. Farhan, Aman and Sara are retired (kept in `cast.ts` only so older lessons render);
+never cast them. The character chart (`npx remotion still CastChart out/cast-chart.png
+--props='{"variant":"soft","label":"..."}'`) shows the cast, expressions and poses; the drawing
+style for every scene is `PERSON_VARIANT` in `cast.ts` (`soft` or `ink`). Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
 `supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `grocery` (billing exit + Aisle 4 with
