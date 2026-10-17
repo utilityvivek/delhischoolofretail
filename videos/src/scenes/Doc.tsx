@@ -653,7 +653,7 @@ export const DocBuild: React.FC<{ scene: Extract<Scene, { type: 'docbuild' }> }>
             );
           })}
         </div>
-        {scene.foot && frame >= footF ? <div style={{ fontSize: R ? 40 : 40, fontWeight: 740, color: C.surface, opacity: fp, transform: `translateY(${(1 - fp) * 10}px)` }}>{scene.foot.text}</div> : null}
+        {scene.foot && frame >= footF && !R ? <div style={{ fontSize: R ? 40 : 40, fontWeight: 740, color: C.surface, opacity: fp, transform: `translateY(${(1 - fp) * 10}px)` }}>{scene.foot.text}</div> : null}
       </div>
     </AbsoluteFill>
   );

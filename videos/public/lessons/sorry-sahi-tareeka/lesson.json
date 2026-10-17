@@ -408,7 +408,12 @@
       "kicker": "Research kya kehti hai",
       "lines": [
         {
-          "text": "Sabse zyaada asar: zimmedari lena.",
+          "text": "Maafi mein sabse zyaada asar, do cheezon ka:",
+          "at": "l11",
+          "delay": 1.6
+        },
+        {
+          "text": "Zimmedari lena.",
           "at": "l11",
           "delay": 4.8
         },
