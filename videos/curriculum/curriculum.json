@@ -266,10 +266,12 @@
           "n": 1,
           "title": "Listen to Complaints, Don't Get Defensive",
           "slug": "complaint-suno-defend-mat-karo",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Complaint suno, defend mat karo"
+          "status": "done",
+          "titleHi": "Complaint suno, defend mat karo",
+          "lessonSlug": "complaint-suno",
+          "format": "documentary"
         },
         {
           "n": 2,

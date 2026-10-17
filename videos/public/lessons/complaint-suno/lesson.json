@@ -4,7 +4,7 @@
   "lessonLabel": "Micro-lesson",
   "mode": "doc",
   "musicVolume": 0.12,
-  "voiceover": null,
+  "voiceover": "voiceover.mp3",
   "voice": {
     "provider": "elevenlabs",
     "model": "eleven_v4",
@@ -18,15 +18,15 @@
       "text": "Shanivaar ki shaam. Store mein sabse zyada bheed ka samay.",
       "say": "शनिवार की शाम। स्टोर में सबसे ज़्यादा भीड़ का समय।",
       "tag": "calm",
-      "start": 0.15,
-      "end": 4.15
+      "start": 0.16,
+      "end": 3.92
     },
     {
       "id": "l2",
       "text": "Help desk par Rahul ji aate hain. Haath mein ek thaila, aur aawaaz mein gussa.",
       "say": "हेल्प डेस्क पर राहुल जी आते हैं। हाथ में एक थैला, और आवाज़ में गुस्सा।",
-      "start": 4.5,
-      "end": 10.6
+      "start": 4.544,
+      "end": 9.6
     },
     {
       "id": "l3",
@@ -34,16 +34,16 @@
       "say": "वह कहते हैं: कल ही यह मिक्सर लिया था। आज चालू किया, तो चला ही नहीं।",
       "tag": "serious",
       "pauseBefore": "long",
-      "start": 11.5,
-      "end": 18.16
+      "start": 9.673,
+      "end": 14.16
     },
     {
       "id": "l4",
       "text": "Desk ke peeche Priya hain. Aise pal mein unke paas bas kuch second hote hain, yeh tay karne ke liye ki woh apna bachaav karengi, ya sunengi.",
       "say": "डेस्क के पीछे प्रिया हैं। ऐसे पल में उनके पास बस कुछ सेकंड होते हैं, यह तय करने के लिए कि वह अपना बचाव करेंगी, या सुनेंगी।",
       "tag": "calm",
-      "start": 18.51,
-      "end": 29.4
+      "start": 14.24,
+      "end": 22.88
     },
     {
       "id": "l5",
@@ -51,22 +51,22 @@
       "say": "पहला रास्ता: बचाव।",
       "tag": "serious",
       "pauseBefore": "long",
-      "start": 30.3,
-      "end": 31.79
+      "start": 22.96,
+      "end": 25.12
     },
     {
       "id": "l6",
       "text": "“Aapne theek se chalaaya hoga.” “Yeh toh company ka product hai.” “Haan haan, samajh gaye.”",
       "say": "आपने ठीक से चलाया होगा। यह तो कंपनी का प्रोडक्ट है। हाँ हाँ, समझ गए।",
-      "start": 32.14,
-      "end": 38.24
+      "start": 25.2,
+      "end": 30.24
     },
     {
       "id": "l7",
       "text": "Har aisi line ke saath customer ko lagta hai ki uski baat kaati ja rahi hai. Aur gussa badhta jaata hai.",
       "say": "हर ऐसी लाइन के साथ कस्टमर को लगता है कि उसकी बात काटी जा रही है। और गुस्सा बढ़ता जाता है।",
-      "start": 38.59,
-      "end": 46.81
+      "start": 30.32,
+      "end": 36.48
     },
     {
       "id": "l8",
@@ -74,8 +74,8 @@
       "say": "कस्टमर सर्विस ट्रेनिंग के कई गाइड्स एक ही बात याद दिलाते हैं: शिकायत आप पर हमला नहीं है। वह प्रोडक्ट या सर्विस के बारे में है।",
       "tag": "calm",
       "pauseBefore": "long",
-      "start": 47.71,
-      "end": 58.04
+      "start": 36.56,
+      "end": 45.36
     },
     {
       "id": "l9",
@@ -83,29 +83,29 @@
       "say": "दूसरा रास्ता: सुनना।",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 58.94,
-      "end": 60.43
+      "start": 45.44,
+      "end": 47.52
     },
     {
       "id": "l10",
       "text": "Priya Rahul ji ko poori baat kehne deti hain. Beech mein nahi toktin. Bas sir hilaakar kehti hain: ji, boliye.",
       "say": "प्रिया राहुल जी को पूरी बात कहने देती हैं। बीच में नहीं टोकतीं। बस सिर हिलाकर कहती हैं: जी, बोलिए।",
-      "start": 60.78,
-      "end": 68.98
+      "start": 47.6,
+      "end": 54.88
     },
     {
       "id": "l11",
       "text": "Phir zaroori baatein likhti hain: kab liya, kya hua, aur kab tak chahiye.",
       "say": "फिर ज़रूरी बातें लिखती हैं: कब लिया, क्या हुआ, और कब तक चाहिए।",
-      "start": 69.33,
-      "end": 75.02
+      "start": 54.96,
+      "end": 59.52
     },
     {
       "id": "l12",
       "text": "Aur jo suna, use dohraati hain: “Aapne kal mixer liya, aaj chalu nahi hua, aur aapko kal tak chahiye. Kya maine sahi samjha?”",
       "say": "और जो सुना, उसे दोहराती हैं: आपने कल मिक्सर लिया, आज चालू नहीं हुआ, और आपको कल तक चाहिए। क्या मैंने सही समझा?",
-      "start": 75.37,
-      "end": 85.09
+      "start": 59.6,
+      "end": 67.52
     },
     {
       "id": "l13",
@@ -113,8 +113,8 @@
       "say": "राहुल जी की आवाज़ धीमी पड़ती है। पहली बार उन्हें लगता है कि उनकी बात सुनी गई।",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 85.99,
-      "end": 92.67
+      "start": 67.68,
+      "end": 73.28
     },
     {
       "id": "l14",
@@ -122,29 +122,29 @@
       "say": "तीन सीख।",
       "tag": "confident",
       "pauseBefore": "long",
-      "start": 93.57,
-      "end": 94.49
+      "start": 73.36,
+      "end": 74.48
     },
     {
       "id": "l15",
       "text": "Poori baat suniye. Beech mein mat tokiye.",
       "say": "पूरी बात सुनिए। बीच में मत टोकिए।",
-      "start": 94.84,
-      "end": 97.69
+      "start": 74.547,
+      "end": 77.6
     },
     {
       "id": "l16",
       "text": "Bachaav ki jagah, samajh dikhaaiye.",
       "say": "बचाव की जगह, समझ दिखाइए।",
-      "start": 98.04,
-      "end": 100.29
+      "start": 77.68,
+      "end": 79.92
     },
     {
       "id": "l17",
       "text": "Aur jo suna, use dohraaiye.",
       "say": "और जो सुना, उसे दोहराइए।",
-      "start": 100.64,
-      "end": 102.89
+      "start": 80.0,
+      "end": 82.24
     },
     {
       "id": "l18",
@@ -152,8 +152,8 @@
       "say": "शिकायत एक मौका है। कस्टमर को यह दिखाने का, कि स्टोर उनकी बात सुनता है।",
       "tag": "warmly",
       "pauseBefore": "long",
-      "start": 103.79,
-      "end": 109.89
+      "start": 82.32,
+      "end": 87.95
     }
   ],
   "scenes": [
@@ -293,7 +293,7 @@
         "focusY": 480
       },
       "reel": {
-        "zoom": 2.0,
+        "zoom": 2,
         "camera": 770,
         "focusY": 500
       }
@@ -324,12 +324,12 @@
           {
             "value": 0.6,
             "at": "l6",
-            "delay": 2.4
+            "delay": 2.1
           },
           {
             "value": 0.92,
             "at": "l7",
-            "delay": 3
+            "delay": 4.5
           }
         ]
       },
@@ -383,12 +383,12 @@
         {
           "text": "Shikayat aap par hamla nahi hai.",
           "at": "l8",
-          "delay": 2.8
+          "delay": 3.8
         },
         {
           "text": "Woh product ya service ke baare mein hai.",
           "at": "l8",
-          "delay": 5.6
+          "delay": 6.3
         }
       ],
       "source": "Customer service training guides"
@@ -408,19 +408,19 @@
       ],
       "talk": {
         "at": "l10",
-        "seconds": 8,
+        "seconds": 7.3,
         "rows": [
           {
             "who": "Rahul",
             "color": "coral",
             "segments": [
               [
-                0.2,
-                3.2
+                0.1,
+                6.0
               ],
               [
-                3.9,
-                7.6
+                6.8,
+                7.2
               ]
             ]
           },
@@ -429,8 +429,8 @@
             "color": "lime",
             "segments": [
               [
-                3.3,
-                3.8
+                6.1,
+                6.7
               ]
             ]
           }
@@ -483,17 +483,17 @@
           {
             "text": "Kal liya",
             "at": "l11",
-            "delay": 1.6
+            "delay": 1.85
           },
           {
             "text": "Aaj chalu nahi hua",
             "at": "l11",
-            "delay": 2.4
+            "delay": 2.65
           },
           {
             "text": "Kal tak chahiye",
             "at": "l11",
-            "delay": 3.4
+            "delay": 3.55
           }
         ]
       },
@@ -675,5 +675,14 @@
         "zoom": 0.92
       }
     }
-  ]
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
 }

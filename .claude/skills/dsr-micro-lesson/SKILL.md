@@ -94,6 +94,14 @@ and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
 
+**Documentary mode (owner trial, course 3 topic 1).** `"mode": "doc"` in lesson.json switches the
+lesson to a documentary look: `docshot` scenes (full-bleed illustration with film framing:
+`visual.zoom`/`focusY`/first-beat `camera`, a slow `push`, optional `grade`, `tag`, `stamp`,
+`lowerThird`, and overlays `meter`, `talk`, `notes`; `reel` overrides the framing for 9:16),
+`chapter` title cards and `doccard` text cards, under letterbox, grain, vignette, a small logo and
+plain subtitles. Keep it to the logo intro/outro and the © line. If the narrator runs sentences
+together, set line start/end from the forced-alignment words (retime splits on pauses only).
+
 Every scene should carry a visual. Use the illustration engine
 (`videos/src/illustrations/`): `story` scenes, or `visual` on `hook` and
 `points` scenes. Sets: `store` (glass entrance, folding table, garment rack
@@ -104,7 +112,7 @@ script line ids. **Vary people and places (owner rule): never reuse the same cha
 same setting in consecutive lessons.** Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
-`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `mall`), and optionally `wall` for a tint. Use the
+`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
 not stock clip-art. Use `"snap": true` on an actor's first beat to place them
@@ -176,7 +184,7 @@ three for a new course and let the owner pick:
    `stats` (big numbers, `vs`, `caption`), `versus` (two products, `same`, `diffs`, `verdict`),
    `gauge` (dial + signal `groups`), `spectrum` (`ends`, items with `pos`) `trio` (three techniques with examples),
    `annotated` (one sentence in labelled parts), `consent` (sign-up mock + notes), `verdicts` (Sahi/Galat list),
-   `cycle` (ring diagram with notes), `bricks` (habit wall + what breaks it) and `custcard` (printable customer card).
+   `cycle` (ring diagram with notes), `bricks` (habit wall + what breaks it) and `custcard` (printable customer card), `casefile` (case-file dossier).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is
