@@ -239,10 +239,11 @@
           "n": 9,
           "title": "Turning Shoppers into Repeat Customers",
           "slug": "repeat-customer-banana",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Repeat customer banana"
+          "status": "done",
+          "titleHi": "Repeat customer banana",
+          "lessonSlug": "repeat-customer"
         }
       ],
       "titleHi": "Bechna, bina pressure ke",

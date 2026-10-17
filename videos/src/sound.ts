@@ -277,6 +277,26 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         });
         break;
       }
+      case 'loop': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.nodes.forEach((x, j) => add('pop', d(x, 20 + j * 30) + 1, 0.38));
+        if (s.spin) { const f = d(s.spin, 200); add('whoosh', f, 0.3); for (let k = 0; k < 3; k++) add('tick', f + Math.round(fps * (0.4 + 1.6 * k)), 0.26); }
+        break;
+      }
+      case 'tower': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.blocks.forEach((x, j) => add('click', d(x, 20 + j * 30) + 6, 0.42));
+        if (s.crack) { const f = d(s.crack, 220); add('pop', f + 4, 0.46); add('whoosh', f + 12, 0.36); }
+        break;
+      }
+      case 'notecard': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('whoosh-soft', startF + 2, 0.3);
+        s.rows.forEach((x, j) => add('tick', d(x, 30 + j * 30) + 2, 0.32));
+        if (s.consent) add('click', d(s.consent, 160) + 2, 0.4);
+        if (s.tip) add('pop-high', d(s.tip, 200) + 3, 0.38);
+        break;
+      }
       case 'tabs':
         s.tabs.forEach((t, j) => add('click', at(t.at, startF, 30 + j * 60) + Math.round((t.delay ?? 0) * fps) + 1, 0.42));
         if (s.note) add('pop-high', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);

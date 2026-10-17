@@ -56,6 +56,9 @@ import { FlipCards } from './scenes/FlipCards';
 import { Timer } from './scenes/Timer';
 import { Form } from './scenes/Form';
 import { Swipe } from './scenes/Swipe';
+import { Loop } from './scenes/Loop';
+import { Tower } from './scenes/Tower';
+import { NoteCard } from './scenes/NoteCard';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -112,6 +115,9 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'timer': return <Timer scene={scene} />;
     case 'form': return <Form scene={scene} />;
     case 'swipe': return <Swipe scene={scene} />;
+    case 'loop': return <Loop scene={scene} />;
+    case 'tower': return <Tower scene={scene} />;
+    case 'notecard': return <NoteCard scene={scene} />;
   }
 };
 

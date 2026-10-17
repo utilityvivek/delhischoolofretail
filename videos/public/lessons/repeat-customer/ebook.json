@@ -1,0 +1,84 @@
+{
+  "title": "Turning Shoppers into Repeat Customers",
+  "subtitle": "Ek sale se aage: har visit ka achha anubhav, yaad rakhi gayi pasand, nibhaaye gaye vaade, aur ijaazat ke saath rishta.",
+  "learn": [
+    "Repeat customer ka chakkar: aana, anubhav, yaad, phir aana",
+    "Bharosa banane wali paanch aadatein, aur kya use girata hai",
+    "Customer notes: kya likhein, aur ijaazat kab lein"
+  ],
+  "readTime": "6 minute",
+  "cover": "ink",
+  "pages": [
+    {
+      "blocks": [
+        { "t": "h", "num": "01", "label": "Kyon", "title": "Customer laut kar kyon aata hai?" },
+        { "t": "story", "icon": "store", "text": "Sharma ji har Shanivaar isi supermarket mein aate hain, jabki paas mein aur stores bhi hain. Farhan ko yaad hai ki woh sugar-free biscuits aur 5 kg atta lete hain. Jab naya stock aaya, Farhan ne unke aate hi bata diya. Sharma ji ke liye yeh sirf kharidari nahi, ek aasaan aur apnapan bhara anubhav hai." },
+        {
+          "t": "cycle",
+          "title": "Repeat customer ka chakkar",
+          "center": "Repeat",
+          "nodes": [
+            { "t": "Aana", "d": "Customer store mein aata hai, kisi zaroorat ke saath." },
+            { "t": "Achha anubhav", "d": "Pehchaan, sahi salaah, aur aasaan billing." },
+            { "t": "Yaad rehna", "d": "Achha anubhav hi agli baar store ka naam yaad dilaata hai." },
+            { "t": "Phir aana", "d": "Har achhi visit is chakkar ko aur mazboot karti hai." }
+          ]
+        },
+        { "t": "p", "text": "Repeat customer kisi ek bade discount se nahi bante. Woh har visit ke chhote-chhote achhe anubhavon se bante hain, aur unme sabse bada hissa floor par aapka vyavhaar hai." },
+        { "t": "tip", "icon": "search", "title": "Ek prachalit daawa, saavdhaani se", "text": "Aksar kaha jaata hai ki naya customer laana purane ko banaye rakhne se kai guna mehnga hai. Yeh ek prachalit andaaza hai, pakka aankda nahi. Seekh phir bhi saaf hai: jo customer aapko pehle se jaanta hai, use sambhaal kar rakhiye." }
+      ]
+    },
+    {
+      "blocks": [
+        { "t": "h", "num": "02", "label": "Bharosa", "title": "Eent-eent karke" },
+        {
+          "t": "bricks",
+          "title": "Bharosa banane wali paanch aadatein",
+          "items": [
+            { "t": "Naam aur pasand yaad", "d": "Aur agli baar usi ke hisaab se madad" },
+            { "t": "Sahi salaah", "d": "Chahe sasta product hi sahi ho" },
+            { "t": "Vaada nibhaana", "d": "\"Kal call karenge\" kaha, toh kal call" },
+            { "t": "Shikayat ka hal", "d": "Dhyaan se suniye, jaldi suljhaaiye" },
+            { "t": "Dil se shukriya", "d": "Kharid ho ya na ho" }
+          ],
+          "breakTitle": "Kya bharosa girata hai",
+          "breaks": ["Ek jhooth, chahe chhota ho", "Rookha ya jaldbaazi bhara jawab", "Vaada karke bhool jaana", "Shikayat ko taal dena"]
+        },
+        { "t": "tip", "icon": "chat", "title": "Shikayat ek mauka bhi hai", "text": "Research batati hai ki shikayat ka achha hal bharosa wapas laane mein madad karta hai, par iska asar galti ki gambhirta par bhi nirbhar karta hai. Isliye galti se bachiye, aur galti ho jaaye toh imaandaari se maaniye aur jaldi suljhaaiye." },
+        {
+          "t": "terms",
+          "title": "Vaade jo nibhaaye ja sakein",
+          "items": [
+            ["Iski jagah", "\"Kal pakka aa jaayega.\" (jab pata hi na ho)"],
+            ["Yeh kahiye", "\"Main kal shaam tak stock check karke aapko bataata hoon.\""],
+            ["Phir", "Kal shaam tak sach mein bataaiye, khabar achhi ho ya na ho."]
+          ]
+        },
+        { "t": "quote", "text": "Bharosa dheere banta hai, aur ek pal mein toot sakta hai." }
+      ]
+    },
+    {
+      "blocks": [
+        { "t": "h", "num": "03", "label": "Abhyaas", "title": "Customer notes, sahi tareeke se" },
+        { "t": "p", "text": "Kai stores mein customer notes ya clienteling ka system hota hai. Usme sirf woh likhiye jo agli visit mein madad kare. Message ya call karne se pehle customer ki ijaazat lijiye, aur data store ki policy ke hisaab se hi rakhiye." },
+        {
+          "t": "custcard",
+          "title": "Apne ek regular customer ka card bhariye",
+          "fields": [
+            { "k": "Naam" },
+            { "k": "Aksar kab aate hain" },
+            { "k": "Pasand / brand" },
+            { "k": "Size ya maatra" },
+            { "k": "Aakhri kharid" },
+            { "k": "Kiya hua vaada (kya, kab tak)" },
+            { "k": "Agli baar ke liye note", "wide": true }
+          ],
+          "consent": ["Naye stock ki khabar: haan", "Offer messages: haan", "Call: haan"]
+        },
+        { "t": "checks", "title": "Har visit ke baad", "cols": 2, "items": ["Naam se swagat kiya", "Pasand yaad rakhi", "Jo vaada kiya, note kiya", "Ijaazat ke bina message nahi", "Shikayat ko aage tak dekha", "Shukriya kaha"] },
+        { "t": "rule", "text": "Repeat customer har visit ke achhe anubhav se banta hai.", "hl": "achhe anubhav", "sub": "Yaad rakhiye · Vaada nibhaaiye · Ijaazat lijiye" }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Turning Shoppers into Repeat Customers"
+}

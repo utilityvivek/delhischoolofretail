@@ -87,7 +87,9 @@ with a VS badge), `rank` (criteria chips fly into numbered priority slots),
 cards that flip over to an example line), `timer` (countdown ring while a pitch
 line lights up word by word), `form` (consent-first sign-up: locked field, purpose,
 customer's choice, consent tick) and `swipe` (statement cards stamped SAHI/GALAT
-and flicked into bins)
+and flicked into bins), `loop` (a cycle of stations with a circling customer token
+and a visit counter), `tower` (habits stack as bricks; a crack topples the top ones)
+and `notecard` (clipped customer card: facts written in, consent toggle, tip)
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -173,7 +175,8 @@ three for a new course and let the owner pick:
    `script` (printable index card: `head`, rows of `tag`/`cue`/`reply`, `foot`),
    `stats` (big numbers, `vs`, `caption`), `versus` (two products, `same`, `diffs`, `verdict`),
    `gauge` (dial + signal `groups`), `spectrum` (`ends`, items with `pos`) `trio` (three techniques with examples),
-   `annotated` (one sentence in labelled parts), `consent` (sign-up mock + notes) and `verdicts` (Sahi/Galat list).
+   `annotated` (one sentence in labelled parts), `consent` (sign-up mock + notes), `verdicts` (Sahi/Galat list),
+   `cycle` (ring diagram with notes), `bricks` (habit wall + what breaks it) and `custcard` (printable customer card).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

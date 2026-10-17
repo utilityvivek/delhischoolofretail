@@ -360,6 +360,16 @@ const BLOCK = {
   consent: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="csw"><div class="cs"><div class="cs-h"><i></i>${esc(b.head)}</div><div class="cs-b">${b.fields.map(([k, v]) => `<div class="cs-f"><span>${esc(k)}</span><div>${esc(v)}</div></div>`).join('')}<div class="cs-p">${icon('search', undefined, 14)} ${esc(b.purpose)}</div><div class="cs-c"><span>${esc(b.choice)}</span><em>${esc(b.choiceTag)}</em></div><div class="cs-k"><b>✓</b>${esc(b.consent)}</div></div></div>${b.notes ? `<div class="cs-n">${b.notes.map((n, i) => `<div><b>${i + 1}</b>${esc(n)}</div>`).join('')}</div>` : ''}</div>`,
   // statements judged right or wrong, each with a short reason
   verdicts: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="vd">${b.items.map((it) => `<div class="vdi ${it.ok ? 'ok' : 'no'}"><p>"${esc(it.text)}"</p><span>${it.ok ? '✓ Sahi' : '✕ Galat'}</span><em>${esc(it.why)}</em></div>`).join('')}</div>`,
+  // a cycle of stations on a ring with arrows, plus a short note per station
+  cycle: (b) => { const n = b.nodes.length, R = 62, cx = 90, cy = 84; const P = (i) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+    const arcs = b.nodes.map((_, i) => { const a0 = -Math.PI / 2 + (2 * Math.PI * i) / n + 0.32, a1 = -Math.PI / 2 + (2 * Math.PI * (i + 1)) / n - 0.32; const [x0, y0] = [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], [x1, y1] = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)]; return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#15171C" stroke-width="3" fill="none" marker-end="url(#ah)"/>`; }).join('');
+    const dots = b.nodes.map((nd, i) => { const [x, y] = P(i); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="#15171C"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#C5F82A" font-family="Bricolage Grotesque">${i + 1}</text>`; }).join('');
+    const svg = `<svg viewBox="0 0 180 168" width="180" height="168"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#15171C"/></marker></defs>${arcs}${dots}<circle cx="${cx}" cy="${cy}" r="30" fill="#C5F82A" stroke="#15171C" stroke-width="2"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="800" font-family="Bricolage Grotesque">${esc(b.center ?? 'Repeat')}</text></svg>`;
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cyc">${svg}<div class="cyc-l">${b.nodes.map((nd, i) => `<div><b><span>${i + 1}</span>${esc(nd.t)}</b><p>${esc(nd.d)}</p></div>`).join('')}</div></div>`; },
+  // habits as a stacked wall (bottom first), with what knocks bricks out beside it
+  bricks: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="brk"><div class="brk-w">${[...b.items].reverse().map((it, i) => `<div class="bk ${i % 2 ? 'alt' : ''}"><b>${esc(it.t)}</b><span>${esc(it.d)}</span></div>`).join('')}<div class="brk-g"></div></div><div class="brk-x"><b>${icon('bolt', '#B4492F', 16)} ${esc(b.breakTitle ?? 'Kya girata hai')}</b>${b.breaks.map((x) => `<span>${esc(x)}</span>`).join('')}</div></div>`,
+  // a printable customer card with blank lines to fill
+  custcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cc2"><div class="cc2-h"><i></i><b>${esc(b.head ?? 'Customer card')}</b><em>${esc(b.badge ?? 'Sirf kaam ki baatein')}</em></div><div class="cc2-g">${b.fields.map((f) => `<div class="${f.wide ? 'w' : ''}"><span>${esc(f.k)}</span><i></i></div>`).join('')}</div>${b.consent ? `<div class="cc2-c">${b.consent.map((c) => `<span><u></u>${esc(c)}</span>`).join('')}</div>` : ''}</div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -693,6 +703,35 @@ const BLOCKS_CSS = `
 .vdi span { grid-row: span 2; align-self: center; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 10px; color: #B4492F; border: 1.5px solid #B4492F; white-space: nowrap; }
 .vdi.ok span { color: #15171C; background: #C5F82A; border-color: #15171C; }
 .vdi em { font-style: normal; background: none; padding: 0; font-size: 11.5px; color: #464852; }
+.cyc { display: flex; gap: 14px; align-items: center; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 16px; padding: 10px 14px; }
+.cyc svg { flex: none; }
+.cyc-l { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.cyc-l b { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+.cyc-l b span { width: 18px; height: 18px; border-radius: 50%; background: #15171C; color: #C5F82A; font-size: 10px; display: grid; place-items: center; }
+.cyc-l p { font-size: 11.5px; line-height: 1.4; color: #464852; margin-top: 2px; }
+.brk { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: end; }
+.brk-w { display: flex; flex-direction: column; gap: 4px; }
+.bk { background: #C5F82A; border: 1.5px solid #15171C; border-radius: 9px; padding: 6px 12px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.bk.alt { background: #fff; margin: 0 14px; }
+.bk b { font-size: 13px; white-space: nowrap; }
+.bk span { font-size: 11px; color: #33353D; text-align: right; }
+.brk-g { height: 5px; border-radius: 3px; background: #15171C; margin-top: 2px; }
+.brk-x { background: rgba(180,73,47,.06); border: 1.5px dashed #B4492F; border-radius: 12px; padding: 10px 12px; display: grid; gap: 5px; }
+.brk-x b { display: flex; align-items: center; gap: 6px; color: #B4492F; font-size: 13px; }
+.brk-x span { font-size: 12px; line-height: 1.35; padding-left: 10px; position: relative; }
+.brk-x span::before { content: '×'; position: absolute; left: 0; color: #B4492F; font-weight: 800; }
+.cc2 { background: #FFFDF7; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 12px 14px; }
+.cc2-h { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid #15171C; margin-bottom: 8px; }
+.cc2-h i { width: 26px; height: 26px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; }
+.cc2-h b { font-size: 15px; flex: 1; }
+.cc2-h em { background: #15171C; color: #C5F82A; padding: 1px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 760; }
+.cc2-g { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; }
+.cc2-g div.w { grid-column: span 2; }
+.cc2-g span { display: block; font-size: 10.5px; font-weight: 760; letter-spacing: .06em; text-transform: uppercase; color: #6A6C75; }
+.cc2-g i { display: block; height: 18px; border-bottom: 1.5px dashed #9A9CA3; }
+.cc2-c { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; font-weight: 650; }
+.cc2-c span { display: flex; align-items: center; gap: 6px; }
+.cc2-c u { width: 14px; height: 14px; border: 1.5px solid #15171C; border-radius: 4px; display: inline-block; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

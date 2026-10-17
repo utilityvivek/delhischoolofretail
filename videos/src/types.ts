@@ -257,6 +257,28 @@ export type Scene = SceneBase &
         cards: { text: string; verdict: 'wrong' | 'right'; note: string; at?: string; delay?: number; stamp?: { at?: string; delay?: number } }[];
       }
     | {
+        type: 'loop';
+        title?: string;
+        nodes: { label: string; icon?: IconName; at?: string; delay?: number }[];
+        spin?: { at?: string; delay?: number };
+        centerLabel?: string; // e.g. "Visit"
+      }
+    | {
+        type: 'tower';
+        title?: string;
+        label: string; // what the tower stands for, e.g. "Bharosa"
+        blocks: { text: string; at?: string; delay?: number }[];
+        crack?: { text: string; fall: number; at?: string; delay?: number };
+      }
+    | {
+        type: 'notecard';
+        name: string;
+        sub?: string;
+        rows: { k: string; v: string; at?: string; delay?: number }[];
+        consent?: { text: string; at?: string; delay?: number };
+        tip?: { text: string; at?: string; delay?: number };
+      }
+    | {
         type: 'tabs';
         title?: string;
         tabs: { label: string; icon?: IconName; title: string; text: string; say?: string; at?: string; delay?: number }[];
