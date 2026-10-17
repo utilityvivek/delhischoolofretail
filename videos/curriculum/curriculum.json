@@ -356,8 +356,10 @@
           "slug": "wada-kiya-hai-toh-nibhao-follow-up",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Wada kiya hai toh nibhao: follow-up"
+          "status": "done",
+          "titleHi": "Wada kiya hai toh nibhao: follow-up",
+          "lessonSlug": "wada-follow-up",
+          "format": "documentary"
         }
       ],
       "titleHi": "Mushkil customer, aasaan solution"

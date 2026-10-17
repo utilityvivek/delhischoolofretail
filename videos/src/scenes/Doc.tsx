@@ -2052,9 +2052,10 @@ export const DocPhone: React.FC<{ scene: Extract<Scene, { type: 'docphone' }> }>
   const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
   const fs = scene.lines.map((l, i) => cue(l, 20 + i * 40));
   const side = scene.side;
-  const pw = R ? 420 : 380, ph = R ? 820 : 680;
+  // reels: a smaller phone when a side card sits under it, so the card clears the subtitles
+  const pw = R ? (side ? 360 : 420) : 380, ph = R ? (side ? 610 : 820) : 680;
   const px = R ? width / 2 - pw / 2 : side ? 380 : width / 2 - pw / 2;
-  const py = R ? 250 : 160;
+  const py = R ? 240 : 160;
   const secs = Math.max(0, Math.floor(frame / fps));
   const lastI = fs.reduce((acc, f, j) => (frame >= f ? j : acc), -1);
   const screen = (() => {
@@ -2184,8 +2185,8 @@ export const DocAxis: React.FC<{ scene: Extract<Scene, { type: 'docaxis' }> }> =
         const h = (R ? 150 : 120) + (i % 2) * (R ? 120 : 90);
         return <div key={i} style={{ position: 'absolute', left: X(p.pos), top: y - h * s, transform: 'translate(-50%, -100%)', background: tone(p.tone), color: p.tone === 'grey' ? C.surface : C.ink, borderRadius: 12, padding: R ? '10px 18px' : '10px 20px', fontSize: R ? 34 : 34, fontWeight: 800, whiteSpace: 'nowrap', opacity: Math.min(1, s * 2) }}>{p.label}</div>;
       })}
-      <div style={{ position: 'absolute', left: x0, top: y + (R ? 34 : 30), fontSize: R ? 28 : 26, fontWeight: 760, color: CORAL, opacity: k }}>← {scene.ends[0]}</div>
-      <div style={{ position: 'absolute', right: (R ? 1080 : 1920) - x1, top: y + (R ? 34 : 30), fontSize: R ? 28 : 26, fontWeight: 760, color: C.lime, opacity: k }}>{scene.ends[1]} →</div>
+      <div style={{ position: 'absolute', left: x0, top: y + (R ? 150 : 30), fontSize: R ? 28 : 26, fontWeight: 760, color: CORAL, opacity: k }}>← {scene.ends[0]}</div>
+      <div style={{ position: 'absolute', right: (R ? 1080 : 1920) - x1, top: y + (R ? 150 : 30), fontSize: R ? 28 : 26, fontWeight: 760, color: C.lime, opacity: k }}>{scene.ends[1]} →</div>
       {scene.bracket && bp > 0.6 ? (() => {
         const a = X(scene.pins[scene.bracket.from].pos), b = X(scene.pins[scene.bracket.to].pos);
         return <div style={{ position: 'absolute', left: (a + b) / 2, top: y + (R ? 84 : 72), transform: 'translateX(-50%)', fontSize: R ? 32 : 30, fontWeight: 780, color: C.surface, whiteSpace: 'nowrap', opacity: interpolate(bp, [0.6, 1], [0, 1]) }}>{scene.bracket.text}</div>;

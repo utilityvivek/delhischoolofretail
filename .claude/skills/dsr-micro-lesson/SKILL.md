@@ -124,7 +124,9 @@ survey number), `docradio` (walkie-talkie close-up: LCD channel, TX/RX lights, r
 counter), `docflow` (decision flowchart recap), `docqueue` (top-down checkout lanes as rows of dots: a
 lane opens, the wrong move (back of the line rushes) then the right move (front goes, rest step up)),
 `dochourglass` (what makes a wait feel long vs short, pair by pair) and `docreceipt` (a POS receipt
-printing the recap with a total), and on `docshot` `flags` (warning pills; `meter.reelTop` moves the
+printing the recap with a total), `docphone` (phone close-up: `message` thread, `call` screen with live
+transcript, or `reminder`; a `side` card ticks points off), `docaxis` (trust scale with pins and a bracket)
+and `docweek` (week planner recap), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
 meter on reels). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
@@ -155,7 +157,9 @@ style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (
 corner, background shoppers), `whitegoods` (washing machines, fridges, delivery desk), `fashion` (rack, wall cubbies, exchange
 counter, policy board), `beauty` (department-store beauty counter: tester table, lit skin-care wall,
 glass counter with mirror, staff-room door), `checkout` (hypermarket tills with numbered lane lights,
-a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
+a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead), `eyewear`
+(eye-test corner, frame wall, ready-for-pickup shelf, order desk with phone; `arms: "phone"` puts a phone
+to the ear), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
@@ -239,7 +243,9 @@ three for a new course and let the owner pick:
    verdict stamp), `sopcard` (printable SOP card, new step highlighted) and `fixnote` (team note after a mistake), `lamps`
    (escalation signs as coloured lamps with examples), `escflow` (when-to-escalate flowchart), `handoff`
    (three-step warm handover) and `handslip` (printable handover slip), `hourglass` (long vs short waits),
-   `lanemap` (wrong vs right move when a till opens) and `queuecard` (printable till card with blanks).
+   `lanemap` (wrong vs right move when a till opens) and `queuecard` (printable till card with blanks),
+   `weekstrip` (a week, without vs with follow-up), `trustscale`, `callflow` (parts of a delay call) and
+   `promiselog` (printable promise register).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

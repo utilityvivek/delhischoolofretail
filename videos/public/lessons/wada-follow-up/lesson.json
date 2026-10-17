@@ -267,7 +267,7 @@
             "at": "l3",
             "delay": 0.3,
             "customer": {
-              "x": 420,
+              "x": 1000,
               "look": "left"
             }
           }
