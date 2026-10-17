@@ -392,14 +392,12 @@ export const DocInsert: React.FC<{ scene: Extract<Scene, { type: 'docinsert' }> 
   const push = interpolate(frame, [0, duration], [1, 1.06], clamp);
   const ringP = (i: number) => interpolate(frame - m(i), [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
-  const ring = (w: number, h: number, p: number, color = RED) => {
-    const c = Math.PI * (w + h) / 2 * 1.08;
-    return (
-      <svg width={w + 40} height={h + 40} style={{ position: 'absolute', left: -20, top: -20, overflow: 'visible', pointerEvents: 'none' }}>
-        <ellipse cx={w / 2 + 20} cy={h / 2 + 20} rx={w / 2 + 14} ry={h / 2 + 2} fill="none" stroke={color} strokeWidth={6} strokeDasharray={c} strokeDashoffset={c * (1 - p)} strokeLinecap="round" transform={`rotate(-8 ${w / 2 + 20} ${h / 2 + 20})`} />
-      </svg>
-    );
-  };
+  // pathLength normalises the ellipse so the draw-on never leaks a stub before its cue
+  const ring = (w: number, h: number, p: number, color = RED) => (p <= 0 ? null : (
+    <svg width={w + 40} height={h + 40} style={{ position: 'absolute', left: -20, top: -20, overflow: 'visible', pointerEvents: 'none' }}>
+      <ellipse cx={w / 2 + 20} cy={h / 2 + 20} rx={w / 2 + 14} ry={h / 2 + 2} fill="none" stroke={color} strokeWidth={6} pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - p)} strokeLinecap="round" transform={`rotate(-8 ${w / 2 + 20} ${h / 2 + 20})`} />
+    </svg>
+  ));
 
   const label = (price: string, k: number, extra?: React.CSSProperties) => (
     <div style={{ position: 'relative', fontFamily: FONT, width: R ? 330 : 320, background: '#FFFFFF', border: `3px solid ${C.ink}`, borderRadius: 10, overflow: 'hidden', boxShadow: '0 22px 40px -24px rgba(0,0,0,0.6)', ...extra }}>
