@@ -97,7 +97,8 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
         );
       })() : null}
       {scene.lowerThird && frame >= ltF ? (
-        <div style={{ position: 'absolute', left: pad, bottom: (height - imgBottom) + (R ? 760 : 150), display: 'flex', alignItems: 'stretch', gap: 0, opacity: Math.min(1, ltP * 1.5), transform: `translateX(${(1 - ltP) * -30}px)` }}>
+        // reels: under the stamp at the top, clear of the people
+        <div style={{ position: 'absolute', left: pad, ...(R ? { top: imgTop + 236 + (scene.stamp ? 84 : 0) + (scene.tracker ? 70 : 0) } : { bottom: (height - imgBottom) + 150 }), display: 'flex', alignItems: 'stretch', gap: 0, opacity: Math.min(1, ltP * 1.5), transform: `translateX(${(1 - ltP) * -30}px)` }}>
           <div style={{ width: 8, background: C.lime, borderRadius: 2 }} />
           <div style={{ background: 'rgba(14,15,18,0.78)', padding: R ? '14px 24px' : '12px 22px', fontFamily: FONT }}>
             <div style={{ fontSize: R ? 40 : 38, fontWeight: 760, color: C.surface, letterSpacing: '-0.02em', lineHeight: 1.1 }}>{scene.lowerThird.name}</div>
@@ -112,6 +113,8 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       {scene.levels ? <Levels levels={scene.levels} left={pad} top={R ? 1070 : imgBottom - 300} /> : null}
       {scene.freeze && frozen ? <Callouts callouts={scene.freeze.callouts} f0={freezeF} /> : null}
       {scene.tracker ? <Tracker tracker={scene.tracker} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
+      {scene.clock ? <Stopwatch clock={scene.clock} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
+      {scene.trip ? <Trip trip={scene.trip} left={pad} top={imgTop + (R ? 236 : 30)} /> : null}
     </AbsoluteFill>
   );
 };
@@ -973,6 +976,485 @@ export const DocSubtitles: React.FC<{ lines: Line[] }> = ({ lines }) => {
       <div style={{ maxWidth: L.isReel ? 920 : 1400, textAlign: 'center', fontFamily: FONT, fontSize: L.isReel ? 46 : 42, fontWeight: 620, lineHeight: 1.3, color: C.surface, background: 'rgba(0,0,0,0.55)', padding: '8px 22px', borderRadius: 8, textShadow: '0 2px 6px rgba(0,0,0,0.5)' }}>
         {parts[Math.max(0, idx)]}
       </div>
+    </div>
+  );
+};
+
+// ---------- devices for "Galti hamari ho toh"
+
+// Draw-on ring as an SVG ellipse (pathLength keeps it from leaking before its cue).
+const DrawRing: React.FC<{ cx: number; cy: number; rx: number; ry: number; p: number; color: string; w?: number; rot?: number }> = ({ cx, cy, rx, ry, p, color, w = 8, rot = -6 }) =>
+  p <= 0 ? null : <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={color} strokeWidth={w} pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - p)} strokeLinecap="round" transform={`rotate(${rot} ${cx} ${cy})`} />;
+
+// Overhead macro of an open shoebox: the pair inside, the size printed on each
+// insole; rings mark the sizes and a badge says whether they match.
+const SHOE = 'M0 190 C-62 190 -74 130 -72 70 C-70 10 -84 -70 -76 -120 C-66 -176 -34 -194 0 -194 C34 -194 66 -176 76 -120 C84 -70 70 10 72 70 C74 130 62 190 0 190 Z';
+export const DocBox: React.FC<{ scene: Extract<Scene, { type: 'docbox' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width, height } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.06], clamp);
+  const lid = interpolate(frame, [4, 28], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const mf = (i: number) => cue(scene.marks?.[i], 30 + i * 30);
+  const rp = (i: number) => interpolate(frame - mf(i), [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const match = scene.mode === 'match';
+  const bp = spring({ frame: Number.isFinite(mf(2)) ? frame - mf(2) : -1, fps, config: SPRING.pop });
+  const noteF = scene.note ? cue(scene.note, 200) : Infinity;
+  const np = interpolate(frame - noteF, [0, 12], [0, 1], clamp);
+  const upper = scene.color ?? '#4B5D7C';
+  const sc = R ? 1.02 : 0.9;
+  const ringCol = (i: number) => (match || i === 0 ? C.lime : RED);
+  const shoe = (cx: number, size: string, k: number, i: number) => (
+    <g transform={`translate(${cx} 300) scale(${k})`}>
+      <path d={SHOE} fill="#F4F4F0" transform="scale(1.07)" stroke="rgba(21,23,28,0.25)" strokeWidth={3} />
+      <path d={SHOE} fill={upper} />
+      <path d="M-60 -60 Q-40 -10 -66 40 M60 -60 Q40 -10 66 40" stroke="rgba(255,255,255,0.35)" strokeWidth={7} fill="none" strokeLinecap="round" />
+      <rect x={-32} y={-118} width={64} height={136} rx={28} fill={shadeTone(upper)} />
+      {[0, 1, 2, 3, 4, 5].map((j) => <line key={j} x1={-34} y1={-100 + j * 22} x2={34} y2={-92 + j * 22} stroke="#F4F4F0" strokeWidth={6} strokeLinecap="round" />)}
+      <ellipse cx={0} cy={108} rx={54} ry={68} fill="#2A2D33" />
+      <ellipse cx={0} cy={112} rx={44} ry={58} fill="#EDE6D8" />
+      <text x={0} y={92} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={20} fill={C.inkSoft}>UK</text>
+      <text x={0} y={146} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={56} fill={C.ink}>{size}</text>
+      <DrawRing cx={0} cy={112} rx={70} ry={86} p={rp(i)} color={ringCol(i)} />
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ background: '#CFC7BA', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'radial-gradient(ellipse at 45% 40%, #E7E1D6 0%, #C9C0B1 100%)' }}>
+        <svg width={1000} height={720} viewBox="0 0 1000 720" style={{ position: 'absolute', left: width / 2 - 500 * sc, top: (R ? height * 0.42 : height / 2 - 24) - 360 * sc, width: 1000 * sc, height: 720 * sc, overflow: 'visible' }}>
+          <rect x={110} y={84} width={800} height={580} rx={18} fill="rgba(0,0,0,0.22)" />
+          {/* box front face with the size sticker */}
+          <rect x={100} y={530} width={800} height={120} rx={8} fill="#B5664B" />
+          <rect x={560} y={552} width={310} height={78} rx={6} fill="#FFFFFF" />
+          <text x={580} y={584} fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={28} fill={C.ink}>{scene.label}</text>
+          {Array.from({ length: 30 }, (_, j) => <rect key={j} x={580 + j * 9} y={596} width={j % 3 ? 3 : 6} height={24} fill={C.ink} />)}
+          <DrawRing cx={715} cy={591} rx={176} ry={52} p={match ? 0 : rp(3)} color={C.lime} w={6} rot={-3} />
+          {/* open top */}
+          <rect x={100} y={60} width={800} height={478} rx={10} fill="#C9785B" />
+          <rect x={124} y={84} width={752} height={430} rx={6} fill="#8E4F3A" />
+          <path d="M140 96 L860 96 L848 502 L152 502 Z" fill="#EFE9DC" />
+          <path d="M500 96 L500 502 M140 96 L300 300 M860 96 L700 300" stroke="rgba(21,23,28,0.07)" strokeWidth={4} />
+          {shoe(355, scene.sizes[0], 1, 0)}
+          {shoe(645, scene.sizes[1], match ? 1 : 1.05, 1)}
+          {/* lid slides away */}
+          <g transform={`translate(${lid * 1250} ${-lid * 820}) rotate(${lid * 20} 500 300)`}>
+            <rect x={92} y={52} width={816} height={494} rx={12} fill="#C26F55" />
+            <rect x={92} y={52} width={816} height={494} rx={12} fill="none" stroke="#A9573F" strokeWidth={8} />
+          </g>
+          {scene.badge && bp > 0.01 ? (
+            <g transform={`translate(500 46) scale(${interpolate(bp, [0, 1], [0.6, 1])})`} opacity={Math.min(1, bp * 2)}>
+              <rect x={-120} y={-46} width={240} height={92} rx={46} fill={match ? C.lime : RED} />
+              <text x={0} y={20} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={56} fill={match ? C.ink : C.surface}>{scene.badge}</text>
+            </g>
+          ) : null}
+        </svg>
+        {scene.note && np > 0 ? (
+          <div style={{ position: 'absolute', left: R ? 60 : 96, top: R ? 236 : 168, display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(14,15,18,0.78)', color: C.surface, borderRadius: 8, padding: '10px 18px', fontFamily: FONT, fontSize: R ? 34 : 30, fontWeight: 700, opacity: np, transform: `translateY(${(1 - np) * -10}px)` }}>
+            <span style={{ width: 12, height: 12, borderRadius: '50%', background: C.lime }} />
+            {scene.note.text}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+function shadeTone(hex: string) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  const ch = (s: number) => Math.round(((n >> s) & 255) * 0.82);
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
+
+// Blame passed around: a "Galti" chip hops from the counter to each excuse in
+// turn and never settles. In an own scene it flies home and turns lime.
+export const DocPass: React.FC<{ scene: Extract<Scene, { type: 'docpass' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const n = scene.stations.length;
+  const last = scene.start === 'last';
+  const fs = scene.stations.map((st, i) => (last ? -100 : cue(st, 20 + i * 50)));
+  const ownF = scene.own ? cue(scene.own, 30) : Infinity;
+  const capF = scene.caption ? cue(scene.caption, Infinity) : Infinity;
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const L = R
+    ? { cw: 310, gap: 335, sy: 660, chipDy: -96, hy: 1230, capY: 1020, kick: 320, arc: 110 }
+    : { cw: 440, gap: 520, sy: 412, chipDy: -86, hy: 742, capY: 624, kick: 172, arc: 84 };
+  const sx = (i: number) => width / 2 + (i - (n - 1) / 2) * L.gap;
+  const homeP = { x: width / 2, y: L.hy + L.chipDy };
+  const stP = (i: number) => ({ x: sx(i), y: L.sy + L.chipDy });
+  // the chip's stops in time; after the caption it keeps hopping round the excuses
+  const stops: { f: number; p: { x: number; y: number }; i: number }[] = [{ f: -1000, p: last ? stP(n - 1) : homeP, i: last ? n - 1 : -1 }];
+  if (!last) fs.forEach((f, i) => stops.push({ f, p: stP(i), i }));
+  if (Number.isFinite(capF)) for (let f = capF, j = 0; f < duration; f += 20, j++) stops.push({ f, p: stP(j % n), i: j % n });
+  if (Number.isFinite(ownF)) stops.push({ f: ownF, p: homeP, i: -2 });
+  stops.sort((a, b) => a.f - b.f);
+  let cur = 0;
+  stops.forEach((s, j) => { if (frame >= s.f) cur = j; });
+  const from = stops[Math.max(0, cur - 1)].p, to = stops[cur].p;
+  const hop = cur === 0 ? 1 : interpolate(frame - stops[cur].f, [0, 16], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const cx = from.x + (to.x - from.x) * hop;
+  const cy = from.y + (to.y - from.y) * hop - Math.sin(Math.PI * hop) * L.arc;
+  const owned = frame >= ownF + 16;
+  const ownP = spring({ frame: Number.isFinite(ownF) ? frame - ownF - 14 : -1, fps, config: SPRING.pop });
+  const at_ = stops[cur].i;
+  const capP = interpolate(frame - capF, [0, 12], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ background: NIGHT, fontFamily: FONT }}>
+      {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: L.kick, textAlign: 'center', fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+      {scene.stations.map((st, i) => {
+        const shown = frame >= fs[i] - 4;
+        const here = at_ === i && hop > 0.6 && !owned;
+        const qp = last ? 1 : interpolate(frame - fs[i], [4, 4 + Math.max(16, st.quote.length * 0.9)], [0, 1], clamp);
+        return (
+          <div key={i} style={{ position: 'absolute', left: sx(i) - L.cw / 2, top: L.sy - (R ? 60 : 55), width: L.cw, opacity: shown || last ? 1 : 0.28 }}>
+            <div style={{ height: R ? 120 : 110, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, background: here ? 'rgba(229,72,77,0.16)' : 'rgba(255,255,255,0.06)', border: `3px solid ${here ? RED : 'rgba(255,255,255,0.18)'}` }}>
+              <span style={{ width: R ? 56 : 52, height: R ? 56 : 52, borderRadius: 14, background: 'rgba(255,255,255,0.1)', display: 'grid', placeItems: 'center' }}>
+                <Icon name={st.icon} size={R ? 32 : 30} strokeWidth={2.2} color={C.surface} />
+              </span>
+              <span style={{ fontSize: R ? 40 : 42, fontWeight: 780, color: C.surface, letterSpacing: '-0.02em' }}>{st.label}</span>
+            </div>
+            <div style={{ position: 'relative', marginTop: R ? 22 : 18, fontSize: R ? 31 : 31, fontWeight: 620, lineHeight: 1.3, color: last ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.88)', textAlign: 'center', clipPath: `inset(0 0 ${(1 - qp) * 100}% 0)` }}>
+              “{st.quote}”
+              {last ? <div style={{ position: 'absolute', left: '6%', right: '6%', top: '50%', height: 4, background: RED, borderRadius: 2, transform: 'rotate(-4deg)' }} /> : null}
+            </div>
+          </div>
+        );
+      })}
+      {scene.caption && capP > 0 ? (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: L.capY, textAlign: 'center', fontSize: R ? 42 : 40, fontWeight: 760, color: C.surface, opacity: capP, letterSpacing: '-0.01em' }}>{scene.caption.text}</div>
+      ) : null}
+      {/* home: the counter */}
+      <div style={{ position: 'absolute', left: width / 2 - (R ? 300 : 320), top: L.hy - (R ? 62 : 58), width: R ? 600 : 640, height: R ? 124 : 116, borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, background: owned ? C.lime : 'rgba(255,255,255,0.1)', border: `3px solid ${owned ? C.lime : 'rgba(255,255,255,0.3)'}`, transform: `scale(${owned ? interpolate(ownP, [0, 1], [0.94, 1]) : 1})` }}>
+        <Icon name="user" size={R ? 40 : 38} strokeWidth={2.2} color={owned ? C.ink : C.surface} />
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <span style={{ fontSize: R ? 44 : 44, fontWeight: 800, color: owned ? C.ink : C.surface, letterSpacing: '-0.02em', lineHeight: 1.05 }}>{owned && scene.own ? scene.own.label : scene.home.label}</span>
+          {scene.home.sub && !owned ? <span style={{ fontSize: R ? 26 : 24, fontWeight: 600, color: 'rgba(255,255,255,0.6)' }}>{scene.home.sub}</span> : null}
+        </div>
+      </div>
+      {/* the chip */}
+      <div style={{ position: 'absolute', left: cx, top: cy, transform: 'translate(-50%, -50%)', background: owned ? C.ink : RED, color: owned ? C.lime : C.surface, border: owned ? `3px solid ${C.lime}` : 'none', borderRadius: 999, padding: R ? '12px 30px' : '10px 28px', fontSize: R ? 40 : 38, fontWeight: 820, letterSpacing: '-0.01em', boxShadow: '0 18px 30px -16px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>{scene.chip}</div>
+    </AbsoluteFill>
+  );
+};
+
+// Research ranking as a podium: blocks rise on their cues, first place in lime.
+export const DocPodium: React.FC<{ scene: Extract<Scene, { type: 'docpodium' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const base = R ? 1180 : 690;
+  const bw = R ? 300 : 330, gap = R ? 18 : 30;
+  const HT: Record<number, number> = R ? { 1: 380, 2: 270, 3: 190 } : { 1: 300, 2: 215, 3: 150 };
+  const slot: Record<number, number> = { 2: -1, 1: 0, 3: 1 };
+  const capF = scene.caption ? cue(scene.caption, Infinity) : Infinity;
+  const cp = interpolate(frame - capF, [0, 12], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ background: NIGHT, fontFamily: FONT }}>
+      {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 420 : 186, textAlign: 'center', fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+      <div style={{ position: 'absolute', left: width / 2 - (bw * 1.5 + gap) - 30, width: bw * 3 + gap * 2 + 60, top: base, height: 4, background: 'rgba(255,255,255,0.3)', borderRadius: 2 }} />
+      {scene.places.map((pl, i) => {
+        const f = cue(pl, 20 + i * 40);
+        const p = spring({ frame: Number.isFinite(f) ? frame - f : -1, fps, config: { damping: 18, stiffness: 120, mass: 0.8 } });
+        const lp = interpolate(frame - f - 10, [0, 12], [0, 1], clamp);
+        const h = HT[pl.rank] * p;
+        const left = width / 2 + slot[pl.rank] * (bw + gap) - bw / 2;
+        const first = pl.rank === 1;
+        return (
+          <React.Fragment key={i}>
+            <div style={{ position: 'absolute', left, top: base - h, width: bw, height: h, borderRadius: '14px 14px 0 0', background: first ? C.lime : '#2E3036', border: first ? 'none' : '2px solid rgba(255,255,255,0.14)', overflow: 'hidden', display: 'flex', justifyContent: 'center' }}>
+              <span style={{ marginTop: 18, fontSize: R ? 110 : 100, fontWeight: 820, lineHeight: 1, color: first ? C.ink : 'rgba(255,255,255,0.75)', opacity: lp }}>{pl.rank}</span>
+            </div>
+            <div style={{ position: 'absolute', left: left - 30, width: bw + 60, top: base - HT[pl.rank] - (R ? 22 : 18), transform: 'translateY(-100%)', textAlign: 'center', fontSize: first ? (R ? 44 : 42) : (R ? 36 : 34), fontWeight: first ? 800 : 700, color: first ? C.lime : C.surface, letterSpacing: '-0.02em', lineHeight: 1.15, opacity: lp }}>{pl.label}</div>
+          </React.Fragment>
+        );
+      })}
+      {scene.caption && cp > 0 ? <div style={{ position: 'absolute', left: R ? 80 : 0, right: R ? 80 : 0, top: base + (R ? 46 : 28), textAlign: 'center', fontSize: R ? 40 : 36, fontWeight: 720, color: C.surface, opacity: cp, lineHeight: 1.25 }}>{scene.caption.text}</div> : null}
+      {scene.source ? <div style={{ position: 'absolute', left: 0, right: 0, top: base + (R ? 200 : 86), textAlign: 'center', fontSize: R ? 24 : 22, fontWeight: 560, color: 'rgba(255,255,255,0.5)', opacity: k }}>{scene.source}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+// A ledger page: what the customer lost against what the store gave back. The
+// beam below starts tipped to the loss and comes level as the fixes land; giving
+// more than needed barely moves it.
+export const DocLedger: React.FC<{ scene: Extract<Scene, { type: 'docledger' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const lf = scene.left.rows.map((r, i) => cue(r, 14 + i * 16));
+  const rf = scene.right.rows.map((r, i) => cue(r, 80 + i * 40));
+  const levelF = scene.level ? cue(scene.level, Infinity) : Infinity;
+  const exF = scene.extra ? cue(scene.extra, Infinity) : Infinity;
+  const on = (f: number, d = 14) => interpolate(frame - f, [0, d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const loss = lf.reduce((a, f) => a + on(f), 0);
+  const gain = rf.reduce((a, f) => a + on(f), 0) + on(exF, 20) * 0.25;
+  const tilt = interpolate(gain - loss, [-3, 3], [-10, 10], clamp);
+  const lp = spring({ frame: Number.isFinite(levelF) ? frame - levelF : -1, fps, config: SPRING.pop });
+  const W = R ? 960 : 1360, colW = R ? 430 : 600, rowH = R ? 92 : 66, fs = R ? 34 : 34;
+  const top = R ? 290 : 160;
+  const row = (text: string, p: number, good: boolean, dim = false) => (
+    <div style={{ height: rowH, display: 'flex', alignItems: 'center', gap: 14, opacity: p * (dim ? 0.62 : 1), transform: `translateX(${(1 - p) * (good ? 20 : -20)}px)` }}>
+      <span style={{ width: R ? 38 : 36, height: R ? 38 : 36, borderRadius: 8, flexShrink: 0, display: 'grid', placeItems: 'center', background: good ? (dim ? '#D8D6CC' : C.lime) : '#F3D2C6', color: good ? C.ink : '#B4492F', fontSize: 26, fontWeight: 900 }}>{good ? '+' : '−'}</span>
+      <span style={{ fontSize: fs, fontWeight: 700, color: C.ink, letterSpacing: '-0.01em', lineHeight: 1.12 }}>{text}</span>
+    </div>
+  );
+  const exP = on(exF, 14);
+  const beamW = R ? 760 : 900;
+  const panY = R ? 110 : 84;
+  return (
+    <AbsoluteFill style={{ background: '#D8CFC2', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'radial-gradient(ellipse at 45% 35%, #E6DED2 0%, #CFC5B6 100%)', fontFamily: FONT }}>
+        <div style={{ position: 'absolute', left: width / 2 - W / 2, top, width: W, background: '#FFFDF5', borderRadius: 8, boxShadow: '0 30px 60px -30px rgba(0,0,0,0.55)', transform: 'rotate(-0.8deg)', padding: R ? '30px 40px 34px 70px' : '22px 46px 26px 86px', backgroundImage: `repeating-linear-gradient(#FFFDF5 0 ${rowH - 2}px, #DCE5F1 ${rowH - 2}px ${rowH}px)`, backgroundPosition: `0 ${R ? 138 : 100}px` }}>
+          <div style={{ position: 'absolute', left: R ? 48 : 62, top: 0, bottom: 0, width: 3, background: '#E7A9A0' }} />
+          <div style={{ fontSize: R ? 50 : 46, fontWeight: 820, color: C.ink, letterSpacing: '-0.03em', display: 'inline-block', borderBottom: `8px solid ${C.lime}`, lineHeight: 1.1 }}>{scene.title}</div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: R ? 26 : 16 }}>
+            {[scene.left, scene.right].map((col, c) => (
+              <div key={c} style={{ width: colW }}>
+                <div style={{ height: rowH, display: 'flex', alignItems: 'center', fontSize: R ? 28 : 26, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: c ? '#3E6B12' : '#B4492F' }}>{col.head}</div>
+                {col.rows.map((r, i) => <React.Fragment key={i}>{row(r.text, on(c ? rf[i] : lf[i]), c === 1)}</React.Fragment>)}
+                {c === 1 && scene.extra ? (
+                  <div style={{ height: rowH, display: 'flex', alignItems: 'center', gap: 14, opacity: exP, transform: `translateX(${(1 - exP) * 20}px)` }}>
+                    <span style={{ width: R ? 38 : 36, height: R ? 38 : 36, borderRadius: 8, flexShrink: 0, display: 'grid', placeItems: 'center', background: '#D8D6CC', color: C.ink, fontSize: 26, fontWeight: 900 }}>+</span>
+                    <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+                      <span style={{ fontSize: R ? 30 : 28, fontWeight: 700, color: 'rgba(21,23,28,0.6)' }}>{scene.extra.text}</span>
+                      <span style={{ fontSize: R ? 24 : 22, fontWeight: 800, fontStyle: 'italic', color: '#B4492F', opacity: on(exF + 12) }}>{scene.extra.note}</span>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </div>
+          {/* balance beam */}
+          <div style={{ position: 'relative', height: R ? 230 : 150, marginTop: R ? 20 : 4 }}>
+            <svg width={W - (R ? 110 : 132)} height={R ? 230 : 150} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
+              {(() => {
+                const cx = (W - (R ? 110 : 132)) / 2, cy = R ? 60 : 44;
+                const a = (tilt * Math.PI) / 180;
+                const ex = Math.cos(a) * beamW / 2, ey = Math.sin(a) * beamW / 2;
+                const pan = (x: number, y: number, label: string, good: boolean) => (
+                  <g>
+                    <line x1={x} y1={y} x2={x - 50} y2={y + panY} stroke={C.inkSoft} strokeWidth={3} />
+                    <line x1={x} y1={y} x2={x + 50} y2={y + panY} stroke={C.inkSoft} strokeWidth={3} />
+                    <path d={`M${x - 70} ${y + panY} Q${x} ${y + panY + 34} ${x + 70} ${y + panY} Z`} fill={good ? C.lime : '#F3D2C6'} stroke={C.ink} strokeWidth={3} />
+                    <text x={x} y={y + panY - 10} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={780} fontSize={R ? 26 : 22} fill={C.ink}>{label}</text>
+                  </g>
+                );
+                return (
+                  <>
+                    <path d={`M${cx - 34} ${cy + (R ? 150 : 100)} L${cx} ${cy} L${cx + 34} ${cy + (R ? 150 : 100)} Z`} fill={C.ink} />
+                    <line x1={cx - ex} y1={cy - ey} x2={cx + ex} y2={cy + ey} stroke={C.ink} strokeWidth={9} strokeLinecap="round" />
+                    <circle cx={cx} cy={cy} r={10} fill={C.lime} stroke={C.ink} strokeWidth={4} />
+                    {pan(cx - ex, cy - ey, 'Nuksaan', false)}
+                    {pan(cx + ex, cy + ey, 'Bharpaai', true)}
+                  </>
+                );
+              })()}
+            </svg>
+          </div>
+          {scene.source ? <div style={{ textAlign: 'right', fontSize: R ? 22 : 20, fontWeight: 600, color: 'rgba(21,23,28,0.55)', marginTop: R ? 8 : 0, opacity: on(exF + 16) }}>{scene.source}</div> : null}
+          {scene.level && lp > 0.01 ? (
+            <div style={{ position: 'absolute', right: R ? 36 : 50, top: R ? 26 : 18, transform: `rotate(-6deg) scale(${interpolate(lp, [0, 1], [1.6, 1])})`, opacity: Math.min(1, lp * 2), border: `5px solid ${C.ink}`, background: C.lime, color: C.ink, borderRadius: 12, padding: R ? '6px 20px' : '4px 18px', fontSize: R ? 34 : 32, fontWeight: 860, letterSpacing: '0.08em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{scene.level.text}</div>
+          ) : null}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// A laminated SOP card on the counter. On its cue a new step slides in, the
+// steps below make room and renumber, and a stamp marks it new.
+export const DocSop: React.FC<{ scene: Extract<Scene, { type: 'docsop' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.05], clamp);
+  const insF = cue(scene.insert, 40);
+  const make = spring({ frame: Number.isFinite(insF) ? frame - insF : -1, fps, config: SPRING.soft });
+  const slide = spring({ frame: Number.isFinite(insF) ? frame - insF - 8 : -1, fps, config: SPRING.soft });
+  const st = spring({ frame: Number.isFinite(insF) ? frame - insF - 22 : -1, fps, config: { damping: 12, stiffness: 200, mass: 0.6 } });
+  const noteF = scene.note ? cue(scene.note, Infinity) : Infinity;
+  const np = interpolate(frame - noteF, [0, 14], [0, 1], clamp);
+  const W = R ? 960 : 1180, rowH = R ? 118 : 96, head = R ? 104 : 88;
+  const top = R ? 330 : 176;
+  const idx = scene.insert.index;
+  const numFor = (i: number) => (i >= idx && make > 0.5 ? i + 2 : i + 1);
+  const nodeEl = (num: number, lit: boolean) => (
+    <span style={{ width: R ? 62 : 54, height: R ? 62 : 54, borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center', fontSize: R ? 32 : 28, fontWeight: 820, background: lit ? C.ink : C.sunken, color: lit ? C.lime : C.ink, fontVariantNumeric: 'tabular-nums' }}>{num}</span>
+  );
+  const cardH = head + (scene.steps.length + make) * rowH + 36;
+  return (
+    <AbsoluteFill style={{ background: '#CBCBC4', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'radial-gradient(ellipse at 40% 30%, #E4E4DE 0%, #C3C3BB 100%)', fontFamily: FONT }}>
+        <div style={{ position: 'absolute', left: width / 2 - W / 2, top, width: W, height: cardH, background: '#FFFFFF', borderRadius: 22, boxShadow: '0 30px 60px -30px rgba(0,0,0,0.55)', border: '10px solid rgba(255,255,255,0.65)', outline: '2px solid rgba(21,23,28,0.12)', overflow: 'hidden', transform: 'rotate(0.8deg)' }}>
+          <div style={{ height: head, background: C.ink, display: 'flex', alignItems: 'center', gap: 16, padding: '0 34px' }}>
+            <span style={{ width: 26, height: 26, borderRadius: 6, background: C.lime }} />
+            <span style={{ fontSize: R ? 38 : 36, fontWeight: 800, letterSpacing: '0.08em', color: C.surface, textTransform: 'uppercase' }}>{scene.title}</span>
+          </div>
+          {scene.steps.map((s, i) => {
+            const y = head + 18 + (i + (i >= idx ? make : 0)) * rowH;
+            return (
+              <div key={i} style={{ position: 'absolute', left: 34, right: 34, top: y, height: rowH, display: 'flex', alignItems: 'center', gap: 22, borderBottom: '2px solid #ECEAE3' }}>
+                {nodeEl(numFor(i), false)}
+                <span style={{ fontSize: R ? 40 : 38, fontWeight: 700, color: C.ink, letterSpacing: '-0.01em' }}>{s}</span>
+              </div>
+            );
+          })}
+          {make > 0.01 ? (
+            <div style={{ position: 'absolute', left: 20, right: 20, top: head + 18 + idx * rowH, height: rowH - 6, display: 'flex', alignItems: 'center', gap: 22, padding: '0 14px', borderRadius: 14, background: C.lime, opacity: Math.min(1, slide * 1.6), transform: `translateX(${(1 - slide) * W * 0.6}px)` }}>
+              {nodeEl(idx + 1, true)}
+              <span style={{ fontSize: R ? 38 : 38, fontWeight: 800, color: C.ink, letterSpacing: '-0.015em', lineHeight: 1.12, flex: 1 }}>{scene.insert.text}</span>
+            </div>
+          ) : null}
+          {/* lamination glare */}
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)', pointerEvents: 'none' }} />
+        </div>
+        {scene.insert.stamp && st > 0.01 ? (
+          <div style={{ position: 'absolute', left: width / 2 + W / 2 - (R ? 180 : 150), top: top + head + 18 + idx * rowH - (R ? 44 : 40), transform: `rotate(-10deg) scale(${interpolate(st, [0, 1], [1.8, 1])})`, opacity: Math.min(1, st * 2), border: `5px solid ${RED}`, color: RED, borderRadius: 10, padding: '4px 16px', fontSize: R ? 40 : 36, fontWeight: 860, letterSpacing: '0.12em', background: 'rgba(255,255,255,0.75)' }}>{scene.insert.stamp}</div>
+        ) : null}
+        {scene.note && np > 0 ? (
+          <div style={{ position: 'absolute', left: width / 2 - W / 2 + 10, top: top + cardH + (R ? 44 : 26), display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(14,15,18,0.82)', color: C.surface, borderRadius: 10, padding: '10px 20px', fontSize: R ? 34 : 30, fontWeight: 700, opacity: np, transform: `translateY(${(1 - np) * 10}px)` }}>
+            <Icon name="chat" size={R ? 32 : 28} strokeWidth={2.2} color={C.lime} />
+            {scene.note.text}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Recap as a film contact sheet: frames from the lesson on strips, each circled
+// in lime grease pencil with its caption when it is spoken.
+export const DocContact: React.FC<{ scene: Extract<Scene, { type: 'doccontact' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  // two frames per strip; reels caption under each frame, landscape lists the captions beside the sheet
+  const fw = R ? 452 : 480, fh = Math.round(fw * 9 / 16), gap = R ? 26 : 16, hole = R ? 40 : 28;
+  const perRow = 2;
+  const rows = Math.ceil(scene.frames.length / perRow);
+  const stripW = perRow * fw + (perRow - 1) * gap + 60;
+  const stripL = R ? width / 2 - stripW / 2 : 130;
+  const top0 = R ? 360 : 158;
+  const rowStep = fh + hole * 2 + (R ? 130 : 12);
+  const fsF = scene.frames.map((f, i) => cue(f, 20 + i * 40));
+  const latestI = fsF.reduce((acc, f, j) => (frame >= f ? j : acc), -1);
+  return (
+    <AbsoluteFill style={{ background: '#1A1B1F', fontFamily: FONT }}>
+      {scene.kicker ? <div style={{ position: 'absolute', ...(R ? { left: 0, right: 0, top: 268, textAlign: 'center' } : { left: stripL + stripW + 70, top: 190 }), fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+      {Array.from({ length: rows }, (_, r) => (
+        <div key={r} style={{ position: 'absolute', left: stripL, top: top0 + r * rowStep, width: stripW, height: fh + hole * 2, background: '#0B0B0D', borderRadius: 6, opacity: k }}>
+          {[0, 1].map((e) => (
+            <div key={e} style={{ position: 'absolute', left: 14, right: 14, top: e ? fh + hole + 8 : 8, height: hole - 16, display: 'flex', justifyContent: 'space-between' }}>
+              {Array.from({ length: Math.floor(stripW / 34) }, (_, j) => <span key={j} style={{ width: 16, height: hole - 16, borderRadius: 3, background: '#3A3B40' }} />)}
+            </div>
+          ))}
+          <div style={{ position: 'absolute', right: 20, top: fh + hole + 4, fontSize: 13, fontWeight: 800, color: '#C98A3A', letterSpacing: '0.2em' }}>DSR · 5063</div>
+        </div>
+      ))}
+      {scene.frames.map((fr, i) => {
+        const r = Math.floor(i / perRow), c = i % perRow;
+        const x = stripL + 30 + c * (fw + gap);
+        const y = top0 + r * rowStep + hole;
+        const on = frame >= fsF[i];
+        const p = interpolate(frame - fsF[i], [0, 16], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+        const cp = interpolate(frame - fsF[i] - 8, [0, 12], [0, 1], clamp);
+        const latest = latestI === i;
+        return (
+          <React.Fragment key={i}>
+            <div style={{ position: 'absolute', left: x, top: y, width: fw, height: fh, overflow: 'hidden', borderRadius: 3, filter: on ? 'none' : 'saturate(0.2) brightness(0.55)' }}>
+              <Illustration visual={fr.visual} width={fw} height={fh} bare />
+            </div>
+            <div style={{ position: 'absolute', left: x + 8, top: y + fh + 3, fontSize: 13, fontWeight: 800, color: '#C98A3A', letterSpacing: '0.12em' }}>{`${12 + i}A`}</div>
+            <svg width={fw + 60} height={fh + 60} style={{ position: 'absolute', left: x - 30, top: y - 30, overflow: 'visible', pointerEvents: 'none' }}>
+              <DrawRing cx={fw / 2 + 30} cy={fh / 2 + 30} rx={fw / 2 + 12} ry={fh / 2 + 14} p={p} color={C.lime} w={latest ? 9 : 7} rot={-3 + i * 2} />
+            </svg>
+            {R ? (
+              <div style={{ position: 'absolute', left: x - 10, width: fw + 20, top: y + fh + hole + 18, textAlign: 'center', fontSize: 40, fontWeight: 800, color: latest ? C.lime : C.surface, letterSpacing: '-0.02em', lineHeight: 1.12, opacity: cp, transform: `translateY(${(1 - cp) * 10}px) rotate(${-1 + (i % 2) * 2}deg)` }}>
+                <span style={{ color: C.lime, marginRight: 10 }}>{i + 1}</span>{fr.caption}
+              </div>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
+      {!R ? (
+        <div style={{ position: 'absolute', left: stripL + stripW + 70, top: 270, display: 'flex', flexDirection: 'column', gap: 34 }}>
+          {scene.frames.map((fr, i) => {
+            const cp = interpolate(frame - fsF[i], [0, 12], [0, 1], clamp);
+            const on = frame >= fsF[i];
+            return (
+              <div key={i} style={{ display: 'flex', alignItems: 'baseline', gap: 20, opacity: on ? 0.55 + 0.45 * cp : 0.22, transform: `translateX(${on ? (1 - cp) * -14 : 0}px)` }}>
+                <span style={{ fontSize: 44, fontWeight: 820, color: C.lime, fontVariantNumeric: 'tabular-nums' }}>{i + 1}</span>
+                <span style={{ fontSize: 46, fontWeight: 780, letterSpacing: '-0.03em', color: latestI === i ? C.lime : C.surface, lineHeight: 1.08 }}>{fr.caption}</span>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// Stopwatch on a shot: minutes count up (sped up) while the fix happens.
+const Stopwatch: React.FC<{ clock: NonNullable<Extract<Scene, { type: 'docshot' }>['clock']>; top: number; right: number }> = ({ clock, top, right }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const f0 = at(clock.at, 10) + Math.round((clock.delay ?? 0) * fps);
+  const t = interpolate(frame - f0, [0, clock.seconds * fps], [0, 1], clamp);
+  const o = interpolate(frame - f0, [-8, 4], [0, 1], clamp);
+  const secs = Math.round(t * clock.to * 60);
+  const mm = String(Math.floor(secs / 60)).padStart(2, '0'), ss = String(secs % 60).padStart(2, '0');
+  const r = R ? 40 : 36, circ = 2 * Math.PI * r;
+  return (
+    <div style={{ position: 'absolute', right, top, display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(14,15,18,0.78)', borderRadius: 16, padding: R ? '14px 26px 14px 16px' : '12px 24px 12px 14px', fontFamily: FONT, opacity: o }}>
+      <svg width={r * 2 + 12} height={r * 2 + 12}>
+        <circle cx={r + 6} cy={r + 6} r={r} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth={7} />
+        <circle cx={r + 6} cy={r + 6} r={r} fill="none" stroke={C.lime} strokeWidth={7} strokeDasharray={circ} strokeDashoffset={circ * (1 - ((secs % 60) / 60))} strokeLinecap="round" transform={`rotate(-90 ${r + 6} ${r + 6})`} />
+      </svg>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <span style={{ fontSize: R ? 24 : 20, fontWeight: 760, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>{clock.label}</span>
+        <span style={{ fontSize: R ? 60 : 54, fontWeight: 820, color: C.surface, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{mm}:{ss}</span>
+      </div>
+    </div>
+  );
+};
+
+// The customer's trips from home to the store, each line drawn on its cue.
+const Trip: React.FC<{ trip: NonNullable<Extract<Scene, { type: 'docshot' }>['trip']>; left: number; top: number }> = ({ trip, left, top }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const fs = trip.legs.map((l, i) => cue(l, 20 + i * 40));
+  const o = interpolate(frame - fs[0], [-10, 0], [0, 1], clamp);
+  const lineW = R ? 300 : 240;
+  return (
+    <div style={{ position: 'absolute', left, top, background: 'rgba(14,15,18,0.78)', borderRadius: 16, padding: R ? '18px 26px' : '16px 24px', fontFamily: FONT, opacity: o, display: 'flex', flexDirection: 'column', gap: R ? 16 : 12 }}>
+      {trip.title ? <div style={{ fontSize: R ? 26 : 22, fontWeight: 760, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>{trip.title}</div> : null}
+      {trip.legs.map((l, i) => {
+        const p = interpolate(frame - fs[i], [0, 20], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+        const col = l.tone === 'coral' ? CORAL : C.lime;
+        return (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, opacity: frame >= fs[i] ? 1 : 0.3 }}>
+            <Icon name="home" size={R ? 36 : 32} strokeWidth={2.2} color={C.surface} />
+            <svg width={lineW} height={14}>
+              <line x1={4} y1={7} x2={lineW - 4} y2={7} stroke="rgba(255,255,255,0.18)" strokeWidth={4} strokeDasharray="10 9" strokeLinecap="round" />
+              <line x1={4} y1={7} x2={4 + (lineW - 8) * p} y2={7} stroke={col} strokeWidth={5} strokeDasharray="10 9" strokeLinecap="round" />
+              {p > 0 && p < 1 ? <circle cx={4 + (lineW - 8) * p} cy={7} r={7} fill={col} /> : null}
+            </svg>
+            <Icon name="store" size={R ? 36 : 32} strokeWidth={2.2} color={C.surface} />
+            <span style={{ fontSize: R ? 32 : 30, fontWeight: 740, color: l.tone === 'coral' ? CORAL : C.surface, marginLeft: 6, opacity: interpolate(p, [0.6, 1], [0, 1], clamp), whiteSpace: 'nowrap' }}>{l.label}</span>
+          </div>
+        );
+      })}
     </div>
   );
 };

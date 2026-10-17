@@ -1,0 +1,209 @@
+{
+  "title": "When the Mistake Is Ours",
+  "subtitle": "Galti store ki ho, toh bahaana nahi, zimmedari. Maaniye, turant theek kijiye, customer ke samay ka khayal rakhiye, aur aisa intezaam kijiye ki galti dobaara na ho.",
+  "learn": [
+    "Galti dusron par daalna kyon nuksaan karta hai",
+    "Galti hamari ho toh chaar kadam",
+    "Bharpaai kitni ho, aur galti dobaara kaise rokein"
+  ],
+  "readTime": "6 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · When the Mistake Is Ours",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Ghatna",
+          "title": "Dabba khula, size alag"
+        },
+        {
+          "t": "story",
+          "icon": "bag",
+          "text": "Kavita ji ne ek sports footwear store se walking shoes liye. Ghar jaakar dabba khola: ek joota saat number ka, doosra aath number ka. Agle din woh store wapas aati hain. Counter par Rohit hain, jinhone kal yeh joote pack kiye the. Is baar galti customer ki nahi, store ki hai."
+        },
+        {
+          "t": "passmap",
+          "title": "Pehla mann: galti kisi aur par",
+          "items": [
+            {
+              "to": "System",
+              "text": "System mein galat size daala gaya hoga."
+            },
+            {
+              "to": "Godown",
+              "text": "Godown se aisa hi aaya tha."
+            },
+            {
+              "to": "Customer",
+              "text": "Aapne bhi toh trial ke waqt dekha tha."
+            }
+          ],
+          "ownTo": "Hum",
+          "own": "Kavita ji, yeh meri galti hai. Kal pack karte waqt maine dono jooton ka size nahi milaaya. Maafi chahta hoon."
+        },
+        {
+          "t": "p",
+          "text": "Har bahaane ke saath galti ek jagah se doosri jagah jaati hai, par theek nahi hoti. Customer ko lagta hai ki ab unhe hi ladna padega. Aur andar ki baat, jaise system ya godown, customer ki samasya nahi hai. Woh store ka kaam hai."
+        },
+        {
+          "t": "podium",
+          "title": "Research kya kehti hai",
+          "places": [
+            {
+              "rank": 1,
+              "label": "Store galti maane",
+              "sub": "zimmedari lena"
+            },
+            {
+              "rank": 2,
+              "label": "Turant hal",
+              "sub": "staff ke paas hal ka adhikaar"
+            },
+            {
+              "rank": 3,
+              "label": "Maafi",
+              "sub": "saamne ya phone par"
+            }
+          ],
+          "caption": "Ek experiment mein customers ne service sudhaar ki teen baaton ko parkha. Sabse zaroori nikli: company ka galti ko apna maanna. Customers yeh nahi sunna chahte ki galti kisi aur ki thi.",
+          "source": "Boshoff & Leong (1998), International Journal of Service Industry Management. Experiment retail store mein nahi tha; nateeje ek disha dikhaate hain."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Galti hamari ho toh: chaar kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Galti maaniye",
+              "d": "Seedhe shabdon mein, bina bahaane ke. Kya galat hua, ek line mein bataaiye.",
+              "ex": "Yeh meri galti hai. Pack karte waqt maine size nahi milaaya."
+            },
+            {
+              "t": "Turant theek kijiye",
+              "d": "Pehle customer ka kaam: sahi item, sahi bill, sahi jaankari. Wajah ki jaanch baad mein.",
+              "ex": "Main abhi stock room se sahi jodi laata hoon."
+            },
+            {
+              "t": "Samay ka khayal rakhiye",
+              "d": "Unhe dobaara aana pada, intezaar karna pada. Store ki policy aur supervisor ki manzoori se chhoti bharpaai sochiye.",
+              "ex": "Aapko dobaara aana pada, iske liye store ki taraf se yeh rakhiye."
+            },
+            {
+              "t": "Dobaara na ho",
+              "d": "Supervisor ko bataaiye, aur kaam ka woh kadam badliye jahan galti hui.",
+              "ex": "Pack karne se pehle size customer ke saamne milaana."
+            }
+          ]
+        },
+        {
+          "t": "ledger",
+          "head": "Galti ka hisaab",
+          "verdict": "Hisaab barabar",
+          "left": {
+            "head": "Kavita ji ne khoya",
+            "rows": [
+              "Ek extra chakkar",
+              "Apna samay",
+              "Thoda bharosa"
+            ]
+          },
+          "right": {
+            "head": "Store ne lautaaya",
+            "rows": [
+              "Saaf maafi",
+              "Sahi jodi, turant",
+              "Ek jodi socks, manzoori se"
+            ]
+          },
+          "extra": {
+            "text": "Zaroorat se zyaada",
+            "note": "santushti thodi hi aur badhti hai"
+          },
+          "source": "Gelbrich & Roschk (2011), Marketing Letters: 17 experiments ka meta-analysis. Socks sirf is udaaharan ke store ki policy hai."
+        },
+        {
+          "t": "tip",
+          "title": "Bharpaai ka niyam",
+          "text": "Bharpaai hamesha store ki policy ke andar, aur supervisor ki manzoori se. Badi cheez dene se zyaada zaroori hai ki galti poori aur jaldi theek ho."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Galti ko dobaara hone se rokiye"
+        },
+        {
+          "t": "sopcard",
+          "head": "Counter SOP · Packing (udaaharan)",
+          "new": 1,
+          "stamp": "Naya",
+          "steps": [
+            "Item scan karke bill banaaiye",
+            "Dono jooton ka size, customer ke saamne milaaiye",
+            "Joote dabbe mein pack kijiye",
+            "Bill aur bag customer ko dijiye"
+          ]
+        },
+        {
+          "t": "fixnote",
+          "head": "Galti note",
+          "sub": "Shift ke baad supervisor ko dijiye",
+          "fields": [
+            "Kya hua",
+            "Kahan chook hui (kaam ka kaunsa kadam)",
+            "Customer ke liye kya kiya",
+            "Aage kaise rokenge"
+          ],
+          "foot": "Note kisi ko dosh dene ke liye nahi, kaam ka tareeka sudhaarne ke liye hai."
+        },
+        {
+          "t": "quiz",
+          "title": "Jaldi jaanchiye: maanna ya bahaana?",
+          "items": [
+            {
+              "q": "“Yeh billing system ki galti hai, main kuch nahi kar sakta.”"
+            },
+            {
+              "q": "“Galti hamari hai. Main abhi sahi bill bana deta hoon.”"
+            },
+            {
+              "q": "“Shift badli thi, pichhle staff ne kiya hoga.”"
+            },
+            {
+              "q": "“Maafi chahti hoon, maine galat colour pack kar diya. Do minute dijiye.”"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Bahaana",
+            "Maanna",
+            "Bahaana",
+            "Maanna"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Galti maaniye, theek kijiye, aur dobaara rokiye.",
+          "hl": "maaniye,",
+          "sub": "Maaniye · Turant theek · Samay ka khayal · Dobaara na ho"
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import { STORE_BRANDING } from './branding';
 
 export type Look = 'forward' | 'down' | 'left' | 'right';
 export type Mouth = 'neutral' | 'smile' | 'talk';
-export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp';
+export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box';
 export type Variant = 'soft' | 'ink';
 export type Outfit = 'polo' | 'shirt' | 'tee' | 'kurta' | 'kurti' | 'jacket';
 export type Hair = 'bun' | 'long' | 'short' | 'ponytail' | 'curly' | 'side' | 'bob' | 'braid' | 'grey' | 'turban';
@@ -134,6 +134,10 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     // one hand marks the beats; every few seconds it opens out in a sweep
     const b = beat(0), sweep = talking ? Math.max(0, Math.sin(g * 0.35)) : 0;
     Rt = place(ax, 14, 78, 26 + 6 * b + 34 * sweep, 60 - 14 * Math.abs(b) - 10 * sweep);
+  } else if (arms === 'box') {
+    // carrying a shoebox in front at the waist, a hand on each end
+    L = place(-ax, -14, 80, 22, 120);
+    Rt = place(ax, 14, 80, -22, 120);
   } else if (arms === 'clasp') {
     // hands held together at the waist; they part and lift a little on the beat
     const b = Math.max(0, beat(0));
@@ -443,7 +447,15 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     </g>
   );
 
-  const foldFront = arms === 'fold' || arms === 'explain' || arms === 'clasp'; // left arm drawn in front of the body
+  const foldFront = arms === 'fold' || arms === 'explain' || arms === 'clasp' || arms === 'box'; // left arm drawn in front of the body
+  const boxY = ay + 120 * (G.armLen / 165);
+  const shoebox = arms === 'box' ? (
+    <g transform={`translate(0 ${boxY})`}>
+      <rect x={-78} y={-44} width={156} height={66} rx={6} fill="#C9785B" {...ol} />
+      <rect x={-82} y={-50} width={164} height={20} rx={5} fill={shade('#C9785B', 0.18)} {...ol} />
+      <rect x={-34} y={-6} width={68} height={18} rx={3} fill={P.surface} />
+    </g>
+  ) : null;
   const bill = arms === 'bill' ? (
     <g transform={`translate(${Rt.hx - 4} ${Rt.hy - 6}) rotate(8)`}>
       <rect x={-8} y={-88} width={58} height={92} rx={4} fill={P.surface} stroke={ink ? INK : P.borderStrong} strokeWidth={ink ? 3 : 2} />
@@ -475,6 +487,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       {outfitDetail}
       {dupatta}
       {lanyard}
+      {shoebox}
       {foldFront ? arm(L, 'al', true, arms === 'explain') : null}
       {arm(Rt, 'ar', false, arms === 'explain' || arms === 'emphasis')}
       {bill}

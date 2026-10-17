@@ -323,8 +323,10 @@
           "slug": "galti-hamari-ho-toh-kya-karein",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Galti hamari ho toh kya karein"
+          "status": "done",
+          "titleHi": "Galti hamari ho toh kya karein",
+          "lessonSlug": "galti-hamari",
+          "format": "documentary"
         },
         {
           "n": 7,

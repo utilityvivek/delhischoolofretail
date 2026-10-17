@@ -388,6 +388,16 @@ const BLOCK = {
   steps4: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="s4">${b.items.map((it, i) => `<div class="s4c"><div class="s4h"><b>${i + 1}</b><span>${esc(it.t)}</span></div><p>${esc(it.d)}</p><q>${esc(it.say)}</q><div class="s4x">${esc(it.avoid)}</div></div>`).join('')}</div>`,
   pocketcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pk"><span class="pk-cut">✂ ${esc(b.cut ?? 'Kaatiye, beech se modiye, jeb mein rakhiye')}</span><div class="pk-in"><div class="pk-f"><div class="pk-top"><i></i><b>${esc(b.head)}</b></div>${b.steps.map((st, i) => `<div class="pk-s"><b>${i + 1}</b><div><strong>${esc(st.t)}</strong><span>${esc(st.say)}</span></div></div>`).join('')}</div><div class="pk-fold"></div><div class="pk-b"><div class="pk-top"><i></i><b>${esc(b.backHead)}</b></div><ul>${b.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul><div class="pk-n"><span>${esc(b.noteLabel ?? 'Supervisor')}</span><i></i></div><div class="pk-brand">Delhi School of Retail</div></div></div></div>`,
   casefile: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cf"><div class="cf-h"><b>${esc(b.head ?? 'Case file')}</b><span>${esc(b.ref ?? '')}</span><i>${esc(b.stamp ?? 'Udaaharan')}</i></div><div class="cf-g">${b.facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><p>${esc(b.text)}</p></div>`,
+  // excuses that push the mistake elsewhere, then the one line that owns it
+  passmap: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="psm"><div class="psm-g">${b.items.map((it) => `<div class="psm-c"><div class="psm-h"><i>${esc(b.chip ?? 'Galti')}</i><span>→ ${esc(it.to)}</span></div><p>“${esc(it.text)}”</p></div>`).join('')}</div><div class="psm-own"><div class="psm-h"><i>${esc(b.chip ?? 'Galti')}</i><span>→ ${esc(b.ownTo ?? 'Hum')}</span></div><p>“${esc(b.own)}”</p></div></div>`,
+  // a research ranking as a small podium (2 · 1 · 3)
+  podium: (b) => { const by = (r) => b.places.find((x) => x.rank === r); return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pod"><div class="pod-row">${[2, 1, 3].map((r) => `<div class="pod-c r${r}"><b class="pod-l">${esc(by(r).label)}</b>${by(r).sub ? `<span class="pod-s">${esc(by(r).sub)}</span>` : ''}<div class="pod-b"><span class="pod-n">${r}</span></div></div>`).join('')}</div>${b.caption ? `<p class="pod-cap">${esc(b.caption)}</p>` : ''}${b.source ? `<p class="pod-src">${esc(b.source)}</p>` : ''}</div>`; },
+  // what the customer lost vs what the store gave back, with a verdict and an overdo row
+  ledger: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lg"><div class="lg-h"><b>${esc(b.head ?? 'Galti ka hisaab')}</b>${b.verdict ? `<i>${esc(b.verdict)}</i>` : ''}</div><div class="lg-g"><div><span class="lg-k no">${esc(b.left.head)}</span>${b.left.rows.map((r) => `<p class="no">− ${esc(r)}</p>`).join('')}</div><div><span class="lg-k ok">${esc(b.right.head)}</span>${b.right.rows.map((r) => `<p class="ok">+ ${esc(r)}</p>`).join('')}${b.extra ? `<p class="lg-ex">+ ${esc(b.extra.text)}</p><p class="lg-exn">↳ ${esc(b.extra.note)}</p>` : ''}</div></div>${b.source ? `<div class="lg-src">${esc(b.source)}</div>` : ''}</div>`,
+  // a printable counter SOP card; the new step is highlighted
+  sopcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sopc"><span class="scis">✂ ${esc(b.cut ?? 'Kaat kar counter par lagaaiye')}</span><div class="sop-in"><div class="sop-h"><i></i><b>${esc(b.head)}</b></div>${b.steps.map((st, i) => `<div class="sop-r ${i === b.new ? 'new' : ''}"><b>${i + 1}</b><span>${esc(st)}</span>${i === b.new ? `<em>${esc(b.stamp ?? 'Naya')}</em>` : ''}</div>`).join('')}<div class="sop-f">Delhi School of Retail</div></div></div>`,
+  // a short note for the team after a store mistake, with lines to fill
+  fixnote: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="fxn"><div class="fxn-h"><b>${esc(b.head ?? 'Galti note')}</b><span>${esc(b.sub ?? '')}</span></div>${b.fields.map((f) => `<div class="fxn-f"><span>${esc(f)}</span><i></i>${b.tall ? '<i></i>' : ''}</div>`).join('')}${b.foot ? `<p class="fxn-ft">${esc(b.foot)}</p>` : ''}</div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -895,6 +905,64 @@ const BLOCKS_CSS = `
 .th-cta a { display: inline-block; margin-top: 5px; background: #C5F82A; color: #15171C; text-decoration: none; font-weight: 780; font-size: 19px; letter-spacing: -0.02em; border-radius: 10px; padding: 6px 12px; }
 .th-cta .next { display: block; font-style: normal; font-size: 11.5px; color: #464852; margin-top: 7px; font-weight: 600; }
 .thanks .cover-foot { color: #9A9CA3; margin-top: 10mm; }
+.psm { margin-bottom: 10px; }
+.psm-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.psm-c { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; padding: 9px 11px; }
+.psm-h { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.psm-h i { font-style: normal; font-size: 10px; font-weight: 800; background: #D9534F; color: #fff; border-radius: 999px; padding: 1px 9px; }
+.psm-h span { font-size: 11px; font-weight: 800; color: #8A3A26; }
+.psm-c p { margin: 0; font-size: 12px; line-height: 1.4; color: #6A6C75; text-decoration: line-through; text-decoration-color: rgba(217,83,79,.6); }
+.psm-own { margin-top: 8px; background: #15171C; border-radius: 12px; padding: 10px 14px; }
+.psm-own .psm-h i { background: #C5F82A; color: #15171C; }
+.psm-own .psm-h span { color: #C5F82A; }
+.psm-own p { margin: 0; color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+.pod { background: #15171C; border-radius: 14px; padding: 14px 18px 12px; margin-bottom: 10px; }
+.pod-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: end; }
+.pod-c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pod-l { color: #fff; font-size: 12.5px; line-height: 1.25; margin-bottom: 3px; }
+.pod-c.r1 .pod-l { color: #C5F82A; font-size: 14px; }
+.pod-s { color: rgba(255,255,255,.55); font-size: 10.5px; line-height: 1.3; margin-bottom: 6px; }
+.pod-b { width: 100%; border-radius: 8px 8px 0 0; background: #2E3036; display: flex; justify-content: center; }
+.pod-c.r1 .pod-b { height: 74px; background: #C5F82A; }
+.pod-c.r2 .pod-b { height: 54px; }
+.pod-c.r3 .pod-b { height: 38px; }
+.pod-n { font-weight: 820; font-size: 24px; color: rgba(255,255,255,.75); margin-top: 6px; }
+.pod-c.r1 .pod-n { color: #15171C; }
+.pod-cap { color: #fff; font-size: 12.5px; font-weight: 650; line-height: 1.45; margin: 10px 0 0; border-top: 1px solid rgba(255,255,255,.15); padding-top: 8px; }
+.pod-src { color: rgba(255,255,255,.5); font-size: 10px; margin: 4px 0 0; }
+.lg { background: #FFFDF5; border: 1.5px solid #E4DCC8; border-radius: 12px; padding: 12px 16px 10px 30px; margin: 12px 0 10px; position: relative; background-image: repeating-linear-gradient(#FFFDF5 0 27px, #DCE5F1 27px 28px); }
+.lg::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: #E7A9A0; }
+.lg-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.lg-h b { font-size: 16px; border-bottom: 4px solid #C5F82A; }
+.lg-h i { font-style: normal; font-size: 10.5px; font-weight: 860; letter-spacing: .08em; text-transform: uppercase; background: #C5F82A; border: 2px solid #15171C; border-radius: 6px; padding: 1px 8px; transform: rotate(-4deg); }
+.lg-g { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lg-k { display: block; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 28px; }
+.lg-k.no { color: #B4492F; }
+.lg-k.ok { color: #3E6B12; }
+.lg-g p { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 28px; }
+.lg-g p.no { color: #8A3A26; }
+.lg-g p.lg-ex { color: #8E9098; }
+.lg-g p.lg-exn { font-size: 11px; font-style: italic; color: #B4492F; font-weight: 750; }
+.lg-src { font-size: 10px; color: #8E9098; text-align: right; line-height: 1.3; margin-top: 4px; }
+.sopc { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 6px 0 12px; }
+.sop-in { background: #fff; border-radius: 12px; overflow: hidden; border: 1.5px solid #15171C; }
+.sop-h { background: #15171C; display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.sop-h i { width: 12px; height: 12px; border-radius: 3px; background: #C5F82A; }
+.sop-h b { color: #fff; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+.sop-r { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #ECEAE3; font-size: 13px; font-weight: 650; position: relative; }
+.sop-r b { width: 22px; height: 22px; border-radius: 50%; background: #EEEEE8; display: grid; place-items: center; font-size: 11.5px; flex: none; }
+.sop-r.new { background: #C5F82A; font-weight: 800; }
+.sop-r.new b { background: #15171C; color: #C5F82A; }
+.sop-r em { margin-left: auto; font-style: normal; font-size: 10.5px; font-weight: 860; letter-spacing: .12em; text-transform: uppercase; color: #D9534F; border: 2px solid #D9534F; border-radius: 6px; padding: 0 7px; background: rgba(255,255,255,.7); transform: rotate(-6deg); }
+.sop-f { font-size: 9.5px; font-weight: 700; color: #8E9098; padding: 5px 12px; text-align: right; }
+.fxn { background: #fff; border: 1.5px solid #E4E4DE; border-left: 6px solid #15171C; border-radius: 12px; padding: 11px 16px 10px; margin-bottom: 10px; }
+.fxn-h { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+.fxn-h b { font-size: 14.5px; }
+.fxn-h span { font-size: 10.5px; font-weight: 700; color: #8E9098; }
+.fxn-f { padding: 6px 0 2px; }
+.fxn-f span { display: block; font-size: 10.5px; font-weight: 780; letter-spacing: .06em; text-transform: uppercase; color: #6A6C75; }
+.fxn-f i { display: block; height: 22px; border-bottom: 1.5px dashed #9A9CA3; }
+.fxn-ft { margin: 8px 0 0; font-size: 11px; color: #6A6C75; font-style: italic; }
 `;
 
 const html = e.pages

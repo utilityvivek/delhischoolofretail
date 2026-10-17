@@ -578,7 +578,9 @@ export const OpticalCounter: React.FC<{ x: number; width?: number }> = ({ x, wid
 // ---------- billing counter
 
 // POS counter: monitor on a stand, card machine, scanner and a bag rack.
-export const BillingCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 480 }) => {
+// flip: monitor at the right end facing the associate, card machine at the left
+// end for the customer (keeps the screen out from between them in close shots)
+export const BillingCounter: React.FC<{ x: number; width?: number; flip?: boolean }> = ({ x, width = 480, flip = false }) => {
   const top = FLOOR - 250;
   return (
     <g>
@@ -588,7 +590,7 @@ export const BillingCounter: React.FC<{ x: number; width?: number }> = ({ x, wid
       <rect x={x + 46} y={top + 62} width={30} height={14} rx={4} fill={P.lime} />
       <rect x={x + 90} y={top + 64} width={140} height={10} rx={4} fill="rgba(255,255,255,0.35)" />
       {/* monitor */}
-      <g transform={`translate(${x + 100} ${top - 14})`}>
+      <g transform={`translate(${flip ? x + width - 90 : x + 100} ${top - 14})`}>
         <rect x={-8} y={-70} width={16} height={70} fill={P.steel} />
         <rect x={-110} y={-200} width={220} height={140} rx={12} fill={P.ink} />
         <rect x={-98} y={-188} width={196} height={116} rx={6} fill="#2F3A4A" />
@@ -596,12 +598,12 @@ export const BillingCounter: React.FC<{ x: number; width?: number }> = ({ x, wid
         {[0, 1, 2].map((i) => <rect key={i} x={-84} y={-150 + i * 22} width={150 - i * 30} height={9} rx={4} fill="rgba(255,255,255,0.35)" />)}
       </g>
       {/* card machine + scanner */}
-      <g transform={`translate(${x + width - 150} ${top - 14})`}>
+      <g transform={`translate(${flip ? x + 30 : x + width - 150} ${top - 14})`}>
         <rect x={0} y={-74} width={56} height={74} rx={10} fill={P.inkSoft} />
         <rect x={8} y={-66} width={40} height={26} rx={4} fill="#9DB4CF" />
         {[0, 1, 2].map((i) => <rect key={i} x={10 + i * 13} y={-32} width={9} height={9} rx={2} fill={P.surface} />)}
-        <path d="M86 0 L96 -60 L126 -66 L120 -46 L104 -42 L100 0 Z" fill={P.ink} />
-        <rect x={110} y={-66} width={16} height={8} rx={3} fill="#C9785B" />
+        {!flip ? <path d="M86 0 L96 -60 L126 -66 L120 -46 L104 -42 L100 0 Z" fill={P.ink} /> : null}
+        {!flip ? <rect x={110} y={-66} width={16} height={8} rx={3} fill="#C9785B" /> : null}
       </g>
       {/* bag rack */}
       <g transform={`translate(${x + width - 40} ${top + 120})`}>
@@ -1021,5 +1023,117 @@ export const PolicyBoard: React.FC<{ x: number; y?: number; w?: number }> = ({ x
         <rect x={x + w * 0.16} y={y + w * (0.28 + i * 0.14)} width={w * (0.7 - (i % 2) * 0.15)} height={w * 0.04} rx={3} fill={P.mutedSoft} />
       </g>
     ))}
+  </g>
+);
+
+// ---------- sports footwear store
+
+const KICKS = ['#4B5D7C', '#C9785B', P.ink, '#8FA89A', '#D9A441', '#B4677A', '#E2D6C3', '#6E80A0'];
+
+// One sneaker in side view, toe to the right; (x, y) = left end of the sole.
+const Sneaker: React.FC<{ x: number; y: number; c: string; w?: number }> = ({ x, y, c, w = 84 }) => {
+  const k = w / 84;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      <path d="M4 -10 L4 -34 Q6 -43 18 -41 L32 -37 Q48 -31 64 -25 Q82 -21 82 -10 Z" fill={c} stroke="rgba(21,23,28,0.2)" strokeWidth={2} />
+      <path d="M28 -14 L46 -32" stroke="rgba(255,255,255,0.55)" strokeWidth={5} strokeLinecap="round" />
+      <path d="M4 -28 Q12 -30 18 -36" stroke="rgba(21,23,28,0.25)" strokeWidth={3} fill="none" strokeLinecap="round" />
+      <rect x={0} y={-12} width={86} height={12} rx={6} fill="#F4F4F0" stroke="rgba(21,23,28,0.2)" strokeWidth={2} />
+    </g>
+  );
+};
+
+// Dark display wall with lit floating shelves of single sneakers and a header.
+export const SneakerWall: React.FC<{ x: number; width?: number; title?: string }> = ({ x, width = 560, title = 'RUNNING · WALKING' }) => {
+  const top = FLOOR - 640, rows = 4;
+  const per = Math.floor((width - 40) / 120);
+  return (
+    <g>
+      <rect x={x - 20} y={top} width={width + 40} height={640} rx={10} fill="#3A3D45" />
+      <rect x={x - 20} y={top} width={width + 40} height={78} rx={10} fill={P.ink} />
+      <rect x={x + 8} y={top + 26} width={26} height={26} rx={6} fill={P.lime} />
+      <text x={x + 50} y={top + 51} fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={30} letterSpacing={2} fill={P.surface}>{title}</text>
+      {Array.from({ length: rows }, (_, r) => {
+        const y = top + 190 + r * 120;
+        return (
+          <g key={r}>
+            <rect x={x} y={y - 64} width={width} height={70} fill="rgba(255,244,214,0.07)" />
+            <rect x={x} y={y} width={width} height={8} rx={3} fill="#F4F1E6" />
+            <rect x={x} y={y + 8} width={width} height={10} fill="rgba(255,236,190,0.18)" />
+            {Array.from({ length: per }, (_, i) => (
+              <Sneaker key={i} x={x + 30 + i * ((width - 60) / per)} y={y} c={KICKS[(r * 3 + i * 2) % KICKS.length]} w={r === 3 ? 76 : 84} />
+            ))}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// Two round fitting poufs with a foot-measuring plate on the floor.
+export const FittingPouf: React.FC<{ x: number }> = ({ x }) => (
+  <g>
+    {[0, 130].map((dx, i) => (
+      <g key={dx} transform={`translate(${x + dx} 0)`}>
+        <rect x={0} y={FLOOR - 112} width={104} height={106} rx={14} fill={i ? '#8FA89A' : '#4B5D7C'} />
+        <ellipse cx={52} cy={FLOOR - 112} rx={52} ry={14} fill={shadeHex(i ? '#8FA89A' : '#4B5D7C', -0.12)} />
+        <rect x={0} y={FLOOR - 60} width={104} height={6} fill="rgba(21,23,28,0.12)" />
+      </g>
+    ))}
+    {/* foot measure */}
+    <g transform={`translate(${x + 270} ${FLOOR - 14})`}>
+      <rect x={0} y={-10} width={120} height={18} rx={6} fill={P.steel} stroke={P.inkSoft} strokeWidth={2} />
+      <rect x={10} y={-16} width={44} height={10} rx={4} fill={P.ink} />
+      {Array.from({ length: 9 }, (_, i) => <rect key={i} x={62 + i * 6} y={-7} width={2} height={i % 3 ? 6 : 10} fill={P.ink} />)}
+    </g>
+  </g>
+);
+
+function shadeHex(hex: string, amt: number) {
+  const v = hex.replace('#', '');
+  const n = parseInt(v, 16);
+  const ch = (s: number) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * (1 + amt))));
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
+
+const BOXES = ['#C9785B', P.ink, '#E2D6C3', '#B9BBC2', '#4B5D7C', '#D9A441'];
+
+// Wall shelving of shoeboxes behind the counter, ends facing out with size labels.
+export const BoxShelf: React.FC<{ x: number; width?: number }> = ({ x, width = 460 }) => {
+  const top = FLOOR - 560, rows = 4, rowH = 72;
+  const per = Math.floor(width / 76);
+  return (
+    <g>
+      <rect x={x - 12} y={top - 12} width={width + 24} height={rows * rowH + 24} rx={8} fill="#D8CDBB" />
+      {Array.from({ length: rows }, (_, r) => (
+        <g key={r}>
+          {Array.from({ length: per }, (_, i) => {
+            const c = BOXES[(r * 2 + i) % BOXES.length];
+            const bx = x + 4 + i * (width / per), by = top + r * rowH + 6;
+            return (
+              <g key={i}>
+                <rect x={bx} y={by} width={width / per - 8} height={rowH - 16} rx={4} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} />
+                <rect x={bx} y={by} width={width / per - 8} height={10} rx={3} fill="rgba(255,255,255,0.18)" />
+                <rect x={bx + 14} y={by + 22} width={width / per - 36} height={18} rx={3} fill={P.surface} />
+              </g>
+            );
+          })}
+          <rect x={x - 12} y={top + (r + 1) * rowH - 10} width={width + 24} height={8} fill="#BFAF94" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+// Stock-room door with a porthole, push plate and a staff-only sign.
+export const StockDoor: React.FC<{ x: number; width?: number }> = ({ x, width = 170 }) => (
+  <g>
+    <rect x={x - 12} y={FLOOR - 452} width={width + 24} height={446} rx={6} fill="#CFC8BB" />
+    <rect x={x} y={FLOOR - 440} width={width} height={434} rx={4} fill="#9AA3AE" />
+    <circle cx={x + width / 2} cy={FLOOR - 340} r={32} fill={P.glass} stroke={P.inkSoft} strokeWidth={6} />
+    <rect x={x + width - 46} y={FLOOR - 250} width={24} height={70} rx={6} fill={P.steel} stroke={P.inkSoft} strokeWidth={2} />
+    <rect x={x - 6} y={FLOOR - 540} width={width + 12} height={66} rx={10} fill={P.ink} />
+    <text x={x + width / 2} y={FLOOR - 500} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={740} fontSize={26} letterSpacing={2} fill={P.surface}>STOCK ROOM</text>
+    <text x={x + width / 2} y={FLOOR - 481} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={600} fontSize={15} fill={P.lime}>Staff only</text>
   </g>
 );

@@ -111,7 +111,13 @@ person, loudness from `env` keyframes), `docredact` (bad line typed, redacted, b
 `docshot` (the shot runs backwards at 3x under a VHS look) and `docbuild` (a model sentence assembled part
 by part with labels), `docmemo` (pinned notice close-up: highlighter `marks` with margin notes,
 `stickies` for a recap), `docstat` (research bars growing to their values) and `options` on `docshot`
-(cards slide in beside the shot; `pick` lights the chosen one). Vary the devices from one doc lesson
+(cards slide in beside the shot; `pick` lights the chosen one), `docbox` (overhead macro of an open
+shoebox: size on each insole ringed, `7 ≠ 8` / `7 = 7` badge), `docpass` (a "Galti" chip hops to each
+excuse station; `own` brings it home in lime), `docpodium` (research ranking as a podium), `docledger`
+(what the customer lost vs what the store gave back over a balance beam; `extra` = overdoing it barely
+moves it), `docsop` (laminated counter SOP: a new step slides in with a NAYA stamp), `doccontact` (recap as
+a film contact sheet, frames circled in grease pencil), and on `docshot` a `clock` (stopwatch) and
+`trip` (customer's home→store trips). Reel lower thirds sit at the top under the stamp. Vary the devices from one doc lesson
 to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 
@@ -136,7 +142,8 @@ style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
 `supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `ethnic` (wedding wear: mannequins, alteration counter, seating
 corner, background shoppers), `whitegoods` (washing machines, fridges, delivery desk), `fashion` (rack, wall cubbies, exchange
-counter, policy board), `grocery` (billing exit + Aisle 4 with
+counter, policy board), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
+billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
@@ -214,7 +221,9 @@ three for a new course and let the owner pick:
    pocket card, front steps + back checklist), `heat` (anger-level ladder: sign + action per level),
    `swapline` (redacted line → better line) and `stance` (top-down Galat/Sahi standing diagram), `takes` (Take 1 vs Take 2 script cards) and `picker`
    (situation → what to say, tagged Shukriya / Maafi + hal), `policymemo` (printed notice with a highlighted
-   line and margin note) and `doors` (band vs khula darwaaza phrases).
+   line and margin note) and `doors` (band vs khula darwaaza phrases), `passmap` (excuses pushing the
+   mistake elsewhere → the one owning line), `podium` (research ranking), `ledger` (galti ka hisaab with a
+   verdict stamp), `sopcard` (printable SOP card, new step highlighted) and `fixnote` (team note after a mistake).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

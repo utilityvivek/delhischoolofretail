@@ -293,6 +293,10 @@ export type Scene = SceneBase &
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
         tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
         rewind?: { at?: string; delay?: number }; // from this cue the shot plays backwards at 3x under a VHS rewind look
+        // stopwatch counting up (in minutes, sped up) while the fix happens
+        clock?: { label: string; to: number; seconds: number; at?: string; delay?: number };
+        // the customer's trips, home to store, each drawn on cue
+        trip?: { title?: string; legs: { label: string; tone: 'lime' | 'coral'; at?: string; delay?: number }[] };
         // option cards floating beside the shot; pick lights the chosen one
         options?: { items: { icon: IconName; text: string; at?: string; delay?: number }[]; pick?: { index: number; label?: string; at?: string; delay?: number } };
         // live voice levels: one waveform row per person, loudness from keyframes [seconds, 0..1]
@@ -372,6 +376,61 @@ export type Scene = SceneBase &
         diff?: string; // badge text (compare)
         note?: string; // team note (swap)
         marks?: { at?: string; delay?: number }[];
+      }
+    | {
+        // overhead macro of an open shoebox: the pair with each insole's size; rings, then a badge
+        type: 'docbox';
+        label: string; // sticker on the box end, e.g. "UK 7 · Walking"
+        sizes: [string, string]; // printed on the left and right insole
+        mode?: 'mismatch' | 'match';
+        color?: string; // shoe upper
+        badge?: string; // e.g. "7 ≠ 8"
+        marks?: { at?: string; delay?: number }[]; // ring left, ring right, badge
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // blame passed around: a "Galti" chip hops from the counter to each excuse;
+        // own = it comes back home and turns lime
+        type: 'docpass';
+        kicker?: string;
+        chip: string;
+        home: { label: string; sub?: string };
+        stations: { label: string; icon: IconName; quote: string; at?: string; delay?: number }[];
+        caption?: { text: string; at?: string; delay?: number };
+        own?: { label: string; at?: string; delay?: number };
+        start?: 'home' | 'last'; // own scenes start with the chip at the last station, excuses struck
+      }
+    | {
+        // research ranking as a podium; blocks rise on cue
+        type: 'docpodium';
+        kicker?: string;
+        places: { rank: 1 | 2 | 3; label: string; at?: string; delay?: number }[];
+        caption?: { text: string; at?: string; delay?: number };
+        source?: string;
+      }
+    | {
+        // a ledger page: what the customer lost against what the store gave back, over a balance beam
+        type: 'docledger';
+        title: string;
+        left: { head: string; rows: { text: string; at?: string; delay?: number }[] };
+        right: { head: string; rows: { text: string; at?: string; delay?: number }[] };
+        level?: { text: string; at?: string; delay?: number }; // stamp when the beam is level
+        extra?: { text: string; note: string; at?: string; delay?: number }; // more than needed: the beam barely moves
+        source?: string;
+      }
+    | {
+        // laminated counter SOP card; a new step slides in and the rest renumber
+        type: 'docsop';
+        title: string;
+        steps: string[];
+        insert: { index: number; text: string; stamp?: string; at?: string; delay?: number };
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // recap as a film contact sheet: frames from the lesson, circled in grease pencil on cue
+        type: 'doccontact';
+        kicker?: string;
+        frames: { visual: Visual; caption: string; at?: string; delay?: number }[];
       }
     | {
         type: 'chapter';

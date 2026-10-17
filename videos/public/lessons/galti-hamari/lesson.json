@@ -1,0 +1,873 @@
+{
+  "title": "When the Mistake Is Ours",
+  "titleHi": "Galti hamari ho toh kya karein",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Kavita ji ne ghar jaakar naye jooton ka dabba khola. Ek joota saat number ka. Aur doosra, aath number ka.",
+      "say": "कविता जी ने घर जाकर नए जूतों का डिब्बा खोला। एक जूता सात नंबर का। और दूसरा, आठ नंबर का।",
+      "tag": "calm",
+      "start": 0.029,
+      "end": 6.85
+    },
+    {
+      "id": "l2",
+      "text": "Agle din woh store wapas aati hain. Counter par Rohit hain. Kal yeh joote unhone hi pack kiye the.",
+      "say": "अगले दिन वो स्टोर वापस आती हैं। काउंटर पर रोहित हैं। कल ये जूते उन्होंने ही पैक किए थे।",
+      "tag": "calm",
+      "start": 7.52,
+      "end": 13.19
+    },
+    {
+      "id": "l3",
+      "text": "Is baar galti customer ki nahi, store ki hai. Aur aise pal mein aksar mann karta hai, ki galti kisi aur par daal di jaaye.",
+      "say": "इस बार गलती कस्टमर की नहीं, स्टोर की है। और ऐसे पल में अक्सर मन करता है, कि गलती किसी और पर डाल दी जाए।",
+      "tag": "serious",
+      "start": 13.24,
+      "end": 20.697
+    },
+    {
+      "id": "l4",
+      "text": "“System mein galat size daala gaya hoga.” “Godown se aisa hi aaya tha.” “Aapne bhi toh trial ke waqt dekha tha.”",
+      "say": "“सिस्टम में गलत साइज़ डाला गया होगा।” “गोदाम से ऐसा ही आया था।” “आपने भी तो ट्रायल के वक़्त देखा था।”",
+      "start": 20.747,
+      "end": 26.47
+    },
+    {
+      "id": "l5",
+      "text": "Har bahaane ke saath galti ek jagah se doosri jagah jaati hai. Par theek kahin nahi hoti.",
+      "say": "हर बहाने के साथ गलती एक जगह से दूसरी जगह जाती है। पर ठीक कहीं नहीं होती।",
+      "tag": "serious",
+      "start": 26.52,
+      "end": 32.15
+    },
+    {
+      "id": "l6",
+      "text": "Ek research mein customers ke liye sabse zaroori baat yahi nikli: store galti ko apna maane. Turant hal aur maafi, uske baad aate hain.",
+      "say": "एक रिसर्च में कस्टमर्स के लिए सबसे ज़रूरी बात यही निकली: स्टोर गलती को अपना माने। तुरंत हल और माफ़ी, उसके बाद आते हैं।",
+      "tag": "confident",
+      "start": 32.2,
+      "end": 40.85
+    },
+    {
+      "id": "l7",
+      "text": "Rohit wahi karte hain. Pehle, galti maante hain. Seedhe shabdon mein.",
+      "say": "रोहित वही करते हैं। पहले, गलती मानते हैं। सीधे शब्दों में।",
+      "tag": "calm",
+      "start": 40.92,
+      "end": 45.417
+    },
+    {
+      "id": "l8",
+      "text": "“Kavita ji, yeh meri galti hai. Kal pack karte waqt maine dono jooton ka size nahi milaaya. Maafi chahta hoon.”",
+      "say": "“कविता जी, ये मेरी गलती है। कल पैक करते वक़्त मैंने दोनों जूतों का साइज़ नहीं मिलाया। माफ़ी चाहता हूँ।”",
+      "tag": "warmly",
+      "start": 45.467,
+      "end": 51.67
+    },
+    {
+      "id": "l9",
+      "text": "Na bahaana, na lambi safaai. Kya galat hua, ek line mein. Aur zimmedari apni.",
+      "say": "ना बहाना, ना लंबी सफ़ाई। क्या गलत हुआ, एक लाइन में। और ज़िम्मेदारी अपनी।",
+      "tag": "confident",
+      "start": 51.72,
+      "end": 57.27
+    },
+    {
+      "id": "l10",
+      "text": "Phir, turant hal. Rohit stock room se saat number ki sahi jodi laate hain.",
+      "say": "फिर, तुरंत हल। रोहित स्टॉक रूम से सात नंबर की सही जोड़ी लाते हैं।",
+      "tag": "calm",
+      "start": 57.32,
+      "end": 62.07
+    },
+    {
+      "id": "l11",
+      "text": "Is baar dono jooton ka size, woh Kavita ji ke saamne milaate hain.",
+      "say": "इस बार दोनों जूतों का साइज़, वो कविता जी के सामने मिलाते हैं।",
+      "tag": "calm",
+      "start": 62.12,
+      "end": 65.983
+    },
+    {
+      "id": "l12",
+      "text": "Teesra, unke samay ka khayal. Kavita ji ko sirf is galti ke liye, dobaara store aana pada.",
+      "say": "तीसरा, उनके समय का ख़याल। कविता जी को सिर्फ़ इस गलती के लिए, दोबारा स्टोर आना पड़ा।",
+      "tag": "calm",
+      "start": 66.033,
+      "end": 71.99
+    },
+    {
+      "id": "l13",
+      "text": "Is store mein supervisor ki manzoori se, Rohit unhe ek jodi socks dete hain, store ki taraf se.",
+      "say": "इस स्टोर में सुपरवाइज़र की मंज़ूरी से, रोहित उन्हें एक जोड़ी सॉक्स देते हैं, स्टोर की तरफ़ से।",
+      "tag": "warmly",
+      "start": 72.04,
+      "end": 77.59
+    },
+    {
+      "id": "l14",
+      "text": "Bharpaai badi ho, yeh zaroori nahi. Research mein paaya gaya ki zaroorat se zyaada dene se, santushti thodi hi aur badhti hai.",
+      "say": "भरपाई बड़ी हो, ये ज़रूरी नहीं। रिसर्च में पाया गया कि ज़रूरत से ज़्यादा देने से, संतुष्टि थोड़ी ही और बढ़ती है।",
+      "tag": "confident",
+      "start": 77.64,
+      "end": 85.11
+    },
+    {
+      "id": "l15",
+      "text": "Aur chautha, jo customer ko nahi dikhta: galti dobaara na ho. Rohit supervisor ko batate hain, aur packing mein ek naya kadam judta hai.",
+      "say": "और चौथा, जो कस्टमर को नहीं दिखता: गलती दोबारा ना हो। रोहित सुपरवाइज़र को बताते हैं, और पैकिंग में एक नया कदम जुड़ता है।",
+      "tag": "serious",
+      "start": 85.16,
+      "end": 93.75
+    },
+    {
+      "id": "l16",
+      "text": "Pack karne se pehle, dono jooton ka size, customer ke saamne milaaiye.",
+      "say": "पैक करने से पहले, दोनों जूतों का साइज़, कस्टमर के सामने मिलाइए।",
+      "tag": "confident",
+      "start": 93.8,
+      "end": 98.23
+    },
+    {
+      "id": "l17",
+      "text": "Das minute mein Kavita ji sahi jodi ke saath jaati hain. Galti hui thi. Par shayad unhe yahi yaad rahega, ki use kaise theek kiya gaya.",
+      "say": "दस मिनट में कविता जी सही जोड़ी के साथ जाती हैं। गलती हुई थी। पर शायद उन्हें यही याद रहेगा, कि उसे कैसे ठीक किया गया।",
+      "tag": "warmly",
+      "start": 98.28,
+      "end": 106.23
+    },
+    {
+      "id": "l18",
+      "text": "Galti maaniye. Turant theek kijiye. Samay ka khayal rakhiye. Aur dobaara na ho, iska intezaam kijiye.",
+      "say": "गलती मानिए। तुरंत ठीक कीजिए। समय का ख़याल रखिए। और दोबारा ना हो, इसका इंतज़ाम कीजिए।",
+      "tag": "confident",
+      "start": 106.28,
+      "end": 112.93
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docbox",
+      "from": "l1",
+      "label": "UK 7 · Walking",
+      "sizes": [
+        "7",
+        "8"
+      ],
+      "mode": "mismatch",
+      "color": "#6E80A0",
+      "badge": "7 ≠ 8",
+      "marks": [
+        {
+          "at": "l1",
+          "delay": 3.9
+        },
+        {
+          "at": "l1",
+          "delay": 6.1
+        },
+        {
+          "at": "l1",
+          "delay": 6.5
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "stamp": {
+        "text": "Sports footwear store · Mangalvaar, subah 11:15",
+        "delay": 0.3
+      },
+      "lowerThird": {
+        "name": "Rohit",
+        "role": "Sales associate",
+        "at": "l2",
+        "delay": 2.5
+      },
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 300,
+              "snap": true,
+              "look": "right",
+              "arms": "box"
+            },
+            "camera": 1250
+          },
+          {
+            "at": "l2",
+            "delay": 0.4,
+            "customer": {
+              "x": 1230
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 3.4,
+            "associate": {
+              "look": "left"
+            }
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1420,
+        "focusY": 470
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "grade": "mono",
+      "push": [
+        1,
+        1.08
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 1230,
+              "snap": true,
+              "look": "right",
+              "arms": "box"
+            },
+            "camera": 1470
+          }
+        ],
+        "zoom": 1.8,
+        "focusY": 430
+      },
+      "reel": {
+        "zoom": 1.3,
+        "camera": 1500,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "docpass",
+      "from": "l4",
+      "kicker": "Bahaanon ka chakkar",
+      "chip": "Galti",
+      "home": {
+        "label": "Counter",
+        "sub": "Rohit"
+      },
+      "stations": [
+        {
+          "label": "System",
+          "icon": "chart",
+          "quote": "System mein galat size daala gaya hoga.",
+          "at": "l4",
+          "delay": 0.05
+        },
+        {
+          "label": "Godown",
+          "icon": "door",
+          "quote": "Godown se aisa hi aaya tha.",
+          "at": "l4",
+          "delay": 2.27
+        },
+        {
+          "label": "Customer",
+          "icon": "user",
+          "quote": "Aapne bhi toh trial ke waqt dekha tha.",
+          "at": "l4",
+          "delay": 3.87
+        }
+      ],
+      "caption": {
+        "text": "Galti ghoomti hai. Theek nahi hoti.",
+        "at": "l5",
+        "delay": 1.2
+      }
+    },
+    {
+      "type": "docpodium",
+      "from": "l6",
+      "kicker": "Research · customer ke liye kya zaroori",
+      "places": [
+        {
+          "rank": 1,
+          "label": "Store galti maane",
+          "at": "l6",
+          "delay": 3.67
+        },
+        {
+          "rank": 2,
+          "label": "Turant hal",
+          "at": "l6",
+          "delay": 5.74
+        },
+        {
+          "rank": 3,
+          "label": "Maafi",
+          "at": "l6",
+          "delay": 6.6
+        }
+      ],
+      "source": "Boshoff & Leong (1998), service recovery par ek experiment"
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "grade": "warm",
+      "push": [
+        1.02,
+        1.07
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "left",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1230,
+              "snap": true,
+              "look": "right",
+              "arms": "box"
+            },
+            "camera": 1380
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 0.9,
+        "camera": 1380,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "docpass",
+      "from": "l9",
+      "kicker": "Zimmedari apni",
+      "chip": "Galti",
+      "home": {
+        "label": "Counter",
+        "sub": "Rohit"
+      },
+      "start": "last",
+      "stations": [
+        {
+          "label": "System",
+          "icon": "chart",
+          "quote": "System mein galat size daala gaya hoga."
+        },
+        {
+          "label": "Godown",
+          "icon": "door",
+          "quote": "Godown se aisa hi aaya tha."
+        },
+        {
+          "label": "Customer",
+          "icon": "user",
+          "quote": "Aapne bhi toh trial ke waqt dekha tha."
+        }
+      ],
+      "own": {
+        "label": "Meri zimmedari",
+        "at": "l9",
+        "delay": 4.0
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1,
+        1.04
+      ],
+      "clock": {
+        "label": "Hal mein samay",
+        "to": 6,
+        "seconds": 4.2,
+        "at": "l10",
+        "delay": 0.5
+      },
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1230,
+              "snap": true,
+              "look": "right",
+              "arms": "box"
+            },
+            "camera": 1690
+          },
+          {
+            "at": "l10",
+            "delay": 0.5,
+            "associate": {
+              "x": 2145
+            }
+          },
+          {
+            "at": "l10",
+            "delay": 2.5,
+            "associate": {
+              "visible": false
+            }
+          },
+          {
+            "at": "l10",
+            "delay": 3.1,
+            "associate": {
+              "visible": true,
+              "arms": "box",
+              "look": "left"
+            }
+          },
+          {
+            "at": "l10",
+            "delay": 3.2,
+            "associate": {
+              "x": 1880
+            }
+          }
+        ],
+        "zoom": 0.9,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1850,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "docbox",
+      "from": "l11",
+      "label": "UK 7 · Walking",
+      "sizes": [
+        "7",
+        "7"
+      ],
+      "mode": "match",
+      "color": "#6E80A0",
+      "badge": "7 = 7",
+      "marks": [
+        {
+          "at": "l11",
+          "delay": 0.9
+        },
+        {
+          "at": "l11",
+          "delay": 1.4
+        },
+        {
+          "at": "l11",
+          "delay": 2.8
+        }
+      ],
+      "note": {
+        "text": "Customer ke saamne",
+        "at": "l11",
+        "delay": 3.0
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1,
+        1.05
+      ],
+      "trip": {
+        "title": "Kavita ji ke chakkar",
+        "legs": [
+          {
+            "label": "Kal · khareedne",
+            "tone": "lime",
+            "at": "l12",
+            "delay": 2.3
+          },
+          {
+            "label": "Aaj · sirf galti ke liye",
+            "tone": "coral",
+            "at": "l12",
+            "delay": 4.5
+          }
+        ]
+      },
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1230,
+              "snap": true,
+              "look": "down",
+              "arms": "box"
+            },
+            "camera": 1330
+          },
+          {
+            "at": "l12",
+            "delay": 4.6,
+            "customer": {
+              "look": "right"
+            }
+          }
+        ],
+        "zoom": 1.6,
+        "focusY": 450
+      },
+      "reel": {
+        "zoom": 1.1,
+        "camera": 1280,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "docledger",
+      "from": "l13",
+      "title": "Galti ka hisaab",
+      "left": {
+        "head": "Kavita ji ne khoya",
+        "rows": [
+          {
+            "text": "Ek extra chakkar"
+          },
+          {
+            "text": "Apna samay"
+          },
+          {
+            "text": "Thoda bharosa"
+          }
+        ]
+      },
+      "right": {
+        "head": "Store ne lautaaya",
+        "rows": [
+          {
+            "text": "Saaf maafi",
+            "at": "l13",
+            "delay": 0.5
+          },
+          {
+            "text": "Sahi jodi, turant",
+            "at": "l13",
+            "delay": 1.2
+          },
+          {
+            "text": "Ek jodi socks",
+            "at": "l13",
+            "delay": 3.5
+          }
+        ]
+      },
+      "level": {
+        "text": "Hisaab barabar",
+        "at": "l13",
+        "delay": 4.6
+      },
+      "extra": {
+        "text": "Zaroorat se zyaada",
+        "note": "santushti thodi hi badhi",
+        "at": "l14",
+        "delay": 3.7
+      },
+      "source": "Gelbrich & Roschk (2011), 17 experiments ka meta-analysis"
+    },
+    {
+      "type": "docsop",
+      "from": "l15",
+      "title": "Counter SOP · Packing",
+      "steps": [
+        "Item scan karke bill banaaiye",
+        "Joote dabbe mein pack kijiye",
+        "Bill aur bag customer ko dijiye"
+      ],
+      "insert": {
+        "index": 1,
+        "text": "Dono jooton ka size, customer ke saamne milaaiye",
+        "stamp": "NAYA",
+        "at": "l15",
+        "delay": 7.1
+      },
+      "note": {
+        "text": "Supervisor ko bataaya",
+        "at": "l15",
+        "delay": 4.5
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l17",
+      "push": [
+        1,
+        1.04
+      ],
+      "stamp": {
+        "text": "Das minute baad",
+        "delay": 0.2
+      },
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1230,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1150
+          },
+          {
+            "at": "l17",
+            "delay": 1.8,
+            "customer": {
+              "x": 420,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l17",
+            "delay": 2.0,
+            "associate": {
+              "arms": "wave"
+            }
+          },
+          {
+            "at": "l17",
+            "delay": 4.5,
+            "associate": {
+              "arms": "down"
+            }
+          }
+        ],
+        "zoom": 0.9,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1250,
+        "focusY": 480
+      }
+    },
+    {
+      "type": "doccontact",
+      "from": "l18",
+      "kicker": "Galti hamari ho toh",
+      "frames": [
+        {
+          "caption": "Galti maaniye",
+          "at": "l18",
+          "delay": 0.1,
+          "visual": {
+            "set": "sports",
+            "cast": {
+              "associate": "rohit",
+              "customer": "kavita"
+            },
+            "beats": [
+              {
+                "associate": {
+                  "x": 1530,
+                  "snap": true,
+                  "look": "left",
+                  "mouth": "talk"
+                },
+                "customer": {
+                  "x": 1230,
+                  "snap": true,
+                  "look": "right",
+                  "arms": "box"
+                },
+                "camera": 1380
+              }
+            ],
+            "zoom": 2.4,
+            "focusY": 430
+          }
+        },
+        {
+          "caption": "Turant theek kijiye",
+          "at": "l18",
+          "delay": 1.18,
+          "visual": {
+            "set": "sports",
+            "cast": {
+              "associate": "rohit",
+              "customer": "kavita"
+            },
+            "beats": [
+              {
+                "associate": {
+                  "x": 1880,
+                  "snap": true,
+                  "look": "left",
+                  "arms": "box"
+                },
+                "customer": {
+                  "x": 1230,
+                  "snap": true,
+                  "look": "right",
+                  "arms": "box"
+                },
+                "camera": 1560
+              }
+            ],
+            "zoom": 1.9,
+            "focusY": 470
+          }
+        },
+        {
+          "caption": "Samay ka khayal rakhiye",
+          "at": "l18",
+          "delay": 2.49,
+          "visual": {
+            "set": "sports",
+            "cast": {
+              "associate": "rohit",
+              "customer": "kavita"
+            },
+            "beats": [
+              {
+                "associate": {
+                  "x": 1530,
+                  "snap": true,
+                  "look": "left",
+                  "mouth": "smile"
+                },
+                "customer": {
+                  "x": 1230,
+                  "snap": true,
+                  "look": "right",
+                  "mouth": "smile",
+                  "arms": "bag"
+                },
+                "camera": 1380
+              }
+            ],
+            "zoom": 2.2,
+            "focusY": 440
+          }
+        },
+        {
+          "caption": "Dobaara na ho",
+          "at": "l18",
+          "delay": 3.9,
+          "visual": {
+            "set": "sports",
+            "cast": {
+              "associate": "rohit",
+              "customer": "kavita"
+            },
+            "beats": [
+              {
+                "associate": {
+                  "x": 1530,
+                  "snap": true,
+                  "look": "right",
+                  "mouth": "talk",
+                  "arms": "explain"
+                },
+                "customer": {
+                  "x": 300,
+                  "snap": true,
+                  "visible": false
+                },
+                "camera": 1530
+              }
+            ],
+            "zoom": 2.4,
+            "focusY": 440
+          }
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}
