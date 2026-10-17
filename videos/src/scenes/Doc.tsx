@@ -108,7 +108,7 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       {scene.meter ? <Meter meter={scene.meter} top={R ? 1150 : imgBottom - 330} right={R ? pad : width - pad - 460} /> : null}
       {scene.talk ? <TalkBars talk={scene.talk} left={pad} top={R ? 1150 : imgBottom - 300} /> : null}
       {scene.notes ? <Notes notes={scene.notes} right={pad} top={R ? 1060 : imgTop + 60} /> : null}
-      {scene.options ? <Options options={scene.options} left={pad} top={R ? 990 : imgBottom - 380} /> : null}
+      {scene.options ? <Options options={scene.options} left={pad} top={R ? 990 : imgBottom - 450} /> : null}
       {scene.levels ? <Levels levels={scene.levels} left={pad} top={R ? 1070 : imgBottom - 300} /> : null}
       {scene.freeze && frozen ? <Callouts callouts={scene.freeze.callouts} f0={freezeF} /> : null}
       {scene.tracker ? <Tracker tracker={scene.tracker} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
@@ -692,7 +692,7 @@ export const DocStat: React.FC<{ scene: Extract<Scene, { type: 'docstat' }> }> =
   const fs = scene.bars.map((b, i) => cue(b, 10 + i * 30));
   const capF = scene.caption ? cue(scene.caption, 200) : Infinity;
   const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
-  const trackW = R ? 900 : 1100;
+  const trackW = R ? 660 : 1100;
   const cp = interpolate(frame - capF, [0, 14], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
