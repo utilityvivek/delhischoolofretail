@@ -104,7 +104,10 @@ numbered rail: `reveal` cues light each step, `active` makes it a chapter card f
 `docinsert` (macro close-up on a counter: `compare` bill vs shelf tag with ringed prices and a
 difference badge, or `swap` old tag off / corrected tag on / team note), and on `docshot` a
 `tracker` (small step rail) and `freeze` (the shot stops and greys; `callouts` ring points given as
-frame fractions, `rx`/`ry`/`rside` for the reel). Vary the devices from one doc lesson to the next. If the narrator runs sentences
+frame fractions, `rx`/`ry`/`rside` for the reel), `levels` on `docshot` (live voice waveforms per
+person, loudness from `env` keyframes), `docredact` (bad line typed, redacted, better line under it),
+`docsplit` (same moment two ways, Galat/Sahi halves with focus cues; stacked on reels) and `doctrio`
+(three tools as big words with icon badges). Vary the devices from one doc lesson to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 
 Every scene should carry a visual. Use the illustration engine
@@ -115,14 +118,15 @@ with price tag) and `mall` (storefronts, `measure` marker). Actors:
 `look`, `mouth`, `arms` (down, fold, wave, open, bag, bill), plus `folding`, `bubble` and `camera` beats keyed to
 script line ids. **Vary people and places (owner rule): never reuse the same characters or the
 same setting in consecutive lessons.** **Non-Muslim characters only (owner rule).** Castable: associates Ritu,
-Neha, Priya, Rohit, Vikram, Harpreet; customers Meera, Anjali, Sneha, Kavita, Rahul, Arjun,
-Sharma ji. Farhan, Aman and Sara are retired (kept in `cast.ts` only so older lessons render);
-never cast them. The character chart (`npx remotion still CastChart out/cast-chart.png
+Neha, Priya, Rohit, Vikram, Harpreet; customers Meera, Anjali, Sneha, Kavita, Nikhil, Arjun,
+Sharma ji. Farhan, Aman, Sara and Rahul are retired (kept in `cast.ts` only so older lessons
+render); never cast them or use those names in a script. The character chart (`npx remotion still CastChart out/cast-chart.png
 --props='{"variant":"soft","label":"..."}'`) shows the cast, expressions and poses; the drawing
-style for every scene is `PERSON_VARIANT` in `cast.ts` (`soft` or `ink`). Pick a cast per visual
+style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (soft flat). Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
-`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `grocery` (billing exit + Aisle 4 with
+`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `ethnic` (wedding wear: mannequins, alteration counter, seating
+corner, background shoppers), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
@@ -197,7 +201,8 @@ three for a new course and let the owner pick:
    `annotated` (one sentence in labelled parts), `consent` (sign-up mock + notes), `verdicts` (Sahi/Galat list),
    `cycle` (ring diagram with notes), `bricks` (habit wall + what breaks it) and `custcard` (printable customer card), `casefile` (case-file dossier), `timelog` (timestamped
    incident log with step chips), `steps4` (2×2 step cards: do, say, avoid) and `pocketcard` (cut-and-fold
-   pocket card, front steps + back checklist).
+   pocket card, front steps + back checklist), `heat` (anger-level ladder: sign + action per level),
+   `swapline` (redacted line → better line) and `stance` (top-down Galat/Sahi standing diagram).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

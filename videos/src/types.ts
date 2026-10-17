@@ -292,6 +292,8 @@ export type Scene = SceneBase &
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
         tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
+        // live voice levels: one waveform row per person, loudness from keyframes [seconds, 0..1]
+        levels?: { title?: string; rows: { who: string; color: 'coral' | 'lime'; env: [number, number][] }[]; at?: string; delay?: number; seconds: number };
         // freeze frame: the shot stops and greys, callouts ring the evidence
         // (x, y as fractions of the frame; rx, ry for the reel)
         freeze?: { at?: string; delay?: number; callouts: { x: number; y: number; rx?: number; ry?: number; text: string; tone?: 'red' | 'lime'; side?: 'left' | 'right' | 'up' | 'down'; rside?: 'left' | 'right' | 'up' | 'down'; at?: string; delay?: number }[] };
@@ -303,6 +305,26 @@ export type Scene = SceneBase &
         active?: number;
         reveal?: { at?: string; delay?: number }[];
         kicker?: string;
+      }
+    | {
+        // phrases that make anger worse, redacted on screen, then the better line
+        type: 'docredact';
+        kicker?: string;
+        rows: { bad: string; good: string; at?: string; delay?: number; fixAt?: string; fixDelay?: number }[];
+      }
+    | {
+        // the same moment two ways, side by side (stacked on reels)
+        type: 'docsplit';
+        left: { visual: Visual; label: string; tone: 'red' | 'lime'; caption?: string; reel?: { zoom?: number; camera?: number; focusY?: number } };
+        right: { visual: Visual; label: string; tone: 'red' | 'lime'; caption?: string; reel?: { zoom?: number; camera?: number; focusY?: number } };
+        focus?: { side: 'left' | 'right' | 'both'; at?: string; delay?: number }[];
+      }
+    | {
+        // three tools as big words with icons, lit on cue
+        type: 'doctrio';
+        kicker?: string;
+        items: { icon: IconName; label: string; sub?: string; at?: string; delay?: number }[];
+        foot?: { text: string; at?: string; delay?: number };
       }
     | {
         // macro insert shot on a counter: bill against shelf tag, or the tag being replaced

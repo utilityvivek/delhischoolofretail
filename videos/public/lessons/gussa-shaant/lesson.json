@@ -1,0 +1,842 @@
+{
+  "title": "Calming an Angry Customer",
+  "titleHi": "Gusse wale customer ko shaant karna",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Shukravaar ki shaam. Alteration counter par Arjun ji ki awaaz poore store mein sunaai deti hai.",
+      "say": "शुक्रवार की शाम। ऑल्टरेशन काउंटर पर अर्जुन जी की आवाज़ पूरे स्टोर में सुनाई देती है।",
+      "tag": "calm",
+      "start": 0,
+      "end": 5.628
+    },
+    {
+      "id": "l2",
+      "text": "Woh keh rahe hain: “Kal bhai ki shaadi hai, aur meri sherwani abhi tak ready nahi!”",
+      "say": "वह कह रहे हैं: कल भाई की शादी है, और मेरी शेरवानी अभी तक रेडी नहीं!",
+      "tag": "serious",
+      "start": 6.282,
+      "end": 10.353
+    },
+    {
+      "id": "l3",
+      "text": "Counter par Neha hain. Aise pal mein ek galat shabd baat ko aur bigaad sakta hai.",
+      "say": "काउंटर पर नेहा हैं। ऐसे पल में एक गलत शब्द बात को और बिगाड़ सकता है।",
+      "tag": "serious",
+      "start": 11.025,
+      "end": 15.966
+    },
+    {
+      "id": "l4",
+      "text": "Gusse mein insaan shabd kam sunta hai, aur aapki awaaz aur haav-bhaav zyaada mehsoos karta hai.",
+      "say": "गुस्से में इंसान शब्द कम सुनता है, और आपकी आवाज़ और हाव-भाव ज़्यादा महसूस करता है।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 16.692,
+      "end": 22.562
+    },
+    {
+      "id": "l5",
+      "text": "Isliye Neha teen cheezon par dhyaan deti hain: awaaz, shabd, aur jagah.",
+      "say": "इसलिए नेहा तीन चीज़ों पर ध्यान देती हैं: आवाज़, शब्द, और जगह।",
+      "tag": "confident",
+      "start": 23.165,
+      "end": 27.764
+    },
+    {
+      "id": "l6",
+      "text": "Pehli cheez: awaaz.",
+      "say": "पहली चीज़: आवाज़।",
+      "pauseBefore": "long",
+      "start": 28.432,
+      "end": 29.932
+    },
+    {
+      "id": "l7",
+      "text": "Arjun ji zor se bol rahe hain. Neha apni awaaz dheemi aur shaant rakhti hain, aur dheere bolti hain.",
+      "say": "अर्जुन जी ज़ोर से बोल रहे हैं। नेहा अपनी आवाज़ धीमी और शांत रखती हैं, और धीरे बोलती हैं।",
+      "tag": "calm",
+      "start": 30.53,
+      "end": 36.516
+    },
+    {
+      "id": "l8",
+      "text": "Aksar saamne wala bhi dheere-dheere usi raftaar par aa jaata hai.",
+      "say": "अक्सर सामने वाला भी धीरे-धीरे उसी रफ़्तार पर आ जाता है।",
+      "tag": "calm",
+      "start": 37.074,
+      "end": 40.661
+    },
+    {
+      "id": "l9",
+      "text": "Doosri cheez: shabd.",
+      "say": "दूसरी चीज़: शब्द।",
+      "pauseBefore": "long",
+      "start": 41.24,
+      "end": 42.698
+    },
+    {
+      "id": "l10",
+      "text": "Kuch lines gussa aur badhaati hain. Jaise, “Aap shaant ho jaaiye.” Ya, “Yeh hamari policy hai.”",
+      "say": "कुछ लाइनें गुस्सा और बढ़ाती हैं। जैसे, आप शांत हो जाइए। या, यह हमारी पॉलिसी है।",
+      "tag": "serious",
+      "start": 43.297,
+      "end": 49.001
+    },
+    {
+      "id": "l11",
+      "text": "Inki jagah, pehle unki bhaavna ko maaniye, phir bataaiye ki aap kya kar sakte hain.",
+      "say": "इनकी जगह, पहले उनकी भावना को मानिए, फिर बताइए कि आप क्या कर सकते हैं।",
+      "tag": "calm",
+      "start": 49.611,
+      "end": 54.218
+    },
+    {
+      "id": "l12",
+      "text": "Neha kehti hain: “Arjun ji, main samajh sakti hoon, kal shaadi hai. Main abhi tailor se baat karke paanch minute mein bataati hoon.”",
+      "say": "नेहा कहती हैं: अर्जुन जी, मैं समझ सकती हूँ, कल शादी है। मैं अभी टेलर से बात करके पाँच मिनट में बताती हूँ।",
+      "tag": "warmly",
+      "start": 54.807,
+      "end": 61.426
+    },
+    {
+      "id": "l13",
+      "text": "Teesri cheez: jagah.",
+      "say": "तीसरी चीज़: जगह।",
+      "pauseBefore": "long",
+      "start": 62.024,
+      "end": 63.41
+    },
+    {
+      "id": "l14",
+      "text": "Haath baandhkar, bilkul saamne khade hona takraav jaisa lag sakta hai.",
+      "say": "हाथ बाँधकर, बिल्कुल सामने खड़े होना टकराव जैसा लग सकता है।",
+      "tag": "serious",
+      "start": 64.018,
+      "end": 68.019
+    },
+    {
+      "id": "l15",
+      "text": "Thoda tirchha khade rahiye, haath khule rakhiye, aur lagbhag ek haath ki doori banaaiye.",
+      "say": "थोड़ा तिरछा खड़े रहिए, हाथ खुले रखिए, और लगभग एक हाथ की दूरी बनाइए।",
+      "tag": "calm",
+      "start": 68.581,
+      "end": 73.366
+    },
+    {
+      "id": "l16",
+      "text": "Phir poochhiye: “Kya hum wahan baithkar baat karein?” Bheed se door, baat aasaan hoti hai.",
+      "say": "फिर पूछिए: क्या हम वहाँ बैठकर बात करें? भीड़ से दूर, बात आसान होती है।",
+      "tag": "warmly",
+      "start": 73.881,
+      "end": 78.804
+    },
+    {
+      "id": "l17",
+      "text": "Lekin agar baat dhamki ya gaali tak pahunche, toh behas mat kijiye. Store ki policy ke hisaab se turant supervisor ya security ko bulaaiye.",
+      "say": "लेकिन अगर बात धमकी या गाली तक पहुँचे, तो बहस मत कीजिए। स्टोर की पॉलिसी के हिसाब से तुरंत सुपरवाइज़र या सिक्योरिटी को बुलाइए।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 79.414,
+      "end": 87.458
+    },
+    {
+      "id": "l18",
+      "text": "Paanch minute baad, Arjun ji ki awaaz dheemi hai. Samasya abhi bhi hai, par ab dono milkar hal dhoondh rahe hain.",
+      "say": "पाँच मिनट बाद, अर्जुन जी की आवाज़ धीमी है। समस्या अभी भी है, पर अब दोनों मिलकर हल ढूँढ रहे हैं।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 88.021,
+      "end": 94.858
+    },
+    {
+      "id": "l19",
+      "text": "Awaaz dheemi, shabd samajhdaar, aur sahi jagah. Gussa shaant karne ke liye, yeh teen cheezein yaad rakhiye.",
+      "say": "आवाज़ धीमी, शब्द समझदार, और सही जगह। गुस्सा शांत करने के लिए, यह तीन चीज़ें याद रखिए।",
+      "tag": "confident",
+      "start": 95.457,
+      "end": 102.036
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.06
+      ],
+      "tag": "Udaaharan",
+      "stamp": {
+        "text": "Alteration counter · Shukravaar, shaam 7:10",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "ethnic",
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "arms": "open",
+              "mouth": "talk"
+            }
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1385,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.06
+      ],
+      "lowerThird": {
+        "name": "Arjun",
+        "role": "Customer",
+        "at": "l2",
+        "delay": 0.4
+      },
+      "visual": {
+        "set": "ethnic",
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "camera": 1580
+          }
+        ],
+        "zoom": 2,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.5,
+        "camera": 1560,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "push": [
+        1,
+        1.05
+      ],
+      "lowerThird": {
+        "name": "Neha",
+        "role": "Store associate",
+        "at": "l3",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "ethnic",
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "arms": "open"
+            },
+            "camera": 1210
+          }
+        ],
+        "zoom": 2,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.5,
+        "camera": 1210,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l4",
+      "kicker": "Gusse mein kya hota hai",
+      "lines": [
+        {
+          "text": "Shabd kam sunaai dete hain.",
+          "at": "l4",
+          "delay": 0.2
+        },
+        {
+          "text": "Awaaz aur haav-bhaav zyaada.",
+          "at": "l4",
+          "delay": 2.9
+        }
+      ],
+      "source": "De-escalation training guidance (CPI)"
+    },
+    {
+      "type": "doctrio",
+      "from": "l5",
+      "kicker": "Teen cheezein",
+      "items": [
+        {
+          "icon": "volume",
+          "label": "Awaaz",
+          "sub": "Dheemi aur shaant",
+          "at": "l5",
+          "delay": 2.6
+        },
+        {
+          "icon": "chat",
+          "label": "Shabd",
+          "sub": "Pehle bhaavna ko maaniye",
+          "at": "l5",
+          "delay": 3.5
+        },
+        {
+          "icon": "space",
+          "label": "Jagah",
+          "sub": "Sahi doori, shaant kona",
+          "at": "l5",
+          "delay": 4.3
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "from": "l6",
+      "num": "Pehli cheez",
+      "title": "Awaaz"
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "push": [
+        1,
+        1.08
+      ],
+      "levels": {
+        "at": "l7",
+        "delay": 0.2,
+        "seconds": 10.5,
+        "rows": [
+          {
+            "who": "Arjun",
+            "color": "coral",
+            "env": [
+              [
+                0,
+                0.95
+              ],
+              [
+                3,
+                0.9
+              ],
+              [
+                6.5,
+                0.7
+              ],
+              [
+                9.5,
+                0.3
+              ]
+            ]
+          },
+          {
+            "who": "Neha",
+            "color": "lime",
+            "env": [
+              [
+                0,
+                0.05
+              ],
+              [
+                2.1,
+                0.06
+              ],
+              [
+                2.4,
+                0.3
+              ],
+              [
+                10.5,
+                0.3
+              ]
+            ]
+          }
+        ]
+      },
+      "visual": {
+        "set": "ethnic",
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "arms": "open",
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l7",
+            "delay": 2.1,
+            "associate": {
+              "mouth": "talk",
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l8",
+            "delay": 2.0,
+            "customer": {
+              "mouth": "neutral",
+              "arms": "down"
+            }
+          }
+        ],
+        "zoom": 1.6,
+        "focusY": 540
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1385,
+        "focusY": 600
+      }
+    },
+    {
+      "type": "chapter",
+      "from": "l9",
+      "num": "Doosri cheez",
+      "title": "Shabd"
+    },
+    {
+      "type": "docredact",
+      "from": "l10",
+      "kicker": "Yeh na kahein",
+      "rows": [
+        {
+          "bad": "“Aap shaant ho jaaiye.”",
+          "good": "“Main samajh sakti hoon, yeh pareshaani wali baat hai.”",
+          "at": "l10",
+          "delay": 3.0,
+          "fixAt": "l11",
+          "fixDelay": 1.6
+        },
+        {
+          "bad": "“Yeh hamari policy hai.”",
+          "good": "“Main abhi dekhti hoon ki kya ho sakta hai.”",
+          "at": "l10",
+          "delay": 4.7,
+          "fixAt": "l11",
+          "fixDelay": 3.0
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1.02,
+        1.08
+      ],
+      "grade": "warm",
+      "visual": {
+        "set": "ethnic",
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1210
+          },
+          {
+            "at": "l12",
+            "delay": 6.3,
+            "associate": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 2.3,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 1.8,
+        "camera": 1210,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "chapter",
+      "from": "l13",
+      "num": "Teesri cheez",
+      "title": "Jagah"
+    },
+    {
+      "type": "docsplit",
+      "from": "l14",
+      "left": {
+        "label": "Galat",
+        "tone": "red",
+        "caption": "Haath bandhe, bilkul saamne",
+        "visual": {
+          "set": "ethnic",
+          "cast": {
+            "associate": "neha",
+            "customer": "arjun"
+          },
+          "beats": [
+            {
+              "associate": {
+                "x": 1640,
+                "snap": true,
+                "look": "right",
+                "arms": "fold",
+                "mouth": "talk"
+              },
+              "customer": {
+                "x": 1770,
+                "snap": true,
+                "look": "left",
+                "arms": "open",
+                "mouth": "talk"
+              },
+              "camera": 1700
+            }
+          ],
+          "zoom": 1.3,
+          "focusY": 520
+        },
+        "reel": {
+          "zoom": 1.3,
+          "camera": 1700,
+          "focusY": 520
+        }
+      },
+      "right": {
+        "label": "Sahi",
+        "tone": "lime",
+        "caption": "Haath khule, ek haath ki doori",
+        "visual": {
+          "set": "ethnic",
+          "cast": {
+            "associate": "neha",
+            "customer": "arjun"
+          },
+          "beats": [
+            {
+              "associate": {
+                "x": 1510,
+                "snap": true,
+                "look": "right",
+                "arms": "open"
+              },
+              "customer": {
+                "x": 1850,
+                "snap": true,
+                "look": "left"
+              },
+              "camera": 1680
+            }
+          ],
+          "zoom": 1.3,
+          "focusY": 520,
+          "measure": {
+            "x1": 1585,
+            "x2": 1775,
+            "text": "~1 haath"
+          }
+        },
+        "reel": {
+          "zoom": 1.3,
+          "camera": 1680,
+          "focusY": 520
+        }
+      },
+      "focus": [
+        {
+          "side": "left",
+          "at": "l14",
+          "delay": 0.1
+        },
+        {
+          "side": "right",
+          "at": "l15",
+          "delay": 0.1
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l16",
+      "push": [
+        1,
+        1.04
+      ],
+      "visual": {
+        "set": "ethnic",
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1510,
+              "snap": true,
+              "look": "right",
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1850,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 2.6,
+            "associate": {
+              "x": 1790,
+              "arms": "down",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": 2020
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 4,
+            "customer": {
+              "look": "left"
+            }
+          }
+        ],
+        "zoom": 1.3,
+        "focusY": 540
+      },
+      "reel": {
+        "zoom": 0.95,
+        "focusY": 600
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l17",
+      "kicker": "Suraksha pehle",
+      "lines": [
+        {
+          "text": "Dhamki ya gaali: behas nahi.",
+          "at": "l17",
+          "delay": 0.9
+        },
+        {
+          "text": "Supervisor ya security ko bulaaiye.",
+          "at": "l17",
+          "delay": 5.8
+        }
+      ],
+      "source": "Store ki policy ke hisaab se"
+    },
+    {
+      "type": "docshot",
+      "from": "l18",
+      "push": [
+        1.04,
+        1
+      ],
+      "stamp": {
+        "text": "5 minute baad",
+        "delay": 0.3
+      },
+      "levels": {
+        "title": "Awaaz ka level · ab",
+        "at": "l18",
+        "delay": 0.6,
+        "seconds": 7,
+        "rows": [
+          {
+            "who": "Arjun",
+            "color": "coral",
+            "env": [
+              [
+                0,
+                0.3
+              ],
+              [
+                8,
+                0.26
+              ]
+            ]
+          },
+          {
+            "who": "Neha",
+            "color": "lime",
+            "env": [
+              [
+                0,
+                0.3
+              ],
+              [
+                8,
+                0.28
+              ]
+            ]
+          }
+        ]
+      },
+      "visual": {
+        "set": "ethnic",
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1790,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 2020,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1905
+          },
+          {
+            "at": "l18",
+            "delay": 5.0,
+            "associate": {
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 540
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1905,
+        "focusY": 600
+      }
+    },
+    {
+      "type": "doctrio",
+      "from": "l19",
+      "kicker": "Yaad rakhiye",
+      "items": [
+        {
+          "icon": "volume",
+          "label": "Awaaz",
+          "sub": "Dheemi aur shaant",
+          "at": "l19",
+          "delay": 0.05
+        },
+        {
+          "icon": "chat",
+          "label": "Shabd",
+          "sub": "Pehle bhaavna ko maaniye",
+          "at": "l19",
+          "delay": 1.2
+        },
+        {
+          "icon": "space",
+          "label": "Jagah",
+          "sub": "Sahi doori, shaant kona",
+          "at": "l19",
+          "delay": 2.5
+        }
+      ],
+      "foot": {
+        "text": "Gussa shaant karne ke liye, yeh teen cheezein.",
+        "at": "l19",
+        "delay": 3.5
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

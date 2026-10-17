@@ -775,3 +775,85 @@ export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; fe
     </g>
   );
 };
+
+// ---------- ethnic wear store (wedding wear + alteration counter)
+
+const GOLD = '#C9A24B';
+
+// Headless display form on a stand, dressed in a sherwani or a lehenga.
+export const Mannequin: React.FC<{ x: number; kind: 'sherwani' | 'lehenga'; color?: string }> = ({ x, kind, color }) => {
+  const c = color ?? (kind === 'sherwani' ? '#E9DCC0' : '#9E3B4F');
+  return (
+    <g>
+      <ellipse cx={x} cy={FLOOR - 4} rx={70} ry={10} fill="rgba(21,23,28,0.08)" />
+      <rect x={x - 50} y={FLOOR - 14} width={100} height={12} rx={6} fill={P.inkSoft} />
+      <rect x={x - 5} y={FLOOR - 140} width={10} height={128} fill={P.steel} />
+      <rect x={x - 12} y={FLOOR - 498} width={24} height={26} rx={8} fill="#D8D2C6" />
+      {kind === 'sherwani' ? (
+        <g>
+          <path d={`M${x - 62} ${FLOOR - 470} Q${x} ${FLOOR - 486} ${x + 62} ${FLOOR - 470} L${x + 70} ${FLOOR - 150} Q${x} ${FLOOR - 138} ${x - 70} ${FLOOR - 150} Z`} fill={c} />
+          <path d={`M${x} ${FLOOR - 476} L${x} ${FLOOR - 146}`} stroke={GOLD} strokeWidth={6} />
+          {Array.from({ length: 6 }, (_, i) => <circle key={i} cx={x} cy={FLOOR - 440 + i * 44} r={5} fill={GOLD} />)}
+          <rect x={x - 26} y={FLOOR - 484} width={52} height={16} rx={6} fill={GOLD} />
+          <path d={`M${x - 70} ${FLOOR - 160} L${x + 70} ${FLOOR - 160}`} stroke={GOLD} strokeWidth={8} />
+          <rect x={x - 44} y={FLOOR - 400} width={24} height={30} rx={4} fill="none" stroke={GOLD} strokeWidth={3} />
+        </g>
+      ) : (
+        <g>
+          <path d={`M${x - 120} ${FLOOR - 150} Q${x} ${FLOOR - 120} ${x + 120} ${FLOOR - 150} L${x + 40} ${FLOOR - 330} L${x - 40} ${FLOOR - 330} Z`} fill={c} />
+          <path d={`M${x - 120} ${FLOOR - 150} Q${x} ${FLOOR - 120} ${x + 120} ${FLOOR - 150}`} stroke={GOLD} strokeWidth={12} fill="none" />
+          {Array.from({ length: 5 }, (_, i) => <circle key={i} cx={x - 70 + i * 35} cy={FLOOR - 190 + Math.abs(i - 2) * 4} r={5} fill={GOLD} />)}
+          <path d={`M${x - 54} ${FLOOR - 472} Q${x} ${FLOOR - 486} ${x + 54} ${FLOOR - 472} L${x + 44} ${FLOOR - 330} L${x - 44} ${FLOOR - 330} Z`} fill={GOLD} />
+          <path d={`M${x - 54} ${FLOOR - 470} L${x + 60} ${FLOOR - 250} L${x + 40} ${FLOOR - 240} L${x - 66} ${FLOOR - 440} Z`} fill="#E8B4BE" opacity={0.85} />
+        </g>
+      )}
+    </g>
+  );
+};
+
+// Alteration counter: a sign, a rail of garment bags behind, and a counter
+// with a tape measure, folded fabric and a receipt book.
+export const AlterationCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 440 }) => {
+  const top = FLOOR - 230;
+  return (
+    <g>
+      {/* garment bags on a rail */}
+      <rect x={x + 10} y={FLOOR - 600} width={width - 20} height={10} rx={5} fill={P.steel} />
+      {Array.from({ length: Math.floor((width - 40) / 62) }, (_, i) => (
+        <g key={i} transform={`translate(${x + 40 + i * 62} ${FLOOR - 596})`}>
+          <path d="M0 0 q 0 -12 8 -12" stroke={P.steel} strokeWidth={3} fill="none" />
+          <path d="M-24 8 L24 8 L28 250 L-28 250 Z" fill={['#3A3D45', '#6E5A7A', '#2F3A4A', '#7A4A3A'][i % 4]} />
+          <rect x={-10} y={26} width={20} height={26} rx={3} fill={P.surface} opacity={0.9} />
+        </g>
+      ))}
+      {/* counter */}
+      <rect x={x} y={top} width={width} height={224} rx={14} fill="#EFE7DA" stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x - 10} y={top - 14} width={width + 20} height={22} rx={8} fill="#B89A72" />
+      <rect x={x + 30} y={top + 40} width={width - 60} height={8} rx={4} fill={GOLD} opacity={0.7} />
+      {/* fabric stack, tape, receipt book */}
+      <rect x={x + 40} y={top - 46} width={110} height={16} rx={4} fill="#9E3B4F" />
+      <rect x={x + 46} y={top - 30} width={104} height={16} rx={4} fill="#E9DCC0" />
+      <circle cx={x + 210} cy={top - 22} r={16} fill="#F2D64B" stroke={P.ink} strokeWidth={3} />
+      <path d={`M${x + 222} ${top - 14} q 40 6 70 2`} stroke="#F2D64B" strokeWidth={8} fill="none" />
+      <rect x={x + width - 120} y={top - 22} width={80} height={14} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+    </g>
+  );
+};
+
+// A padded bench with a small side table: the quiet corner.
+export const Sofa: React.FC<{ x: number; width?: number }> = ({ x, width = 340 }) => (
+  <g>
+    <rect x={x} y={FLOOR - 230} width={width} height={110} rx={26} fill="#8E6F5A" />
+    <rect x={x - 16} y={FLOOR - 150} width={width + 32} height={70} rx={22} fill="#A3826B" />
+    <rect x={x + 12} y={FLOOR - 140} width={width / 2 - 18} height={30} rx={12} fill="#B8977E" />
+    <rect x={x + width / 2 + 6} y={FLOOR - 140} width={width / 2 - 18} height={30} rx={12} fill="#B8977E" />
+    <rect x={x + 10} y={FLOOR - 80} width={14} height={76} rx={4} fill={P.inkSoft} />
+    <rect x={x + width - 24} y={FLOOR - 80} width={14} height={76} rx={4} fill={P.inkSoft} />
+    <g transform={`translate(${x + width + 40} 0)`}>
+      <rect x={0} y={FLOOR - 170} width={90} height={14} rx={5} fill="#B89A72" />
+      <rect x={40} y={FLOOR - 156} width={10} height={150} fill={P.inkSoft} />
+      <rect x={14} y={FLOOR - 230} width={20} height={60} rx={6} fill="#CFE3EC" stroke={P.borderStrong} strokeWidth={2} />
+      <path d={`M60 ${FLOOR - 170} q -6 -60 18 -90 M60 ${FLOOR - 170} q 10 -50 -8 -84`} stroke="#6E8B7A" strokeWidth={8} fill="none" strokeLinecap="round" />
+    </g>
+  </g>
+);

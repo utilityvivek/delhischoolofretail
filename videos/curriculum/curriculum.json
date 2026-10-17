@@ -290,8 +290,10 @@
           "slug": "gusse-wale-customer-ko-shaant-karna",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Gusse wale customer ko shaant karna"
+          "status": "done",
+          "titleHi": "Gusse wale customer ko shaant karna",
+          "lessonSlug": "gussa-shaant",
+          "format": "documentary"
         },
         {
           "n": 4,

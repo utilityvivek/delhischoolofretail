@@ -5,6 +5,7 @@ import { useLayout, useScene } from '../context';
 import { Illustration } from '../illustrations/Illustration';
 import { bodyStartFrame } from '../timeline';
 import type { Line, Scene } from '../types';
+import { Icon } from '../components/Icon';
 import { RED } from './Report';
 
 // Documentary mode: full-bleed reconstructed shots with slow camera moves,
@@ -93,9 +94,60 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       {scene.meter ? <Meter meter={scene.meter} top={R ? 1150 : imgBottom - 330} right={R ? pad : width - pad - 460} /> : null}
       {scene.talk ? <TalkBars talk={scene.talk} left={pad} top={R ? 1150 : imgBottom - 300} /> : null}
       {scene.notes ? <Notes notes={scene.notes} right={pad} top={R ? 1060 : imgTop + 60} /> : null}
+      {scene.levels ? <Levels levels={scene.levels} left={pad} top={R ? 1070 : imgBottom - 300} /> : null}
       {scene.freeze && frozen ? <Callouts callouts={scene.freeze.callouts} f0={freezeF} /> : null}
       {scene.tracker ? <Tracker tracker={scene.tracker} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
     </AbsoluteFill>
+  );
+};
+
+// Live voice levels: each person's waveform grows left to right as they speak;
+// loudness follows keyframes so a shouting voice can be seen coming down.
+const Levels: React.FC<{ levels: NonNullable<Extract<Scene, { type: 'docshot' }>['levels']>; left: number; top: number }> = ({ levels, left, top }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const f0 = at(levels.at, 10) + Math.round((levels.delay ?? 0) * fps);
+  const tNow = Math.max(0, (frame - f0) / fps);
+  const o = interpolate(frame - f0, [0, 10], [0, 1], clamp);
+  const W = R ? 760 : 640, N = R ? 52 : 46, H = R ? 64 : 56;
+  const nameW = R ? 120 : 96;
+  const waveW = W - nameW - 14;
+  const bw = waveW / N;
+  const env = (pts: [number, number][], t: number) => {
+    if (t <= pts[0][0]) return pts[0][1];
+    for (let k = 1; k < pts.length; k++) if (t <= pts[k][0]) {
+      const [t0, v0] = pts[k - 1], [t1, v1] = pts[k];
+      return v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+    }
+    return pts[pts.length - 1][1];
+  };
+  return (
+    <div style={{ position: 'absolute', left, top, width: W + 40, background: 'rgba(14,15,18,0.68)', borderRadius: 14, padding: '14px 20px 16px', fontFamily: FONT, opacity: o, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: R ? 26 : 22, fontWeight: 760, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.78)' }}>
+        <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#E5484D', opacity: frame % 30 < 18 ? 1 : 0.3 }} />
+        {levels.title ?? 'Awaaz ka level'}
+      </div>
+      {levels.rows.map((r, i) => {
+        const col = r.color === 'coral' ? CORAL : C.lime;
+        const step = levels.seconds / N;
+        return (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ width: nameW, fontSize: R ? 30 : 26, fontWeight: 720, color: C.surface }}>{r.who}</div>
+            <svg width={waveW} height={H}>
+              <line x1={0} y1={H / 2} x2={waveW} y2={H / 2} stroke="rgba(255,255,255,0.14)" strokeWidth={2} />
+              {Array.from({ length: N }, (_, k) => {
+                const t = k * step;
+                if (t > tNow) return null;
+                const n = Math.sin(k * 12.9898 + i * 78.233) * 43758.5453;
+                const amp = env(r.env, t) * (0.4 + 0.6 * (n - Math.floor(n)));
+                const h = Math.max(3, amp * H);
+                return <rect key={k} x={k * bw + 1} y={(H - h) / 2} width={Math.max(2, bw - 3)} height={h} rx={2} fill={col} />;
+              })}
+            </svg>
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
@@ -512,6 +564,125 @@ export const DocInsert: React.FC<{ scene: Extract<Scene, { type: 'docinsert' }> 
     <AbsoluteFill style={{ background: '#CFC7BA', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 3px, rgba(0,0,0,0.03) 3px 7px), radial-gradient(ellipse at 40% 40%, #DAD3C7 0%, #C2B9AA 100%)' }}>
         {body}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Lines that make anger worse: each is typed, then redacted, then the better
+// line appears under it.
+export const DocRedact: React.FC<{ scene: Extract<Scene, { type: 'docredact' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const rowF = scene.rows.map((r, i) => cue(r, 10 + i * 60));
+  const fixF = scene.rows.map((r, i) => (r.fixAt ? at(r.fixAt, 0) + Math.round((r.fixDelay ?? 0) * fps) : rowF[i] + 60));
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  return (
+    <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ width: R ? 920 : 1400, display: 'flex', flexDirection: 'column', gap: R ? 56 : 46, marginTop: R ? -140 : 0 }}>
+        {scene.kicker ? <div style={{ fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+        {scene.rows.map((r, i) => {
+          if (frame < rowF[i]) return null;
+          const typed = Math.floor(interpolate(frame - rowF[i], [0, 16], [0, r.bad.length], clamp));
+          const redF = rowF[i] + Math.round(fps * 1.1);
+          const bar = interpolate(frame - redF, [0, 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+          const fx = interpolate(frame - fixF[i], [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          return (
+            <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <div style={{ position: 'relative', alignSelf: 'flex-start', fontSize: R ? 54 : 60, fontWeight: 740, color: 'rgba(255,255,255,0.92)', letterSpacing: '-0.02em', padding: '2px 8px' }}>
+                {r.bad.slice(0, typed)}
+                {bar > 0 ? <div style={{ position: 'absolute', left: 0, top: 6, bottom: 6, width: `${bar * 100}%`, background: 'rgba(5,5,6,0.82)', border: `3px solid ${RED}`, borderRadius: 4 }} /> : null}
+                {bar >= 1 ? <span style={{ position: 'absolute', left: '100%', marginLeft: 18, top: '50%', transform: 'translateY(-50%)', color: RED, fontSize: R ? 50 : 54, fontWeight: 800 }}>✕</span> : null}
+              </div>
+              {frame >= fixF[i] ? (
+                <div style={{ display: 'flex', alignItems: 'stretch', opacity: fx, transform: `translateY(${(1 - fx) * 12}px)` }}>
+                  <div style={{ width: 8, background: C.lime, borderRadius: 2, flexShrink: 0 }} />
+                  <div style={{ padding: R ? '12px 22px' : '10px 24px', fontSize: R ? 44 : 46, fontWeight: 720, color: C.surface, background: 'rgba(255,255,255,0.07)', lineHeight: 1.25 }}>{r.good}</div>
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// The same moment two ways, side by side (stacked on reels). Focus cues dim
+// the half that is not being talked about.
+export const DocSplit: React.FC<{ scene: Extract<Scene, { type: 'docsplit' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const { width, height } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const bar = barH(width, height);
+  const sw = (scene.focus ?? []).map((f) => ({ side: f.side, f: cue(f, 0) })).sort((a, b) => a.f - b.f);
+  const stateAt = (n: number) => (n < 0 ? 'both' : sw[n].side);
+  let last = -1;
+  sw.forEach((x, i) => { if (frame >= x.f) last = i; });
+  const t = last < 0 ? 1 : interpolate(frame - sw[last].f, [0, 8], [0, 1], clamp);
+  const dimOf = (st: string, side: 'left' | 'right') => (st === 'both' || st === side ? 0 : 0.55);
+  const half = (h: Extract<Scene, { type: 'docsplit' }>['left'], side: 'left' | 'right') => {
+    const w = R ? width : width / 2 - 4, hh = R ? height / 2 - 4 : height;
+    const framed = R && h.reel
+      ? { ...h.visual, zoom: h.reel.zoom ?? h.visual.zoom, focusY: h.reel.focusY ?? h.visual.focusY, beats: h.visual.beats.map((b, i) => (i === 0 && h.reel?.camera !== undefined ? { ...b, camera: h.reel.camera } : b)) }
+      : h.visual;
+    const dim = dimOf(stateAt(last - 1), side) + (dimOf(stateAt(last), side) - dimOf(stateAt(last - 1), side)) * t;
+    const col = h.tone === 'red' ? RED : C.lime;
+    const labelTop = R ? (side === 'left' ? 236 : 36) : bar + 30;
+    return (
+      <div style={{ position: 'absolute', left: R ? 0 : side === 'left' ? 0 : width / 2 + 4, top: R ? (side === 'left' ? 0 : height / 2 + 4) : 0, width: w, height: hh, overflow: 'hidden', background: NIGHT }}>
+        <div style={{ position: 'absolute', inset: 0, filter: 'saturate(0.92) contrast(1.05)' }}>
+          <Illustration visual={framed} width={w} height={hh} bare />
+        </div>
+        <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: dim }} />
+        <div style={{ position: 'absolute', left: R ? 48 : 60, top: labelTop, display: 'flex', flexDirection: 'column', gap: 8, fontFamily: FONT }}>
+          <span style={{ alignSelf: 'flex-start', background: col, color: h.tone === 'red' ? C.surface : C.ink, borderRadius: 999, padding: '6px 22px', fontSize: R ? 34 : 32, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{h.label}</span>
+          {h.caption ? <span style={{ alignSelf: 'flex-start', background: 'rgba(14,15,18,0.72)', color: C.surface, borderRadius: 8, padding: '6px 14px', fontSize: R ? 30 : 28, fontWeight: 650 }}>{h.caption}</span> : null}
+        </div>
+      </div>
+    );
+  };
+  return (
+    <AbsoluteFill style={{ background: '#000' }}>
+      {half(scene.left, 'left')}
+      {half(scene.right, 'right')}
+    </AbsoluteFill>
+  );
+};
+
+// Three tools as big words with icon badges, each lighting up on its cue.
+export const DocTrio: React.FC<{ scene: Extract<Scene, { type: 'doctrio' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const fs = scene.items.map((it, i) => cue(it, 10 + i * 24));
+  const footF = scene.foot ? cue(scene.foot, 200) : Infinity;
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const fp = interpolate(frame - footF, [0, 14], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: R ? 'flex-start' : 'center', gap: R ? 50 : 60, marginTop: R ? -150 : -10 }}>
+        {scene.kicker ? <div style={{ fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+        <div style={{ display: 'flex', flexDirection: R ? 'column' : 'row', gap: R ? 44 : 100 }}>
+          {scene.items.map((it, i) => {
+            const on = frame >= fs[i];
+            const p = spring({ frame: on ? frame - fs[i] : -1, fps, config: SPRING.pop });
+            return (
+              <div key={i} style={{ display: 'flex', flexDirection: R ? 'row' : 'column', alignItems: 'center', gap: R ? 34 : 24, width: R ? 800 : 380, opacity: on ? 1 : 0.28 }}>
+                <div style={{ width: R ? 136 : 156, height: R ? 136 : 156, borderRadius: '50%', flexShrink: 0, background: on ? C.lime : 'transparent', border: `3px solid ${on ? C.lime : 'rgba(255,255,255,0.35)'}`, display: 'grid', placeItems: 'center', transform: `scale(${on ? interpolate(p, [0, 1], [0.7, 1]) : 0.9})` }}>
+                  <Icon name={it.icon} size={R ? 72 : 82} strokeWidth={2} color={on ? C.ink : 'rgba(255,255,255,0.6)'} progress={on ? Math.min(1, p) : 1} />
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: R ? 'flex-start' : 'center', gap: 8 }}>
+                  <div style={{ fontSize: R ? 86 : 92, fontWeight: 790, letterSpacing: '-0.04em', color: C.surface, lineHeight: 1 }}>{it.label}</div>
+                  {it.sub ? <div style={{ fontSize: R ? 32 : 30, fontWeight: 600, color: 'rgba(255,255,255,0.68)', textAlign: R ? 'left' : 'center' }}>{it.sub}</div> : null}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {scene.foot && frame >= footF ? <div style={{ fontSize: R ? 40 : 42, fontWeight: 720, color: C.surface, opacity: fp, transform: `translateY(${(1 - fp) * 10}px)`, maxWidth: R ? 880 : 1400, textAlign: R ? 'left' : 'center' }}>{scene.foot.text}</div> : null}
       </div>
     </AbsoluteFill>
   );

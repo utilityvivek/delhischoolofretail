@@ -316,6 +316,21 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         (s.reveal ?? []).forEach((r, j) => add('tick', at(r.at, startF, 10 + j * 20) + Math.round((r.delay ?? 0) * fps) + 2, 0.3));
         if (s.active !== undefined) add('pop', startF + 14, 0.22);
         break;
+      case 'docredact':
+        s.rows.forEach((r, j) => {
+          const f = at(r.at, startF, 10 + j * 60) + Math.round((r.delay ?? 0) * fps);
+          add('tick', f + 2, 0.22);
+          add('click', f + Math.round(fps * 1.1) + 4, 0.34);
+          add('pop', (r.fixAt ? at(r.fixAt, startF, 0) + Math.round((r.fixDelay ?? 0) * fps) : f + 60) + 2, 0.28);
+        });
+        break;
+      case 'docsplit':
+        add('whoosh-soft', startF, 0.22);
+        (s.focus ?? []).forEach((x) => add('click', at(x.at, startF, 0) + Math.round((x.delay ?? 0) * fps) + 1, 0.26));
+        break;
+      case 'doctrio':
+        s.items.forEach((it, j) => add('pop', at(it.at, startF, 10 + j * 24) + Math.round((it.delay ?? 0) * fps) + 2, 0.3));
+        break;
       case 'docinsert':
         add('whoosh-soft', startF, 0.2);
         (s.marks ?? []).forEach((m, j) => add(j === 2 ? 'pop-high' : 'click', at(m.at, startF, 30 + j * 30) + Math.round((m.delay ?? 0) * fps) + 2, 0.3));

@@ -53,7 +53,7 @@ const RANGE: { label: string; id: string; pose: PersonPose }[] = [
   { label: 'Arms folded', id: 'rohit', pose: { arms: 'fold', look: 'right' } },
   { label: 'Waving', id: 'rohit', pose: { arms: 'wave', mouth: 'smile', talkPhase: 2 } },
   { label: 'Walking', id: 'sneha', pose: { walk: 1.2, look: 'right', arms: 'bag' } },
-  { label: 'Holding a bill', id: 'rahul', pose: { arms: 'bill', look: 'left', mouth: 'talk', talkPhase: 0.8 } },
+  { label: 'Holding a bill', id: 'nikhil', pose: { arms: 'bill', look: 'left', mouth: 'talk', talkPhase: 0.8 } },
   { label: 'Listening', id: 'sharmaji', pose: { look: 'left' } },
 ];
 

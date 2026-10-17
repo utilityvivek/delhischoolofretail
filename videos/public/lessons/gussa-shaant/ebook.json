@@ -1,0 +1,185 @@
+{
+  "title": "Calming an Angry Customer",
+  "subtitle": "Gusse ke pal mein shabd kam sune jaate hain, aur awaaz aur haav-bhaav zyaada mehsoos hote hain. Teen cheezein madad karti hain: awaaz, shabd, aur jagah.",
+  "learn": [
+    "Gusse mein customer kya sunta hai, aur kya mehsoos karta hai",
+    "Awaaz, shabd aur jagah: gussa shaant karne ke teen tareeke",
+    "Kab behas nahi, turant madad bulaani hai"
+  ],
+  "readTime": "6 minute",
+  "cover": "ink",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Samjhiye",
+          "title": "Gusse ke pal mein kya hota hai"
+        },
+        {
+          "t": "story",
+          "icon": "chat",
+          "text": "Shukravaar ki shaam. Arjun ji ke bhai ki shaadi kal hai, aur unki sherwani ka alteration abhi tak ready nahi hai. Alteration counter par unki awaaz poore store mein sunaai de rahi hai. Counter par Neha hain. Unke paas kuch hi second hain yeh tay karne ke liye ki baat sambhlegi ya bigdegi."
+        },
+        {
+          "t": "p",
+          "text": "De-escalation training mein aksar yeh baat kahi jaati hai: jab koi bahut pareshaan hota hai, toh woh aapke shabd kam sunta hai aur aapki awaaz aur haav-bhaav zyaada mehsoos karta hai. Isliye sahi shabdon ke saath, sahi andaaz bhi zaroori hai."
+        },
+        {
+          "t": "heat",
+          "title": "Gussa kis star par hai?",
+          "rows": [
+            {
+              "level": "Dhamki ya gaali",
+              "sign": "Dhamki, gaali, ya kisi ko nuksaan ka darr",
+              "act": "Behas nahi. Store ki policy ke hisaab se turant supervisor ya security ko bulaaiye."
+            },
+            {
+              "level": "Bahut gussa",
+              "sign": "Chillaana, doosre customers ka dhyaan",
+              "act": "Kam aur saaf shabd. Shaant kona offer kijiye, supervisor ko jaankari dijiye."
+            },
+            {
+              "level": "Gussa",
+              "sign": "Tez awaaz, jaldbaazi, tokna",
+              "act": "Awaaz dheemi rakhiye, poori baat suniye, bhaavna ko maaniye."
+            },
+            {
+              "level": "Naraazgi",
+              "sign": "Shikayat, thodi chidchidahat",
+              "act": "Dhyaan se suniye aur agla kadam saaf bataaiye."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "heart",
+          "title": "Ise dil par na lein",
+          "text": "Customer ka gussa sthiti par hai, aap par nahi. Jab aap ise nijee hamla nahi samajhte, toh aapki awaaz bhi apne aap shaant rehti hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Teen cheezein",
+          "title": "Awaaz, shabd, aur jagah"
+        },
+        {
+          "t": "trio",
+          "items": [
+            {
+              "t": "Awaaz",
+              "d": "Customer se dheemi aur dheere boliye. Aksar saamne wala bhi usi raftaar par aa jaata hai.",
+              "ex": "Chhote vaakya, shaant lehja."
+            },
+            {
+              "t": "Shabd",
+              "d": "Pehle bhaavna ko maaniye, phir bataaiye ki aap kya kar sakte hain. Customer ka naam lijiye.",
+              "ex": "Arjun ji, main samajh sakti hoon."
+            },
+            {
+              "t": "Jagah",
+              "d": "Thoda tirchha khade rahiye, haath khule rakhiye, lagbhag ek haath ki doori rakhiye.",
+              "ex": "Kya hum wahan baithkar baat karein?"
+            }
+          ]
+        },
+        {
+          "t": "swapline",
+          "title": "Yeh na kahein, yeh kahiye",
+          "rows": [
+            {
+              "bad": "“Aap shaant ho jaaiye.”",
+              "good": "“Main samajh sakti hoon, yeh pareshaani wali baat hai.”",
+              "why": "Bhaavna ko maanna, use daba dene se behtar hai."
+            },
+            {
+              "bad": "“Yeh hamari policy hai.”",
+              "good": "“Main abhi dekhti hoon ki kya ho sakta hai.”",
+              "why": "Pehle madad ki neeyat dikhaaiye; policy baad mein saaf kijiye."
+            },
+            {
+              "bad": "“Aap galat samajh rahe hain.”",
+              "good": "“Mujhe ek baar poori baat bataaiye.”",
+              "why": "Galat-sahi ki behas gussa badhaati hai."
+            }
+          ]
+        },
+        {
+          "t": "stance",
+          "title": "Khade kaise hon",
+          "note": "Guides aksar thoda tirchha khade hone aur lagbhag 0.5–1 metre doori ki salaah dete hain."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Apna 30-second reset"
+        },
+        {
+          "t": "numbered",
+          "title": "Jawab dene se pehle",
+          "items": [
+            {
+              "t": "Ek gehri saans",
+              "d": "Apni awaaz ko pehle khud shaant kijiye."
+            },
+            {
+              "t": "Awaaz neeche, raftaar dheemi",
+              "d": "Customer jitna tez bole, aap utna dheere boliye."
+            },
+            {
+              "t": "Bhaavna ko naam dijiye",
+              "d": "Ek line mein maaniye ki baat pareshaani wali hai.",
+              "ex": "Kal shaadi hai, main samajh sakti hoon."
+            },
+            {
+              "t": "Agla kadam aur samay",
+              "d": "Bataaiye ki aap ab kya karenge, aur kab tak.",
+              "ex": "Main paanch minute mein bataati hoon."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Kaunsi line behtar hai?",
+          "type": "1",
+          "items": [
+            {
+              "q": "(a) “Chillaaiye mat, sab sun rahe hain.”  (b) “Main aapki baat sun rahi hoon. Chaliye, wahan baithkar baat karte hain.”"
+            },
+            {
+              "q": "(a) “Delivery late hai, yeh sach mein pareshaani wali baat hai. Main abhi status dekhti hoon.”  (b) “Delivery late hai, isme main kya karoon?”"
+            },
+            {
+              "q": "(a) Haath baandhkar, customer ke bilkul saamne khade rehna.  (b) Thoda tirchha, haath khule, ek haath ki doori."
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "(b)",
+            "(a)",
+            "(b)"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Awaaz dheemi, shabd samajhdaar, aur sahi jagah.",
+          "hl": "sahi jagah",
+          "sub": "Dhamki ya gaali par behas nahi: turant madad bulaaiye"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Calming an Angry Customer"
+}

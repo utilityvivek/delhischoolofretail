@@ -371,6 +371,15 @@ const BLOCK = {
   // a printable customer card with blank lines to fill
   custcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cc2"><div class="cc2-h"><i></i><b>${esc(b.head ?? 'Customer card')}</b><em>${esc(b.badge ?? 'Sirf kaam ki baatein')}</em></div><div class="cc2-g">${b.fields.map((f) => `<div class="${f.wide ? 'w' : ''}"><span>${esc(f.k)}</span><i></i></div>`).join('')}</div>${b.consent ? `<div class="cc2-c">${b.consent.map((c) => `<span><u></u>${esc(c)}</span>`).join('')}</div>` : ''}</div>`,
   // a case-file dossier: stamped header, fact rows, and the incident in brief
+  heat: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="heat">${b.rows.map((r, i) => `<div class="ht-r" style="--c:${['#D9534F', '#E0855A', '#E8B04A', '#9CC94A'][i] ?? '#9CC94A'}"><div class="ht-l"><b>${b.rows.length - i}</b><span>${esc(r.level)}</span></div><div class="ht-s"><span class="ht-k">Kya dikhta hai</span>${esc(r.sign)}</div><div class="ht-d"><span class="ht-k">Aap kya karein</span>${esc(r.act)}</div></div>`).join('')}</div>`,
+  swapline: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="swl">${b.rows.map((r) => `<div class="sw-r"><div class="sw-b"><span>${esc(r.bad)}</span><i>✕</i></div><div class="sw-a">→</div><div class="sw-g">${esc(r.good)}${r.why ? `<small>${esc(r.why)}</small>` : ''}</div></div>`).join('')}</div>`,
+  stance: (b) => {
+    const fig = (x, y, rot, arms) => `<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="26" ry="12" fill="#4B5D7C"/><circle r="11" fill="#C68A63"/><path d="M-4 -10 L0 -17 L4 -10 Z" fill="#15171C"/>${arms === 'fold' ? '<path d="M-16 4 L16 4" stroke="#15171C" stroke-width="5" stroke-linecap="round"/>' : '<circle cx="-24" cy="-8" r="4" fill="#C68A63"/><circle cx="24" cy="-8" r="4" fill="#C68A63"/>'}</g>`;
+    const cust = (x, y) => `<g transform="translate(${x} ${y}) rotate(180)"><ellipse rx="26" ry="12" fill="#6E8B7A"/><circle r="11" fill="#C68A63"/><path d="M-4 -10 L0 -17 L4 -10 Z" fill="#15171C"/></g>`;
+    const bad = `<svg viewBox="0 0 220 150" width="100%">${cust(110, 40)}${fig(110, 82, 0, 'fold')}<text x="110" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#8A3A26">bahut paas, seedhe saamne</text></svg>`;
+    const good = `<svg viewBox="0 0 220 150" width="100%">${cust(80, 36)}${fig(140, 104, -35, 'open')}<path d="M95 52 L128 88" stroke="#15171C" stroke-width="2" stroke-dasharray="4 4"/><rect x="118" y="56" width="66" height="18" rx="9" fill="#C5F82A"/><text x="151" y="69" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15171C">~1 haath</text><text x="110" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#2F5A1E">thoda tirchha, haath khule</text></svg>`;
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="stc"><div class="stc-c no"><span>Galat</span>${bad}</div><div class="stc-c ok"><span>Sahi</span>${good}</div><p class="stc-n">${esc(b.note ?? '')}</p></div>`;
+  },
   timelog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tlog">${b.rows.map((r) => `<div class="tl-r"><time>${esc(r.time)}</time><i></i><div><span class="tl-s">${esc(r.step)}</span><p>${esc(r.text)}</p></div></div>`).join('')}</div>`,
   steps4: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="s4">${b.items.map((it, i) => `<div class="s4c"><div class="s4h"><b>${i + 1}</b><span>${esc(it.t)}</span></div><p>${esc(it.d)}</p><q>${esc(it.say)}</q><div class="s4x">${esc(it.avoid)}</div></div>`).join('')}</div>`,
   pocketcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pk"><span class="pk-cut">✂ ${esc(b.cut ?? 'Kaatiye, beech se modiye, jeb mein rakhiye')}</span><div class="pk-in"><div class="pk-f"><div class="pk-top"><i></i><b>${esc(b.head)}</b></div>${b.steps.map((st, i) => `<div class="pk-s"><b>${i + 1}</b><div><strong>${esc(st.t)}</strong><span>${esc(st.say)}</span></div></div>`).join('')}</div><div class="pk-fold"></div><div class="pk-b"><div class="pk-top"><i></i><b>${esc(b.backHead)}</b></div><ul>${b.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul><div class="pk-n"><span>${esc(b.noteLabel ?? 'Supervisor')}</span><i></i></div><div class="pk-brand">Delhi School of Retail</div></div></div></div>`,
@@ -737,6 +746,28 @@ const BLOCKS_CSS = `
 .cc2-c { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; font-weight: 650; }
 .cc2-c span { display: flex; align-items: center; gap: 6px; }
 .cc2-c u { width: 14px; height: 14px; border: 1.5px solid #15171C; border-radius: 4px; display: inline-block; }
+.heat { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 10px; }
+.ht-r { display: grid; grid-template-columns: 112px 1fr 1fr; gap: 0; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; overflow: hidden; }
+.ht-l { background: var(--c); display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+.ht-l b { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.85); display: grid; place-items: center; font-size: 12px; flex: none; }
+.ht-l span { font-size: 12.5px; font-weight: 800; color: #15171C; line-height: 1.2; }
+.ht-s, .ht-d { padding: 7px 11px; font-size: 11.5px; line-height: 1.4; color: #33353D; }
+.ht-d { font-weight: 650; color: #15171C; border-left: 1.5px dashed #E4E4DE; }
+.ht-k { display: block; font-style: normal; font-size: 9.5px; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; color: #8E9098; margin-bottom: 2px; }
+.swl { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.sw-r { display: grid; grid-template-columns: 1fr 22px 1.25fr; align-items: center; gap: 6px; }
+.sw-b { position: relative; background: #15171C; border: 2px solid #D9534F; border-radius: 6px; padding: 7px 30px 7px 10px; }
+.sw-b span { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.88); text-decoration: line-through; text-decoration-color: #D9534F; text-decoration-thickness: 2px; }
+.sw-b i { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-style: normal; color: #D9534F; font-weight: 800; }
+.sw-a { text-align: center; font-weight: 800; color: #6A6C75; }
+.sw-g { background: #fff; border-left: 4px solid #C5F82A; border-radius: 0 8px 8px 0; padding: 7px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.35; box-shadow: 0 6px 16px -12px rgba(21,23,28,.4); }
+.sw-g small { display: block; font-size: 10.5px; font-weight: 600; color: #6A6C75; margin-top: 2px; }
+.stc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.stc-c { position: relative; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 14px; padding: 8px 10px 4px; background-image: radial-gradient(#E4E4DE 1px, transparent 1px); background-size: 14px 14px; }
+.stc-c span { position: absolute; left: 10px; top: 8px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; }
+.stc-c.no span { background: #D9534F; color: #fff; }
+.stc-c.ok span { background: #C5F82A; color: #15171C; }
+.stc-n { grid-column: span 2; margin: 0; font-size: 11.5px; color: #6A6C75; }
 .tlog { position: relative; margin: 2px 0 8px; }
 .tlog::before { content: ''; position: absolute; left: 66px; top: 8px; bottom: 8px; width: 2px; background: #D6D6CF; }
 .tl-r { display: grid; grid-template-columns: 50px 26px 1fr; gap: 0 4px; align-items: start; padding: 5px 0; }
