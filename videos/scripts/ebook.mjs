@@ -371,6 +371,9 @@ const BLOCK = {
   // a printable customer card with blank lines to fill
   custcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cc2"><div class="cc2-h"><i></i><b>${esc(b.head ?? 'Customer card')}</b><em>${esc(b.badge ?? 'Sirf kaam ki baatein')}</em></div><div class="cc2-g">${b.fields.map((f) => `<div class="${f.wide ? 'w' : ''}"><span>${esc(f.k)}</span><i></i></div>`).join('')}</div>${b.consent ? `<div class="cc2-c">${b.consent.map((c) => `<span><u></u>${esc(c)}</span>`).join('')}</div>` : ''}</div>`,
   // a case-file dossier: stamped header, fact rows, and the incident in brief
+  timelog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tlog">${b.rows.map((r) => `<div class="tl-r"><time>${esc(r.time)}</time><i></i><div><span class="tl-s">${esc(r.step)}</span><p>${esc(r.text)}</p></div></div>`).join('')}</div>`,
+  steps4: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="s4">${b.items.map((it, i) => `<div class="s4c"><div class="s4h"><b>${i + 1}</b><span>${esc(it.t)}</span></div><p>${esc(it.d)}</p><q>${esc(it.say)}</q><div class="s4x">${esc(it.avoid)}</div></div>`).join('')}</div>`,
+  pocketcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pk"><span class="pk-cut">✂ ${esc(b.cut ?? 'Kaatiye, beech se modiye, jeb mein rakhiye')}</span><div class="pk-in"><div class="pk-f"><div class="pk-top"><i></i><b>${esc(b.head)}</b></div>${b.steps.map((st, i) => `<div class="pk-s"><b>${i + 1}</b><div><strong>${esc(st.t)}</strong><span>${esc(st.say)}</span></div></div>`).join('')}</div><div class="pk-fold"></div><div class="pk-b"><div class="pk-top"><i></i><b>${esc(b.backHead)}</b></div><ul>${b.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul><div class="pk-n"><span>${esc(b.noteLabel ?? 'Supervisor')}</span><i></i></div><div class="pk-brand">Delhi School of Retail</div></div></div></div>`,
   casefile: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cf"><div class="cf-h"><b>${esc(b.head ?? 'Case file')}</b><span>${esc(b.ref ?? '')}</span><i>${esc(b.stamp ?? 'Udaaharan')}</i></div><div class="cf-g">${b.facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><p>${esc(b.text)}</p></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
@@ -734,6 +737,42 @@ const BLOCKS_CSS = `
 .cc2-c { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; font-weight: 650; }
 .cc2-c span { display: flex; align-items: center; gap: 6px; }
 .cc2-c u { width: 14px; height: 14px; border: 1.5px solid #15171C; border-radius: 4px; display: inline-block; }
+.tlog { position: relative; margin: 2px 0 8px; }
+.tlog::before { content: ''; position: absolute; left: 66px; top: 8px; bottom: 8px; width: 2px; background: #D6D6CF; }
+.tl-r { display: grid; grid-template-columns: 50px 26px 1fr; gap: 0 4px; align-items: start; padding: 5px 0; }
+.tl-r time { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; padding: 2px 4px 0 0; }
+.tl-r > i { width: 12px; height: 12px; border-radius: 50%; background: #C5F82A; border: 2px solid #15171C; margin: 4px 0 0 7px; position: relative; z-index: 1; }
+.tl-s { display: inline-block; background: #15171C; color: #C5F82A; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 1px 9px; }
+.tl-r p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; color: #33353D; }
+.s4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.s4c { background: #fff; border: 1.5px solid #D6D6CF; border-radius: 14px; padding: 11px 13px 10px; display: flex; flex-direction: column; gap: 6px; }
+.s4h { display: flex; align-items: center; gap: 8px; }
+.s4h b { width: 26px; height: 26px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-size: 13px; flex: none; }
+.s4h span { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.s4c p { margin: 0; font-size: 12px; line-height: 1.45; color: #33353D; }
+.s4c q { display: block; font-size: 12px; font-weight: 700; line-height: 1.4; background: #F1F5E2; border-left: 3px solid #C5F82A; padding: 5px 8px; border-radius: 0 6px 6px 0; quotes: none; }
+.s4x { font-size: 11.5px; line-height: 1.4; color: #8A3A26; font-weight: 650; margin-top: auto; }
+.s4x::before { content: '✕  Bachiye: '; font-weight: 800; }
+.pk { border: 1.5px dashed #9A9CA3; border-radius: 18px; padding: 16px 12px 12px; position: relative; margin: 10px 0 8px; }
+.pk-cut { position: absolute; top: -9px; left: 16px; background: #F6F6F2; padding: 0 6px; font-size: 11px; font-weight: 700; color: #6A6C75; }
+.pk-in { display: grid; grid-template-columns: 1fr 2px 1fr; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px -18px rgba(21,23,28,.45); }
+.pk-fold { background: repeating-linear-gradient(#9A9CA3 0 6px, transparent 6px 11px); }
+.pk-f, .pk-b { padding: 12px 14px; }
+.pk-top { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid #15171C; margin-bottom: 6px; }
+.pk-top i { width: 16px; height: 16px; border-radius: 5px; background: #C5F82A; border: 1.5px solid #15171C; }
+.pk-top b { font-size: 14px; }
+.pk-s { display: flex; gap: 9px; padding: 5px 0; border-bottom: 1px dashed #D6D6CF; }
+.pk-s:last-child { border-bottom: none; }
+.pk-s > b { width: 22px; height: 22px; flex: none; border-radius: 50%; background: #15171C; color: #C5F82A; display: grid; place-items: center; font-size: 11.5px; }
+.pk-s strong { display: block; font-size: 13.5px; }
+.pk-s span { display: block; font-size: 11.5px; color: #464852; line-height: 1.4; }
+.pk-b ul { list-style: none; padding: 0; margin: 0; }
+.pk-b li { font-size: 12px; padding: 4px 0 4px 20px; position: relative; line-height: 1.35; }
+.pk-b li::before { content: ''; position: absolute; left: 0; top: 5px; width: 11px; height: 11px; border: 1.5px solid #15171C; border-radius: 3px; }
+.pk-n { margin-top: 8px; }
+.pk-n span { font-size: 10px; font-weight: 760; letter-spacing: .06em; text-transform: uppercase; color: #6A6C75; }
+.pk-n i { display: block; height: 18px; border-bottom: 1.5px dashed #9A9CA3; }
+.pk-brand { margin-top: 10px; font-size: 10px; font-weight: 760; color: #9A9CA3; text-align: right; }
 .cf { position: relative; background: #FFFDF6; border: 1.5px solid #D6D6CF; border-radius: 6px 16px 16px 16px; padding: 14px 16px 12px; box-shadow: 0 14px 30px -22px rgba(21,23,28,.5); margin-bottom: 8px; }
 .cf::before { content: ''; position: absolute; left: -1.5px; top: -14px; width: 120px; height: 14px; background: #FFFDF6; border: 1.5px solid #D6D6CF; border-bottom: none; border-radius: 8px 8px 0 0; }
 .cf-h { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #15171C; padding-bottom: 8px; }

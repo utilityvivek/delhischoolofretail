@@ -1,0 +1,991 @@
+{
+  "title": "4 Steps: Listen, Understand, Resolve, Follow Up",
+  "titleHi": "4 kadam: suno, samjho, suljhao, follow-up",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Ek bill. Ek shelf tag. Aur dono par alag daam.",
+      "say": "एक बिल। एक शेल्फ़ टैग। और दोनों पर अलग दाम।",
+      "tag": "calm",
+      "start": 0,
+      "end": 3.813
+    },
+    {
+      "id": "l2",
+      "text": "Shelf par ₹199 likha hai. Bill mein ₹249 laga hai.",
+      "say": "शेल्फ़ पर एक सौ निन्यानवे रुपये लिखा है। बिल में दो सौ उनचास लगा है।",
+      "tag": "serious",
+      "start": 4.443,
+      "end": 8.845
+    },
+    {
+      "id": "l3",
+      "text": "Ravivaar ki dopahar. Sara ji billing ke baad wapas aati hain, aur floor par Aman se baat karti hain.",
+      "say": "रविवार की दोपहर। सारा जी बिलिंग के बाद वापस आती हैं, और फ़्लोर पर अमन से बात करती हैं।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 10.195,
+      "end": 15.485
+    },
+    {
+      "id": "l4",
+      "text": "Woh kehti hain: “Mujhse zyaada paise liye gaye hain.”",
+      "say": "वह कहती हैं: मुझसे ज़्यादा पैसे लिए गए हैं।",
+      "tag": "serious",
+      "start": 16.156,
+      "end": 18.869
+    },
+    {
+      "id": "l5",
+      "text": "Aman ke paas ek seedha tareeka hai. Chaar kadam.",
+      "say": "अमन के पास एक सीधा तरीका है। चार कदम।",
+      "tag": "confident",
+      "start": 19.564,
+      "end": 22.358
+    },
+    {
+      "id": "l6",
+      "text": "Suno. Samjho. Suljhao. Aur follow-up.",
+      "say": "सुनो। समझो। सुलझाओ। और फ़ॉलो-अप।",
+      "tag": "confident",
+      "start": 22.86,
+      "end": 25.849
+    },
+    {
+      "id": "l7",
+      "text": "Pehla kadam: suno.",
+      "say": "पहला कदम: सुनो।",
+      "pauseBefore": "long",
+      "start": 26.921,
+      "end": 28.267
+    },
+    {
+      "id": "l8",
+      "text": "Aman beech mein nahi tokte. Sara ji ko poori baat kehne dete hain.",
+      "say": "अमन बीच में नहीं टोकते। सारा जी को पूरी बात कहने देते हैं।",
+      "tag": "calm",
+      "start": 28.933,
+      "end": 32.446
+    },
+    {
+      "id": "l9",
+      "text": "Phir kehte hain: “Aapne bataaya, yeh achha kiya. Main abhi dekhta hoon.”",
+      "say": "फिर कहते हैं: आपने बताया, यह अच्छा किया। मैं अभी देखता हूँ।",
+      "tag": "warmly",
+      "start": 32.98,
+      "end": 36.63
+    },
+    {
+      "id": "l10",
+      "text": "Doosra kadam: samjho. Andaaza nahi, facts.",
+      "say": "दूसरा कदम: समझो। अंदाज़ा नहीं, फ़ैक्ट्स।",
+      "pauseBefore": "long",
+      "start": 37.435,
+      "end": 41.034
+    },
+    {
+      "id": "l11",
+      "text": "Aman bill dekhte hain, aur Sara ji ke saath shelf tak jaate hain.",
+      "say": "अमन बिल देखते हैं, और सारा जी के साथ शेल्फ़ तक जाते हैं।",
+      "start": 41.574,
+      "end": 44.703
+    },
+    {
+      "id": "l12",
+      "text": "Tag par sach mein ₹199 likha hai. Shayad daam badla, par tag purana reh gaya.",
+      "say": "टैग पर सच में एक सौ निन्यानवे लिखा है। शायद दाम बदला, पर टैग पुराना रह गया।",
+      "start": 45.204,
+      "end": 50.195
+    },
+    {
+      "id": "l13",
+      "text": "Phir woh baat dohraate hain: “Tag par ₹199 tha, aur bill mein ₹249 laga. Sahi?”",
+      "say": "फिर वह बात दोहराते हैं: टैग पर एक सौ निन्यानवे था, और बिल में दो सौ उनचास लगा। सही?",
+      "tag": "calm",
+      "start": 50.698,
+      "end": 56.387
+    },
+    {
+      "id": "l14",
+      "text": "Teesra kadam: suljhao.",
+      "say": "तीसरा कदम: सुलझाओ।",
+      "pauseBefore": "long",
+      "start": 57.229,
+      "end": 58.808
+    },
+    {
+      "id": "l15",
+      "text": "Hal store ki policy ke hisaab se hi dijiye.",
+      "say": "हल स्टोर की पॉलिसी के हिसाब से ही दीजिए।",
+      "tag": "serious",
+      "start": 59.43,
+      "end": 61.473
+    },
+    {
+      "id": "l16",
+      "text": "Is store mein farq wapas hota hai, toh Aman supervisor ki manzoori se ₹50 wapas karwaate hain.",
+      "say": "इस स्टोर में फ़र्क वापस होता है, तो अमन सुपरवाइज़र की मंज़ूरी से पचास रुपये वापस करवाते हैं।",
+      "start": 62.068,
+      "end": 67.394
+    },
+    {
+      "id": "l17",
+      "text": "Aur agar hal turant na ho sake, toh customer ko saaf bataaiye: kya hoga, aur kab tak.",
+      "say": "और अगर हल तुरंत न हो सके, तो कस्टमर को साफ़ बताइए: क्या होगा, और कब तक।",
+      "tag": "serious",
+      "start": 67.816,
+      "end": 72.777
+    },
+    {
+      "id": "l18",
+      "text": "Chautha kadam, jo aksar chhoot jaata hai: follow-up.",
+      "say": "चौथा कदम, जो अक्सर छूट जाता है: फ़ॉलो-अप।",
+      "pauseBefore": "long",
+      "start": 73.39,
+      "end": 76.351
+    },
+    {
+      "id": "l19",
+      "text": "Aman poochhte hain: “Kya ab sab theek hai?” Aur unka shukriya karte hain.",
+      "say": "अमन पूछते हैं: क्या अब सब ठीक है? और उनका शुक्रिया करते हैं।",
+      "tag": "warmly",
+      "start": 77.016,
+      "end": 80.665
+    },
+    {
+      "id": "l20",
+      "text": "Phir purana tag hatakar sahi tag lagaate hain, aur team ko batate hain.",
+      "say": "फिर पुराना टैग हटाकर सही टैग लगाते हैं, और टीम को बताते हैं।",
+      "start": 81.102,
+      "end": 84.693
+    },
+    {
+      "id": "l21",
+      "text": "Taaki kisi aur customer ke saath yeh dobaara na ho.",
+      "say": "ताकि किसी और कस्टमर के साथ यह दोबारा न हो।",
+      "start": 85.095,
+      "end": 87.734
+    },
+    {
+      "id": "l22",
+      "text": "Shikayat tab poori hoti hai, jab customer santusht ho, aur wajah bhi theek ho jaaye.",
+      "say": "शिकायत तब पूरी होती है, जब कस्टमर संतुष्ट हो, और वजह भी ठीक हो जाए।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 88.3,
+      "end": 92.797
+    },
+    {
+      "id": "l23",
+      "text": "Suno, samjho, suljhao, follow-up. Har shikayat mein, isi kram mein.",
+      "say": "सुनो, समझो, सुलझाओ, फ़ॉलो-अप। हर शिकायत में, इसी क्रम में।",
+      "tag": "confident",
+      "start": 93.268,
+      "end": 98.131
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docinsert",
+      "from": "l1",
+      "variant": "compare",
+      "item": "Basmati chawal 1 kg",
+      "tag": "₹199",
+      "bill": "249.00",
+      "diff": "₹50 ka farq",
+      "marks": [
+        {
+          "at": "l2",
+          "delay": 3.2
+        },
+        {
+          "at": "l2",
+          "delay": 0.6
+        },
+        {
+          "at": "l2",
+          "delay": 4.0
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "push": [
+        1,
+        1.06
+      ],
+      "tag": "Udaaharan",
+      "stamp": {
+        "text": "Aisle 4 · Ravivaar, dopahar 1:15",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 260,
+              "snap": true,
+              "look": "right",
+              "arms": "bill"
+            }
+          },
+          {
+            "at": "l3",
+            "delay": 1.4,
+            "customer": {
+              "x": 1080
+            }
+          },
+          {
+            "at": "l3",
+            "delay": 4.0,
+            "customer": {
+              "look": "left"
+            }
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.78,
+        "camera": 930,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l4",
+      "push": [
+        1,
+        1.05
+      ],
+      "lowerThird": {
+        "name": "Sara",
+        "role": "Customer",
+        "at": "l4",
+        "delay": 0.4
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1080,
+              "snap": true,
+              "look": "left",
+              "arms": "bill",
+              "mouth": "talk"
+            },
+            "camera": 1110
+          }
+        ],
+        "zoom": 2,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.5,
+        "camera": 1090,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l5",
+      "push": [
+        1,
+        1.05
+      ],
+      "lowerThird": {
+        "name": "Aman",
+        "role": "Floor associate",
+        "at": "l5",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1080,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            },
+            "camera": 790
+          }
+        ],
+        "zoom": 2,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.5,
+        "camera": 810,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "stepcard",
+      "from": "l6",
+      "steps": [
+        "Suno",
+        "Samjho",
+        "Suljhao",
+        "Follow-up"
+      ],
+      "kicker": "Chaar kadam",
+      "reveal": [
+        {
+          "at": "l6",
+          "delay": 0.05
+        },
+        {
+          "at": "l6",
+          "delay": 0.75
+        },
+        {
+          "at": "l6",
+          "delay": 1.55
+        },
+        {
+          "at": "l6",
+          "delay": 2.5
+        }
+      ]
+    },
+    {
+      "type": "stepcard",
+      "from": "l7",
+      "steps": [
+        "Suno",
+        "Samjho",
+        "Suljhao",
+        "Follow-up"
+      ],
+      "active": 0
+    },
+    {
+      "type": "docshot",
+      "from": "l8",
+      "push": [
+        1,
+        1.08
+      ],
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 0
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "arms": "fold"
+            },
+            "customer": {
+              "x": 1080,
+              "snap": true,
+              "look": "left",
+              "arms": "bill",
+              "mouth": "talk"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 560
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 950,
+        "focusY": 580
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l9",
+      "push": [
+        1.02,
+        1.07
+      ],
+      "grade": "warm",
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 0
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1080,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            },
+            "camera": 800
+          },
+          {
+            "at": "l9",
+            "delay": 3.4,
+            "associate": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 2.3,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 1.8,
+        "camera": 815,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "stepcard",
+      "from": "l10",
+      "steps": [
+        "Suno",
+        "Samjho",
+        "Suljhao",
+        "Follow-up"
+      ],
+      "active": 1
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 1
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 1080,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 1.3,
+            "associate": {
+              "x": 1460,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1760
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 3.4,
+            "customer": {
+              "look": "left"
+            }
+          }
+        ],
+        "zoom": 1.25,
+        "focusY": 560
+      },
+      "reel": {
+        "zoom": 0.92,
+        "focusY": 680
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 1
+      },
+      "freeze": {
+        "at": "l12",
+        "delay": 0.5,
+        "callouts": [
+          {
+            "x": 0.501,
+            "y": 0.523,
+            "rx": 0.401,
+            "ry": 0.378,
+            "text": "Tag: ₹199",
+            "tone": "lime",
+            "side": "left"
+          },
+          {
+            "x": 0.762,
+            "y": 0.352,
+            "rx": 0.919,
+            "ry": 0.27,
+            "text": "Bill: ₹249",
+            "side": "right",
+            "rside": "up"
+          }
+        ]
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1460,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1760,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            },
+            "camera": 1610
+          }
+        ],
+        "zoom": 1.4,
+        "focusY": 540
+      },
+      "reel": {
+        "zoom": 0.88,
+        "camera": 1668,
+        "focusY": 680
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l13",
+      "push": [
+        1,
+        1.06
+      ],
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 1
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1460,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1760,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            },
+            "camera": 1610
+          },
+          {
+            "at": "l13",
+            "delay": 5.6,
+            "associate": {
+              "mouth": "neutral"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1.7,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.05,
+        "camera": 1610,
+        "focusY": 640
+      }
+    },
+    {
+      "type": "stepcard",
+      "from": "l14",
+      "steps": [
+        "Suno",
+        "Samjho",
+        "Suljhao",
+        "Follow-up"
+      ],
+      "active": 2
+    },
+    {
+      "type": "docshot",
+      "from": "l15",
+      "push": [
+        1,
+        1.08
+      ],
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 2
+      },
+      "stamp": {
+        "text": "Farq wapas: ₹50 · Supervisor ki manzoori",
+        "at": "l16",
+        "delay": 3.9
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1460,
+              "snap": true,
+              "look": "right",
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1760,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1610
+          },
+          {
+            "at": "l16",
+            "delay": 4.6,
+            "associate": {
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1.7,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.05,
+        "camera": 1610,
+        "focusY": 640
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l17",
+      "kicker": "Agar hal turant na ho sake",
+      "lines": [
+        {
+          "text": "Customer ko bataaiye: kya hoga.",
+          "at": "l17",
+          "delay": 3.4
+        },
+        {
+          "text": "Aur kab tak.",
+          "at": "l17",
+          "delay": 4.2
+        }
+      ]
+    },
+    {
+      "type": "stepcard",
+      "from": "l18",
+      "steps": [
+        "Suno",
+        "Samjho",
+        "Suljhao",
+        "Follow-up"
+      ],
+      "active": 3
+    },
+    {
+      "type": "docshot",
+      "from": "l19",
+      "push": [
+        1,
+        1.07
+      ],
+      "grade": "warm",
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 3
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1460,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1760,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1610
+          },
+          {
+            "at": "l19",
+            "delay": 2.1,
+            "associate": {
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1.7,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.05,
+        "camera": 1610,
+        "focusY": 640
+      }
+    },
+    {
+      "type": "docinsert",
+      "from": "l20",
+      "variant": "swap",
+      "item": "Basmati chawal 1 kg",
+      "tag": "₹199",
+      "next": "₹249",
+      "note": "Aisle 4: basmati chawal 1 kg ka tag badla. Naya daam ₹249.",
+      "marks": [
+        {
+          "at": "l20",
+          "delay": 0.4
+        },
+        {
+          "at": "l20",
+          "delay": 1.5
+        },
+        {
+          "at": "l20",
+          "delay": 2.7
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l22",
+      "push": [
+        1.06,
+        1
+      ],
+      "tracker": {
+        "labels": [
+          "Suno",
+          "Samjho",
+          "Suljhao",
+          "Follow-up"
+        ],
+        "active": 4
+      },
+      "visual": {
+        "set": "grocery",
+        "cast": {
+          "associate": "aman",
+          "customer": "sara"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1460,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1760,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            },
+            "camera": 1250
+          },
+          {
+            "at": "l22",
+            "delay": 0.8,
+            "customer": {
+              "x": 600
+            }
+          },
+          {
+            "at": "l22",
+            "delay": 2.6,
+            "associate": {
+              "look": "right"
+            }
+          }
+        ],
+        "zoom": 0.85,
+        "price": "₹249"
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1400,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "stepcard",
+      "from": "l23",
+      "steps": [
+        "Suno",
+        "Samjho",
+        "Suljhao",
+        "Follow-up"
+      ],
+      "kicker": "Har shikayat mein",
+      "reveal": [
+        {
+          "at": "l23",
+          "delay": 0.05
+        },
+        {
+          "at": "l23",
+          "delay": 0.65
+        },
+        {
+          "at": "l23",
+          "delay": 1.4
+        },
+        {
+          "at": "l23",
+          "delay": 2.2
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

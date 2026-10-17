@@ -291,6 +291,30 @@ export type Scene = SceneBase &
         talk?: { rows: { who: string; color: 'coral' | 'lime'; segments: [number, number][] }[]; at?: string; seconds: number };
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
+        tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
+        // freeze frame: the shot stops and greys, callouts ring the evidence
+        // (x, y as fractions of the frame; rx, ry for the reel)
+        freeze?: { at?: string; delay?: number; callouts: { x: number; y: number; rx?: number; ry?: number; text: string; tone?: 'red' | 'lime'; side?: 'left' | 'right' | 'up' | 'down'; rside?: 'left' | 'right' | 'up' | 'down'; at?: string; delay?: number }[] };
+      }
+    | {
+        // step rail as a title card: reveal = light each step on its cue; active = chapter for that step
+        type: 'stepcard';
+        steps: string[];
+        active?: number;
+        reveal?: { at?: string; delay?: number }[];
+        kicker?: string;
+      }
+    | {
+        // macro insert shot on a counter: bill against shelf tag, or the tag being replaced
+        type: 'docinsert';
+        variant: 'compare' | 'swap';
+        item: string;
+        tag: string; // price on the shelf tag
+        bill?: string; // price on the bill (compare)
+        next?: string; // corrected price (swap)
+        diff?: string; // badge text (compare)
+        note?: string; // team note (swap)
+        marks?: { at?: string; delay?: number }[];
       }
     | {
         type: 'chapter';

@@ -279,8 +279,10 @@
           "slug": "4-kadam-suno-samjho-suljhao-follow-up",
           "pdf": "Pocket card: 4-step complaint handling",
           "review": false,
-          "status": "todo",
-          "titleHi": "4 kadam: suno, samjho, suljhao, follow-up"
+          "status": "done",
+          "titleHi": "4 kadam: suno, samjho, suljhao, follow-up",
+          "lessonSlug": "chaar-kadam",
+          "format": "documentary"
         },
         {
           "n": 3,

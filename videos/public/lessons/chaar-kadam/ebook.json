@@ -1,0 +1,265 @@
+{
+  "title": "4 Steps: Listen, Understand, Resolve, Follow Up",
+  "subtitle": "Har shikayat ke liye ek seedha kram: poori baat suniye, facts se samjhiye, policy ke andar suljhaaiye, aur follow-up se baat poori kijiye.",
+  "learn": [
+    "Chaar kadam ka kram, aur har kadam par kya kahein",
+    "Facts kaise jaanchein, andaaze se kaise bachein",
+    "Follow-up ke do hisse: customer ke saath, aur store ke andar"
+  ],
+  "readTime": "6 minute",
+  "cover": "lime",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Ghatna",
+          "title": "Ek bill, ek tag, aur ₹50 ka farq"
+        },
+        {
+          "t": "p",
+          "text": "Shikayat aksar chhoti rakam ki hoti hai, par customer ke liye sawaal bharose ka hota hai. Is udaaharan mein Sara ji ko lagta hai ki unse zyaada paise liye gaye. Dekhiye, floor associate Aman chaar kadam mein baat kaise sambhaalte hain."
+        },
+        {
+          "t": "timelog",
+          "title": "Ghatna ka log (udaaharan)",
+          "rows": [
+            {
+              "time": "1:15",
+              "step": "Suno",
+              "text": "Sara ji bill lekar aati hain. Aman beech mein nahi tokte, poori baat sunte hain."
+            },
+            {
+              "time": "1:16",
+              "step": "Suno",
+              "text": "“Aapne bataaya, yeh achha kiya. Main abhi dekhta hoon.”"
+            },
+            {
+              "time": "1:17",
+              "step": "Samjho",
+              "text": "Aman bill dekhte hain, aur Sara ji ke saath shelf tak jaate hain. Tag par ₹199, bill mein ₹249."
+            },
+            {
+              "time": "1:18",
+              "step": "Samjho",
+              "text": "Baat dohraate hain: “Tag par ₹199 tha, aur bill mein ₹249 laga. Sahi?”"
+            },
+            {
+              "time": "1:20",
+              "step": "Suljhao",
+              "text": "Store ki policy ke hisaab se, supervisor ki manzoori se ₹50 wapas."
+            },
+            {
+              "time": "1:22",
+              "step": "Follow-up",
+              "text": "“Kya ab sab theek hai?” Shukriya. Phir galat tag badla, aur team ko bataaya."
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "Floor par aksar aane wali shikayatein"
+        },
+        {
+          "t": "cards",
+          "cols": 4,
+          "items": [
+            {
+              "icon": "tag",
+              "t": "Daam ka farq",
+              "d": "Shelf tag par ek daam, bill mein doosra."
+            },
+            {
+              "icon": "star",
+              "t": "Offer na lagna",
+              "d": "Dikhaya gaya offer bill mein nahi laga."
+            },
+            {
+              "icon": "bag",
+              "t": "Product mein dikkat",
+              "d": "Kharab, adhoora ya galat product."
+            },
+            {
+              "icon": "clock",
+              "t": "Intezaar",
+              "d": "Billing ya help desk par der."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "search",
+          "title": "Pehle facts, phir faisla",
+          "text": "Bill, shelf tag ya order ki details khud dekhiye. Bina dekhe “haan” ya “na” kehna, dono galat ho sakte hain. Facts dekhkar diya gaya jawab customer ko bhi saaf dikhta hai."
+        },
+        {
+          "t": "quote",
+          "text": "Chhoti rakam, par sawaal bharose ka."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Chaar kadam",
+          "title": "Har kadam par kya karein"
+        },
+        {
+          "t": "steps4",
+          "items": [
+            {
+              "t": "Suno",
+              "d": "Customer ko poori baat kehne dijiye. Beech mein na tokiye, dhyaan se suniye.",
+              "say": "“Aapne bataaya, achha kiya. Main abhi dekhta hoon.”",
+              "avoid": "“Aisa ho hi nahi sakta.”"
+            },
+            {
+              "t": "Samjho",
+              "d": "Facts jaanchiye: bill, tag, order. Phir baat dohraakar pakka kijiye.",
+              "say": "“Toh tag par ₹199 tha, aur bill mein ₹249 laga. Sahi?”",
+              "avoid": "Bina dekhe andaaza lagaana."
+            },
+            {
+              "t": "Suljhao",
+              "d": "Store ki policy ke andar hal dijiye. Baat aapke adhikaar se bahar ho, toh supervisor ko shaamil kijiye.",
+              "say": "“Main supervisor se baat karke aapko abhi bataata hoon.”",
+              "avoid": "Aisa vaada jo policy mein na ho."
+            },
+            {
+              "t": "Follow-up",
+              "d": "Poochhiye ki ab sab theek hai. Phir wajah theek kijiye aur team ko bataaiye.",
+              "say": "“Kya ab sab theek hai? Bataane ke liye shukriya.”",
+              "avoid": "Hal dekar baat wahin chhod dena."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "clock",
+          "title": "Agar hal turant na ho sake",
+          "text": "Customer ko saaf bataaiye ki kya hoga aur kab tak. Phir us samay tak khud update dijiye, chahe khabar achhi ho ya na ho."
+        },
+        {
+          "t": "terms",
+          "title": "Follow-up ke do hisse",
+          "items": [
+            [
+              "Customer ke saath",
+              "“Kya ab sab theek hai?”, shukriya, aur jo vaada kiya, woh samay par."
+            ],
+            [
+              "Store ke andar",
+              "Wajah theek kijiye (jaise galat shelf tag), aur team ya supervisor ko bataaiye, taaki kisi aur customer ke saath yeh dobaara na ho."
+            ]
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Jaldi jaanchiye: yeh kaunsa kadam hai?",
+          "items": [
+            {
+              "q": "“Main bill aur shelf tag dono dekh leta hoon.”"
+            },
+            {
+              "q": "“Aap poori baat bataaiye, main sun raha hoon.”"
+            },
+            {
+              "q": "“Main kal shaam 5 baje tak aapko call karke bataaunga.”"
+            },
+            {
+              "q": "“Policy ke hisaab se farq wapas hoga; main supervisor ki manzoori le leta hoon.”"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Samjho",
+            "Suno",
+            "Follow-up",
+            "Suljhao"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Jeb mein rakhne wala card"
+        },
+        {
+          "t": "pocketcard",
+          "head": "Shikayat? 4 kadam",
+          "steps": [
+            {
+              "t": "Suno",
+              "say": "Poori baat, bina toke."
+            },
+            {
+              "t": "Samjho",
+              "say": "Facts dekhiye, baat dohraaiye."
+            },
+            {
+              "t": "Suljhao",
+              "say": "Policy ke andar hal; zaroorat ho toh supervisor."
+            },
+            {
+              "t": "Follow-up",
+              "say": "“Sab theek hai?” Phir wajah theek kijiye."
+            }
+          ],
+          "backHead": "Shikayat ke baad",
+          "checks": [
+            "Customer se poochha: sab theek hai?",
+            "Jo vaada kiya, uska samay bataaya",
+            "Wajah theek ki, ya report ki",
+            "Team / supervisor ko bataaya"
+          ],
+          "noteLabel": "Mere supervisor ka naam / extension"
+        },
+        {
+          "t": "scenario",
+          "title": "Abhyaas: chaar kadam lagaaiye",
+          "items": [
+            {
+              "who": "Customer",
+              "text": "“App par is product par 10% off dikh raha tha. Bill mein offer laga hi nahi.”",
+              "asks": [
+                "Suno: aap pehle kya kahenge?",
+                "Samjho: kya-kya jaanchenge?",
+                "Suljhao: policy kya kehti hai, manzoori kaun dega?",
+                "Follow-up: customer aur team ke saath kya karenge?"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Is hafte apne aap ko jaanchiye",
+          "cols": 2,
+          "items": [
+            "Shikayat ke beech mein nahi toka",
+            "Facts dekhkar jawab diya",
+            "Policy se bahar vaada nahi kiya",
+            "Hal ke baad “sab theek hai?” poochha",
+            "Wajah team ya supervisor ko batayi",
+            "Jo vaada kiya, samay par poora kiya"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Har shikayat mein, isi kram mein.",
+          "hl": "isi kram mein",
+          "sub": "Chaar kadam, har baar"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · 4 Steps: Listen, Understand, Resolve, Follow Up"
+}

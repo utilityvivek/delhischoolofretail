@@ -697,3 +697,81 @@ export const ReturnsShelf: React.FC<{ x: number; width?: number }> = ({ x, width
     </g>
   );
 };
+
+// ---------- grocery aisle
+
+// A sign hung from the ceiling on two wires.
+export const HangSign: React.FC<{ x: number; width: number; y: number; text: string }> = ({ x, width, y, text }) => (
+  <g>
+    <line x1={x + 40} y1={-200} x2={x + 40} y2={y} stroke={P.steel} strokeWidth={4} />
+    <line x1={x + width - 40} y1={-200} x2={x + width - 40} y2={y} stroke={P.steel} strokeWidth={4} />
+    <rect x={x} y={y} width={width} height={74} rx={12} fill={P.ink} />
+    <rect x={x + 24} y={y + 24} width={26} height={26} rx={6} fill={P.lime} />
+    <text x={x + 66} y={y + 49} fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={30} letterSpacing={2} fill={P.surface}>{text}</text>
+  </g>
+);
+
+const SACK = ['#EFE6D3', '#E2D2B0', '#F3EEE2', '#D9C7A3'];
+// Aisle shelving with shelf-edge price labels. `feature` makes one label on
+// the eye-level shelf big enough to read (and to circle in a freeze frame).
+export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; feature?: { col: number; price: string } }> = ({ x, width = 640, seed = 0, feature }) => {
+  const top = FLOOR - 560;
+  const rowsY = [top + 150, top + 270, top + 390, top + 510];
+  const sack = (sx: number, y: number, w: number, h: number, c: string, band: string, k: number) => (
+    <g key={k}>
+      <path d={`M${sx} ${y} L${sx + 4} ${y - h + 18} Q${sx + w / 2} ${y - h - 6} ${sx + w - 4} ${y - h + 18} L${sx + w} ${y} Z`} fill={c} stroke="rgba(21,23,28,0.14)" strokeWidth={2} />
+      <rect x={sx + 8} y={y - h * 0.55} width={w - 16} height={h * 0.26} rx={4} fill={band} />
+    </g>
+  );
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={560 - 10} rx={8} fill="#DDE2DF" />
+      <rect x={x} y={top} width={width} height={30} rx={8} fill={P.inkSoft} />
+      {rowsY.map((y, r) => {
+        const items: React.ReactNode[] = [];
+        let cx = x + 14, k = 0;
+        while (cx < x + width - 50) {
+          const c = PACK[(r * 5 + k + seed) % PACK.length];
+          if (r === 1 || r === 3) {
+            const w = r === 3 ? 74 : 58, h = r === 3 ? 96 : 84;
+            items.push(sack(cx, y, w, h, SACK[(k + seed) % SACK.length], ['#C9785B', '#6E8B7A', '#D9A441'][(k + r + seed) % 3], k));
+            cx += w + 8;
+          } else {
+            const t = (r * 7 + k * 3 + seed) % 3;
+            const w = t === 0 ? 46 : t === 1 ? 34 : 40, h = t === 0 ? 72 : t === 1 ? 80 : 54;
+            items.push(t === 1
+              ? <g key={k}><rect x={cx + 9} y={y - h} width={16} height={14} rx={4} fill={P.inkSoft} /><rect x={cx} y={y - h + 12} width={w} height={h - 12} rx={10} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} /></g>
+              : <rect key={k} x={cx} y={y - h} width={w} height={h} rx={t === 2 ? 14 : 4} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} />);
+            cx += w + 8;
+          }
+          k++;
+        }
+        const n = Math.floor((width - 40) / 120);
+        return (
+          <g key={r}>
+            {items}
+            <rect x={x} y={y} width={width} height={26} rx={3} fill="#F4F1E6" stroke={P.borderStrong} strokeWidth={2} />
+            {Array.from({ length: n }, (_, i) => {
+              const lx = x + 30 + i * 120;
+              if (feature && r === 1 && i === feature.col) {
+                return (
+                  <g key={i}>
+                    <rect x={lx - 14} y={y - 4} width={110} height={58} rx={6} fill={P.surface} stroke={P.ink} strokeWidth={3} />
+                    <rect x={lx - 14} y={y - 4} width={110} height={12} rx={5} fill={P.lime} />
+                    <text x={lx + 41} y={y + 42} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={30} fill={P.ink}>{feature.price}</text>
+                  </g>
+                );
+              }
+              return (
+                <g key={i}>
+                  <rect x={lx} y={y + 3} width={58} height={20} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={1.5} />
+                  <rect x={lx + 8} y={y + 9} width={26} height={8} rx={2} fill={P.inkSoft} />
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </g>
+  );
+};

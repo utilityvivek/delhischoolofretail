@@ -305,6 +305,20 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       case 'docshot':
         if (s.lowerThird) add('click', at(s.lowerThird.at, startF, 12) + Math.round((s.lowerThird.delay ?? 0) * fps) + 1, 0.22);
+        if (s.freeze) {
+          const f0 = at(s.freeze.at, startF, 30) + Math.round((s.freeze.delay ?? 0) * fps);
+          add('click', f0, 0.4);
+          s.freeze.callouts.forEach((c, j) => add('tick', (c.at ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : f0 + 10 + j * 18) + 2, 0.26));
+        }
+        break;
+      case 'stepcard':
+        add('whoosh-soft', startF, 0.24);
+        (s.reveal ?? []).forEach((r, j) => add('tick', at(r.at, startF, 10 + j * 20) + Math.round((r.delay ?? 0) * fps) + 2, 0.3));
+        if (s.active !== undefined) add('pop', startF + 14, 0.22);
+        break;
+      case 'docinsert':
+        add('whoosh-soft', startF, 0.2);
+        (s.marks ?? []).forEach((m, j) => add(j === 2 ? 'pop-high' : 'click', at(m.at, startF, 30 + j * 30) + Math.round((m.delay ?? 0) * fps) + 2, 0.3));
         break;
       case 'tabs':
         s.tabs.forEach((t, j) => add('click', at(t.at, startF, 30 + j * 60) + Math.round((t.delay ?? 0) * fps) + 1, 0.42));

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, Freeze, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT, OUTRO_S, SPRING } from '../brand';
 import { useLayout, useScene } from '../context';
 import { Illustration } from '../illustrations/Illustration';
@@ -35,12 +35,14 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
   const R = L.isReel;
   const cue = cueOf(at, fps);
   const bar = barH(width, height);
-  const t = interpolate(frame, [0, duration], [0, 1], clamp);
+  const freezeF = scene.freeze ? cue(scene.freeze, 30) : Infinity;
+  const frozen = frame >= freezeF;
+  const t = interpolate(Math.min(frame, freezeF), [0, duration], [0, 1], clamp);
   const [s0, s1] = scene.push ?? [1, 1.05];
   const [x0, x1] = scene.pan ?? [0, 0];
   const scale = interpolate(t, [0, 1], [s0, s1], { easing: Easing.inOut(Easing.sin) });
   const tx = interpolate(t, [0, 1], [x0, x1], { easing: Easing.inOut(Easing.sin) });
-  const filter = scene.grade === 'mono' ? 'saturate(0.15) contrast(1.08) brightness(0.92)' : scene.grade === 'warm' ? 'saturate(1.05) sepia(0.12) contrast(1.04)' : 'saturate(0.92) contrast(1.05)';
+  const filter = frozen ? 'saturate(0.12) contrast(1.06) brightness(0.86)' : scene.grade === 'mono' ? 'saturate(0.15) contrast(1.08) brightness(0.92)' : scene.grade === 'warm' ? 'saturate(1.05) sepia(0.12) contrast(1.04)' : 'saturate(0.92) contrast(1.05)';
   const pad = R ? 60 : 96;
   // per-format framing: reels can override zoom, camera and focus
   const framed = R && scene.reel
@@ -60,15 +62,20 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
   return (
     <AbsoluteFill style={{ background: NIGHT, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, transform: `translateX(${tx}px) scale(${scale})`, filter }}>
-        <Illustration visual={framed} width={width} height={height} bare />
+        {frozen ? (
+          <Freeze frame={freezeF}><Illustration visual={framed} width={width} height={height} bare /></Freeze>
+        ) : (
+          <Illustration visual={framed} width={width} height={height} bare />
+        )}
       </div>
+      {frozen ? <div style={{ position: 'absolute', inset: 0, background: '#fff', opacity: interpolate(frame - freezeF, [0, 7], [0.55, 0], clamp) }} /> : null}
       {scene.tag ? (
         <div style={{ position: 'absolute', right: pad, top: imgTop + (R ? 236 : 30), fontFamily: FONT, fontSize: R ? 26 : 22, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', background: 'rgba(14,15,18,0.55)', borderRadius: 6, padding: '6px 12px' }}>{scene.tag}</div>
       ) : null}
       {scene.stamp && frame >= stampF ? (() => {
         const chars = Math.floor(interpolate(frame - stampF, [0, 22], [0, scene.stamp.text.length], clamp));
         return (
-          <div style={{ position: 'absolute', left: pad, top: imgTop + (R ? 236 : 30), fontFamily: FONT, fontSize: R ? 30 : 28, fontWeight: 650, letterSpacing: '0.04em', color: C.surface, background: 'rgba(14,15,18,0.72)', borderRadius: 8, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ position: 'absolute', left: pad, top: imgTop + (R ? (scene.tracker ? 306 : 236) : 30), fontFamily: FONT, fontSize: R ? 30 : 28, fontWeight: 650, letterSpacing: '0.04em', color: C.surface, background: 'rgba(14,15,18,0.72)', borderRadius: 8, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ width: 12, height: 12, borderRadius: '50%', background: C.lime }} />
             {scene.stamp.text.slice(0, chars)}
           </div>
@@ -86,7 +93,78 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       {scene.meter ? <Meter meter={scene.meter} top={R ? 1150 : imgBottom - 330} right={R ? pad : width - pad - 460} /> : null}
       {scene.talk ? <TalkBars talk={scene.talk} left={pad} top={R ? 1150 : imgBottom - 300} /> : null}
       {scene.notes ? <Notes notes={scene.notes} right={pad} top={R ? 1060 : imgTop + 60} /> : null}
+      {scene.freeze && frozen ? <Callouts callouts={scene.freeze.callouts} f0={freezeF} /> : null}
+      {scene.tracker ? <Tracker tracker={scene.tracker} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
     </AbsoluteFill>
+  );
+};
+
+// Rings drawn round the evidence in a frozen frame, each with a label.
+const Callouts: React.FC<{ callouts: NonNullable<Extract<Scene, { type: 'docshot' }>['freeze']>['callouts']; f0: number }> = ({ callouts, f0 }) => {
+  const { frame, fps, at } = useScene();
+  const { width, height } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const rad = R ? 74 : 64;
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      {callouts.map((c, i) => {
+        const f = c.at ? cue(c, 0) : f0 + 10 + i * 18;
+        if (frame < f) return null;
+        const draw = interpolate(frame - f, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+        const lab = interpolate(frame - f - 8, [0, 10], [0, 1], clamp);
+        const x = (R ? c.rx ?? c.x : c.x) * width, y = (R ? c.ry ?? c.y : c.y) * height;
+        const col = c.tone === 'lime' ? C.lime : RED;
+        const side = (R ? c.rside ?? c.side : c.side) ?? 'right';
+        const vert = side === 'up' || side === 'down';
+        const dir = side === 'right' || side === 'down' ? 1 : -1;
+        const reach = rad + (R ? 70 : 80);
+        const lx = vert ? x : x + dir * reach, ly = vert ? y + dir * reach : y;
+        const circ = 2 * Math.PI * rad;
+        return (
+          <React.Fragment key={i}>
+            <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
+              <circle cx={x} cy={y} r={rad} fill="none" stroke={col} strokeWidth={7} strokeDasharray={circ} strokeDashoffset={circ * (1 - draw)} strokeLinecap="round" transform={`rotate(-90 ${x} ${y})`} />
+              {vert
+                ? <line x1={x} y1={y + dir * rad} x2={x} y2={y + dir * rad + (ly - y - dir * rad) * lab} stroke={col} strokeWidth={5} strokeLinecap="round" />
+                : <line x1={x + dir * rad} y1={y} x2={x + dir * rad + (lx - x - dir * rad) * lab} y2={y} stroke={col} strokeWidth={5} strokeLinecap="round" />}
+            </svg>
+            <div style={{ position: 'absolute', ...(vert
+              ? { top: ly, left: Math.min(width - 300, Math.max(20, lx - 130)), transform: `translateY(${dir > 0 ? 0 : -100}%)` }
+              : { top: y, ...(dir > 0 ? { left: lx } : { right: width - lx }), transform: 'translateY(-50%)' }), opacity: lab, display: 'flex', alignItems: 'stretch', fontFamily: FONT, whiteSpace: 'nowrap' }}>
+              <div style={{ width: 8, background: col }} />
+              <div style={{ background: 'rgba(14,15,18,0.86)', color: C.surface, fontSize: R ? 38 : 34, fontWeight: 760, letterSpacing: '-0.01em', padding: R ? '12px 22px' : '10px 20px' }}>{c.text}</div>
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// A small step rail in the corner of the shot: done steps ticked, the current one lit.
+const Tracker: React.FC<{ tracker: { labels: string[]; active: number }; top: number; right: number }> = ({ tracker, top, right }) => {
+  const { frame } = useScene();
+  const R = useLayout().isReel;
+  const o = interpolate(frame, [4, 14], [0, 1], clamp);
+  const d = R ? 34 : 28;
+  return (
+    <div style={{ position: 'absolute', top, ...(R ? { left: '50%', transform: 'translateX(-50%)' } : { right }), opacity: o, display: 'flex', alignItems: 'center', gap: R ? 12 : 10, background: 'rgba(14,15,18,0.72)', borderRadius: 999, padding: R ? '10px 20px' : '8px 18px', fontFamily: FONT, whiteSpace: 'nowrap' }}>
+      {tracker.labels.map((l, i) => {
+        const done = i < tracker.active, cur = i === tracker.active;
+        return (
+          <React.Fragment key={i}>
+            {i ? <div style={{ width: R ? 22 : 20, height: 3, borderRadius: 2, background: done || cur ? C.lime : 'rgba(255,255,255,0.25)' }} /> : null}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ width: d, height: d, borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: R ? 19 : 16, fontWeight: 800, background: done || cur ? C.lime : 'transparent', color: C.ink, border: `2px solid ${done || cur ? C.lime : 'rgba(255,255,255,0.4)'}`, boxShadow: cur ? `0 0 0 ${R ? 5 : 4}px rgba(197,248,42,0.28)` : 'none' }}>
+                {done ? '✓' : <span style={{ color: cur ? C.ink : 'rgba(255,255,255,0.6)' }}>{i + 1}</span>}
+              </div>
+              <span style={{ fontSize: R ? 26 : 22, fontWeight: cur ? 780 : 620, color: cur ? C.surface : done ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.45)' }}>{l}</span>
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </div>
   );
 };
 
@@ -217,6 +295,225 @@ export const DocCard: React.FC<{ scene: Extract<Scene, { type: 'doccard' }> }> =
         {scene.source && frame >= fs[0] + 20 ? (
           <div style={{ marginTop: 8, fontSize: R ? 26 : 24, fontWeight: 560, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.02em', opacity: interpolate(frame - fs[0] - 20, [0, 12], [0, 1], clamp) }}>{scene.source}</div>
         ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// The method as a rail of numbered steps. Reveal mode lights each step on its
+// cue; chapter mode (active) names one step big and fills the rail up to it.
+export const StepCard: React.FC<{ scene: Extract<Scene, { type: 'stepcard' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const n = scene.steps.length;
+  const chapter = scene.active !== undefined;
+  const a = scene.active ?? -1;
+  const litF = scene.steps.map((_, i) => (chapter ? (i < a ? -100 : i === a ? 18 : Infinity) : cue(scene.reveal?.[i], 10 + i * 20)));
+  const p = spring({ frame: frame - 4, fps, config: { damping: 30, stiffness: 60, mass: 1 } });
+  const lit = (i: number) => frame >= litF[i];
+  const node = (i: number, size: number, font: number) => {
+    const k = spring({ frame: Number.isFinite(litF[i]) ? frame - litF[i] : -1, fps, config: SPRING.pop });
+    const on = lit(i);
+    const done = chapter && i < a;
+    return (
+      <div style={{ width: size, height: size, borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center', fontSize: font, fontWeight: 800, fontVariantNumeric: 'tabular-nums',
+        background: on ? C.lime : 'transparent', color: on ? C.ink : 'rgba(255,255,255,0.45)', border: `3px solid ${on ? C.lime : 'rgba(255,255,255,0.3)'}`,
+        transform: `scale(${on && !done ? interpolate(k, [0, 1], [0.7, 1]) : 1})`, boxShadow: on && i === a ? '0 0 0 10px rgba(197,248,42,0.22)' : 'none' }}>
+        {done ? '✓' : i + 1}
+      </div>
+    );
+  };
+  // segment i joins node i to node i+1; it fills as node i+1 lights
+  const seg = (i: number) => (chapter ? (i < a - 1 ? 1 : i === a - 1 ? interpolate(frame, [4, 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0) : interpolate(frame, [litF[i + 1] - 12, litF[i + 1]], [0, 1], clamp));
+
+  if (!chapter && R) {
+    // reel reveal: a vertical list
+    return (
+      <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 0, marginTop: -160, width: 760 }}>
+          {scene.kicker ? <div style={{ fontSize: 30, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: p, marginBottom: 40 }}>{scene.kicker}</div> : null}
+          {scene.steps.map((st, i) => (
+            <div key={i}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 34 }}>
+                {node(i, 112, 50)}
+                <span style={{ fontSize: 80, fontWeight: 780, letterSpacing: '-0.035em', color: lit(i) ? C.surface : 'rgba(255,255,255,0.25)' }}>{st}</span>
+              </div>
+              {i < n - 1 ? <div style={{ marginLeft: 54, width: 4, height: 54, background: 'rgba(255,255,255,0.18)', position: 'relative' }}><div style={{ position: 'absolute', left: 0, top: 0, width: 4, height: `${seg(i) * 100}%`, background: C.lime }} /></div> : null}
+            </div>
+          ))}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  const railW = chapter ? (R ? 880 : 1100) : 1500;
+  const size = chapter ? (R ? 58 : 64) : 120;
+  const font = chapter ? (R ? 26 : 28) : 52;
+  const labF = chapter ? (R ? 30 : 30) : 52;
+  const gapW = (railW - size * n) / (n - 1);
+  return (
+    <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: chapter ? (R ? 26 : 22) : 50, marginTop: R ? -160 : 0 }}>
+        {chapter ? (
+          <>
+            <div style={{ fontSize: R ? 32 : 28, fontWeight: 760, letterSpacing: '0.3em', textTransform: 'uppercase', color: C.lime, opacity: p }}>{scene.kicker ?? `Kadam ${a + 1} / ${n}`}</div>
+            <div style={{ fontSize: R ? 130 : 150, fontWeight: 790, letterSpacing: interpolate(p, [0, 1], [0.04, -0.04]) + 'em', color: C.surface, opacity: p, transform: `translateY(${(1 - p) * 18}px)`, marginBottom: R ? 40 : 46 }}>{scene.steps[a]}</div>
+          </>
+        ) : scene.kicker ? (
+          <div style={{ fontSize: 30, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: p }}>{scene.kicker}</div>
+        ) : null}
+        <div style={{ position: 'relative', width: railW, height: size + (labF + 26) }}>
+          {scene.steps.slice(0, -1).map((_, i) => (
+            <div key={i} style={{ position: 'absolute', left: size * (i + 1) + gapW * i + 10, top: size / 2 - 2, width: gapW - 20, height: 4, borderRadius: 2, background: 'rgba(255,255,255,0.18)' }}>
+              <div style={{ width: `${seg(i) * 100}%`, height: 4, borderRadius: 2, background: C.lime }} />
+            </div>
+          ))}
+          {scene.steps.map((st, i) => (
+            <div key={i} style={{ position: 'absolute', left: (size + gapW) * i, top: 0, width: size, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              {node(i, size, font)}
+              <div style={{ marginTop: chapter ? 16 : 24, fontSize: labF, fontWeight: i === a || (!chapter && lit(i)) ? 780 : 620, whiteSpace: 'nowrap', letterSpacing: '-0.02em', color: i === a || (!chapter && lit(i)) ? C.surface : lit(i) ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.3)' }}>{st}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// A close-up "insert" on the counter: the bill beside the shelf tag with the
+// prices ringed, or the old tag peeled off and the corrected one put up.
+export const DocInsert: React.FC<{ scene: Extract<Scene, { type: 'docinsert' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width, height } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const m = (i: number) => cue(scene.marks?.[i], 30 + i * 30);
+  const push = interpolate(frame, [0, duration], [1, 1.06], clamp);
+  const ringP = (i: number) => interpolate(frame - m(i), [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+
+  const ring = (w: number, h: number, p: number, color = RED) => {
+    const c = Math.PI * (w + h) / 2 * 1.08;
+    return (
+      <svg width={w + 40} height={h + 40} style={{ position: 'absolute', left: -20, top: -20, overflow: 'visible', pointerEvents: 'none' }}>
+        <ellipse cx={w / 2 + 20} cy={h / 2 + 20} rx={w / 2 + 14} ry={h / 2 + 2} fill="none" stroke={color} strokeWidth={6} strokeDasharray={c} strokeDashoffset={c * (1 - p)} strokeLinecap="round" transform={`rotate(-8 ${w / 2 + 20} ${h / 2 + 20})`} />
+      </svg>
+    );
+  };
+
+  const label = (price: string, k: number, extra?: React.CSSProperties) => (
+    <div style={{ position: 'relative', fontFamily: FONT, width: R ? 330 : 320, background: '#FFFFFF', border: `3px solid ${C.ink}`, borderRadius: 10, overflow: 'hidden', boxShadow: '0 22px 40px -24px rgba(0,0,0,0.6)', ...extra }}>
+      <div style={{ height: 22, background: C.lime }} />
+      <div style={{ padding: '12px 20px 14px' }}>
+        <div style={{ fontSize: 24, fontWeight: 700, color: C.inkSoft }}>{scene.item}</div>
+        <div style={{ position: 'relative', display: 'inline-block', fontSize: 92, fontWeight: 820, letterSpacing: '-0.04em', lineHeight: 1.05, color: C.ink }}>
+          {price}
+          {k >= 0 ? ring(R ? 190 : 185, 96, ringP(k)) : null}
+        </div>
+        <div style={{ display: 'flex', gap: 3, marginTop: 6, height: 26 }}>
+          {Array.from({ length: 26 }, (_, i) => <div key={i} style={{ width: i % 3 ? 3 : 6, background: C.ink, opacity: 0.85 }} />)}
+        </div>
+      </div>
+    </div>
+  );
+
+  const shelfEdge = (children: React.ReactNode) => (
+    <div style={{ position: 'relative', width: R ? 780 : 760 }}>
+      {/* bottoms of the rice sacks on the shelf above the edge */}
+      <div style={{ display: 'flex', gap: 14, paddingLeft: 20, height: 120, alignItems: 'flex-end', overflow: 'hidden' }}>
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} style={{ width: 110, height: 150, borderRadius: '30px 30px 6px 6px', background: ['#EFE6D3', '#E2D2B0', '#F3EEE2'][i % 3], border: '2px solid rgba(21,23,28,0.12)', position: 'relative', flexShrink: 0 }}>
+            <div style={{ position: 'absolute', left: 12, right: 12, top: 40, height: 34, borderRadius: 4, background: ['#C9785B', '#6E8B7A', '#D9A441'][i % 3] }} />
+          </div>
+        ))}
+      </div>
+      <div style={{ height: 64, background: '#F4F1E6', border: `2px solid ${C.borderStrong}`, borderRadius: 6 }} />
+      <div style={{ position: 'absolute', left: R ? 230 : 220, top: 108 }}>{children}</div>
+    </div>
+  );
+
+  let body: React.ReactNode;
+  if (scene.variant === 'compare') {
+    const items: [number, string][] = [[150, '64.00'], [0, scene.bill ?? ''], [120, '120.00'], [90, '45.00']];
+    const receipt = (
+      <div style={{ position: 'relative', width: R ? 470 : 440, background: '#FFFEFA', padding: '30px 34px 50px', transform: 'rotate(-4deg)', boxShadow: '0 30px 50px -30px rgba(0,0,0,0.65)', clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 14px), 95% 100%, 90% calc(100% - 14px), 85% 100%, 80% calc(100% - 14px), 75% 100%, 70% calc(100% - 14px), 65% 100%, 60% calc(100% - 14px), 55% 100%, 50% calc(100% - 14px), 45% 100%, 40% calc(100% - 14px), 35% 100%, 30% calc(100% - 14px), 25% 100%, 20% calc(100% - 14px), 15% 100%, 10% calc(100% - 14px), 5% 100%, 0 calc(100% - 14px))', fontFamily: 'ui-monospace, Menlo, monospace' }}>
+        <div style={{ textAlign: 'center', fontFamily: FONT, fontSize: 24, fontWeight: 800, letterSpacing: '0.18em' }}>TAX INVOICE</div>
+        <div style={{ height: 10, width: 200, margin: '10px auto 0', background: C.sunken, borderRadius: 3 }} />
+        <div style={{ borderTop: '3px dashed #B9BBC2', margin: '20px 0 14px' }} />
+        {items.map(([w, amt], i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 54, fontSize: 28, fontWeight: i === 1 ? 800 : 600, color: i === 1 ? C.ink : C.inkSoft }}>
+            {i === 1 ? <span style={{ fontFamily: FONT, fontSize: 26, fontWeight: 760 }}>{scene.item}</span> : <span style={{ width: w, height: 12, background: '#D6D6CF', borderRadius: 3 }} />}
+            <span style={{ position: 'relative' }}>
+              {amt}
+              {i === 1 ? ring(104, 34, ringP(0)) : null}
+            </span>
+          </div>
+        ))}
+        <div style={{ borderTop: '3px dashed #B9BBC2', margin: '14px 0 12px' }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 30, fontWeight: 800 }}>
+          <span style={{ fontFamily: FONT }}>TOTAL</span><span>478.00</span>
+        </div>
+      </div>
+    );
+    const bp = spring({ frame: frame - m(2), fps, config: SPRING.pop });
+    const badge = frame >= m(2) ? (
+      <div style={{ position: 'absolute', ...(R ? { left: '50%', top: 900 } : { left: '50%', top: 660 }), transform: `translateX(-50%) scale(${interpolate(bp, [0, 1], [0.6, 1])})`, opacity: Math.min(1, bp * 2), background: C.ink, color: C.surface, borderRadius: 999, padding: '14px 30px', fontFamily: FONT, fontSize: R ? 44 : 42, fontWeight: 780, whiteSpace: 'nowrap', border: `3px solid ${RED}` }}>
+        {scene.diff}
+      </div>
+    ) : null;
+    body = R ? (
+      <>
+        <div style={{ position: 'absolute', left: 100, top: 300, transform: 'scale(1.18)', transformOrigin: '0 0' }}>{receipt}</div>
+        <div style={{ position: 'absolute', right: 80, top: 1000, transform: 'rotate(2deg) scale(1.15)', transformOrigin: '100% 0' }}>{label(scene.tag, 1)}</div>
+        {badge}
+      </>
+    ) : (
+      <>
+        <div style={{ position: 'absolute', left: 300, top: 175, transform: 'scale(1.12)', transformOrigin: '0 0' }}>{receipt}</div>
+        <div style={{ position: 'absolute', left: 1120, top: 300, transform: 'rotate(2deg) scale(1.2)', transformOrigin: '0 0' }}>{label(scene.tag, 1)}</div>
+        {badge}
+      </>
+    );
+  } else {
+    const off = interpolate(frame - m(0), [0, 22], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+    const inP = spring({ frame: frame - m(1), fps, config: SPRING.soft });
+    const np = spring({ frame: frame - m(2), fps, config: SPRING.soft });
+    const tags = (
+      <div style={{ position: 'relative' }}>
+        {off < 1 ? <div style={{ position: 'absolute', left: 0, top: 0, transform: `translate(${off * -60}px, ${off * 420}px) rotate(${off * -24}deg)`, opacity: 1 - off * 0.9 }}>{label(scene.tag, -1)}</div> : null}
+        {frame >= m(1) ? (
+          <div style={{ position: 'absolute', left: 0, top: 0, transform: `translateY(${(1 - inP) * -260}px)`, opacity: Math.min(1, inP * 2) }}>
+            {label(scene.next ?? '', -1)}
+            <div style={{ position: 'absolute', right: -24, top: -22, background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '4px 16px', fontFamily: FONT, fontSize: 24, fontWeight: 800, transform: `scale(${interpolate(inP, [0.6, 1], [0, 1], clamp)})` }}>Naya tag</div>
+          </div>
+        ) : null}
+      </div>
+    );
+    const note = scene.note && frame >= m(2) ? (
+      <div style={{ position: 'absolute', ...(R ? { left: 90, right: 90, top: 1000 } : { right: 120, top: 300, width: 520 }), transform: `translateY(${(1 - np) * 40}px)`, opacity: Math.min(1, np * 1.6), background: '#FFFFFF', borderRadius: 22, padding: '22px 28px', boxShadow: '0 30px 60px -34px rgba(0,0,0,0.7)', fontFamily: FONT }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: R ? 26 : 22, fontWeight: 780, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.muted }}>
+          <span style={{ width: 14, height: 14, borderRadius: '50%', background: C.lime, border: `2px solid ${C.ink}` }} />Team update
+        </div>
+        <div style={{ marginTop: 10, fontSize: R ? 38 : 34, fontWeight: 700, lineHeight: 1.3, color: C.ink }}>{scene.note}</div>
+      </div>
+    ) : null;
+    body = R ? (
+      <>
+        <div style={{ position: 'absolute', left: 70, top: 330, transform: 'scale(1.15)', transformOrigin: '0 0' }}>{shelfEdge(tags)}</div>
+        {note}
+      </>
+    ) : (
+      <>
+        <div style={{ position: 'absolute', left: 130, top: 180, transform: 'scale(1.3)', transformOrigin: '0 0' }}>{shelfEdge(tags)}</div>
+        {note}
+      </>
+    );
+  }
+
+  return (
+    <AbsoluteFill style={{ background: '#CFC7BA', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 3px, rgba(0,0,0,0.03) 3px 7px), radial-gradient(ellipse at 40% 40%, #DAD3C7 0%, #C2B9AA 100%)' }}>
+        {body}
       </div>
     </AbsoluteFill>
   );

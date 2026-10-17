@@ -94,12 +94,17 @@ and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
 
-**Documentary mode (owner trial, course 3 topic 1).** `"mode": "doc"` in lesson.json switches the
+**Documentary mode (owner liked it; use it for course 3, "Difficult Customers, Simple Solutions").** `"mode": "doc"` in lesson.json switches the
 lesson to a documentary look: `docshot` scenes (full-bleed illustration with film framing:
 `visual.zoom`/`focusY`/first-beat `camera`, a slow `push`, optional `grade`, `tag`, `stamp`,
 `lowerThird`, and overlays `meter`, `talk`, `notes`; `reel` overrides the framing for 9:16),
 `chapter` title cards and `doccard` text cards, under letterbox, grain, vignette, a small logo and
-plain subtitles. Keep it to the logo intro/outro and the © line. If the narrator runs sentences
+plain subtitles. Keep it to the logo intro/outro and the © line. Also: `stepcard` (a method as a
+numbered rail: `reveal` cues light each step, `active` makes it a chapter card for that step),
+`docinsert` (macro close-up on a counter: `compare` bill vs shelf tag with ringed prices and a
+difference badge, or `swap` old tag off / corrected tag on / team note), and on `docshot` a
+`tracker` (small step rail) and `freeze` (the shot stops and greys; `callouts` ring points given as
+frame fractions, `rx`/`ry`/`rside` for the reel). Vary the devices from one doc lesson to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 
 Every scene should carry a visual. Use the illustration engine
@@ -107,12 +112,13 @@ Every scene should carry a visual. Use the illustration engine
 `points` scenes. Sets: `store` (glass entrance, folding table, garment rack
 with price tag) and `mall` (storefronts, `measure` marker). Actors:
 `associate` (ink uniform, lime lanyard, name badge) and `customer`, with `x`,
-`look`, `mouth`, `arms`, plus `folding`, `bubble` and `camera` beats keyed to
+`look`, `mouth`, `arms` (down, fold, wave, open, bag, bill), plus `folding`, `bubble` and `camera` beats keyed to
 script line ids. **Vary people and places (owner rule): never reuse the same characters or the
 same setting in consecutive lessons.** Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
-`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `mall`), and optionally `wall` for a tint. Use the
+`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `grocery` (billing exit + Aisle 4 with
+shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
 not stock clip-art. Use `"snap": true` on an actor's first beat to place them
@@ -184,7 +190,9 @@ three for a new course and let the owner pick:
    `stats` (big numbers, `vs`, `caption`), `versus` (two products, `same`, `diffs`, `verdict`),
    `gauge` (dial + signal `groups`), `spectrum` (`ends`, items with `pos`) `trio` (three techniques with examples),
    `annotated` (one sentence in labelled parts), `consent` (sign-up mock + notes), `verdicts` (Sahi/Galat list),
-   `cycle` (ring diagram with notes), `bricks` (habit wall + what breaks it) and `custcard` (printable customer card), `casefile` (case-file dossier).
+   `cycle` (ring diagram with notes), `bricks` (habit wall + what breaks it) and `custcard` (printable customer card), `casefile` (case-file dossier), `timelog` (timestamped
+   incident log with step chips), `steps4` (2×2 step cards: do, say, avoid) and `pocketcard` (cut-and-fold
+   pocket card, front steps + back checklist).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

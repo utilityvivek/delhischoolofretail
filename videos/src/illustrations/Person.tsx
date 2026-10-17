@@ -6,7 +6,7 @@ import { P } from './palette';
 
 export type Look = 'forward' | 'down' | 'left' | 'right';
 export type Mouth = 'neutral' | 'smile' | 'talk';
-export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag';
+export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill';
 
 export type PersonPose = {
   look?: Look;
@@ -64,6 +64,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
   if (arms === 'open') { lArm = { angle: 30, elbow: 40 }; rArm = { angle: -40, elbow: -30 }; }
   if (arms === 'wave') { rArm = { angle: -150, elbow: -20 + Math.sin(talkPhase * 0.7) * 14 }; }
   if (arms === 'bag') { lArm = { angle: 4, elbow: 0 }; }
+  if (arms === 'bill') { rArm = { angle: 30, elbow: 130 }; }
 
   const headTilt = look === 'down' ? 10 : look === 'left' ? -5 : look === 'right' ? 5 : 0;
   const eyeDX = look === 'left' ? -9 : look === 'right' ? 9 : 0;
@@ -126,6 +127,14 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       )}
       {/* front arm (right) */}
       <Limb x={56} y={shoulderY + 14} angle={rArm.angle} len={165} w={30} color={style.top} elbow={rArm.elbow} hand={style.skin} />
+      {/* a bill held up in the front hand */}
+      {arms === 'bill' ? (
+        <g transform={`translate(122 ${shoulderY - 6}) rotate(8)`}>
+          <rect x={-8} y={-88} width={58} height={92} rx={4} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+          {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={0} y={-76 + i * 14} width={i === 3 ? 40 : 30 - (i % 2) * 8} height={5} rx={2} fill={i === 3 ? '#D9534F' : P.mutedSoft} />)}
+          <circle cx={4} cy={0} r={16} fill={style.skin} />
+        </g>
+      ) : null}
       {/* neck + head */}
       <rect x={-13} y={shoulderY - 34} width={26} height={30} rx={8} fill={style.skin} />
       <g transform={`translate(0 ${headY}) rotate(${headTilt})`}>
