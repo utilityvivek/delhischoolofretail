@@ -867,9 +867,9 @@ export const Sofa: React.FC<{ x: number; width?: number }> = ({ x, width = 340 }
 
 const LOGO = staticFile('brand/logo.png');
 
-// Framed wall poster: logo, name and the tagline strip.
+// Framed wall poster: the logo and the name only (owner rule: no slogan).
 export const BrandPoster: React.FC<{ x: number; y?: number; w?: number }> = ({ x, y = FLOOR - 600, w = 180 }) => {
-  const h = w * 1.38;
+  const h = w * 1.2;
   return (
     <g>
       <rect x={x - 7} y={y - 7} width={w + 14} height={h + 14} rx={10} fill="#BDB5A6" />
@@ -877,8 +877,6 @@ export const BrandPoster: React.FC<{ x: number; y?: number; w?: number }> = ({ x
       <image href={LOGO} x={x + w * 0.2} y={y + w * 0.12} width={w * 0.6} height={w * 0.6} />
       <text x={x + w / 2} y={y + w * 0.9} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={780} fontSize={w * 0.115} fill={P.surface}>Delhi School</text>
       <text x={x + w / 2} y={y + w * 1.03} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={780} fontSize={w * 0.115} fill={P.surface}>of Retail</text>
-      <rect x={x + w * 0.1} y={y + h - w * 0.2} width={w * 0.8} height={w * 0.1} rx={w * 0.05} fill={P.lime} />
-      <text x={x + w / 2} y={y + h - w * 0.13} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={w * 0.045} fill={P.ink}>Building India's retail professionals</text>
     </g>
   );
 };
@@ -906,5 +904,82 @@ export const CounterDecal: React.FC<{ x: number; y: number; s?: number }> = ({ x
   <g>
     <image href={LOGO} x={x - s / 2} y={y - s / 2} width={s} height={s} />
     <text x={x + s / 2 + 12} y={y + s * 0.14} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={s * 0.36} fill={P.ink}>Delhi School of Retail</text>
+  </g>
+);
+
+// ---------- large appliances (washing machines, fridges, delivery desk)
+
+export const WashingMachine: React.FC<{ x: number; color?: string; tag?: boolean }> = ({ x, color = '#F1F1EE', tag = true }) => (
+  <g>
+    <ellipse cx={x + 75} cy={FLOOR - 2} rx={80} ry={8} fill="rgba(21,23,28,0.08)" />
+    <rect x={x} y={FLOOR - 196} width={150} height={192} rx={10} fill={color} stroke={P.borderStrong} strokeWidth={3} />
+    <rect x={x} y={FLOOR - 196} width={150} height={36} rx={10} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+    <circle cx={x + 26} cy={FLOOR - 178} r={10} fill={P.steel} />
+    <rect x={x + 50} y={FLOOR - 186} width={50} height={16} rx={4} fill={P.ink} />
+    <rect x={x + 56} y={FLOOR - 182} width={20} height={8} rx={2} fill={P.lime} />
+    <circle cx={x + 75} cy={FLOOR - 88} r={54} fill="#D9DCE0" stroke={P.steel} strokeWidth={6} />
+    <circle cx={x + 75} cy={FLOOR - 88} r={38} fill="#AFC3D3" />
+    <path d={`M${x + 52} ${FLOOR - 104} q 14 -16 32 -12`} stroke="rgba(255,255,255,0.7)" strokeWidth={6} fill="none" strokeLinecap="round" />
+    {tag ? (
+      <g>
+        <rect x={x + 92} y={FLOOR - 226} width={52} height={30} rx={4} fill={P.surface} stroke={P.ink} strokeWidth={2} />
+        <rect x={x + 92} y={FLOOR - 226} width={52} height={8} rx={3} fill={P.lime} />
+        <rect x={x + 100} y={FLOOR - 212} width={34} height={6} rx={2} fill={P.ink} />
+      </g>
+    ) : null}
+  </g>
+);
+
+export const Fridge: React.FC<{ x: number; color?: string }> = ({ x, color = '#DADDE1' }) => (
+  <g>
+    <ellipse cx={x + 80} cy={FLOOR - 2} rx={86} ry={8} fill="rgba(21,23,28,0.08)" />
+    <rect x={x} y={FLOOR - 400} width={160} height={396} rx={14} fill={color} stroke={P.borderStrong} strokeWidth={3} />
+    <line x1={x + 80} y1={FLOOR - 400} x2={x + 80} y2={FLOOR - 4} stroke={P.borderStrong} strokeWidth={3} />
+    <rect x={x + 64} y={FLOOR - 300} width={8} height={110} rx={4} fill={P.steel} />
+    <rect x={x + 88} y={FLOOR - 300} width={8} height={110} rx={4} fill={P.steel} />
+    <rect x={x + 100} y={FLOOR - 370} width={44} height={30} rx={5} fill={P.ink} />
+    <rect x={x + 106} y={FLOOR - 362} width={18} height={8} rx={2} fill="#7FD0E8" />
+  </g>
+);
+
+// Delivery and installation desk: counter, monitor, a phone, a delivery
+// schedule board on the wall and a hanging sign.
+export const DeliveryDesk: React.FC<{ x: number; width?: number }> = ({ x, width = 420 }) => {
+  const top = FLOOR - 236;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={230} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x - 10} y={top - 14} width={width + 20} height={22} rx={8} fill="#DADDE1" stroke={P.borderStrong} strokeWidth={2} />
+      <rect x={x + 30} y={top + 40} width={width - 60} height={50} rx={10} fill="#E9ECEF" />
+      <rect x={x + 46} y={top + 58} width={140} height={14} rx={5} fill={P.inkSoft} />
+      {/* monitor (at the left end, clear of whoever stands behind the desk) */}
+      <g transform={`translate(${x + 40} ${top - 14})`}>
+        <rect x={-6} y={-60} width={12} height={60} fill={P.steel} />
+        <rect x={-90} y={-180} width={180} height={124} rx={10} fill={P.ink} />
+        <rect x={-80} y={-170} width={160} height={104} rx={5} fill="#2F3A4A" />
+        <rect x={-68} y={-156} width={70} height={10} rx={3} fill={P.lime} />
+        {[0, 1, 2].map((i) => <rect key={i} x={-68} y={-136 + i * 20} width={120 - i * 26} height={8} rx={3} fill="rgba(255,255,255,0.35)" />)}
+      </g>
+      {/* phone */}
+      <rect x={x + width - 96} y={top - 30} width={56} height={18} rx={6} fill={P.inkSoft} />
+      <path d={`M${x + width - 92} ${top - 34} q 24 -18 48 0`} stroke={P.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
+
+// Wall board with the day's delivery slots.
+export const DeliveryBoard: React.FC<{ x: number; y?: number }> = ({ x, y = FLOOR - 560 }) => (
+  <g>
+    <rect x={x} y={y} width={230} height={150} rx={10} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+    <rect x={x} y={y} width={230} height={32} rx={8} fill={P.ink} />
+    <rect x={x + 14} y={y + 11} width={12} height={12} rx={3} fill={P.lime} />
+    <rect x={x + 34} y={y + 12} width={110} height={9} rx={3} fill="rgba(255,255,255,0.6)" />
+    {[0, 1, 2, 3].map((i) => (
+      <g key={i}>
+        <rect x={x + 16} y={y + 48 + i * 24} width={42} height={10} rx={3} fill={P.inkSoft} />
+        <rect x={x + 70} y={y + 48 + i * 24} width={100 - (i % 2) * 30} height={10} rx={3} fill={P.mutedSoft} />
+        <circle cx={x + 206} cy={y + 53 + i * 24} r={6} fill={i === 1 ? '#D9534F' : '#7FB069'} />
+      </g>
+    ))}
   </g>
 );

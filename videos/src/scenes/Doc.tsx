@@ -37,13 +37,18 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
   const cue = cueOf(at, fps);
   const bar = barH(width, height);
   const freezeF = scene.freeze ? cue(scene.freeze, 30) : Infinity;
-  const frozen = frame >= freezeF;
-  const t = interpolate(Math.min(frame, freezeF), [0, duration], [0, 1], clamp);
+  const rewindF = scene.rewind ? cue(scene.rewind, 0) : Infinity;
+  const rewinding = frame >= rewindF;
+  // rewind: from its cue the picture runs backwards at 3x
+  const shownF = rewinding ? Math.max(0, rewindF - (frame - rewindF) * 3) : frame;
+  const frozen = frame >= freezeF || rewinding;
+  const holdF = rewinding ? shownF : freezeF;
+  const t = interpolate(Math.min(shownF, freezeF), [0, duration], [0, 1], clamp);
   const [s0, s1] = scene.push ?? [1, 1.05];
   const [x0, x1] = scene.pan ?? [0, 0];
   const scale = interpolate(t, [0, 1], [s0, s1], { easing: Easing.inOut(Easing.sin) });
   const tx = interpolate(t, [0, 1], [x0, x1], { easing: Easing.inOut(Easing.sin) });
-  const filter = frozen ? 'saturate(0.12) contrast(1.06) brightness(0.86)' : scene.grade === 'mono' ? 'saturate(0.15) contrast(1.08) brightness(0.92)' : scene.grade === 'warm' ? 'saturate(1.05) sepia(0.12) contrast(1.04)' : 'saturate(0.92) contrast(1.05)';
+  const filter = rewinding ? 'saturate(0.6) contrast(1.15) brightness(0.95)' : frozen ? 'saturate(0.12) contrast(1.06) brightness(0.86)' : scene.grade === 'mono' ? 'saturate(0.15) contrast(1.08) brightness(0.92)' : scene.grade === 'warm' ? 'saturate(1.05) sepia(0.12) contrast(1.04)' : 'saturate(0.92) contrast(1.05)';
   const pad = R ? 60 : 96;
   // per-format framing: reels can override zoom, camera and focus
   const framed = R && scene.reel
@@ -62,14 +67,23 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
 
   return (
     <AbsoluteFill style={{ background: NIGHT, overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', inset: 0, transform: `translateX(${tx}px) scale(${scale})`, filter }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `translateX(${tx + (rewinding ? Math.sin(frame * 2.3) * 7 : 0)}px) scale(${scale})`, filter }}>
         {frozen ? (
-          <Freeze frame={freezeF}><Illustration visual={framed} width={width} height={height} bare /></Freeze>
+          <Freeze frame={holdF}><Illustration visual={framed} width={width} height={height} bare /></Freeze>
         ) : (
           <Illustration visual={framed} width={width} height={height} bare />
         )}
       </div>
-      {frozen ? <div style={{ position: 'absolute', inset: 0, background: '#fff', opacity: interpolate(frame - freezeF, [0, 7], [0.55, 0], clamp) }} /> : null}
+      {frozen && !rewinding ? <div style={{ position: 'absolute', inset: 0, background: '#fff', opacity: interpolate(frame - freezeF, [0, 7], [0.55, 0], clamp) }} /> : null}
+      {rewinding ? (
+        <>
+          <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 5px)' }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: `${((frame - rewindF) * 37) % 110 - 5}%`, height: R ? 60 : 44, background: 'linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.35), rgba(255,255,255,0))' }} />
+          <div style={{ position: 'absolute', left: pad, top: imgTop + (R ? 236 : 30), display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(14,15,18,0.78)', color: C.surface, borderRadius: 8, padding: '8px 16px', fontFamily: FONT, fontSize: R ? 34 : 30, fontWeight: 800, letterSpacing: '0.08em' }}>
+            <span style={{ color: RED }}>◀◀</span> REWIND
+          </div>
+        </>
+      ) : null}
       {scene.tag ? (
         <div style={{ position: 'absolute', right: pad, top: imgTop + (R ? 236 : 30), fontFamily: FONT, fontSize: R ? 26 : 22, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', background: 'rgba(14,15,18,0.55)', borderRadius: 6, padding: '6px 12px' }}>{scene.tag}</div>
       ) : null}
@@ -564,6 +578,82 @@ export const DocInsert: React.FC<{ scene: Extract<Scene, { type: 'docinsert' }> 
     <AbsoluteFill style={{ background: '#CFC7BA', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 3px, rgba(0,0,0,0.03) 3px 7px), radial-gradient(ellipse at 40% 40%, #DAD3C7 0%, #C2B9AA 100%)' }}>
         {body}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Clapperboard title card. The stick claps shut, then the take's title lands.
+export const Slate: React.FC<{ scene: Extract<Scene, { type: 'slate' }> }> = ({ scene }) => {
+  const { frame, fps } = useScene();
+  const R = useLayout().isReel;
+  const clapF = 12;
+  const shut = spring({ frame: frame - clapF + 6, fps, config: { damping: 14, stiffness: 260, mass: 0.6 } });
+  const ang = interpolate(shut, [0, 1], [-26, 0]);
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const tp = spring({ frame: frame - clapF - 4, fps, config: SPRING.pop });
+  const W = R ? 820 : 760, H = R ? 400 : 360;
+  const col = scene.tone === 'red' ? RED : C.lime;
+  const chalk = 'rgba(255,255,255,0.88)';
+  const stripes = 'repeating-linear-gradient(115deg, #F4F4F0 0 44px, #15171C 44px 88px)';
+  return (
+    <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: R ? 54 : 44, marginTop: R ? -160 : 0, opacity: k, transform: `translateY(${(1 - k) * 20}px)` }}>
+        <div style={{ position: 'relative', width: W }}>
+          {/* clapper stick */}
+          <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: 62, borderRadius: 8, background: stripes, border: '4px solid #15171C', transformOrigin: '6px 58px', transform: `rotate(${ang}deg)` }} />
+          <div style={{ position: 'absolute', left: 0, top: 66, width: W, height: 54, borderRadius: 6, background: stripes, border: '4px solid #15171C' }} />
+          {/* board */}
+          <div style={{ position: 'relative', marginTop: 124, width: W, height: H - 124, background: '#24262C', borderRadius: 12, border: '4px solid #15171C', display: 'grid', gridTemplateColumns: '1.6fr 1fr', color: chalk }}>
+            <div style={{ borderRight: `3px solid ${chalk}`, padding: '18px 26px' }}>
+              <div style={{ fontSize: R ? 24 : 22, fontWeight: 700, letterSpacing: '0.2em', opacity: 0.7 }}>SCENE</div>
+              <div style={{ fontSize: R ? 56 : 52, fontWeight: 760, letterSpacing: '-0.02em', marginTop: 6 }}>{scene.scene}</div>
+            </div>
+            <div style={{ padding: '18px 26px' }}>
+              <div style={{ fontSize: R ? 24 : 22, fontWeight: 700, letterSpacing: '0.2em', opacity: 0.7 }}>TAKE</div>
+              <div style={{ fontSize: R ? 110 : 100, fontWeight: 800, lineHeight: 1, marginTop: 2 }}>{scene.take}</div>
+            </div>
+          </div>
+        </div>
+        <span style={{ background: col, color: scene.tone === 'red' ? C.surface : C.ink, borderRadius: 999, padding: R ? '12px 36px' : '10px 32px', fontSize: R ? 52 : 50, fontWeight: 800, letterSpacing: '-0.02em', transform: `scale(${interpolate(tp, [0, 1], [0.7, 1])})`, opacity: Math.min(1, tp * 2) }}>{scene.title}</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// A model sentence assembled part by part; each part gets its own label.
+const PART_TINTS = [C.lime, '#9CC9F5', '#F5C98A', '#C9B6F5'];
+export const DocBuild: React.FC<{ scene: Extract<Scene, { type: 'docbuild' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const fs = scene.parts.map((p, i) => cue(p, 10 + i * 40));
+  const footF = scene.foot ? cue(scene.foot, 220) : Infinity;
+  const latest = fs.reduce((acc, f, j) => (frame >= f ? j : acc), -1);
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const fp = interpolate(frame - footF, [0, 14], [0, 1], clamp);
+  const big = scene.parts.every((p) => p.text.length <= 18); // short words read as big tiles
+  return (
+    <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ width: R ? 920 : 1560, display: 'flex', flexDirection: 'column', gap: R ? 40 : 40, marginTop: R ? -140 : 0 }}>
+        {scene.kicker ? <div style={{ fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+        <div style={{ display: 'flex', flexDirection: R ? 'column' : 'row', flexWrap: 'wrap', gap: R ? 22 : 20, alignItems: 'flex-start' }}>
+          {scene.parts.map((p, i) => {
+            if (frame < fs[i]) return null;
+            const s = spring({ frame: frame - fs[i], fps, config: SPRING.pop });
+            const tint = PART_TINTS[i % PART_TINTS.length];
+            return (
+              <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 10, opacity: Math.min(1, s * 1.5) * (i === latest ? 1 : 0.62), transform: `translateY(${(1 - s) * 24}px)` }}>
+                <div style={{ background: 'rgba(255,255,255,0.06)', borderTop: `6px solid ${tint}`, borderRadius: 10, padding: big ? (R ? '18px 28px' : '20px 30px') : '14px 22px', fontSize: big ? (R ? 64 : 66) : (R ? 46 : 44), fontWeight: big ? 790 : 720, color: C.surface, lineHeight: 1.2, maxWidth: R ? 900 : 760 }}>{p.text}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: R ? 28 : 26, fontWeight: 760, color: tint }}>
+                  <span style={{ width: 30, height: 30, borderRadius: '50%', background: tint, color: C.ink, display: 'grid', placeItems: 'center', fontSize: 17, fontWeight: 800 }}>{i + 1}</span>
+                  {p.label}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {scene.foot && frame >= footF ? <div style={{ fontSize: R ? 40 : 40, fontWeight: 740, color: C.surface, opacity: fp, transform: `translateY(${(1 - fp) * 10}px)` }}>{scene.foot.text}</div> : null}
       </div>
     </AbsoluteFill>
   );

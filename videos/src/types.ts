@@ -292,6 +292,7 @@ export type Scene = SceneBase &
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
         tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
+        rewind?: { at?: string; delay?: number }; // from this cue the shot plays backwards at 3x under a VHS rewind look
         // live voice levels: one waveform row per person, loudness from keyframes [seconds, 0..1]
         levels?: { title?: string; rows: { who: string; color: 'coral' | 'lime'; env: [number, number][] }[]; at?: string; delay?: number; seconds: number };
         // freeze frame: the shot stops and greys, callouts ring the evidence
@@ -305,6 +306,21 @@ export type Scene = SceneBase &
         active?: number;
         reveal?: { at?: string; delay?: number }[];
         kicker?: string;
+      }
+    | {
+        // clapperboard title card: "Take 1", "Take 2"
+        type: 'slate';
+        scene: string;
+        take: number;
+        title: string;
+        tone?: 'red' | 'lime';
+      }
+    | {
+        // a model sentence assembled part by part, each part labelled
+        type: 'docbuild';
+        kicker?: string;
+        parts: { text: string; label: string; at?: string; delay?: number }[];
+        foot?: { text: string; at?: string; delay?: number };
       }
     | {
         // phrases that make anger worse, redacted on screen, then the better line

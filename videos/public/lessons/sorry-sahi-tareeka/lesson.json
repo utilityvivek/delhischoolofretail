@@ -1,0 +1,636 @@
+{
+  "title": "When and How to Say Sorry",
+  "titleHi": "Sorry kab aur kaise bolein",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Shanivaar subah. Sharma ji ki washing machine kal deliver honi thi. Nahi hui.",
+      "say": "शनिवार सुबह। शर्मा जी की वॉशिंग मशीन कल डिलीवर होनी थी। नहीं हुई।",
+      "tag": "calm",
+      "start": 0,
+      "end": 4.782
+    },
+    {
+      "id": "l2",
+      "text": "Woh store aate hain: “Main kal poora din ghar par intezaar karta raha.”",
+      "say": "वह स्टोर आते हैं: मैं कल पूरा दिन घर पर इंतज़ार करता रहा।",
+      "tag": "serious",
+      "start": 5.471,
+      "end": 9.247
+    },
+    {
+      "id": "l3",
+      "text": "Pehle dekhiye, aksar kya hota hai.",
+      "say": "पहले देखिए, अक्सर क्या होता है।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 10.197,
+      "end": 12.079
+    },
+    {
+      "id": "l4",
+      "text": "“Sorry sir, but delivery hamare haath mein nahi hai. Woh courier ka kaam hai.”",
+      "say": "सॉरी सर, बट डिलीवरी हमारे हाथ में नहीं है। वह कूरियर का काम है।",
+      "tag": "serious",
+      "start": 12.713,
+      "end": 16.621
+    },
+    {
+      "id": "l5",
+      "text": "Sorry kaha, par “but” ke saath. Customer ko yeh sirf ek bahaana sunaai deta hai.",
+      "say": "सॉरी कहा, पर बट के साथ। कस्टमर को यह सिर्फ़ एक बहाना सुनाई देता है।",
+      "tag": "serious",
+      "start": 17.155,
+      "end": 21.839
+    },
+    {
+      "id": "l6",
+      "text": "Ab wahi pal, doosre tareeke se.",
+      "say": "अब वही पल, दूसरे तरीके से।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 22.533,
+      "end": 24.371
+    },
+    {
+      "id": "l7",
+      "text": "“Sharma ji, maafi chahta hoon. Aapne kal poora din intezaar kiya, yeh sach mein pareshaani wali baat hai.”",
+      "say": "शर्मा जी, माफ़ी चाहता हूँ। आपने कल पूरा दिन इंतज़ार किया, यह सच में परेशानी वाली बात है।",
+      "tag": "warmly",
+      "start": 25.001,
+      "end": 30.622
+    },
+    {
+      "id": "l8",
+      "text": "“Main abhi courier se baat karke, das minute mein aapko pakka samay batata hoon.”",
+      "say": "मैं अभी कूरियर से बात करके, दस मिनट में आपको पक्का समय बताता हूँ।",
+      "tag": "warmly",
+      "start": 31.086,
+      "end": 34.924
+    },
+    {
+      "id": "l9",
+      "text": "Is maafi mein chaar cheezein hain.",
+      "say": "इस माफ़ी में चार चीज़ें हैं।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 35.472,
+      "end": 37.061
+    },
+    {
+      "id": "l10",
+      "text": "Saaf maafi, bina “but” ke. Unki pareshaani ka zikr. Zimmedari, chahe der courier ki ho. Aur agla kadam, samay ke saath.",
+      "say": "साफ़ माफ़ी, बिना बट के। उनकी परेशानी का ज़िक्र। ज़िम्मेदारी, चाहे देर कूरियर की हो। और अगला कदम, समय के साथ।",
+      "tag": "calm",
+      "start": 37.521,
+      "end": 45.737
+    },
+    {
+      "id": "l11",
+      "text": "Research bhi yahi kehti hai: maafi mein sabse zyaada asar do cheezon ka hota hai. Zimmedari lena, aur sudhaar ki peshkash.",
+      "say": "रिसर्च भी यही कहती है: माफ़ी में सबसे ज़्यादा असर दो चीज़ों का होता है। ज़िम्मेदारी लेना, और सुधार की पेशकश।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 46.203,
+      "end": 53.54
+    },
+    {
+      "id": "l12",
+      "text": "Aur kuch sorry khokhle lagte hain. Jaise, “Sorry for the inconvenience.” Ya, “Sorry, agar aapko bura laga.”",
+      "say": "और कुछ सॉरी खोखले लगते हैं। जैसे, सॉरी फ़ॉर द इनकन्वीनियंस। या, सॉरी, अगर आपको बुरा लगा।",
+      "tag": "serious",
+      "start": 53.96,
+      "end": 60.746
+    },
+    {
+      "id": "l13",
+      "text": "Ek baar, dil se maafi maangiye, phir seedha hal par aaiye. Baar-baar sorry kehna zaroori nahi.",
+      "say": "एक बार, दिल से माफ़ी माँगिए, फिर सीधा हल पर आइए। बार-बार सॉरी कहना ज़रूरी नहीं।",
+      "tag": "calm",
+      "start": 61.227,
+      "end": 66.843
+    },
+    {
+      "id": "l14",
+      "text": "Das minute baad, Harpreet ji laut kar kehte hain: “Intezaar ke liye shukriya, Sharma ji. Machine aaj shaam chaar baje pahunch jaayegi.”",
+      "say": "दस मिनट बाद, हरप्रीत जी लौटकर कहते हैं: इंतज़ार के लिए शुक्रिया, शर्मा जी। मशीन आज शाम चार बजे पहुँच जाएगी।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 67.379,
+      "end": 74.052
+    },
+    {
+      "id": "l15",
+      "text": "Chhoti der ke baad, “shukriya” kai baar “sorry” se behtar mehsoos hota hai. Research mein aise jawab ke baad customers zyaada santusht paaye gaye.",
+      "say": "छोटी देर के बाद, शुक्रिया कई बार सॉरी से बेहतर महसूस होता है। रिसर्च में ऐसे जवाब के बाद कस्टमर ज़्यादा संतुष्ट पाए गए।",
+      "tag": "calm",
+      "start": 74.508,
+      "end": 82.423
+    },
+    {
+      "id": "l16",
+      "text": "Saaf maafi, unki pareshaani, zimmedari, aur agla kadam. Sorry tabhi kaam karta hai, jab uske saath hal ho.",
+      "say": "साफ़ माफ़ी, उनकी परेशानी, ज़िम्मेदारी, और अगला कदम। सॉरी तभी काम करता है, जब उसके साथ हल हो।",
+      "tag": "confident",
+      "start": 82.828,
+      "end": 90.137
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "tag": "Udaaharan",
+      "stamp": {
+        "text": "Delivery desk · Shanivaar, subah 10:20",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "whitegoods",
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 420,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            },
+            "camera": 1150
+          },
+          {
+            "at": "l1",
+            "delay": 0.6,
+            "customer": {
+              "x": 1640
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 4.4,
+            "customer": {
+              "look": "left"
+            },
+            "associate": {
+              "look": "right"
+            }
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1450,
+        "focusY": 440
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.06
+      ],
+      "lowerThird": {
+        "name": "Sharma ji",
+        "role": "Customer",
+        "at": "l2",
+        "delay": 0.4
+      },
+      "visual": {
+        "set": "whitegoods",
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1640,
+              "snap": true,
+              "look": "left",
+              "arms": "explain",
+              "mouth": "talk"
+            },
+            "camera": 1660
+          }
+        ],
+        "zoom": 2,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.5,
+        "camera": 1640,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "slate",
+      "from": "l3",
+      "scene": "Delivery late",
+      "take": 1,
+      "title": "Galat tareeka",
+      "tone": "red"
+    },
+    {
+      "type": "docshot",
+      "from": "l4",
+      "push": [
+        1,
+        1.05
+      ],
+      "tag": "Take 1",
+      "lowerThird": {
+        "name": "Harpreet",
+        "role": "Delivery desk",
+        "at": "l4",
+        "delay": 0.4
+      },
+      "rewind": {
+        "at": "l5",
+        "delay": 3.4
+      },
+      "visual": {
+        "set": "whitegoods",
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "right",
+              "arms": "fold",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1640,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1360
+          },
+          {
+            "at": "l5",
+            "delay": 0.1,
+            "associate": {
+              "mouth": "neutral"
+            }
+          }
+        ],
+        "zoom": 2,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.5,
+        "camera": 1340,
+        "focusY": 560
+      }
+    },
+    {
+      "type": "slate",
+      "from": "l6",
+      "scene": "Delivery late",
+      "take": 2,
+      "title": "Sahi tareeka",
+      "tone": "lime"
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "push": [
+        1,
+        1.07
+      ],
+      "tag": "Take 2",
+      "grade": "warm",
+      "visual": {
+        "set": "whitegoods",
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1640,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l8",
+            "delay": 4,
+            "associate": {
+              "mouth": "neutral"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 520
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1485,
+        "focusY": 600
+      }
+    },
+    {
+      "type": "docbuild",
+      "from": "l9",
+      "kicker": "Sahi sorry ke chaar hisse",
+      "parts": [
+        {
+          "text": "“Sharma ji, maafi chahta hoon.”",
+          "label": "Saaf maafi, bina “but”",
+          "at": "l10",
+          "delay": 0.05
+        },
+        {
+          "text": "“Aapne kal poora din intezaar kiya…”",
+          "label": "Unki pareshaani ka zikr",
+          "at": "l10",
+          "delay": 2.0
+        },
+        {
+          "text": "“Main abhi courier se baat karta hoon…”",
+          "label": "Zimmedari",
+          "at": "l10",
+          "delay": 3.7
+        },
+        {
+          "text": "“…das minute mein pakka samay.”",
+          "label": "Agla kadam, samay ke saath",
+          "at": "l10",
+          "delay": 6.2
+        }
+      ]
+    },
+    {
+      "type": "doccard",
+      "from": "l11",
+      "kicker": "Research kya kehti hai",
+      "lines": [
+        {
+          "text": "Sabse zyaada asar: zimmedari lena.",
+          "at": "l11",
+          "delay": 4.8
+        },
+        {
+          "text": "Aur sudhaar ki peshkash.",
+          "at": "l11",
+          "delay": 6.0
+        }
+      ],
+      "source": "Lewicki, Polin & Lount (2016), Negotiation and Conflict Management Research"
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "grade": "mono",
+      "visual": {
+        "set": "whitegoods",
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1640,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1485
+          },
+          {
+            "at": "l12",
+            "delay": 3.0,
+            "bubble": {
+              "who": "associate",
+              "text": "Sorry for the inconvenience."
+            }
+          },
+          {
+            "at": "l12",
+            "delay": 5.3,
+            "bubble": {
+              "who": "associate",
+              "text": "Sorry, agar aapko bura laga."
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1485,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l13",
+      "push": [
+        1.02,
+        1.08
+      ],
+      "visual": {
+        "set": "whitegoods",
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1640,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1340
+          },
+          {
+            "at": "l13",
+            "delay": 3.6,
+            "associate": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 2.1,
+        "focusY": 490
+      },
+      "reel": {
+        "zoom": 1.6,
+        "camera": 1340,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l14",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "whitegoods",
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1640,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 2.7,
+            "bubble": {
+              "who": "associate",
+              "text": "Intezaar ke liye shukriya!"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 6.6,
+            "customer": {
+              "mouth": "smile"
+            },
+            "associate": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1485,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l15",
+      "kicker": "Sorry ya shukriya?",
+      "lines": [
+        {
+          "text": "Chhoti der ke baad: “Intezaar ke liye shukriya.”",
+          "at": "l15",
+          "delay": 1.2
+        },
+        {
+          "text": "Badi takleef par: saaf maafi, aur hal.",
+          "at": "l15",
+          "delay": 4.4
+        }
+      ],
+      "source": "You, Yang, Wang & Deng (2020), Journal of Marketing"
+    },
+    {
+      "type": "docbuild",
+      "from": "l16",
+      "kicker": "Yaad rakhiye",
+      "parts": [
+        {
+          "text": "Saaf maafi",
+          "label": "bina “but” ke",
+          "at": "l16",
+          "delay": 0.05
+        },
+        {
+          "text": "Unki pareshaani",
+          "label": "unke shabdon mein",
+          "at": "l16",
+          "delay": 1.0
+        },
+        {
+          "text": "Zimmedari",
+          "label": "store ki taraf se",
+          "at": "l16",
+          "delay": 2.2
+        },
+        {
+          "text": "Agla kadam",
+          "label": "samay ke saath",
+          "at": "l16",
+          "delay": 3.3
+        }
+      ],
+      "foot": {
+        "text": "Sorry tabhi kaam karta hai, jab uske saath hal ho.",
+        "at": "l16",
+        "delay": 4.3
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

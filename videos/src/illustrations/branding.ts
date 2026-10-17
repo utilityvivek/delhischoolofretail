@@ -4,4 +4,5 @@
 //   banner  — hanging fabric banners
 //   uniform — logo on the associate's shirt and badge, and on the counter front
 export type StoreBranding = 'poster' | 'banner' | 'uniform' | 'none';
-export const STORE_BRANDING: StoreBranding = 'none';
+// owner's pick: framed wall posters
+export const STORE_BRANDING: StoreBranding = 'poster';

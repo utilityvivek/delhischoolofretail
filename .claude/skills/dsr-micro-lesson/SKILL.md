@@ -123,7 +123,10 @@ Neha, Priya, Rohit, Vikram, Harpreet; customers Meera, Anjali, Sneha, Kavita, Ni
 Sharma ji. Farhan, Aman, Sara and Rahul are retired (kept in `cast.ts` only so older lessons
 render); never cast them or use those names in a script. The character chart (`npx remotion still CastChart out/cast-chart.png
 --props='{"variant":"soft","label":"..."}'`) shows the cast, expressions and poses; the drawing
-style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (soft flat). Pick a cast per visual
+style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (soft flat).
+**In-set branding (owner rule): every set carries framed Delhi School of Retail wall posters**
+(`STORE_BRANDING = 'poster'` in `src/illustrations/branding.ts`; spots per set in `BRAND_SLOTS` in
+`Illustration.tsx`). When you add a set, give it at least one free wall spot and check it in a still. Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
 `supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `ethnic` (wedding wear: mannequins, alteration counter, seating

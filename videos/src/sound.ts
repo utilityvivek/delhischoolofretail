@@ -305,6 +305,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       case 'docshot':
         if (s.lowerThird) add('click', at(s.lowerThird.at, startF, 12) + Math.round((s.lowerThird.delay ?? 0) * fps) + 1, 0.22);
+        if (s.rewind) add('whoosh', at(s.rewind.at, startF, 0) + Math.round((s.rewind.delay ?? 0) * fps), 0.36);
         if (s.freeze) {
           const f0 = at(s.freeze.at, startF, 30) + Math.round((s.freeze.delay ?? 0) * fps);
           add('click', f0, 0.4);
@@ -315,6 +316,14 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('whoosh-soft', startF, 0.24);
         (s.reveal ?? []).forEach((r, j) => add('tick', at(r.at, startF, 10 + j * 20) + Math.round((r.delay ?? 0) * fps) + 2, 0.3));
         if (s.active !== undefined) add('pop', startF + 14, 0.22);
+        break;
+      case 'slate':
+        add('whoosh-soft', startF, 0.22);
+        add('click', startF + 12, 0.6);
+        break;
+      case 'docbuild':
+        s.parts.forEach((x, j) => add('pop', at(x.at, startF, 10 + j * 40) + Math.round((x.delay ?? 0) * fps) + 2, 0.3));
+        if (s.foot) add('chime', at(s.foot.at, startF, 220) + Math.round((s.foot.delay ?? 0) * fps) + 2, 0.22);
         break;
       case 'docredact':
         s.rows.forEach((r, j) => {

@@ -6,7 +6,7 @@ import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST, PERSON_VARIANT } from './cast';
 import { STORE_BRANDING } from './branding';
-import { AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -22,7 +22,7 @@ export type Beat = {
   bubble?: { who: 'associate' | 'customer'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
-export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic';
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods';
 export type Visual = {
   set: SetName;
   cast?: { associate?: string; customer?: string }; // names from cast.ts
@@ -37,9 +37,23 @@ export type Visual = {
 };
 
 // Free wall spots (left x) for the brand poster or banner in each set.
-const BRAND_SLOTS: Partial<Record<SetName, number[]>> = { ethnic: [455, 1570] };
+const BRAND_SLOTS: Partial<Record<SetName, { x: number; y?: number }[]>> = {
+  store: [{ x: 620 }],
+  footwear: [{ x: 440 }],
+  supermarket: [{ x: 770 }],
+  electronics: [{ x: 520 }],
+  trialroom: [{ x: 500 }],
+  luggage: [{ x: 560 }],
+  appliances: [{ x: 1410 }],
+  optical: [{ x: 480 }],
+  billing: [{ x: 1200 }],
+  helpdesk: [{ x: 1180 }],
+  grocery: [{ x: 700 }],
+  ethnic: [{ x: 455 }, { x: 1570 }],
+  whitegoods: [{ x: 560, y: FLOOR - 580 }, { x: 935 }],
+};
 
-const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300 };
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300 };
 // each set has its own wall/floor tint so lessons don't all look alike
 const THEME: Record<SetName, { wall: string; floor: string }> = {
   store: { wall: P.wall, floor: P.floor },
@@ -55,6 +69,7 @@ const THEME: Record<SetName, { wall: string; floor: string }> = {
   helpdesk: { wall: '#F1F3F6', floor: '#E2E5EA' },
   grocery: { wall: '#F3F5EF', floor: '#E4E7DF' },
   ethnic: { wall: '#F7F1EA', floor: '#E8DFD3' },
+  whitegoods: { wall: '#EEF2F4', floor: '#DFE4E7' },
 };
 const SPEED = 330; // world units per second when walking
 
@@ -99,7 +114,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
   const theme = THEME[visual.set];
-  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210 };
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330 };
   const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
@@ -177,8 +192,8 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
       {STORE_BRANDING !== 'none' ? <Img src={staticFile('brand/logo.png')} style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} /> : null}
       <svg width={width} height={height} viewBox={`${cx - vw / 2} ${vy} ${vw} ${vh}`} style={{ display: 'block' }}>
         <Room width={worldW} wall={visual.wall ?? theme.wall} floor={theme.floor} />
-        {STORE_BRANDING === 'poster' ? (BRAND_SLOTS[visual.set] ?? []).map((bx, i) => <BrandPoster key={i} x={bx} />) : null}
-        {STORE_BRANDING === 'banner' ? (BRAND_SLOTS[visual.set] ?? []).map((bx, i) => <BrandBanner key={i} x={bx + 20} />) : null}
+        {STORE_BRANDING === 'poster' ? (BRAND_SLOTS[visual.set] ?? []).map((b, i) => <BrandPoster key={i} x={b.x} y={b.y} />) : null}
+        {STORE_BRANDING === 'banner' ? (BRAND_SLOTS[visual.set] ?? []).map((b, i) => <BrandBanner key={i} x={b.x + 20} />) : null}
         {visual.set === 'store' ? (
           <>
             <Entrance x={60} />
@@ -209,6 +224,20 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <TrialRooms x={760} open={visual.trialOpen ?? -1} />
             {assocEl}
             {custEl}
+          </>
+        ) : visual.set === 'whitegoods' ? (
+          <>
+            <Entrance x={60} />
+            {[360, 530, 700, 870].map((wx, i) => <WashingMachine key={wx} x={wx} color={['#F1F1EE', '#D9DCE0', '#F1F1EE', '#3A3D45'][i]} />)}
+            <HangSign x={420} width={500} y={FLOOR - 660} text="WASHING MACHINES" />
+            <DeliveryBoard x={1210} />
+            <HangSign x={1100} width={440} y={FLOOR - 660} text="DELIVERY · INSTALLATION" />
+            {assocEl}
+            <DeliveryDesk x={1120} width={420} />
+            {STORE_BRANDING === 'uniform' ? <CounterDecal x={1180} y={FLOOR - 120} s={54} /> : null}
+            {[1760, 1930, 2100].map((fx, i) => <Fridge key={fx} x={fx} color={['#DADDE1', '#3A3D45', '#C9D3DA'][i]} />)}
+            {custEl}
+            {measureEl}
           </>
         ) : visual.set === 'ethnic' ? (
           <>
