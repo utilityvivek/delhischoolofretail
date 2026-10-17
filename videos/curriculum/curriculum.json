@@ -377,8 +377,9 @@
           "slug": "counter-opening-float-pos-printer",
           "pdf": "Checklist: counter opening",
           "review": false,
-          "status": "todo",
-          "titleHi": "Counter opening: float, POS, printer"
+          "status": "done",
+          "titleHi": "Counter opening: float, POS, printer",
+          "lessonSlug": "counter-opening"
         },
         {
           "n": 2,

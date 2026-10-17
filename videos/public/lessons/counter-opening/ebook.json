@@ -1,0 +1,245 @@
+{
+  "title": "Counter Opening: Float, POS and Printer",
+  "subtitle": "Pehla customer aane se pehle counter ready hona chahiye. Chaar check, har subah: float, POS login, printer aur payment devices.",
+  "learn": [
+    "Float kya hai, aur use sahi tareeke se kaise ginein",
+    "POS login aur printer ke zaroori check",
+    "Card machine, UPI QR aur soundbox ki subah ki jaanch"
+  ],
+  "readTime": "5 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Counter Opening: Float, POS and Printer",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Pehle bill se pehle"
+        },
+        {
+          "t": "story",
+          "icon": "clock",
+          "text": "Subah 10:02. Store khule do minute hue hain. Pehle customer ka bill ₹340 hai aur haath mein ₹500 ka note. Drawer mein change kam hai, printer ka roll khatam hai, aur card machine network nahi pakad rahi. Customer intezaar karta hai, aur peeche line lagne lagti hai."
+        },
+        {
+          "t": "p",
+          "text": "Galti bill banate waqt nahi hui. Galti subah hui, jab counter bina check kiye khola gaya. Isliye counter opening ek routine hai: store khulne se pehle chaar cheezein, har din, isi kram mein."
+        },
+        {
+          "t": "countermap",
+          "title": "Counter par chaar check",
+          "zones": [
+            {
+              "zone": "drawer",
+              "label": "Float",
+              "text": "Opening cash, manager ke saamne giniye"
+            },
+            {
+              "zone": "pos",
+              "label": "POS login",
+              "text": "Apni ID, sahi date, time aur counter"
+            },
+            {
+              "zone": "printer",
+              "label": "Printer",
+              "text": "Roll, test print, spare roll"
+            },
+            {
+              "zone": "payment",
+              "label": "Payment devices",
+              "text": "Card machine, UPI QR, soundbox"
+            }
+          ]
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Float",
+              "Shift ki shuruaat mein counter ko diya gaya fixed opening cash, change lautaane ke liye. Rakam store ka SOP tay karta hai."
+            ],
+            [
+              "Denomination",
+              "Note ya sikke ki value: ₹200, ₹100, ₹50, ₹20, ₹10 aur sikke."
+            ],
+            [
+              "POS login",
+              "Billing software mein aapki apni cashier ID se entry. Har bill par yahi ID record hoti hai."
+            ],
+            [
+              "Thermal roll",
+              "Receipt printer ka kaagaz. Kai rolls ke aakhir mein rangeen patti hoti hai, jo batati hai ki roll khatam hone wala hai."
+            ],
+            [
+              "Card machine",
+              "Card payment lene ki machine (EDC ya swipe machine). Ise charge aur network dono chahiye."
+            ],
+            [
+              "Soundbox",
+              "UPI payment aate hi bolkar batane wala device."
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "rupee",
+          "title": "Chhote note, kaafi",
+          "text": "Subah aksar bade note aate hain. Float mein ₹10, ₹20 ke note aur sikke kaafi hon, taaki pehle customers ko bina rukawat change mil sake."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Pehla check",
+          "title": "Float: giniye, milaaiye, sign kijiye"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Manager ke saamne giniye",
+              "d": "Float denomination-wise giniye: har note aur sikka alag. Ek saath mutthi bhar note mat giniye.",
+              "ex": "₹100 ke 10 note = ₹1,000"
+            },
+            {
+              "t": "Sheet se milaaiye",
+              "d": "Har denomination ki ginti float sheet par likhiye, aur total ko sheet par likhe float se milaaiye."
+            },
+            {
+              "t": "Antar ho, toh turant bataaiye",
+              "d": "Kam ya zyada ho, toh pehla bill banane se pehle hi manager ko bataaiye. Theek hone ke baad dono sign kijiye.",
+              "ex": "Sir, float mein ₹100 kam hai. Pehle ise theek kar lein?"
+            }
+          ]
+        },
+        {
+          "t": "floatsheet",
+          "expected": 3000,
+          "rows": [
+            {
+              "d": 200,
+              "n": 5
+            },
+            {
+              "d": 100,
+              "n": 10
+            },
+            {
+              "d": 50,
+              "n": 10
+            },
+            {
+              "d": 20,
+              "n": 10
+            },
+            {
+              "d": 10,
+              "n": 20
+            },
+            {
+              "d": 5,
+              "n": 10
+            },
+            {
+              "d": 2,
+              "n": 15
+            },
+            {
+              "d": 1,
+              "n": 20
+            }
+          ],
+          "note": "Udaaharan ki rakam sirf samjhaane ke liye hai. Asli float aur uske denomination aapke store ka SOP tay karta hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Baaki teen check",
+          "title": "Login, printer, payment"
+        },
+        {
+          "t": "verdicts",
+          "title": "POS login: sahi ya galat?",
+          "items": [
+            {
+              "ok": true,
+              "text": "Main apni ID se login karta hoon.",
+              "why": "Har bill aapke naam par record hota hai."
+            },
+            {
+              "ok": false,
+              "text": "Ritu ki ID khuli hai, usi se bill bana deta hoon.",
+              "why": "Bill kisi aur ke naam par jaayega, aur cash ka hisaab bhi gadbad hoga."
+            },
+            {
+              "ok": true,
+              "text": "Screen par date, time aur counter number check kiya.",
+              "why": "Galat date ya counter se reports mein galti aa sakti hai."
+            },
+            {
+              "ok": false,
+              "text": "Password colleague ko bata diya, taaki woh madad kar sake.",
+              "why": "ID aapki pehchaan hai. Password kisi ke saath share na karein."
+            }
+          ]
+        },
+        {
+          "t": "opencheck",
+          "head": "Counter opening checklist",
+          "sub": "Store khulne se pehle",
+          "groups": [
+            {
+              "t": "Float",
+              "items": [
+                "Manager ke saamne denomination-wise ginti",
+                "Total float sheet se milaaya",
+                "Chhote note aur sikke kaafi",
+                "Dono ne sign kiya"
+              ]
+            },
+            {
+              "t": "POS login",
+              "items": [
+                "Apni ID se login",
+                "Date aur time sahi",
+                "Counter number sahi"
+              ]
+            },
+            {
+              "t": "Printer",
+              "items": [
+                "Roll mein kaafi paper, rangeen patti nahi",
+                "Test print saaf aur padhne layak",
+                "Spare roll counter par"
+              ]
+            },
+            {
+              "t": "Payment devices",
+              "items": [
+                "Card machine on, charged, network mein",
+                "UPI QR standee apni jagah, store ka hi",
+                "Soundbox on, awaaz sunaai de"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Counter tab kholiye, jab chaaron ready hon.",
+          "hl": "chaaron ready",
+          "sub": "Float · Login · Printer · Payment"
+        }
+      ]
+    }
+  ]
+}

@@ -421,6 +421,16 @@ const BLOCK = {
   callflow: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cfl"><div class="cfl-ph">☎</div>${b.parts.map((p, i) => `<div class="cfl-c"><b><span>${i + 1}</span>${esc(p.t)}</b><q>${esc(p.say)}</q></div>`).join('')}</div>`,
   // a printable promise log: one row per promise, with tick boxes
   promiselog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="plg"><span class="scis">✂ ${esc(b.cut ?? 'Print karke counter par rakhiye')}</span><table><tr>${b.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${(b.example ? [b.example] : []).map((r) => `<tr class="plg-ex">${r.map((c) => `<td>${c === true ? '☑' : c === false ? '☐' : esc(c)}</td>`).join('')}</tr>`).join('')}${Array.from({ length: b.rows ?? 4 }, () => `<tr>${b.head.map((_, j) => `<td>${j >= b.head.length - (b.boxes ?? 2) ? '☐' : ''}</td>`).join('')}</tr>`).join('')}</table></div>`,
+  // overhead counter map: four numbered zones with a legend beside it
+  countermap: (b) => { const z = { drawer: [16, 16, 128, 152], pos: [152, 16, 104, 86], printer: [264, 16, 60, 86], payment: [152, 110, 172, 58] };
+    const art = `<rect x="4" y="4" width="328" height="176" rx="12" fill="#ECE7DD" stroke="#CFC6B5" stroke-width="2"/><rect x="24" y="24" width="112" height="76" rx="6" fill="#3A3D45"/>${['#E9B949', '#A99BD3', '#7CC4D6', '#C9D46A', '#B07D56'].map((c, i) => `<rect x="${29 + i * 21}" y="29" width="17" height="40" rx="2" fill="${c}"/>`).join('')}${[0, 1, 2, 3].map((i) => `<circle cx="${38 + i * 27}" cy="85" r="9" fill="${i % 2 ? '#C9B27A' : '#C9CBD1'}"/>`).join('')}<rect x="30" y="110" width="100" height="50" rx="4" fill="#fff" stroke="#C9B79A" stroke-width="3"/>${[0, 1, 2].map((i) => `<rect x="38" y="${120 + i * 11}" width="${i === 2 ? 44 : 80}" height="3" rx="1.5" fill="#D6D6CF"/>`).join('')}<rect x="166" y="24" width="76" height="10" rx="3" fill="#15171C"/><rect x="160" y="48" width="88" height="40" rx="5" fill="#D6D6CF"/><rect x="274" y="30" width="42" height="58" rx="7" fill="#2F3238"/><rect x="284" y="22" width="22" height="12" fill="#fff" stroke="#D6D6CF"/><rect x="164" y="118" width="30" height="44" rx="6" fill="#3A3D45"/><rect x="206" y="118" width="44" height="44" rx="3" fill="#fff" stroke="#15171C" stroke-width="2"/>${Array.from({ length: 16 }, (_, k) => ((k * 7) % 5 < 3 ? `<rect x="${210 + (k % 4) * 9.5}" y="${122 + Math.floor(k / 4) * 9.5}" width="8" height="8" fill="#15171C"/>` : '')).join('')}<circle cx="290" cy="140" r="20" fill="#3A3D45"/>`;
+    const rings = b.zones.map((it, i) => { const [x, y, w, h] = z[it.zone]; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="rgba(197,248,42,.14)" stroke="#15171C" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="${x + w - 6}" cy="${y + 6}" r="10" fill="#15171C" stroke="#C5F82A" stroke-width="1.6"/><text x="${x + w - 6}" y="${y + 10}" text-anchor="middle" font-size="11" font-weight="800" fill="#C5F82A">${i + 1}</text>`; }).join('');
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cmap"><svg viewBox="0 0 336 184" width="100%">${art}${rings}<text x="168" y="178" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="1.5" fill="#9A9CA3">CUSTOMER KI TARAF</text></svg><ol>${b.zones.map((it) => `<li><b>${esc(it.label)}</b><span>${esc(it.text)}</span></li>`).join('')}</ol></div>`; },
+  // a printable float count sheet: denomination rows with a worked example column and blanks for today
+  floatsheet: (b) => { const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`; const tot = b.rows.reduce((a, r) => a + r.d * r.n, 0);
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="fsh"><span class="scis">✂ ${esc(b.cut ?? 'Print karke har subah bhariye')}</span><div class="fsh-h"><b>Float sheet</b><span>Counter: ____ &nbsp; Date: ________ &nbsp; Samay: ______</span></div><table><tr><th>Note / sikka</th><th class="fs-ex">Udaaharan: ginti</th><th class="fs-ex">Rakam</th><th>Aaj: ginti</th><th>Rakam</th></tr>${b.rows.map((r) => `<tr><td><b>₹${r.d}</b></td><td class="fs-ex">× ${r.n}</td><td class="fs-ex">${inr(r.d * r.n)}</td><td></td><td></td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="fs-ex"></td><td class="fs-ex">${inr(tot)}</td><td></td><td></td></tr><tr class="tot"><td>Sheet par float</td><td class="fs-ex"></td><td class="fs-ex">${inr(b.expected ?? tot)}</td><td></td><td></td></tr><tr class="tot"><td>Antar (kam / zyada)</td><td class="fs-ex"></td><td class="fs-ex">₹0</td><td></td><td></td></tr></table><div class="fsh-s"><div><i></i><span>Cashier sign</span></div><div><i></i><span>Manager sign</span></div></div>${b.note ? `<p class="fsh-n">${esc(b.note)}</p>` : ''}</div>`; },
+  // a printable counter-opening checklist, grouped, with tick boxes
+  opencheck: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ock"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, counter par chipkaaiye')}</span><div class="ock-h"><i></i><b>${esc(b.head)}</b><span>${esc(b.sub ?? '')}</span></div><div class="ock-g">${b.groups.map((g, i) => `<div class="ock-c"><div class="ock-t"><b>${i + 1}</b>${esc(g.t)}</div>${g.items.map((x) => `<p><span>☐</span>${esc(x)}</p>`).join('')}</div>`).join('')}</div><div class="ock-f"><span>Counter khula: ______ baje</span><span>Cashier: __________</span></div></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -1076,6 +1086,38 @@ const BLOCKS_CSS = `
 .plg th { background: #15171C; color: #fff; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 6px; text-align: left; }
 .plg td { border: 1px solid #E4E4DE; height: 30px; padding: 4px 6px; font-weight: 650; }
 .plg tr.plg-ex td { background: #F2FBD3; font-style: italic; }
+.cmap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: center; margin: 10px 0 14px; }
+.cmap ol { list-style: none; padding: 0; margin: 0; counter-reset: cm; display: grid; gap: 7px; }
+.cmap li { counter-increment: cm; display: grid; grid-template-columns: 24px 1fr; column-gap: 8px; font-size: 11.5px; line-height: 1.35; }
+.cmap li::before { content: counter(cm); grid-row: span 2; width: 22px; height: 22px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-weight: 800; font-size: 11px; }
+.cmap li b { font-size: 12.5px; }
+.cmap li span { color: #464852; }
+.fsh { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 14px 0 10px; }
+.fsh-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.fsh-h b { font-size: 15px; }
+.fsh-h span { font-size: 10.5px; color: #6A6C75; font-weight: 600; }
+.fsh table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.fsh th { background: #15171C; color: #fff; font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase; padding: 5px 6px; text-align: left; }
+.fsh th.fs-ex { background: #464852; }
+.fsh td { border: 1px solid #E4E4DE; height: 21px; padding: 2px 6px; font-weight: 600; }
+.fsh td.fs-ex { background: #F2FBD3; font-style: italic; color: #464852; }
+.fsh tr.tot td { font-weight: 800; border-top: 1.5px solid #15171C; }
+.fsh-s { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+.fsh-s i { display: block; border-bottom: 1.5px solid #464852; height: 18px; }
+.fsh-s span { font-size: 10px; color: #6A6C75; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.fsh-n { font-size: 10.5px; color: #6A6C75; margin: 8px 0 0; }
+.ock { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 14px 0 12px; }
+.ock-h { display: flex; align-items: center; gap: 8px; background: #15171C; color: #fff; border-radius: 9px; padding: 8px 12px; }
+.ock-h i { width: 12px; height: 12px; border-radius: 3px; background: #C5F82A; }
+.ock-h b { font-size: 14px; }
+.ock-h span { margin-left: auto; font-size: 10.5px; color: #C9CBD1; }
+.ock-g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 10px; }
+.ock-c { border: 1px solid #E4E4DE; border-radius: 10px; padding: 8px 10px; }
+.ock-t { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 12.5px; margin-bottom: 4px; }
+.ock-t b { width: 20px; height: 20px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-size: 10.5px; }
+.ock-c p { margin: 3px 0; font-size: 11px; line-height: 1.35; display: flex; gap: 6px; }
+.ock-c p span { font-size: 13px; line-height: 1; }
+.ock-f { display: flex; justify-content: space-between; margin-top: 10px; font-size: 10.5px; font-weight: 700; color: #464852; }
 `;
 
 const html = e.pages

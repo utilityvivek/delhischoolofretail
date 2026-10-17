@@ -6,7 +6,7 @@ import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST, PERSON_VARIANT, managerLook } from './cast';
 import { STORE_BRANDING } from './branding';
-import { EyeTestCorner, OrderDesk, PickupShelf, CheckoutLane, ImpulseRack, QueueLine, BeautyCounter, BeautyWall, TesterTable, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { AlertPill, BagShelf, CashDesk, WallClock, cashDeskSpots, EyeTestCorner, OrderDesk, PickupShelf, CheckoutLane, ImpulseRack, QueueLine, BeautyCounter, BeautyWall, TesterTable, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -23,7 +23,7 @@ export type Beat = {
   bubble?: { who: 'associate' | 'customer' | 'manager'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
-export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports' | 'beauty' | 'checkout' | 'eyewear';
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports' | 'beauty' | 'checkout' | 'eyewear' | 'cashdesk';
 export type Visual = {
   set: SetName;
   cast?: { associate?: string; customer?: string; manager?: string }; // names from cast.ts
@@ -37,6 +37,9 @@ export type Visual = {
   price?: string; // grocery set: the readable shelf-edge price
   laneOpen?: boolean; // checkout set: lane 3 open
   queue?: number; // checkout set: background shoppers ahead of the customer in lane 2
+  clock?: string; // cashdesk set: wall clock time, e.g. "10:02"
+  alerts?: { at?: string; items: { spot: 'drawer' | 'printer' | 'card'; text: string; delay?: number }[] }; // cashdesk: red warning pills
+  printing?: { at?: string; delay?: number; tear?: number }; // cashdesk: a receipt rises from the printer; tear: seconds after `at` it is torn off
 };
 
 // Free wall spots (left x) for the brand poster or banner in each set.
@@ -59,9 +62,10 @@ const BRAND_SLOTS: Partial<Record<SetName, { x: number; y?: number; w?: number }
   beauty: [{ x: 480 }, { x: 2090 }],
   checkout: [{ x: 300 }, { x: 2230 }],
   eyewear: [{ x: 1360, y: FLOOR - 640, w: 150 }, { x: 2150 }],
+  cashdesk: [{ x: 300 }],
 };
 
-const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300, beauty: 2300, checkout: 2500, eyewear: 2400 };
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300, beauty: 2300, checkout: 2500, eyewear: 2400, cashdesk: 1800 };
 // each set has its own wall/floor tint so lessons don't all look alike
 const THEME: Record<SetName, { wall: string; floor: string }> = {
   store: { wall: P.wall, floor: P.floor },
@@ -83,6 +87,7 @@ const THEME: Record<SetName, { wall: string; floor: string }> = {
   beauty: { wall: '#F8F1F0', floor: '#E8DEDC' },
   checkout: { wall: '#EEF1F4', floor: '#DCE0E5' },
   eyewear: { wall: '#F3F1EC', floor: '#E2DED6' },
+  cashdesk: { wall: '#F4F1EA', floor: '#E4DFD5' },
 };
 const SPEED = 330; // world units per second when walking
 
@@ -127,7 +132,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
   const theme = THEME[visual.set];
-  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350, checkout: 560, eyewear: 1770 };
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350, checkout: 560, eyewear: 1770, cashdesk: 1060 };
   const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
@@ -257,6 +262,20 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <BillingCounter x={1110} width={440} />
             {custEl}
             {measureEl}
+          </>
+        ) : visual.set === 'cashdesk' ? (
+          <>
+            <Entrance x={40} width={220} />
+            <WallClock x={1580} y={235} r={50} time={visual.clock ?? '09:45'} />
+            <BagShelf x={1380} width={400} />
+            {assocEl}
+            <CashDesk x={680} width={660} print={visual.printing && !(visual.printing.tear !== undefined && frame >= at(visual.printing.at, 0) + Math.round(visual.printing.tear * fps)) ? interpolate(frame - at(visual.printing.at, 0) - Math.round((visual.printing.delay ?? 0) * fps), [0, 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0} />
+            {custEl}
+            {(visual.alerts?.items ?? []).map((a, i) => {
+              const sp: { x: number; y: number; ax?: number; ay?: number } = cashDeskSpots(680)[a.spot];
+              const f = at(visual.alerts?.at, 0) + Math.round((a.delay ?? 0) * fps);
+              return frame >= f ? <AlertPill key={i} x={sp.x} y={sp.y} ax={sp.ax} ay={sp.ay} text={a.text} p={spring({ frame: frame - f, fps, config: SPRING.pop })} /> : null;
+            })}
           </>
         ) : visual.set === 'eyewear' ? (
           <>

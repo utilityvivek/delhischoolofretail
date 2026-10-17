@@ -1,0 +1,664 @@
+{
+  "slug": "counter-opening",
+  "title": "Counter Opening: Float, POS and Printer",
+  "titleHi": "Counter opening: float, POS, printer",
+  "course": "Billing",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Store khule abhi do minute hue hain. Pehla customer counter par aata hai: bill ₹340, aur haath mein ₹500 ka note.",
+      "say": "स्टोर खुले अभी दो मिनट हुए हैं। पहला कस्टमर काउंटर पर आता है: बिल तीन सौ चालीस रुपये, और हाथ में पाँच सौ का नोट।",
+      "start": 0.12,
+      "end": 8.35
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Drawer mein change kam hai, printer ka roll khatam hai, aur card machine network nahi pakad rahi.",
+      "say": "ड्रॉअर में चेंज कम है, प्रिंटर का रोल ख़त्म है, और कार्ड मशीन नेटवर्क नहीं पकड़ रही।",
+      "start": 8.44,
+      "end": 13.703
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Problem bill banate waqt nahi hui. Problem subah hui, jab counter bina check kiye khola gaya.",
+      "say": "प्रॉब्लम बिल बनाते वक़्त नहीं हुई। प्रॉब्लम सुबह हुई, जब काउंटर बिना चेक किए खोला गया।",
+      "start": 13.793,
+      "end": 19.23
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Isliye har cashier ke liye counter opening ek routine hai. Store khulne se pehle chaar cheezein check kijiye:",
+      "say": "इसलिए हर कैशियर के लिए काउंटर ओपनिंग एक रूटीन है। स्टोर खुलने से पहले चार चीज़ें चेक कीजिए:",
+      "start": 19.32,
+      "end": 25.31
+    },
+    {
+      "id": "l5",
+      "text": "Float, POS login, printer, aur payment devices.",
+      "say": "फ़्लोट, पीओएस लॉगिन, प्रिंटर, और पेमेंट डिवाइसेज़।",
+      "start": 25.4,
+      "end": 29.383
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Pehla, float. Float woh fixed opening cash hai jo counter ko diya jaata hai, taaki pehle bill se hi aap change lauta sakein.",
+      "say": "पहला, फ़्लोट। फ़्लोट वो फ़िक्स्ड ओपनिंग कैश है जो काउंटर को दिया जाता है, ताकि पहले बिल से ही आप चेंज लौटा सकें।",
+      "start": 29.473,
+      "end": 36.75
+    },
+    {
+      "id": "l7",
+      "text": "Amount aapke store ka SOP tay karta hai. Float ko manager ke saamne denomination-wise giniye: har note aur sikka alag.",
+      "say": "अमाउंट आपके स्टोर का एसओपी तय करता है। फ़्लोट को मैनेजर के सामने डिनॉमिनेशन-वाइज़ गिनिए: हर नोट और सिक्का अलग।",
+      "start": 36.84,
+      "end": 44.243
+    },
+    {
+      "id": "l8",
+      "text": "Chhote note aur sikke kaafi hone chahiye, kyunki subah aksar bade note aate hain.",
+      "say": "छोटे नोट और सिक्के काफ़ी होने चाहिए, क्योंकि सुबह अक्सर बड़े नोट आते हैं।",
+      "start": 44.333,
+      "end": 48.67
+    },
+    {
+      "id": "l9",
+      "tag": "serious",
+      "text": "Total ko float sheet se milaiye. Kam ya zyada ho, toh pehla bill banane se pehle hi manager ko bataiye, aur dono sign kijiye.",
+      "say": "टोटल को फ़्लोट शीट से मिलाइए। कम या ज़्यादा हो, तो पहला बिल बनाने से पहले ही मैनेजर को बताइए, और दोनों साइन कीजिए।",
+      "start": 48.76,
+      "end": 56.11
+    },
+    {
+      "id": "l10",
+      "tag": "confident",
+      "text": "Doosra, POS login. Hamesha apni ID se login kijiye; kisi aur ki ID se kabhi nahi.",
+      "say": "दूसरा, पीओएस लॉगिन। हमेशा अपनी आईडी से लॉगिन कीजिए; किसी और की आईडी से कभी नहीं।",
+      "start": 56.2,
+      "end": 62.19
+    },
+    {
+      "id": "l11",
+      "text": "Har bill aapke naam par record hota hai. Screen par date, time aur counter number bhi check kijiye.",
+      "say": "हर बिल आपके नाम पर रिकॉर्ड होता है। स्क्रीन पर डेट, टाइम और काउंटर नंबर भी चेक कीजिए।",
+      "start": 62.28,
+      "end": 67.87
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Teesra, printer. Roll mein kaafi paper hai ya nahi, dekhiye. Kai rolls ke end mein rangeen patti aati hai; woh dikhe, toh roll badaliye.",
+      "say": "तीसरा, प्रिंटर। रोल में काफ़ी पेपर है या नहीं, देखिए। कई रोल्स के एंड में रंगीन पट्टी आती है; वो दिखे, तो रोल बदलिए।",
+      "start": 67.96,
+      "end": 76.257
+    },
+    {
+      "id": "l13",
+      "text": "Ek test print nikaaliye; print saaf aur padhne layak hona chahiye. Aur ek spare roll counter par hi rakhiye.",
+      "say": "एक टेस्ट प्रिंट निकालिए; प्रिंट साफ़ और पढ़ने लायक होना चाहिए। और एक स्पेयर रोल काउंटर पर ही रखिए।",
+      "start": 76.347,
+      "end": 82.51
+    },
+    {
+      "id": "l14",
+      "tag": "confident",
+      "text": "Chautha, payment devices. Card machine on ho, charge ho, aur network mein ho.",
+      "say": "चौथा, पेमेंट डिवाइसेज़। कार्ड मशीन ऑन हो, चार्ज हो, और नेटवर्क में हो।",
+      "start": 82.6,
+      "end": 87.697
+    },
+    {
+      "id": "l15",
+      "text": "UPI ka QR standee apni jagah par ho aur store ka hi ho. Soundbox on ho, aur uski awaaz sunaayi de.",
+      "say": "यूपीआई का क्यूआर स्टैंडी अपनी जगह पर हो और स्टोर का ही हो। साउंडबॉक्स ऑन हो, और उसकी आवाज़ सुनाई दे।",
+      "start": 87.787,
+      "end": 94.583
+    },
+    {
+      "id": "l16",
+      "tag": "warmly",
+      "text": "Ab wahi subah, routine ke saath. Bill ₹340, note ₹500.",
+      "say": "अब वही सुबह, रूटीन के साथ। बिल तीन सौ चालीस, नोट पाँच सौ।",
+      "start": 94.673,
+      "end": 99.15
+    },
+    {
+      "id": "l17",
+      "tag": "warmly",
+      "text": "Vikram float se ₹160 lautaata hai, receipt turant print hoti hai, aur customer ek minute mein bahar.",
+      "say": "विक्रम फ़्लोट से एक सौ साठ रुपये लौटाता है, रसीद तुरंत प्रिंट होती है, और कस्टमर एक मिनट में बाहर।",
+      "start": 99.24,
+      "end": 105.41
+    },
+    {
+      "id": "l18",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "text": "Yaad rakhiye: float, login, printer, payment. Counter tab kholiye, jab chaaron ready hon.",
+      "say": "याद रखिए: फ़्लोट, लॉगिन, प्रिंटर, पेमेंट। काउंटर तब खोलिए, जब चारों रेडी हों।",
+      "start": 105.96,
+      "end": 112.85
+    }
+  ],
+  "scenes": [
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "cashdesk",
+        "clock": "10:02",
+        "label": "10:02 · Pehla bill",
+        "cast": {
+          "associate": "vikram",
+          "customer": "arjun"
+        },
+        "alerts": {
+          "at": "l2",
+          "items": [
+            {
+              "spot": "drawer",
+              "text": "Change kam",
+              "delay": 0.52
+            },
+            {
+              "spot": "printer",
+              "text": "Roll khatam",
+              "delay": 2.0
+            },
+            {
+              "spot": "card",
+              "text": "No network",
+              "delay": 3.88
+            }
+          ]
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "camera": 860
+          },
+          {
+            "delay": 0.2,
+            "customer": {
+              "x": 610,
+              "look": "right",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 7.04,
+            "customer": {
+              "arms": "bill",
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Yeh ₹500 lijiye."
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 0.1,
+            "associate": {
+              "look": "down",
+              "mouth": "neutral"
+            },
+            "bubble": null
+          },
+          {
+            "at": "l2",
+            "delay": 5.4,
+            "customer": {
+              "arms": "fold",
+              "mouth": "neutral"
+            },
+            "bubble": null
+          },
+          {
+            "at": "l2",
+            "delay": 4.96,
+            "associate": {
+              "look": "left",
+              "arms": "open"
+            }
+          }
+        ],
+        "zoom": 1.2,
+        "focusY": 525
+      }
+    },
+    {
+      "type": "hook",
+      "from": "l3",
+      "kicker": "Asli wajah",
+      "text": "Problem bill par nahi. Problem subah ki thi.",
+      "highlight": "subah"
+    },
+    {
+      "type": "countertop",
+      "from": "l4",
+      "title": "Store khulne se pehle",
+      "zones": [
+        {
+          "zone": "drawer",
+          "label": "Float",
+          "sub": "Opening cash",
+          "at": "l5",
+          "delay": 0.04
+        },
+        {
+          "zone": "pos",
+          "label": "POS login",
+          "sub": "Apni ID",
+          "at": "l5",
+          "delay": 0.8
+        },
+        {
+          "zone": "printer",
+          "label": "Printer",
+          "sub": "Roll + test print",
+          "at": "l5",
+          "delay": 1.96
+        },
+        {
+          "zone": "payment",
+          "label": "Payment devices",
+          "sub": "Card · UPI · soundbox",
+          "at": "l5",
+          "delay": 2.84
+        }
+      ]
+    },
+    {
+      "type": "drawer",
+      "from": "l6",
+      "title": "Float",
+      "badge": "Udaaharan: ₹3,000",
+      "expected": 3000,
+      "def": {
+        "text": "Fixed opening cash, change ke liye",
+        "at": "l6",
+        "delay": 2.13
+      },
+      "slots": [
+        {
+          "d": "₹200",
+          "value": 200,
+          "count": 5,
+          "at": "l7",
+          "delay": 4.04
+        },
+        {
+          "d": "₹100",
+          "value": 100,
+          "count": 10,
+          "at": "l7",
+          "delay": 4.47
+        },
+        {
+          "d": "₹50",
+          "value": 50,
+          "count": 10,
+          "at": "l7",
+          "delay": 4.9
+        },
+        {
+          "d": "₹20",
+          "value": 20,
+          "count": 10,
+          "small": true,
+          "at": "l7",
+          "delay": 5.33
+        },
+        {
+          "d": "₹10",
+          "value": 10,
+          "count": 20,
+          "small": true,
+          "at": "l7",
+          "delay": 5.77
+        },
+        {
+          "d": "₹5",
+          "value": 5,
+          "count": 10,
+          "coin": true,
+          "small": true,
+          "at": "l7",
+          "delay": 6.2
+        },
+        {
+          "d": "₹2",
+          "value": 2,
+          "count": 15,
+          "coin": true,
+          "small": true,
+          "at": "l7",
+          "delay": 6.63
+        },
+        {
+          "d": "₹1",
+          "value": 1,
+          "count": 20,
+          "coin": true,
+          "small": true,
+          "at": "l7",
+          "delay": 7.06
+        }
+      ],
+      "small": {
+        "text": "Chhote note + sikke",
+        "at": "l8",
+        "delay": 0.04
+      },
+      "short": {
+        "slot": 1,
+        "text": "₹100 kam",
+        "at": "l9",
+        "delay": 1.58
+      },
+      "fix": {
+        "text": "Manager ko bataya, recount",
+        "at": "l9",
+        "delay": 5.2
+      },
+      "sign": {
+        "names": [
+          "Vikram",
+          "Ritu"
+        ],
+        "roles": [
+          "Cashier",
+          "Manager"
+        ],
+        "at": "l9",
+        "delay": 6.48
+      }
+    },
+    {
+      "type": "posscreen",
+      "from": "l10",
+      "user": "VIKRAM-2041",
+      "counter": "Counter 02",
+      "login": {
+        "at": "l10",
+        "delay": 3.16
+      },
+      "wrong": {
+        "text": "RITU-1187",
+        "note": "Kisi aur ki ID: kabhi nahi",
+        "at": "l10",
+        "delay": 4.0
+      },
+      "home": {
+        "at": "l11",
+        "delay": 0.1,
+        "rows": [
+          {
+            "k": "Cashier",
+            "v": "Vikram · 2041",
+            "at": "l11",
+            "delay": 0.96
+          },
+          {
+            "k": "Date",
+            "v": "Shanivaar, 17 Oct",
+            "at": "l11",
+            "delay": 2.88
+          },
+          {
+            "k": "Time",
+            "v": "09:48",
+            "at": "l11",
+            "delay": 3.44
+          },
+          {
+            "k": "Counter",
+            "v": "02",
+            "at": "l11",
+            "delay": 4.04
+          }
+        ]
+      },
+      "tag": {
+        "text": "Har bill: aapke naam par",
+        "at": "l11",
+        "delay": 1.27
+      }
+    },
+    {
+      "type": "printer",
+      "from": "l12",
+      "check": {
+        "at": "l12",
+        "delay": 1.48
+      },
+      "low": {
+        "text": "Rangeen patti = roll khatam hone wala",
+        "at": "l12",
+        "delay": 5.16
+      },
+      "swap": {
+        "text": "Naya roll",
+        "at": "l12",
+        "delay": 7.64
+      },
+      "test": {
+        "lines": [
+          "TEST PRINT",
+          "Counter 02",
+          "09:50",
+          "Print: saaf"
+        ],
+        "at": "l13",
+        "delay": 0.25
+      },
+      "spare": {
+        "text": "Spare roll, counter par",
+        "at": "l13",
+        "delay": 4.29
+      }
+    },
+    {
+      "type": "devices",
+      "from": "l14",
+      "items": [
+        {
+          "device": "card",
+          "title": "Card machine",
+          "checks": [
+            {
+              "text": "On",
+              "at": "l14",
+              "delay": 2.44
+            },
+            {
+              "text": "Charged",
+              "at": "l14",
+              "delay": 3.2
+            },
+            {
+              "text": "Network",
+              "at": "l14",
+              "delay": 4.2
+            }
+          ]
+        },
+        {
+          "device": "qr",
+          "title": "UPI QR standee",
+          "checks": [
+            {
+              "text": "Apni jagah",
+              "at": "l15",
+              "delay": 1.89
+            },
+            {
+              "text": "Store ka hi QR",
+              "at": "l15",
+              "delay": 2.85
+            }
+          ]
+        },
+        {
+          "device": "soundbox",
+          "title": "Soundbox",
+          "checks": [
+            {
+              "text": "On",
+              "at": "l15",
+              "delay": 4.61
+            },
+            {
+              "text": "Awaaz sunaayi de",
+              "at": "l15",
+              "delay": 5.65
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "from": "l16",
+      "visual": {
+        "set": "cashdesk",
+        "clock": "10:02",
+        "label": "Routine ke saath",
+        "cast": {
+          "associate": "vikram",
+          "customer": "arjun"
+        },
+        "printing": {
+          "at": "l17",
+          "delay": 2.68,
+          "tear": 4.36
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 610,
+              "snap": true,
+              "look": "right",
+              "arms": "bill",
+              "mouth": "smile"
+            },
+            "camera": 860
+          },
+          {
+            "at": "l16",
+            "delay": 2.13,
+            "bubble": {
+              "who": "customer",
+              "text": "Yeh ₹500 lijiye."
+            }
+          },
+          {
+            "at": "l17",
+            "delay": 0.44,
+            "associate": {
+              "arms": "bill"
+            },
+            "customer": {
+              "arms": "down"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Aapke ₹160, aur yeh rahi receipt."
+            }
+          },
+          {
+            "at": "l17",
+            "delay": 4.36,
+            "associate": {
+              "arms": "clasp"
+            },
+            "customer": {
+              "arms": "bag",
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Thank you!"
+            }
+          },
+          {
+            "at": "l17",
+            "delay": 5.8,
+            "customer": {
+              "x": -150,
+              "look": "left"
+            },
+            "bubble": null
+          }
+        ],
+        "zoom": 1.2,
+        "focusY": 525
+      }
+    },
+    {
+      "type": "opensign",
+      "from": "l18",
+      "closed": "Counter band",
+      "open": "Counter khula",
+      "items": [
+        {
+          "text": "Float",
+          "at": "l18",
+          "delay": 1.08
+        },
+        {
+          "text": "Login",
+          "at": "l18",
+          "delay": 1.96
+        },
+        {
+          "text": "Printer",
+          "at": "l18",
+          "delay": 2.71
+        },
+        {
+          "text": "Payment",
+          "at": "l18",
+          "delay": 3.52
+        }
+      ],
+      "flip": {
+        "at": "l18",
+        "delay": 5.0
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

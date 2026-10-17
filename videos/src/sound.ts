@@ -297,6 +297,48 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.tip) add('pop-high', d(s.tip, 200) + 3, 0.38);
         break;
       }
+      case 'countertop':
+        s.zones.forEach((z, j) => add('pop', at(z.at, startF, 40 + j * 30) + Math.round((z.delay ?? 0) * fps) + 4, 0.4));
+        break;
+      case 'drawer': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.slots.forEach((x, j) => add('click', d(x, 30 + j * 14) + 3, 0.34));
+        if (s.small) add('pop-high', d(s.small, 0) + 2, 0.3);
+        if (s.short) add('pop', d(s.short, 0) + 2, 0.42);
+        if (s.fix) add('chime', d(s.fix, 0) + 6, 0.3);
+        if (s.sign) add('tick', d(s.sign, 0) + 2, 0.26);
+        break;
+      }
+      case 'posscreen': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        for (let k = 0; k < 4; k++) add('tick', startF + 10 + k * 7, 0.14);
+        add('click', d(s.login, 60) + 1, 0.4);
+        if (s.wrong) add('pop', d(s.wrong, 0) + 2, 0.4);
+        s.home.rows.forEach((r, j) => add('tick', d(r, 150 + j * 20) + 2, 0.28));
+        if (s.tag) add('pop-high', d(s.tag, 0) + 3, 0.3);
+        break;
+      }
+      case 'printer': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.check) add('tick', d(s.check, 20) + 2, 0.3);
+        add('pop', d(s.low, 60) + 2, 0.4);
+        add('whoosh-soft', d(s.swap, 120), 0.32);
+        const t = d(s.test, 160);
+        for (let k = 0; k < 5; k++) add('tick', t + k * 9, 0.16);
+        add('chime', t + 52, 0.28);
+        if (s.spare) add('pop', d(s.spare, 0) + 6, 0.34);
+        break;
+      }
+      case 'devices':
+        s.items.forEach((it, i) => it.checks.forEach((c, j) => add('click', at(c.at, startF, 20 + i * 60 + j * 16) + Math.round((c.delay ?? 0) * fps) + 2, 0.34)));
+        break;
+      case 'opensign': {
+        s.items.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 20) + Math.round((x.delay ?? 0) * fps) + 2, 0.3));
+        const f = at(s.flip.at, startF, 150) + Math.round((s.flip.delay ?? 0) * fps);
+        add('whoosh', f, 0.34);
+        add('chime', f + 14, 0.32);
+        break;
+      }
       case 'chapter':
         add('whoosh-soft', startF, 0.26);
         break;

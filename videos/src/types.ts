@@ -279,6 +279,57 @@ export type Scene = SceneBase &
         tip?: { text: string; at?: string; delay?: number };
       }
     | {
+        // overhead map of the billing counter: numbered pins drop on each zone
+        type: 'countertop';
+        title?: string;
+        zones: { zone: 'drawer' | 'pos' | 'printer' | 'payment'; label: string; sub?: string; at?: string; delay?: number }[];
+      }
+    | {
+        // float count: an open cash tray fills slot by slot beside a float sheet
+        type: 'drawer';
+        title: string;
+        badge?: string;
+        expected: number;
+        def?: { text: string; at?: string; delay?: number };
+        slots: { d: string; value: number; count: number; coin?: boolean; small?: boolean; at?: string; delay?: number }[];
+        small?: { text: string; at?: string; delay?: number }; // rings the small notes and coins
+        short?: { slot: number; text: string; at?: string; delay?: number }; // that slot counted one short until `fix`
+        fix?: { text: string; at?: string; delay?: number };
+        sign?: { names: [string, string]; roles: [string, string]; at?: string; delay?: number };
+      }
+    | {
+        // POS terminal: own-ID login, then the home screen with checked rows
+        type: 'posscreen';
+        user: string;
+        counter: string;
+        login: { at?: string; delay?: number };
+        wrong?: { text: string; note: string; at?: string; delay?: number };
+        home: { at?: string; delay?: number; rows: { k: string; v: string; at?: string; delay?: number }[] };
+        tag?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // receipt printer in profile: roll check, end-of-roll stripe, new roll, test print, spare roll
+        type: 'printer';
+        check?: { at?: string; delay?: number };
+        low: { text: string; at?: string; delay?: number };
+        swap: { text: string; at?: string; delay?: number };
+        test: { lines: string[]; at?: string; delay?: number };
+        spare?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // payment devices as cards; each check ticks and lights the device
+        type: 'devices';
+        items: { device: 'card' | 'qr' | 'soundbox'; title: string; checks: { text: string; at?: string; delay?: number }[] }[];
+      }
+    | {
+        // hanging counter sign: checks tick on the closed side, then it flips open
+        type: 'opensign';
+        closed: string;
+        open: string;
+        items: { text: string; at?: string; delay?: number }[];
+        flip: { at?: string; delay?: number };
+      }
+    | {
         type: 'docshot';
         visual: Visual;
         push?: [number, number]; // scale from → to across the shot (Ken Burns)

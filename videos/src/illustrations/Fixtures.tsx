@@ -1356,3 +1356,143 @@ export const OrderDesk: React.FC<{ x: number; width?: number }> = ({ x, width = 
     </g>
   );
 };
+
+// ---------- cash desk (brand-store billing counter at opening time)
+
+// Round wall clock showing a fixed time ("10:02").
+export const WallClock: React.FC<{ x: number; y: number; r?: number; time: string }> = ({ x, y, r = 56, time }) => {
+  const [h, m] = time.split(':').map(Number);
+  const ma = (m / 60) * 360, ha = ((h % 12) / 12) * 360 + (m / 60) * 30;
+  const hand = (deg: number, len: number, w: number, c: string) => (
+    <line x1={x} y1={y} x2={x + Math.sin((deg * Math.PI) / 180) * len} y2={y - Math.cos((deg * Math.PI) / 180) * len} stroke={c} strokeWidth={w} strokeLinecap="round" />
+  );
+  return (
+    <g>
+      <circle cx={x} cy={y} r={r + 8} fill={P.ink} />
+      <circle cx={x} cy={y} r={r} fill={P.surface} />
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        return <line key={i} x1={x + Math.sin(a) * (r - 6)} y1={y - Math.cos(a) * (r - 6)} x2={x + Math.sin(a) * (r - (i % 3 ? 12 : 18))} y2={y - Math.cos(a) * (r - (i % 3 ? 12 : 18))} stroke={P.inkSoft} strokeWidth={i % 3 ? 2 : 4} />;
+      })}
+      {hand(ha, r * 0.5, 7, P.ink)}
+      {hand(ma, r * 0.78, 5, P.ink)}
+      <circle cx={x} cy={y} r={6} fill={P.lime} stroke={P.ink} strokeWidth={2} />
+    </g>
+  );
+};
+
+// Wall shelf behind the counter: folded carry bags and gift boxes.
+export const BagShelf: React.FC<{ x: number; width?: number }> = ({ x, width = 420 }) => {
+  const y1 = FLOOR - 470, y2 = FLOOR - 300;
+  return (
+    <g>
+      {[y1, y2].map((y, r) => (
+        <g key={r}>
+          <rect x={x} y={y} width={width} height={14} rx={4} fill="#D9CBB4" stroke="#BFAF94" strokeWidth={2} />
+          {Array.from({ length: Math.floor((width - 20) / 70) }, (_, i) => {
+            const bx = x + 16 + i * 70, c = r ? ['#E7DCC8', P.ink, '#C9785B', '#E7DCC8', '#9DB4CF'][i % 5] : ['#D9CBB4', '#F2F0EA', '#B9BBC2', '#D9CBB4', '#F2F0EA'][i % 5];
+            return r ? (
+              <g key={i}>
+                <rect x={bx} y={y - 74} width={56} height={74} rx={4} fill={c} stroke="rgba(21,23,28,0.18)" strokeWidth={2} />
+                <path d={`M${bx + 16} ${y - 74} q12 -18 24 0`} stroke={P.bag} strokeWidth={3} fill="none" />
+              </g>
+            ) : (
+              <g key={i}>
+                <rect x={bx} y={y - 52} width={58} height={52} rx={4} fill={c} stroke="rgba(21,23,28,0.18)" strokeWidth={2} />
+                <rect x={bx + 24} y={y - 52} width={10} height={52} fill={i % 2 ? P.lime : '#C9785B'} opacity={0.8} />
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </g>
+  );
+};
+
+// The cash desk: counter body, POS monitor, receipt printer (a slip rises
+// from it while `print` > 0), card machine, UPI QR standee and a soundbox.
+export const CashDesk: React.FC<{ x: number; width?: number; print?: number }> = ({ x, width = 660, print = 0 }) => {
+  const top = FLOOR - 250;
+  // customer end (left): card machine, QR standee, soundbox; then the printer
+  // beside the cashier and the monitor at the far end, so the cashier stays visible
+  const card = x + 20, qr = x + 90, sound = x + 160, prn = x + 280, mon = x + width - 130;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={244} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x - 10} y={top - 14} width={width + 20} height={22} rx={8} fill="#E3E1DA" stroke={P.borderStrong} strokeWidth={2} />
+      <rect x={x + 30} y={top + 44} width={width - 60} height={56} rx={10} fill={P.ink} />
+      <rect x={x + 48} y={top + 64} width={30} height={14} rx={4} fill={P.lime} />
+      <rect x={x + 92} y={top + 66} width={150} height={10} rx={4} fill="rgba(255,255,255,0.35)" />
+      {/* card machine */}
+      <g transform={`translate(${card} ${top - 14})`}>
+        <rect x={0} y={-78} width={58} height={78} rx={10} fill={P.inkSoft} />
+        <rect x={8} y={-70} width={42} height={26} rx={4} fill="#9DB4CF" />
+        {[0, 1, 2].map((i) => <rect key={i} x={10 + i * 13} y={-36} width={9} height={9} rx={2} fill={P.surface} />)}
+        {[0, 1, 2].map((i) => <rect key={i} x={10 + i * 13} y={-22} width={9} height={9} rx={2} fill={P.surface} />)}
+      </g>
+      {/* QR standee */}
+      <g transform={`translate(${qr} ${top - 14})`}>
+        <path d="M-6 0 L66 0 L60 -10 L0 -10 Z" fill={P.steel} />
+        <rect x={2} y={-118} width={56} height={108} rx={6} fill={P.surface} stroke={P.ink} strokeWidth={3} />
+        <rect x={2} y={-118} width={56} height={22} rx={6} fill={P.ink} />
+        <text x={30} y={-101} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={15} fill={P.lime}>UPI</text>
+        {[0, 1, 2, 3, 4].map((r) => [0, 1, 2, 3, 4].map((c) => ((r * 7 + c * 3) % 5 < 3 || (r < 2 && c < 2) ? <rect key={`${r}${c}`} x={10 + c * 8.4} y={-88 + r * 8.4} width={7.6} height={7.6} fill={P.ink} /> : null)))}
+        <rect x={10} y={-34} width={40} height={8} rx={3} fill={P.borderStrong} />
+      </g>
+      {/* soundbox */}
+      <g transform={`translate(${sound} ${top - 14})`}>
+        <rect x={0} y={-54} width={64} height={54} rx={14} fill="#3A3D45" />
+        {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <circle key={`${r}${c}`} cx={14 + c * 12} cy={-40 + r * 11} r={3} fill="#8E9098" />))}
+        <circle cx={56} cy={-46} r={4} fill={P.lime} />
+      </g>
+      {/* monitor */}
+      <g transform={`translate(${mon} ${top - 14})`}>
+        <rect x={-8} y={-70} width={16} height={70} fill={P.steel} />
+        <rect x={-110} y={-200} width={220} height={140} rx={12} fill={P.ink} />
+        <rect x={-98} y={-188} width={196} height={116} rx={6} fill="#2F3A4A" />
+        <rect x={-84} y={-172} width={90} height={12} rx={4} fill={P.lime} />
+        {[0, 1, 2].map((i) => <rect key={i} x={-84} y={-150 + i * 22} width={150 - i * 30} height={9} rx={4} fill="rgba(255,255,255,0.35)" />)}
+      </g>
+      {/* receipt printer */}
+      <g transform={`translate(${prn} ${top - 14})`}>
+        {print > 0 ? (
+          <g>
+            <rect x={-30} y={-70 - 130 * print} width={60} height={130 * print} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+            {[0, 1, 2, 3].map((i) => (-70 - 130 * print + 18 + i * 22 < -78 ? <rect key={i} x={-20} y={-70 - 130 * print + 14 + i * 22} width={i === 3 ? 26 : 40} height={6} rx={2} fill={P.inkSoft} /> : null))}
+          </g>
+        ) : null}
+        <path d="M-50 0 L50 0 L46 -62 Q46 -76 32 -76 L-32 -76 Q-46 -76 -46 -62 Z" fill="#2F3238" />
+        <rect x={-34} y={-74} width={68} height={6} rx={3} fill="#15171C" />
+        <circle cx={34} cy={-20} r={5} fill={P.lime} />
+      </g>
+    </g>
+  );
+};
+
+// Warning pills on the cash desk: pill centre and the device it points at.
+export const cashDeskSpots = (x: number) => ({
+  card: { x: x + 120, y: 330, ax: x + 49, ay: FLOOR - 340 },
+  printer: { x: x + 280, y: 250, ax: x + 280, ay: FLOOR - 350 },
+  drawer: { x: x + 380, y: FLOOR - 170 },
+});
+
+// Red warning pill with an exclamation badge, popping in with `p`.
+export const AlertPill: React.FC<{ x: number; y: number; text: string; p: number; ax?: number; ay?: number }> = ({ x, y, text, p, ax, ay }) => {
+  const w = 60 + text.length * 17;
+  return (
+    <g opacity={Math.min(1, p * 1.6)}>
+      {ax !== undefined && ay !== undefined ? (
+        <g>
+          <line x1={x} y1={y} x2={x + (ax - x) * Math.min(1, p)} y2={y + (ay - y) * Math.min(1, p)} stroke="#E5484D" strokeWidth={4} strokeDasharray="10 7" />
+          <circle cx={ax} cy={ay} r={10} fill="#E5484D" stroke={P.surface} strokeWidth={3} opacity={p > 0.9 ? 1 : 0} />
+        </g>
+      ) : null}
+    <g transform={`translate(${x} ${y}) scale(${0.6 + 0.4 * p})`}>
+      <rect x={-w / 2} y={-30} width={w} height={60} rx={30} fill="#E5484D" stroke={P.ink} strokeWidth={3} />
+      <circle cx={-w / 2 + 30} cy={0} r={17} fill={P.surface} />
+      <text x={-w / 2 + 30} y={9} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={850} fontSize={26} fill="#E5484D">!</text>
+      <text x={-w / 2 + 56} y={10} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={28} fill={P.surface}>{text}</text>
+    </g>
+    </g>
+  );
+};

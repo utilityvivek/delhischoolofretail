@@ -89,7 +89,15 @@ line lights up word by word), `form` (consent-first sign-up: locked field, purpo
 customer's choice, consent tick) and `swipe` (statement cards stamped SAHI/GALAT
 and flicked into bins), `loop` (a cycle of stations with a circling customer token
 and a visit counter), `tower` (habits stack as bricks; a crack topples the top ones)
-and `notecard` (clipped customer card: facts written in, consent toggle, tip)
+and `notecard` (clipped customer card: facts written in, consent toggle, tip),
+and the billing-counter devices (course 4, `src/scenes/Counter.tsx`): `countertop` (overhead counter
+map, numbered pins drop on drawer / POS / printer / payment zones), `drawer` (open cash tray fills slot by
+slot beside a float sheet; `small` rings the small notes, `short` counts one slot short until `fix`,
+`sign` scribbles two signatures), `posscreen` (own-ID login typed on a POS screen, struck-out colleague
+ID sticky, then home rows ticked), `printer` (receipt printer with a window on the roll: magnifier
+check, end-of-roll stripe, new roll, test print rising, spare roll), `devices` (card machine, UPI QR
+standee, soundbox cards; each check lights the device) and `opensign` (hanging counter sign: checks
+tick on the closed side, then it flips to the lime open side),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -159,7 +167,10 @@ counter, policy board), `beauty` (department-store beauty counter: tester table,
 glass counter with mirror, staff-room door), `checkout` (hypermarket tills with numbered lane lights,
 a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead), `eyewear`
 (eye-test corner, frame wall, ready-for-pickup shelf, order desk with phone; `arms: "phone"` puts a phone
-to the ear), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
+to the ear), `cashdesk` (brand-store cash desk: card machine, UPI QR standee, soundbox, receipt printer and
+POS monitor, bag shelf, wall clock; `clock` sets the time, `alerts` pins red warning pills with leader lines
+to the drawer / printer / card machine, `printing` raises a receipt from the printer and `tear` removes it;
+use `zoom: 1.2, focusY: 525` and a first-beat `camera: 860` so the reel frames both people), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
@@ -245,7 +256,10 @@ three for a new course and let the owner pick:
    (three-step warm handover) and `handslip` (printable handover slip), `hourglass` (long vs short waits),
    `lanemap` (wrong vs right move when a till opens) and `queuecard` (printable till card with blanks),
    `weekstrip` (a week, without vs with follow-up), `trustscale`, `callflow` (parts of a delay call) and
-   `promiselog` (printable promise register).
+   `promiselog` (printable promise register), `countermap` (overhead counter with numbered zones + legend),
+   `floatsheet` (printable float count sheet: worked example column, blanks for today, signatures) and
+   `opencheck` (cut-out counter-opening checklist in four groups). Block CSS is global: give new classes a
+   block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is
