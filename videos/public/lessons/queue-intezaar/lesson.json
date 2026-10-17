@@ -210,7 +210,7 @@
       "reel": {
         "zoom": 0.8,
         "camera": 1150,
-        "focusY": 470
+        "focusY": 600
       }
     },
     {
@@ -279,7 +279,8 @@
             "at": "l5",
             "delay": 2.44
           }
-        ]
+        ],
+        "reelTop": 260
       },
       "visual": {
         "set": "checkout",
@@ -626,7 +627,7 @@
       "reel": {
         "zoom": 0.9,
         "camera": 1500,
-        "focusY": 500
+        "focusY": 660
       }
     },
     {

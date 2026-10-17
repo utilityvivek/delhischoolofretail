@@ -287,7 +287,7 @@ export type Scene = SceneBase &
         tag?: string; // small corner tag, e.g. "Udaaharan"
         stamp?: { text: string; at?: string; delay?: number };
         lowerThird?: { name: string; role: string; side?: 'left' | 'right'; at?: string; delay?: number }; // side: landscape only
-        meter?: { label: string; points: { value: number; at?: string; delay?: number }[] };
+        meter?: { label: string; reelTop?: number; points: { value: number; at?: string; delay?: number }[] };
         talk?: { rows: { who: string; color: 'coral' | 'lime'; segments: [number, number][] }[]; at?: string; seconds: number };
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16

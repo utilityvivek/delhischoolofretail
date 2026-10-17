@@ -345,8 +345,10 @@
           "slug": "lambi-queue-aur-intezaar-ki-shikayat",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Lambi queue aur intezaar ki shikayat"
+          "status": "done",
+          "titleHi": "Lambi queue aur intezaar ki shikayat",
+          "lessonSlug": "queue-intezaar",
+          "format": "documentary"
         },
         {
           "n": 9,

@@ -121,7 +121,11 @@ a film contact sheet, frames circled in grease pencil), and on `docshot` a `cloc
 "handle it yourself" lamp), `docecho` (the customer's story repeated as stacked echoes, ×n badge, a
 survey number), `docradio` (walkie-talkie close-up: LCD channel, TX/RX lights, radio log), `dochandover`
 (handover slip filled row by row, passed to the manager's chip; `stay` and a "0 times repeated"
-counter), `docflow` (decision flowchart recap) and on `docshot` `flags` (warning pills). Reel lower
+counter), `docflow` (decision flowchart recap), `docqueue` (top-down checkout lanes as rows of dots: a
+lane opens, the wrong move (back of the line rushes) then the right move (front goes, rest step up)),
+`dochourglass` (what makes a wait feel long vs short, pair by pair) and `docreceipt` (a POS receipt
+printing the recap with a total), and on `docshot` `flags` (warning pills; `meter.reelTop` moves the
+meter on reels). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
 in a blazer via `managerLook`). Vary the devices from one doc lesson
@@ -150,7 +154,8 @@ style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (
 `supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `ethnic` (wedding wear: mannequins, alteration counter, seating
 corner, background shoppers), `whitegoods` (washing machines, fridges, delivery desk), `fashion` (rack, wall cubbies, exchange
 counter, policy board), `beauty` (department-store beauty counter: tester table, lit skin-care wall,
-glass counter with mirror, staff-room door), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
+glass counter with mirror, staff-room door), `checkout` (hypermarket tills with numbered lane lights,
+a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
@@ -233,7 +238,8 @@ three for a new course and let the owner pick:
    mistake elsewhere → the one owning line), `podium` (research ranking), `ledger` (galti ka hisaab with a
    verdict stamp), `sopcard` (printable SOP card, new step highlighted) and `fixnote` (team note after a mistake), `lamps`
    (escalation signs as coloured lamps with examples), `escflow` (when-to-escalate flowchart), `handoff`
-   (three-step warm handover) and `handslip` (printable handover slip).
+   (three-step warm handover) and `handslip` (printable handover slip), `hourglass` (long vs short waits),
+   `lanemap` (wrong vs right move when a till opens) and `queuecard` (printable till card with blanks).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

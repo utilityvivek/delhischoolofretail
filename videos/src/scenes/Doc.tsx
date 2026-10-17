@@ -107,7 +107,7 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
           </div>
         </div>
       ) : null}
-      {scene.meter ? <Meter meter={scene.meter} top={R ? 1150 : imgBottom - 330} right={R ? pad : width - pad - 460} /> : null}
+      {scene.meter ? <Meter meter={scene.meter} top={R ? scene.meter.reelTop ?? 1150 : imgBottom - 330} right={R ? pad : width - pad - 460} /> : null}
       {scene.talk ? <TalkBars talk={scene.talk} left={pad} top={R ? 1150 : imgBottom - 300} /> : null}
       {scene.notes ? <Notes notes={scene.notes} right={pad} top={R ? 1060 : imgTop + 60} /> : null}
       {scene.options ? <Options options={scene.options} left={pad} top={R ? 990 : imgBottom - 450} /> : null}
@@ -1826,8 +1826,8 @@ export const DocQueue: React.FC<{ scene: Extract<Scene, { type: 'docqueue' }> }>
   const mv = (f: number, d = 22) => interpolate(frame - f, [0, d], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   // geometry: slot k of lane i (k = 0 is the front, next to the till)
   const L = R
-    ? { x0: 120, x1: width - 120, tillY: 330, step: 92, top: 300, bottom: 1300 }
-    : { y0: 210, y1: 800, tillX: 1560, step: 92 };
+    ? { x0: 120, x1: width - 120, tillY: 400, step: 88, top: 300, bottom: 1150 }
+    : { y0: 210, y1: 770, tillX: 1320, step: 92 };
   const laneC = (i: number) => (R ? (L as any).x0 + ((i + 0.5) * ((L as any).x1 - (L as any).x0)) / n : (L as any).y0 + ((i + 0.5) * ((L as any).y1 - (L as any).y0)) / n);
   const pos = (i: number, slot: number) => (R ? { x: laneC(i), y: (L as any).tillY + 120 + slot * (L as any).step } : { x: (L as any).tillX - 120 - slot * (L as any).step, y: laneC(i) });
   const laneOpen = (i: number) => scene.lanes[i].open || (scene.open?.lane === i && frame >= openF);
@@ -1861,8 +1861,9 @@ export const DocQueue: React.FC<{ scene: Extract<Scene, { type: 'docqueue' }> }>
       );
     }
   });
+  // labels sit beside the new till (landscape) or under the lanes (reel), clear of the dots
   const tag = (txt: string, x: number, y: number, col: string, p: number, mark: string) => (p <= 0.01 ? null : (
-    <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%, -100%)', opacity: p, display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(14,15,18,0.9)', border: `3px solid ${col}`, color: C.surface, borderRadius: 12, padding: R ? '8px 16px' : '8px 16px', fontFamily: FONT, fontSize: R ? 30 : 30, fontWeight: 760, whiteSpace: 'nowrap' }}>
+    <div style={{ position: 'absolute', left: x, top: y, transform: R ? 'translate(-50%, 0)' : 'translate(0, -50%)', opacity: p, display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(14,15,18,0.9)', border: `3px solid ${col}`, color: C.surface, borderRadius: 12, padding: R ? '8px 16px' : '8px 16px', fontFamily: FONT, fontSize: R ? 30 : 30, fontWeight: 760, whiteSpace: 'nowrap' }}>
       <span style={{ color: col, fontWeight: 900 }}>{mark}</span>{txt}
     </div>
   ));
@@ -1870,7 +1871,8 @@ export const DocQueue: React.FC<{ scene: Extract<Scene, { type: 'docqueue' }> }>
   const rTo = scene.right ? pos(scene.right.to, 0) : { x: 0, y: 0 };
   return (
     <AbsoluteFill style={{ background: '#1B1D21', fontFamily: FONT }}>
-      {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 236 : 166, textAlign: 'center', fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+      {/* the caption takes over the kicker's place, clear of the subtitles */}
+      {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 236 : 166, textAlign: 'center', fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k * (1 - mv(capF, 8)) }}>{scene.kicker}</div> : null}
       <svg width={width} height={R ? 1920 : 1080} style={{ position: 'absolute', inset: 0 }}>
         {/* floor tiles */}
         {Array.from({ length: 30 }, (_, j) => <line key={j} x1={j * 80} y1={0} x2={j * 80} y2={1920} stroke="rgba(255,255,255,0.03)" strokeWidth={2} />)}
@@ -1895,15 +1897,15 @@ export const DocQueue: React.FC<{ scene: Extract<Scene, { type: 'docqueue' }> }>
               <rect x={(L as any).tillX} y={y - h / 2 + 10} width={180} height={h - 20} rx={14} fill={on ? '#2E3238' : '#24262B'} stroke={on ? C.lime : '#3A3C42'} strokeWidth={4} />
               <text x={(L as any).tillX + 70} y={y + 18} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={50} fill={on ? C.lime : '#55575E'}>{ln.n}</text>
               <circle cx={(L as any).tillX + 142} cy={y} r={11} fill={on ? C.lime : '#4A4C52'} opacity={0.4 + 0.6 * lit} />
-              {!on ? <text x={(L as any).tillX + 200} y={y + 10} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={24} fill="#6A6C72">band</text> : null}
+              {!on && !(scene.open?.lane === i && frame >= openF) ? <text x={(L as any).tillX + 200} y={y + 10} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={24} fill="#6A6C72">band</text> : null}
             </g>
           );
         })}
         {dots}
       </svg>
-      {scene.wrong ? tag(scene.wrong.label, wTo.x, wTo.y - (R ? 60 : 50), RED, Math.min(wrongP, undo), '✕') : null}
-      {scene.right ? tag(scene.right.label, rTo.x, rTo.y - (R ? 60 : 50), C.lime, rightP, '✓') : null}
-      {scene.caption && frame >= capF ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 1330 : 820, textAlign: 'center', fontSize: R ? 40 : 38, fontWeight: 760, color: C.surface, opacity: mv(capF, 12) }}>{scene.caption.text}</div> : null}
+      {scene.wrong ? tag(scene.wrong.label, R ? width / 2 : (L as any).tillX + 200, R ? 1170 : wTo.y, RED, Math.min(wrongP, undo), '✕') : null}
+      {scene.right ? tag(scene.right.label, R ? width / 2 : (L as any).tillX + 200, R ? 1170 : rTo.y, C.lime, rightP, '✓') : null}
+      {scene.caption && frame >= capF ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 226 : 156, textAlign: 'center', fontSize: R ? 40 : 40, fontWeight: 800, color: C.lime, letterSpacing: '-0.01em', opacity: mv(capF, 12) }}>{scene.caption.text}</div> : null}
     </AbsoluteFill>
   );
 };
