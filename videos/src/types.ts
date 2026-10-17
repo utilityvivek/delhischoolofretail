@@ -330,6 +330,59 @@ export type Scene = SceneBase &
         flip: { at?: string; delay?: number };
       }
     | {
+        // scanner close-up beside the POS item list: beep rings, a missed beep, a double scan fixed
+        type: 'scanbeam';
+        counter: string;
+        scans: { name: string; price: string; beep?: boolean; dup?: boolean; at?: string; delay?: number }[];
+        checks?: { text: string; at?: string; delay?: number }[];
+        fix?: { at?: string; delay?: number };
+      }
+    | {
+        // look-alike items at one price: one scan x3 (stock wrong) vs each scanned (stock right)
+        type: 'skusplit';
+        price: string;
+        items: { name: string; color: string; code: string }[];
+        same?: { at?: string; delay?: number };
+        diff?: { at?: string; delay?: number };
+        qty?: { text: string; at?: string; delay?: number };
+        wrong: { at?: string; delay?: number };
+        right: { at?: string; delay?: number };
+        stock?: { at?: string; delay?: number };
+      }
+    | {
+        // a damaged barcode: no read, two don'ts struck, the digits typed in, a fallback
+        type: 'barcodefix';
+        code: string;
+        fail: { at?: string; delay?: number };
+        donts: { text: string; at?: string; delay?: number }[];
+        type_: { at?: string; delay?: number };
+        found: { text: string; at?: string; delay?: number };
+        fallback?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // a scan line sweeps a loaded trolley; the bottom tray was missed until asked
+        type: 'trolleyscan';
+        sweep: { at?: string; delay?: number };
+        miss: { text: string; at?: string; delay?: number };
+        ask?: { text: string; at?: string; delay?: number };
+        done?: { at?: string; delay?: number };
+      }
+    | {
+        // top-down lane paths: rushed (searching, rescanning) vs one straight line; a glass wipe
+        type: 'scanpath';
+        bad: { label: string; notes: string[]; at?: string; delay?: number };
+        good: { label: string; notes: string[]; at?: string; delay?: number };
+        wipe?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // recap as a barcode: rules appear as its digit groups, then a laser sweep and a beep
+        type: 'barcoderecap';
+        items: { text: string; at?: string; delay?: number }[];
+        sweep: { at?: string; delay?: number };
+        badge: string;
+        foot?: string;
+      }
+    | {
         type: 'docshot';
         visual: Visual;
         push?: [number, number]; // scale from → to across the shot (Ken Burns)

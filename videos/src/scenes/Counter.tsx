@@ -8,24 +8,24 @@ import type { Scene } from '../types';
 // count, the POS login screen, the receipt printer, the payment devices and
 // the hanging OPEN sign.
 
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-const RED = '#E5484D';
+export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+export const RED = '#E5484D';
 type Cue = { at?: string; delay?: number } | undefined;
 
-function useCue() {
+export function useCue() {
   const { frame, fps, at } = useScene();
   const cue = (c: Cue, fb = Infinity) => (c ? at(c.at, fb) + Math.round((c.delay ?? 0) * fps) : Infinity);
   const pop = (f: number, cfg: keyof typeof SPRING = 'pop') => spring({ frame: Number.isFinite(f) ? frame - f : -1, fps, config: SPRING[cfg] });
   return { frame, fps, cue, pop };
 }
 
-const Tick: React.FC<{ size: number; on: number }> = ({ size, on }) => (
+export const Tick: React.FC<{ size: number; on: number }> = ({ size, on }) => (
   <span style={{ width: size, height: size, borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center', background: on > 0.01 ? C.lime : 'transparent', border: `3px solid ${on > 0.01 ? C.ink : C.borderStrong}`, transform: `scale(${0.8 + 0.2 * Math.min(1, on)})` }}>
     <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 24 24"><path d="M4 12.5 L10 18 L20 6" fill="none" stroke={C.ink} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={30} strokeDashoffset={30 * (1 - Math.min(1, on))} /></svg>
   </span>
 );
 
-const Kicker: React.FC<{ text: string; p: number; size?: number }> = ({ text, p, size = 32 }) => (
+export const Kicker: React.FC<{ text: string; p: number; size?: number }> = ({ text, p, size = 32 }) => (
   <div style={{ alignSelf: 'flex-start', fontFamily: FONT, fontSize: size, fontWeight: 650, background: C.ink, color: C.surface, borderRadius: 999, padding: '10px 26px', opacity: p, transform: `translateX(${(1 - p) * -24}px)` }}>{text}</div>
 );
 

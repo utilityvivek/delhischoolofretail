@@ -387,8 +387,9 @@
           "slug": "sahi-scan-tez-scan",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Sahi scan, tez scan"
+          "status": "done",
+          "titleHi": "Sahi scan, tez scan",
+          "lessonSlug": "sahi-scan"
         },
         {
           "n": 3,

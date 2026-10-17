@@ -97,7 +97,14 @@ slot beside a float sheet; `small` rings the small notes, `short` counts one slo
 ID sticky, then home rows ticked), `printer` (receipt printer with a window on the roll: magnifier
 check, end-of-roll stripe, new roll, test print rising, spare roll), `devices` (card machine, UPI QR
 standee, soundbox cards; each check lights the device) and `opensign` (hanging counter sign: checks
-tick on the closed side, then it flips to the lime open side),
+tick on the closed side, then it flips to the lime open side), and the scanning devices
+(`src/scenes/Scan.tsx`): `scanbeam` (flatbed scanner close-up beside the POS list: items cross the glass,
+beep rings, a `beep: false` miss, a `dup` double scan struck by `fix`, `checks` chips for naam/price/qty),
+`skusplit` (look-alike cups at one price: one scan ×n vs each scanned, with the stock-record verdict),
+`barcodefix` (damaged label: no read, two struck don'ts, digits typed in, item found, fallback chip),
+`trolleyscan` (scan line sweeps a loaded trolley; the bottom tray is missed until asked), `scanpath`
+(top-down lane: rushed path vs one straight line, plus a glass wipe) and `barcoderecap` (rules appear as a
+barcode's digit groups, then a laser sweep and beep),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -170,13 +177,17 @@ a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the sh
 to the ear), `cashdesk` (brand-store cash desk: card machine, UPI QR standee, soundbox, receipt printer and
 POS monitor, bag shelf, wall clock; `clock` sets the time, `alerts` pins red warning pills with leader lines
 to the drawer / printer / card machine, `printing` raises a receipt from the printer and `tear` removes it;
-use `zoom: 1.2, focusY: 525` and a first-beat `camera: 860` so the reel frames both people), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
+use `zoom: 1.2, focusY: 525` and a first-beat `camera: 860` so the reel frames both people), `scanlane` (hypermarket
+checkout from the side: belt with groceries, flatbed scanner and tower, POS, bagging shelf, lane pole;
+`trolley` adds the customer's loaded trolley in front of the bagging shelf and `lowerRing` circles its
+bottom tray; cashier at 1060, customer at 1560), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
 not stock clip-art. Use `"snap": true` on an actor's first beat to place them
-without a walk-in.
+without a walk-in. Any `visual` can take `reel: {zoom, camera, focusY}`, a framing override used only for
+square and portrait frames (the reel), so a wide set can be framed separately for 9:16.
 
 ## Voice
 
@@ -258,7 +269,10 @@ three for a new course and let the owner pick:
    `weekstrip` (a week, without vs with follow-up), `trustscale`, `callflow` (parts of a delay call) and
    `promiselog` (printable promise register), `countermap` (overhead counter with numbered zones + legend),
    `floatsheet` (printable float count sheet: worked example column, blanks for today, signatures) and
-   `opencheck` (cut-out counter-opening checklist in four groups). Block CSS is global: give new classes a
+   `opencheck` (cut-out counter-opening checklist in four groups), `screenread` (mock POS screen with
+   column callouts and a flagged double-scan row), `lookalike` (look-alike items table: pair, difference,
+   action), `barcodeanat` (barcode with the digits highlighted + a no-scan decision flow and "kabhi nahi")
+   and `scancard` (printable scanner-side card with four rules). Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page

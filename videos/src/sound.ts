@@ -339,6 +339,58 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('chime', f + 14, 0.32);
         break;
       }
+      case 'scanbeam': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.scans.forEach((x, j) => { const f = d(x, 30 + j * 30); add('whoosh-soft', f - 10, 0.18); if (x.beep !== false) add('pop-high', f, 0.42); });
+        (s.checks ?? []).forEach((x) => add('tick', d(x, 0) + 2, 0.28));
+        if (s.fix) add('click', d(s.fix, 0) + 2, 0.36);
+        break;
+      }
+      case 'skusplit': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.same) add('tick', d(s.same) + 2, 0.28);
+        if (s.diff) add('pop', d(s.diff) + 2, 0.34);
+        if (s.qty) add('click', d(s.qty) + 2, 0.34);
+        add('pop', d(s.wrong) + 3, 0.38);
+        add('pop-high', d(s.right) + 3, 0.38);
+        if (s.stock) add('tick', d(s.stock) + 2, 0.3);
+        break;
+      }
+      case 'barcodefix': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('pop', d(s.fail, 20) + 2, 0.4);
+        s.donts.forEach((x, j) => add('whoosh-soft', d(x, 40 + j * 30) + 8, 0.26));
+        const t = d(s.type_, 120);
+        for (let k = 0; k < 8; k++) add('tick', t + 6 + k * 6, 0.14);
+        add('pop-high', d(s.found, 200) + 2, 0.4);
+        if (s.fallback) add('click', d(s.fallback) + 2, 0.32);
+        break;
+      }
+      case 'trolleyscan': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.sweep, 20), 0.26);
+        add('pop', d(s.miss, 90) + 2, 0.42);
+        if (s.ask) add('pop-high', d(s.ask) + 3, 0.32);
+        if (s.done) add('chime', d(s.done) + 2, 0.3);
+        break;
+      }
+      case 'scanpath': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.bad, 20), 0.26);
+        add('pop', d(s.bad, 20) + Math.round(fps * 1.4), 0.26);
+        add('whoosh-soft', d(s.good, 120), 0.3);
+        add('pop-high', d(s.good, 120) + Math.round(fps * 1.6), 0.34);
+        if (s.wipe) add('whoosh-soft', d(s.wipe) + 4, 0.26);
+        break;
+      }
+      case 'barcoderecap': {
+        s.items.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 30) + Math.round((x.delay ?? 0) * fps) + 2, 0.3));
+        const f = at(s.sweep.at, startF, 200) + Math.round((s.sweep.delay ?? 0) * fps);
+        add('whoosh-soft', f, 0.26);
+        add('pop-high', f + 22, 0.42);
+        add('chime', f + 26, 0.3);
+        break;
+      }
       case 'chapter':
         add('whoosh-soft', startF, 0.26);
         break;

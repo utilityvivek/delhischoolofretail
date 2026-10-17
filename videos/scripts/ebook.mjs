@@ -431,6 +431,16 @@ const BLOCK = {
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="fsh"><span class="scis">✂ ${esc(b.cut ?? 'Print karke har subah bhariye')}</span><div class="fsh-h"><b>Float sheet</b><span>Counter: ____ &nbsp; Date: ________ &nbsp; Samay: ______</span></div><table><tr><th>Note / sikka</th><th class="fs-ex">Udaaharan: ginti</th><th class="fs-ex">Rakam</th><th>Aaj: ginti</th><th>Rakam</th></tr>${b.rows.map((r) => `<tr><td><b>₹${r.d}</b></td><td class="fs-ex">× ${r.n}</td><td class="fs-ex">${inr(r.d * r.n)}</td><td></td><td></td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="fs-ex"></td><td class="fs-ex">${inr(tot)}</td><td></td><td></td></tr><tr class="tot"><td>Sheet par float</td><td class="fs-ex"></td><td class="fs-ex">${inr(b.expected ?? tot)}</td><td></td><td></td></tr><tr class="tot"><td>Antar (kam / zyada)</td><td class="fs-ex"></td><td class="fs-ex">₹0</td><td></td><td></td></tr></table><div class="fsh-s"><div><i></i><span>Cashier sign</span></div><div><i></i><span>Manager sign</span></div></div>${b.note ? `<p class="fsh-n">${esc(b.note)}</p>` : ''}</div>`; },
   // a printable counter-opening checklist, grouped, with tick boxes
   opencheck: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ock"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, counter par chipkaaiye')}</span><div class="ock-h"><i></i><b>${esc(b.head)}</b><span>${esc(b.sub ?? '')}</span></div><div class="ock-g">${b.groups.map((g, i) => `<div class="ock-c"><div class="ock-t"><b>${i + 1}</b>${esc(g.t)}</div>${g.items.map((x) => `<p><span>☐</span>${esc(x)}</p>`).join('')}</div>`).join('')}</div><div class="ock-f"><span>Counter khula: ______ baje</span><span>Cashier: __________</span></div></div>`,
+  // a mock POS screen: column callouts and a flagged double-scan row
+  screenread: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="scr"><div class="scr-n">${b.notes.map((n) => `<span class="c-${n.col}"><b>${esc(n.label)}</b>${esc(n.text)}</span>`).join('')}</div><div class="scr-s"><div class="scr-h"><span>Item</span><span>Qty</span><span>Price</span></div>${b.rows.map((r) => `<div class="scr-r ${r.flag ? 'bad' : ''}"><span>${esc(r.name)}</span><span>${esc(r.qty)}</span><span>${esc(r.price)}</span>${r.flag ? `<em>${esc(r.flag)}</em>` : ''}</div>`).join('')}</div>${b.foot ? `<p class="scr-f">${esc(b.foot)}</p>` : ''}</div>`,
+  // look-alike items that are different products: pair, difference, what to do
+  lookalike: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lka"><div class="lka-h"><span>Dikhne mein same</span><span>Farq</span><span>Kya karein</span></div>${b.items.map((it) => `<div class="lka-r"><div class="lka-p"><i style="background:${it.c1 ?? '#E7A3B4'}"></i><b>${esc(it.a)}</b><span>≠</span><i style="background:${it.c2 ?? '#F0C24B'}"></i><b>${esc(it.b)}</b></div><p>${esc(it.diff)}</p><p class="lka-d">${esc(it.do)}</p></div>`).join('')}</div>`,
+  // barcode anatomy + what to do when it will not scan
+  barcodeanat: (b) => { let x = 0; const code = String(b.code); const bars = []; const pat = `101${code}01010${code.split('').reverse().join('')}101`; for (let i = 0; i < pat.length; i++) { const d = Number(pat[i]) || 0; const w = 1 + (d % 3); if (i % 2 === 0) bars.push(`<rect x="${x}" y="0" width="${w}" height="60" fill="#15171C"/>`); x += w + 1 + ((d + i) % 2); }
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="bca"><div class="bca-l"><svg viewBox="0 0 ${x} 60" preserveAspectRatio="none" width="100%" height="70">${bars.join('')}</svg><div class="bca-d">${esc(code[0])} ${esc(code.slice(1, 7))} ${esc(code.slice(7))}</div><span class="bca-t">↑ ${esc(b.digitsLabel ?? 'Yeh number type kijiye')}</span></div><div class="bca-r">${b.steps.map((st, i) => `<div class="bca-s"><b>${i + 1}</b><span>${esc(st)}</span></div>${i < b.steps.length - 1 ? '<div class="bca-ar">↓</div>' : ''}`).join('')}<div class="bca-x"><b>Kabhi nahi</b>${b.never.map((n) => `<span>✕ ${esc(n)}</span>`).join('')}</div></div></div>`; },
+  // a printable card for beside the scanner
+  scancard: (b) => { const strip = Array.from({ length: 46 }, (_, i) => `<rect x="${i * 6}" y="0" width="${1 + ((i * 7) % 3)}" height="22" fill="#15171C"/>`).join('');
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sck"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, scanner ke paas lagaaiye')}</span><div class="sck-in"><svg viewBox="0 0 276 22" width="100%" height="22" preserveAspectRatio="none">${strip}</svg><div class="sck-h">${esc(b.head)}</div><div class="sck-g">${b.rules.map((r, i) => `<div><b>${String(i + 1).padStart(2, '0')}</b><strong>${esc(r.t)}</strong><span>${esc(r.d)}</span></div>`).join('')}</div><div class="sck-f"><span>${esc(b.foot ?? '')}</span><span>Delhi School of Retail</span></div></div></div>`; },
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -1118,6 +1128,46 @@ const BLOCKS_CSS = `
 .ock-c p { margin: 3px 0; font-size: 11px; line-height: 1.35; display: flex; gap: 6px; }
 .ock-c p span { font-size: 13px; line-height: 1; }
 .ock-f { display: flex; justify-content: space-between; margin-top: 10px; font-size: 10.5px; font-weight: 700; color: #464852; }
+.scr { margin: 10px 0 14px; }
+.scr-n { display: grid; grid-template-columns: 1.6fr .6fr .8fr; gap: 8px; margin-bottom: 6px; }
+.scr-n span { font-size: 10.5px; line-height: 1.35; color: #464852; border-left: 3px solid #C5F82A; padding-left: 7px; }
+.scr-n b { display: block; font-size: 11.5px; color: #15171C; }
+.scr-s { background: #1F2633; border-radius: 12px; padding: 8px 12px; color: #fff; }
+.scr-h, .scr-r { display: grid; grid-template-columns: 1.6fr .6fr .8fr; gap: 8px; align-items: center; position: relative; }
+.scr-h { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #8E9AAD; font-weight: 700; padding-bottom: 4px; }
+.scr-r { font-size: 12.5px; font-weight: 650; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.scr-r span:nth-child(n+2), .scr-h span:nth-child(n+2) { text-align: right; }
+.scr-r.bad { background: rgba(229,72,77,.28); margin: 0 -12px; padding: 6px 12px; }
+.scr-r em { position: absolute; right: 30%; font-style: normal; font-size: 10px; font-weight: 800; background: #E5484D; color: #fff; border-radius: 99px; padding: 1px 8px; }
+.scr-f { font-size: 11px; color: #464852; margin: 6px 0 0; }
+.lka { border: 1px solid #E4E4DE; border-radius: 12px; overflow: hidden; margin: 10px 0 14px; }
+.lka-h, .lka-r { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 10px; padding: 7px 12px; align-items: center; }
+.lka-h { background: #15171C; color: #fff; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.lka-r { border-top: 1px solid #E4E4DE; font-size: 11.5px; }
+.lka-r p { margin: 0; line-height: 1.35; color: #464852; }
+.lka-r p.lka-d { color: #15171C; font-weight: 650; }
+.lka-p { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.lka-p i { width: 12px; height: 16px; border-radius: 3px; border: 1.5px solid #15171C; }
+.lka-p b { font-size: 11.5px; }
+.lka-p span { color: #E5484D; font-weight: 800; }
+.bca { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; align-items: center; margin: 10px 0 14px; }
+.bca-l { border: 1.5px solid #D6D6CF; border-radius: 12px; padding: 12px 14px 10px; background: #fff; }
+.bca-d { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-align: center; background: rgba(197,248,42,.35); border: 1.5px solid #15171C; border-radius: 6px; margin-top: 6px; padding: 2px 0; }
+.bca-t { display: block; font-size: 10.5px; font-weight: 700; color: #464852; margin-top: 5px; text-align: center; }
+.bca-s { display: flex; align-items: center; gap: 8px; border: 1px solid #E4E4DE; border-radius: 9px; padding: 6px 9px; font-size: 11.5px; font-weight: 650; }
+.bca-s b { width: 20px; height: 20px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-size: 10px; flex-shrink: 0; }
+.bca-ar { text-align: center; color: #9A9CA3; font-size: 12px; line-height: 1.1; }
+.bca-x { margin-top: 8px; background: #FBEDEC; border: 1px solid #E5484D; border-radius: 9px; padding: 6px 10px; font-size: 11px; color: #8A2B2E; display: flex; flex-direction: column; gap: 2px; }
+.bca-x b { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.sck { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 14px 0 12px; }
+.sck-in { border: 2px solid #15171C; border-radius: 10px; padding: 10px 14px; background: #fff; }
+.sck-h { font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin: 6px 0 8px; }
+.sck-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.sck-g div { display: grid; grid-template-columns: 26px 1fr; column-gap: 6px; }
+.sck-g b { grid-row: span 2; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #6A6C75; padding-top: 1px; }
+.sck-g strong { font-size: 12.5px; }
+.sck-g span { font-size: 10.5px; color: #464852; line-height: 1.35; }
+.sck-f { display: flex; justify-content: space-between; margin-top: 9px; padding-top: 6px; border-top: 1px solid #E4E4DE; font-size: 10px; font-weight: 700; color: #6A6C75; }
 `;
 
 const html = e.pages

@@ -1496,3 +1496,90 @@ export const AlertPill: React.FC<{ x: number; y: number; text: string; p: number
     </g>
   );
 };
+
+// ---------- scan lane (hypermarket checkout seen from the side)
+
+// Checkout counter: conveyor belt with groceries, flatbed scanner and tower,
+// POS monitor, then the bagging shelf. A lane pole with a lit number stands
+// at the belt end.
+export const ScanCounter: React.FC<{ x: number; width?: number; n?: number }> = ({ x, width = 980, n = 4 }) => {
+  const top = FLOOR - 250;
+  const scan = x + 450, mon = x + 660;
+  return (
+    <g>
+      {/* lane pole */}
+      <rect x={x - 16} y={FLOOR - 580} width={12} height={340} fill={P.steel} />
+      <rect x={x - 56} y={FLOOR - 650} width={92} height={92} rx={14} fill={P.lime} stroke={P.ink} strokeWidth={5} />
+      <text x={x - 10} y={FLOOR - 585} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={60} fill={P.ink}>{n}</text>
+      <rect x={x} y={top} width={width} height={244} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x + 24} y={top + 44} width={width - 48} height={12} rx={5} fill={P.lime} opacity={0.85} />
+      {/* belt with groceries */}
+      <rect x={x - 6} y={top - 18} width={440} height={24} rx={10} fill="#2F3238" />
+      {Array.from({ length: 16 }, (_, i) => <rect key={i} x={x + 6 + i * 26} y={top - 14} width={3} height={16} fill="#4A4D55" />)}
+      <g>
+        <rect x={x + 40} y={top - 128} width={70} height={110} rx={4} fill="#E9B949" stroke="rgba(21,23,28,0.2)" strokeWidth={2} />
+        <rect x={x + 50} y={top - 112} width={50} height={22} rx={3} fill="#C9785B" />
+        {[0, 1].map((i) => (
+          <g key={i}>
+            <rect x={x + 140 + i * 40} y={top - 100} width={30} height={82} rx={10} fill={i ? '#9DB4CF' : '#B9D3C2'} />
+            <rect x={x + 147 + i * 40} y={top - 116} width={16} height={18} rx={4} fill={P.ink} />
+          </g>
+        ))}
+        <rect x={x + 240} y={top - 54} width={90} height={36} rx={6} fill="#B07D56" />
+        <rect x={x + 252} y={top - 46} width={36} height={12} rx={3} fill="#F2E6CF" />
+        <path d={`M${x + 350} ${top - 18} L${x + 356} ${top - 82} L${x + 414} ${top - 82} L${x + 420} ${top - 18} Z`} fill="#D9A3A3" />
+      </g>
+      <rect x={x + 434} y={top - 30} width={8} height={30} rx={3} fill={P.inkSoft} />
+      {/* flatbed scanner + tower */}
+      <rect x={scan} y={top - 16} width={130} height={20} rx={6} fill="#24262B" />
+      <rect x={scan + 18} y={top - 14} width={94} height={8} rx={3} fill="#E5484D" opacity={0.7} />
+      <rect x={scan + 100} y={top - 120} width={36} height={106} rx={8} fill="#3A3D45" />
+      <rect x={scan + 106} y={top - 104} width={24} height={50} rx={5} fill="#E5484D" opacity={0.55} />
+      {/* POS monitor + customer display */}
+      <g transform={`translate(${mon} ${top - 14})`}>
+        <rect x={-6} y={-58} width={12} height={58} fill={P.steel} />
+        <rect x={-74} y={-170} width={148} height={114} rx={10} fill={P.ink} />
+        <rect x={-64} y={-160} width={128} height={94} rx={5} fill="#2F3A4A" />
+        <rect x={-54} y={-150} width={60} height={10} rx={4} fill={P.lime} />
+        {[0, 1, 2].map((i) => <rect key={i} x={-54} y={-132 + i * 18} width={100 - i * 22} height={8} rx={3} fill="rgba(255,255,255,0.35)" />)}
+      </g>
+      {/* bagging shelf */}
+      <rect x={x + 740} y={top - 10} width={width - 760} height={10} rx={4} fill="#C9CBD1" />
+      <g transform={`translate(${x + 800} ${top - 10})`}>
+        <path d="M0 0 L8 -96 L92 -96 L100 0 Z" fill="#EFE6D3" stroke="#BFAF94" strokeWidth={2} />
+        <path d="M24 -96 q26 -30 52 0" stroke={P.bag} strokeWidth={4} fill="none" />
+        <rect x={20} y={-118} width={34} height={30} rx={4} fill="#9DB4CF" />
+      </g>
+    </g>
+  );
+};
+
+// Shopping trolley with groceries in the basket and, if `lower`, a water
+// pack and an atta bag on the bottom tray. `ring` (0..1) circles that tray.
+export const LoadedTrolley: React.FC<{ x: number; lower?: boolean; ring?: number; flip?: boolean }> = ({ x, lower = true, ring = 0, flip = false }) => (
+  <g transform={flip ? `translate(${2 * x + 270} 0) scale(-1 1)` : undefined}>
+    {/* basket contents */}
+    <rect x={x + 44} y={FLOOR - 262} width={46} height={66} rx={4} fill="#E9B949" />
+    <rect x={x + 94} y={FLOOR - 250} width={40} height={54} rx={4} fill="#9DB4CF" />
+    <rect x={x + 138} y={FLOOR - 244} width={58} height={48} rx={6} fill="#B9D3C2" />
+    <rect x={x + 160} y={FLOOR - 272} width={18} height={30} rx={6} fill="#C9785B" />
+    {lower ? (
+      <g>
+        {/* water 6-pack */}
+        <rect x={x + 62} y={FLOOR - 124} width={86} height={50} rx={8} fill="#CFE6F2" stroke="#8FB7CC" strokeWidth={2} />
+        {[0, 1, 2].map((i) => <rect key={i} x={x + 70 + i * 26} y={FLOOR - 134} width={18} height={12} rx={4} fill="#4C8DF6" />)}
+        {/* atta bag */}
+        <path d={`M${x + 156} ${FLOOR - 74} L${x + 160} ${FLOOR - 128} Q${x + 192} ${FLOOR - 140} ${x + 226} ${FLOOR - 128} L${x + 230} ${FLOOR - 74} Z`} fill="#EFE2C2" stroke="#C9B27A" strokeWidth={2} />
+        <rect x={x + 168} y={FLOOR - 112} width={52} height={18} rx={3} fill="#C9785B" />
+        <text x={x + 194} y={FLOOR - 98} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={13} fill={P.surface} transform={flip ? `translate(${2 * (x + 194)} 0) scale(-1 1)` : undefined}>ATTA</text>
+      </g>
+    ) : null}
+    <g stroke={P.steel} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" fill="none">
+      <path d={`M${x} ${FLOOR - 230} L${x + 30} ${FLOOR - 230} L${x + 60} ${FLOOR - 70} L${x + 240} ${FLOOR - 70} L${x + 270} ${FLOOR - 200} L${x + 40} ${FLOOR - 200}`} />
+      <path d={`M${x + 50} ${FLOOR - 150} L${x + 255} ${FLOOR - 150} M${x + 110} ${FLOOR - 200} L${x + 100} ${FLOOR - 70} M${x + 180} ${FLOOR - 200} L${x + 175} ${FLOOR - 70}`} strokeWidth={5} />
+    </g>
+    <circle cx={x + 80} cy={FLOOR - 26} r={18} fill={P.inkSoft} />
+    <circle cx={x + 225} cy={FLOOR - 26} r={18} fill={P.inkSoft} />
+    {ring > 0 ? <ellipse cx={x + 148} cy={FLOOR - 104} rx={118} ry={58} fill="none" stroke={P.lime} strokeWidth={9} strokeDasharray="20 12" opacity={Math.min(1, ring)} /> : null}
+  </g>
+);

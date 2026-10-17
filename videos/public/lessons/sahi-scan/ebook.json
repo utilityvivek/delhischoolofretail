@@ -1,0 +1,67 @@
+{
+  "title": "Scan Right, Scan Fast",
+  "subtitle": "Billing mein speed zaroori hai, lekin pehle sahi scan. Chaar niyam jo galat bill, rukti line aur galat stock se bachaate hain.",
+  "learn": [
+    "Har scan ke baad beep aur screen kaise padhein",
+    "Milte-julte items aur kharab barcode ko sahi tareeke se bill karna",
+    "Trolley ka poora order aur tez scan ki sahi aadat"
+  ],
+  "readTime": "5 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Scan Right, Scan Fast",
+  "pages": [
+    { "blocks": [
+      { "t": "h", "num": "01", "label": "Shuruaat", "title": "Ek packet, do baar" },
+      { "t": "story", "icon": "bag", "text": "Shaam ka rush. Sneha bill chukaane ke baad receipt dekhti hai: biscuit ka ek packet do baar scan hua hai, bill mein ₹30 zyada. Galti theek hone tak peeche poori line rukti hai." },
+      { "t": "p", "text": "Galat scan ki keemat dono chukaate hain: customer zyada paisa deta hai ya uska bharosa toot-ta hai, aur store ka bill, cash aur stock record galat ho jaata hai. Isliye niyam simple hai: pehle sahi scan, phir tez scan." },
+      { "t": "screenread", "title": "Har beep ke baad screen padhiye", "notes": [
+        { "col": "name", "label": "Naam", "text": "Wahi item, wahi size aur flavour?" },
+        { "col": "qty", "label": "Qty", "text": "Jitne items, utni quantity?" },
+        { "col": "price", "label": "Price", "text": "Tag se alag lage, toh supervisor ko bataaiye" }
+      ], "rows": [
+        { "name": "Chai patti 250g", "qty": "1", "price": "₹150" },
+        { "name": "Toothpaste 150g", "qty": "1", "price": "₹95" },
+        { "name": "Biscuit 200g", "qty": "1", "price": "₹30" },
+        { "name": "Biscuit 200g", "qty": "1", "price": "₹30", "flag": "Do baar?" }
+      ], "foot": "Do beep, ek item: quantity wahin theek kijiye. Beep na aaye: pehle dekhiye item add hua ya nahi, phir dobara scan." },
+      { "t": "terms", "title": "Kuch shabd, aasaan bhasha mein", "items": [
+        ["Barcode", "Product par chhapi kaali-safed dhaariyaan. Neeche likha number hi uski pehchaan hai."],
+        ["SKU", "Stock keeping unit: har alag product variant ka apna code. Size, flavour ya colour badle, toh SKU bhi badal jaata hai."],
+        ["Quantity button", "Ek scan ko kai items mein badalne wala POS button. Sirf bilkul same SKU par."],
+        ["Price check", "Jab item ka price system mein na mile, toh supervisor se sahi price confirm karwaana."]
+      ] }
+    ] },
+    { "blocks": [
+      { "t": "h", "num": "02", "label": "Mushkil items", "title": "Milte-julte items, kharab barcode" },
+      { "t": "lookalike", "title": "Dikhne mein same, product alag", "items": [
+        { "a": "Strawberry yogurt", "b": "Mango yogurt", "c1": "#E7A3B4", "c2": "#F0C24B", "diff": "Flavour alag, price same ho sakta hai", "do": "Har cup alag scan kijiye" },
+        { "a": "Shampoo 180 ml", "b": "Shampoo 340 ml", "c1": "#9DB4CF", "c2": "#4C8DF6", "diff": "Size alag", "do": "Quantity button nahi, alag scan" },
+        { "a": "Biscuit", "b": "Biscuit sugar-free", "c1": "#B07D56", "c2": "#7FB069", "diff": "Variant alag", "do": "Screen par naam milaaiye" },
+        { "a": "Paani 1 L", "b": "Paani 2 L", "c1": "#CFE6F2", "c2": "#8FB7CC", "diff": "Size alag", "do": "Har bottle ka size dekhiye" }
+      ] },
+      { "t": "p", "text": "Bill ka total kabhi-kabhi same aata hai, par stock record galat ho jaata hai: system mein ek flavour zyada bikta hai aur doosra shelf par hote hue bhi 'out of stock' dikh sakta hai." },
+      { "t": "barcodeanat", "title": "Barcode scan na ho, toh", "code": "8901234567890", "steps": [
+        "Screen dekhiye: item add hua ya nahi?",
+        "Barcode seedha karke ek baar dobara scan",
+        "Neeche likha number dhyaan se type kijiye",
+        "Phir bhi na chale: supervisor se price check"
+      ], "never": ["Andaaze se price daalna", "Milte-julte item ka barcode scan karna"] }
+    ] },
+    { "blocks": [
+      { "t": "h", "num": "03", "label": "Order aur speed", "title": "Poora order, sahi aadat" },
+      { "t": "cards", "cols": 2, "items": [
+        { "icon": "cart", "t": "Trolley ka neeche", "d": "Neeche ke hisse mein paani ya aate ka pack aksar chhoot jaata hai. Vinamrata se poochiye: \"Ma'am, neeche wala pack bhi bill kar doon?\"" },
+        { "icon": "eye", "t": "Barcode pehle se taiyaar", "d": "Item uthaate hi barcode scanner ki taraf ghumaaiye, taaki scanner ke upar dhoondhna na pade." },
+        { "icon": "arrow", "t": "Ek seedhi line", "d": "Belt se scanner, scanner se bagging. Item ko wapas belt par mat rakhiye." },
+        { "icon": "sparkle", "t": "Saaf glass", "d": "Dhool aur ungliyon ke nishaan se scan atakta hai. Shift ki shuruaat mein glass saaf kijiye." }
+      ] },
+      { "t": "scancard", "head": "Har scan, har baar", "rules": [
+        { "t": "Beep + screen", "d": "Naam, price, quantity dekhiye" },
+        { "t": "Alag item, alag scan", "d": "Qty button sirf bilkul same item par" },
+        { "t": "Na chale: number", "d": "Andaaza nahi, milta-julta barcode nahi" },
+        { "t": "Trolley ka neeche", "d": "Poora order dekhiye, vinamrata se poochiye" }
+      ], "foot": "Sahi pehle, speed apne aap" },
+      { "t": "rule", "text": "Pehle sahi scan, phir tez scan.", "hl": "Pehle sahi", "sub": "Beep · Screen · Alag scan · Number · Neeche" }
+    ] }
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "slug": "sahi-scan",
+  "title": "Scan Right, Scan Fast",
+  "titleHi": "Sahi scan, tez scan",
+  "course": "Billing",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Hypermarket mein shaam ka rush. Sneha bill chukaane ke baad receipt dekhti hai, aur counter par hi ruk jaati hai.",
+      "say": "हाइपरमार्केट में शाम का रश। स्नेहा बिल चुकाने के बाद रसीद देखती है, और काउंटर पर ही रुक जाती है।",
+      "start": 0.04,
+      "end": 6.91
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Biscuit ka ek packet do baar scan hua hai, bill mein ₹30 zyada. Jab tak galti theek hoti hai, peeche poori line rukti hai.",
+      "say": "बिस्किट का एक पैकेट दो बार स्कैन हुआ है, बिल में तीस रुपये ज़्यादा। जब तक ग़लती ठीक होती है, पीछे पूरी लाइन रुकती है।",
+      "start": 7.0,
+      "end": 14.59
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Billing mein speed zaroori hai. Lekin pehle sahi scan, phir tez scan. Galat scan ki keemat customer bhi chukaata hai, aur store bhi.",
+      "say": "बिलिंग में स्पीड ज़रूरी है। लेकिन पहले सही स्कैन, फिर तेज़ स्कैन। ग़लत स्कैन की क़ीमत कस्टमर भी चुकाता है, और स्टोर भी।",
+      "start": 14.68,
+      "end": 22.75
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Pehla niyam: har scan ke baad beep suniye, aur screen dekhiye: item ka naam, price aur quantity.",
+      "say": "पहला नियम: हर स्कैन के बाद बीप सुनिए, और स्क्रीन देखिए: आइटम का नाम, प्राइस और क्वांटिटी।",
+      "start": 22.84,
+      "end": 29.23
+    },
+    {
+      "id": "l5",
+      "text": "Beep nahi aayi, toh dekhiye item add hua ya nahi. Do baar beep aayi, toh quantity wahin theek kijiye.",
+      "say": "बीप नहीं आई, तो देखिए आइटम ऐड हुआ या नहीं। दो बार बीप आई, तो क्वांटिटी वहीं ठीक कीजिए।",
+      "start": 29.32,
+      "end": 35.39
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Doosra: ek jaise dikhne wale items. Strawberry aur mango yogurt ki keemat ek ho sakti hai, par product alag hain.",
+      "say": "दूसरा: एक जैसे दिखने वाले आइटम्स। स्ट्रॉबेरी और मैंगो योगर्ट की क़ीमत एक हो सकती है, पर प्रोडक्ट अलग हैं।",
+      "start": 35.48,
+      "end": 42.577
+    },
+    {
+      "id": "l7",
+      "text": "Quantity button sirf bilkul same item par dabaaiye. Alag flavour ya size ho, toh har item alag scan kijiye, warna stock record galat ho jaata hai.",
+      "say": "क्वांटिटी बटन सिर्फ़ बिल्कुल सेम आइटम पर दबाइए। अलग फ़्लेवर या साइज़ हो, तो हर आइटम अलग स्कैन कीजिए, वरना स्टॉक रिकॉर्ड ग़लत हो जाता है।",
+      "start": 42.667,
+      "end": 51.23
+    },
+    {
+      "id": "l8",
+      "tag": "confident",
+      "text": "Teesra: barcode scan na ho. Andaaze se price mat daaliye, aur kisi milte-julte item ka barcode bhi nahi.",
+      "say": "तीसरा: बारकोड स्कैन न हो। अंदाज़े से प्राइस मत डालिए, और किसी मिलते-जुलते आइटम का बारकोड भी नहीं।",
+      "start": 51.32,
+      "end": 58.19
+    },
+    {
+      "id": "l9",
+      "text": "Barcode ke neeche likha number dhyaan se type kijiye. Phir bhi na chale, toh supervisor se price check karwaaiye.",
+      "say": "बारकोड के नीचे लिखा नंबर ध्यान से टाइप कीजिए। फिर भी न चले, तो सुपरवाइज़र से प्राइस चेक करवाइए।",
+      "start": 58.28,
+      "end": 64.19
+    },
+    {
+      "id": "l10",
+      "tag": "confident",
+      "text": "Chautha: poora order dekhiye. Trolley ke neeche wale hisse mein rakha paani ya aate ka pack aksar chhoot jaata hai.",
+      "say": "चौथा: पूरा ऑर्डर देखिए। ट्रॉली के नीचे वाले हिस्से में रखा पानी या आटे का पैक अक्सर छूट जाता है।",
+      "start": 64.28,
+      "end": 70.91
+    },
+    {
+      "id": "l11",
+      "tag": "warmly",
+      "text": "Vinamrata se poochiye: \"Ma'am, neeche wala pack bhi bill kar doon?\"",
+      "say": "विनम्रता से पूछिए: मैम, नीचे वाला पैक भी बिल कर दूँ?",
+      "start": 71.0,
+      "end": 74.59
+    },
+    {
+      "id": "l12",
+      "tag": "warmly",
+      "text": "Ab speed. Tez scan haath ki jaldbaazi se nahi, sahi aadat se aata hai.",
+      "say": "अब स्पीड। तेज़ स्कैन हाथ की जल्दबाज़ी से नहीं, सही आदत से आता है।",
+      "start": 74.68,
+      "end": 79.457
+    },
+    {
+      "id": "l13",
+      "text": "Item uthaate hi barcode scanner ki taraf ghumaaiye. Belt se scanner, aur scanner se bagging tak, ek seedhi line.",
+      "say": "आइटम उठाते ही बारकोड स्कैनर की तरफ़ घुमाइए। बेल्ट से स्कैनर, और स्कैनर से बैगिंग तक, एक सीधी लाइन।",
+      "start": 79.547,
+      "end": 86.51
+    },
+    {
+      "id": "l14",
+      "text": "Aur scanner ka glass saaf rakhiye; dhool aur ungliyon ke nishaan se scan atakta hai.",
+      "say": "और स्कैनर का ग्लास साफ़ रखिए; धूल और उंगलियों के निशान से स्कैन अटकता है।",
+      "start": 86.6,
+      "end": 91.383
+    },
+    {
+      "id": "l15",
+      "tag": "warmly",
+      "text": "Ab wahi Sneha, wahi biscuit. Harpreet beep sunta hai, screen par 'quantity ek' dekhta hai, aur neeche wala paani ka pack bhi bill karta hai.",
+      "say": "अब वही स्नेहा, वही बिस्किट। हरप्रीत बीप सुनता है, स्क्रीन पर क्वांटिटी एक देखता है, और नीचे वाला पानी का पैक भी बिल करता है।",
+      "start": 91.473,
+      "end": 99.87
+    },
+    {
+      "id": "l16",
+      "tag": "warmly",
+      "text": "Bill sahi, aur line chalti rahi.",
+      "say": "बिल सही, और लाइन चलती रही।",
+      "start": 99.96,
+      "end": 102.37
+    },
+    {
+      "id": "l17",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "text": "Yaad rakhiye: beep aur screen, alag item alag scan, barcode na chale toh number, aur trolley ka neeche. Sahi pehle; speed apne aap aayegi.",
+      "say": "याद रखिए: बीप और स्क्रीन, अलग आइटम अलग स्कैन, बारकोड न चले तो नंबर, और ट्रॉली का नीचे। सही पहले; स्पीड अपने आप आएगी।",
+      "start": 103.953,
+      "end": 114.21
+    }
+  ],
+  "scenes": [
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "scanlane",
+        "label": "Shaam ka rush",
+        "zoom": 1.2,
+        "focusY": 525,
+        "queue": 2,
+        "trolley": true,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1250
+        },
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 3.72,
+            "customer": {
+              "arms": "bill",
+              "look": "left",
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 1.28,
+            "customer": {
+              "arms": "bill"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Yeh biscuit do baar laga hai."
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 4.32,
+            "associate": {
+              "look": "down"
+            },
+            "customer": {
+              "arms": "fold"
+            },
+            "bubble": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "compare",
+      "from": "l3",
+      "bad": {
+        "label": "Sirf speed",
+        "text": "Do baar scan, ₹30 zyada, aur line ruki"
+      },
+      "good": {
+        "label": "Pehle sahi, phir tez",
+        "text": "Ek baar sahi scan, bill pehli baar mein theek",
+        "at": "l3"
+      }
+    },
+    {
+      "type": "scanbeam",
+      "from": "l4",
+      "counter": "Counter 4 · Harpreet",
+      "scans": [
+        {
+          "name": "Chai patti 250g",
+          "price": "₹150",
+          "at": "l4",
+          "delay": 2.0
+        },
+        {
+          "name": "Toothpaste 150g",
+          "price": "₹95",
+          "beep": false,
+          "at": "l5",
+          "delay": 0.04
+        },
+        {
+          "name": "Toothpaste 150g",
+          "price": "₹95",
+          "at": "l5",
+          "delay": 2.04
+        },
+        {
+          "name": "Biscuit 200g",
+          "price": "₹30",
+          "at": "l5",
+          "delay": 3.36
+        },
+        {
+          "name": "Biscuit 200g",
+          "price": "₹30",
+          "dup": true,
+          "at": "l5",
+          "delay": 3.76
+        }
+      ],
+      "checks": [
+        {
+          "text": "Naam",
+          "at": "l4",
+          "delay": 4.44
+        },
+        {
+          "text": "Price",
+          "at": "l4",
+          "delay": 4.96
+        },
+        {
+          "text": "Quantity",
+          "at": "l4",
+          "delay": 5.72
+        }
+      ],
+      "fix": {
+        "at": "l5",
+        "delay": 4.54
+      }
+    },
+    {
+      "type": "skusplit",
+      "from": "l6",
+      "price": "₹45",
+      "items": [
+        {
+          "name": "Strawberry",
+          "color": "#E7A3B4",
+          "code": "…214"
+        },
+        {
+          "name": "Strawberry",
+          "color": "#E7A3B4",
+          "code": "…214"
+        },
+        {
+          "name": "Mango",
+          "color": "#F0C24B",
+          "code": "…238"
+        }
+      ],
+      "same": {
+        "at": "l6",
+        "delay": 4.3
+      },
+      "diff": {
+        "at": "l6",
+        "delay": 5.99
+      },
+      "qty": {
+        "text": "Sirf bilkul same item par",
+        "at": "l7",
+        "delay": 0.04
+      },
+      "wrong": {
+        "at": "l7",
+        "delay": 3.13
+      },
+      "right": {
+        "at": "l7",
+        "delay": 4.85
+      },
+      "stock": {
+        "at": "l7",
+        "delay": 6.97
+      }
+    },
+    {
+      "type": "barcodefix",
+      "from": "l8",
+      "code": "8901234567890",
+      "fail": {
+        "at": "l8",
+        "delay": 0.84
+      },
+      "donts": [
+        {
+          "text": "Andaaze se price",
+          "at": "l8",
+          "delay": 2.48
+        },
+        {
+          "text": "Milte-julte item ka barcode",
+          "at": "l8",
+          "delay": 4.76
+        }
+      ],
+      "type_": {
+        "at": "l9",
+        "delay": 1.24
+      },
+      "found": {
+        "text": "Toothpaste 150g · ₹95",
+        "at": "l9",
+        "delay": 2.92
+      },
+      "fallback": {
+        "text": "Phir bhi na chale: supervisor price check",
+        "at": "l9",
+        "delay": 2.96
+      }
+    },
+    {
+      "type": "trolleyscan",
+      "from": "l10",
+      "sweep": {
+        "at": "l10",
+        "delay": 0.76
+      },
+      "miss": {
+        "text": "Bill nahi hua",
+        "at": "l10",
+        "delay": 2.68
+      },
+      "ask": {
+        "text": "Ma'am, neeche wala pack bhi bill kar doon?",
+        "at": "l11",
+        "delay": 1.44
+      },
+      "done": {
+        "at": "l11",
+        "delay": 3.94
+      }
+    },
+    {
+      "type": "scanpath",
+      "from": "l12",
+      "bad": {
+        "label": "Jaldbaazi",
+        "notes": [
+          "Barcode dhoondhna",
+          "Dobara scan"
+        ],
+        "at": "l12",
+        "delay": 2.24
+      },
+      "good": {
+        "label": "Sahi aadat",
+        "notes": [
+          "Barcode pehle se scanner ki taraf",
+          "Seedhi line"
+        ],
+        "at": "l13",
+        "delay": 0.04
+      },
+      "wipe": {
+        "text": "Saaf glass, kam atkaav",
+        "at": "l14",
+        "delay": 0.76
+      }
+    },
+    {
+      "type": "story",
+      "from": "l15",
+      "visual": {
+        "set": "scanlane",
+        "label": "Sahi scan",
+        "zoom": 1.2,
+        "focusY": 525,
+        "queue": 2,
+        "trolley": true,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1250
+        },
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sneha"
+        },
+        "lowerRing": {
+          "at": "l15",
+          "delay": 6.13
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "down",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l15",
+            "delay": 5.83,
+            "associate": {
+              "look": "right",
+              "arms": "open"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, neeche wala paani ka pack bhi bill kar doon?"
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 0.2,
+            "associate": {
+              "arms": "clasp"
+            },
+            "customer": {
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Haan, zaroor. Thank you!"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "barcoderecap",
+      "from": "l17",
+      "items": [
+        {
+          "text": "Beep + screen",
+          "at": "l17",
+          "delay": 1.05
+        },
+        {
+          "text": "Alag item, alag scan",
+          "at": "l17",
+          "delay": 2.41
+        },
+        {
+          "text": "Na chale: number",
+          "at": "l17",
+          "delay": 4.17
+        },
+        {
+          "text": "Trolley ka neeche",
+          "at": "l17",
+          "delay": 6.13
+        }
+      ],
+      "sweep": {
+        "at": "l17",
+        "delay": 7.49
+      },
+      "badge": "Sahi scan",
+      "foot": "Sahi pehle, speed apne aap"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}
