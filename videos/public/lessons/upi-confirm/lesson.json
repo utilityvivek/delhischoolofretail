@@ -39,8 +39,8 @@
     {
       "id": "l4",
       "tag": "confident",
-      "text": "Pehli baat: customer ka screen proof nahi hai. Screenshot purana ho sakta hai, aur nakli apps bhi 'Successful' dikha sakte hain.",
-      "say": "पहली बात: कस्टमर का स्क्रीन प्रूफ़ नहीं है। स्क्रीनशॉट पुराना हो सकता है, और नक़ली ऐप्स भी सक्सेसफ़ुल दिखा सकते हैं।",
+      "text": "Pehli baat: customer ka screen proof nahi hai. Screenshot purana ya edited ho sakta hai, aur nakli apps bhi 'Successful' dikha sakte hain.",
+      "say": "पहली बात: कस्टमर का स्क्रीन प्रूफ़ नहीं है। स्क्रीनशॉट पुराना या एडिटेड हो सकता है, और नक़ली ऐप्स भी सक्सेसफ़ुल दिखा सकते हैं।",
       "start": 22.273,
       "end": 29.219
     },
@@ -54,38 +54,38 @@
     {
       "id": "l6",
       "tag": "confident",
-      "text": "Doosri baat: confirmation sirf store ke apne device par dekhiye: soundbox, merchant app, ya POS.",
-      "say": "दूसरी बात: कन्फ़र्मेशन सिर्फ़ स्टोर के अपने डिवाइस पर देखिए: साउंडबॉक्स, मर्चेंट ऐप, या पीओएस।",
+      "text": "Doosri baat: payment ki pakki confirmation sirf store ke apne merchant app ya POS par dekhiye; soundbox ki awaaz sirf ishaara hai.",
+      "say": "दूसरी बात: पेमेंट की पक्की कन्फ़र्मेशन सिर्फ़ स्टोर के अपने मर्चेंट ऐप या पीओएस पर देखिए; साउंडबॉक्स की आवाज़ सिर्फ़ इशारा है।",
       "start": 33.8,
       "end": 40.27
     },
     {
       "id": "l7",
-      "text": "Teen cheezein milaaiye: amount bill jitna, status 'Success', aur time abhi ka.",
-      "say": "तीन चीज़ें मिलाइए: अमाउंट बिल जितना, स्टेटस सक्सेस, और टाइम अभी का।",
+      "text": "Teen cheezein milaaiye: amount bill jitna, status 'Success' ya 'Received' jaisa, aur time abhi ka, koi purani entry nahi.",
+      "say": "तीन चीज़ें मिलाइए: अमाउंट बिल जितना, स्टेटस सक्सेस या रिसीव्ड जैसा, और टाइम अभी का, कोई पुरानी एंट्री नहीं।",
       "start": 40.36,
       "end": 45.95
     },
     {
       "id": "l8",
       "tag": "serious",
-      "text": "Soundbox na bole, ya app mein payment na dikhe, toh maan lijiye paisa store tak nahi aaya, chahe customer ka screen kuch bhi kahe.",
-      "say": "साउंडबॉक्स न बोले, या ऐप में पेमेंट न दिखे, तो मान लीजिए पैसा स्टोर तक नहीं आया, चाहे कस्टमर का स्क्रीन कुछ भी कहे।",
+      "text": "App ya POS par payment na dikhe, toh paisa abhi nahi aaya: bill close mat kijiye, chahe customer ka screen ya koi awaaz kuch bhi kahe.",
+      "say": "ऐप या पीओएस पर पेमेंट न दिखे, तो पैसा अभी नहीं आया: बिल क्लोज़ मत कीजिए, चाहे कस्टमर का स्क्रीन या कोई आवाज़ कुछ भी कहे।",
       "start": 46.04,
       "end": 53.71
     },
     {
       "id": "l9",
       "tag": "confident",
-      "text": "Teesri baat: paisa lene ke liye PIN kabhi nahi lagta. PIN daalne se paisa jaata hai, aata nahi.",
-      "say": "तीसरी बात: पैसा लेने के लिए पिन कभी नहीं लगता। पिन डालने से पैसा जाता है, आता नहीं।",
+      "text": "Teesri baat: UPI mein paisa lene ke liye PIN ya approval kabhi nahi lagta. UPI PIN, fingerprint ya face se payment approve karna matlab paisa jaata hai, aata nahi.",
+      "say": "तीसरी बात: यूपीआई में पैसा लेने के लिए पिन या अप्रूवल कभी नहीं लगता। यूपीआई पिन, फ़िंगरप्रिंट या फ़ेस से पेमेंट अप्रूव करना मतलब पैसा जाता है, आता नहीं।",
       "start": 53.8,
       "end": 60.03
     },
     {
       "id": "l10",
-      "text": "Store ke phone par koi 'collect request' ya approve karne ka message aaye, toh use mat dabaaiye; manager ko dikhaaiye.",
-      "say": "स्टोर के फ़ोन पर कोई कलेक्ट रिक्वेस्ट या अप्रूव करने का मैसेज आए, तो उसे मत दबाइए; मैनेजर को दिखाइए।",
+      "text": "Store ke phone par koi request 'Approve', 'Pay', PIN ya fingerprint maange, chahe usme 'Receive' likha ho, toh kuch mat dabaaiye; manager ko dikhaaiye.",
+      "say": "स्टोर के फ़ोन पर कोई रिक्वेस्ट अप्रूव, पे, पिन या फ़िंगरप्रिंट माँगे, चाहे उसमें रिसीव लिखा हो, तो कुछ मत दबाइए; मैनेजर को दिखाइए।",
       "start": 60.12,
       "end": 66.43
     },
@@ -107,16 +107,16 @@
     },
     {
       "id": "l13",
-      "text": "Dobara payment karwaane se pehle status check kijiye, warna customer ke account se do baar paisa kat sakta hai. Zaroorat ho, toh manager ko bulaaiye.",
-      "say": "दोबारा पेमेंट करवाने से पहले स्टेटस चेक कीजिए, वरना कस्टमर के अकाउंट से दो बार पैसा कट सकता है। ज़रूरत हो, तो मैनेजर को बुलाइए।",
+      "text": "Status 'Success' ya 'Failed' na dikhe, tab tak dobara payment mat lijiye, warna customer ka paisa do baar kat sakta hai. Zaroorat ho, toh manager ko bulaaiye.",
+      "say": "स्टेटस सक्सेस या फ़ेल्ड न दिखे, तब तक दोबारा पेमेंट मत लीजिए, वरना कस्टमर का पैसा दो बार कट सकता है। ज़रूरत हो, तो मैनेजर को बुलाइए।",
       "start": 77.4,
       "end": 85.39
     },
     {
       "id": "l14",
       "tag": "warmly",
-      "text": "Ab wahi shaam, sahi tareeke se. Nikhil phone dikhata hai, par cashier apne soundbox ka intezaar karti hai.",
-      "say": "अब वही शाम, सही तरीक़े से। निखिल फ़ोन दिखाता है, पर कैशियर अपने साउंडबॉक्स का इंतज़ार करती है।",
+      "text": "Ab wahi shaam, sahi tareeke se. Nikhil phone dikhata hai, par cashier apne device par payment ka intezaar karti hai.",
+      "say": "अब वही शाम, सही तरीक़े से। निखिल फ़ोन दिखाता है, पर कैशियर अपने डिवाइस पर पेमेंट का इंतज़ार करती है।",
       "start": 85.48,
       "end": 92.03
     },
@@ -132,8 +132,8 @@
       "id": "l16",
       "tag": "calm",
       "pauseBefore": "long",
-      "text": "Yaad rakhiye: customer ka screen nahi, apna device. Amount, status, time. PIN kabhi nahi. Pending ho, toh bill hold.",
-      "say": "याद रखिए: कस्टमर का स्क्रीन नहीं, अपना डिवाइस। अमाउंट, स्टेटस, टाइम। पिन कभी नहीं। पेंडिंग हो, तो बिल होल्ड।",
+      "text": "Yaad rakhiye: customer ka screen nahi, apna device. Amount, status, time. Paisa lene ke liye PIN ya approval kabhi nahi. Pending ho, toh bill hold.",
+      "say": "याद रखिए: कस्टमर का स्क्रीन नहीं, अपना डिवाइस। अमाउंट, स्टेटस, टाइम। पैसा लेने के लिए पिन या अप्रूवल कभी नहीं। पेंडिंग हो, तो बिल होल्ड।",
       "start": 100.2,
       "end": 109.25
     }
@@ -227,7 +227,7 @@
       },
       "traps": [
         {
-          "text": "Purana screenshot",
+          "text": "Purana ya edited screenshot",
           "at": "l4",
           "delay": 2.77
         },
@@ -243,7 +243,7 @@
         }
       ],
       "store": {
-        "text": "Store ke soundbox par: kuch nahi",
+        "text": "Store ke app / POS par: kuch nahi",
         "at": "l5",
         "delay": 3.37
       }
@@ -255,19 +255,20 @@
       "time": "18:42",
       "devices": [
         {
-          "text": "Soundbox",
-          "at": "l6",
-          "delay": 3.88
-        },
-        {
           "text": "Merchant app",
           "at": "l6",
-          "delay": 4.68
+          "delay": 3.0
         },
         {
           "text": "POS",
           "at": "l6",
-          "delay": 5.6
+          "delay": 4.0
+        },
+        {
+          "text": "Soundbox: sirf ishaara",
+          "hint": true,
+          "at": "l6",
+          "delay": 6.0
         }
       ],
       "checks": [
@@ -279,19 +280,19 @@
         },
         {
           "k": "Status",
-          "v": "SUCCESS",
+          "v": "SUCCESS / Received",
           "at": "l7",
           "delay": 2.68
         },
         {
           "k": "Time",
-          "v": "Abhi, 18:42",
+          "v": "18:42, abhi ka",
           "at": "l7",
           "delay": 4.24
         }
       ],
       "none": {
-        "text": "Na bole, na dikhe: paisa nahi aaya",
+        "text": "App / POS par nahi: bill close nahi",
         "at": "l8",
         "delay": 3.28
       }
@@ -310,10 +311,11 @@
       "request": {
         "amount": "₹2,400",
         "at": "l10",
-        "delay": 1.36
+        "delay": 1.36,
+        "note": "Receive ₹2,400"
       },
       "decline": {
-        "text": "Mat dabaaiye; manager ko dikhaaiye",
+        "text": "Kuch mat dabaaiye; manager ko dikhaaiye",
         "at": "l10",
         "delay": 4.16
       }
@@ -336,7 +338,7 @@
         "delay": 0.04
       },
       "check": {
-        "text": "Pehle status check, phir hi dobara payment",
+        "text": "Success / Failed tak dobara payment nahi",
         "at": "l13",
         "delay": 1.72
       },
@@ -396,7 +398,7 @@
             "delay": 3.96,
             "bubble": {
               "who": "associate",
-              "text": "Ek second, sir. Soundbox par aate hi."
+              "text": "Ek second, sir. App par dekh leti hoon."
             }
           },
           {
@@ -441,7 +443,7 @@
           "delay": 3.48
         },
         {
-          "text": "PIN kabhi nahi",
+          "text": "Lene ke liye PIN / approval nahi",
           "at": "l16",
           "delay": 5.8
         },

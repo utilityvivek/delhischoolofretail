@@ -450,7 +450,7 @@ export type Scene = SceneBase &
         type: 'merchantcheck';
         amount: string;
         time: string;
-        devices: { text: string; at?: string; delay?: number }[];
+        devices: { text: string; hint?: boolean; at?: string; delay?: number }[];
         checks: { k: string; v: string; at?: string; delay?: number }[];
         none?: { text: string; at?: string; delay?: number };
       }
@@ -459,7 +459,7 @@ export type Scene = SceneBase &
         type: 'pinflow';
         inn: { at?: string; delay?: number };
         out: { at?: string; delay?: number };
-        request: { amount: string; at?: string; delay?: number };
+        request: { amount: string; note?: string; at?: string; delay?: number };
         decline: { text: string; at?: string; delay?: number };
       }
     | {

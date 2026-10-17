@@ -4,7 +4,7 @@
   "learn": [
     "Customer ka screen proof kyon nahi hai",
     "Store ke device par amount, status aur time kaise milaayein",
-    "PIN, collect request aur pending payment mein kya karein"
+    "UPI PIN, approve request aur pending payment mein kya karein"
   ],
   "readTime": "5 minute",
   "cover": "paper",
@@ -34,7 +34,7 @@
             "head": "Customer ki taraf",
             "items": [
               "Phone par 'Successful' screen",
-              "Screenshot, jo purana bhi ho sakta hai",
+              "Screenshot, jo purana ya edited ho sakta hai",
               "Customer ke phone se aane wali awaaz",
               "\"Ho gaya, dekh lijiye\""
             ],
@@ -43,12 +43,11 @@
           "right": {
             "head": "Store ki taraf",
             "items": [
-              "Store ka soundbox bole",
-              "Merchant app mein naya payment",
-              "POS par UPI received",
-              "Amount, status aur time bill se milein"
+              "Merchant app ya POS mein abhi ka naya UPI payment",
+              "Amount, status ('Success', 'Received' ya 'Paid'; 'Pending' nahi) aur time is bill se milein",
+              "Soundbox sirf ishaara hai; woh chup bhi reh sakta hai"
             ],
-            "foot": "Sirf yahi proof hai"
+            "foot": "Pehli dono baatein milein, tabhi proof"
           }
         },
         {
@@ -61,15 +60,15 @@
             ],
             [
               "Pending",
-              "Payment na poora hua, na fail; bank ki taraf se abhi confirm nahi hua."
+              "Payment na poora hua, na fail; bank ki taraf se abhi confirm nahi hua. Baad mein Success bhi ho sakta hai."
             ],
             [
-              "Collect request",
-              "Kisi ko paisa bhejne ki request. Ise approve karke PIN daalne se paisa aapke account se jaata hai."
+              "Approve request",
+              "Koi aapse paise maang raha ho (collect request, AutoPay/mandate, link ya QR) aur 'Approve', PIN, fingerprint ya face maange; approve karne se paisa aapke account se jaata hai, aur mandate mein aage bhi kat sakta hai. 1 Oct 2025 se NPCI ne logon ke beech (P2P) collect request band kar di hai, isliye ab aisi request aaye toh aur shak kijiye; jo request aapne khud shuru nahi ki, use approve mat kijiye."
             ],
             [
               "Reference number",
-              "Har UPI payment ka unique number (UTR). Doubt ho, toh isse milaaya ja sakta hai."
+              "UPI Ref No / UTR: har UPI payment ka 12-digit unique number; app mein naam alag ho sakta hai. Doubt ho, toh ise amount aur time ke saath apne POS ya merchant app mein milaaiye. Customer ki screen par number dikhna proof nahi hai."
             ]
           ]
         }
@@ -85,7 +84,7 @@
         },
         {
           "t": "p",
-          "text": "Store ke apne device par teen cheezein milaaiye: amount bill jitna, status 'Success', aur time abhi ka. Phir status ke hisaab se aage badhiye."
+          "text": "Store ke merchant app ya POS par teen cheezein milaaiye: amount bill jitna, status 'Success', 'Received' ya 'Paid' jaisa, aur time abhi ka, koi purani entry nahi. Soundbox sirf ishaara hai; faisla app ya POS se. Phir status ke hisaab se aage badhiye."
         },
         {
           "t": "statusflow",
@@ -95,7 +94,8 @@
               "tone": "green",
               "steps": [
                 "Amount bill jitna hai",
-                "Time abhi ka hai",
+                "Status 'Success', 'Received' ya 'Paid'",
+                "Time abhi ka, purani entry nahi",
                 "Ab bill close kijiye"
               ],
               "say": "Payment aa gaya, sir. Thank you!"
@@ -104,10 +104,10 @@
               "status": "PENDING",
               "tone": "amber",
               "steps": [
-                "Bill ko hold par rakhiye",
-                "Kuch der status dekhte rahiye",
-                "Dobara payment se pehle status check",
-                "Zaroorat ho toh manager"
+                "Bill close mat kijiye; hold par rakhiye",
+                "UTR bill ke saath note kijiye",
+                "Apne device par status dekhte rahiye",
+                "Success ya Failed dikhne tak dobara payment nahi; zaroorat ho toh manager"
               ],
               "say": "Payment abhi pending dikh raha hai. Do minute dekh lete hain."
             },
@@ -126,8 +126,8 @@
         {
           "t": "tip",
           "icon": "lock",
-          "title": "PIN sirf paisa bhejne ke liye",
-          "text": "Paisa lene ke liye kabhi PIN nahi daalna padta. Store ke phone par koi collect request ya 'approve karke pay karein' ka message aaye, toh use mat dabaaiye; manager ko dikhaaiye. Pending payment ka paisa kab lautega, yeh bank aur payment app ke niyam tay karte hain; customer ko apne bank se confirm karne ko kahiye."
+          "title": "PIN ya approval sirf paisa bhejne ke liye",
+          "text": "Paisa lene ke liye kabhi PIN, fingerprint ya face approval nahi lagta. Store ke phone par koi request 'Approve'/'Pay' dabaane ya PIN/fingerprint dene ko kahe, toh mat kijiye; manager ko dikhaaiye. Payment Pending ho, toh bill close mat kijiye aur manager se pooche bina dobara payment mat lijiye; UTR note kijiye, kyunki woh baad mein Success bhi ho sakta hai. Fail ho aur customer ka paisa kat gaya ho, toh woh RBI ki tay samay-seema mein apne aap lautna chahiye; aap koi din ka vaada mat kijiye, customer ko apne bank ya app se confirm karne ko kahiye."
         }
       ]
     },
@@ -143,27 +143,27 @@
           "t": "upicard",
           "head": "UPI payment check",
           "checks": [
-            "Soundbox, merchant app ya POS par payment aaya",
+            "App ya POS mein naya payment (soundbox sirf ishaara)",
             "Amount = bill",
-            "Status: Success",
-            "Time: abhi ka"
+            "Status: Success / Received / Paid",
+            "Time: abhi ka, purana nahi"
           ],
           "never": [
             "Customer ka screen ya screenshot proof",
-            "Paisa lene ke liye PIN",
-            "Collect request approve karna"
+            "Paisa lene ke liye UPI PIN ya fingerprint/face approval",
+            "Koi 'Approve' / 'Pay' request jo aapne shuru nahi ki"
           ],
-          "pending": "Bill hold, status check, phir hi dobara payment. Zaroorat ho toh manager."
+          "pending": "Bill hold, UTR note. Success ya Failed dikhne tak dobara payment nahi. Zaroorat ho toh manager."
         },
         {
           "t": "quiz",
           "title": "Abhyaas",
           "items": [
             {
-              "q": "Customer screenshot dikhata hai, par soundbox chup hai. Aap kya karenge?"
+              "q": "Customer screenshot dikhata hai, par aapke app ya POS mein payment nahi dikh raha. Aap kya karenge?"
             },
             {
-              "q": "Store ke phone par '₹2,400 approve karke pay karein' ka message aaya. Kya karein?"
+              "q": "Store ke phone par '₹2,400 approve karein' ka message aaya, aur kisi ne kaha 'finger lagaiye, paisa aa jayega'. Kya karein?"
             },
             {
               "q": "App mein payment 'Pending' hai aur customer jaldi mein hai. Pehla kadam?"
@@ -176,15 +176,15 @@
           "items": [
             [
               "1.",
-              "Bill close nahi; store ke device par confirm hone tak intezaar."
+              "Bill close nahi; app ya POS par payment dikhne tak intezaar."
             ],
             [
               "2.",
-              "Mat dabaaiye; manager ko dikhaaiye."
+              "Kuch mat dabaaiye; paisa lene ke liye approval nahi lagta. Manager ko dikhaaiye."
             ],
             [
               "3.",
-              "Bill hold, vinamrata se bataaiye, status check."
+              "Bill hold, vinamrata se bataaiye, status check; abhi dobara payment nahi."
             ]
           ]
         },
@@ -192,7 +192,7 @@
           "t": "rule",
           "text": "Customer ka screen nahi, apna device.",
           "hl": "apna device",
-          "sub": "Amount · Status · Time · PIN kabhi nahi · Pending = hold"
+          "sub": "Amount · Status · Time · Lene ke liye PIN/approval nahi · Pending = hold"
         }
       ]
     }

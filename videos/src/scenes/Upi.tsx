@@ -106,13 +106,15 @@ export const MerchantCheck: React.FC<{ scene: Extract<Scene, { type: 'merchantch
   const ring = (i: number) => (frame >= cf[i] ? { border: `4px solid ${C.ink}`, background: 'rgba(197,248,42,0.35)' } : { border: '4px solid transparent' });
   const devices = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
-      <span style={{ fontSize: R ? 26 : 28, fontWeight: 740, color: C.muted }}>Sirf store ka apna device:</span>
+      <span style={{ fontSize: R ? 26 : 28, fontWeight: 740, color: C.muted }}>Pakka proof, store ka apna:</span>
       {scene.devices.map((d, i) => {
         const f = cue(d, 10 + i * 12);
         const p = pop(f, 'pop');
+        const on = frame >= f;
+        // A hint device (the soundbox) is drawn as a dashed, muted chip so it never reads as proof.
         return (
-          <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, background: frame >= f ? C.ink : C.sunken, color: frame >= f ? C.surface : C.mutedSoft, borderRadius: 999, padding: '8px 22px 8px 14px', fontSize: R ? 28 : 30, fontWeight: 780, transform: `scale(${frame >= f ? 0.85 + 0.15 * p : 0.95})` }}>
-            <Icon name={devIcon(d.text)} size={30} strokeWidth={2.4} color={frame >= f ? C.lime : C.mutedSoft} />{d.text}
+          <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, background: d.hint ? 'transparent' : on ? C.ink : C.sunken, color: d.hint ? (on ? C.muted : C.mutedSoft) : on ? C.surface : C.mutedSoft, border: d.hint ? `3px dashed ${on ? C.borderStrong : C.border}` : '3px solid transparent', borderRadius: 999, padding: '5px 20px 5px 12px', marginLeft: d.hint ? 10 : 0, fontSize: d.hint ? (R ? 24 : 26) : R ? 28 : 30, fontWeight: d.hint ? 720 : 780, transform: `scale(${on ? 0.85 + 0.15 * p : 0.95})` }}>
+            <Icon name={devIcon(d.text)} size={d.hint ? 26 : 30} strokeWidth={2.4} color={d.hint ? C.mutedSoft : on ? C.lime : C.mutedSoft} />{d.text}
           </span>
         );
       })}
@@ -148,7 +150,7 @@ export const MerchantCheck: React.FC<{ scene: Extract<Scene, { type: 'merchantch
   const nP = pop(noneF, 'pop');
   const none = scene.none && frame >= noneF ? (
     <div style={{ alignSelf: 'center', display: 'flex', alignItems: 'center', gap: 14, background: RED, color: C.surface, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '8px 26px 8px 10px', fontSize: R ? 30 : 32, fontWeight: 800, transform: `scale(${0.75 + 0.25 * nP})` }}>
-      <span style={{ width: 44, height: 44, borderRadius: '50%', background: C.surface, display: 'grid', placeItems: 'center' }}><Icon name="volume" size={28} strokeWidth={2.4} color={RED} /></span>{scene.none.text}
+      <span style={{ width: 44, height: 44, borderRadius: '50%', background: C.surface, display: 'grid', placeItems: 'center' }}><Icon name="cross" size={24} strokeWidth={3} color={RED} /></span>{scene.none.text}
     </div>
   ) : <div style={{ height: R ? 60 : 62 }} />;
   return (
@@ -178,8 +180,8 @@ export const PinFlow: React.FC<{ scene: Extract<Scene, { type: 'pinflow' }> }> =
           <Icon name={inn ? 'rupee' : 'lock'} size={40} strokeWidth={2.6} color={inn ? C.ink : RED} />
         </div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: R ? 32 : 36, fontWeight: 820 }}>{inn ? 'Paisa lena' : 'PIN daalna'}</div>
-          <div style={{ fontSize: R ? 26 : 28, fontWeight: 700, color: inn ? GREEN : RED }}>{inn ? 'PIN ki zaroorat nahi' : 'Paisa jaata hai, aata nahi'}</div>
+          <div style={{ fontSize: R ? 32 : 36, fontWeight: 820 }}>{inn ? 'Paisa lena' : 'UPI PIN / fingerprint se approve'}</div>
+          <div style={{ fontSize: R ? 26 : 28, fontWeight: 700, color: inn ? GREEN : RED }}>{inn ? 'PIN ya approval ki zaroorat nahi' : 'Paisa jaata hai, aata nahi'}</div>
         </div>
         <div style={{ position: 'relative', width: R ? 130 : 170, height: 40 }}>
           <div style={{ position: 'absolute', left: 0, right: 0, top: 18, height: 4, background: inn ? GREEN : RED, opacity: 0.4 }} />
@@ -197,9 +199,10 @@ export const PinFlow: React.FC<{ scene: Extract<Scene, { type: 'pinflow' }> }> =
       <div style={{ width: R ? 300 : 330, height: R ? 420 : 480, background: C.ink, borderRadius: 40, padding: 13 }}>
         <div style={{ position: 'relative', height: '100%', background: '#2B3445', borderRadius: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div style={{ width: '100%', background: C.surface, borderRadius: 20, padding: '20px 18px', textAlign: 'center' }}>
-            <div style={{ fontSize: 22, fontWeight: 740, color: C.muted, letterSpacing: '0.06em' }}>COLLECT REQUEST</div>
+            <div style={{ fontSize: 22, fontWeight: 740, color: C.muted, letterSpacing: '0.06em' }}>APPROVE REQUEST</div>
             <div style={{ fontSize: R ? 26 : 28, fontWeight: 760, marginTop: 8 }}>Approve karke pay karein</div>
             <div style={{ fontSize: R ? 50 : 54, fontWeight: 840, letterSpacing: '-0.03em' }}>{scene.request.amount}</div>
+            {scene.request.note ? <div style={{ fontSize: R ? 20 : 22, fontWeight: 700, color: C.muted, background: C.sunken, borderRadius: 10, padding: '4px 8px' }}>Note: “{scene.request.note}”</div> : null}
             <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
               <div style={{ position: 'relative', flex: 1, background: frame >= decF ? '#FBEDEC' : GREEN, color: frame >= decF ? RED : C.surface, border: `3px solid ${frame >= decF ? RED : GREEN}`, borderRadius: 14, padding: '10px 0', fontSize: 26, fontWeight: 800 }}>
                 Approve
@@ -321,7 +324,7 @@ export const StampRecap: React.FC<{ scene: Extract<Scene, { type: 'stamprecap' }
         );
       })}
       {frame >= sealF ? (
-        <div style={{ position: 'absolute', right: R ? 30 : 60, bottom: R ? -30 : -24, width: R ? 250 : 270, height: R ? 250 : 270, borderRadius: '50%', border: `10px solid ${C.ink}`, background: C.lime, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(-14deg) scale(${1.8 - 0.8 * sp})`, opacity: Math.min(1, sp * 2), boxShadow: '0 20px 40px -20px rgba(21,23,28,0.5)' }}>
+        <div style={{ position: 'absolute', right: R ? 30 : 60, bottom: R ? -150 : -24, width: R ? 250 : 270, height: R ? 250 : 270, borderRadius: '50%', border: `10px solid ${C.ink}`, background: C.lime, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(-14deg) scale(${1.8 - 0.8 * sp})`, opacity: Math.min(1, sp * 2), boxShadow: '0 20px 40px -20px rgba(21,23,28,0.5)' }}>
           <Check size={74} color={C.ink} />
           <span style={{ fontSize: R ? 30 : 32, fontWeight: 860, letterSpacing: '0.02em', textTransform: 'uppercase' }}>{scene.stamp}</span>
         </div>
