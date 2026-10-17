@@ -811,21 +811,26 @@ export const Mannequin: React.FC<{ x: number; kind: 'sherwani' | 'lehenga'; colo
   );
 };
 
-// Alteration counter: a sign, a rail of garment bags behind, and a counter
-// with a tape measure, folded fabric and a receipt book.
+// Rail of finished garment bags on the wall behind the alteration counter
+// (drawn behind the associate).
+export const GarmentRail: React.FC<{ x: number; width?: number }> = ({ x, width = 440 }) => (
+  <g>
+    <rect x={x + 10} y={FLOOR - 570} width={width - 20} height={10} rx={5} fill={P.steel} />
+    {Array.from({ length: Math.floor((width - 40) / 62) }, (_, i) => (
+      <g key={i} transform={`translate(${x + 40 + i * 62} ${FLOOR - 566})`}>
+        <path d="M0 0 q 0 -12 8 -12" stroke={P.steel} strokeWidth={3} fill="none" />
+        <path d="M-24 8 L24 8 L28 250 L-28 250 Z" fill={['#3A3D45', '#6E5A7A', '#2F3A4A', '#7A4A3A'][i % 4]} />
+        <rect x={-10} y={26} width={20} height={26} rx={3} fill={P.surface} opacity={0.9} />
+      </g>
+    ))}
+  </g>
+);
+
+// Alteration counter with a tape measure, folded fabric and a receipt book.
 export const AlterationCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 440 }) => {
   const top = FLOOR - 230;
   return (
     <g>
-      {/* garment bags on a rail */}
-      <rect x={x + 10} y={FLOOR - 600} width={width - 20} height={10} rx={5} fill={P.steel} />
-      {Array.from({ length: Math.floor((width - 40) / 62) }, (_, i) => (
-        <g key={i} transform={`translate(${x + 40 + i * 62} ${FLOOR - 596})`}>
-          <path d="M0 0 q 0 -12 8 -12" stroke={P.steel} strokeWidth={3} fill="none" />
-          <path d="M-24 8 L24 8 L28 250 L-28 250 Z" fill={['#3A3D45', '#6E5A7A', '#2F3A4A', '#7A4A3A'][i % 4]} />
-          <rect x={-10} y={26} width={20} height={26} rx={3} fill={P.surface} opacity={0.9} />
-        </g>
-      ))}
       {/* counter */}
       <rect x={x} y={top} width={width} height={224} rx={14} fill="#EFE7DA" stroke={P.borderStrong} strokeWidth={3} />
       <rect x={x - 10} y={top - 14} width={width + 20} height={22} rx={8} fill="#B89A72" />
@@ -833,9 +838,8 @@ export const AlterationCounter: React.FC<{ x: number; width?: number }> = ({ x, 
       {/* fabric stack, tape, receipt book */}
       <rect x={x + 40} y={top - 46} width={110} height={16} rx={4} fill="#9E3B4F" />
       <rect x={x + 46} y={top - 30} width={104} height={16} rx={4} fill="#E9DCC0" />
-      <circle cx={x + 210} cy={top - 22} r={16} fill="#F2D64B" stroke={P.ink} strokeWidth={3} />
-      <path d={`M${x + 222} ${top - 14} q 40 6 70 2`} stroke="#F2D64B" strokeWidth={8} fill="none" />
-      <rect x={x + width - 120} y={top - 22} width={80} height={14} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+      <circle cx={x + width - 70} cy={top - 22} r={16} fill="#F2D64B" stroke={P.ink} strokeWidth={3} />
+      <path d={`M${x + width - 82} ${top - 14} q -40 6 -70 2`} stroke="#F2D64B" strokeWidth={8} fill="none" />
     </g>
   );
 };

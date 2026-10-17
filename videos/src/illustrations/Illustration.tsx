@@ -5,7 +5,7 @@ import { useScene } from '../context';
 import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST, PERSON_VARIANT } from './cast';
-import { AisleShelf, AlterationCounter, ApplianceWall, BillingCounter, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { AisleShelf, AlterationCounter, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -28,7 +28,7 @@ export type Visual = {
   wall?: string; // override the set's wall tint
   beats: Beat[];
   label?: string; // small pill in the corner, e.g. "Pehli baar"
-  measure?: { x1: number; x2: number; text: string; at?: string };
+  measure?: { x1: number; x2: number; text: string; at?: string; y?: number }; // y: world height of the line (default below the feet)
   zoom?: number;
   trialOpen?: number; // trialroom set: which cubicle's curtain is open
   focusY?: number; // world y to centre vertically (default frames the whole set)
@@ -140,7 +140,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   if (visual.measure) {
     const m = visual.measure;
     const mp = interpolate(frame - at(m.at, 0), [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-    const y = FLOOR + 70;
+    const y = m.y ?? FLOOR + 70;
     const x2 = m.x1 + (m.x2 - m.x1) * mp;
     measureEl = mp > 0 ? (
       <g>
@@ -207,10 +207,11 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <QueueFigures x={400} count={2} />
             <Mannequin x={720} kind="sherwani" />
             <Mannequin x={880} kind="lehenga" />
-            <HangSign x={1040} width={340} y={FLOOR - 700} text="ALTERATION" />
+            <GarmentRail x={1000} width={420} />
+            <HangSign x={1040} width={340} y={FLOOR - 660} text="ALTERATION" />
             {assocEl}
             <AlterationCounter x={1000} width={420} />
-            <HangSign x={1820} width={300} y={FLOOR - 700} text="SEATING" />
+            <HangSign x={1820} width={300} y={FLOOR - 660} text="SEATING" />
             <Sofa x={1840} width={300} />
             {custEl}
             {measureEl}

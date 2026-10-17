@@ -456,7 +456,7 @@
       "reel": {
         "zoom": 1,
         "camera": 1385,
-        "focusY": 600
+        "focusY": 650
       }
     },
     {
@@ -613,7 +613,8 @@
           "measure": {
             "x1": 1585,
             "x2": 1775,
-            "text": "~1 haath"
+            "text": "~1 haath",
+            "y": 490
           }
         },
         "reel": {
@@ -688,7 +689,7 @@
       },
       "reel": {
         "zoom": 0.95,
-        "focusY": 600
+        "focusY": 640
       }
     },
     {
@@ -794,7 +795,7 @@
       "reel": {
         "zoom": 1,
         "camera": 1905,
-        "focusY": 600
+        "focusY": 650
       }
     },
     {
