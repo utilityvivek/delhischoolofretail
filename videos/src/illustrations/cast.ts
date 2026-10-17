@@ -48,5 +48,8 @@ export const CAST_META: Record<string, { name: string; note: string }> = {
 
 export const DEFAULT_CAST = { associate: 'ritu', customer: 'meera' };
 
+// A cast member playing the store manager: same face, in a blazer over a white shirt.
+export const managerLook = (s: PersonStyle): PersonStyle => ({ ...s, role: 'associate', outfit: 'jacket', top: '#2B3445', bottom: '#2B3445', accent: '#F2F0EA' });
+
 // Drawing style for every scene (owner's pick: soft flat).
 export const PERSON_VARIANT: Variant = 'soft';

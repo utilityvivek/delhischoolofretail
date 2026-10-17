@@ -1126,14 +1126,99 @@ export const BoxShelf: React.FC<{ x: number; width?: number }> = ({ x, width = 4
 };
 
 // Stock-room door with a porthole, push plate and a staff-only sign.
-export const StockDoor: React.FC<{ x: number; width?: number }> = ({ x, width = 170 }) => (
+export const StockDoor: React.FC<{ x: number; width?: number; title?: string; sub?: string }> = ({ x, width = 170, title = 'STOCK ROOM', sub = 'Staff only' }) => (
   <g>
     <rect x={x - 12} y={FLOOR - 452} width={width + 24} height={446} rx={6} fill="#CFC8BB" />
     <rect x={x} y={FLOOR - 440} width={width} height={434} rx={4} fill="#9AA3AE" />
     <circle cx={x + width / 2} cy={FLOOR - 340} r={32} fill={P.glass} stroke={P.inkSoft} strokeWidth={6} />
     <rect x={x + width - 46} y={FLOOR - 250} width={24} height={70} rx={6} fill={P.steel} stroke={P.inkSoft} strokeWidth={2} />
     <rect x={x - 6} y={FLOOR - 540} width={width + 12} height={66} rx={10} fill={P.ink} />
-    <text x={x + width / 2} y={FLOOR - 500} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={740} fontSize={26} letterSpacing={2} fill={P.surface}>STOCK ROOM</text>
-    <text x={x + width / 2} y={FLOOR - 481} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={600} fontSize={15} fill={P.lime}>Staff only</text>
+    <text x={x + width / 2} y={FLOOR - 500} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={740} fontSize={26} letterSpacing={2} fill={P.surface}>{title}</text>
+    <text x={x + width / 2} y={FLOOR - 481} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={600} fontSize={15} fill={P.lime}>{sub}</text>
   </g>
 );
+
+// ---------- beauty counter (department store)
+
+const JARS = ['#F2D7D9', '#E8C9A8', '#FFFFFF', '#C9B6E4', '#BFD8D2', '#F5E6C8', '#E3A9A0', '#D4D7DE'];
+
+// A small cosmetic: jar, bottle or tube, sitting on y.
+const Cosmetic: React.FC<{ x: number; y: number; k: number; c: string }> = ({ x, y, k, c }) => {
+  const kind = k % 3;
+  return kind === 0 ? (
+    <g><rect x={x} y={y - 26} width={34} height={26} rx={6} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} /><rect x={x - 2} y={y - 34} width={38} height={10} rx={4} fill={shadeHex(c, -0.25)} /></g>
+  ) : kind === 1 ? (
+    <g><rect x={x + 4} y={y - 52} width={24} height={52} rx={8} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} /><rect x={x + 10} y={y - 64} width={12} height={14} rx={3} fill={P.ink} /></g>
+  ) : (
+    <g><path d={`M${x + 6} ${y} L${x + 28} ${y} L${x + 24} ${y - 46} L${x + 10} ${y - 46} Z`} fill={c} stroke="rgba(21,23,28,0.15)" strokeWidth={2} /><rect x={x + 9} y={y - 54} width={16} height={9} rx={3} fill={shadeHex(c, -0.3)} /></g>
+  );
+};
+
+// Back wall of lit glass shelves with skin-care jars, bottles and tubes.
+export const BeautyWall: React.FC<{ x: number; width?: number; title?: string }> = ({ x, width = 560, title = 'SKIN CARE · BEAUTY' }) => {
+  const top = FLOOR - 580, rows = 3;
+  const per = Math.floor((width - 30) / 58);
+  return (
+    <g>
+      <rect x={x - 16} y={top} width={width + 32} height={350} rx={12} fill="#EFE4E2" />
+      <rect x={x - 16} y={top} width={width + 32} height={60} rx={12} fill={P.ink} />
+      <rect x={x + 6} y={top + 18} width={24} height={24} rx={6} fill={P.lime} />
+      <text x={x + 44} y={top + 41} fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={26} letterSpacing={2} fill={P.surface}>{title}</text>
+      {Array.from({ length: rows }, (_, r) => {
+        const y = top + 140 + r * 86;
+        return (
+          <g key={r}>
+            <rect x={x} y={y} width={width} height={7} rx={3} fill="rgba(255,255,255,0.9)" stroke="#D6C8C4" strokeWidth={2} />
+            <rect x={x} y={y + 7} width={width} height={10} fill="rgba(255,236,220,0.5)" />
+            {Array.from({ length: per }, (_, i) => <Cosmetic key={i} x={x + 16 + i * 58} y={y} k={i + r * 2} c={JARS[(i * 3 + r) % JARS.length]} />)}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// Glass-topped beauty counter with tester trays and a round lit mirror on a stand.
+export const BeautyCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 460 }) => {
+  const top = FLOOR - 240;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={234} rx={14} fill="#F7F1EE" stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x + 24} y={top + 40} width={width - 48} height={70} rx={8} fill="rgba(227,232,234,0.8)" stroke="#C9CED2" strokeWidth={2} />
+      {Array.from({ length: Math.floor((width - 70) / 44) }, (_, i) => <rect key={i} x={x + 40 + i * 44} y={top + 62} width={30} height={30} rx={6} fill={JARS[(i * 5) % JARS.length]} stroke="rgba(21,23,28,0.12)" strokeWidth={2} />)}
+      <rect x={x - 10} y={top - 14} width={width + 20} height={20} rx={8} fill="rgba(227,232,234,0.95)" stroke="#BFC6CB" strokeWidth={2} />
+      {/* tester tray on top */}
+      <g transform={`translate(${x + width - 200} ${top - 14})`}>
+        <rect x={0} y={-16} width={150} height={16} rx={4} fill={P.ink} />
+        {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={10 + i * 28} y={-40} width={14} height={26} rx={4} fill={['#B4492F', '#D97A7A', '#C9785B', '#8E3B46', '#E3A9A0'][i]} />)}
+      </g>
+      {/* mirror on a stand, at the customer's end */}
+      <g transform={`translate(${x + 70} ${top - 14})`}>
+        <rect x={-5} y={-60} width={10} height={60} fill={P.steel} />
+        <rect x={-30} y={-6} width={60} height={8} rx={4} fill={P.steel} />
+        <circle cx={0} cy={-104} r={50} fill="#F5E6C8" />
+        <circle cx={0} cy={-104} r={40} fill={P.glass} stroke={P.surface} strokeWidth={4} />
+        <path d="M-18 -120 L4 -92" stroke={P.glassLine} strokeWidth={6} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+
+// Low tester table with lipstick and palette testers.
+export const TesterTable: React.FC<{ x: number; width?: number }> = ({ x, width = 380 }) => {
+  const top = FLOOR - 250;
+  return (
+    <g>
+      <rect x={x + 30} y={top + 30} width={width - 60} height={224} fill="#E6DCDA" />
+      <rect x={x} y={top} width={width} height={34} rx={10} fill={P.ink} />
+      {Array.from({ length: Math.floor((width - 40) / 30) }, (_, i) => (
+        <g key={i}>
+          <rect x={x + 22 + i * 30} y={top - 34} width={16} height={34} rx={4} fill={['#B4492F', '#D97A7A', '#8E3B46', '#C9785B', '#E3A9A0', '#6E4A3A'][i % 6]} />
+          <rect x={x + 22 + i * 30} y={top - 12} width={16} height={12} rx={2} fill="#C9A24B" />
+        </g>
+      ))}
+      <rect x={x + 30} y={top + 70} width={width - 60} height={8} fill="rgba(21,23,28,0.12)" />
+      <text x={x + width / 2} y={top + 140} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={30} letterSpacing={3} fill="#9A8C88">TESTERS</text>
+    </g>
+  );
+};

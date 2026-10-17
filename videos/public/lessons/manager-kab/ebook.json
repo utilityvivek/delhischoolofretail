@@ -1,0 +1,204 @@
+{
+  "title": "When to Call the Manager: Escalation",
+  "subtitle": "Har baat par manager nahi, aur zaroori baat par der nahi. Kab bulaana hai, aur kaise bulaana hai ki customer ko kuch dobaara na kehna pade.",
+  "learn": [
+    "Escalation ke chaar sanket",
+    "Kab khud suljhaayein, kab nahi",
+    "Manager ko teen line ka brief, customer ke saamne"
+  ],
+  "readTime": "6 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · When to Call the Manager: Escalation",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Ghatna",
+          "title": "Cream, jalan, aur ek faisla"
+        },
+        {
+          "t": "story",
+          "icon": "bag",
+          "text": "Shanivaar ki dopahar, ek department store ka beauty counter. Meera ji ek face cream wapas lekar aati hain: lagaane ke baad jalan aur laal daane ho gaye, unhe paise wapas chahiye. Counter par Ritu hain. Store ki policy mein khuli cream wapas nahi hoti, aur maamla sehat ka bhi hai. Yeh faisla Ritu ke adhikaar se bahar hai."
+        },
+        {
+          "t": "p",
+          "text": "Escalation ka matlab hai maamle ko apne senior tak le jaana, taaki sahi faisla ho sake. Yeh haar maanna nahi hai. Yeh customer ko sahi vyakti tak pahunchaana hai."
+        },
+        {
+          "t": "lamps",
+          "title": "Chaar sanket: tab manager ko bulaaiye",
+          "items": [
+            {
+              "tone": "red",
+              "t": "Sehat ya suraksha",
+              "ex": "Chot, allergy ya skin reaction, dhamki, gaali, kisi ki suraksha ka khatra.",
+              "do": "Turant bulaaiye"
+            },
+            {
+              "tone": "amber",
+              "t": "Adhikaar se bahar",
+              "ex": "Policy se hatkar refund, extra discount, koi aisa vaada jo aap nahi kar sakte.",
+              "do": "Vaada mat kijiye, bulaaiye"
+            },
+            {
+              "tone": "blue",
+              "t": "Customer manager maangein",
+              "ex": "Customer saaf kahe ki unhe manager se baat karni hai.",
+              "do": "Behas nahi, bulaaiye"
+            },
+            {
+              "tone": "violet",
+              "t": "Baat atki hai",
+              "ex": "Aapne koshish ki, phir bhi hal nahi nikal raha, ya gussa badh raha hai.",
+              "do": "Samay rehte bulaaiye"
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Har baat par manager nahi",
+          "text": "Jo aap khud suljha sakte hain, jaise policy ke andar exchange ya size badalna, use khud kijiye. Har chhoti baat par manager bulaane se customer ko lagta hai ki counter par koi faisla nahi le sakta."
+        },
+        {
+          "t": "quiz",
+          "title": "Jaldi jaanchiye: manager ko bulaayein?",
+          "items": [
+            {
+              "q": "Customer ko M ki jagah L size chahiye, stock mein hai."
+            },
+            {
+              "q": "Customer trial room mein phisal kar gir gaye."
+            },
+            {
+              "q": "Customer bill par 20% extra discount maang rahe hain."
+            },
+            {
+              "q": "Customer keh rahe hain: “Mujhe aapke manager se baat karni hai.”"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Nahi, khud exchange kijiye",
+            "Haan, turant",
+            "Haan, adhikaar se bahar",
+            "Haan, bina behas"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Flowchart",
+          "title": "Kab bulaayein: ek nazar mein"
+        },
+        {
+          "t": "escflow",
+          "yes": "Manager ko bulaaiye",
+          "no": "Khud suljhaaiye, policy ke andar",
+          "checks": [
+            {
+              "q": "Kya sehat ya suraksha ka maamla hai?",
+              "yes": "Turant manager (aur zaroorat ho toh security)"
+            },
+            {
+              "q": "Kya faisla aapke adhikaar se bahar hai?"
+            },
+            {
+              "q": "Kya customer manager se baat karna chahte hain?"
+            },
+            {
+              "q": "Koshish ke baad bhi baat atki hai?"
+            }
+          ],
+          "foot": "Customer ko bataaiye ki aap kisko aur kyon bula rahe hain, aur kitni der lagegi. Manager ko teen line mein brief kijiye: kya hua, kya kiya, customer kya chahte hain. Jab tak manager baat sambhaal na lein, saath rahiye."
+        },
+        {
+          "t": "stats",
+          "title": "Dobaara bataana sabse bada dard",
+          "items": [
+            {
+              "value": "45%",
+              "label": "ne ise support ki sabse badi chidh bataaya",
+              "sub": "Nayi person ko apni baat phir se samjhaana",
+              "hl": true
+            }
+          ],
+          "caption": "Twilio survey (2022): America ke lagbhag 2,000 log, phone support ke baare mein. Store ka floor alag hai, par baat wahi hai: customer ek hi kahaani do baar nahi sunaana chahta."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Tareeka",
+          "title": "Bulaaiye aise ki kuch dobaara na kehna pade"
+        },
+        {
+          "t": "handoff",
+          "steps": [
+            {
+              "t": "Customer ko bataaiye",
+              "d": "Kisko bula rahe hain, kyon, aur kitni der.",
+              "say": "Main abhi store manager Harpreet ji ko bulaati hoon. Bas do minute."
+            },
+            {
+              "t": "Teen line ka brief",
+              "d": "Customer ke saamne: kya hua, kya kiya, kya chahiye.",
+              "say": "Kal li cream se jalan hui. Bill dekh liya hai. Woh refund chahti hain."
+            },
+            {
+              "t": "Saath rahiye",
+              "d": "Jab tak manager baat sambhaal na lein, wahin rahiye.",
+              "say": "Main yahin hoon, kuch aur chahiye toh bataaiye."
+            }
+          ]
+        },
+        {
+          "t": "verdicts",
+          "title": "Thanda ya garm handover?",
+          "items": [
+            {
+              "ok": false,
+              "text": "Main kuch nahi kar sakti. Aap manager se baat kar lijiye.",
+              "why": "Customer ko lagta hai unhe taala ja raha hai."
+            },
+            {
+              "ok": false,
+              "text": "Manager sahab, aap hi dekh lijiye, kuch problem hai.",
+              "why": "Manager ko kuch pata nahi; customer ko sab phir se bataana padega."
+            },
+            {
+              "ok": true,
+              "text": "Harpreet ji, Meera ji ne kal yeh cream li thi, lagaane par jalan hui. Maine bill dekh liya hai. Woh refund chahti hain.",
+              "why": "Kya hua, kya kiya, kya chahiye: customer ko ek shabd dobaara nahi kehna padta."
+            }
+          ]
+        },
+        {
+          "t": "handslip",
+          "rows": [
+            "Kya hua",
+            "Kya kiya",
+            "Customer kya chahte hain"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Sahi samay par bulaaiye, aur poori baat ke saath.",
+          "hl": "Sahi samay par",
+          "sub": "Sanket pehchaaniye · Customer ko bataaiye · Teen line ka brief · Saath rahiye"
+        }
+      ]
+    }
+  ]
+}

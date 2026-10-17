@@ -398,6 +398,14 @@ const BLOCK = {
   sopcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sopc"><span class="scis">✂ ${esc(b.cut ?? 'Kaat kar counter par lagaaiye')}</span><div class="sop-in"><div class="sop-h"><i></i><b>${esc(b.head)}</b></div>${b.steps.map((st, i) => `<div class="sop-r ${i === b.new ? 'new' : ''}"><b>${i + 1}</b><span>${esc(st)}</span>${i === b.new ? `<em>${esc(b.stamp ?? 'Naya')}</em>` : ''}</div>`).join('')}<div class="sop-f">Delhi School of Retail</div></div></div>`,
   // a short note for the team after a store mistake, with lines to fill
   fixnote: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="fxn"><div class="fxn-h"><b>${esc(b.head ?? 'Galti note')}</b><span>${esc(b.sub ?? '')}</span></div>${b.fields.map((f) => `<div class="fxn-f"><span>${esc(f)}</span><i></i>${b.tall ? '<i></i>' : ''}</div>`).join('')}${b.foot ? `<p class="fxn-ft">${esc(b.foot)}</p>` : ''}</div>`,
+  // escalation signs as lit lamps: colour dot, sign, examples, what to do
+  lamps: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lmp">${b.items.map((it) => `<div class="lmp-c" style="--c:${({ red: '#E5484D', amber: '#F0A030', blue: '#4C8DF6', violet: '#9B6CF0' })[it.tone] ?? '#E5484D'}"><div class="lmp-h"><i></i><b>${esc(it.t)}</b></div><p>${esc(it.ex)}</p><span class="lmp-d">${esc(it.do)}</span></div>`).join('')}</div>`,
+  // a when-to-escalate flowchart: questions down the left, "haan" to the manager, last "nahi" to handling it yourself
+  escflow: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="efl">${b.checks.map((c, i) => `<div class="efl-r"><div class="efl-q"><span>${i + 1}</span>${esc(c.q)}</div><div class="efl-a">Haan →</div><div class="efl-y">${esc(c.yes ?? b.yes)}</div></div>${i < b.checks.length - 1 ? '<div class="efl-n">↓ Nahi</div>' : ''}`).join('')}<div class="efl-n">↓ Nahi</div><div class="efl-end">${esc(b.no)}</div>${b.foot ? `<div class="efl-f"><b>${esc(b.footTitle ?? 'Bulaane ka tareeka')}</b>${esc(b.foot)}</div>` : ''}</div>`,
+  // the warm handover as three steps with a line to say each
+  handoff: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="hof">${b.steps.map((st, i) => `<div class="hof-c"><b class="hof-n">${i + 1}</b><b class="hof-t">${esc(st.t)}</b><p>${esc(st.d)}</p><q>${esc(st.say)}</q></div>`).join('<span class="hof-ar">→</span>')}</div>`,
+  // a printable handover slip
+  handslip: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="hsl"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, counter par rakhiye')}</span><div class="hsl-in"><div class="hsl-h"><b>Handover</b><span>Kisse: ________ &nbsp;→&nbsp; Kisko: ________ &nbsp; Samay: ______</span></div>${b.rows.map((r, i) => `<div class="hsl-r"><span>${i + 1} · ${esc(r)}</span><i></i></div>`).join('')}<div class="hsl-f">${esc(b.foot ?? 'Customer ke saamne bataaiye · saath rahiye')}</div></div></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -963,6 +971,39 @@ const BLOCKS_CSS = `
 .fxn-f span { display: block; font-size: 10.5px; font-weight: 780; letter-spacing: .06em; text-transform: uppercase; color: #6A6C75; }
 .fxn-f i { display: block; height: 22px; border-bottom: 1.5px dashed #9A9CA3; }
 .fxn-ft { margin: 8px 0 0; font-size: 11px; color: #6A6C75; font-style: italic; }
+.lmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.lmp-c { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; padding: 10px 12px; }
+.lmp-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.lmp-h i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); flex: none; }
+.lmp-h b { font-size: 13.5px; }
+.lmp-c p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.4; color: #33353D; }
+.lmp-d { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; background: #15171C; color: #C5F82A; border-radius: 999px; padding: 2px 10px; }
+.efl { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.efl-r { display: grid; grid-template-columns: 1.35fr 54px 1fr; align-items: center; gap: 6px; }
+.efl-q { display: flex; align-items: center; gap: 10px; background: #15171C; color: #fff; font-size: 13px; font-weight: 750; padding: 9px 12px; border-radius: 10px; clip-path: polygon(0 0, 94% 0, 100% 50%, 94% 100%, 0 100%); }
+.efl-q span { width: 22px; height: 22px; border-radius: 50%; background: #C5F82A; color: #15171C; display: grid; place-items: center; font-size: 11.5px; font-weight: 850; flex: none; }
+.efl-a { font-size: 11.5px; font-weight: 800; color: #3E6B12; text-align: center; }
+.efl-y { background: #C5F82A; color: #15171C; font-size: 12px; font-weight: 800; padding: 8px 10px; border-radius: 10px; line-height: 1.3; }
+.efl-n { font-size: 11px; font-weight: 800; color: #8E9098; padding: 3px 0 3px 18px; }
+.efl-end { display: inline-block; border: 2px solid #5DBB63; color: #2F7A35; font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 10px; }
+.efl-f { margin-top: 10px; padding-top: 9px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; line-height: 1.45; color: #33353D; }
+.efl-f b { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #6A6C75; margin-bottom: 2px; }
+.hof { display: grid; grid-template-columns: 1fr 18px 1fr 18px 1fr; gap: 4px; align-items: stretch; margin-bottom: 10px; }
+.hof-ar { align-self: center; text-align: center; font-weight: 800; color: #8E9098; }
+.hof-c { background: #fff; border: 1.5px solid #E4E4DE; border-top: 5px solid #C5F82A; border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 4px; }
+.hof-n { width: 22px; height: 22px; border-radius: 50%; background: #15171C; color: #C5F82A; display: grid; place-items: center; font-size: 11.5px; }
+.hof-t { font-size: 13px; }
+.hof-c p { margin: 0; font-size: 11px; line-height: 1.4; color: #33353D; }
+.hof-c q { margin-top: auto; font-size: 11px; font-weight: 700; line-height: 1.35; background: #F6F6F2; border-radius: 8px; padding: 6px 8px; }
+.hsl { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 18px 0 12px; }
+.hsl-in { background: #FFF8D6; border-radius: 10px; padding: 10px 14px 8px; }
+.hsl-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2.5px solid #15171C; padding-bottom: 6px; }
+.hsl-h b { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+.hsl-h span { font-size: 10.5px; font-weight: 650; color: #6A6C75; }
+.hsl-r { display: flex; align-items: flex-end; gap: 10px; padding: 9px 0 3px; }
+.hsl-r span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8A6A12; white-space: nowrap; }
+.hsl-r i { flex: 1; border-bottom: 1.5px dashed #B8A970; height: 14px; }
+.hsl-f { font-size: 10px; font-weight: 700; color: #8E9098; text-align: right; padding-top: 6px; }
 `;
 
 const html = e.pages

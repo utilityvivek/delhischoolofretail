@@ -5,6 +5,7 @@ import { useLayout, useScene } from '../context';
 import { Illustration } from '../illustrations/Illustration';
 import { bodyStartFrame } from '../timeline';
 import type { Line, Scene } from '../types';
+import type { IconName } from '../components/Icon';
 import { Icon } from '../components/Icon';
 import { RED } from './Report';
 
@@ -98,7 +99,7 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       })() : null}
       {scene.lowerThird && frame >= ltF ? (
         // reels: under the stamp at the top, clear of the people
-        <div style={{ position: 'absolute', left: pad, ...(R ? { top: imgTop + 236 + (scene.stamp ? 84 : 0) + (scene.tracker ? 70 : 0) } : { bottom: (height - imgBottom) + 150 }), display: 'flex', alignItems: 'stretch', gap: 0, opacity: Math.min(1, ltP * 1.5), transform: `translateX(${(1 - ltP) * -30}px)` }}>
+        <div style={{ position: 'absolute', left: pad, ...(R ? { top: imgTop + 236 + (scene.stamp ? 84 : 0) + (scene.tracker ? 70 : 0) } : { bottom: (height - imgBottom) + 150 }), ...(!R && scene.lowerThird.side === 'right' ? { left: 'auto', right: pad } : {}), display: 'flex', alignItems: 'stretch', gap: 0, opacity: Math.min(1, ltP * 1.5), transform: `translateX(${(1 - ltP) * (!R && scene.lowerThird.side === 'right' ? 30 : -30)}px)` }}>
           <div style={{ width: 8, background: C.lime, borderRadius: 2 }} />
           <div style={{ background: 'rgba(14,15,18,0.78)', padding: R ? '14px 24px' : '12px 22px', fontFamily: FONT }}>
             <div style={{ fontSize: R ? 40 : 38, fontWeight: 760, color: C.surface, letterSpacing: '-0.02em', lineHeight: 1.1 }}>{scene.lowerThird.name}</div>
@@ -114,6 +115,7 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       {scene.freeze && frozen ? <Callouts callouts={scene.freeze.callouts} f0={freezeF} /> : null}
       {scene.tracker ? <Tracker tracker={scene.tracker} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
       {scene.clock ? <Stopwatch clock={scene.clock} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
+      {scene.flags ? <Flags flags={scene.flags} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
       {scene.trip ? <Trip trip={scene.trip} left={pad} top={imgTop + (R ? 236 : 30)} /> : null}
     </AbsoluteFill>
   );
@@ -1456,5 +1458,350 @@ const Trip: React.FC<{ trip: NonNullable<Extract<Scene, { type: 'docshot' }>['tr
         );
       })}
     </div>
+  );
+};
+
+// ---------- devices for "Kab manager ko bulaayein"
+
+const TONES: Record<'red' | 'amber' | 'blue' | 'violet', string> = { red: '#E5484D', amber: '#F0A030', blue: '#4C8DF6', violet: '#9B6CF0' };
+
+// Warning flags pinned to a shot: what makes this a case to escalate.
+const Flags: React.FC<{ flags: NonNullable<Extract<Scene, { type: 'docshot' }>['flags']>; top: number; right: number }> = ({ flags, top, right }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  return (
+    <div style={{ position: 'absolute', right, top, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: R ? 14 : 12, fontFamily: FONT }}>
+      {flags.items.map((it, i) => {
+        const f = cue(it, 20 + i * 30);
+        if (frame < f) return null;
+        const s = spring({ frame: frame - f, fps, config: SPRING.soft });
+        const col = it.tone === 'amber' ? TONES.amber : TONES.red;
+        return (
+          <div key={i} style={{ display: 'flex', alignItems: 'stretch', opacity: Math.min(1, s * 1.5), transform: `translateX(${(1 - s) * 40}px)`, boxShadow: '0 16px 30px -18px rgba(0,0,0,0.7)' }}>
+            <div style={{ width: R ? 60 : 54, background: col, display: 'grid', placeItems: 'center', borderRadius: '10px 0 0 10px' }}>
+              <Icon name={it.icon} size={R ? 32 : 28} strokeWidth={2.4} color={C.surface} />
+            </div>
+            <div style={{ background: 'rgba(14,15,18,0.86)', color: C.surface, fontSize: R ? 34 : 32, fontWeight: 740, padding: R ? '12px 22px' : '10px 20px', borderRadius: '0 10px 10px 0', whiteSpace: 'nowrap' }}>{it.text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// A wall-mounted alarm panel. Each escalation sign has a lamp and a toggle that
+// flip on its cue; a green "handle it yourself" lamp sits apart at the bottom.
+export const DocPanel: React.FC<{ scene: Extract<Scene, { type: 'docpanel' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const W = R ? 960 : 1240, rowH = R ? 136 : 104, head = R ? 92 : 76;
+  const top = R ? 330 : 166;
+  const lampD = R ? 70 : 60;
+  const row = (label: string, sub: string | undefined, col: string, icon: IconName | null, f: number, i: number) => {
+    const on = frame >= f;
+    const k = spring({ frame: Number.isFinite(f) ? frame - f : -1, fps, config: SPRING.pop });
+    const pulse = on ? 0.75 + 0.25 * Math.sin((frame - f) * 0.25) : 0;
+    return (
+      <div key={i} style={{ height: rowH, display: 'flex', alignItems: 'center', gap: R ? 26 : 28, padding: R ? '0 30px' : '0 34px', borderTop: i ? '2px solid rgba(255,255,255,0.07)' : 'none' }}>
+        <div style={{ width: lampD, height: lampD, borderRadius: '50%', flexShrink: 0, background: on ? col : '#2A2C31', border: `5px solid ${on ? 'rgba(255,255,255,0.35)' : '#3A3C42'}`, boxShadow: on ? `0 0 ${24 * pulse}px ${8 * pulse}px ${col}88, inset 0 -6px 10px rgba(0,0,0,0.25)` : 'inset 0 4px 8px rgba(0,0,0,0.5)', transform: `scale(${on ? interpolate(k, [0, 1], [0.85, 1]) : 1})`, display: 'grid', placeItems: 'center' }}>
+          {icon ? <Icon name={icon} size={R ? 32 : 28} strokeWidth={2.4} color={on ? C.surface : '#55575E'} /> : null}
+        </div>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <span style={{ fontSize: R ? 44 : 42, fontWeight: 780, letterSpacing: '-0.02em', color: on ? C.surface : 'rgba(255,255,255,0.32)', lineHeight: 1.1 }}>{label}</span>
+          {sub ? <span style={{ fontSize: R ? 28 : 26, fontWeight: 600, color: on ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.2)', lineHeight: 1.2 }}>{sub}</span> : null}
+        </div>
+        {/* toggle */}
+        <div style={{ width: R ? 92 : 84, height: R ? 46 : 42, borderRadius: 999, background: on ? col : '#2A2C31', border: '3px solid #43454B', position: 'relative', flexShrink: 0 }}>
+          <div style={{ position: 'absolute', top: 3, left: on ? `calc(100% - ${R ? 40 : 36}px)` : 3, width: R ? 34 : 30, height: R ? 34 : 30, borderRadius: '50%', background: '#E9E9E4' }} />
+        </div>
+      </div>
+    );
+  };
+  const fs = scene.lamps.map((l, i) => cue(l, 30 + i * 60));
+  const calmF = scene.calm ? cue(scene.calm, Infinity) : Infinity;
+  return (
+    <AbsoluteFill style={{ background: '#2B2D31', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'radial-gradient(ellipse at 50% 30%, #3B3E44 0%, #232428 100%)' }}>
+        <div style={{ position: 'absolute', left: width / 2 - W / 2, top, width: W, background: 'linear-gradient(180deg, #1E2024, #17181B)', borderRadius: 22, border: '4px solid #43454B', boxShadow: '0 40px 70px -30px rgba(0,0,0,0.8)', overflow: 'hidden' }}>
+          {[[16, 16], [W - 30, 16]].map(([x, y], i) => <div key={i} style={{ position: 'absolute', left: x, top: y, width: 12, height: 12, borderRadius: '50%', background: '#55575E' }} />)}
+          <div style={{ height: head, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, borderBottom: '3px solid #43454B' }}>
+            <span style={{ width: 14, height: 14, borderRadius: 3, background: C.lime }} />
+            <span style={{ fontSize: R ? 32 : 30, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.surface }}>{scene.title}</span>
+          </div>
+          {scene.lamps.map((l, i) => row(l.label, l.sub, TONES[l.tone], l.icon, fs[i], i))}
+          {scene.calm ? (
+            <div style={{ borderTop: '4px dashed #43454B', background: 'rgba(197,248,42,0.04)' }}>
+              {row(scene.calm.label, scene.calm.sub, '#5DBB63', 'check', calmF, 0)}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// The customer's story said again and again: each retelling stacks below the
+// last, fainter and more tired; then a survey number lands beside it.
+export const DocEcho: React.FC<{ scene: Extract<Scene, { type: 'docecho' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const fs = scene.times.map((t, i) => cue(t, 10 + i * 40));
+  const statF = scene.stat ? cue(scene.stat, Infinity) : Infinity;
+  const sp = spring({ frame: Number.isFinite(statF) ? frame - statF : -1, fps, config: SPRING.soft });
+  const n = fs.filter((f) => frame >= f).length;
+  const bubbleW = R ? 900 : 860;
+  const left = R ? (width - bubbleW) / 2 : 150;
+  const top0 = R ? 300 : 190;
+  const step = R ? 170 : 150;
+  return (
+    <AbsoluteFill style={{ background: NIGHT, fontFamily: FONT }}>
+      {scene.times.map((t, i) => {
+        if (frame < fs[i]) return null;
+        const s = spring({ frame: frame - fs[i], fps, config: SPRING.soft });
+        const fade = 1 - i * 0.18;
+        return (
+          <div key={i} style={{ position: 'absolute', left: left + i * (R ? 0 : 36), top: top0 + i * step, width: bubbleW - (R ? 0 : 72), opacity: Math.min(1, s * 1.5) * fade, transform: `translateY(${(1 - s) * 16}px)` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+              <span style={{ fontSize: R ? 26 : 24, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: i ? CORAL : C.lime }}>{t.label}</span>
+            </div>
+            <div style={{ background: i ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.14)', border: `2px solid ${i ? 'rgba(224,138,107,0.5)' : 'rgba(255,255,255,0.25)'}`, borderRadius: '18px 18px 18px 4px', padding: R ? '16px 22px' : '14px 22px', fontSize: R ? 34 : 32, fontWeight: 650, color: C.surface, lineHeight: 1.3 }}>
+              “{scene.quote}”
+            </div>
+          </div>
+        );
+      })}
+      {n > 1 ? (
+        <div style={{ position: 'absolute', ...(R ? { right: 70, top: top0 - 20 } : { left: left + bubbleW - 30, top: top0 - 24 }), background: CORAL, color: C.ink, borderRadius: 999, padding: '6px 20px', fontSize: R ? 40 : 38, fontWeight: 840, fontVariantNumeric: 'tabular-nums', transform: `scale(${interpolate(frame - fs[n - 1], [0, 8], [1.4, 1], clamp)})` }}>×{n}</div>
+      ) : null}
+      {scene.stat && sp > 0.01 ? (
+        <div style={{ position: 'absolute', ...(R ? { left: 90, right: 90, top: top0 + scene.times.length * step + 40 } : { left: 1180, width: 600, top: 260 }), background: '#1C1E22', border: '2px solid rgba(255,255,255,0.12)', borderRadius: 22, padding: R ? '28px 34px' : '30px 34px', opacity: Math.min(1, sp * 1.5), transform: `translateY(${(1 - sp) * 24}px)` }}>
+          <div style={{ fontSize: R ? 130 : 140, fontWeight: 840, color: C.lime, letterSpacing: '-0.05em', lineHeight: 1 }}>{scene.stat.value}</div>
+          <div style={{ fontSize: R ? 36 : 36, fontWeight: 720, color: C.surface, lineHeight: 1.25, marginTop: 10 }}>{scene.stat.text}</div>
+          {scene.stat.source ? <div style={{ fontSize: R ? 22 : 22, fontWeight: 560, color: 'rgba(255,255,255,0.5)', marginTop: 14, lineHeight: 1.3 }}>{scene.stat.source}</div> : null}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// A walkie-talkie close-up: the LCD shows the channel and a live waveform while
+// someone talks; the call is logged line by line beside it.
+export const DocRadio: React.FC<{ scene: Extract<Scene, { type: 'docradio' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.05], clamp);
+  const fs = scene.lines.map((l, i) => cue(l, 20 + i * 60));
+  let cur = -1;
+  fs.forEach((f, i) => { if (frame >= f) cur = i; });
+  const live = cur >= 0 && frame - fs[cur] < fps * 2.6;
+  const tx = cur >= 0 && scene.lines[cur].tx;
+  const sc = R ? 0.86 : 1;
+  const rx = R ? width / 2 - 170 * sc : 250, ry = R ? 250 : 170;
+  return (
+    <AbsoluteFill style={{ background: '#C9CDD2', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'radial-gradient(ellipse at 35% 40%, #E3E6EA 0%, #B8BDC4 100%)' }}>
+        {/* the radio */}
+        <div style={{ position: 'absolute', left: rx, top: ry, width: 340, height: 660, transform: `scale(${sc})`, transformOrigin: 'top left' }}>
+          <div style={{ position: 'absolute', left: 230, top: -120, width: 34, height: 150, borderRadius: 14, background: '#1B1C20' }} />
+          <div style={{ position: 'absolute', left: 60, top: -40, width: 46, height: 60, borderRadius: 10, background: '#2A2B30' }} />
+          <div style={{ position: 'absolute', inset: 0, borderRadius: 46, background: 'linear-gradient(160deg, #34363C, #1E1F23)', boxShadow: '0 40px 60px -30px rgba(0,0,0,0.7)' }} />
+          {/* LEDs */}
+          <div style={{ position: 'absolute', left: 50, top: 34, display: 'flex', gap: 14 }}>
+            <span style={{ width: 16, height: 16, borderRadius: '50%', background: live && tx ? '#E5484D' : '#4A2B2D', boxShadow: live && tx ? '0 0 14px #E5484D' : 'none' }} />
+            <span style={{ width: 16, height: 16, borderRadius: '50%', background: live && !tx ? '#5DBB63' : '#2B4A2E', boxShadow: live && !tx ? '0 0 14px #5DBB63' : 'none' }} />
+          </div>
+          {/* LCD */}
+          <div style={{ position: 'absolute', left: 40, top: 70, width: 260, height: 150, borderRadius: 14, background: live ? '#C8E6A0' : '#9FB58A', border: '6px solid #121316', padding: '10px 14px', fontFamily: 'ui-monospace, Menlo, monospace', color: '#1E2A12' }}>
+            <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: '0.04em' }}>{scene.channel}</div>
+            <div style={{ fontSize: 18, fontWeight: 700, marginTop: 2 }}>{live ? (tx ? 'TX ▲ ' : 'RX ▼ ') + scene.lines[cur].who : 'STANDBY'}</div>
+            <svg width={228} height={52} style={{ marginTop: 4 }}>
+              {Array.from({ length: 24 }, (_, j) => {
+                const n = Math.sin(j * 12.9898 + frame * 0.9) * 43758.5453;
+                const h = live ? 6 + (n - Math.floor(n)) * 40 : 3;
+                return <rect key={j} x={j * 9.5} y={(52 - h) / 2} width={6} height={h} rx={2} fill="#1E2A12" />;
+              })}
+            </svg>
+          </div>
+          {/* speaker grille */}
+          <div style={{ position: 'absolute', left: 50, top: 260, width: 240, height: 230, borderRadius: 24, background: 'repeating-linear-gradient(0deg, #15161A 0 10px, #2C2E33 10px 20px)' }} />
+          {/* PTT key on the side */}
+          <div style={{ position: 'absolute', left: -22, top: 230, width: 30, height: 130, borderRadius: 10, background: live && tx ? C.lime : '#3A3C42', boxShadow: live && tx ? `0 0 18px ${C.lime}` : 'none' }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 540, textAlign: 'center', fontSize: 22, fontWeight: 800, letterSpacing: '0.3em', color: '#8E9098' }}>PTT · CH</div>
+        </div>
+        {/* radio log */}
+        <div style={{ position: 'absolute', ...(R ? { left: 70, right: 70, top: 900 } : { left: 760, width: 1000, top: 210 }), display: 'flex', flexDirection: 'column', gap: R ? 22 : 22 }}>
+          {scene.lines.map((l, i) => {
+            if (frame < fs[i]) return null;
+            const p = interpolate(frame - fs[i], [0, 8 + l.text.length * 0.7], [0, 1], clamp);
+            const chars = Math.floor(p * l.text.length);
+            return (
+              <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 6, background: l.tx ? '#15171C' : '#FFFFFF', color: l.tx ? C.surface : C.ink, borderRadius: 16, padding: R ? '16px 22px' : '16px 24px', boxShadow: '0 20px 34px -22px rgba(0,0,0,0.6)', alignSelf: l.tx ? 'flex-start' : 'flex-end', maxWidth: R ? '92%' : 860 }}>
+                <span style={{ fontSize: R ? 24 : 22, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: l.tx ? C.lime : '#3E6B12' }}>{l.tx ? '▲ ' : '▼ '}{l.who}</span>
+                <span style={{ fontSize: R ? 36 : 36, fontWeight: 700, lineHeight: 1.25 }}>{l.text.slice(0, chars)}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// A handover slip filled in row by row, then passed across to the manager. A
+// counter shows how much the customer had to repeat.
+export const DocHandover: React.FC<{ scene: Extract<Scene, { type: 'dochandover' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const fs = scene.rows.map((r, i) => cue(r, 20 + i * 50));
+  const passF = scene.pass ? cue(scene.pass, Infinity) : Infinity;
+  const pass = spring({ frame: Number.isFinite(passF) ? frame - passF : -1, fps, config: { damping: 20, stiffness: 90, mass: 0.9 } });
+  const cntF = scene.counter ? cue(scene.counter, Infinity) : Infinity;
+  const cp = spring({ frame: Number.isFinite(cntF) ? frame - cntF : -1, fps, config: SPRING.pop });
+  const W = R ? 900 : 860;
+  const slipL = R ? (width - W) / 2 : 230;
+  const slipT = R ? 300 : 176;
+  const dx = R ? 0 : pass * 620, dy = R ? pass * 120 : 0;
+  const toX = R ? width / 2 - 230 : 1220, toY = R ? 900 : 440;
+  const chip = (label: string, x: number, y: number, lit: boolean) => (
+    <div style={{ position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'center', gap: 14, background: lit ? C.lime : 'rgba(255,255,255,0.9)', borderRadius: 999, padding: '10px 26px 10px 12px', boxShadow: '0 16px 30px -18px rgba(0,0,0,0.6)' }}>
+      <span style={{ width: 52, height: 52, borderRadius: '50%', background: C.ink, display: 'grid', placeItems: 'center' }}><Icon name="user" size={30} strokeWidth={2.2} color={C.lime} /></span>
+      <span style={{ fontSize: R ? 38 : 36, fontWeight: 800, color: C.ink, whiteSpace: 'nowrap' }}>{label}</span>
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ background: '#D8CFC2', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'radial-gradient(ellipse at 40% 35%, #E9E2D7 0%, #CBC0B0 100%)' }}>
+        {chip(scene.who.to, toX, toY, pass > 0.9)}
+        {scene.stay && frame >= cue(scene.stay, Infinity) ? (() => {
+          const sp2 = spring({ frame: frame - cue(scene.stay, Infinity), fps, config: SPRING.soft });
+          return <div style={{ opacity: Math.min(1, sp2 * 1.5), transform: `translateY(${(1 - sp2) * 14}px)` }}>{chip(`${scene.who.from} · saath`, toX + (R ? 40 : 30), toY + (R ? 96 : 92), false)}</div>;
+        })() : null}
+        <div style={{ position: 'absolute', left: slipL, top: slipT, width: W, background: '#FFF8D6', borderRadius: 8, boxShadow: '0 30px 60px -30px rgba(0,0,0,0.55)', transform: `translate(${dx}px, ${dy}px) rotate(${-1.5 + pass * 2}deg) scale(${1 - pass * (R ? 0.18 : 0.42)})`, transformOrigin: R ? 'center top' : 'left top', padding: R ? '26px 34px 30px' : '24px 34px 28px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '3px solid #15171C', paddingBottom: 12 }}>
+            <span style={{ fontSize: R ? 34 : 32, fontWeight: 840, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.ink }}>Handover</span>
+            <span style={{ fontSize: R ? 28 : 28, fontWeight: 720, color: C.inkSoft }}>{scene.who.from} → {scene.who.to}</span>
+          </div>
+          {scene.rows.map((r, i) => {
+            const on = frame >= fs[i];
+            const p = interpolate(frame - fs[i], [0, 6 + r.text.length * 0.55], [0, 1], clamp);
+            return (
+              <div key={i} style={{ display: 'flex', gap: 18, alignItems: 'baseline', padding: R ? '18px 0' : '16px 0', borderBottom: '2px dashed #D9CFA8' }}>
+                <span style={{ width: R ? 210 : 190, flexShrink: 0, fontSize: R ? 26 : 24, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: on ? '#8A6A12' : '#C9BD93' }}>{i + 1} · {r.label}</span>
+                <span style={{ fontSize: R ? 36 : 36, fontWeight: 720, color: C.ink, lineHeight: 1.25, fontStyle: 'italic' }}>{r.text.slice(0, Math.floor(p * r.text.length))}</span>
+              </div>
+            );
+          })}
+        </div>
+        {scene.counter && cp > 0.01 ? (
+          <div style={{ position: 'absolute', ...(R ? { left: 0, right: 0, top: 1110, display: 'flex', justifyContent: 'center' } : { left: 1220, top: 640 }), opacity: Math.min(1, cp * 2), transform: `scale(${interpolate(cp, [0, 1], [0.8, 1])})` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: C.ink, color: C.surface, borderRadius: 18, padding: R ? '18px 28px' : '18px 28px', maxWidth: R ? 900 : 560 }}>
+              <span style={{ fontSize: R ? 76 : 72, fontWeight: 860, color: C.lime, lineHeight: 1 }}>0</span>
+              <span style={{ fontSize: R ? 32 : 30, fontWeight: 720, lineHeight: 1.25 }}>{scene.counter.text}</span>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Decision flowchart as the recap: each check lights in turn; every "haan"
+// drops to the manager bar, the last "nahi" goes to handling it yourself.
+export const DocFlow: React.FC<{ scene: Extract<Scene, { type: 'docflow' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const n = scene.checks.length;
+  const fs = scene.checks.map((c, i) => cue(c, 10 + i * 40));
+  const footF = scene.foot ? cue(scene.foot, Infinity) : Infinity;
+  const lastF = fs[n - 1];
+  const p = (f: number, d = 14) => interpolate(frame - f, [0, d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const lime = C.lime, dim = 'rgba(255,255,255,0.18)';
+  if (R) {
+    // reel: a vertical chain, each check with its own "Haan → manager" chip
+    const top = 330, step = 196, dw = 330, dh = 150, cx = 270;
+    return (
+      <AbsoluteFill style={{ background: NIGHT, fontFamily: FONT }}>
+        {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: 236, textAlign: 'center', fontSize: 30, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: lime, opacity: k }}>{scene.kicker}</div> : null}
+        <svg width={width} height={1920} style={{ position: 'absolute', inset: 0 }}>
+          {scene.checks.map((_, i) => {
+            const y = top + i * step + dh / 2;
+            const on = frame >= fs[i];
+            return (
+              <g key={i}>
+                <path d={`M${cx} ${y - dh / 2} L${cx + dw / 2} ${y} L${cx} ${y + dh / 2} L${cx - dw / 2} ${y} Z`} fill={on ? '#22252B' : '#17181B'} stroke={on ? lime : dim} strokeWidth={4} />
+                <line x1={cx + dw / 2} y1={y} x2={cx + dw / 2 + 140 * p(fs[i] + 6)} y2={y} stroke={on ? lime : dim} strokeWidth={5} />
+                {i < n - 1 ? <line x1={cx} y1={y + dh / 2} x2={cx} y2={y + step - dh / 2} stroke={frame >= fs[i + 1] ? 'rgba(255,255,255,0.55)' : dim} strokeWidth={4} strokeDasharray="10 8" /> : null}
+              </g>
+            );
+          })}
+          <line x1={cx} y1={top + (n - 1) * step + dh} x2={cx} y2={top + (n - 1) * step + dh + 70 * p(lastF + 20)} stroke="rgba(255,255,255,0.55)" strokeWidth={4} strokeDasharray="10 8" />
+        </svg>
+        {scene.checks.map((c, i) => {
+          const y = top + i * step;
+          const on = frame >= fs[i];
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: 'absolute', left: cx - dw / 2 + 40, width: dw - 80, top: y, height: dh, display: 'grid', placeItems: 'center', textAlign: 'center', fontSize: 28, fontWeight: 760, color: on ? C.surface : 'rgba(255,255,255,0.3)', lineHeight: 1.15 }}>{c.q}</div>
+              <div style={{ position: 'absolute', left: cx + dw / 2 + 150, top: y + dh / 2 - 30, height: 60, display: 'flex', alignItems: 'center', gap: 10, padding: '0 20px', borderRadius: 12, background: on ? lime : 'transparent', border: on ? 'none' : `2px solid ${dim}`, color: C.ink, fontSize: 28, fontWeight: 800, opacity: on ? p(fs[i] + 10) : 0.3, whiteSpace: 'nowrap' }}>Haan → {scene.yes}</div>
+            </React.Fragment>
+          );
+        })}
+        <div style={{ position: 'absolute', left: cx - 170, top: top + (n - 1) * step + dh + 80, width: 340, textAlign: 'center', padding: '14px 10px', borderRadius: 14, border: '3px solid #5DBB63', color: '#9FE3A3', fontSize: 30, fontWeight: 800, opacity: p(lastF + 26) }}>Nahi → {scene.no}</div>
+        {scene.foot && frame >= footF ? <div style={{ position: 'absolute', left: 70, right: 70, top: top + (n - 1) * step + dh + 190, textAlign: 'center', background: '#1C1E22', border: `2px solid ${lime}`, borderRadius: 16, padding: '16px 20px', color: C.surface, fontSize: 34, fontWeight: 760, lineHeight: 1.25, opacity: p(footF) }}>{scene.foot.text}</div> : null}
+      </AbsoluteFill>
+    );
+  }
+  // landscape: checks in a row; "haan" drops to a manager bar, "nahi" moves right
+  const y0 = 330, dw = 250, dh = 170, gap = 330, x0 = 230;
+  const xs = scene.checks.map((_, i) => x0 + i * gap);
+  const barY = 560, barL = x0 - 100, barR = xs[n - 1] + 100;
+  const endX = xs[n - 1] + gap - 20;
+  return (
+    <AbsoluteFill style={{ background: NIGHT, fontFamily: FONT }}>
+      {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: 168, textAlign: 'center', fontSize: 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: lime, opacity: k }}>{scene.kicker}</div> : null}
+      <svg width={width} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        {scene.checks.map((_, i) => {
+          const x = xs[i];
+          const on = frame >= fs[i];
+          return (
+            <g key={i}>
+              <path d={`M${x} ${y0 - dh / 2} L${x + dw / 2} ${y0} L${x} ${y0 + dh / 2} L${x - dw / 2} ${y0} Z`} fill={on ? '#22252B' : '#17181B'} stroke={on ? lime : dim} strokeWidth={4} />
+              <line x1={x} y1={y0 + dh / 2} x2={x} y2={y0 + dh / 2 + (barY - y0 - dh / 2) * p(fs[i] + 6)} stroke={on ? lime : dim} strokeWidth={5} />
+              {i < n - 1 ? <line x1={x + dw / 2} y1={y0} x2={xs[i + 1] - dw / 2} y2={y0} stroke={frame >= fs[i + 1] ? 'rgba(255,255,255,0.55)' : dim} strokeWidth={4} strokeDasharray="10 8" /> : null}
+            </g>
+          );
+        })}
+        <line x1={xs[n - 1] + dw / 2} y1={y0} x2={xs[n - 1] + dw / 2 + (endX - 120 - xs[n - 1] - dw / 2) * p(lastF + 20)} y2={y0} stroke="rgba(255,255,255,0.55)" strokeWidth={4} strokeDasharray="10 8" />
+      </svg>
+      {scene.checks.map((c, i) => {
+        const on = frame >= fs[i];
+        return (
+          <React.Fragment key={i}>
+            <div style={{ position: 'absolute', left: xs[i] - dw / 2 + 34, width: dw - 68, top: y0 - dh / 2, height: dh, display: 'grid', placeItems: 'center', textAlign: 'center', fontSize: 26, fontWeight: 760, color: on ? C.surface : 'rgba(255,255,255,0.3)', lineHeight: 1.15 }}>{c.q}</div>
+            <div style={{ position: 'absolute', left: xs[i] + 10, top: y0 + dh / 2 + 6, fontSize: 22, fontWeight: 800, color: lime, opacity: on ? p(fs[i] + 8) : 0 }}>Haan</div>
+            {i < n - 1 ? <div style={{ position: 'absolute', left: xs[i] + dw / 2 + 8, top: y0 - 34, fontSize: 20, fontWeight: 700, color: 'rgba(255,255,255,0.55)', opacity: frame >= fs[i + 1] ? 1 : 0 }}>Nahi</div> : null}
+          </React.Fragment>
+        );
+      })}
+      <div style={{ position: 'absolute', left: barL, width: barR - barL, top: barY, height: 76, borderRadius: 16, background: frame >= fs[0] ? lime : 'transparent', border: frame >= fs[0] ? 'none' : `2px solid ${dim}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, color: C.ink, fontSize: 38, fontWeight: 820, opacity: Math.max(0.3, p(fs[0] + 14)) }}>
+        <Icon name="user" size={34} strokeWidth={2.4} color={C.ink} /> {scene.yes}
+      </div>
+      <div style={{ position: 'absolute', left: endX - 120, width: 240, top: y0 - 60, height: 120, borderRadius: 16, border: '3px solid #5DBB63', display: 'grid', placeItems: 'center', textAlign: 'center', color: '#9FE3A3', fontSize: 28, fontWeight: 800, lineHeight: 1.15, opacity: p(lastF + 26), padding: '0 12px' }}>{scene.no}</div>
+      {scene.foot && frame >= footF ? <div style={{ position: 'absolute', left: barL, width: barR - barL, top: barY + 100, textAlign: 'center', background: '#1C1E22', border: `2px solid ${lime}`, borderRadius: 16, padding: '14px 20px', color: C.surface, fontSize: 34, fontWeight: 760, lineHeight: 1.25, opacity: p(footF) }}>{scene.foot.text}</div> : null}
+    </AbsoluteFill>
   );
 };

@@ -4,9 +4,9 @@ import { C, FONT, SPRING } from '../brand';
 import { useScene } from '../context';
 import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
-import { CAST, DEFAULT_CAST, PERSON_VARIANT } from './cast';
+import { CAST, DEFAULT_CAST, PERSON_VARIANT, managerLook } from './cast';
 import { STORE_BRANDING } from './branding';
-import { BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { BeautyCounter, BeautyWall, TesterTable, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -18,14 +18,15 @@ export type Beat = {
   delay?: number; // seconds after that line starts
   associate?: Actor;
   customer?: Actor;
+  manager?: Actor; // optional third person: a store manager who walks in
   folding?: boolean; // associate busy folding at the table
-  bubble?: { who: 'associate' | 'customer'; text: string } | null;
+  bubble?: { who: 'associate' | 'customer' | 'manager'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
-export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports';
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports' | 'beauty';
 export type Visual = {
   set: SetName;
-  cast?: { associate?: string; customer?: string }; // names from cast.ts
+  cast?: { associate?: string; customer?: string; manager?: string }; // names from cast.ts
   wall?: string; // override the set's wall tint
   beats: Beat[];
   label?: string; // small pill in the corner, e.g. "Pehli baar"
@@ -53,9 +54,10 @@ const BRAND_SLOTS: Partial<Record<SetName, { x: number; y?: number }[]>> = {
   whitegoods: [{ x: 560, y: FLOOR - 580 }, { x: 935 }],
   fashion: [{ x: 870 }, { x: 2000, y: FLOOR - 600 }],
   sports: [{ x: 975 }, { x: 1850 }],
+  beauty: [{ x: 480 }, { x: 2090 }],
 };
 
-const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300 };
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300, beauty: 2300 };
 // each set has its own wall/floor tint so lessons don't all look alike
 const THEME: Record<SetName, { wall: string; floor: string }> = {
   store: { wall: P.wall, floor: P.floor },
@@ -74,12 +76,13 @@ const THEME: Record<SetName, { wall: string; floor: string }> = {
   whitegoods: { wall: '#EEF2F4', floor: '#DFE4E7' },
   fashion: { wall: '#F6F1EC', floor: '#E7E0D8' },
   sports: { wall: '#F0F2F1', floor: '#DCDFDD' },
+  beauty: { wall: '#F8F1F0', floor: '#E8DEDC' },
 };
 const SPEED = 330; // world units per second when walking
 
 type Resolved = { x: number; look: Look; mouth: Mouth; arms: Arms; visible: boolean; walk?: number };
 
-function resolveActor(key: 'associate' | 'customer', beats: { f: number; b: Beat }[], frame: number, fps: number, init: Resolved): Resolved {
+function resolveActor(key: 'associate' | 'customer' | 'manager', beats: { f: number; b: Beat }[], frame: number, fps: number, init: Resolved): Resolved {
   const st: Resolved = { ...init };
   let x0 = init.x;
   for (const { f, b } of beats) {
@@ -118,11 +121,14 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
   const theme = THEME[visual.set];
-  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530 };
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350 };
   const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
   const cust = resolveActor('customer', beats, frame, fps, custInit);
+  const hasMgr = beats.some(({ b }) => b.manager);
+  const mgr = resolveActor('manager', beats, frame, fps, { x: worldW + 200, look: 'left', mouth: 'neutral', arms: 'down', visible: hasMgr });
+  const mgrStyle = managerLook(CAST[visual.cast?.manager ?? 'harpreet'] ?? CAST.harpreet);
 
   let folding = false;
   let bubble: Beat['bubble'] = null;
@@ -139,13 +145,13 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   // zoom in on the store in wide frames; square/portrait frames keep headroom for speech bubbles
   const vh = 900 / (visual.zoom ?? (isStore && width / height > 1.2 ? 1.25 : 1));
   const vw = vh * (width / height);
-  const xs = [assoc.visible ? assoc.x : null, cust.visible && cust.x > -100 ? cust.x : null].filter((v): v is number => v !== null);
+  const xs = [assoc.visible ? assoc.x : null, cust.visible && cust.x > -100 ? cust.x : null, hasMgr && mgr.visible && mgr.x < worldW + 100 ? mgr.x : null].filter((v): v is number => v !== null);
   const follow = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : worldW / 2;
   const target = camera ?? follow;
   const cx = vw >= worldW ? worldW / 2 : Math.max(vw / 2 - 60, Math.min(worldW - vw / 2 + 60, target));
   const vy = visual.focusY !== undefined ? visual.focusY - vh / 2 : FLOOR + 150 - vh;
 
-  const talk = (who: 'associate' | 'customer'): Mouth | undefined => (bubble && bubble.who === who && frame - bubbleF < fps * 2.2 ? 'talk' : undefined);
+  const talk = (who: 'associate' | 'customer' | 'manager'): Mouth | undefined => (bubble && bubble.who === who && frame - bubbleF < fps * 2.2 ? 'talk' : undefined);
   const bubbleP = spring({ frame: frame - bubbleF, fps, config: SPRING.pop });
   const enter = spring({ frame: frame - delay, fps, config: SPRING.soft });
   const label = spring({ frame: frame - delay - 6, fps, config: SPRING.snappy });
@@ -157,6 +163,11 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const custEl = cust.visible ? (
     <Person variant={PERSON_VARIANT} style={custStyle} x={cust.x} y={FLOOR}
       pose={{ look: cust.look, mouth: talk('customer') ?? cust.mouth, arms: cust.arms, walk: cust.walk, talkPhase: frame * 0.9 }} />
+  ) : null;
+
+  const mgrEl = hasMgr && mgr.visible ? (
+    <Person variant={PERSON_VARIANT} style={mgrStyle} x={mgr.x} y={FLOOR}
+      pose={{ look: mgr.look, mouth: talk('manager') ?? mgr.mouth, arms: mgr.arms, walk: mgr.walk, talkPhase: frame * 0.9 + 3 }} />
   ) : null;
 
   let measureEl: React.ReactNode = null;
@@ -180,7 +191,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
     ) : null;
   }
 
-  const speaker = bubble ? (bubble.who === 'associate' ? assoc : cust) : null;
+  const speaker = bubble ? (bubble.who === 'associate' ? assoc : bubble.who === 'manager' ? mgr : cust) : null;
 
   return (
     <div
@@ -239,6 +250,18 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <BillingCounter x={1110} width={440} />
             {custEl}
+            {measureEl}
+          </>
+        ) : visual.set === 'beauty' ? (
+          <>
+            <Entrance x={60} />
+            <TesterTable x={380} width={400} />
+            <BeautyWall x={1120} width={560} />
+            <StockDoor x={1880} title="STAFF ROOM" sub="Store manager" />
+            {assocEl}
+            <BeautyCounter x={1120} width={460} />
+            {custEl}
+            {mgrEl}
             {measureEl}
           </>
         ) : visual.set === 'sports' ? (

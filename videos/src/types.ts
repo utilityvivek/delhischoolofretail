@@ -286,13 +286,15 @@ export type Scene = SceneBase &
         grade?: 'normal' | 'mono' | 'warm';
         tag?: string; // small corner tag, e.g. "Udaaharan"
         stamp?: { text: string; at?: string; delay?: number };
-        lowerThird?: { name: string; role: string; at?: string; delay?: number };
+        lowerThird?: { name: string; role: string; side?: 'left' | 'right'; at?: string; delay?: number }; // side: landscape only
         meter?: { label: string; points: { value: number; at?: string; delay?: number }[] };
         talk?: { rows: { who: string; color: 'coral' | 'lime'; segments: [number, number][] }[]; at?: string; seconds: number };
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
         tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
         rewind?: { at?: string; delay?: number }; // from this cue the shot plays backwards at 3x under a VHS rewind look
+        // warning flags pinned to the shot (what makes this a case to escalate)
+        flags?: { items: { text: string; icon: IconName; tone?: 'red' | 'amber'; at?: string; delay?: number }[] };
         // stopwatch counting up (in minutes, sped up) while the fix happens
         clock?: { label: string; to: number; seconds: number; at?: string; delay?: number };
         // the customer's trips, home to store, each drawn on cue
@@ -431,6 +433,44 @@ export type Scene = SceneBase &
         type: 'doccontact';
         kicker?: string;
         frames: { visual: Visual; caption: string; at?: string; delay?: number }[];
+      }
+    | {
+        // a wall-mounted alarm panel: one lamp per escalation sign lights on cue; a green "handle it yourself" lamp below
+        type: 'docpanel';
+        title: string;
+        lamps: { label: string; sub?: string; tone: 'red' | 'amber' | 'blue' | 'violet'; icon: IconName; at?: string; delay?: number }[];
+        calm?: { label: string; sub?: string; at?: string; delay?: number };
+      }
+    | {
+        // the customer's story said again and again (stacked echoes), then a survey number
+        type: 'docecho';
+        quote: string;
+        times: { label: string; at?: string; delay?: number }[];
+        stat?: { value: string; text: string; source?: string; at?: string; delay?: number };
+      }
+    | {
+        // walkie-talkie close-up: the LCD shows the channel, lines of the call appear as a radio log
+        type: 'docradio';
+        channel: string;
+        lines: { who: string; text: string; tx?: boolean; at?: string; delay?: number }[];
+      }
+    | {
+        // a handover slip filled row by row, then passed to the manager; a counter of what the customer had to repeat
+        type: 'dochandover';
+        who: { from: string; to: string };
+        stay?: { at?: string; delay?: number }; // the associate's chip joins the manager's: they stay till it's handled
+        rows: { label: string; text: string; at?: string; delay?: number }[];
+        pass?: { at?: string; delay?: number };
+        counter?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // decision flowchart: each check lights on cue; "haan" goes to the manager, the last "nahi" to handling it yourself
+        type: 'docflow';
+        kicker?: string;
+        checks: { q: string; at?: string; delay?: number }[];
+        yes: string;
+        no: string;
+        foot?: { text: string; at?: string; delay?: number };
       }
     | {
         type: 'chapter';

@@ -1,0 +1,640 @@
+{
+  "title": "When to Call the Manager: Escalation",
+  "titleHi": "Kab manager ko bulaayein: escalation",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Shanivaar ki dopahar. Ek department store ka beauty counter. Meera ji ek face cream wapas lekar aati hain.",
+      "say": "शनिवार की दोपहर। एक डिपार्टमेंट स्टोर का ब्यूटी काउंटर। मीरा जी एक फ़ेस क्रीम वापस लेकर आती हैं।",
+      "tag": "calm",
+      "start": 0.12,
+      "end": 6.61
+    },
+    {
+      "id": "l2",
+      "text": "“Ise lagaane ke baad meri skin par jalan aur laal daane ho gaye. Mujhe paise wapas chahiye.”",
+      "say": "“इसे लगाने के बाद मेरी स्किन पर जलन और लाल दाने हो गए। मुझे पैसे वापस चाहिए।”",
+      "tag": "serious",
+      "start": 6.984,
+      "end": 12.143
+    },
+    {
+      "id": "l3",
+      "text": "Counter par Ritu hain. Store ki policy mein khuli hui cream wapas nahi hoti. Aur maamla sehat ka bhi hai.",
+      "say": "काउंटर पर रितु हैं। स्टोर की पॉलिसी में खुली हुई क्रीम वापस नहीं होती। और मामला सेहत का भी है।",
+      "tag": "calm",
+      "start": 12.193,
+      "end": 18.63
+    },
+    {
+      "id": "l4",
+      "text": "Aise pal mein sahi kadam hai escalation. Yaani maamle ko apne senior tak le jaana, taaki sahi faisla ho sake.",
+      "say": "ऐसे पल में सही कदम है एस्केलेशन। यानी मामले को अपने सीनियर तक ले जाना, ताकि सही फ़ैसला हो सके।",
+      "tag": "confident",
+      "start": 18.68,
+      "end": 25.263
+    },
+    {
+      "id": "l5",
+      "text": "Par kab? Chaar sanket yaad rakhiye.",
+      "say": "पर कब? चार संकेत याद रखिए।",
+      "tag": "confident",
+      "start": 25.313,
+      "end": 27.982
+    },
+    {
+      "id": "l6",
+      "text": "Pehla: sehat ya suraksha ki baat. Chot, allergy, dhamki ya gaali. Isme der mat kijiye.",
+      "say": "पहला: सेहत या सुरक्षा की बात। चोट, एलर्जी, धमकी या गाली। इसमें देर मत कीजिए।",
+      "tag": "serious",
+      "start": 28.032,
+      "end": 34.623
+    },
+    {
+      "id": "l7",
+      "text": "Doosra: faisla aapke adhikaar se bahar ho. Jaise policy se hatkar refund, ya extra discount.",
+      "say": "दूसरा: फ़ैसला आपके अधिकार से बाहर हो। जैसे पॉलिसी से हटकर रिफ़ंड, या एक्स्ट्रा डिस्काउंट।",
+      "tag": "calm",
+      "start": 34.673,
+      "end": 41.023
+    },
+    {
+      "id": "l8",
+      "text": "Teesra: customer khud manager se baat karna chahein. Behas mat kijiye, bulaaiye.",
+      "say": "तीसरा: कस्टमर ख़ुद मैनेजर से बात करना चाहें। बहस मत कीजिए, बुलाइए।",
+      "tag": "calm",
+      "start": 41.073,
+      "end": 46.07
+    },
+    {
+      "id": "l9",
+      "text": "Aur chautha: aapki koshish ke baad bhi baat aage na badhe.",
+      "say": "और चौथा: आपकी कोशिश के बाद भी बात आगे ना बढ़े।",
+      "tag": "calm",
+      "start": 46.12,
+      "end": 49.983
+    },
+    {
+      "id": "l10",
+      "text": "Lekin jo aap khud suljha sakte hain, jaise policy ke andar exchange, uske liye manager ko mat bulaaiye.",
+      "say": "लेकिन जो आप ख़ुद सुलझा सकते हैं, जैसे पॉलिसी के अंदर एक्सचेंज, उसके लिए मैनेजर को मत बुलाइए।",
+      "tag": "confident",
+      "start": 50.033,
+      "end": 55.743
+    },
+    {
+      "id": "l11",
+      "text": "Ab, kaise. Aksar hota hai: “Main kuch nahi kar sakti. Aap manager se baat kar lijiye.”",
+      "say": "अब, कैसे। अक्सर होता है: “मैं कुछ नहीं कर सकती। आप मैनेजर से बात कर लीजिए।”",
+      "tag": "calm",
+      "start": 55.793,
+      "end": 61.103
+    },
+    {
+      "id": "l12",
+      "text": "Customer ko lagta hai, unhe taala ja raha hai. Aur manager aate hain, toh poori kahaani phir se sunaani padti hai.",
+      "say": "कस्टमर को लगता है, उन्हें टाला जा रहा है। और मैनेजर आते हैं, तो पूरी कहानी फिर से सुनानी पड़ती है।",
+      "tag": "serious",
+      "start": 61.153,
+      "end": 67.43
+    },
+    {
+      "id": "l13",
+      "text": "Ek survey mein, support ki sabse badi chidh yahi nikli: kisi naye vyakti ko apni baat dobaara samjhaana.",
+      "say": "एक सर्वे में, सपोर्ट की सबसे बड़ी चिढ़ यही निकली: किसी नए व्यक्ति को अपनी बात दोबारा समझाना।",
+      "tag": "confident",
+      "start": 67.48,
+      "end": 74.07
+    },
+    {
+      "id": "l14",
+      "text": "Ritu aisa nahi kartin. “Meera ji, yeh sehat ka maamla hai. Main abhi store manager Harpreet ji ko bulaati hoon. Bas do minute.”",
+      "say": "रितु ऐसा नहीं करतीं। “मीरा जी, ये सेहत का मामला है। मैं अभी स्टोर मैनेजर हरप्रीत जी को बुलाती हूँ। बस दो मिनट।”",
+      "tag": "warmly",
+      "start": 74.12,
+      "end": 80.943
+    },
+    {
+      "id": "l15",
+      "text": "Harpreet ji aate hain. Ritu, Meera ji ke saamne hi, unhe teen baatein bataati hain: kya hua, kya kiya, aur customer kya chahti hain.",
+      "say": "हरप्रीत जी आते हैं। रितु, मीरा जी के सामने ही, उन्हें तीन बातें बताती हैं: क्या हुआ, क्या किया, और कस्टमर क्या चाहती हैं।",
+      "tag": "calm",
+      "start": 80.993,
+      "end": 89.103
+    },
+    {
+      "id": "l16",
+      "text": "“Meera ji ne kal yeh cream li thi. Lagaane par jalan hui. Maine bill dekh liya hai. Woh refund chahti hain.”",
+      "say": "“मीरा जी ने कल ये क्रीम ली थी। लगाने पर जलन हुई। मैंने बिल देख लिया है। वो रिफ़ंड चाहती हैं।”",
+      "tag": "calm",
+      "start": 89.153,
+      "end": 94.95
+    },
+    {
+      "id": "l17",
+      "text": "Meera ji ko ek baat bhi dobaara nahi kehni padti. Aur Ritu tab tak saath rehti hain, jab tak Harpreet ji baat sambhaal na lein.",
+      "say": "मीरा जी को एक बात भी दोबारा नहीं कहनी पड़ती। और रितु तब तक साथ रहती हैं, जब तक हरप्रीत जी बात संभाल ना लें।",
+      "tag": "warmly",
+      "start": 95.0,
+      "end": 102.55
+    },
+    {
+      "id": "l18",
+      "text": "Sehat ya suraksha, adhikaar se bahar faisla, customer ki maang, ya atki hui baat: tab manager ko bulaaiye. Aur aise bulaaiye, ki customer ko kuch dobaara na kehna pade.",
+      "say": "सेहत या सुरक्षा, अधिकार से बाहर फ़ैसला, कस्टमर की माँग, या अटकी हुई बात: तब मैनेजर को बुलाइए। और ऐसे बुलाइए, कि कस्टमर को कुछ दोबारा ना कहना पड़े।",
+      "tag": "confident",
+      "start": 102.6,
+      "end": 113.49
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "stamp": {
+        "text": "Department store · beauty counter · Shanivaar, 2:40",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "beauty",
+        "cast": {
+          "associate": "ritu",
+          "customer": "meera",
+          "manager": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 300,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "camera": 1250
+          },
+          {
+            "at": "l1",
+            "delay": 0.6,
+            "customer": {
+              "x": 1000
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 4.12,
+            "associate": {
+              "look": "left"
+            }
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1180,
+        "focusY": 470
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "grade": "warm",
+      "push": [
+        1.02,
+        1.08
+      ],
+      "visual": {
+        "set": "beauty",
+        "cast": {
+          "associate": "ritu",
+          "customer": "meera",
+          "manager": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "arms": "bag",
+              "mouth": "talk"
+            },
+            "camera": 1080
+          }
+        ],
+        "zoom": 2,
+        "focusY": 440
+      },
+      "reel": {
+        "zoom": 1.4,
+        "camera": 1000,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "push": [
+        1,
+        1.05
+      ],
+      "lowerThird": {
+        "name": "Ritu",
+        "role": "Beauty advisor",
+        "at": "l3",
+        "delay": 0.3,
+        "side": "right"
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Khuli cream: wapas nahi",
+            "icon": "lock",
+            "tone": "amber",
+            "at": "l3",
+            "delay": 2.65
+          },
+          {
+            "text": "Sehat ka maamla",
+            "icon": "heart",
+            "tone": "red",
+            "at": "l3",
+            "delay": 5.41
+          }
+        ]
+      },
+      "visual": {
+        "set": "beauty",
+        "cast": {
+          "associate": "ritu",
+          "customer": "meera",
+          "manager": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "camera": 1260
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 0.9,
+        "camera": 1180,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l4",
+      "kicker": "Escalation",
+      "lines": [
+        {
+          "text": "Maamla apne senior tak le jaana,",
+          "at": "l4",
+          "delay": 2.72
+        },
+        {
+          "text": "taaki sahi faisla ho sake.",
+          "at": "l4",
+          "delay": 5.05
+        }
+      ]
+    },
+    {
+      "type": "docpanel",
+      "from": "l5",
+      "title": "Kab manager ko bulaayein",
+      "lamps": [
+        {
+          "label": "Sehat ya suraksha",
+          "sub": "Chot · allergy · dhamki · gaali",
+          "tone": "red",
+          "icon": "heart",
+          "at": "l6",
+          "delay": 0.73
+        },
+        {
+          "label": "Adhikaar se bahar",
+          "sub": "Policy se hatkar refund · extra discount",
+          "tone": "amber",
+          "icon": "lock",
+          "at": "l7",
+          "delay": 0.73
+        },
+        {
+          "label": "Customer manager maangein",
+          "sub": "Behas nahi, bulaaiye",
+          "tone": "blue",
+          "icon": "user",
+          "at": "l8",
+          "delay": 0.73
+        },
+        {
+          "label": "Baat atki hai",
+          "sub": "Koshish ke baad bhi hal nahi",
+          "tone": "violet",
+          "icon": "clock",
+          "at": "l9",
+          "delay": 0.96
+        }
+      ],
+      "calm": {
+        "label": "Khud suljha sakte hain?",
+        "sub": "Policy ke andar exchange: manager ki zaroorat nahi",
+        "at": "l10",
+        "delay": 0.81
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "grade": "mono",
+      "push": [
+        1,
+        1.06
+      ],
+      "visual": {
+        "set": "beauty",
+        "cast": {
+          "associate": "ritu",
+          "customer": "meera",
+          "manager": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "left",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "camera": 1180
+          },
+          {
+            "at": "l11",
+            "delay": 2.47,
+            "bubble": {
+              "who": "associate",
+              "text": "Main kuch nahi kar sakti. Aap manager se baat kar lijiye."
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 4.77,
+            "customer": {
+              "look": "down"
+            }
+          }
+        ],
+        "zoom": 1.3,
+        "focusY": 390
+      },
+      "reel": {
+        "zoom": 0.75,
+        "camera": 1180,
+        "focusY": 400
+      }
+    },
+    {
+      "type": "docecho",
+      "from": "l12",
+      "quote": "Maine kal yeh cream li thi, aur lagaane par jalan hui...",
+      "times": [
+        {
+          "label": "Counter par",
+          "at": "l12",
+          "delay": 0.2
+        },
+        {
+          "label": "Manager ko, phir se",
+          "at": "l12",
+          "delay": 2.77
+        },
+        {
+          "label": "Aur phir se?",
+          "at": "l12",
+          "delay": 4.97
+        }
+      ],
+      "stat": {
+        "value": "45%",
+        "text": "ne ise support ki sabse badi chidh bataaya",
+        "source": "Twilio survey (2022): America ke lagbhag 2,000 log, phone support ke baare mein",
+        "at": "l13",
+        "delay": 1.64
+      }
+    },
+    {
+      "type": "docradio",
+      "from": "l14",
+      "channel": "CH 2 · MANAGER",
+      "lines": [
+        {
+          "who": "Ritu · Beauty counter",
+          "text": "Harpreet ji, beauty counter par aaiye. Customer ko cream se skin reaction hua hai.",
+          "tx": true,
+          "at": "l14",
+          "delay": 3.52
+        },
+        {
+          "who": "Harpreet ji",
+          "text": "Aa raha hoon. Do minute.",
+          "at": "l14",
+          "delay": 5.52
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l15",
+      "push": [
+        1,
+        1.04
+      ],
+      "lowerThird": {
+        "name": "Harpreet ji",
+        "role": "Store manager",
+        "at": "l15",
+        "delay": 0.61,
+        "side": "right"
+      },
+      "visual": {
+        "set": "beauty",
+        "cast": {
+          "associate": "ritu",
+          "customer": "meera",
+          "manager": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "manager": {
+              "x": 2150,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1360
+          },
+          {
+            "at": "l15",
+            "delay": 0.2,
+            "manager": {
+              "x": 1720
+            }
+          },
+          {
+            "at": "l15",
+            "delay": 3.89,
+            "associate": {
+              "mouth": "talk"
+            }
+          }
+        ],
+        "zoom": 1.2,
+        "focusY": 470
+      },
+      "reel": {
+        "zoom": 0.5,
+        "camera": 1360,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "dochandover",
+      "from": "l16",
+      "who": {
+        "from": "Ritu",
+        "to": "Harpreet ji"
+      },
+      "rows": [
+        {
+          "label": "Kya hua",
+          "text": "Kal li cream, lagaane par jalan",
+          "at": "l16",
+          "delay": 0.2
+        },
+        {
+          "label": "Kya kiya",
+          "text": "Bill dekh liya",
+          "at": "l16",
+          "delay": 3.35
+        },
+        {
+          "label": "Kya chahiye",
+          "text": "Refund",
+          "at": "l16",
+          "delay": 4.65
+        }
+      ],
+      "pass": {
+        "at": "l17",
+        "delay": 0.1
+      },
+      "counter": {
+        "text": "baar Meera ji ko baat dobaara kehni padi",
+        "at": "l17",
+        "delay": 1.72
+      },
+      "stay": {
+        "at": "l17",
+        "delay": 3.32
+      }
+    },
+    {
+      "type": "docflow",
+      "from": "l18",
+      "kicker": "Kab manager ko bulaayein",
+      "checks": [
+        {
+          "q": "Sehat ya suraksha?",
+          "at": "l18",
+          "delay": 0.05
+        },
+        {
+          "q": "Adhikaar se bahar?",
+          "at": "l18",
+          "delay": 1.44
+        },
+        {
+          "q": "Customer maang rahe?",
+          "at": "l18",
+          "delay": 3.12
+        },
+        {
+          "q": "Baat atki hai?",
+          "at": "l18",
+          "delay": 4.44
+        }
+      ],
+      "yes": "Manager ko bulaaiye",
+      "no": "Khud suljhaaiye",
+      "foot": {
+        "text": "Teen line ka brief: kya hua · kya kiya · kya chahiye",
+        "at": "l18",
+        "delay": 7.32
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

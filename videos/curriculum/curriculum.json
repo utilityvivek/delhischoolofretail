@@ -334,8 +334,10 @@
           "slug": "kab-manager-ko-bulaayein-escalation",
           "pdf": "Flowchart: when to escalate",
           "review": false,
-          "status": "todo",
-          "titleHi": "Kab manager ko bulaayein: escalation"
+          "status": "done",
+          "titleHi": "Kab manager ko bulaayein: escalation",
+          "lessonSlug": "manager-kab",
+          "format": "documentary"
         },
         {
           "n": 8,
