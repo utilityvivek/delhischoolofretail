@@ -107,7 +107,9 @@ difference badge, or `swap` old tag off / corrected tag on / team note), and on 
 frame fractions, `rx`/`ry`/`rside` for the reel), `levels` on `docshot` (live voice waveforms per
 person, loudness from `env` keyframes), `docredact` (bad line typed, redacted, better line under it),
 `docsplit` (same moment two ways, Galat/Sahi halves with focus cues; stacked on reels) and `doctrio`
-(three tools as big words with icon badges). Vary the devices from one doc lesson to the next. If the narrator runs sentences
+(three tools as big words with icon badges), `slate` (clapperboard "Take 1/Take 2" card), `rewind` on
+`docshot` (the shot runs backwards at 3x under a VHS look) and `docbuild` (a model sentence assembled part
+by part with labels). Vary the devices from one doc lesson to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 
 Every scene should carry a visual. Use the illustration engine
@@ -130,7 +132,7 @@ style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
 `supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `billing` (POS counter + queue), `helpdesk` (help/returns desk), `ethnic` (wedding wear: mannequins, alteration counter, seating
-corner, background shoppers), `grocery` (billing exit + Aisle 4 with
+corner, background shoppers), `whitegoods` (washing machines, fridges, delivery desk), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
@@ -206,7 +208,8 @@ three for a new course and let the owner pick:
    `cycle` (ring diagram with notes), `bricks` (habit wall + what breaks it) and `custcard` (printable customer card), `casefile` (case-file dossier), `timelog` (timestamped
    incident log with step chips), `steps4` (2×2 step cards: do, say, avoid) and `pocketcard` (cut-and-fold
    pocket card, front steps + back checklist), `heat` (anger-level ladder: sign + action per level),
-   `swapline` (redacted line → better line) and `stance` (top-down Galat/Sahi standing diagram).
+   `swapline` (redacted line → better line) and `stance` (top-down Galat/Sahi standing diagram), `takes` (Take 1 vs Take 2 script cards) and `picker`
+   (situation → what to say, tagged Shukriya / Maafi + hal).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

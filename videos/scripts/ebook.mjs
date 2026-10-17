@@ -371,6 +371,8 @@ const BLOCK = {
   // a printable customer card with blank lines to fill
   custcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cc2"><div class="cc2-h"><i></i><b>${esc(b.head ?? 'Customer card')}</b><em>${esc(b.badge ?? 'Sirf kaam ki baatein')}</em></div><div class="cc2-g">${b.fields.map((f) => `<div class="${f.wide ? 'w' : ''}"><span>${esc(f.k)}</span><i></i></div>`).join('')}</div>${b.consent ? `<div class="cc2-c">${b.consent.map((c) => `<span><u></u>${esc(c)}</span>`).join('')}</div>` : ''}</div>`,
   // a case-file dossier: stamped header, fact rows, and the incident in brief
+  takes: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tk">${b.takes.map((t) => `<div class="tk-c ${t.good ? 'ok' : 'no'}"><div class="tk-clap"></div><div class="tk-h"><b>Take ${t.n}</b><em>${esc(t.label)}</em></div><p class="tk-l">${esc(t.line)}</p><ul>${t.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`,
+  picker: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pk2">${b.rows.map((r) => `<div class="pk2-r"><span class="pk2-s">${esc(r.sit)}</span><span class="pk2-a">→</span><span class="pk2-c k-${r.kind}"><i>${r.kind === 'thanks' ? 'Shukriya' : 'Maafi + hal'}</i>${esc(r.say)}</span></div>`).join('')}</div>`,
   heat: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="heat">${b.rows.map((r, i) => `<div class="ht-r" style="--c:${['#D9534F', '#E0855A', '#E8B04A', '#9CC94A'][i] ?? '#9CC94A'}"><div class="ht-l"><b>${b.rows.length - i}</b><span>${esc(r.level)}</span></div><div class="ht-s"><span class="ht-k">Kya dikhta hai</span>${esc(r.sign)}</div><div class="ht-d"><span class="ht-k">Aap kya karein</span>${esc(r.act)}</div></div>`).join('')}</div>`,
   swapline: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="swl">${b.rows.map((r) => `<div class="sw-r"><div class="sw-b"><span>${esc(r.bad)}</span><i>✕</i></div><div class="sw-a">→</div><div class="sw-g">${esc(r.good)}${r.why ? `<small>${esc(r.why)}</small>` : ''}</div></div>`).join('')}</div>`,
   stance: (b) => {
@@ -746,6 +748,26 @@ const BLOCKS_CSS = `
 .cc2-c { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; font-weight: 650; }
 .cc2-c span { display: flex; align-items: center; gap: 6px; }
 .cc2-c u { width: 14px; height: 14px; border: 1.5px solid #15171C; border-radius: 4px; display: inline-block; }
+.tk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.tk-c { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.tk-clap { height: 12px; background: repeating-linear-gradient(115deg, #15171C 0 12px, #F4F4F0 12px 24px); }
+.tk-h { display: flex; align-items: center; gap: 8px; padding: 8px 12px 0; }
+.tk-h b { font-size: 15px; }
+.tk-h em { font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; }
+.tk-c.no .tk-h em { background: #D9534F; color: #fff; }
+.tk-c.ok .tk-h em { background: #C5F82A; color: #15171C; }
+.tk-l { margin: 8px 12px 6px; font-size: 13px; font-weight: 700; line-height: 1.4; padding: 8px 10px; border-radius: 8px; background: #F6F6F2; }
+.tk-c.no .tk-l { border-left: 4px solid #D9534F; }
+.tk-c.ok .tk-l { border-left: 4px solid #C5F82A; }
+.tk-c ul { margin: 0 12px 10px; padding-left: 16px; font-size: 11.5px; line-height: 1.5; color: #33353D; }
+.pk2 { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.pk2-r { display: grid; grid-template-columns: 1fr 18px 1.15fr; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 10px; padding: 7px 10px; }
+.pk2-s { font-size: 12px; line-height: 1.4; color: #33353D; }
+.pk2-a { font-weight: 800; color: #8E9098; text-align: center; }
+.pk2-c { font-size: 12px; font-weight: 700; line-height: 1.35; }
+.pk2-c i { display: inline-block; font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; }
+.pk2-c.k-thanks i { background: #C5F82A; color: #15171C; }
+.pk2-c.k-sorry i { background: #15171C; color: #C5F82A; }
 .heat { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 10px; }
 .ht-r { display: grid; grid-template-columns: 112px 1fr 1fr; gap: 0; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; overflow: hidden; }
 .ht-l { background: var(--c); display: flex; align-items: center; gap: 8px; padding: 8px 10px; }

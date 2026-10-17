@@ -301,8 +301,10 @@
           "slug": "sorry-kab-aur-kaise-bolein",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Sorry kab aur kaise bolein"
+          "status": "done",
+          "titleHi": "Sorry kab aur kaise bolein",
+          "lessonSlug": "sorry-sahi-tareeka",
+          "format": "documentary"
         },
         {
           "n": 5,

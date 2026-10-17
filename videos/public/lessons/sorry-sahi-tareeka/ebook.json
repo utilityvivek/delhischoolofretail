@@ -1,0 +1,227 @@
+{
+  "title": "When and How to Say Sorry",
+  "subtitle": "Sahi sorry chhota hota hai, par adhoora nahi: saaf maafi, unki pareshaani, zimmedari, aur agla kadam.",
+  "learn": [
+    "“Sorry, but…” kyon bahaana lagta hai",
+    "Achhi maafi ke chaar hisse",
+    "Kab “sorry” kahein, aur kab “shukriya”"
+  ],
+  "readTime": "6 minute",
+  "cover": "paper",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Do takes",
+          "title": "Ek hi pal, do tareeke"
+        },
+        {
+          "t": "story",
+          "icon": "clock",
+          "text": "Shanivaar subah. Sharma ji ki washing machine kal deliver honi thi. Woh poora din ghar par intezaar karte rahe, par delivery nahi aayi. Ab woh delivery desk par Harpreet ji ke saamne hain."
+        },
+        {
+          "t": "takes",
+          "takes": [
+            {
+              "n": 1,
+              "label": "Galat",
+              "good": false,
+              "line": "“Sorry sir, but delivery hamare haath mein nahi hai. Woh courier ka kaam hai.”",
+              "notes": [
+                "“But” ke baad maafi mit jaati hai",
+                "Zimmedari courier par daal di",
+                "Agla kadam ya samay nahi"
+              ]
+            },
+            {
+              "n": 2,
+              "label": "Sahi",
+              "good": true,
+              "line": "“Sharma ji, maafi chahta hoon. Aapne kal poora din intezaar kiya, yeh sach mein pareshaani wali baat hai. Main abhi courier se baat karke, das minute mein aapko pakka samay batata hoon.”",
+              "notes": [
+                "Saaf maafi, bina “but”",
+                "Unki pareshaani ka zikr",
+                "Zimmedari, aur samay ke saath agla kadam"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "quote",
+          "text": "Customer ke liye store ek hai. Der kisi ki bhi ho, jawab aapka hai."
+        },
+        {
+          "t": "tip",
+          "icon": "chat",
+          "title": "Maafi ka matlab galti maanna nahi",
+          "text": "“Maafi chahta hoon ki aapko intezaar karna pada” kehna, customer ki takleef ko maanna hai. Isse koi kanooni ya policy wala vaada nahi hota. Hal hamesha store ki policy ke hisaab se dijiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Chaar hisse",
+          "title": "Achhi maafi ka dhaancha"
+        },
+        {
+          "t": "annotated",
+          "title": "Ek maafi, chaar hisse",
+          "parts": [
+            {
+              "text": "Sharma ji, maafi chahta hoon.",
+              "label": "1 · Saaf maafi"
+            },
+            {
+              "text": "Aapne kal poora din intezaar kiya, yeh sach mein pareshaani wali baat hai.",
+              "label": "2 · Unki pareshaani"
+            },
+            {
+              "text": "Main abhi courier se baat karta hoon,",
+              "label": "3 · Zimmedari"
+            },
+            {
+              "text": "aur das minute mein pakka samay batata hoon.",
+              "label": "4 · Agla kadam + samay"
+            }
+          ],
+          "caption": "Chaaron hisse ek saath kahiye. Bas pehla hissa kehkar ruk jaana adhoori maafi hai."
+        },
+        {
+          "t": "tip",
+          "icon": "search",
+          "title": "Research kya kehti hai",
+          "text": "Lewicki, Polin aur Lount (2016) ne maafi ke chhe hisson ki jaanch ki. Sabse zyaada asar zimmedari lene ka mila, uske baad sudhaar ki peshkash ka. “Mujhe maaf kar dijiye” jaisi guzarish ka asar sabse kam tha."
+        },
+        {
+          "t": "terms",
+          "title": "Khokhle sorry se bachiye",
+          "items": [
+            [
+              "“Sorry for the inconvenience.”",
+              "Ratti hui line. Asli pareshaani ka zikr nahi."
+            ],
+            [
+              "“Sorry, agar aapko bura laga.”",
+              "Baat customer ki bhaavna par daal deti hai."
+            ],
+            [
+              "“Sorry, but…”",
+              "“But” ke baad sab kuch bahaana sunaai deta hai."
+            ],
+            [
+              "Baar-baar “sorry”",
+              "Ek baar dil se kahiye, phir seedha hal par aaiye."
+            ]
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Bolne se pehle jaanchiye",
+          "cols": 2,
+          "items": [
+            "“But” to nahi kaha?",
+            "Unki pareshaani unke shabdon mein kahi?",
+            "Zimmedari li, bahaana nahi diya?",
+            "Agla kadam aur samay bataaya?"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Sorry ya shukriya?"
+        },
+        {
+          "t": "picker",
+          "rows": [
+            {
+              "sit": "Customer ne billing par do minute intezaar kiya",
+              "say": "“Intezaar ke liye shukriya.”",
+              "kind": "thanks"
+            },
+            {
+              "sit": "Customer ne bill mein galti pakdi",
+              "say": "“Dhyaan dilaane ke liye shukriya, main abhi theek karta hoon.”",
+              "kind": "thanks"
+            },
+            {
+              "sit": "Delivery ek din late, customer ghar par intezaar karta raha",
+              "say": "Saaf maafi, unki pareshaani, aur samay ke saath agla kadam",
+              "kind": "sorry"
+            },
+            {
+              "sit": "Naya product kharab nikla",
+              "say": "Maafi, aur store policy ke hisaab se hal",
+              "kind": "sorry"
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Shukriya kab behtar hai",
+          "text": "You, Yang, Wang aur Deng (2020, Journal of Marketing) ki study mein, chhoti service galtiyon ke baad “shukriya” wale jawab ke baad customers zyaada santusht paaye gaye. Badi takleef par sirf shukriya kaafi nahi: maafi aur hal dono chahiye."
+        },
+        {
+          "t": "fill",
+          "title": "Apni maafi likhiye",
+          "text": "Apne store ki ek aam shikayat sochiye aur chaaron hisse likhiye.",
+          "rows": [
+            [
+              "Saaf maafi",
+              ""
+            ],
+            [
+              "Unki pareshaani",
+              ""
+            ],
+            [
+              "Zimmedari",
+              ""
+            ],
+            [
+              "Agla kadam aur samay",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Kaunsi maafi poori hai?",
+          "items": [
+            {
+              "q": "(a) “Sorry, par yeh hamari galti nahi hai.”  (b) “Maafi chahta hoon, aapko dobaara aana pada. Main abhi exchange karwata hoon.”"
+            },
+            {
+              "q": "(a) “Maafi chahta hoon. Aaiye, main abhi ise theek karta hoon.”  (b) “Sorry, sorry, bahut sorry sir, sach mein sorry…”"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "(b)",
+            "(a)"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Sorry tabhi kaam karta hai, jab uske saath hal ho.",
+          "hl": "hal",
+          "sub": "Saaf maafi · Pareshaani · Zimmedari · Agla kadam"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · When and How to Say Sorry"
+}
