@@ -73,6 +73,12 @@
               "Aapki shaant aawaaz unka gussa bhi kam karti hai."
             ]
           ]
+        },
+        {
+          "t": "tip",
+          "icon": "user",
+          "title": "Manager ko kab bulaayein",
+          "text": "Agar hal aapke adhikaar se bahar hai, customer khud senior se baat karna chahte hain, ya baat badhti ja rahi hai, toh store ki policy ke hisaab se manager ko bulaaiye. Bulaane se pehle customer ko bataaiye, aur manager ko poori baat khud samjhaaiye, taaki customer ko dobaara shuru se na bolna pade."
         }
       ]
     },

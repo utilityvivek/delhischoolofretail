@@ -734,7 +734,7 @@ const BLOCKS_CSS = `
 .cc2-c { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; font-weight: 650; }
 .cc2-c span { display: flex; align-items: center; gap: 6px; }
 .cc2-c u { width: 14px; height: 14px; border: 1.5px solid #15171C; border-radius: 4px; display: inline-block; }
-.cf { position: relative; background: #FFFDF6; border: 1.5px solid #D6D6CF; border-radius: 6px 16px 16px 16px; padding: 14px 16px 12px; box-shadow: 0 14px 30px -22px rgba(21,23,28,.5); }
+.cf { position: relative; background: #FFFDF6; border: 1.5px solid #D6D6CF; border-radius: 6px 16px 16px 16px; padding: 14px 16px 12px; box-shadow: 0 14px 30px -22px rgba(21,23,28,.5); margin-bottom: 8px; }
 .cf::before { content: ''; position: absolute; left: -1.5px; top: -14px; width: 120px; height: 14px; background: #FFFDF6; border: 1.5px solid #D6D6CF; border-bottom: none; border-radius: 8px 8px 0 0; }
 .cf-h { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #15171C; padding-bottom: 8px; }
 .cf-h b { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
