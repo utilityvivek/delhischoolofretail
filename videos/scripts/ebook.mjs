@@ -354,6 +354,12 @@ const BLOCK = {
     return `<i class="spx-pin" style="left:${it.pos * 100}%"></i><div class="spx-c ${i % 2 ? 'dn' : 'up'} ${bad ? 'bad' : 'ok'}" style="left:${left}%"><p>"${esc(it.quote)}"</p><em>${bad ? '✕' : '✓'} ${esc(it.tag)}</em></div>`; }).join('')}</div>`,
   // three numbered techniques, each with a dark example box
   trio: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="trio">${b.items.map((it, i) => `<div class="tr"><span class="tr-n">${i + 1}</span><b>${esc(it.t)}</b><p>${esc(it.d)}</p><q>${esc(it.ex)}</q></div>`).join('')}</div>`,
+  // one sentence split into labelled parts (e.g. benefit + time + question)
+  annotated: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ann"><div class="ann-s">${b.parts.map((p, i) => `<span class="ap c${i % 3}"><b>${esc(p.text)}</b><i>${esc(p.label)}</i></span>`).join(' ')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}</div>`,
+  // a sign-up screen mock: fields, purpose line, optional choice, consent tick
+  consent: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="csw"><div class="cs"><div class="cs-h"><i></i>${esc(b.head)}</div><div class="cs-b">${b.fields.map(([k, v]) => `<div class="cs-f"><span>${esc(k)}</span><div>${esc(v)}</div></div>`).join('')}<div class="cs-p">${icon('search', undefined, 14)} ${esc(b.purpose)}</div><div class="cs-c"><span>${esc(b.choice)}</span><em>${esc(b.choiceTag)}</em></div><div class="cs-k"><b>✓</b>${esc(b.consent)}</div></div></div>${b.notes ? `<div class="cs-n">${b.notes.map((n, i) => `<div><b>${i + 1}</b>${esc(n)}</div>`).join('')}</div>` : ''}</div>`,
+  // statements judged right or wrong, each with a short reason
+  verdicts: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="vd">${b.items.map((it) => `<div class="vdi ${it.ok ? 'ok' : 'no'}"><p>"${esc(it.text)}"</p><span>${it.ok ? '✓ Sahi' : '✕ Galat'}</span><em>${esc(it.why)}</em></div>`).join('')}</div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -657,6 +663,36 @@ const BLOCKS_CSS = `
 .tr b { font-size: 15px; margin-top: 7px; }
 .tr p { font-size: 12px; line-height: 1.4; color: #464852; margin: 3px 0 8px; }
 .tr q { margin-top: auto; display: block; background: #15171C; color: #fff; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 650; line-height: 1.35; quotes: '"' '"'; }
+.ann { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 16px; padding: 14px 16px 10px; }
+.ann-s { display: flex; flex-wrap: wrap; gap: 8px 8px; font-size: 16px; }
+.ap { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }
+.ap b { font-weight: 720; padding: 4px 8px; border-radius: 8px; }
+.ap i { font-style: normal; font-size: 10px; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; color: #6A6C75; margin: 4px 0 0 4px; }
+.ap.c0 b { background: #C5F82A; }
+.ap.c1 b { background: #E4ECF6; }
+.ap.c2 b { background: #15171C; color: #fff; }
+.csw { display: flex; gap: 14px; align-items: center; }
+.cs { background: #fff; border: 2px solid #15171C; border-radius: 16px; overflow: hidden; width: 58%; flex: none; }
+.cs-h { background: #15171C; color: #fff; font-size: 13px; font-weight: 720; padding: 7px 12px; display: flex; align-items: center; gap: 7px; }
+.cs-h i { width: 8px; height: 8px; border-radius: 50%; background: #C5F82A; }
+.cs-b { padding: 9px 12px 11px; display: grid; gap: 6px; }
+.cs-f span { font-size: 10px; color: #6A6C75; font-weight: 700; }
+.cs-f div { border: 1.5px solid #15171C; border-radius: 8px; padding: 4px 8px; font-size: 12.5px; font-weight: 700; }
+.cs-p { display: flex; align-items: center; gap: 6px; background: rgba(197,248,42,.35); border: 1px solid #15171C; border-radius: 8px; padding: 4px 8px; font-size: 11.5px; font-weight: 650; }
+.cs-c { display: flex; justify-content: space-between; align-items: center; border: 1px solid #D6D6CF; border-radius: 8px; padding: 4px 8px; font-size: 11.5px; font-weight: 650; }
+.cs-c em { background: #15171C; color: #C5F82A; border-radius: 999px; padding: 1px 8px; font-size: 10px; font-weight: 760; }
+.cs-k { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
+.cs-k b { width: 18px; height: 18px; border-radius: 5px; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-size: 11px; }
+.cs-n { display: grid; gap: 10px; flex: 1; }
+.cs-n div { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.4; }
+.cs-n b { flex: none; width: 20px; height: 20px; border-radius: 6px; background: #15171C; color: #C5F82A; display: grid; place-items: center; font-size: 11px; }
+.vd { display: grid; gap: 6px; }
+.vdi { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; background: #fff; border: 1.5px solid #E4E4DE; border-left: 6px solid #B4492F; border-radius: 12px; padding: 7px 12px; }
+.vdi.ok { border-left-color: #C5F82A; }
+.vdi p { font-size: 13px; font-weight: 700; line-height: 1.35; }
+.vdi span { grid-row: span 2; align-self: center; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 10px; color: #B4492F; border: 1.5px solid #B4492F; white-space: nowrap; }
+.vdi.ok span { color: #15171C; background: #C5F82A; border-color: #15171C; }
+.vdi em { font-style: normal; background: none; padding: 0; font-size: 11.5px; color: #464852; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

@@ -5,7 +5,7 @@ import { useScene } from '../context';
 import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST } from './cast';
-import { ApplianceWall, Bubble, CompareCounter, DemoTable, FrameWall, OpticalCounter, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { ApplianceWall, BillingCounter, Bubble, CompareCounter, DemoTable, FrameWall, OpticalCounter, QueueFigures, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -21,7 +21,7 @@ export type Beat = {
   bubble?: { who: 'associate' | 'customer'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
-export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical';
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing';
 export type Visual = {
   set: SetName;
   cast?: { associate?: string; customer?: string }; // names from cast.ts
@@ -34,7 +34,7 @@ export type Visual = {
   focusY?: number; // world y to centre vertically (default frames the whole set)
 };
 
-const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600 };
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800 };
 // each set has its own wall/floor tint so lessons don't all look alike
 const THEME: Record<SetName, { wall: string; floor: string }> = {
   store: { wall: P.wall, floor: P.floor },
@@ -46,6 +46,7 @@ const THEME: Record<SetName, { wall: string; floor: string }> = {
   luggage: { wall: '#F3F4EF', floor: '#E4E5DE' },
   appliances: { wall: '#F4F2EE', floor: '#E5E2DC' },
   optical: { wall: '#F2F4F5', floor: '#E2E5E7' },
+  billing: { wall: '#F5F3EF', floor: '#E6E3DD' },
 };
 const SPEED = 330; // world units per second when walking
 
@@ -90,7 +91,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
   const theme = THEME[visual.set];
-  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100 };
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830 };
   const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
@@ -194,6 +195,17 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <Rack x={70} width={360} />
             <TrialRooms x={760} open={visual.trialOpen ?? -1} />
             {assocEl}
+            {custEl}
+          </>
+        ) : visual.set === 'billing' ? (
+          <>
+            <Entrance x={60} />
+            <rect x={500} y={FLOOR - 640} width={680} height={90} rx={14} fill={P.ink} />
+            <rect x={530} y={FLOOR - 612} width={40} height={34} rx={8} fill={P.lime} />
+            <rect x={590} y={FLOOR - 604} width={250} height={18} rx={6} fill="rgba(255,255,255,0.45)" />
+            <QueueFigures x={1420} />
+            {assocEl}
+            <BillingCounter x={580} width={500} />
             {custEl}
           </>
         ) : visual.set === 'optical' ? (

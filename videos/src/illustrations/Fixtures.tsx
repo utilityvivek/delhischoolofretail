@@ -573,3 +573,62 @@ export const OpticalCounter: React.FC<{ x: number; width?: number }> = ({ x, wid
     </g>
   );
 };
+
+// ---------- billing counter
+
+// POS counter: monitor on a stand, card machine, scanner and a bag rack.
+export const BillingCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 480 }) => {
+  const top = FLOOR - 250;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={244} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x - 10} y={top - 14} width={width + 20} height={22} rx={8} fill="#E3E1DA" stroke={P.borderStrong} strokeWidth={2} />
+      <rect x={x + 30} y={top + 40} width={width - 60} height={60} rx={10} fill={P.ink} />
+      <rect x={x + 46} y={top + 62} width={30} height={14} rx={4} fill={P.lime} />
+      <rect x={x + 90} y={top + 64} width={140} height={10} rx={4} fill="rgba(255,255,255,0.35)" />
+      {/* monitor */}
+      <g transform={`translate(${x + 100} ${top - 14})`}>
+        <rect x={-8} y={-70} width={16} height={70} fill={P.steel} />
+        <rect x={-110} y={-200} width={220} height={140} rx={12} fill={P.ink} />
+        <rect x={-98} y={-188} width={196} height={116} rx={6} fill="#2F3A4A" />
+        <rect x={-84} y={-172} width={90} height={12} rx={4} fill={P.lime} />
+        {[0, 1, 2].map((i) => <rect key={i} x={-84} y={-150 + i * 22} width={150 - i * 30} height={9} rx={4} fill="rgba(255,255,255,0.35)" />)}
+      </g>
+      {/* card machine + scanner */}
+      <g transform={`translate(${x + width - 150} ${top - 14})`}>
+        <rect x={0} y={-74} width={56} height={74} rx={10} fill={P.inkSoft} />
+        <rect x={8} y={-66} width={40} height={26} rx={4} fill="#9DB4CF" />
+        {[0, 1, 2].map((i) => <rect key={i} x={10 + i * 13} y={-32} width={9} height={9} rx={2} fill={P.surface} />)}
+        <path d="M86 0 L96 -60 L126 -66 L120 -46 L104 -42 L100 0 Z" fill={P.ink} />
+        <rect x={110} y={-66} width={16} height={8} rx={3} fill="#C9785B" />
+      </g>
+      {/* bag rack */}
+      <g transform={`translate(${x + width - 40} ${top + 120})`}>
+        {[0, 1].map((i) => (
+          <g key={i} transform={`translate(${i * -46} 0)`}>
+            <path d="M-18 0 L18 0 L22 70 L-22 70 Z" fill="#D9CBB4" stroke="#BFAF94" strokeWidth={2} />
+            <path d="M-8 0 q 8 -16 16 0" stroke="#8C6A4F" strokeWidth={3} fill="none" />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+};
+
+// A short queue of grey background shoppers (simple silhouettes).
+export const QueueFigures: React.FC<{ x: number; count?: number }> = ({ x, count = 3 }) => (
+  <g opacity={0.55}>
+    {Array.from({ length: count }, (_, i) => {
+      const cx = x + i * 110, s = 0.92 - i * 0.04;
+      return (
+        <g key={i} transform={`translate(${cx} ${FLOOR}) scale(${s})`}>
+          <circle cx={0} cy={-392} r={36} fill="#B9BBC2" />
+          <rect x={-46} y={-350} width={92} height={190} rx={30} fill="#C9CBD1" />
+          <rect x={-38} y={-170} width={32} height={166} rx={12} fill="#B9BBC2" />
+          <rect x={6} y={-170} width={32} height={166} rx={12} fill="#B9BBC2" />
+          {i === 1 ? <rect x={40} y={-260} width={46} height={56} rx={8} fill="#D9CBB4" /> : null}
+        </g>
+      );
+    })}
+  </g>
+);

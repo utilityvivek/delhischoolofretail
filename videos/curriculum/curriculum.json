@@ -229,10 +229,11 @@
           "n": 8,
           "title": "Enrolling Customers in the Loyalty Programme",
           "slug": "loyalty-programme-ka-enrolment",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Loyalty programme ka enrolment"
+          "status": "done",
+          "titleHi": "Loyalty programme ka enrolment",
+          "lessonSlug": "loyalty-enrolment"
         },
         {
           "n": 9,

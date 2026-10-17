@@ -232,6 +232,31 @@ export type Scene = SceneBase &
         cards: { front: string; sub?: string; icon?: IconName; back: string; at?: string; delay?: number }[];
       }
     | {
+        type: 'timer';
+        title?: string;
+        seconds: number;
+        pitch: string; // words reveal across the pitch line
+        pitchAt: string; // line id that speaks the pitch
+        pitchEnd?: string; // line id that follows it (end of reveal)
+        chips?: { text: string; icon?: IconName; at?: string; delay?: number }[];
+      }
+    | {
+        type: 'form';
+        title: string;
+        fields: { label: string; value: string; at?: string; delay?: number; locked?: boolean }[];
+        purpose?: { text: string; at?: string; delay?: number };
+        choice?: { label: string; tag: string; at?: string; delay?: number };
+        consent: { text: string; at?: string; delay?: number };
+        button: string;
+        lockText?: string;
+      }
+    | {
+        type: 'swipe';
+        title?: string;
+        bins: [string, string]; // wrong, right
+        cards: { text: string; verdict: 'wrong' | 'right'; note: string; at?: string; delay?: number; stamp?: { at?: string; delay?: number } }[];
+      }
+    | {
         type: 'tabs';
         title?: string;
         tabs: { label: string; icon?: IconName; title: string; text: string; say?: string; at?: string; delay?: number }[];

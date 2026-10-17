@@ -53,6 +53,9 @@ import { Phone } from './scenes/Phone';
 import { Gauge } from './scenes/Gauge';
 import { Spectrum } from './scenes/Spectrum';
 import { FlipCards } from './scenes/FlipCards';
+import { Timer } from './scenes/Timer';
+import { Form } from './scenes/Form';
+import { Swipe } from './scenes/Swipe';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -106,6 +109,9 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'gauge': return <Gauge scene={scene} />;
     case 'spectrum': return <Spectrum scene={scene} />;
     case 'flipcards': return <FlipCards scene={scene} />;
+    case 'timer': return <Timer scene={scene} />;
+    case 'form': return <Form scene={scene} />;
+    case 'swipe': return <Swipe scene={scene} />;
   }
 };
 

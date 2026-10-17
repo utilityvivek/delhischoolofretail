@@ -1,0 +1,355 @@
+{
+  "title": "Enrolling Customers in the Loyalty Programme",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Loyalty programme ka enrolment",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Billing counter par Meera ji ka bill ban raha hai. Peeche teen log line mein hain.",
+      "say": "बिलिंग काउंटर पर मीरा जी का बिल बन रहा है। पीछे तीन लोग लाइन में हैं।",
+      "tag": "calm",
+      "start": 0,
+      "end": 4.38
+    },
+    {
+      "id": "l2",
+      "text": "Yahi loyalty programme ki baat karne ka mauka hai. Par sahi tareeke se.",
+      "say": "यही लॉयल्टी प्रोग्राम की बात करने का मौका है। पर सही तरीके से।",
+      "start": 4.963,
+      "end": 9.141
+    },
+    {
+      "id": "l3",
+      "text": "Pehla niyam: baat chhoti rakhiye. Das second, ek fayda.",
+      "say": "पहला नियम: बात छोटी रखिए। दस सेकंड, एक फ़ायदा।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 10.629,
+      "end": 14.573
+    },
+    {
+      "id": "l4",
+      "text": "Ma'am, member banne par har kharid par points milte hain. Sirf ek minute lagega. Bana dein?",
+      "say": "मैम, मेंबर बनने पर हर ख़रीद पर पॉइंट्स मिलते हैं। सिर्फ़ एक मिनट लगेगा। बना दें?",
+      "tag": "warmly",
+      "start": 15.19,
+      "end": 20.431
+    },
+    {
+      "id": "l5",
+      "text": "Wahi fayda bataaiye jo customer ke kaam ka ho, aur jo aapke store ke programme mein sach mein hai.",
+      "say": "वही फ़ायदा बताइए जो कस्टमर के काम का हो, और जो आपके स्टोर के प्रोग्राम में सच में है।",
+      "tag": "calm",
+      "start": 20.97,
+      "end": 25.881
+    },
+    {
+      "id": "l6",
+      "text": "Doosra niyam: number se pehle, ijaazat.",
+      "say": "दूसरा नियम: नंबर से पहले, इजाज़त।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 26.581,
+      "end": 29.481
+    },
+    {
+      "id": "l7",
+      "text": "Saaf bataaiye ki number kis kaam aayega: points aur bill ke record ke liye.",
+      "say": "साफ़ बताइए कि नंबर किस काम आएगा: पॉइंट्स और बिल के रिकॉर्ड के लिए।",
+      "start": 29.974,
+      "end": 34.268
+    },
+    {
+      "id": "l8",
+      "text": "Offers ke messages chahiye ya nahi, yeh customer khud chunein. Aur haan mile, tabhi enrol kijiye.",
+      "say": "ऑफ़र्स के मैसेज चाहिए या नहीं, यह कस्टमर ख़ुद चुनें। और हाँ मिले, तभी एनरोल कीजिए।",
+      "start": 34.811,
+      "end": 40.716
+    },
+    {
+      "id": "l9",
+      "text": "Teesra niyam: koi dabaav nahi, aur koi galat baat nahi. Dekhiye, kaun si baat sahi hai.",
+      "say": "तीसरा नियम: कोई दबाव नहीं, और कोई ग़लत बात नहीं। देखिए, कौन सी बात सही है।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 41.319,
+      "end": 46.844
+    },
+    {
+      "id": "l10",
+      "text": "“Number ke bina bill nahi banega.” Galat. Bill ke liye mobile number dena zaroori nahi hai.",
+      "say": "नंबर के बिना बिल नहीं बनेगा। ग़लत। बिल के लिए मोबाइल नंबर देना ज़रूरी नहीं है।",
+      "start": 47.423,
+      "end": 52.669
+    },
+    {
+      "id": "l11",
+      "text": "“Sab dete hain, aap bhi de dijiye.” Yeh bhi galat. Yeh dabaav hai.",
+      "say": "सब देते हैं, आप भी दे दीजिए। यह भी ग़लत। यह दबाव है।",
+      "start": 53.106,
+      "end": 57.112
+    },
+    {
+      "id": "l12",
+      "text": "“Points ke liye number chahiye, dena aapki marzi hai.” Yeh sahi hai: saaf aur imaandaar.",
+      "say": "पॉइंट्स के लिए नंबर चाहिए, देना आपकी मर्ज़ी है। यह सही है: साफ़ और ईमानदार।",
+      "start": 57.639,
+      "end": 63.291
+    },
+    {
+      "id": "l13",
+      "text": "Meera ji ne kaha: points theek hain, par offer ke messages nahi chahiye.",
+      "say": "मीरा जी ने कहा: पॉइंट्स ठीक हैं, पर ऑफ़र के मैसेज नहीं चाहिए।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 63.912,
+      "end": 68.027
+    },
+    {
+      "id": "l14",
+      "text": "Aman ne wahi kiya. Sirf points ke liye enrol kiya, messages band rakhe, aur muskura kar bill diya.",
+      "say": "अमन ने वही किया। सिर्फ़ पॉइंट्स के लिए एनरोल किया, मैसेज बंद रखे, और मुस्कुरा कर बिल दिया।",
+      "tag": "warmly",
+      "start": 68.577,
+      "end": 74.543
+    },
+    {
+      "id": "l15",
+      "text": "Yaad rakhiye: loyalty ek rishta hai. Chhota pitch, pehle ijaazat, aur koi dabaav nahi.",
+      "say": "याद रखिए: लॉयल्टी एक रिश्ता है। छोटा पिच, पहले इजाज़त, और कोई दबाव नहीं।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 75.113,
+      "end": 81.633
+    }
+  ],
+  "scenes": [
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "billing",
+        "zoom": 1,
+        "label": "Billing counter",
+        "cast": {
+          "associate": "aman",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1220,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 0.3,
+            "associate": {
+              "arms": "open"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "timer",
+      "from": "l3",
+      "title": "Das second ka pitch",
+      "seconds": 10,
+      "pitch": "“Ma'am, member banne par har kharid par points milte hain. Sirf ek minute lagega. Bana dein?”",
+      "pitchAt": "l4",
+      "pitchEnd": "l5",
+      "chips": [
+        {
+          "text": "Customer ke kaam ka fayda",
+          "icon": "user",
+          "at": "l5",
+          "delay": 1.2
+        },
+        {
+          "text": "Jo programme mein sach mein hai",
+          "icon": "check",
+          "at": "l5",
+          "delay": 3.6
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "from": "l6",
+      "title": "Member sign-up",
+      "fields": [
+        {
+          "label": "Naam",
+          "value": "Meera",
+          "at": "l6",
+          "delay": 0.6
+        },
+        {
+          "label": "Mobile number",
+          "value": "98XXX XXX21",
+          "locked": true
+        }
+      ],
+      "purpose": {
+        "text": "Number kis kaam aayega: points aur bill record",
+        "at": "l7",
+        "delay": 1.3
+      },
+      "choice": {
+        "label": "Offer messages (SMS / WhatsApp)",
+        "tag": "Customer ki marzi",
+        "at": "l8",
+        "delay": 0.4
+      },
+      "consent": {
+        "text": "Customer ne haan kaha",
+        "at": "l8",
+        "delay": 4.0
+      },
+      "button": "Enrol kijiye",
+      "lockText": "Pehle ijaazat"
+    },
+    {
+      "type": "swipe",
+      "from": "l9",
+      "title": "Sahi ya galat?",
+      "bins": [
+        "Galat",
+        "Sahi"
+      ],
+      "cards": [
+        {
+          "text": "Number ke bina bill nahi banega.",
+          "verdict": "wrong",
+          "note": "Bill ke liye number zaroori nahi",
+          "at": "l10",
+          "delay": 0,
+          "stamp": {
+            "at": "l10",
+            "delay": 2.1
+          }
+        },
+        {
+          "text": "Sab dete hain, aap bhi de dijiye.",
+          "verdict": "wrong",
+          "note": "Yeh dabaav hai",
+          "at": "l11",
+          "delay": 0,
+          "stamp": {
+            "at": "l11",
+            "delay": 2.5
+          }
+        },
+        {
+          "text": "Points ke liye number chahiye, dena aapki marzi hai.",
+          "verdict": "right",
+          "note": "Saaf aur imaandaar",
+          "at": "l12",
+          "delay": 0,
+          "stamp": {
+            "at": "l12",
+            "delay": 3.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "from": "l13",
+      "visual": {
+        "set": "billing",
+        "zoom": 1,
+        "label": "Member, apni shart par",
+        "cast": {
+          "associate": "aman",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1220,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l13",
+            "delay": 0.6,
+            "bubble": {
+              "who": "customer",
+              "text": "Points theek hain, par offer messages nahi chahiye."
+            },
+            "customer": {
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 1.4,
+            "bubble": {
+              "who": "associate",
+              "text": "Bilkul ma'am. Sirf points ke liye enrol kar diya."
+            },
+            "associate": {
+              "arms": "open"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 4.6,
+            "bubble": null,
+            "associate": {
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l15",
+      "head": "Yaad rakhiye",
+      "text": "Chhota pitch, pehle ijaazat, koi dabaav nahi.",
+      "highlight": "pehle ijaazat,"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

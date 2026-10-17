@@ -1,0 +1,202 @@
+{
+  "title": "Enrolling Customers in the Loyalty Programme",
+  "subtitle": "Billing counter par loyalty ki baat: chhota pitch, number se pehle saaf ijaazat, aur kisi bhi jawab par wahi muskaan.",
+  "learn": [
+    "Das second ka pitch: ek fayda, kitna samay, ek sawaal",
+    "Number se pehle ijaazat: kis kaam ke liye, aur kya customer ki marzi",
+    "Kya kabhi nahi kehna, aur \"na\" ko kaise sambhaalna"
+  ],
+  "readTime": "6 minute",
+  "cover": "lime",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Pitch",
+          "title": "Sahi mauka, chhota pitch"
+        },
+        {
+          "t": "story",
+          "icon": "tag",
+          "text": "Meera ji ka bill ban raha hai, aur peeche teen log line mein hain. Aman ke paas lamba bhaashan dene ka samay nahi hai, aur Meera ji ke paas sunne ka bhi nahi. Isliye Aman das second mein baat kehte hain: ek fayda, kitna samay lagega, aur ek seedha sawaal."
+        },
+        {
+          "t": "annotated",
+          "title": "Das second ka pitch",
+          "parts": [
+            {
+              "text": "Ma'am, member banne par har kharid par points milte hain.",
+              "label": "Ek fayda"
+            },
+            {
+              "text": "Sirf ek minute lagega.",
+              "label": "Kitna samay"
+            },
+            {
+              "text": "Bana dein?",
+              "label": "Ek sawaal"
+            }
+          ],
+          "caption": "Fayda wahi bataaiye jo aapke store ke programme mein sach mein hai. Points, member price ya koi aur suvidha: programme ke hisaab se badaliye."
+        },
+        {
+          "t": "terms",
+          "title": "Customer ke hisaab se fayda",
+          "items": [
+            [
+              "Baar-baar aane wale",
+              "\"Har kharid par points judte rahenge.\""
+            ],
+            [
+              "Pehli baar aaye",
+              "\"Agli baar se aapke points kaam aayenge.\""
+            ],
+            [
+              "Gift lene wale",
+              "Programme mein jo suvidha ho, wahi bataaiye."
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "clock",
+          "title": "Line lambi ho toh?",
+          "text": "Ek line mein baat kahiye. Agar store mein counter card ya QR jaisi suvidha ho, toh details ke liye usi ki taraf ishaara kijiye. Kai stores mein payment screen bhi yeh kaam karti hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Ijaazat",
+          "title": "Number se pehle, ijaazat"
+        },
+        {
+          "t": "consent",
+          "head": "Member sign-up",
+          "fields": [
+            [
+              "Naam",
+              "Meera"
+            ],
+            [
+              "Mobile number",
+              "98XXX XXX21"
+            ]
+          ],
+          "purpose": "Number kis kaam aayega: points aur bill record",
+          "choice": "Offer messages (SMS / WhatsApp)",
+          "choiceTag": "Customer ki marzi",
+          "consent": "Customer ne haan kaha",
+          "notes": [
+            "Pehle bataaiye ki number kis kaam aayega.",
+            "Messages chahiye ya nahi, yeh customer ka faisla hai.",
+            "Saaf \"haan\" mile, tabhi enrol kijiye.",
+            "Number zor se mat padhiye; line mein aur log bhi hain."
+          ]
+        },
+        {
+          "t": "gap",
+          "h": 14
+        },
+        {
+          "t": "tip",
+          "icon": "search",
+          "title": "Niyam kya kehta hai?",
+          "text": "Department of Consumer Affairs ki 2023 ki advisory ke anusaar, bill ya kharid ke liye customer ka mobile number dena zaroori nahi banaya ja sakta, aur number na dene par bill, exchange ya refund se inkaar nahi kiya ja sakta. Data protection ke naye niyam bhi saaf aur apni marzi ki ijaazat par zor dete hain. Apne store ki policy zaroor jaaniye."
+        },
+        {
+          "t": "two",
+          "leftTitle": "Inse bachein",
+          "left": [
+            "Number zor se padhna, jab line mein log hon",
+            "Bina poochhe messages chalu kar dena",
+            "Jo fayda programme mein nahi, uska vaada",
+            "\"Na\" sunkar naraazgi ya baar-baar poochhna"
+          ],
+          "rightTitle": "Dhyaan dein",
+          "right": [
+            "Number ka kaam ek line mein bataaiye",
+            "Messages ki choice alag se poochhiye",
+            "Sirf asli fayde bataaiye",
+            "\"Na\" par bhi shukriya aur wahi muskaan"
+          ]
+        },
+        {
+          "t": "quote",
+          "text": "Loyalty ek rishta hai; rishta zabardasti se nahi banta."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Sahi ya galat?"
+        },
+        {
+          "t": "verdicts",
+          "items": [
+            {
+              "text": "Number ke bina bill nahi banega.",
+              "ok": false,
+              "why": "Bill ke liye mobile number dena zaroori nahi hai."
+            },
+            {
+              "text": "Sab dete hain, aap bhi de dijiye.",
+              "ok": false,
+              "why": "Yeh dabaav hai. Faisla customer ka hai."
+            },
+            {
+              "text": "Points ke liye number chahiye, dena aapki marzi hai.",
+              "ok": true,
+              "why": "Kaam bhi saaf, aur marzi bhi customer ki."
+            },
+            {
+              "text": "Aapko roz offers bhejte rahenge.",
+              "ok": false,
+              "why": "Messages ki ijaazat alag se poochhiye."
+            },
+            {
+              "text": "Abhi nahi? Koi baat nahi, kabhi bhi member ban sakte hain.",
+              "ok": true,
+              "why": "\"Na\" ka samman, aur darwaza khula."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "smile",
+          "title": "Jab customer kahe \"abhi nahi\"",
+          "text": "\"Koi baat nahi ma'am, kabhi bhi member ban sakti hain. Aapka bill yeh raha.\" Na naraazgi, na doosri baar poochhna. Achha anubhav hi agli baar ki haan ban sakta hai."
+        },
+        {
+          "t": "checks",
+          "title": "Counter checklist",
+          "cols": 2,
+          "items": [
+            "Pitch das second mein",
+            "Fayda programme ke hisaab se sach",
+            "Number ka kaam bataaya",
+            "Messages ki choice di",
+            "\"Haan\" ke baad hi enrol",
+            "\"Na\" par bhi wahi muskaan"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Chhota pitch, pehle ijaazat, koi dabaav nahi.",
+          "hl": "pehle ijaazat,",
+          "sub": "Loyalty ek rishta hai"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Enrolling Customers in the Loyalty Programme"
+}

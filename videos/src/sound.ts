@@ -252,6 +252,31 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
       case 'flipcards':
         s.cards.forEach((x, j) => add('whoosh-soft', at(x.at, startF, 40 + j * 50) + Math.round((x.delay ?? 0) * fps), 0.34));
         break;
+      case 'timer': {
+        const sf = at(s.pitchAt, startF, 30);
+        for (let k = 0; k < 6; k++) add('tick', sf + k * fps, 0.18);
+        if (s.pitchEnd) add('chime', at(s.pitchEnd, startF, 0) - 4, 0.32);
+        (s.chips ?? []).forEach((c, j) => add('pop', at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) + 2, 0.36));
+        break;
+      }
+      case 'form': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('whoosh-soft', startF + 2, 0.3);
+        s.fields.forEach((f, j) => { if (!f.locked) add('click', d(f, 20 + j * 20) + 2, 0.32); });
+        if (s.purpose) add('pop', d(s.purpose, 80) + 2, 0.38);
+        if (s.choice) add('click', d(s.choice, 140) + 2, 0.36);
+        add('chime', d(s.consent, 200) + 2, 0.34);
+        break;
+      }
+      case 'swipe': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.cards.forEach((c, j) => {
+          const f = d(c, 20 + j * 90);
+          add('whoosh-soft', f, 0.28);
+          add(c.verdict === 'wrong' ? 'pop' : 'pop-high', (c.stamp ? d(c.stamp, f - startF + 40) : f + 40) + 2, 0.44);
+        });
+        break;
+      }
       case 'tabs':
         s.tabs.forEach((t, j) => add('click', at(t.at, startF, 30 + j * 60) + Math.round((t.delay ?? 0) * fps) + 1, 0.42));
         if (s.note) add('pop-high', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);
