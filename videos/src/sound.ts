@@ -37,7 +37,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
   const wins = sceneWindows(lesson, fps);
   lesson.scenes.forEach((s, i) => {
     const { startF, endF } = wins[i];
-    if (i > 0) add('whoosh-soft', startF - 5, 0.32);
+    if (i > 0 && lesson.mode !== 'doc') add('whoosh-soft', startF - 5, 0.32);
     switch (s.type) {
       case 'hook':
         if (s.highlight) add('pop-high', startF + 5 + s.text.split(/\s+/).length * 3 + 6, 0.38);
@@ -297,6 +297,15 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.tip) add('pop-high', d(s.tip, 200) + 3, 0.38);
         break;
       }
+      case 'chapter':
+        add('whoosh-soft', startF, 0.26);
+        break;
+      case 'doccard':
+        s.lines.forEach((l, j) => add('tick', at(l.at, startF, 10 + j * 40) + Math.round((l.delay ?? 0) * fps) + 2, 0.22));
+        break;
+      case 'docshot':
+        if (s.lowerThird) add('click', at(s.lowerThird.at, startF, 12) + Math.round((s.lowerThird.delay ?? 0) * fps) + 1, 0.22);
+        break;
       case 'tabs':
         s.tabs.forEach((t, j) => add('click', at(t.at, startF, 30 + j * 60) + Math.round((t.delay ?? 0) * fps) + 1, 0.42));
         if (s.note) add('pop-high', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);

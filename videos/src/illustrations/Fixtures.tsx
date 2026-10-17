@@ -632,3 +632,68 @@ export const QueueFigures: React.FC<{ x: number; count?: number }> = ({ x, count
     })}
   </g>
 );
+
+// ---------- help / returns desk
+
+// Customer service desk with a hanging "Help desk" sign, a returns shelf of
+// boxes and bags, and a token display.
+export const HelpDesk: React.FC<{ x: number; width?: number }> = ({ x, width = 520 }) => {
+  const top = FLOOR - 240;
+  return (
+    <g>
+      {/* hanging sign */}
+      <line x1={x + 120} y1={FLOOR - 720} x2={x + 120} y2={FLOOR - 640} stroke={P.steel} strokeWidth={4} />
+      <line x1={x + width - 120} y1={FLOOR - 720} x2={x + width - 120} y2={FLOOR - 640} stroke={P.steel} strokeWidth={4} />
+      <rect x={x + 60} y={FLOOR - 640} width={width - 120} height={84} rx={14} fill={P.ink} />
+      <circle cx={x + 112} cy={FLOOR - 598} r={20} fill={P.lime} />
+      <path d={`M${x + 104} ${FLOOR - 604} q 8 -10 16 0 q 0 8 -8 10 v 6`} stroke={P.ink} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <rect x={x + 146} y={FLOOR - 606} width={190} height={16} rx={6} fill="rgba(255,255,255,0.55)" />
+      {/* desk */}
+      <rect x={x} y={top} width={width} height={234} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x - 10} y={top - 14} width={width + 20} height={22} rx={8} fill="#E1E5EA" stroke={P.borderStrong} strokeWidth={2} />
+      <rect x={x + 26} y={top + 34} width={width - 52} height={46} rx={10} fill="#E1E5EA" />
+      <rect x={x + 44} y={top + 50} width={150} height={14} rx={5} fill={P.inkSoft} />
+      {/* token display */}
+      <g transform={`translate(${x + width - 110} ${top - 14})`}>
+        <rect x={-6} y={-60} width={12} height={60} fill={P.steel} />
+        <rect x={-70} y={-140} width={140} height={84} rx={12} fill={P.ink} />
+        <text x={0} y={-86} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={40} fill={P.lime}>A12</text>
+      </g>
+      {/* paper + pen on the desk */}
+      <rect x={x + 150} y={top - 22} width={90} height={12} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+      <rect x={x + 250} y={top - 20} width={60} height={6} rx={3} fill={P.ink} />
+    </g>
+  );
+};
+
+// Returns shelf: boxes and bags waiting with tags.
+export const ReturnsShelf: React.FC<{ x: number; width?: number }> = ({ x, width = 420 }) => {
+  const top = FLOOR - 520;
+  const shelves = [top + 160, top + 330, FLOOR - 8];
+  return (
+    <g>
+      <rect x={x - 14} y={top - 14} width={width + 28} height={520} rx={12} fill="#E6E9EC" />
+      {shelves.map((sy, r) => (
+        <g key={r}>
+          {[0, 1, 2].map((k) => {
+            const bx = x + 20 + k * (width / 3);
+            const w = 90 + ((r + k) % 2) * 20, h = 90 + ((r * 2 + k) % 3) * 20;
+            return (r + k) % 3 === 2 ? (
+              <g key={k}>
+                <path d={`M${bx} ${sy} L${bx + 8} ${sy - h} L${bx + w - 8} ${sy - h} L${bx + w} ${sy} Z`} fill="#D9CBB4" stroke="#BFAF94" strokeWidth={2} />
+                <path d={`M${bx + w / 2 - 16} ${sy - h} q 16 -26 32 0`} stroke="#8C6A4F" strokeWidth={4} fill="none" />
+              </g>
+            ) : (
+              <g key={k}>
+                <rect x={bx} y={sy - h} width={w} height={h} rx={6} fill={['#C9A27E', '#B9BBC2', '#8FA89A'][(r + k) % 3]} stroke="rgba(21,23,28,0.2)" strokeWidth={2} />
+                <rect x={bx + w - 34} y={sy - h + 12} width={24} height={30} rx={4} fill={P.surface} />
+                <rect x={bx + w - 34} y={sy - h + 12} width={24} height={8} rx={3} fill={P.lime} />
+              </g>
+            );
+          })}
+          {r < 2 ? <rect x={x} y={sy} width={width} height={12} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} /> : null}
+        </g>
+      ))}
+    </g>
+  );
+};

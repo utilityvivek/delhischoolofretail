@@ -1,0 +1,679 @@
+{
+  "title": "Listen to Complaints, Don't Get Defensive",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": null,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Complaint suno, defend mat karo",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Shanivaar ki shaam. Store mein sabse zyada bheed ka samay.",
+      "say": "शनिवार की शाम। स्टोर में सबसे ज़्यादा भीड़ का समय।",
+      "tag": "calm",
+      "start": 0.15,
+      "end": 4.15
+    },
+    {
+      "id": "l2",
+      "text": "Help desk par Rahul ji aate hain. Haath mein ek thaila, aur aawaaz mein gussa.",
+      "say": "हेल्प डेस्क पर राहुल जी आते हैं। हाथ में एक थैला, और आवाज़ में गुस्सा।",
+      "start": 4.5,
+      "end": 10.6
+    },
+    {
+      "id": "l3",
+      "text": "Woh kehte hain: “Kal hi yeh mixer liya tha. Aaj chalu kiya, toh chala hi nahi.”",
+      "say": "वह कहते हैं: कल ही यह मिक्सर लिया था। आज चालू किया, तो चला ही नहीं।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 11.5,
+      "end": 18.16
+    },
+    {
+      "id": "l4",
+      "text": "Desk ke peeche Priya hain. Aise pal mein unke paas bas kuch second hote hain, yeh tay karne ke liye ki woh apna bachaav karengi, ya sunengi.",
+      "say": "डेस्क के पीछे प्रिया हैं। ऐसे पल में उनके पास बस कुछ सेकंड होते हैं, यह तय करने के लिए कि वह अपना बचाव करेंगी, या सुनेंगी।",
+      "tag": "calm",
+      "start": 18.51,
+      "end": 29.4
+    },
+    {
+      "id": "l5",
+      "text": "Pehla raasta: bachaav.",
+      "say": "पहला रास्ता: बचाव।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 30.3,
+      "end": 31.79
+    },
+    {
+      "id": "l6",
+      "text": "“Aapne theek se chalaaya hoga.” “Yeh toh company ka product hai.” “Haan haan, samajh gaye.”",
+      "say": "आपने ठीक से चलाया होगा। यह तो कंपनी का प्रोडक्ट है। हाँ हाँ, समझ गए।",
+      "start": 32.14,
+      "end": 38.24
+    },
+    {
+      "id": "l7",
+      "text": "Har aisi line ke saath customer ko lagta hai ki uski baat kaati ja rahi hai. Aur gussa badhta jaata hai.",
+      "say": "हर ऐसी लाइन के साथ कस्टमर को लगता है कि उसकी बात काटी जा रही है। और गुस्सा बढ़ता जाता है।",
+      "start": 38.59,
+      "end": 46.81
+    },
+    {
+      "id": "l8",
+      "text": "Customer service training ke kai guides ek hi baat yaad dilaate hain: shikayat aap par hamla nahi hai. Woh product ya service ke baare mein hai.",
+      "say": "कस्टमर सर्विस ट्रेनिंग के कई गाइड्स एक ही बात याद दिलाते हैं: शिकायत आप पर हमला नहीं है। वह प्रोडक्ट या सर्विस के बारे में है।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 47.71,
+      "end": 58.04
+    },
+    {
+      "id": "l9",
+      "text": "Doosra raasta: sunna.",
+      "say": "दूसरा रास्ता: सुनना।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 58.94,
+      "end": 60.43
+    },
+    {
+      "id": "l10",
+      "text": "Priya Rahul ji ko poori baat kehne deti hain. Beech mein nahi toktin. Bas sir hilaakar kehti hain: ji, boliye.",
+      "say": "प्रिया राहुल जी को पूरी बात कहने देती हैं। बीच में नहीं टोकतीं। बस सिर हिलाकर कहती हैं: जी, बोलिए।",
+      "start": 60.78,
+      "end": 68.98
+    },
+    {
+      "id": "l11",
+      "text": "Phir zaroori baatein likhti hain: kab liya, kya hua, aur kab tak chahiye.",
+      "say": "फिर ज़रूरी बातें लिखती हैं: कब लिया, क्या हुआ, और कब तक चाहिए।",
+      "start": 69.33,
+      "end": 75.02
+    },
+    {
+      "id": "l12",
+      "text": "Aur jo suna, use dohraati hain: “Aapne kal mixer liya, aaj chalu nahi hua, aur aapko kal tak chahiye. Kya maine sahi samjha?”",
+      "say": "और जो सुना, उसे दोहराती हैं: आपने कल मिक्सर लिया, आज चालू नहीं हुआ, और आपको कल तक चाहिए। क्या मैंने सही समझा?",
+      "start": 75.37,
+      "end": 85.09
+    },
+    {
+      "id": "l13",
+      "text": "Rahul ji ki aawaaz dheemi padti hai. Pehli baar unhe lagta hai ki unki baat suni gayi.",
+      "say": "राहुल जी की आवाज़ धीमी पड़ती है। पहली बार उन्हें लगता है कि उनकी बात सुनी गई।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 85.99,
+      "end": 92.67
+    },
+    {
+      "id": "l14",
+      "text": "Teen seekh.",
+      "say": "तीन सीख।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 93.57,
+      "end": 94.49
+    },
+    {
+      "id": "l15",
+      "text": "Poori baat suniye. Beech mein mat tokiye.",
+      "say": "पूरी बात सुनिए। बीच में मत टोकिए।",
+      "start": 94.84,
+      "end": 97.69
+    },
+    {
+      "id": "l16",
+      "text": "Bachaav ki jagah, samajh dikhaaiye.",
+      "say": "बचाव की जगह, समझ दिखाइए।",
+      "start": 98.04,
+      "end": 100.29
+    },
+    {
+      "id": "l17",
+      "text": "Aur jo suna, use dohraaiye.",
+      "say": "और जो सुना, उसे दोहराइए।",
+      "start": 100.64,
+      "end": 102.89
+    },
+    {
+      "id": "l18",
+      "text": "Shikayat ek mauka hai. Customer ko yeh dikhaane ka, ki store unki baat sunta hai.",
+      "say": "शिकायत एक मौका है। कस्टमर को यह दिखाने का, कि स्टोर उनकी बात सुनता है।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 103.79,
+      "end": 109.89
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.07
+      ],
+      "tag": "Udaaharan",
+      "stamp": {
+        "text": "Help desk · Shanivaar, shaam 6:40",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "down",
+              "arms": "fold"
+            },
+            "customer": {
+              "x": 1750,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 0.2,
+            "customer": {
+              "x": 1180
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 1.8,
+            "associate": {
+              "look": "right",
+              "arms": "down"
+            }
+          }
+        ],
+        "zoom": 0.92
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "push": [
+        1,
+        1.06
+      ],
+      "lowerThird": {
+        "name": "Rahul",
+        "role": "Customer",
+        "at": "l3",
+        "delay": 0.4
+      },
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "camera": 1210
+          }
+        ],
+        "zoom": 1.9,
+        "focusY": 520
+      },
+      "reel": {
+        "zoom": 1.45,
+        "camera": 1180,
+        "focusY": 590
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l4",
+      "push": [
+        1.02,
+        1.1
+      ],
+      "lowerThird": {
+        "name": "Priya",
+        "role": "Help desk associate",
+        "at": "l4",
+        "delay": 0.4
+      },
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 790
+          }
+        ],
+        "zoom": 2.4,
+        "focusY": 480
+      },
+      "reel": {
+        "zoom": 2.0,
+        "camera": 770,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "chapter",
+      "from": "l5",
+      "num": "Adhyaay 1",
+      "title": "Bachaav"
+    },
+    {
+      "type": "docshot",
+      "from": "l6",
+      "push": [
+        1,
+        1.06
+      ],
+      "grade": "mono",
+      "tag": "Agar aisa hota",
+      "meter": {
+        "label": "Gussa",
+        "points": [
+          {
+            "value": 0.38,
+            "at": "l6",
+            "delay": 0.3
+          },
+          {
+            "value": 0.6,
+            "at": "l6",
+            "delay": 2.4
+          },
+          {
+            "value": 0.92,
+            "at": "l7",
+            "delay": 3
+          }
+        ]
+      },
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "camera": 970
+          },
+          {
+            "at": "l7",
+            "delay": 0.2,
+            "associate": {
+              "mouth": "neutral",
+              "arms": "down"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 560
+      },
+      "reel": {
+        "zoom": 0.78,
+        "camera": 975,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l8",
+      "kicker": "Ek zaroori baat",
+      "lines": [
+        {
+          "text": "Shikayat aap par hamla nahi hai.",
+          "at": "l8",
+          "delay": 2.8
+        },
+        {
+          "text": "Woh product ya service ke baare mein hai.",
+          "at": "l8",
+          "delay": 5.6
+        }
+      ],
+      "source": "Customer service training guides"
+    },
+    {
+      "type": "chapter",
+      "from": "l9",
+      "num": "Adhyaay 2",
+      "title": "Sunna"
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1,
+        1.05
+      ],
+      "talk": {
+        "at": "l10",
+        "seconds": 8,
+        "rows": [
+          {
+            "who": "Rahul",
+            "color": "coral",
+            "segments": [
+              [
+                0.2,
+                3.2
+              ],
+              [
+                3.9,
+                7.6
+              ]
+            ]
+          },
+          {
+            "who": "Priya",
+            "color": "lime",
+            "segments": [
+              [
+                3.3,
+                3.8
+              ]
+            ]
+          }
+        ]
+      },
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "arms": "open",
+              "mouth": "talk"
+            },
+            "camera": 970
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 560
+      },
+      "reel": {
+        "zoom": 0.78,
+        "camera": 975,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.08
+      ],
+      "notes": {
+        "title": "Priya ke notes",
+        "items": [
+          {
+            "text": "Kal liya",
+            "at": "l11",
+            "delay": 1.6
+          },
+          {
+            "text": "Aaj chalu nahi hua",
+            "at": "l11",
+            "delay": 2.4
+          },
+          {
+            "text": "Kal tak chahiye",
+            "at": "l11",
+            "delay": 3.4
+          }
+        ]
+      },
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "down",
+              "arms": "fold",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 860
+          }
+        ],
+        "zoom": 2.2,
+        "focusY": 500
+      },
+      "reel": {
+        "zoom": 1.7,
+        "camera": 780,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1.04,
+        1
+      ],
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "arms": "open",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "neutral"
+            },
+            "camera": 970
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 560
+      },
+      "reel": {
+        "zoom": 0.78,
+        "camera": 975,
+        "focusY": 540
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l13",
+      "push": [
+        1,
+        1.08
+      ],
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "neutral"
+            },
+            "camera": 1210
+          },
+          {
+            "at": "l13",
+            "delay": 2.6,
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1.9,
+        "focusY": 520
+      },
+      "reel": {
+        "zoom": 1.45,
+        "camera": 1180,
+        "focusY": 590
+      }
+    },
+    {
+      "type": "chapter",
+      "from": "l14",
+      "num": "Adhyaay 3",
+      "title": "Seekh"
+    },
+    {
+      "type": "doccard",
+      "from": "l15",
+      "numbered": true,
+      "lines": [
+        {
+          "text": "Poori baat suniye. Beech mein mat tokiye.",
+          "at": "l15"
+        },
+        {
+          "text": "Bachaav ki jagah, samajh dikhaaiye.",
+          "at": "l16"
+        },
+        {
+          "text": "Jo suna, use dohraaiye.",
+          "at": "l17"
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l18",
+      "push": [
+        1.08,
+        1
+      ],
+      "visual": {
+        "set": "helpdesk",
+        "cast": {
+          "associate": "priya",
+          "customer": "rahul"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "arms": "open",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 0.92
+      }
+    }
+  ]
+}

@@ -279,6 +279,33 @@ export type Scene = SceneBase &
         tip?: { text: string; at?: string; delay?: number };
       }
     | {
+        type: 'docshot';
+        visual: Visual;
+        push?: [number, number]; // scale from → to across the shot (Ken Burns)
+        pan?: [number, number]; // x offset in px from → to
+        grade?: 'normal' | 'mono' | 'warm';
+        tag?: string; // small corner tag, e.g. "Udaaharan"
+        stamp?: { text: string; at?: string; delay?: number };
+        lowerThird?: { name: string; role: string; at?: string; delay?: number };
+        meter?: { label: string; points: { value: number; at?: string; delay?: number }[] };
+        talk?: { rows: { who: string; color: 'coral' | 'lime'; segments: [number, number][] }[]; at?: string; seconds: number };
+        notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
+        reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
+      }
+    | {
+        type: 'chapter';
+        num: string;
+        title: string;
+        sub?: string;
+      }
+    | {
+        type: 'doccard';
+        kicker?: string;
+        lines: { text: string; at?: string; delay?: number }[];
+        numbered?: boolean;
+        source?: string;
+      }
+    | {
         type: 'tabs';
         title?: string;
         tabs: { label: string; icon?: IconName; title: string; text: string; say?: string; at?: string; delay?: number }[];
@@ -296,6 +323,7 @@ export type Lesson = {
   musicVolume?: number; // bed level when nobody is speaking (0..1)
   tail?: number; // seconds to hold after the last line before the outro
   brand?: 'tag' | 'reveal' | 'minimal'; // intro/outro style, default 'reveal'
+  mode?: 'doc'; // documentary look: full-bleed shots, letterbox, grain, plain subtitles
   header?: 'brand' | 'chip' | 'rail' | 'minimal' | 'none'; // default 'brand'
   lines: Line[];
   scenes: Scene[];

@@ -1,0 +1,213 @@
+{
+  "title": "Listen to Complaints, Don't Get Defensive",
+  "subtitle": "Shikayat aap par hamla nahi, ek jaankari hai. Poori baat suniye, bachaav ki jagah samajh dikhaaiye, aur jo suna use dohraaiye.",
+  "learn": [
+    "Ek shikayat, do raaste: bachaav ya sunna",
+    "Bachaav wali lines, aur unki jagah kya kahein",
+    "Dohraane ka tareeka: \"Kya maine sahi samjha?\""
+  ],
+  "readTime": "6 minute",
+  "cover": "paper",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Case study",
+          "title": "Shanivaar shaam, help desk"
+        },
+        {
+          "t": "casefile",
+          "head": "Case file",
+          "ref": "Help desk · Token A12",
+          "stamp": "Udaaharan",
+          "facts": [
+            [
+              "Kab",
+              "Shanivaar, 6:40"
+            ],
+            [
+              "Kahan",
+              "Help desk"
+            ],
+            [
+              "Customer",
+              "Rahul ji"
+            ],
+            [
+              "Associate",
+              "Priya"
+            ]
+          ],
+          "text": "Rahul ji ne kal ek mixer liya tha. Aaj chalu kiya, toh chala hi nahi. Woh gusse mein help desk par aate hain. Store mein bheed hai, peeche log intezaar kar rahe hain, aur Priya ke paas faisla karne ke liye bas kuch second hain: apna bachaav karein, ya sunein."
+        },
+        {
+          "t": "p",
+          "text": "Aise pal mein bachaav karna swaabhaavik lagta hai. Par customer service training ke kai guides ek hi baat yaad dilaate hain: shikayat aap par vyaktigat hamla nahi hai. Woh product ya service ke baare mein hai, aur aap us samay store ki pehli aawaaz hain."
+        },
+        {
+          "t": "quote",
+          "text": "Shikayat aap par hamla nahi, ek jaankari hai."
+        },
+        {
+          "t": "tip",
+          "icon": "ear",
+          "title": "Jawab sochna bhi sunna rokta hai",
+          "text": "Jab customer bol raha ho aur aap mann mein jawab taiyaar karne lagein, toh aap sunna band kar dete hain. Pehle poori baat suniye; jawab baad mein."
+        },
+        {
+          "t": "terms",
+          "title": "Us pal mein khud se kahiye",
+          "items": [
+            [
+              "\"Yeh mere baare mein nahi.\"",
+              "Shikayat product ya service ki hai, aapki nahi."
+            ],
+            [
+              "\"Pehle samjhoon.\"",
+              "Jawab baad mein; abhi sirf suniye."
+            ],
+            [
+              "\"Aawaaz shaant rakhoon.\"",
+              "Aapki shaant aawaaz unka gussa bhi kam karti hai."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Do raaste",
+          "title": "Bachaav ya sunna"
+        },
+        {
+          "t": "table",
+          "title": "Bachaav ki lines, aur unki jagah",
+          "head": [
+            "Bachaav ki line",
+            "Customer ko kya lagta hai",
+            "Iski jagah"
+          ],
+          "rows": [
+            [
+              "\"Aapne theek se chalaaya hoga.\"",
+              "Mujh par ilzaam lag raha hai",
+              "\"Aapko pareshani hui, mujhe poori baat bataaiye.\""
+            ],
+            [
+              "\"Yeh toh company ka product hai.\"",
+              "Koi zimmedaari nahi le raha",
+              "\"Main dekhti hoon, hum kya kar sakte hain.\""
+            ],
+            [
+              "\"Haan haan, samajh gaye.\"",
+              "Meri baat kaati ja rahi hai",
+              "Chup rahiye, sir hilaaiye: \"Ji, boliye.\""
+            ],
+            [
+              "\"Aisa toh pehle kabhi nahi hua.\"",
+              "Mujh par shak kiya ja raha hai",
+              "\"Achha kiya aapne bataaya.\""
+            ]
+          ]
+        },
+        {
+          "t": "numbered",
+          "title": "Sunne ke teen kadam",
+          "items": [
+            {
+              "t": "Poori baat suniye",
+              "d": "Beech mein mat tokiye, chahe aapko lage ki samasya samajh aa gayi hai. Aankh milaaiye, sir hilaaiye."
+            },
+            {
+              "t": "Zaroori baatein likhiye",
+              "d": "Kab liya, kya hua, customer ko kya chahiye aur kab tak. Likhna dikhaata hai ki baat gambheerta se li ja rahi hai."
+            },
+            {
+              "t": "Jo suna, use dohraaiye",
+              "d": "Apne shabdon mein samasya wapas kahiye, aur poochhiye ki aapne sahi samjha ya nahi.",
+              "ex": "Kya maine sahi samjha?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Dohraane ka tareeka"
+        },
+        {
+          "t": "annotated",
+          "title": "Ek line ka dhaancha",
+          "parts": [
+            {
+              "text": "Toh aapne kal mixer liya,",
+              "label": "Kab / kya liya"
+            },
+            {
+              "text": "aaj chalu nahi hua,",
+              "label": "Kya hua"
+            },
+            {
+              "text": "aur aapko kal tak chahiye.",
+              "label": "Unki zaroorat"
+            },
+            {
+              "text": "Kya maine sahi samjha?",
+              "label": "Pushti"
+            }
+          ],
+          "caption": "Customer \"haan\" kahe, tabhi samasya ke hal ki taraf badhiye. \"Nahi\" kahe, toh dobara poochhiye."
+        },
+        {
+          "t": "scenario",
+          "title": "Aapki baari: in shikayaton ko dohraaiye",
+          "items": [
+            {
+              "who": "Customer 1",
+              "text": "\"Teen din pehle jacket alter karne di thi. Aaj lene aaya, toh bola gaya kal aana.\"",
+              "asks": [
+                "Aapki line:"
+              ]
+            },
+            {
+              "who": "Customer 2",
+              "text": "\"Online order store se pick karna tha, do baar aa chuki hoon, abhi tak ready nahi.\"",
+              "asks": [
+                "Aapki line:"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Agli shikayat par",
+          "cols": 2,
+          "items": [
+            "Poori baat suni, toka nahi",
+            "Bachaav ki line nahi boli",
+            "Zaroori baatein likhi",
+            "Samasya dohraayi",
+            "\"Kya maine sahi samjha?\" poochha",
+            "Awaaz shaant rakhi"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Pehle suniye, phir boliye.",
+          "hl": "Pehle suniye,",
+          "sub": "Bachaav nahi · Samajh · Dohraaiye"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Listen to Complaints, Don't Get Defensive"
+}

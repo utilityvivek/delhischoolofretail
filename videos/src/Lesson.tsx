@@ -59,6 +59,7 @@ import { Swipe } from './scenes/Swipe';
 import { Loop } from './scenes/Loop';
 import { Tower } from './scenes/Tower';
 import { NoteCard } from './scenes/NoteCard';
+import { Chapter, DocCard, DocChrome, DocShell, DocShot, DocSubtitles } from './scenes/Doc';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -118,6 +119,9 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'loop': return <Loop scene={scene} />;
     case 'tower': return <Tower scene={scene} />;
     case 'notecard': return <NoteCard scene={scene} />;
+    case 'docshot': return <DocShot scene={scene} />;
+    case 'chapter': return <Chapter scene={scene} />;
+    case 'doccard': return <DocCard scene={scene} />;
   }
 };
 
@@ -136,6 +140,7 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
   const wins = sceneWindows(lesson, fps);
   const cues = sfxCues(lesson, fps, durationInFrames);
   const music = musicVolume(lesson, fps, durationInFrames);
+  const doc = lesson.mode === 'doc';
 
   return (
     <AbsoluteFill style={{ background: C.paper }}>
@@ -148,18 +153,33 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
       {lesson.scenes.map((scene, i) => (
         <Sequence key={i} from={wins[i].startF} durationInFrames={wins[i].endF - wins[i].startF} name={`${i + 1}. ${scene.type}`}>
           <SceneProvider value={{ lesson, ...wins[i] }}>
-            <Shell>
-              <SceneBody scene={scene} />
-            </Shell>
+            {doc ? (
+              <DocShell>
+                <SceneBody scene={scene} />
+              </DocShell>
+            ) : (
+              <Shell>
+                <SceneBody scene={scene} />
+              </Shell>
+            )}
           </SceneProvider>
         </Sequence>
       ))}
 
-      {(header ?? data.header ?? 'brand') !== 'none' ? (
-        <BrandHeader variant={(header ?? data.header ?? 'brand') as HeaderVariant} category={lesson.course} label={lesson.lessonLabel} />
-      ) : null}
-      {(header ?? data.header ?? 'brand') !== 'rail' ? <ProgressBar /> : null}
-      <Captions lines={lesson.lines} />
+      {doc ? (
+        <>
+          <DocChrome category={lesson.course} />
+          <DocSubtitles lines={lesson.lines} />
+        </>
+      ) : (
+        <>
+          {(header ?? data.header ?? 'brand') !== 'none' ? (
+            <BrandHeader variant={(header ?? data.header ?? 'brand') as HeaderVariant} category={lesson.course} label={lesson.lessonLabel} />
+          ) : null}
+          {(header ?? data.header ?? 'brand') !== 'rail' ? <ProgressBar /> : null}
+          <Captions lines={lesson.lines} />
+        </>
+      )}
 
       <Sequence from={durationInFrames - outroF} name="Outro">
         {style === 'reveal' ? <OutroReveal /> : style === 'minimal' ? <OutroMinimal /> : <Outro />}

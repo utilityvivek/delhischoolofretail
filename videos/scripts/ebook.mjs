@@ -370,6 +370,8 @@ const BLOCK = {
   bricks: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="brk"><div class="brk-w">${[...b.items].reverse().map((it, i) => `<div class="bk ${i % 2 ? 'alt' : ''}"><b>${esc(it.t)}</b><span>${esc(it.d)}</span></div>`).join('')}<div class="brk-g"></div></div><div class="brk-x"><b>${icon('bolt', '#B4492F', 16)} ${esc(b.breakTitle ?? 'Kya girata hai')}</b>${b.breaks.map((x) => `<span>${esc(x)}</span>`).join('')}</div></div>`,
   // a printable customer card with blank lines to fill
   custcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cc2"><div class="cc2-h"><i></i><b>${esc(b.head ?? 'Customer card')}</b><em>${esc(b.badge ?? 'Sirf kaam ki baatein')}</em></div><div class="cc2-g">${b.fields.map((f) => `<div class="${f.wide ? 'w' : ''}"><span>${esc(f.k)}</span><i></i></div>`).join('')}</div>${b.consent ? `<div class="cc2-c">${b.consent.map((c) => `<span><u></u>${esc(c)}</span>`).join('')}</div>` : ''}</div>`,
+  // a case-file dossier: stamped header, fact rows, and the incident in brief
+  casefile: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cf"><div class="cf-h"><b>${esc(b.head ?? 'Case file')}</b><span>${esc(b.ref ?? '')}</span><i>${esc(b.stamp ?? 'Udaaharan')}</i></div><div class="cf-g">${b.facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div><p>${esc(b.text)}</p></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -732,6 +734,16 @@ const BLOCKS_CSS = `
 .cc2-c { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #D6D6CF; font-size: 12px; font-weight: 650; }
 .cc2-c span { display: flex; align-items: center; gap: 6px; }
 .cc2-c u { width: 14px; height: 14px; border: 1.5px solid #15171C; border-radius: 4px; display: inline-block; }
+.cf { position: relative; background: #FFFDF6; border: 1.5px solid #D6D6CF; border-radius: 6px 16px 16px 16px; padding: 14px 16px 12px; box-shadow: 0 14px 30px -22px rgba(21,23,28,.5); }
+.cf::before { content: ''; position: absolute; left: -1.5px; top: -14px; width: 120px; height: 14px; background: #FFFDF6; border: 1.5px solid #D6D6CF; border-bottom: none; border-radius: 8px 8px 0 0; }
+.cf-h { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #15171C; padding-bottom: 8px; }
+.cf-h b { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.cf-h span { font-size: 11.5px; color: #6A6C75; font-weight: 650; flex: 1; }
+.cf-h i { font-style: normal; border: 2px solid #B4492F; color: #B4492F; border-radius: 6px; padding: 1px 8px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-4deg); }
+.cf-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+.cf-g span { display: block; font-size: 10px; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; color: #6A6C75; }
+.cf-g b { font-size: 13px; }
+.cf p { font-size: 13.5px; line-height: 1.55; color: #33353D; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }
