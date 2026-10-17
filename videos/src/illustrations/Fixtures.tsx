@@ -1,4 +1,5 @@
 import React from 'react';
+import { staticFile } from 'remotion';
 import { P } from './palette';
 import { AirFryerShape } from '../components/AirFryer';
 
@@ -859,5 +860,51 @@ export const Sofa: React.FC<{ x: number; width?: number }> = ({ x, width = 340 }
       <rect x={14} y={FLOOR - 230} width={20} height={60} rx={6} fill="#CFE3EC" stroke={P.borderStrong} strokeWidth={2} />
       <path d={`M60 ${FLOOR - 170} q -6 -60 18 -90 M60 ${FLOOR - 170} q 10 -50 -8 -84`} stroke="#6E8B7A" strokeWidth={8} fill="none" strokeLinecap="round" />
     </g>
+  </g>
+);
+
+// ---------- in-set branding props
+
+const LOGO = staticFile('brand/logo.png');
+
+// Framed wall poster: logo, name and the tagline strip.
+export const BrandPoster: React.FC<{ x: number; y?: number; w?: number }> = ({ x, y = FLOOR - 600, w = 180 }) => {
+  const h = w * 1.38;
+  return (
+    <g>
+      <rect x={x - 7} y={y - 7} width={w + 14} height={h + 14} rx={10} fill="#BDB5A6" />
+      <rect x={x} y={y} width={w} height={h} rx={6} fill={P.ink} />
+      <image href={LOGO} x={x + w * 0.2} y={y + w * 0.12} width={w * 0.6} height={w * 0.6} />
+      <text x={x + w / 2} y={y + w * 0.9} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={780} fontSize={w * 0.115} fill={P.surface}>Delhi School</text>
+      <text x={x + w / 2} y={y + w * 1.03} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={780} fontSize={w * 0.115} fill={P.surface}>of Retail</text>
+      <rect x={x + w * 0.1} y={y + h - w * 0.2} width={w * 0.8} height={w * 0.1} rx={w * 0.05} fill={P.lime} />
+      <text x={x + w / 2} y={y + h - w * 0.13} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={w * 0.045} fill={P.ink}>Building India's retail professionals</text>
+    </g>
+  );
+};
+
+// Hanging fabric banner on a rod, lime with the logo and the name.
+export const BrandBanner: React.FC<{ x: number; y?: number; w?: number }> = ({ x, y = FLOOR - 700, w = 130 }) => {
+  const h = w * 2.5;
+  return (
+    <g>
+      <line x1={x + w * 0.2} y1={-200} x2={x + w * 0.2} y2={y} stroke={P.steel} strokeWidth={3} />
+      <line x1={x + w * 0.8} y1={-200} x2={x + w * 0.8} y2={y} stroke={P.steel} strokeWidth={3} />
+      <rect x={x - 10} y={y - 6} width={w + 20} height={12} rx={6} fill={P.inkSoft} />
+      <path d={`M${x} ${y} L${x + w} ${y} L${x + w} ${y + h} L${x + w / 2} ${y + h - w * 0.22} L${x} ${y + h} Z`} fill={P.lime} />
+      <rect x={x + w * 0.14} y={y + w * 0.16} width={w * 0.72} height={w * 0.72} rx={w * 0.16} fill={P.ink} />
+      <image href={LOGO} x={x + w * 0.14} y={y + w * 0.16} width={w * 0.72} height={w * 0.72} />
+      {['DELHI', 'SCHOOL', 'OF RETAIL'].map((t, i) => (
+        <text key={t} x={x + w / 2} y={y + w * 1.12 + i * w * 0.2} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={w * 0.15} letterSpacing={1} fill={P.ink}>{t}</text>
+      ))}
+    </g>
+  );
+};
+
+// Logo decal on the front of a counter.
+export const CounterDecal: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 64 }) => (
+  <g>
+    <image href={LOGO} x={x - s / 2} y={y - s / 2} width={s} height={s} />
+    <text x={x + s / 2 + 12} y={y + s * 0.14} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={s * 0.36} fill={P.ink}>Delhi School of Retail</text>
   </g>
 );

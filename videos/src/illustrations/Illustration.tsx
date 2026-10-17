@@ -1,11 +1,12 @@
 import React from 'react';
-import { Easing, interpolate, spring } from 'remotion';
+import { Easing, Img, interpolate, spring, staticFile } from 'remotion';
 import { C, FONT, SPRING } from '../brand';
 import { useScene } from '../context';
 import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST, PERSON_VARIANT } from './cast';
-import { AisleShelf, AlterationCounter, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { STORE_BRANDING } from './branding';
+import { AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -34,6 +35,9 @@ export type Visual = {
   focusY?: number; // world y to centre vertically (default frames the whole set)
   price?: string; // grocery set: the readable shelf-edge price
 };
+
+// Free wall spots (left x) for the brand poster or banner in each set.
+const BRAND_SLOTS: Partial<Record<SetName, number[]>> = { ethnic: [455, 1570] };
 
 const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300 };
 // each set has its own wall/floor tint so lessons don't all look alike
@@ -170,8 +174,11 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
         }),
       }}
     >
+      {STORE_BRANDING !== 'none' ? <Img src={staticFile('brand/logo.png')} style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} /> : null}
       <svg width={width} height={height} viewBox={`${cx - vw / 2} ${vy} ${vw} ${vh}`} style={{ display: 'block' }}>
         <Room width={worldW} wall={visual.wall ?? theme.wall} floor={theme.floor} />
+        {STORE_BRANDING === 'poster' ? (BRAND_SLOTS[visual.set] ?? []).map((bx, i) => <BrandPoster key={i} x={bx} />) : null}
+        {STORE_BRANDING === 'banner' ? (BRAND_SLOTS[visual.set] ?? []).map((bx, i) => <BrandBanner key={i} x={bx + 20} />) : null}
         {visual.set === 'store' ? (
           <>
             <Entrance x={60} />
@@ -213,6 +220,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <HangSign x={1040} width={340} y={FLOOR - 660} text="ALTERATION" />
             {assocEl}
             <AlterationCounter x={1000} width={420} />
+            {STORE_BRANDING === 'uniform' ? <CounterDecal x={1060} y={FLOOR - 120} s={54} /> : null}
             <HangSign x={1820} width={300} y={FLOOR - 660} text="SEATING" />
             <Sofa x={1840} width={300} />
             {custEl}

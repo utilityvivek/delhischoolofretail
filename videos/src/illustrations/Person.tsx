@@ -1,5 +1,7 @@
 import React from 'react';
+import { staticFile } from 'remotion';
 import { P } from './palette';
+import { STORE_BRANDING } from './branding';
 
 // A person drawn around their feet at (0, 0), facing the viewer, about 450
 // units tall. Poses are plain data so scenes can blend them. Two drawing
@@ -81,7 +83,10 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
   style, pose, x, y, scale = 1, flip = false, variant = 'soft',
 }) => {
   const ink = variant === 'ink';
-  const { look = 'forward', mouth = 'neutral', arms = 'down', walk, talkPhase = 0 } = pose;
+  const { look = 'forward', mouth = 'neutral', walk, talkPhase = 0 } = pose;
+  // owner's pick: while talking, relaxed or open arms become the calm clasp
+  // gesture (hands together at the waist, lifting a little on the beat)
+  const arms: Arms = mouth === 'talk' && walk === undefined && (!pose.arms || pose.arms === 'down' || pose.arms === 'open') ? 'clasp' : pose.arms ?? 'down';
   const f = !!style.female;
   const outfit: Outfit = style.outfit ?? (style.kurta ? 'kurta' : style.collar ? 'shirt' : style.role === 'associate' ? 'polo' : 'tee');
   const hc = style.hairColor ?? (style.hair === 'grey' ? '#B9BBC2' : P.hair);
@@ -264,9 +269,20 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       <path d={`M-24 ${topY + 6} L-6 ${shY + 80} M24 ${topY + 6} L6 ${shY + 80}`} stroke={P.lime} strokeWidth={ink ? 5 : 6} strokeLinecap="round" />
       <rect x={-6} y={shY + 74} width={12} height={10} rx={2} fill={P.steel} />
       <rect x={-25} y={shY + 82} width={50} height={62} rx={8} fill={P.surface} {...ol} />
-      <rect x={-25} y={shY + 82} width={50} height={15} rx={6} fill={P.lime} />
-      <rect x={-15} y={shY + 106} width={30} height={5} rx={2} fill={P.inkSoft} />
-      <rect x={-15} y={shY + 118} width={22} height={5} rx={2} fill={P.mutedSoft} />
+      {STORE_BRANDING === 'uniform' ? (
+        // store ID card: the school's logo printed on the badge
+        <g>
+          <rect x={-25} y={shY + 82} width={50} height={6} rx={3} fill={P.lime} />
+          <image href={staticFile('brand/logo.png')} x={-17} y={shY + 90} width={34} height={34} />
+          <rect x={-14} y={shY + 129} width={28} height={5} rx={2} fill={P.inkSoft} />
+        </g>
+      ) : (
+        <>
+          <rect x={-25} y={shY + 82} width={50} height={15} rx={6} fill={P.lime} />
+          <rect x={-15} y={shY + 106} width={30} height={5} rx={2} fill={P.inkSoft} />
+          <rect x={-15} y={shY + 118} width={22} height={5} rx={2} fill={P.mutedSoft} />
+        </>
+      )}
     </g>
   ) : null;
 

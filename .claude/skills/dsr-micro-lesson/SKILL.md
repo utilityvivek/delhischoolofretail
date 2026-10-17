@@ -115,7 +115,8 @@ Every scene should carry a visual. Use the illustration engine
 `points` scenes. Sets: `store` (glass entrance, folding table, garment rack
 with price tag) and `mall` (storefronts, `measure` marker). Actors:
 `associate` (ink uniform, lime lanyard, name badge) and `customer`, with `x`,
-`look`, `mouth`, `arms` (down, fold, wave, open, bag, bill), plus `folding`, `bubble` and `camera` beats keyed to
+`look`, `mouth`, `arms` (down, fold, wave, open, bag, bill, explain, emphasis, clasp; **owner rule: talking
+characters use the calm clasp gesture**, applied automatically when `mouth: talk` with open/down arms), plus `folding`, `bubble` and `camera` beats keyed to
 script line ids. **Vary people and places (owner rule): never reuse the same characters or the
 same setting in consecutive lessons.** **Non-Muslim characters only (owner rule).** Castable: associates Ritu,
 Neha, Priya, Rohit, Vikram, Harpreet; customers Meera, Anjali, Sneha, Kavita, Nikhil, Arjun,
