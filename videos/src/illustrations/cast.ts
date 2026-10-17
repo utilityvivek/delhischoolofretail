@@ -17,6 +17,7 @@ export const CAST: Record<string, PersonStyle> = {
   sara: { role: 'customer', skin: P.skin[1], top: '#D9A441', bottom: P.ink, hair: 'curly' },
   rahul: { role: 'customer', skin: P.skin[2], top: '#9DB4CF', bottom: '#4A4D57', hair: 'side', glasses: true, collar: true },
   kavita: { role: 'customer', skin: P.skin[1], top: '#B4677A', bottom: '#E6DCCB', hair: 'bun', hairColor: '#2E2622', kurta: true },
+  arjun: { role: 'customer', skin: P.skin[0], top: '#6E8B7A', bottom: P.denim[2], hair: 'short', hairColor: '#241B17' },
   sharmaji: { role: 'customer', skin: P.skin[0], top: '#E2D6C3', bottom: '#EDE7DB', hair: 'short', hairColor: '#B9BBC2', beard: true, kurta: true },
 };
 

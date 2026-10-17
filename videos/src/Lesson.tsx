@@ -50,6 +50,9 @@ import { Narrow } from './scenes/Narrow';
 import { Rank } from './scenes/Rank';
 import { Versus } from './scenes/Versus';
 import { Phone } from './scenes/Phone';
+import { Gauge } from './scenes/Gauge';
+import { Spectrum } from './scenes/Spectrum';
+import { FlipCards } from './scenes/FlipCards';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -100,6 +103,9 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'rank': return <Rank scene={scene} />;
     case 'versus': return <Versus scene={scene} />;
     case 'phone': return <Phone scene={scene} />;
+    case 'gauge': return <Gauge scene={scene} />;
+    case 'spectrum': return <Spectrum scene={scene} />;
+    case 'flipcards': return <FlipCards scene={scene} />;
   }
 };
 

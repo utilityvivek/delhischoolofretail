@@ -343,6 +343,17 @@ const BLOCK = {
   // two products head to head: shared features band, difference rows, verdict side
   versus: (b) => { const col = (s) => `<div class="vs-h ${b.verdict?.side === s ? 'pick' : ''}">${b.verdict?.side === s ? `<i>${esc(b.verdict.text)}</i>` : ''}<b>${esc(b[s].name)}</b><span>${esc(b[s].sub ?? '')}</span></div>`;
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="vsg"><div class="vs-top">${col('left')}<div class="vs-x">VS</div>${col('right')}</div><div class="vs-same"><span>${esc(b.sameLabel ?? 'Dono mein')}</span>${b.same.map((x) => `<em>✓ ${esc(x)}</em>`).join('')}</div>${b.diffs.map((d) => `<div class="vs-r"><div class="${d.pick === 'left' ? 'on' : ''}">${esc(d.left)}</div><span>${esc(d.label)}</span><div class="${d.pick === 'right' ? 'on' : ''}">${esc(d.right)}</div></div>`).join('')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`; },
+  // readiness meter: a half-dial with three zones and the needle, signal groups beside it
+  gauge: (b) => { const r = 70, cx = 90, cy = 86; const pt = (t, rr) => [cx + rr * Math.cos(Math.PI * (1 - t)), cy - rr * Math.sin(Math.PI * (1 - t))];
+    const arc = (a, z) => { const [x1, y1] = pt(a, r), [x2, y2] = pt(z, r); return `M${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+    const B = [0, 0.4, 0.72, 1], Z = ['#E4E4DE', '#DDE9B4', '#C5F82A']; const [tx, ty] = pt(b.value ?? 0.86, r - 22);
+    const svg = `<svg viewBox="0 0 180 130" width="180" height="130">${[0, 1, 2].map((z) => `<path d="${arc(B[z] + 0.006, B[z + 1] - 0.006)}" stroke="${Z[z]}" stroke-width="22" fill="none"/>`).join('')}<line x1="${cx}" y1="${cy}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#15171C" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="#15171C"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="#C5F82A"/><rect x="${cx - 40}" y="${cy + 14}" width="80" height="22" rx="11" fill="#C5F82A" stroke="#15171C" stroke-width="1.5"/><text x="${cx}" y="${cy + 29}" text-anchor="middle" font-size="11" font-weight="760" font-family="Bricolage Grotesque">${esc(b.zones[2])}</text></svg>`;
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="gg">${svg}<div class="gg-g">${b.groups.map((g) => `<div><b>${esc(g.title)}</b>${g.items.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div></div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`; },
+  // a pressure-to-help scale with lines placed along it
+  spectrum: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="spx"><div class="spx-bar"></div><span class="spx-l">${esc(b.ends[0])}</span><span class="spx-r">${esc(b.ends[1])}</span>${b.items.map((it, i) => { const left = Math.max(0, Math.min(62, it.pos * 100 - 19)); const bad = it.pos < 0.5;
+    return `<i class="spx-pin" style="left:${it.pos * 100}%"></i><div class="spx-c ${i % 2 ? 'dn' : 'up'} ${bad ? 'bad' : 'ok'}" style="left:${left}%"><p>"${esc(it.quote)}"</p><em>${bad ? '✕' : '✓'} ${esc(it.tag)}</em></div>`; }).join('')}</div>`,
+  // three numbered techniques, each with a dark example box
+  trio: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="trio">${b.items.map((it, i) => `<div class="tr"><span class="tr-n">${i + 1}</span><b>${esc(it.t)}</b><p>${esc(it.d)}</p><q>${esc(it.ex)}</q></div>`).join('')}</div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -621,6 +632,31 @@ const BLOCKS_CSS = `
 .vs-r div { text-align: center; border: 1.5px solid #E4E4DE; border-radius: 9px; padding: 5px; font-size: 13.5px; font-weight: 700; }
 .vs-r div.on { background: #C5F82A; border-color: #15171C; }
 .vs-r span { text-align: center; font-size: 11.5px; color: #464852; font-weight: 650; }
+.gg { display: flex; gap: 16px; align-items: center; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 16px; padding: 10px 16px; }
+.gg svg { flex: none; }
+.gg-g { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gg-g b { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #6A6C75; margin-bottom: 4px; }
+.gg-g span { display: block; font-size: 12.5px; line-height: 1.35; padding: 3px 0 3px 12px; position: relative; font-weight: 600; }
+.gg-g span::before { content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #C5F82A; border: 1px solid #15171C; }
+.spx { position: relative; height: 196px; margin: 6px 0 4px; }
+.spx-bar { position: absolute; left: 0; right: 0; top: 92px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #B4492F, #E6B422 50%, #C5F82A); }
+.spx-l, .spx-r { position: absolute; top: 108px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 1px 8px; }
+.spx-l { left: 0; background: #B4492F; color: #fff; }
+.spx-r { right: 0; background: #C5F82A; border: 1px solid #15171C; top: 72px; }
+.spx-pin { position: absolute; top: 89px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fff; border: 3px solid #15171C; box-sizing: border-box; }
+.spx-c { position: absolute; width: 38%; background: #fff; border-radius: 10px; padding: 6px 9px; border: 1.5px solid #15171C; }
+.spx-c.up { bottom: 116px; }
+.spx-c.dn { top: 128px; }
+.spx-c.bad { border-color: #B4492F; }
+.spx-c p { font-size: 12px; font-weight: 700; line-height: 1.3; }
+.spx-c em { display: inline-block; margin-top: 3px; font-size: 10.5px; font-weight: 760; border-radius: 999px; padding: 0 7px; background: #C5F82A; }
+.spx-c.bad em { background: #fff; color: #B4492F; border: 1px solid #B4492F; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tr { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; }
+.tr-n { width: 24px; height: 24px; border-radius: 7px; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.tr b { font-size: 15px; margin-top: 7px; }
+.tr p { font-size: 12px; line-height: 1.4; color: #464852; margin: 3px 0 8px; }
+.tr q { margin-top: auto; display: block; background: #15171C; color: #fff; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 650; line-height: 1.35; quotes: '"' '"'; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

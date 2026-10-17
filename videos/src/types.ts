@@ -213,6 +213,25 @@ export type Scene = SceneBase &
         note?: { text: string; at?: string; delay?: number };
       }
     | {
+        type: 'gauge';
+        title?: string;
+        zones: [string, string, string];
+        start?: number; // needle position 0..1 before any signal
+        signals: { text: string; icon?: IconName; value: number; at?: string; delay?: number }[];
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'spectrum';
+        title?: string;
+        ends: [string, string]; // pressure end, help end
+        items: { quote: string; tag: string; pos: number; at?: string; delay?: number }[];
+      }
+    | {
+        type: 'flipcards';
+        title?: string;
+        cards: { front: string; sub?: string; icon?: IconName; back: string; at?: string; delay?: number }[];
+      }
+    | {
         type: 'tabs';
         title?: string;
         tabs: { label: string; icon?: IconName; title: string; text: string; say?: string; at?: string; delay?: number }[];

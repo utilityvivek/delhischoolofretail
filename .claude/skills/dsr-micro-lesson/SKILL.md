@@ -81,7 +81,10 @@ card, highlighter on the row being spoken), `tabs` (one tab per case, the panel
 swaps to that case's answer), `narrow` (a wall of options fades to the kept two
 with a VS badge), `rank` (criteria chips fly into numbered priority slots),
 `versus` (two models: shared-features band, difference rows, verdict ring) and
-`phone` (online listing on a phone, checks highlight its rows, store perks)
+`phone` (online listing on a phone, checks highlight its rows, store perks),
+`gauge` (readiness dial: each signal moves the needle into the ready zone),
+`spectrum` (lines placed on a pressure-to-help scale) and `flipcards` (technique
+cards that flip over to an example line)
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -96,7 +99,7 @@ script line ids. **Vary people and places (owner rule): never reuse the same cha
 same setting in consecutive lessons.** Pick a cast per visual
 (`"cast": {"associate": "aman", "customer": "rahul"}`, names in
 `videos/src/illustrations/cast.ts`), a set (`store` fashion, `footwear`,
-`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `mall`), and optionally `wall` for a tint. Use the
+`supermarket`, `electronics`, `trialroom` (with `trialOpen`), `luggage`, `appliances`, `optical`, `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
 not stock clip-art. Use `"snap": true` on an actor's first beat to place them
@@ -165,7 +168,8 @@ three for a new course and let the owner pick:
    `scenario`, `fab`, `chips`, `worksheet`, `pairs`, `journey`, `tree`, `receipt`,
    `side`, `bars`, `planner`, `ladder` (`fit`, `fitLabel`), `signals` (with `say`) and
    `script` (printable index card: `head`, rows of `tag`/`cue`/`reply`, `foot`),
-   `stats` (big numbers, `vs`, `caption`) and `versus` (two products, `same`, `diffs`, `verdict`).
+   `stats` (big numbers, `vs`, `caption`), `versus` (two products, `same`, `diffs`, `verdict`),
+   `gauge` (dial + signal `groups`), `spectrum` (`ends`, items with `pos`) and `trio` (three techniques with examples).
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
    (about DSR, clickable delhischoolofretail.com, QR code; no next-lesson teaser) is

@@ -1,0 +1,416 @@
+{
+  "title": "Helping Customers Decide: Soft Closing",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "titleHi": "Decision mein madad: soft closing",
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Arjun pandrah minute se frames try kar rahe hain, aur baar-baar ek hi frame par laut aate hain.",
+      "say": "अर्जुन पंद्रह मिनट से फ़्रेम्स ट्राई कर रहे हैं, और बार-बार एक ही फ़्रेम पर लौट आते हैं।",
+      "tag": "calm",
+      "start": 0,
+      "end": 4.97
+    },
+    {
+      "id": "l2",
+      "text": "Phir woh poochhte hain: lens kitne din mein ban jaayenge?",
+      "say": "फिर वह पूछते हैं: लेंस कितने दिन में बन जाएँगे?",
+      "start": 5.707,
+      "end": 8.493
+    },
+    {
+      "id": "l3",
+      "text": "Yeh sawaal ek signal hai. Arjun faisle ke kareeb hain.",
+      "say": "यह सवाल एक सिग्नल है। अर्जुन फ़ैसले के क़रीब हैं।",
+      "tag": "confident",
+      "start": 9.138,
+      "end": 12.392
+    },
+    {
+      "id": "l4",
+      "text": "Inhe buying signals kehte hain. Inhe pehchaanna seekhiye.",
+      "say": "इन्हें बाइंग सिग्नल्स कहते हैं। इन्हें पहचानना सीखिए।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 13.42,
+      "end": 16.423
+    },
+    {
+      "id": "l5",
+      "text": "Ek hi product par baar-baar laut aana, ya use haath mein hi pakde rehna.",
+      "say": "एक ही प्रोडक्ट पर बार-बार लौट आना, या उसे हाथ में ही पकड़े रहना।",
+      "start": 17.15,
+      "end": 20.77
+    },
+    {
+      "id": "l6",
+      "text": "Delivery, warranty ya payment ke baare mein sawaal.",
+      "say": "डिलीवरी, वारंटी या पेमेंट के बारे में सवाल।",
+      "start": 21.287,
+      "end": 24.012
+    },
+    {
+      "id": "l7",
+      "text": "Saath aaye vyakti se raay lena, ya kehna: office mein yeh achha lagega.",
+      "say": "साथ आए व्यक्ति से राय लेना, या कहना: ऑफ़िस में यह अच्छा लगेगा।",
+      "start": 24.535,
+      "end": 28.527
+    },
+    {
+      "id": "l8",
+      "text": "Aise signal dikhen, toh customer ko faisle tak pahunchne mein madad kijiye. Isi ko soft closing kehte hain.",
+      "say": "ऐसे सिग्नल दिखें, तो कस्टमर को फ़ैसले तक पहुँचने में मदद कीजिए। इसी को सॉफ़्ट क्लोज़िंग कहते हैं।",
+      "start": 29.067,
+      "end": 34.896
+    },
+    {
+      "id": "l9",
+      "text": "Par soft closing ka matlab dabaav nahi hai.",
+      "say": "पर सॉफ़्ट क्लोज़िंग का मतलब दबाव नहीं है।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 35.81,
+      "end": 38.17
+    },
+    {
+      "id": "l10",
+      "text": "“Sochne ki kya baat hai?” “Aaj hi le lijiye, kal nahi milega.” Jab yeh sach na ho, toh yeh dabaav hai, aur isse bharosa tootta hai.",
+      "say": "सोचने की क्या बात है? आज ही ले लीजिए, कल नहीं मिलेगा। जब यह सच न हो, तो यह दबाव है, और इससे भरोसा टूटता है।",
+      "start": 38.792,
+      "end": 46.227
+    },
+    {
+      "id": "l11",
+      "text": "Soft closing hai agla kadam aasaan banana. Jaise: aapko kaun sa zyada pasand aaya? Ya: kya main ise aapke liye billing par rakh doon?",
+      "say": "सॉफ़्ट क्लोज़िंग है अगला कदम आसान बनाना। जैसे: आपको कौन सा ज़्यादा पसंद आया? या: क्या मैं इसे आपके लिए बिलिंग पर रख दूँ?",
+      "tag": "calm",
+      "start": 46.94,
+      "end": 55.132
+    },
+    {
+      "id": "l12",
+      "text": "Teen aasaan tareeke yaad rakhiye.",
+      "say": "तीन आसान तरीके याद रखिए।",
+      "tag": "confident",
+      "pauseBefore": "long",
+      "start": 55.968,
+      "end": 57.772
+    },
+    {
+      "id": "l13",
+      "text": "Ek: summary. Customer ki zaroorat aur product ka fayda, ek line mein jodiye.",
+      "say": "एक: समरी। कस्टमर की ज़रूरत और प्रोडक्ट का फ़ायदा, एक लाइन में जोड़िए।",
+      "start": 58.329,
+      "end": 63.205
+    },
+    {
+      "id": "l14",
+      "text": "Do: choice. Haan ya na ki jagah, do achhe vikalp dijiye.",
+      "say": "दो: चॉइस। हाँ या ना की जगह, दो अच्छे विकल्प दीजिए।",
+      "start": 63.74,
+      "end": 68.01
+    },
+    {
+      "id": "l15",
+      "text": "Teen: agla kadam. Poore faisle ki jagah, agle chhote kadam ki baat kijiye.",
+      "say": "तीन: अगला कदम। पूरे फ़ैसले की जगह, अगले छोटे कदम की बात कीजिए।",
+      "start": 68.535,
+      "end": 73.24
+    },
+    {
+      "id": "l16",
+      "text": "Ritu ne yahi kiya. Pehle summary, phir ek aasaan choice.",
+      "say": "रितु ने यही किया। पहले समरी, फिर एक आसान चॉइस।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 74.053,
+      "end": 77.551
+    },
+    {
+      "id": "l17",
+      "text": "Aur Arjun ne khud faisla kiya, bina kisi dabaav ke.",
+      "say": "और अर्जुन ने ख़ुद फ़ैसला किया, बिना किसी दबाव के।",
+      "start": 77.979,
+      "end": 81.002
+    },
+    {
+      "id": "l18",
+      "text": "Agar customer kahe, “soch kar bataata hoon”, toh shukriya kahiye, zaroori jaankari dijiye, aur darwaza khula rakhiye.",
+      "say": "अगर कस्टमर कहे, सोच कर बताता हूँ, तो शुक्रिया कहिए, ज़रूरी जानकारी दीजिए, और दरवाज़ा खुला रखिए।",
+      "tag": "warmly",
+      "start": 81.78,
+      "end": 88.432
+    },
+    {
+      "id": "l19",
+      "text": "Yaad rakhiye: signal pehchaaniye, agla kadam aasaan banaaiye. Faisla hamesha customer ka.",
+      "say": "याद रखिए: सिग्नल पहचानिए, अगला कदम आसान बनाइए। फ़ैसला हमेशा कस्टमर का।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 89.257,
+      "end": 95.607
+    }
+  ],
+  "scenes": [
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "optical",
+        "zoom": 1,
+        "label": "Buying signal",
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 840,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 0.8,
+            "bubble": {
+              "who": "customer",
+              "text": "Lens kitne din mein ban jaayenge?"
+            },
+            "customer": {
+              "look": "right",
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l3",
+            "delay": 0.4,
+            "associate": {
+              "arms": "open",
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "neutral"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "gauge",
+      "from": "l4",
+      "title": "Buying signals",
+      "zones": [
+        "Dekh rahe",
+        "Soch rahe",
+        "Taiyaar"
+      ],
+      "start": 0.12,
+      "signals": [
+        {
+          "text": "Ek hi product par baar-baar laut aana",
+          "icon": "eye",
+          "value": 0.42,
+          "at": "l5",
+          "delay": 0.2
+        },
+        {
+          "text": "Delivery, warranty ya payment ke sawaal",
+          "icon": "chat",
+          "value": 0.62,
+          "at": "l6",
+          "delay": 0.2
+        },
+        {
+          "text": "Saathi se raay, ya “office mein achha lagega”",
+          "icon": "user",
+          "value": 0.86,
+          "at": "l7",
+          "delay": 0.2
+        }
+      ],
+      "note": {
+        "text": "Ab: soft closing",
+        "at": "l8",
+        "delay": 4.2
+      }
+    },
+    {
+      "type": "spectrum",
+      "from": "l9",
+      "title": "Soft closing: dabaav nahi",
+      "ends": [
+        "Dabaav",
+        "Madad"
+      ],
+      "items": [
+        {
+          "quote": "Sochne ki kya baat hai?",
+          "tag": "Dabaav",
+          "pos": 0.08,
+          "at": "l10",
+          "delay": 0.1
+        },
+        {
+          "quote": "Aaj hi le lijiye, kal nahi milega.",
+          "tag": "Jhoothi jaldi",
+          "pos": 0.27,
+          "at": "l10",
+          "delay": 1.3
+        },
+        {
+          "quote": "Aapko kaun sa zyada pasand aaya?",
+          "tag": "Sawaal",
+          "pos": 0.73,
+          "at": "l11",
+          "delay": 3.9
+        },
+        {
+          "quote": "Kya main ise billing par rakh doon?",
+          "tag": "Agla kadam",
+          "pos": 0.93,
+          "at": "l11",
+          "delay": 6.4
+        }
+      ]
+    },
+    {
+      "type": "flipcards",
+      "from": "l12",
+      "title": "Teen soft close",
+      "cards": [
+        {
+          "front": "Summary",
+          "sub": "Zaroorat + fayda, ek line mein",
+          "icon": "check",
+          "back": "Aapko roz ke liye halka frame chahiye tha. Yeh wahi hai.",
+          "at": "l13",
+          "delay": 2
+        },
+        {
+          "front": "Choice",
+          "sub": "Haan ya na nahi, do achhe vikalp",
+          "icon": "hands",
+          "back": "Black lenge, ya brown?",
+          "at": "l14",
+          "delay": 1.8
+        },
+        {
+          "front": "Agla kadam",
+          "sub": "Chhota, aasaan agla step",
+          "icon": "arrow",
+          "back": "Kya main lens ke options dikhaun?",
+          "at": "l15",
+          "delay": 2.4
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "from": "l16",
+      "visual": {
+        "set": "optical",
+        "zoom": 1,
+        "label": "Soft close",
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1020,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "arms": "down",
+              "mouth": "neutral"
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 0.4,
+            "bubble": {
+              "who": "associate",
+              "text": "Aapko roz ke liye halka frame chahiye tha. Yeh wahi hai."
+            },
+            "associate": {
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 3,
+            "bubble": {
+              "who": "associate",
+              "text": "Black lenge, ya brown?"
+            }
+          },
+          {
+            "at": "l17",
+            "delay": 0.6,
+            "bubble": {
+              "who": "customer",
+              "text": "Black. Lens ke options bhi dikhaiye."
+            },
+            "associate": {
+              "arms": "down",
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l18",
+            "delay": 0.2,
+            "bubble": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l19",
+      "variant": "ink",
+      "head": "Yaad rakhiye",
+      "text": "Signal pehchaaniye, agla kadam aasaan banaaiye.",
+      "highlight": "agla kadam aasaan banaaiye.",
+      "chips": [
+        "Summary",
+        "Choice",
+        "Agla kadam"
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

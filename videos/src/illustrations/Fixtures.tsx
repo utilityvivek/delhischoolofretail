@@ -505,3 +505,71 @@ export const CompareCounter: React.FC<{ x: number; width?: number }> = ({ x, wid
     </g>
   );
 };
+
+// ---------- optical store
+
+const FRAME_COLORS = [P.ink, '#8C6A4F', '#4B5D7C', '#B9BBC2', '#C9785B', '#5A5C66', '#8FA89A', '#D9A441'];
+
+// One pair of spectacle frames, centred on (x, y).
+const Specs: React.FC<{ x: number; y: number; c: string; s?: number; round?: boolean }> = ({ x, y, c, s = 1, round = false }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill="rgba(227,232,234,0.55)" stroke={c} strokeWidth={6}>
+    <rect x={-40} y={-14} width={34} height={28} rx={round ? 14 : 7} />
+    <rect x={6} y={-14} width={34} height={28} rx={round ? 14 : 7} />
+    <path d="M-6 -6 q 6 -6 12 0" fill="none" />
+    <path d="M-40 -8 L-48 -12 M40 -8 L48 -12" fill="none" />
+  </g>
+);
+
+// Wall panel of frames on slim acrylic rails, with a brand strip on top.
+export const FrameWall: React.FC<{ x: number; width?: number }> = ({ x, width = 640 }) => {
+  const top = FLOOR - 620;
+  const rows = 5, per = Math.floor((width - 40) / 112);
+  return (
+    <g>
+      <rect x={x - 20} y={top - 20} width={width + 40} height={560} rx={12} fill="#ECE8E1" />
+      <rect x={x - 20} y={top - 20} width={width + 40} height={30} rx={10} fill={P.ink} />
+      <rect x={x + 10} y={top - 10} width={22} height={11} rx={3} fill={P.lime} />
+      {Array.from({ length: rows }, (_, r) => {
+        const y = top + 70 + r * 98;
+        return (
+          <g key={r}>
+            <rect x={x + 6} y={y + 24} width={width - 12} height={6} rx={3} fill="rgba(255,255,255,0.9)" stroke={P.borderStrong} strokeWidth={1.5} />
+            {Array.from({ length: per }, (_, i) => (
+              <Specs key={i} x={x + 66 + i * 112} y={y} c={FRAME_COLORS[(r * 3 + i) % FRAME_COLORS.length]} round={(r + i) % 3 === 0} />
+            ))}
+          </g>
+        );
+      })}
+      <g transform={`translate(${x + width - 60} ${top + 520})`}>
+        <rect x={-40} y={0} width={80} height={52} rx={9} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+        <rect x={-40} y={0} width={80} height={15} rx={7} fill={P.lime} />
+        <rect x={-26} y={26} width={52} height={7} rx={3} fill={P.inkSoft} />
+      </g>
+    </g>
+  );
+};
+
+// Fitting counter: a tabletop mirror on a stand and a tray of frames.
+export const OpticalCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 400 }) => {
+  const top = FLOOR - 220;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={214} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x} y={top} width={width} height={18} rx={8} fill="#ECE8E1" />
+      <g transform={`translate(${x + 90} ${top})`}>
+        <rect x={-6} y={-60} width={12} height={60} fill={P.steel} />
+        <rect x={-40} y={-8} width={80} height={10} rx={4} fill={P.inkSoft} />
+        <ellipse cx={0} cy={-150} rx={62} ry={92} fill={P.glass} stroke={P.inkSoft} strokeWidth={7} />
+        <path d="M-30 -200 L-10 -230" stroke={P.glassLine} strokeWidth={9} strokeLinecap="round" />
+      </g>
+      <rect x={x + width - 200} y={top - 18} width={170} height={20} rx={6} fill="#2F3A4A" />
+      <Specs x={x + width - 160} y={top - 26} c={P.ink} s={0.7} />
+      <Specs x={x + width - 80} y={top - 26} c="#8C6A4F" s={0.7} round />
+      <g transform={`translate(${x + width - 70} ${top + 60})`}>
+        <rect x={-34} y={0} width={68} height={48} rx={8} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+        <rect x={-34} y={0} width={68} height={14} rx={6} fill={P.lime} />
+        <rect x={-22} y={24} width={44} height={6} rx={3} fill={P.inkSoft} />
+      </g>
+    </g>
+  );
+};

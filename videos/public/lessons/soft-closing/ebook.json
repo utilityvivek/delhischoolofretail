@@ -1,0 +1,230 @@
+{
+  "title": "Helping Customers Decide: Soft Closing",
+  "subtitle": "Buying signals pehchaaniye, aur bina dabaav ke customer ka agla kadam aasaan banaaiye. Faisla hamesha customer ka.",
+  "learn": [
+    "Buying signals: shabdon aur haav-bhaav mein",
+    "Dabaav aur soft closing ka fark",
+    "Teen soft close: summary, choice aur agla kadam"
+  ],
+  "readTime": "6 minute",
+  "cover": "paper",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Pehchaan",
+          "title": "Customer kab taiyaar hai?"
+        },
+        {
+          "t": "story",
+          "icon": "eye",
+          "text": "Arjun pandrah minute se frames try kar rahe the, aur baar-baar ek hi frame par laut aate the. Phir unhone poochha: \"Lens kitne din mein ban jaayenge?\" Ritu samajh gayi ki Arjun faisle ke kareeb hain. Unhone na jaldi machaai, na chup rahi. Ek line mein zaroorat aur fayda joda, aur ek aasaan choice di."
+        },
+        {
+          "t": "gauge",
+          "title": "Buying signals",
+          "zones": [
+            "Dekh rahe",
+            "Soch rahe",
+            "Taiyaar"
+          ],
+          "value": 0.86,
+          "groups": [
+            {
+              "title": "Shabdon mein",
+              "items": [
+                "Delivery, warranty ya payment ke sawaal",
+                "Size, rang ya stock ke sawaal",
+                "\"Office mein yeh achha lagega\" jaisi baatein"
+              ]
+            },
+            {
+              "title": "Haav-bhaav mein",
+              "items": [
+                "Ek hi product par baar-baar laut aana",
+                "Product haath mein pakde rehna",
+                "Saath aaye vyakti se raay lena"
+              ]
+            }
+          ],
+          "caption": "Yeh sanket hain, pakke saboot nahi. Ek signal par nahi, do-teen signals milkar dekhiye."
+        },
+        {
+          "t": "tip",
+          "icon": "clock",
+          "title": "Samay ka dhyaan",
+          "text": "Sales training ki kai sources kehti hain ki buying signals jaldi feeke pad jaate hain. Signal dikhe toh shaanti se, par usi samay agla kadam sujhaaiye."
+        },
+        {
+          "t": "quiz",
+          "title": "Abhyaas: signal hai ya nahi?",
+          "items": [
+            {
+              "q": "Customer bina ruke poore section mein ek chakkar laga raha hai."
+            },
+            {
+              "q": "Customer poochhta hai: \"Kya yeh kal tak deliver ho sakta hai?\""
+            },
+            {
+              "q": "Customer saheli ko photo bhej kar raay le rahi hai."
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "title": "Uttar:",
+          "items": [
+            [
+              "1. Abhi nahi:",
+              "sirf dekh rahe hain; madad ke liye paas rahiye."
+            ],
+            [
+              "2. Signal:",
+              "delivery ka sawaal."
+            ],
+            [
+              "3. Signal:",
+              "kisi aur se raay lena."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Soft closing",
+          "title": "Dabaav nahi, agla kadam"
+        },
+        {
+          "t": "p",
+          "text": "Soft closing ka matlab hai customer ko faisle tak pahunchne mein madad karna: baat ko saaf karna aur agla kadam aasaan banana. Dabaav ka matlab hai jaldi, darr ya jhooti kami dikhaakar faisla karwaana."
+        },
+        {
+          "t": "spectrum",
+          "ends": [
+            "Dabaav",
+            "Madad"
+          ],
+          "items": [
+            {
+              "quote": "Sochne ki kya baat hai?",
+              "tag": "Dabaav",
+              "pos": 0.06
+            },
+            {
+              "quote": "Aaj hi le lijiye, kal nahi milega.",
+              "tag": "Jhoothi jaldi",
+              "pos": 0.3
+            },
+            {
+              "quote": "Aapko kaun sa zyada pasand aaya?",
+              "tag": "Sawaal",
+              "pos": 0.7
+            },
+            {
+              "quote": "Kya main ise billing par rakh doon?",
+              "tag": "Agla kadam",
+              "pos": 0.94
+            }
+          ]
+        },
+        {
+          "t": "trio",
+          "title": "Teen soft close",
+          "items": [
+            {
+              "t": "Summary",
+              "d": "Customer ki zaroorat aur product ka fayda, ek line mein jodiye.",
+              "ex": "Aapko roz ke liye halka frame chahiye tha. Yeh wahi hai."
+            },
+            {
+              "t": "Choice",
+              "d": "Haan ya na ki jagah, do achhe vikalp dijiye. Dono aage badhne wale hon.",
+              "ex": "Black lenge, ya brown?"
+            },
+            {
+              "t": "Agla kadam",
+              "d": "Poore faisle ki jagah, agle chhote kadam ki baat kijiye.",
+              "ex": "Kya main lens ke options dikhaun?"
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Jaldi sirf tab, jab sach ho",
+          "text": "\"Stock khatam hone wala hai\" ya \"offer aaj tak hai\" tabhi kahiye jab yeh sach ho aur store se confirm ho. Jhoothi jaldi ek baar sale dila sakti hai, par bharosa kho deti hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Jab customer kahe, \"soch kar bataunga\""
+        },
+        {
+          "t": "dialog",
+          "lines": [
+            [
+              "Customer",
+              "Achha hai, par main soch kar bataata hoon."
+            ],
+            [
+              "Associate",
+              "Bilkul, aaram se sochiye. Yeh model aur keemat main likh kar de deti hoon.",
+              "r"
+            ],
+            [
+              "Customer",
+              "Thank you. Kal tak bataata hoon."
+            ],
+            [
+              "Associate",
+              "Zaroor. Koi sawaal ho toh store aa jaaiye ya call kar lijiye.",
+              "r"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Na naraazgi, na peeche padna. Shukriya kahiye, zaroori jaankari dijiye, aur darwaza khula rakhiye. Achha anubhav customer ko yaad rehta hai."
+        },
+        {
+          "t": "scenario",
+          "title": "Aap kya kahenge?",
+          "items": [
+            {
+              "who": "Customer 1",
+              "text": "Do kurte haath mein lekar aaine ke saamne khadi hain, aur saheli se poochh rahi hain kaun sa achha hai.",
+              "asks": [
+                "Signal aur aapki line:"
+              ]
+            },
+            {
+              "who": "Customer 2",
+              "text": "Ek mixer ke baare mein poochh rahe hain: \"Iski warranty kitni hai, aur EMI ho sakti hai?\"",
+              "asks": [
+                "Signal aur aapki line:"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Signal pehchaaniye, agla kadam aasaan banaaiye.",
+          "hl": "agla kadam aasaan banaaiye.",
+          "sub": "Summary · Choice · Agla kadam"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Helping Customers Decide: Soft Closing"
+}

@@ -219,10 +219,11 @@
           "n": 7,
           "title": "Helping Customers Decide: Soft Closing",
           "slug": "decision-mein-madad-soft-closing",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Decision mein madad: soft closing"
+          "status": "done",
+          "titleHi": "Decision mein madad: soft closing",
+          "lessonSlug": "soft-closing"
         },
         {
           "n": 8,

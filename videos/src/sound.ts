@@ -240,6 +240,18 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.note) add('pop-high', d(s.note, 220) + 3, 0.38);
         break;
       }
+      case 'gauge': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.signals.forEach((x, j) => { add('click', d(x, 30 + j * 40) + 2, 0.4); add('tick', d(x, 30 + j * 40) + 10, 0.26); });
+        if (s.note) add('chime', d(s.note, 200) + 3, 0.32);
+        break;
+      }
+      case 'spectrum':
+        s.items.forEach((x, j) => add(x.pos < 0.5 ? 'pop' : 'pop-high', at(x.at, startF, 30 + j * 40) + Math.round((x.delay ?? 0) * fps) + 2, 0.4));
+        break;
+      case 'flipcards':
+        s.cards.forEach((x, j) => add('whoosh-soft', at(x.at, startF, 40 + j * 50) + Math.round((x.delay ?? 0) * fps), 0.34));
+        break;
       case 'tabs':
         s.tabs.forEach((t, j) => add('click', at(t.at, startF, 30 + j * 60) + Math.round((t.delay ?? 0) * fps) + 1, 0.42));
         if (s.note) add('pop-high', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);
