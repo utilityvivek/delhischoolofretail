@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
 <link rel="stylesheet" href="assets/resume.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,13 +73,13 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { applyAuthToNav } from './js/util.js?v=20261017-a';
-  applyAuthToNav(null, { currentPage: 'verify' });
+  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  paintNavEarly({ currentPage: 'verify' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261017-a';
-  import { renderResume, qrSvg, loadQrLibrary, verifyUrl } from './js/resume.js?v=20261017-a';
+  import { setupNav, applyAuthToNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261017-b';
+  import { renderResume, qrSvg, loadQrLibrary, verifyUrl } from './js/resume.js?v=20261017-b';
 
   setupNav();
   const root = document.getElementById('rv-root');

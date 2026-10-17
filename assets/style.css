@@ -1056,3 +1056,9 @@ body.has-tabbar .xp-pop { bottom: calc(150px + env(safe-area-inset-bottom)); }
 .buy-fine { font-size: 12.5px; color: var(--muted); }
 .buy-fine a { text-decoration: underline; text-underline-offset: 2px; }
 .buy-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--sunken); display: grid; place-items: center; font-size: 16px; }
+
+/* The menu shows once we know who's signed in, so the wrong menu never
+   flashes. If scripts fail to load it appears anyway after a moment. */
+.nav-links, .nav-cta { opacity: 0; animation: nav-reveal 0s linear 1.5s forwards; }
+.nav.is-ready .nav-links, .nav.is-ready .nav-cta { opacity: 1; animation: none; transition: opacity .12s ease-out; }
+@keyframes nav-reveal { to { opacity: 1; } }

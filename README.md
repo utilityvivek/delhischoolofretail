@@ -155,6 +155,8 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 
 `index.html` looks the same for everyone; signed-in people just see their own menu, and the "Start learning" button points to their home. After sign-in, `login.html` sends learners to `learn.html` and instructors to `instructor.html` (or back to the page they came from). `learn.html` sends signed-out visitors to `index.html` and instructors to their portal.
 
+The home page always shows the full footer; other pages show a slim footer to signed-in people. To avoid the menu switching a moment after each page loads, pages draw it from a small note in the browser (`dsr-nav` in localStorage: name, email, photo, role, streak and XP) that's saved when someone signs in and cleared when they sign out. The menu stays hidden until it's drawn, and is corrected if sign-in turns out to have changed.
+
 Courses with no lessons are drafts: they're hidden from the Courses page and from paths until a lesson is added. Instructor numbers (learners and certificates per course) come from `/api/instructor/stats`, which returns counts only.
 
 ## Installable app (PWA) and app stores

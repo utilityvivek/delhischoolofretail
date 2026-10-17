@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
 </head>
 <body>
 
@@ -116,15 +116,15 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261017-a';
-  applyAuthToNav(null, { currentPage: 'data-protection' });
+  // Draw the right menu straight away; sign-in is confirmed a moment later
+  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  paintNavEarly({ currentPage: 'data-protection' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav } from './js/util.js?v=20261017-a';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261017-b';
   import { fillBusiness } from './js/business.js?v=20261016-a';
-  import { wireLeadForm } from './js/forms.js?v=20261017-a';
+  import { wireLeadForm } from './js/forms.js?v=20261017-b';
   setupNav();
   fillBusiness();
 

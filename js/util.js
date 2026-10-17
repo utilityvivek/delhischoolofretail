@@ -161,8 +161,68 @@ function avatarHtml(user, cls) {
  *   - streak: the user doc's streak object, to show a streak chip
  *   - game: the user doc's game object (XP chip, streak freezes)
  */
+/* ---------- Who was signed in last time (so the menu is right from the first moment)
+   Firebase takes a moment to confirm sign-in on every page. Until then we draw
+   the menu from this note, then redraw once sign-in is confirmed. Holds only
+   what the menu shows; cleared on sign-out. */
+const NAV_HINT = 'dsr-nav';
+function readNavHint() {
+  try { return JSON.parse(localStorage.getItem(NAV_HINT) || 'null'); } catch { return null; }
+}
+/** Called by the sign-in pages so the very first page after signing in shows the right menu. */
+export function rememberSignIn(user, role = 'learner') { writeNavHint(user, role, undefined, undefined); }
+export function clearNavHint() {
+  try { localStorage.removeItem(NAV_HINT); } catch {}
+}
+function writeNavHint(user, role, streak, game) {
+  if (!user) { clearNavHint(); return; }
+  const prev = readNavHint();
+  const same = prev?.uid === user.uid;
+  const hint = {
+    uid: user.uid, displayName: user.displayName || '', email: user.email || '', photoURL: user.photoURL || '',
+    role,
+    // Some pages don't load XP or streak; keep what we knew
+    streak: streak !== undefined ? (streak ? { current: streak.current, lastDate: streak.lastDate } : null) : (same ? prev.streak : null),
+    game: game !== undefined ? (game ? { xp: game.xp, freezes: game.freezes, freezeWeek: game.freezeWeek } : null) : (same ? prev.game : null)
+  };
+  try { localStorage.setItem(NAV_HINT, JSON.stringify(hint)); } catch {}
+}
+async function signOutFromHint() {
+  clearNavHint();
+  try {
+    const { auth, signOut } = await import('./firebase.js?v=20261016-a');
+    await signOut(auth);
+  } catch {}
+  location.href = 'index.html';
+}
+
+/**
+ * First paint, before Firebase confirms sign-in: draw the menu for whoever
+ * was signed in last time on this device (or the signed-out menu).
+ */
+export function paintNavEarly(options = {}) {
+  const h = readNavHint();
+  if (!h?.uid) return applyAuthToNav(null, { ...options, early: true });
+  const user = { uid: h.uid, displayName: h.displayName, email: h.email, photoURL: h.photoURL };
+  applyAuthToNav(user, { ...options, role: h.role || 'learner', streak: h.streak, game: h.game, onSignOut: signOutFromHint, early: true });
+  // If it turns out nobody is signed in any more (signed out elsewhere, session
+  // expired), switch to the signed-out menu even on pages that redirect away.
+  import('./firebase.js?v=20261016-a').then(({ auth, onAuthStateChanged }) => {
+    let done = false;
+    const stop = onAuthStateChanged(auth, (u) => {
+      if (done) return;
+      done = true;
+      setTimeout(() => stop && stop(), 0);
+      if (!u) { clearNavHint(); applyAuthToNav(null, { ...options, early: true }); }
+    });
+  }).catch(() => {});
+}
+
 export function applyAuthToNav(user, options = {}) {
-  const { role = 'learner', onSignOut, currentPage, streak, game } = options;
+  const { role = 'learner', currentPage, streak, game, early = false, footer: footerMode } = options;
+  // Signing out also forgets the menu note
+  const onSignOut = options.onSignOut ? (...a) => { clearNavHint(); return options.onSignOut(...a); } : null;
+  if (!early) writeNavHint(user, role, streak, game);
   const isInstructor = role === 'instructor';
   const cur = (page) => ([].concat(page).includes(currentPage) ? ' class="is-current"' : '');
   // Each role has its own home: the public page, the learner home, or the instructor portal
@@ -310,25 +370,29 @@ export function applyAuthToNav(user, options = {}) {
     document.body.classList.remove('has-tabbar');
   }
 
-  renderFooter(!!user);
+  renderFooter(!!user, { full: footerMode === 'full', homeHref, isInstructor });
+  document.querySelectorAll('.nav').forEach(n => n.classList.add('is-ready'));
 
   // Re-bind since markup was replaced
   setupNav();
 }
 
 /** Signed out: the full ink footer with a sign-up prompt. Signed in: one slim line. */
-function renderFooter(signedIn) {
+function renderFooter(signedIn, { full = false, homeHref = 'index.html', isInstructor = false } = {}) {
   const footer = document.querySelector('footer.site-footer');
   if (!footer) return;
   const year = new Date().getFullYear();
-  footer.classList.toggle('is-slim', signedIn);
-  footer.innerHTML = signedIn
+  const slim = signedIn && !full;
+  footer.classList.toggle('is-slim', slim);
+  footer.innerHTML = slim
     ? `<span>© ${year} Delhi School of Retail</span>
        <span class="site-footer-slim-links"><a href="contact.html">Help</a><a href="verify.html">Verify a certificate</a><a href="terms.html">Policies</a></span>`
     : `<div class="sf-top">
          <h2 class="sf-title">Your next shift starts <span>smarter.</span></h2>
          <div class="sf-cta">
-           <a href="login.html?signup=1" class="btn btn-accent btn-lg">Start learning free</a>
+           ${signedIn
+             ? `<a href="${homeHref}" class="btn btn-accent btn-lg">${isInstructor ? 'Open the instructor portal' : 'Continue learning'}</a>`
+             : '<a href="login.html?signup=1" class="btn btn-accent btn-lg">Start learning free</a>'}
            <a href="courses.html" class="btn sf-btn-out btn-lg">Browse courses</a>
          </div>
        </div>
@@ -341,7 +405,7 @@ function renderFooter(signedIn) {
            <li><a href="courses.html">All courses</a></li>
            <li><a href="practice.html">Practice lab</a></li>
            <li><a href="verify.html">Verify a certificate</a></li>
-           <li><a href="login.html">Sign in</a></li></ul></div>
+           ${signedIn ? `<li><a href="${homeHref}">My home</a></li>` : '<li><a href="login.html">Sign in</a></li>'}</ul></div>
          <div><h3>For companies</h3><ul>
            <li><a href="hire.html">Campus hiring</a></li>
            <li><a href="sponsor.html">Sponsor a course</a></li>

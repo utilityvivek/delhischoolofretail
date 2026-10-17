@@ -2,7 +2,7 @@
 // team. Before the server is set up, the person's email app opens instead
 // with everything filled in, so no message is lost.
 import { auth } from './firebase.js?v=20261016-a';
-import { toast } from './util.js?v=20261017-a';
+import { toast } from './util.js?v=20261017-b';
 
 /** POST one form. Returns { ok } or { notConfigured: true }; throws with a readable message. */
 export async function sendLead(type, data) {

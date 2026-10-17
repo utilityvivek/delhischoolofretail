@@ -7,7 +7,7 @@
 // "not-configured" and the older in-browser path below is used, so the site
 // keeps working during the switch.
 import { db, auth, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs } from './firebase.js?v=20261016-a';
-import { escapeHtml } from './util.js?v=20261017-a';
+import { escapeHtml } from './util.js?v=20261017-b';
 import { XP, LEVELS, BADGES, levelFor, nextBadgeHint, applyEvent, backfillGame, boardRow, shortName, storeKeyFor, freezesAvailable } from './game-rules.js?v=20261016-a';
 
 export { XP, LEVELS, BADGES, levelFor, nextBadgeHint, shortName, storeKeyFor, freezesAvailable };

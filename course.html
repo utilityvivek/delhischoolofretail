@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -966,8 +966,13 @@ body:has(.action-bar) .tabbar { display: none; }
 </div>
 
 <script type="module">
+  // Draw the right menu straight away; sign-in is confirmed a moment later
+  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  paintNavEarly({ currentPage: 'course' });
+</script>
+<script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261017-a';
+  import { setupNav } from './js/util.js?v=20261017-b';
   setupNav();
 </script>
 <script type="module">
@@ -977,9 +982,9 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261017-a';
-import { sendLead } from './js/forms.js?v=20261017-a';
-import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261017-a';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261017-b';
+import { sendLead } from './js/forms.js?v=20261017-b';
+import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261017-b';
 
 setupNav();
 

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -224,8 +224,8 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261017-a';
-  applyAuthToNav(null, { currentPage: 'verify' });
+  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  paintNavEarly({ currentPage: 'verify' });
 </script>
 <script type="module">
   import {
@@ -233,7 +233,7 @@
     onAuthStateChanged, signOut,
     doc, getDoc
   } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261017-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261017-b';
 
   setupNav();
 

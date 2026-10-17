@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261016-d" />
+<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
@@ -325,15 +325,15 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { applyAuthToNav } from './js/util.js?v=20261017-a';
-  applyAuthToNav(null, { currentPage: 'landing' });
+  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  paintNavEarly({ currentPage: 'landing', footer: 'full' });
 </script>
 <script type="module">
   import {
     auth, db, onAuthStateChanged, signOut,
     doc, getDoc, collection, getDocs, query, orderBy
   } from './js/firebase.js?v=20261016-a';
-  import { applyAuthToNav, escapeHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261017-a';
+  import { applyAuthToNav, escapeHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261017-b';
 
   // ---------- data
   let coursesPromise = null;
@@ -408,6 +408,7 @@
       streak: userData?.streak,
       game: userData?.game,
       currentPage: 'landing',
+      footer: 'full',
       onSignOut: async () => {
         await signOut(auth);
         window.location.reload();
