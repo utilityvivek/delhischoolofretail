@@ -1,0 +1,468 @@
+{
+  "slug": "upi-confirm",
+  "title": "UPI: Confirm Payment Before Billing",
+  "titleHi": "UPI: payment confirm karke hi bill do",
+  "course": "Billing",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Electronics store mein shaam ka rush. Nikhil ₹2,400 ke headphones ke liye UPI se pay karta hai, aur phone dikhata hai: \"Ho gaya.\"",
+      "say": "इलेक्ट्रॉनिक्स स्टोर में शाम का रश। निखिल चौबीस सौ रुपये के हेडफ़ोन्स के लिए यूपीआई से पे करता है, और फ़ोन दिखाता है: हो गया।",
+      "start": 0.04,
+      "end": 8.182
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Cashier bill close kar deti hai. Raat ko UPI report mein yeh payment hai hi nahi.",
+      "say": "कैशियर बिल क्लोज़ कर देती है। रात को यूपीआई रिपोर्ट में यह पेमेंट है ही नहीं।",
+      "start": 8.272,
+      "end": 13.303
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Payment pending tha, ya screen purani thi; ab pata lagaana mushkil hai. Niyam simple hai: UPI payment aapki taraf confirm ho, tabhi bill close.",
+      "say": "पेमेंट पेंडिंग था, या स्क्रीन पुरानी थी; अब पता लगाना मुश्किल है। नियम सिंपल है: यूपीआई पेमेंट आपकी तरफ़ कन्फ़र्म हो, तभी बिल क्लोज़।",
+      "start": 13.393,
+      "end": 22.183
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Pehli baat: customer ka screen proof nahi hai. Screenshot purana ho sakta hai, aur nakli apps bhi 'Successful' dikha sakte hain.",
+      "say": "पहली बात: कस्टमर का स्क्रीन प्रूफ़ नहीं है। स्क्रीनशॉट पुराना हो सकता है, और नक़ली ऐप्स भी सक्सेसफ़ुल दिखा सकते हैं।",
+      "start": 22.273,
+      "end": 29.219
+    },
+    {
+      "id": "l5",
+      "text": "Kuch nakli apps toh soundbox jaisi awaaz bhi customer ke phone se baja dete hain.",
+      "say": "कुछ नक़ली ऐप्स तो साउंडबॉक्स जैसी आवाज़ भी कस्टमर के फ़ोन से बजा देते हैं।",
+      "start": 29.309,
+      "end": 33.71
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Doosri baat: confirmation sirf store ke apne device par dekhiye: soundbox, merchant app, ya POS.",
+      "say": "दूसरी बात: कन्फ़र्मेशन सिर्फ़ स्टोर के अपने डिवाइस पर देखिए: साउंडबॉक्स, मर्चेंट ऐप, या पीओएस।",
+      "start": 33.8,
+      "end": 40.27
+    },
+    {
+      "id": "l7",
+      "text": "Teen cheezein milaaiye: amount bill jitna, status 'Success', aur time abhi ka.",
+      "say": "तीन चीज़ें मिलाइए: अमाउंट बिल जितना, स्टेटस सक्सेस, और टाइम अभी का।",
+      "start": 40.36,
+      "end": 45.95
+    },
+    {
+      "id": "l8",
+      "tag": "serious",
+      "text": "Soundbox na bole, ya app mein payment na dikhe, toh maan lijiye paisa store tak nahi aaya, chahe customer ka screen kuch bhi kahe.",
+      "say": "साउंडबॉक्स न बोले, या ऐप में पेमेंट न दिखे, तो मान लीजिए पैसा स्टोर तक नहीं आया, चाहे कस्टमर का स्क्रीन कुछ भी कहे।",
+      "start": 46.04,
+      "end": 53.71
+    },
+    {
+      "id": "l9",
+      "tag": "confident",
+      "text": "Teesri baat: paisa lene ke liye PIN kabhi nahi lagta. PIN daalne se paisa jaata hai, aata nahi.",
+      "say": "तीसरी बात: पैसा लेने के लिए पिन कभी नहीं लगता। पिन डालने से पैसा जाता है, आता नहीं।",
+      "start": 53.8,
+      "end": 60.03
+    },
+    {
+      "id": "l10",
+      "text": "Store ke phone par koi 'collect request' ya approve karne ka message aaye, toh use mat dabaaiye; manager ko dikhaaiye.",
+      "say": "स्टोर के फ़ोन पर कोई कलेक्ट रिक्वेस्ट या अप्रूव करने का मैसेज आए, तो उसे मत दबाइए; मैनेजर को दिखाइए।",
+      "start": 60.12,
+      "end": 66.43
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Chauthi baat: payment 'Pending' ho, toh bill close mat kijiye. Bill ko hold par rakhiye.",
+      "say": "चौथी बात: पेमेंट पेंडिंग हो, तो बिल क्लोज़ मत कीजिए। बिल को होल्ड पर रखिए।",
+      "start": 66.52,
+      "end": 71.79
+    },
+    {
+      "id": "l12",
+      "tag": "warmly",
+      "text": "Customer se vinamrata se kahiye: \"Sir, payment abhi pending dikh raha hai. Do minute dekh lete hain.\"",
+      "say": "कस्टमर से विनम्रता से कहिए: सर, पेमेंट अभी पेंडिंग दिख रहा है। दो मिनट देख लेते हैं।",
+      "start": 71.88,
+      "end": 77.31
+    },
+    {
+      "id": "l13",
+      "text": "Dobara payment karwaane se pehle status check kijiye, warna customer ke account se do baar paisa kat sakta hai. Zaroorat ho, toh manager ko bulaaiye.",
+      "say": "दोबारा पेमेंट करवाने से पहले स्टेटस चेक कीजिए, वरना कस्टमर के अकाउंट से दो बार पैसा कट सकता है। ज़रूरत हो, तो मैनेजर को बुलाइए।",
+      "start": 77.4,
+      "end": 85.39
+    },
+    {
+      "id": "l14",
+      "tag": "warmly",
+      "text": "Ab wahi shaam, sahi tareeke se. Nikhil phone dikhata hai, par cashier apne soundbox ka intezaar karti hai.",
+      "say": "अब वही शाम, सही तरीक़े से। निखिल फ़ोन दिखाता है, पर कैशियर अपने साउंडबॉक्स का इंतज़ार करती है।",
+      "start": 85.48,
+      "end": 92.03
+    },
+    {
+      "id": "l15",
+      "tag": "warmly",
+      "text": "\"₹2,400 received.\" App mein amount, status aur time milte hain. Tab bill close, aur headphones Nikhil ke haath mein.",
+      "say": "चौबीस सौ रुपये रिसीव्ड। ऐप में अमाउंट, स्टेटस और टाइम मिलते हैं। तब बिल क्लोज़, और हेडफ़ोन्स निखिल के हाथ में।",
+      "start": 92.12,
+      "end": 100.11
+    },
+    {
+      "id": "l16",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "text": "Yaad rakhiye: customer ka screen nahi, apna device. Amount, status, time. PIN kabhi nahi. Pending ho, toh bill hold.",
+      "say": "याद रखिए: कस्टमर का स्क्रीन नहीं, अपना डिवाइस। अमाउंट, स्टेटस, टाइम। पिन कभी नहीं। पेंडिंग हो, तो बिल होल्ड।",
+      "start": 100.2,
+      "end": 109.25
+    }
+  ],
+  "scenes": [
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "gadget",
+        "label": "Shaam ka rush",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 930
+        },
+        "cast": {
+          "associate": "ritu",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 690,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 7.29,
+            "customer": {
+              "arms": "show",
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Ho gaya!"
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 0.2,
+            "associate": {
+              "arms": "bill",
+              "look": "left"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Thank you, sir!"
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 1.97,
+            "associate": {
+              "arms": "down",
+              "look": "down",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": -150,
+              "look": "left",
+              "arms": "bag"
+            },
+            "bubble": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "twoscreens",
+      "from": "l3",
+      "amount": "₹2,400",
+      "rule": {
+        "text": "Aapki taraf confirm, tabhi bill close",
+        "at": "l3",
+        "delay": 4.1
+      },
+      "notProof": {
+        "at": "l4",
+        "delay": 1.83
+      },
+      "traps": [
+        {
+          "text": "Purana screenshot",
+          "at": "l4",
+          "delay": 2.77
+        },
+        {
+          "text": "Nakli app",
+          "at": "l4",
+          "delay": 4.61
+        },
+        {
+          "text": "Customer ke phone ki awaaz",
+          "at": "l5",
+          "delay": 1.97
+        }
+      ],
+      "store": {
+        "text": "Store ke soundbox par: kuch nahi",
+        "at": "l5",
+        "delay": 3.37
+      }
+    },
+    {
+      "type": "merchantcheck",
+      "from": "l6",
+      "amount": "₹2,400",
+      "time": "18:42",
+      "devices": [
+        {
+          "text": "Soundbox",
+          "at": "l6",
+          "delay": 3.88
+        },
+        {
+          "text": "Merchant app",
+          "at": "l6",
+          "delay": 4.68
+        },
+        {
+          "text": "POS",
+          "at": "l6",
+          "delay": 5.6
+        }
+      ],
+      "checks": [
+        {
+          "k": "Amount",
+          "v": "₹2,400 = bill",
+          "at": "l7",
+          "delay": 1.24
+        },
+        {
+          "k": "Status",
+          "v": "SUCCESS",
+          "at": "l7",
+          "delay": 2.68
+        },
+        {
+          "k": "Time",
+          "v": "Abhi, 18:42",
+          "at": "l7",
+          "delay": 4.24
+        }
+      ],
+      "none": {
+        "text": "Na bole, na dikhe: paisa nahi aaya",
+        "at": "l8",
+        "delay": 3.28
+      }
+    },
+    {
+      "type": "pinflow",
+      "from": "l9",
+      "out": {
+        "at": "l9",
+        "delay": 3.37
+      },
+      "inn": {
+        "at": "l9",
+        "delay": 0.97
+      },
+      "request": {
+        "amount": "₹2,400",
+        "at": "l10",
+        "delay": 1.36
+      },
+      "decline": {
+        "text": "Mat dabaaiye; manager ko dikhaaiye",
+        "at": "l10",
+        "delay": 4.16
+      }
+    },
+    {
+      "type": "pendinghold",
+      "from": "l11",
+      "amount": "₹2,400",
+      "hold": {
+        "at": "l11",
+        "delay": 4.16
+      },
+      "say": {
+        "text": "Sir, payment abhi pending dikh raha hai. Do minute dekh lete hain.",
+        "at": "l12",
+        "delay": 1.96
+      },
+      "double": {
+        "at": "l13",
+        "delay": 0.04
+      },
+      "check": {
+        "text": "Pehle status check, phir hi dobara payment",
+        "at": "l13",
+        "delay": 1.72
+      },
+      "manager": {
+        "text": "Zaroorat ho: manager",
+        "at": "l13",
+        "delay": 6.8
+      }
+    },
+    {
+      "type": "story",
+      "from": "l14",
+      "visual": {
+        "set": "gadget",
+        "label": "Sahi tareeka",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 930
+        },
+        "cast": {
+          "associate": "ritu",
+          "customer": "nikhil"
+        },
+        "soundSay": {
+          "text": "₹2,400 received",
+          "at": "l15",
+          "delay": 0.0
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "down",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": 690,
+              "snap": true,
+              "look": "right",
+              "arms": "show",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 2.76,
+            "bubble": {
+              "who": "customer",
+              "text": "Ho gaya!"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 3.96,
+            "bubble": {
+              "who": "associate",
+              "text": "Ek second, sir. Soundbox par aate hi."
+            }
+          },
+          {
+            "at": "l15",
+            "delay": 1.88,
+            "associate": {
+              "look": "left",
+              "mouth": "smile"
+            },
+            "bubble": null
+          },
+          {
+            "at": "l15",
+            "delay": 4.87,
+            "associate": {
+              "arms": "bill"
+            },
+            "customer": {
+              "arms": "bag"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Payment aa gaya. Thank you, sir!"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "stamprecap",
+      "from": "l16",
+      "stamp": "Confirmed",
+      "items": [
+        {
+          "text": "Apna device, customer ka screen nahi",
+          "at": "l16",
+          "delay": 1.0
+        },
+        {
+          "text": "Amount · status · time",
+          "at": "l16",
+          "delay": 3.48
+        },
+        {
+          "text": "PIN kabhi nahi",
+          "at": "l16",
+          "delay": 5.8
+        },
+        {
+          "text": "Pending ho, toh bill hold",
+          "at": "l16",
+          "delay": 7.08
+        }
+      ],
+      "seal": {
+        "at": "l16",
+        "delay": 8.66
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

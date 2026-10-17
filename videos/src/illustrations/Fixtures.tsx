@@ -1583,3 +1583,32 @@ export const LoadedTrolley: React.FC<{ x: number; lower?: boolean; ring?: number
     {ring > 0 ? <ellipse cx={x + 148} cy={FLOOR - 104} rx={118} ry={58} fill="none" stroke={P.lime} strokeWidth={9} strokeDasharray="20 12" opacity={Math.min(1, ring)} /> : null}
   </g>
 );
+
+// ---------- gadget store (headphones and accessories)
+
+// Pegboard wall of headphones with small price tags.
+export const HeadphoneWall: React.FC<{ x: number; width?: number }> = ({ x, width = 400 }) => {
+  const top = FLOOR - 600;
+  const cols = Math.floor((width - 40) / 92);
+  const colors = ['#15171C', '#C9785B', '#9DB4CF', '#F2F0EA', '#4B5D7C', '#C5F82A'];
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={440} rx={12} fill="#E4E7EC" />
+      {Array.from({ length: 10 }, (_, r) => Array.from({ length: Math.floor(width / 26) }, (_, c) => <circle key={`${r}${c}`} cx={x + 14 + c * 26} cy={top + 16 + r * 44} r={3} fill="#C9CDD4" />))}
+      {[0, 1, 2].map((r) => Array.from({ length: cols }, (_, c) => {
+        const hx = x + 40 + c * 92, hy = top + 50 + r * 140, col = colors[(r * 3 + c) % colors.length];
+        return (
+          <g key={`${r}${c}`}>
+            <line x1={hx + 28} y1={hy - 26} x2={hx + 28} y2={hy - 6} stroke={P.steel} strokeWidth={4} />
+            <path d={`M${hx} ${hy + 44} Q${hx} ${hy} ${hx + 28} ${hy} Q${hx + 56} ${hy} ${hx + 56} ${hy + 44}`} stroke={col === '#F2F0EA' ? '#B9BBC2' : col} strokeWidth={9} fill="none" strokeLinecap="round" />
+            <rect x={hx - 10} y={hy + 34} width={20} height={34} rx={9} fill={col} stroke="rgba(21,23,28,0.2)" strokeWidth={2} />
+            <rect x={hx + 46} y={hy + 34} width={20} height={34} rx={9} fill={col} stroke="rgba(21,23,28,0.2)" strokeWidth={2} />
+            <rect x={hx + 8} y={hy + 80} width={40} height={18} rx={3} fill={P.lime} />
+          </g>
+        );
+      }))}
+      <rect x={x - 10} y={FLOOR - 160} width={width + 20} height={150} rx={10} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      {Array.from({ length: Math.floor(width / 70) }, (_, i) => <rect key={i} x={x + 16 + i * 70} y={FLOOR - 196} width={52} height={36} rx={5} fill={['#2F3A4A', '#C9785B', '#E9E9E3'][i % 3]} />)}
+    </g>
+  );
+};

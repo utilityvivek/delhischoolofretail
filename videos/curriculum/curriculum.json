@@ -407,8 +407,9 @@
           "slug": "upi-payment-confirm-karke-hi-bill-do",
           "pdf": "Card: UPI payment check",
           "review": true,
-          "status": "todo",
-          "titleHi": "UPI: payment confirm karke hi bill do"
+          "status": "done",
+          "titleHi": "UPI: payment confirm karke hi bill do",
+          "lessonSlug": "upi-confirm"
         },
         {
           "n": 5,

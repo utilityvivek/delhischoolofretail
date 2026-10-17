@@ -448,6 +448,12 @@ const BLOCK = {
   recontable: (b) => { const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
     const tbl = (title, rows, ok) => `<div class="rct-t ${ok ? 'ok' : 'no'}"><span class="rct-k">${esc(title)}</span><table><tr><th>Mode</th><th>POS</th><th>Asli</th><th>Farq</th></tr>${rows.map((r) => { const d = r[2] - r[1]; return `<tr><td>${esc(r[0])}</td><td>${inr(r[1])}</td><td>${inr(r[2])}</td><td class="${d === 0 ? 'z' : d < 0 ? 'm' : 'p'}">${d === 0 ? '✓ 0' : `${d > 0 ? '+' : '−'}${inr(Math.abs(d))}`}</td></tr>`; }).join('')}</table></div>`;
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="rct">${tbl(b.wrong.title, b.wrong.rows, false)}${tbl(b.right.title, b.right.rows, true)}</div>${b.note ? `<p class="rct-n">${esc(b.note)}</p>` : ''}`; },
+  // what counts as proof: the customer's side vs the store's own device
+  proofsides: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="pfs"><div class="pfs-c no"><div class="pfs-h"><span>✕</span><b>${esc(b.left.head)}</b></div>${b.left.items.map((x) => `<p>${esc(x)}</p>`).join('')}<span class="pfs-f">${esc(b.left.foot)}</span></div><div class="pfs-c ok"><div class="pfs-h"><span>✓</span><b>${esc(b.right.head)}</b></div>${b.right.items.map((x) => `<p>${esc(x)}</p>`).join('')}<span class="pfs-f">${esc(b.right.foot)}</span></div></div>`,
+  // what to do for each UPI status on the store's device
+  statusflow: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="stf">${b.items.map((it) => `<div class="stf-c ${it.tone}"><span class="stf-p">${esc(it.status)}</span>${it.steps.map((x, i) => `<div class="stf-s"><b>${i + 1}</b><span>${esc(x)}</span></div>`).join('')}${it.say ? `<q>${esc(it.say)}</q>` : ''}</div>`).join('')}</div>`,
+  // a printable UPI check card for the till
+  upicard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="upc"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, soundbox ke paas rakhiye')}</span><div class="upc-in"><div class="upc-h"><i>UPI</i><b>${esc(b.head)}</b></div><div class="upc-g"><div><span class="upc-k">Store ke device par</span>${b.checks.map((c) => `<p><span>☐</span>${esc(c)}</p>`).join('')}</div><div class="upc-x"><span class="upc-k">Kabhi nahi</span>${b.never.map((c) => `<p>✕ ${esc(c)}</p>`).join('')}</div></div><div class="upc-f"><b>Pending?</b> ${esc(b.pending)}</div><div class="upc-b">Delhi School of Retail</div></div></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -1196,6 +1202,37 @@ const BLOCKS_CSS = `
 .rct td.p { color: #B9770E; font-weight: 800; }
 .rct td.z { color: #2F8F4E; font-weight: 800; }
 .rct-n { font-size: 11px; color: #464852; margin: 4px 0 12px; }
+.pfs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 14px; }
+.pfs-c { border-radius: 12px; padding: 10px 12px; border: 1.5px solid #E5484D; background: #FFF8F7; display: flex; flex-direction: column; }
+.pfs-c.ok { border-color: #15171C; background: #F7FCE9; }
+.pfs-h { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.pfs-h span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 12px; background: #E5484D; color: #fff; }
+.pfs-c.ok .pfs-h span { background: #C5F82A; color: #15171C; border: 1.5px solid #15171C; }
+.pfs-h b { font-size: 13px; }
+.pfs-c p { margin: 3px 0; font-size: 11.5px; line-height: 1.35; padding-left: 10px; border-left: 2px solid #D6D6CF; }
+.pfs-c .pfs-f { margin-top: auto; padding-top: 8px; font-style: normal; font-size: 11px; font-weight: 750; color: #8A2B2E; }
+.pfs-c.ok .pfs-f { color: #2F6B1E; }
+.stf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+.stf-c { border: 1.5px solid #D6D6CF; border-radius: 12px; padding: 10px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.stf-p { align-self: flex-start; font-size: 11px; font-weight: 850; letter-spacing: .08em; border-radius: 99px; padding: 3px 10px; }
+.stf-c.green .stf-p { background: #2F8F4E; color: #fff; }
+.stf-c.amber .stf-p { background: #E9A23B; color: #15171C; }
+.stf-c.red .stf-p { background: #E5484D; color: #fff; }
+.stf-s { display: flex; gap: 7px; font-size: 11px; line-height: 1.35; }
+.stf-s b { width: 17px; height: 17px; border-radius: 50%; background: #EEEEE8; display: grid; place-items: center; font-size: 9.5px; flex-shrink: 0; }
+.stf-c q { font-size: 10.5px; font-weight: 650; color: #464852; margin-top: auto; border-top: 1px dashed #D6D6CF; padding-top: 6px; }
+.upc { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 14px 0 12px; }
+.upc-in { border: 2px solid #15171C; border-radius: 16px; padding: 12px 14px; background: #fff; }
+.upc-h { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1.5px solid #15171C; }
+.upc-h i { font-style: normal; background: #15171C; color: #C5F82A; font-weight: 850; font-size: 12px; border-radius: 6px; padding: 3px 8px; }
+.upc-h b { font-size: 16px; }
+.upc-g { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-top: 8px; }
+.upc-k { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6A6C75; margin-bottom: 4px; }
+.upc-g p { margin: 4px 0; font-size: 11.5px; display: flex; gap: 6px; line-height: 1.35; }
+.upc-g p span { font-size: 13px; line-height: 1; }
+.upc-x p { color: #8A2B2E; }
+.upc-f { margin-top: 8px; background: #FFF1D6; border-radius: 8px; padding: 6px 10px; font-size: 11px; }
+.upc-b { margin-top: 6px; text-align: right; font-size: 9.5px; font-weight: 700; color: #9A9CA3; }
 `;
 
 const html = e.pages

@@ -437,6 +437,49 @@ export type Scene = SceneBase &
         enter: { text: string; at?: string; delay?: number };
       }
     | {
+        // customer's phone "Successful" vs the store's own device; why the screen is not proof
+        type: 'twoscreens';
+        amount: string;
+        rule?: { text: string; at?: string; delay?: number };
+        notProof: { at?: string; delay?: number };
+        traps: { text: string; at?: string; delay?: number }[];
+        store: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // the store's own device: which ones count, then amount / status / time checked; a "nothing came" rule
+        type: 'merchantcheck';
+        amount: string;
+        time: string;
+        devices: { text: string; at?: string; delay?: number }[];
+        checks: { k: string; v: string; at?: string; delay?: number }[];
+        none?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // receiving needs no PIN, entering a PIN sends money out; a collect request on the store phone, declined
+        type: 'pinflow';
+        inn: { at?: string; delay?: number };
+        out: { at?: string; delay?: number };
+        request: { amount: string; at?: string; delay?: number };
+        decline: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // a pending UPI payment: bill on hold, a polite line, check status before a second attempt (double debit), manager
+        type: 'pendinghold';
+        amount: string;
+        hold: { at?: string; delay?: number };
+        say: { text: string; at?: string; delay?: number };
+        check: { text: string; at?: string; delay?: number };
+        double: { at?: string; delay?: number };
+        manager?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // recap as a bill: lines tick, then a CONFIRMED stamp lands
+        type: 'stamprecap';
+        stamp: string;
+        items: { text: string; at?: string; delay?: number }[];
+        seal: { at?: string; delay?: number };
+      }
+    | {
         type: 'docshot';
         visual: Visual;
         push?: [number, number]; // scale from → to across the shot (Ken Burns)

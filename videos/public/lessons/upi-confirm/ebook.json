@@ -1,0 +1,200 @@
+{
+  "title": "UPI: Confirm Payment Before Billing",
+  "subtitle": "UPI payment tab poora hai jab woh store tak pahunche. Customer ka screen nahi, store ka apna device batata hai ki paisa aaya ya nahi.",
+  "learn": [
+    "Customer ka screen proof kyon nahi hai",
+    "Store ke device par amount, status aur time kaise milaayein",
+    "PIN, collect request aur pending payment mein kya karein"
+  ],
+  "readTime": "5 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · UPI: Confirm Payment Before Billing",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Screen ne kaha ho gaya"
+        },
+        {
+          "t": "story",
+          "icon": "phone",
+          "text": "Shaam ka rush. Nikhil ₹2,400 ke headphones ke liye UPI se pay karta hai aur phone dikhata hai: \"Ho gaya.\" Cashier bill close kar deti hai. Raat ko UPI report mein yeh payment hai hi nahi."
+        },
+        {
+          "t": "p",
+          "text": "Payment pending tha, ya screen purani thi; baad mein pata lagaana mushkil hai. Isliye niyam simple hai: UPI payment store ki taraf confirm ho, tabhi bill close."
+        },
+        {
+          "t": "proofsides",
+          "title": "Proof kahan dekhein",
+          "left": {
+            "head": "Customer ki taraf",
+            "items": [
+              "Phone par 'Successful' screen",
+              "Screenshot, jo purana bhi ho sakta hai",
+              "Customer ke phone se aane wali awaaz",
+              "\"Ho gaya, dekh lijiye\""
+            ],
+            "foot": "Yeh proof nahi hai"
+          },
+          "right": {
+            "head": "Store ki taraf",
+            "items": [
+              "Store ka soundbox bole",
+              "Merchant app mein naya payment",
+              "POS par UPI received",
+              "Amount, status aur time bill se milein"
+            ],
+            "foot": "Sirf yahi proof hai"
+          }
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Merchant app",
+              "Store ka apna UPI app ya dashboard, jahan aane wale payments dikhte hain."
+            ],
+            [
+              "Pending",
+              "Payment na poora hua, na fail; bank ki taraf se abhi confirm nahi hua."
+            ],
+            [
+              "Collect request",
+              "Kisi ko paisa bhejne ki request. Ise approve karke PIN daalne se paisa aapke account se jaata hai."
+            ],
+            [
+              "Reference number",
+              "Har UPI payment ka unique number (UTR). Doubt ho, toh isse milaaya ja sakta hai."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Store ki taraf",
+          "title": "Status dekhiye, phir faisla"
+        },
+        {
+          "t": "p",
+          "text": "Store ke apne device par teen cheezein milaaiye: amount bill jitna, status 'Success', aur time abhi ka. Phir status ke hisaab se aage badhiye."
+        },
+        {
+          "t": "statusflow",
+          "items": [
+            {
+              "status": "SUCCESS",
+              "tone": "green",
+              "steps": [
+                "Amount bill jitna hai",
+                "Time abhi ka hai",
+                "Ab bill close kijiye"
+              ],
+              "say": "Payment aa gaya, sir. Thank you!"
+            },
+            {
+              "status": "PENDING",
+              "tone": "amber",
+              "steps": [
+                "Bill ko hold par rakhiye",
+                "Kuch der status dekhte rahiye",
+                "Dobara payment se pehle status check",
+                "Zaroorat ho toh manager"
+              ],
+              "say": "Payment abhi pending dikh raha hai. Do minute dekh lete hain."
+            },
+            {
+              "status": "FAILED",
+              "tone": "red",
+              "steps": [
+                "Bill close mat kijiye",
+                "Customer ko vinamrata se bataaiye",
+                "Dobara UPI ya doosra mode poochiye"
+              ],
+              "say": "Payment complete nahi hua. Kya dobara try karein?"
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "lock",
+          "title": "PIN sirf paisa bhejne ke liye",
+          "text": "Paisa lene ke liye kabhi PIN nahi daalna padta. Store ke phone par koi collect request ya 'approve karke pay karein' ka message aaye, toh use mat dabaaiye; manager ko dikhaaiye. Pending payment ka paisa kab lautega, yeh bank aur payment app ke niyam tay karte hain; customer ko apne bank se confirm karne ko kahiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Counter card",
+          "title": "Har UPI payment par"
+        },
+        {
+          "t": "upicard",
+          "head": "UPI payment check",
+          "checks": [
+            "Soundbox, merchant app ya POS par payment aaya",
+            "Amount = bill",
+            "Status: Success",
+            "Time: abhi ka"
+          ],
+          "never": [
+            "Customer ka screen ya screenshot proof",
+            "Paisa lene ke liye PIN",
+            "Collect request approve karna"
+          ],
+          "pending": "Bill hold, status check, phir hi dobara payment. Zaroorat ho toh manager."
+        },
+        {
+          "t": "quiz",
+          "title": "Abhyaas",
+          "items": [
+            {
+              "q": "Customer screenshot dikhata hai, par soundbox chup hai. Aap kya karenge?"
+            },
+            {
+              "q": "Store ke phone par '₹2,400 approve karke pay karein' ka message aaya. Kya karein?"
+            },
+            {
+              "q": "App mein payment 'Pending' hai aur customer jaldi mein hai. Pehla kadam?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "title": "Uttar:",
+          "items": [
+            [
+              "1.",
+              "Bill close nahi; store ke device par confirm hone tak intezaar."
+            ],
+            [
+              "2.",
+              "Mat dabaaiye; manager ko dikhaaiye."
+            ],
+            [
+              "3.",
+              "Bill hold, vinamrata se bataaiye, status check."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Customer ka screen nahi, apna device.",
+          "hl": "apna device",
+          "sub": "Amount · Status · Time · PIN kabhi nahi · Pending = hold"
+        }
+      ]
+    }
+  ]
+}

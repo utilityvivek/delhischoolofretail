@@ -11,7 +11,7 @@ import { STORE_BRANDING } from './branding';
 
 export type Look = 'forward' | 'down' | 'left' | 'right';
 export type Mouth = 'neutral' | 'smile' | 'talk';
-export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box' | 'phone';
+export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box' | 'phone' | 'show';
 export type Variant = 'soft' | 'ink';
 export type Outfit = 'polo' | 'shirt' | 'tee' | 'kurta' | 'kurti' | 'jacket';
 export type Hair = 'bun' | 'long' | 'short' | 'ponytail' | 'curly' | 'side' | 'bob' | 'braid' | 'grey' | 'turban';
@@ -111,7 +111,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
   if (arms === 'open') { lArm = { angle: 30, elbow: 40 }; rArm = { angle: -40, elbow: -30 }; }
   if (arms === 'wave') { rArm = { angle: 140, elbow: 20 + Math.sin(talkPhase * 0.7) * 14 }; }
   if (arms === 'bag') { lArm = { angle: 4, elbow: 0 }; }
-  if (arms === 'bill') { rArm = { angle: 30, elbow: 130 }; }
+  if (arms === 'bill' || arms === 'show') { rArm = { angle: 30, elbow: 130 }; }
 
   const ax = sw - 8, ay = shY + 16;
   let L = limb(-ax, ay, lArm.angle, G.armLen, lArm.elbow);
@@ -463,6 +463,17 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     <g transform={`translate(${Rt.hx - 4} ${Rt.hy - 6}) rotate(8)`}>
       <rect x={-8} y={-88} width={58} height={92} rx={4} fill={P.surface} stroke={ink ? INK : P.borderStrong} strokeWidth={ink ? 3 : 2} />
       {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={0} y={-76 + i * 14} width={i === 3 ? 40 : 30 - (i % 2) * 8} height={5} rx={2} fill={i === 3 ? '#D9534F' : P.mutedSoft} />)}
+      <circle cx={4} cy={0} r={G.handR + 1} fill={style.skin} {...ol} />
+    </g>
+  ) : arms === 'show' ? (
+    // holding a phone up with the screen turned out (a payment screen)
+    <g transform={`translate(${Rt.hx - 2} ${Rt.hy - 8}) rotate(6)`}>
+      <rect x={-6} y={-96} width={52} height={96} rx={9} fill={P.ink} />
+      <rect x={-1} y={-89} width={42} height={80} rx={5} fill="#E6F4E8" />
+      <circle cx={20} cy={-58} r={11} fill="#2F8F4E" />
+      <path d="M14 -58 L18.5 -53.5 L26 -62" stroke="#fff" strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x={6} y={-38} width={28} height={6} rx={3} fill="#2F8F4E" opacity={0.7} />
+      <rect x={10} y={-26} width={20} height={5} rx={2.5} fill={P.mutedSoft} />
       <circle cx={4} cy={0} r={G.handR + 1} fill={style.skin} {...ol} />
     </g>
   ) : null;

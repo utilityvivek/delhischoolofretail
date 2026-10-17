@@ -112,6 +112,12 @@ struck "PIN bata dijiye?", approved + charge slip, decline chip), `upipay` (stor
 scan, store name + amount checked, PIN "customer khud", paid → soundbox "received" + POS chip),
 `reconcile` (closing board per mode: POS vs actual, a wrong tender shows −/+ gaps until the mode chip
 switches and the rows match) and `keyrecap` (recap as a POS keypad: rule keys press in turn, then ENTER),
+and the UPI-check devices (`src/scenes/Upi.tsx`): `twoscreens` (customer's "Successful" phone stamped PROOF
+NAHI, trap tags, the store's silent soundbox), `merchantcheck` (store-device chips, a merchant-app payment
+card with amount / status / time ringed as each is checked, a "nothing came" rule), `pinflow` (receiving
+needs no PIN vs a PIN sends money out; a collect request on the store phone with Approve struck),
+`pendinghold` (POS bill with a spinning PENDING pill and a HOLD stamp, a polite line, check-before-retry, a
+double debit, manager chip) and `stamprecap` (recap lines tick on a bill, then a CONFIRMED stamp lands),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -187,7 +193,10 @@ to the drawer / printer / card machine, `printing` raises a receipt from the pri
 use `zoom: 1.2, focusY: 525` and a first-beat `camera: 860` so the reel frames both people), `scanlane` (hypermarket
 checkout from the side: belt with groceries, flatbed scanner and tower, POS, bagging shelf, lane pole;
 `trolley` adds the customer's loaded trolley in front of the bagging shelf and `lowerRing` circles its
-bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
+bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `gadget` (electronics
+accessories store: headphone pegboard, the cash desk, BILLING sign; `soundSay` makes the soundbox announce a
+payment in a lime pill; cashier at 1160, customer at 690; `arms: "show"` holds a phone out with a payment
+screen), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
@@ -280,7 +289,9 @@ three for a new course and let the owner pick:
    column callouts and a flagged double-scan row), `lookalike` (look-alike items table: pair, difference,
    action), `barcodeanat` (barcode with the digits highlighted + a no-scan decision flow and "kabhi nahi")
    and `scancard` (printable scanner-side card with four rules), `modecards` (cash / card / UPI cards: steps
-   and a "kabhi nahi" line each) and `recontable` (closing board, wrong tender vs right, gaps per mode). Block CSS is global: give new classes a
+   and a "kabhi nahi" line each) and `recontable` (closing board, wrong tender vs right, gaps per mode), `proofsides` (customer side vs store side:
+   what is and is not proof), `statusflow` (SUCCESS / PENDING / FAILED: steps and a line each) and `upicard`
+   (printable UPI payment check card). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
