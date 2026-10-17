@@ -293,6 +293,8 @@ export type Scene = SceneBase &
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
         tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
         rewind?: { at?: string; delay?: number }; // from this cue the shot plays backwards at 3x under a VHS rewind look
+        // option cards floating beside the shot; pick lights the chosen one
+        options?: { items: { icon: IconName; text: string; at?: string; delay?: number }[]; pick?: { index: number; label?: string; at?: string; delay?: number } };
         // live voice levels: one waveform row per person, loudness from keyframes [seconds, 0..1]
         levels?: { title?: string; rows: { who: string; color: 'coral' | 'lime'; env: [number, number][] }[]; at?: string; delay?: number; seconds: number };
         // freeze frame: the shot stops and greys, callouts ring the evidence
@@ -306,6 +308,23 @@ export type Scene = SceneBase &
         active?: number;
         reveal?: { at?: string; delay?: number }[];
         kicker?: string;
+      }
+    | {
+        // close-up of a pinned notice: lines get highlighted with margin notes; sticky notes slap on
+        type: 'docmemo';
+        title: string;
+        lines: string[];
+        marks?: { line: number; note?: string; at?: string; delay?: number }[];
+        stickies?: { text: string; at?: string; delay?: number }[];
+        tag?: string;
+      }
+    | {
+        // research result as bars that grow to their values
+        type: 'docstat';
+        kicker?: string;
+        bars: { label: string; value: number; hl?: boolean; at?: string; delay?: number }[];
+        caption?: { text: string; at?: string; delay?: number };
+        source?: string;
       }
     | {
         // clapperboard title card: "Take 1", "Take 2"

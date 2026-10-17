@@ -305,6 +305,8 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       case 'docshot':
         if (s.lowerThird) add('click', at(s.lowerThird.at, startF, 12) + Math.round((s.lowerThird.delay ?? 0) * fps) + 1, 0.22);
+        (s.options?.items ?? []).forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 20) + Math.round((x.delay ?? 0) * fps) + 2, 0.24));
+        if (s.options?.pick) add('pop-high', at(s.options.pick.at, startF, 0) + Math.round((s.options.pick.delay ?? 0) * fps) + 2, 0.34);
         if (s.rewind) add('whoosh', at(s.rewind.at, startF, 0) + Math.round((s.rewind.delay ?? 0) * fps), 0.36);
         if (s.freeze) {
           const f0 = at(s.freeze.at, startF, 30) + Math.round((s.freeze.delay ?? 0) * fps);
@@ -316,6 +318,14 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('whoosh-soft', startF, 0.24);
         (s.reveal ?? []).forEach((r, j) => add('tick', at(r.at, startF, 10 + j * 20) + Math.round((r.delay ?? 0) * fps) + 2, 0.3));
         if (s.active !== undefined) add('pop', startF + 14, 0.22);
+        break;
+      case 'docmemo':
+        add('whoosh-soft', startF, 0.2);
+        (s.marks ?? []).forEach((m, j) => add('tick', at(m.at, startF, 30 + j * 40) + Math.round((m.delay ?? 0) * fps) + 2, 0.28));
+        (s.stickies ?? []).forEach((x, j) => add('pop', at(x.at, startF, 30 + j * 30) + Math.round((x.delay ?? 0) * fps) + 2, 0.32));
+        break;
+      case 'docstat':
+        s.bars.forEach((x, j) => add('whoosh-soft', at(x.at, startF, 10 + j * 30) + Math.round((x.delay ?? 0) * fps), 0.2));
         break;
       case 'slate':
         add('whoosh-soft', startF, 0.22);

@@ -1,0 +1,585 @@
+{
+  "title": "Explaining Policy Without Being Rude",
+  "titleHi": "Policy samjhana, bina rude huye",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Ravivaar ki shaam. Sneha ji ek dress exchange karne aayi hain. Par bill kho gaya hai.",
+      "say": "रविवार की शाम। स्नेहा जी एक ड्रेस एक्सचेंज करने आई हैं। पर बिल खो गया है।",
+      "tag": "calm",
+      "start": 0.16,
+      "end": 5.52
+    },
+    {
+      "id": "l2",
+      "text": "Counter par Vikram hain. Is store ki policy saaf hai: exchange pandrah din ke andar, bill ke saath.",
+      "say": "काउंटर पर विक्रम हैं। इस स्टोर की पॉलिसी साफ़ है: एक्सचेंज पंद्रह दिन के अंदर, बिल के साथ।",
+      "tag": "calm",
+      "start": 6.232,
+      "end": 11.947
+    },
+    {
+      "id": "l3",
+      "text": "Sabse aasaan jawab hota hai: “Bill nahi hai, toh exchange nahi hoga. Policy hai.”",
+      "say": "सबसे आसान जवाब होता है: बिल नहीं है, तो एक्सचेंज नहीं होगा। पॉलिसी है।",
+      "tag": "serious",
+      "pauseBefore": "long",
+      "start": 13.104,
+      "end": 18.24
+    },
+    {
+      "id": "l4",
+      "text": "Baat sahi hai, par lehja ek band darwaaza hai. Customer ko lagta hai, store usse bach raha hai.",
+      "say": "बात सही है, पर लहजा एक बंद दरवाज़ा है। कस्टमर को लगता है, स्टोर उससे बच रहा है।",
+      "tag": "serious",
+      "start": 18.32,
+      "end": 24.56
+    },
+    {
+      "id": "l5",
+      "text": "Vikram pehle unki baat maante hain: “Bill kho jaana pareshaani ki baat hai, main samajh sakta hoon.”",
+      "say": "विक्रम पहले उनकी बात मानते हैं: बिल खो जाना परेशानी की बात है, मैं समझ सकता हूँ।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 24.64,
+      "end": 29.84
+    },
+    {
+      "id": "l6",
+      "text": "Phir policy ki wajah, ek line mein: “Bill se pata chalta hai dress kab aur kis daam par li gayi, taaki exchange sahi daam par ho.”",
+      "say": "फिर पॉलिसी की वजह, एक लाइन में: बिल से पता चलता है ड्रेस कब और किस दाम पर ली गई, ताकि एक्सचेंज सही दाम पर हो।",
+      "tag": "calm",
+      "start": 29.913,
+      "end": 37.6
+    },
+    {
+      "id": "l7",
+      "text": "Wajah batana chhoti baat nahi. Ek mashhoor research mein, bina wajah ki guzarish 60% logon ne maani. Wajah ke saath, 94% ne.",
+      "say": "वजह बताना छोटी बात नहीं। एक मशहूर रिसर्च में, बिना वजह की गुज़ारिश साठ प्रतिशत लोगों ने मानी। वजह के साथ, चौरानवे प्रतिशत ने।",
+      "tag": "serious",
+      "start": 37.68,
+      "end": 46.8
+    },
+    {
+      "id": "l8",
+      "text": "Phir woh batate hain ki kya ho sakta hai: “Aapka mobile number dijiye. Agar payment card ya UPI se hua tha, ya e-bill aaya tha, toh main system mein dhoondh leta hoon.”",
+      "say": "फिर वह बताते हैं कि क्या हो सकता है: आपका मोबाइल नंबर दीजिए। अगर पेमेंट कार्ड या यूपीआई से हुआ था, या ई-बिल आया था, तो मैं सिस्टम में ढूँढ लेता हूँ।",
+      "tag": "warmly",
+      "pauseBefore": "long",
+      "start": 46.88,
+      "end": 55.68
+    },
+    {
+      "id": "l9",
+      "text": "“Nahi” se shuru mat kijiye. Policy ke andar rehkar, raasta dhoondhiye.",
+      "say": "नहीं से शुरू मत कीजिए। पॉलिसी के अंदर रहकर, रास्ता ढूँढिए।",
+      "tag": "confident",
+      "start": 55.84,
+      "end": 60.24
+    },
+    {
+      "id": "l10",
+      "text": "Do minute baad, mobile number se e-bill mil jaata hai. Exchange ho jaata hai.",
+      "say": "दो मिनट बाद, मोबाइल नंबर से ई-बिल मिल जाता है। एक्सचेंज हो जाता है।",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "start": 60.32,
+      "end": 64.72
+    },
+    {
+      "id": "l11",
+      "text": "Aur agar koi raasta na bache, toh vinamrata se saaf mana kijiye, aur supervisor se baat karne ka vikalp dijiye.",
+      "say": "और अगर कोई रास्ता न बचे, तो विनम्रता से साफ़ मना कीजिए, और सुपरवाइज़र से बात करने का विकल्प दीजिए।",
+      "tag": "serious",
+      "start": 64.8,
+      "end": 71.52
+    },
+    {
+      "id": "l12",
+      "text": "Pehle samjhiye. Phir wajah bataaiye. Phir jo ho sakta hai, woh kijiye. Policy wahi, lehja naya.",
+      "say": "पहले समझिए। फिर वजह बताइए। फिर जो हो सकता है, वह कीजिए। पॉलिसी वही, लहजा नया।",
+      "tag": "confident",
+      "start": 71.6,
+      "end": 78.4
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "tag": "Udaaharan",
+      "stamp": {
+        "text": "Exchange counter · Ravivaar, shaam 5:30",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 300,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "camera": 1150
+          },
+          {
+            "at": "l1",
+            "delay": 0.5,
+            "customer": {
+              "x": 1690
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 4.6,
+            "customer": {
+              "look": "left"
+            },
+            "associate": {
+              "look": "right"
+            }
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1500,
+        "focusY": 470
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "lowerThird": {
+        "name": "Vikram",
+        "role": "Store associate",
+        "at": "l2",
+        "delay": 0.3
+      },
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1690,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "camera": 1520
+          }
+        ],
+        "zoom": 1.6,
+        "focusY": 440
+      },
+      "reel": {
+        "zoom": 1.3,
+        "camera": 1420,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "grade": "mono",
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "right",
+              "arms": "fold"
+            },
+            "customer": {
+              "x": 1690,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l3",
+            "delay": 2.0,
+            "bubble": {
+              "who": "associate",
+              "text": "Bill nahi, toh exchange nahi. Policy hai."
+            }
+          },
+          {
+            "at": "l4",
+            "delay": 3.4,
+            "customer": {
+              "look": "down"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 420
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1525,
+        "focusY": 455
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l5",
+      "push": [
+        1.02,
+        1.07
+      ],
+      "grade": "warm",
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1690,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "camera": 1400
+          }
+        ],
+        "zoom": 1.9,
+        "focusY": 480
+      },
+      "reel": {
+        "zoom": 1.6,
+        "camera": 1380,
+        "focusY": 530
+      }
+    },
+    {
+      "type": "docmemo",
+      "from": "l6",
+      "title": "EXCHANGE POLICY",
+      "lines": [
+        "Exchange: 15 din ke andar",
+        "Bill zaroori hai",
+        "Tags lage hone chahiye",
+        "Sale items: sirf exchange"
+      ],
+      "tag": "Udaaharan · is store ki policy",
+      "marks": [
+        {
+          "line": 1,
+          "note": "Kyon? Bill se tareekh aur daam pakka hota hai",
+          "at": "l6",
+          "delay": 2.4
+        }
+      ]
+    },
+    {
+      "type": "docstat",
+      "from": "l7",
+      "kicker": "Wajah batane ka asar",
+      "bars": [
+        {
+          "label": "Bina wajah ki guzarish",
+          "value": 60,
+          "at": "l7",
+          "delay": 3.5
+        },
+        {
+          "label": "Wajah ke saath",
+          "value": 94,
+          "hl": true,
+          "at": "l7",
+          "delay": 6.6
+        }
+      ],
+      "source": "Langer, Blank & Chanowitz (1978): photocopy machine ki line par ek prayog"
+    },
+    {
+      "type": "docshot",
+      "from": "l8",
+      "push": [
+        1,
+        1.05
+      ],
+      "options": {
+        "items": [
+          {
+            "icon": "phone",
+            "text": "Mobile number se e-bill",
+            "at": "l8",
+            "delay": 2.6
+          },
+          {
+            "icon": "rupee",
+            "text": "Card / UPI payment ka record",
+            "at": "l8",
+            "delay": 4.1
+          },
+          {
+            "icon": "search",
+            "text": "Store system mein purchase",
+            "at": "l8",
+            "delay": 7.3
+          }
+        ]
+      },
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1690,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 520
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1525,
+        "focusY": 600
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l9",
+      "kicker": "Yaad rakhiye",
+      "lines": [
+        {
+          "text": "“Nahi” se shuru mat kijiye.",
+          "at": "l9",
+          "delay": 0.1
+        },
+        {
+          "text": "Policy ke andar, raasta dhoondhiye.",
+          "at": "l9",
+          "delay": 1.6
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1,
+        1.05
+      ],
+      "stamp": {
+        "text": "2 minute baad",
+        "delay": 0.3
+      },
+      "options": {
+        "items": [
+          {
+            "icon": "phone",
+            "text": "Mobile number se e-bill",
+            "at": "l10",
+            "delay": 0
+          },
+          {
+            "icon": "rupee",
+            "text": "Card / UPI payment ka record",
+            "at": "l10",
+            "delay": 0
+          },
+          {
+            "icon": "search",
+            "text": "Store system mein purchase",
+            "at": "l10",
+            "delay": 0
+          }
+        ],
+        "pick": {
+          "index": 0,
+          "label": "Mil gaya",
+          "at": "l10",
+          "delay": 1.9
+        }
+      },
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1690,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l10",
+            "delay": 3.0,
+            "associate": {
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "zoom": 1.5,
+        "focusY": 520
+      },
+      "reel": {
+        "zoom": 1,
+        "camera": 1525,
+        "focusY": 600
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.06
+      ],
+      "tag": "Agar raasta na ho",
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1690,
+              "snap": true,
+              "look": "left"
+            },
+            "camera": 1380
+          }
+        ],
+        "zoom": 2,
+        "focusY": 480
+      },
+      "reel": {
+        "zoom": 1.6,
+        "camera": 1370,
+        "focusY": 530
+      }
+    },
+    {
+      "type": "docmemo",
+      "from": "l12",
+      "title": "EXCHANGE POLICY",
+      "lines": [
+        "Exchange: 15 din ke andar",
+        "Bill zaroori hai",
+        "Tags lage hone chahiye",
+        "Sale items: sirf exchange"
+      ],
+      "stickies": [
+        {
+          "text": "Pehle samjhiye",
+          "at": "l12",
+          "delay": 0.05
+        },
+        {
+          "text": "Wajah bataaiye",
+          "at": "l12",
+          "delay": 1.3
+        },
+        {
+          "text": "Jo ho sakta hai, kijiye",
+          "at": "l12",
+          "delay": 2.6
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

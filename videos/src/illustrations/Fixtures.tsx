@@ -983,3 +983,43 @@ export const DeliveryBoard: React.FC<{ x: number; y?: number }> = ({ x, y = FLOO
     ))}
   </g>
 );
+
+// ---------- fashion store: exchange counter
+
+// Wall cubbies of folded clothes (drawn behind the counter staff).
+export const Cubbies: React.FC<{ x: number; width?: number; y?: number; rows?: number }> = ({ x, width = 460, y = FLOOR - 560, rows = 3 }) => {
+  const cols = Math.floor(width / 92), cw = width / cols, ch = 84;
+  const COL = ['#C9785B', '#4B5D7C', '#E2D6C3', '#8FA89A', '#D9A441', '#B4677A', '#3A3D45', '#F2F0EA'];
+  return (
+    <g>
+      <rect x={x - 10} y={y - 10} width={width + 20} height={rows * ch + 20} rx={8} fill="#E4DCCF" />
+      {Array.from({ length: rows * cols }, (_, i) => {
+        const r = Math.floor(i / cols), c = i % cols;
+        const cx = x + c * cw, cy = y + r * ch;
+        const col = COL[(i * 3 + r) % COL.length];
+        return (
+          <g key={i}>
+            <rect x={cx + 4} y={cy + 4} width={cw - 8} height={ch - 8} rx={4} fill="#F3EEE6" />
+            {[0, 1, 2].map((k) => <rect key={k} x={cx + 12} y={cy + ch - 18 - k * 16} width={cw - 24} height={14} rx={4} fill={col} opacity={1 - k * 0.12} />)}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// Framed policy notice on the wall: a title bar and printed lines.
+export const PolicyBoard: React.FC<{ x: number; y?: number; w?: number }> = ({ x, y = FLOOR - 650, w = 210 }) => (
+  <g>
+    <rect x={x - 6} y={y - 6} width={w + 12} height={w * 0.86 + 12} rx={8} fill="#BDB5A6" />
+    <rect x={x} y={y} width={w} height={w * 0.86} rx={4} fill={P.surface} />
+    <rect x={x} y={y} width={w} height={w * 0.18} rx={4} fill={P.ink} />
+    <text x={x + w / 2} y={y + w * 0.125} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={w * 0.085} letterSpacing={1} fill={P.lime}>EXCHANGE POLICY</text>
+    {[0, 1, 2, 3].map((i) => (
+      <g key={i}>
+        <circle cx={x + w * 0.1} cy={y + w * (0.3 + i * 0.14)} r={w * 0.022} fill={P.ink} />
+        <rect x={x + w * 0.16} y={y + w * (0.28 + i * 0.14)} width={w * (0.7 - (i % 2) * 0.15)} height={w * 0.04} rx={3} fill={P.mutedSoft} />
+      </g>
+    ))}
+  </g>
+);

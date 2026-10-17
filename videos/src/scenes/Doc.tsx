@@ -108,10 +108,41 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       {scene.meter ? <Meter meter={scene.meter} top={R ? 1150 : imgBottom - 330} right={R ? pad : width - pad - 460} /> : null}
       {scene.talk ? <TalkBars talk={scene.talk} left={pad} top={R ? 1150 : imgBottom - 300} /> : null}
       {scene.notes ? <Notes notes={scene.notes} right={pad} top={R ? 1060 : imgTop + 60} /> : null}
+      {scene.options ? <Options options={scene.options} left={pad} top={R ? 990 : imgBottom - 380} /> : null}
       {scene.levels ? <Levels levels={scene.levels} left={pad} top={R ? 1070 : imgBottom - 300} /> : null}
       {scene.freeze && frozen ? <Callouts callouts={scene.freeze.callouts} f0={freezeF} /> : null}
       {scene.tracker ? <Tracker tracker={scene.tracker} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
     </AbsoluteFill>
+  );
+};
+
+// Option cards that slide in beside the shot; the pick turns lime with a tick.
+const Options: React.FC<{ options: NonNullable<Extract<Scene, { type: 'docshot' }>['options']>; left: number; top: number }> = ({ options, left, top }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const fs = options.items.map((it, i) => cue(it, 20 + i * 20));
+  const pickF = options.pick ? cue(options.pick, Infinity) : Infinity;
+  const picked = frame >= pickF;
+  const pp = spring({ frame: Number.isFinite(pickF) ? frame - pickF : -1, fps, config: SPRING.pop });
+  return (
+    <div style={{ position: 'absolute', left, top, width: R ? 960 : 520, display: 'flex', flexDirection: 'column', gap: R ? 12 : 10, fontFamily: FONT }}>
+      {options.items.map((it, i) => {
+        if (frame < fs[i]) return null;
+        const s = spring({ frame: frame - fs[i], fps, config: SPRING.soft });
+        const isPick = picked && options.pick?.index === i;
+        const dim = picked && !isPick;
+        return (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, background: isPick ? C.lime : 'rgba(255,255,255,0.94)', color: C.ink, borderRadius: 14, padding: R ? '12px 18px' : '10px 16px', boxShadow: '0 16px 30px -18px rgba(0,0,0,0.55)', opacity: Math.min(1, s * 1.4) * (dim ? 0.45 : 1), transform: `translateX(${(1 - s) * -40}px) scale(${isPick ? interpolate(pp, [0, 1], [0.96, 1.03]) : 1})`, transformOrigin: 'left center' }}>
+            <span style={{ width: R ? 46 : 40, height: R ? 46 : 40, borderRadius: 10, background: isPick ? C.ink : C.lime, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+              <Icon name={isPick ? 'check' : it.icon} size={R ? 28 : 24} strokeWidth={2.4} color={isPick ? C.lime : C.ink} />
+            </span>
+            <span style={{ fontSize: R ? 32 : 30, fontWeight: 720, letterSpacing: '-0.01em', lineHeight: 1.2, flex: 1 }}>{it.text}</span>
+            {isPick && options.pick?.label ? <span style={{ fontSize: R ? 24 : 20, fontWeight: 800, background: C.ink, color: C.lime, borderRadius: 999, padding: '4px 12px', whiteSpace: 'nowrap' }}>{options.pick.label}</span> : null}
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
@@ -578,6 +609,112 @@ export const DocInsert: React.FC<{ scene: Extract<Scene, { type: 'docinsert' }> 
     <AbsoluteFill style={{ background: '#CFC7BA', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 3px, rgba(0,0,0,0.03) 3px 7px), radial-gradient(ellipse at 40% 40%, #DAD3C7 0%, #C2B9AA 100%)' }}>
         {body}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Close-up of a pinned policy notice. Marks run a highlighter over a line and
+// add a handwritten note; sticky notes slap onto the board for a recap.
+export const DocMemo: React.FC<{ scene: Extract<Scene, { type: 'docmemo' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const R = useLayout().isReel;
+  const { height } = useVideoConfig();
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.05], clamp);
+  const marks = (scene.marks ?? []).map((m, i) => ({ ...m, f: cue(m, 30 + i * 40) }));
+  const stF = (scene.stickies ?? []).map((st, i) => cue(st, 30 + i * 30));
+  const sheet = R ? { x: 70, y: 280, w: 940, lh: 112, top: 170 } : { x: 190, y: 190, w: 880, lh: 104, top: 160 };
+  const lineY = (i: number) => sheet.top + i * sheet.lh;
+  const STICKY = [C.lime, '#F5E27A', '#F5B8C4', '#BFE0F5'];
+  return (
+    <AbsoluteFill style={{ background: '#D8CFC2', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, background: 'radial-gradient(ellipse at 40% 40%, #E6DED2 0%, #CFC5B6 100%)' }}>
+        {/* the sheet */}
+        <div style={{ position: 'absolute', left: sheet.x, top: sheet.y, width: sheet.w, height: sheet.top + scene.lines.length * sheet.lh + 40, background: '#FFFFFF', borderRadius: 6, boxShadow: '0 30px 60px -30px rgba(0,0,0,0.55)', transform: 'rotate(-1.2deg)', fontFamily: FONT }}>
+          <div style={{ position: 'absolute', left: sheet.w / 2 - 50, top: -16, width: 100, height: 34, background: 'rgba(240,235,220,0.85)', transform: 'rotate(2deg)' }} />
+          <div style={{ margin: '34px 40px 0', background: C.ink, borderRadius: 6, padding: R ? '14px 22px' : '12px 22px', color: C.lime, fontSize: R ? 40 : 38, fontWeight: 800, letterSpacing: '0.08em' }}>{scene.title}</div>
+          {scene.lines.map((ln, i) => {
+            const m = marks.find((x) => x.line === i);
+            const hp = m ? interpolate(frame - m.f, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
+            const np = m ? interpolate(frame - m.f - 10, [0, 12], [0, 1], clamp) : 0;
+            return (
+              <div key={i} style={{ position: 'absolute', left: 44, right: 40, top: lineY(i), display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+                  <span style={{ width: 14, height: 14, borderRadius: '50%', background: C.ink, flexShrink: 0 }} />
+                  <span style={{ position: 'relative', fontSize: R ? 40 : 40, fontWeight: 700, color: C.ink, letterSpacing: '-0.01em' }}>
+                    <span style={{ position: 'absolute', left: -6, right: `calc(${(1 - hp) * 100}% - 6px)`, top: '18%', bottom: '8%', background: 'rgba(197,248,42,0.6)', borderRadius: 4 }} />
+                    <span style={{ position: 'relative' }}>{ln}</span>
+                  </span>
+                </div>
+                {m?.note && np > 0 && R ? <div style={{ marginLeft: 32, fontSize: 32, fontWeight: 720, fontStyle: 'italic', color: '#B4492F', opacity: np }}>↳ {m.note}</div> : null}
+              </div>
+            );
+          })}
+        </div>
+        {/* margin notes (landscape) */}
+        {!R ? marks.map((m, i) => {
+          if (!m.note) return null;
+          const np = interpolate(frame - m.f - 10, [0, 12], [0, 1], clamp);
+          if (np <= 0) return null;
+          const y = sheet.y + lineY(m.line) + 6;
+          return (
+            <div key={i} style={{ position: 'absolute', left: sheet.x + sheet.w + 40, top: y, display: 'flex', alignItems: 'center', gap: 14, opacity: np, transform: `translateX(${(1 - np) * -20}px)`, fontFamily: FONT }}>
+              <span style={{ fontSize: 44, fontWeight: 800, color: '#B4492F' }}>←</span>
+              <span style={{ fontSize: 38, fontWeight: 740, fontStyle: 'italic', color: '#B4492F', maxWidth: 700, lineHeight: 1.2 }}>{m.note}</span>
+            </div>
+          );
+        }) : null}
+        {/* sticky notes */}
+        {(scene.stickies ?? []).map((st, i) => {
+          if (frame < stF[i]) return null;
+          const s = spring({ frame: frame - stF[i], fps, config: { damping: 12, stiffness: 180, mass: 0.7 } });
+          const rot = [-4, 3, -2, 4][i % 4];
+          const pos = R ? { left: 70 + i * 316, top: Math.min(height - 760, 1010) } : { left: sheet.x + sheet.w + 70 + (i % 2) * 20, top: 190 + i * 210 };
+          return (
+            <div key={i} style={{ position: 'absolute', ...pos, width: R ? 296 : 330, minHeight: R ? 170 : 170, background: STICKY[i % STICKY.length], borderRadius: 4, padding: R ? '18px 20px' : '20px 24px', boxShadow: '0 22px 30px -18px rgba(0,0,0,0.5)', transform: `rotate(${rot}deg) scale(${interpolate(s, [0, 1], [1.3, 1])})`, opacity: Math.min(1, s * 2), fontFamily: FONT, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <span style={{ fontSize: R ? 26 : 26, fontWeight: 800, color: 'rgba(21,23,28,0.55)' }}>{i + 1}</span>
+              <span style={{ fontSize: R ? 36 : 40, fontWeight: 800, color: C.ink, letterSpacing: '-0.02em', lineHeight: 1.1 }}>{st.text}</span>
+            </div>
+          );
+        })}
+        {scene.tag ? <div style={{ position: 'absolute', right: R ? 60 : 96, top: R ? 236 : 168, fontFamily: FONT, fontSize: R ? 26 : 22, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.95)', background: 'rgba(14,15,18,0.6)', borderRadius: 6, padding: '6px 12px' }}>{scene.tag}</div> : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// A research result as bars growing to their values, with a caption.
+export const DocStat: React.FC<{ scene: Extract<Scene, { type: 'docstat' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const fs = scene.bars.map((b, i) => cue(b, 10 + i * 30));
+  const capF = scene.caption ? cue(scene.caption, 200) : Infinity;
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const trackW = R ? 900 : 1100;
+  const cp = interpolate(frame - capF, [0, 14], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ width: R ? 920 : 1400, display: 'flex', flexDirection: 'column', gap: R ? 44 : 40, marginTop: R ? -140 : 0 }}>
+        {scene.kicker ? <div style={{ fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+        {scene.bars.map((b, i) => {
+          const p = interpolate(frame - fs[i], [0, 26], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          const shown = frame >= fs[i];
+          return (
+            <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 12, opacity: shown ? 1 : 0.25 }}>
+              <div style={{ fontSize: R ? 38 : 36, fontWeight: 700, color: C.surface }}>{b.label}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+                <div style={{ position: 'relative', width: trackW, height: R ? 56 : 52, borderRadius: 12, background: 'rgba(255,255,255,0.08)', flexShrink: 0 }}>
+                  <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${b.value * p}%`, borderRadius: 12, background: b.hl ? C.lime : '#8E9098' }} />
+                </div>
+                <div style={{ fontSize: R ? 64 : 72, fontWeight: 800, color: b.hl ? C.lime : C.surface, fontVariantNumeric: 'tabular-nums', minWidth: 160 }}>{Math.round(b.value * p)}%</div>
+              </div>
+            </div>
+          );
+        })}
+        {scene.caption && frame >= capF ? <div style={{ fontSize: R ? 40 : 42, fontWeight: 720, color: C.surface, opacity: cp, transform: `translateY(${(1 - cp) * 10}px)`, lineHeight: 1.25 }}>{scene.caption.text}</div> : null}
+        {scene.source ? <div style={{ fontSize: R ? 24 : 22, fontWeight: 560, color: 'rgba(255,255,255,0.5)', opacity: k }}>{scene.source}</div> : null}
       </div>
     </AbsoluteFill>
   );

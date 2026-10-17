@@ -59,7 +59,7 @@ import { Swipe } from './scenes/Swipe';
 import { Loop } from './scenes/Loop';
 import { Tower } from './scenes/Tower';
 import { NoteCard } from './scenes/NoteCard';
-import { Chapter, DocBuild, DocCard, DocChrome, DocInsert, DocRedact, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
+import { Chapter, DocBuild, DocCard, DocChrome, DocInsert, DocMemo, DocRedact, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -129,6 +129,8 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'doctrio': return <DocTrio scene={scene} />;
     case 'slate': return <Slate scene={scene} />;
     case 'docbuild': return <DocBuild scene={scene} />;
+    case 'docmemo': return <DocMemo scene={scene} />;
+    case 'docstat': return <DocStat scene={scene} />;
   }
 };
 
