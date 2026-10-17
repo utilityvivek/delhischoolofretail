@@ -1222,3 +1222,74 @@ export const TesterTable: React.FC<{ x: number; width?: number }> = ({ x, width 
     </g>
   );
 };
+
+// ---------- hypermarket checkout
+
+// One checkout lane seen side on: conveyor counter with a POS screen and a
+// numbered lane light on a pole (lime when open); a closed lane has a stand sign.
+export const CheckoutLane: React.FC<{ x: number; n: number; open: boolean; width?: number }> = ({ x, n, open, width = 340 }) => {
+  const top = FLOOR - 230;
+  return (
+    <g>
+      {/* lane light pole */}
+      <rect x={x + 6} y={FLOOR - 640} width={12} height={420} fill={P.steel} />
+      <rect x={x - 34} y={FLOOR - 720} width={92} height={92} rx={14} fill={open ? P.lime : '#5A5C66'} stroke={P.ink} strokeWidth={5} />
+      <text x={x + 12} y={FLOOR - 655} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={60} fill={open ? P.ink : '#8E9098'}>{n}</text>
+      {/* counter + belt */}
+      <rect x={x} y={top} width={width} height={224} rx={12} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x - 8} y={top - 16} width={width - 60} height={22} rx={8} fill="#2F3238" />
+      {Array.from({ length: Math.floor((width - 80) / 26) }, (_, i) => <rect key={i} x={x + 4 + i * 26} y={top - 12} width={3} height={14} fill="#4A4D55" />)}
+      <rect x={x + 20} y={top + 40} width={width - 40} height={10} rx={4} fill={P.lime} opacity={0.8} />
+      {/* POS screen at the far end */}
+      <g transform={`translate(${x + width - 50} ${top - 14})`}>
+        <rect x={-6} y={-60} width={12} height={60} fill={P.steel} />
+        <rect x={-58} y={-150} width={116} height={92} rx={10} fill={P.ink} />
+        <rect x={-50} y={-142} width={100} height={76} rx={5} fill={open ? '#2F3A4A' : '#24262B'} />
+        {open ? <rect x={-40} y={-130} width={50} height={10} rx={4} fill={P.lime} /> : null}
+      </g>
+      {!open ? (
+        <g transform={`translate(${x + 90} ${top - 16})`}>
+          <path d="M-46 0 L-30 -86 L30 -86 L46 0 Z" fill="#E5484D" stroke={P.ink} strokeWidth={3} />
+          <text x={0} y={-36} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={22} fill={P.surface}>CLOSED</text>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// Background shoppers standing in a line, all the same size (a real queue), a
+// few with baskets.
+export const QueueLine: React.FC<{ x: number; count?: number; gap?: number }> = ({ x, count = 3, gap = 120 }) => (
+  <g opacity={0.6}>
+    {Array.from({ length: count }, (_, i) => {
+      const cx = x + i * gap, h = [0, 14, -10, 6][i % 4];
+      return (
+        <g key={i} transform={`translate(${cx} ${FLOOR})`}>
+          <circle cx={0} cy={-392 + h} r={36} fill="#B9BBC2" />
+          <rect x={-46} y={-350 + h} width={92} height={190 - h} rx={30} fill="#C9CBD1" />
+          <rect x={-38} y={-170} width={32} height={166} rx={12} fill="#B9BBC2" />
+          <rect x={6} y={-170} width={32} height={166} rx={12} fill="#B9BBC2" />
+          {i % 2 === 0 ? <g><rect x={30} y={-250} width={62} height={44} rx={6} fill="#D9A3A3" /><path d="M36 -250 Q61 -280 86 -250" stroke="#B07A7A" strokeWidth={5} fill="none" /></g> : null}
+        </g>
+      );
+    })}
+  </g>
+);
+
+// Low impulse rack by the tills: gum, chocolate and batteries.
+export const ImpulseRack: React.FC<{ x: number; width?: number }> = ({ x, width = 240 }) => {
+  const top = FLOOR - 300;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={294} rx={8} fill="#3A3D45" />
+      {[0, 1, 2].map((r) => (
+        <g key={r}>
+          <rect x={x + 10} y={top + 80 + r * 80} width={width - 20} height={8} rx={3} fill="#E9E9E4" />
+          {Array.from({ length: Math.floor((width - 30) / 30) }, (_, i) => <rect key={i} x={x + 16 + i * 30} y={top + 46 + r * 80} width={22} height={34} rx={4} fill={['#D9A441', '#C9785B', '#8FA89A', '#E3A9A0', '#6E80A0'][(i + r) % 5]} />)}
+        </g>
+      ))}
+      <rect x={x} y={top - 34} width={width} height={34} rx={8} fill={P.lime} />
+      <text x={x + width / 2} y={top - 10} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={780} fontSize={20} letterSpacing={2} fill={P.ink}>QUICK PICKS</text>
+    </g>
+  );
+};

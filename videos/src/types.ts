@@ -473,6 +473,35 @@ export type Scene = SceneBase &
         foot?: { text: string; at?: string; delay?: number };
       }
     | {
+        // top-down checkout map: lanes as rows (columns on reels), customers as dots; a lane opens,
+        // a wrong move (the back of the line rushes) and the right move (the front goes) play on cue
+        type: 'docqueue';
+        kicker?: string;
+        lanes: { n: number; open: boolean; count: number }[];
+        you?: { lane: number; pos: number; label: string }; // lane index, slot from the front
+        open?: { lane: number; at?: string; delay?: number };
+        wrong?: { lane: number; to: number; label: string; at?: string; delay?: number };
+        right?: { lane: number; to: number; label: string; at?: string; delay?: number };
+        caption?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // an hourglass between two columns: what makes a wait feel long vs short, pair by pair
+        type: 'dochourglass';
+        title: string;
+        left: string;
+        right: string;
+        pairs: { long: string; short: string; at?: string; delay?: number }[];
+        source?: string;
+      }
+    | {
+        // a POS receipt printing out line by line as the recap, with a total
+        type: 'docreceipt';
+        head: string;
+        items: { text: string; at?: string; delay?: number }[];
+        total?: { label: string; value: string; at?: string; delay?: number };
+        foot?: string;
+      }
+    | {
         type: 'chapter';
         num: string;
         title: string;

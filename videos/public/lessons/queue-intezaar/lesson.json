@@ -1,0 +1,676 @@
+{
+  "title": "Long Queues and Waiting Complaints",
+  "titleHi": "Lambi queue aur intezaar ki shikayat",
+  "course": "Customer service",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Shaam saat baje, ek hypermarket ka checkout. Paanch counter hain, par chal sirf do rahe hain.",
+      "say": "शाम सात बजे, एक हाइपरमार्केट का चेकआउट। पाँच काउंटर हैं, पर चल सिर्फ़ दो रहे हैं।",
+      "tag": "calm",
+      "start": 0.12,
+      "end": 6.05
+    },
+    {
+      "id": "l2",
+      "text": "Line mein Nikhil ji hain. Haath mein tokri, aur das minute se khade hain.",
+      "say": "लाइन में निखिल जी हैं। हाथ में टोकरी, और दस मिनट से खड़े हैं।",
+      "tag": "calm",
+      "start": 6.68,
+      "end": 11.03
+    },
+    {
+      "id": "l3",
+      "text": "Aakhir woh poochh hi lete hain: “Kitni der aur lagegi? Baaki counter band kyon hain?”",
+      "say": "आख़िर वो पूछ ही लेते हैं: “कितनी देर और लगेगी? बाकी काउंटर बंद क्यों हैं?”",
+      "tag": "serious",
+      "start": 11.08,
+      "end": 15.83
+    },
+    {
+      "id": "l4",
+      "text": "Floor par Priya hain. Aksar aise mein jawab hota hai: “Sir, sab line mein hain. Wait kar lijiye.”",
+      "say": "फ़्लोर पर प्रिया हैं। अक्सर ऐसे में जवाब होता है: “सर, सब लाइन में हैं। वेट कर लीजिए।”",
+      "tag": "calm",
+      "start": 15.88,
+      "end": 21.59
+    },
+    {
+      "id": "l5",
+      "text": "Baat sach hai. Par isse intezaar aur lamba lagne lagta hai.",
+      "say": "बात सच है। पर इससे इंतज़ार और लंबा लगने लगता है।",
+      "tag": "serious",
+      "start": 21.64,
+      "end": 25.423
+    },
+    {
+      "id": "l6",
+      "text": "Intezaar par David Maister ka ek mashhoor lekh hai. Uske mutaabik, bina wajah ka intezaar zyaada lamba lagta hai.",
+      "say": "इंतज़ार पर डेविड मेस्टर का एक मशहूर लेख है। उसके मुताबिक़, बिना वजह का इंतज़ार ज़्यादा लंबा लगता है।",
+      "tag": "confident",
+      "start": 25.473,
+      "end": 32.31
+    },
+    {
+      "id": "l7",
+      "text": "Jiska samay pata na ho, woh bhi. Aur khaali khade rehkar kiya gaya intezaar bhi.",
+      "say": "जिसका समय पता ना हो, वो भी। और ख़ाली खड़े रहकर किया गया इंतज़ार भी।",
+      "tag": "calm",
+      "start": 32.36,
+      "end": 37.43
+    },
+    {
+      "id": "l8",
+      "text": "Aur jo intezaar nainsaafi lage, woh sabse zyaada chubhta hai.",
+      "say": "और जो इंतज़ार नाइंसाफ़ी लगे, वो सबसे ज़्यादा चुभता है।",
+      "tag": "serious",
+      "start": 37.48,
+      "end": 41.43
+    },
+    {
+      "id": "l9",
+      "text": "Ab Priya ka tareeka. Pehle, intezaar ko maaniye: “Nikhil ji, maafi chahti hoon, aapko rukna pada.”",
+      "say": "अब प्रिया का तरीका। पहले, इंतज़ार को मानिए: “निखिल जी, माफ़ी चाहती हूँ, आपको रुकना पड़ा।”",
+      "tag": "warmly",
+      "start": 41.48,
+      "end": 48.07
+    },
+    {
+      "id": "l10",
+      "text": "Phir wajah aur samay, sach-sach: “Shaam ki bheed hai. Main supervisor se teesra counter khulwa rahi hoon. Lagbhag paanch minute.”",
+      "say": "फिर वजह और समय, सच-सच: “शाम की भीड़ है। मैं सुपरवाइज़र से तीसरा काउंटर खुलवा रही हूँ। लगभग पाँच मिनट।”",
+      "tag": "calm",
+      "start": 48.12,
+      "end": 55.83
+    },
+    {
+      "id": "l11",
+      "text": "Phir intezaar ko kaam mein badaliye. Priya line mein hi poochh leti hain: payment kaise karenge, carry bag chahiye ya nahi.",
+      "say": "फिर इंतज़ार को काम में बदलिए। प्रिया लाइन में ही पूछ लेती हैं: पेमेंट कैसे करेंगे, कैरी बैग चाहिए या नहीं।",
+      "tag": "calm",
+      "start": 55.88,
+      "end": 62.71
+    },
+    {
+      "id": "l12",
+      "text": "Aur jab naya counter khule, toh jo peeche se daudkar pahunche, unhe nahi. Line mein sabse aage wale ko bulaaiye.",
+      "say": "और जब नया काउंटर खुले, तो जो पीछे से दौड़कर पहुँचे, उन्हें नहीं। लाइन में सबसे आगे वाले को बुलाइए।",
+      "tag": "confident",
+      "start": 62.76,
+      "end": 69.11
+    },
+    {
+      "id": "l13",
+      "text": "Line mein sabse zaroori yahi hai: sabko lage ki baari sahi kram mein aayi.",
+      "say": "लाइन में सबसे ज़रूरी यही है: सबको लगे कि बारी सही क्रम में आई।",
+      "tag": "calm",
+      "start": 69.16,
+      "end": 73.83
+    },
+    {
+      "id": "l14",
+      "text": "Teen minute baad, Nikhil ji ki baari aa jaati hai. Intezaar hua, par shikayat nahi.",
+      "say": "तीन मिनट बाद, निखिल जी की बारी आ जाती है। इंतज़ार हुआ, पर शिकायत नहीं।",
+      "tag": "warmly",
+      "start": 73.88,
+      "end": 78.79
+    },
+    {
+      "id": "l15",
+      "text": "Intezaar maaniye. Wajah aur sahi samay bataaiye. Intezaar ko kaam mein badaliye. Aur baari, hamesha sahi kram mein.",
+      "say": "इंतज़ार मानिए। वजह और सही समय बताइए। इंतज़ार को काम में बदलिए। और बारी, हमेशा सही क्रम में।",
+      "tag": "confident",
+      "start": 78.84,
+      "end": 86.77
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docqueue",
+      "from": "l1",
+      "kicker": "Checkout · shaam 7 baje",
+      "lanes": [
+        {
+          "n": 1,
+          "open": true,
+          "count": 6
+        },
+        {
+          "n": 2,
+          "open": true,
+          "count": 7
+        },
+        {
+          "n": 3,
+          "open": false,
+          "count": 0
+        },
+        {
+          "n": 4,
+          "open": false,
+          "count": 0
+        },
+        {
+          "n": 5,
+          "open": false,
+          "count": 0
+        }
+      ],
+      "you": {
+        "lane": 1,
+        "pos": 4,
+        "label": "Nikhil ji"
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "stamp": {
+        "text": "Hypermarket checkout · shaam 7:05",
+        "delay": 0.2
+      },
+      "visual": {
+        "set": "checkout",
+        "cast": {
+          "associate": "priya",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 1040,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "camera": 1250
+          }
+        ],
+        "zoom": 0.85
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1150,
+        "focusY": 470
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "grade": "warm",
+      "push": [
+        1.02,
+        1.08
+      ],
+      "visual": {
+        "set": "checkout",
+        "cast": {
+          "associate": "priya",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1040,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "talk"
+            },
+            "camera": 1000
+          }
+        ],
+        "zoom": 1.9,
+        "focusY": 440
+      },
+      "reel": {
+        "zoom": 1.3,
+        "camera": 1040,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l4",
+      "grade": "mono",
+      "push": [
+        1,
+        1.06
+      ],
+      "meter": {
+        "label": "Chidh",
+        "points": [
+          {
+            "value": 0.45,
+            "at": "l4",
+            "delay": 0.3
+          },
+          {
+            "value": 0.72,
+            "at": "l4",
+            "delay": 3.29
+          },
+          {
+            "value": 0.9,
+            "at": "l5",
+            "delay": 2.44
+          }
+        ]
+      },
+      "visual": {
+        "set": "checkout",
+        "cast": {
+          "associate": "priya",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1040,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "camera": 930
+          },
+          {
+            "at": "l4",
+            "delay": 3.29,
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, sab line mein hain. Wait kar lijiye."
+            }
+          },
+          {
+            "at": "l5",
+            "delay": 0.5,
+            "customer": {
+              "look": "down"
+            }
+          }
+        ],
+        "zoom": 1.3,
+        "focusY": 390
+      },
+      "reel": {
+        "zoom": 0.75,
+        "camera": 930,
+        "focusY": 400
+      }
+    },
+    {
+      "type": "dochourglass",
+      "from": "l6",
+      "title": "Intezaar kitna lamba lagta hai",
+      "left": "Lamba lagta hai",
+      "right": "Chhota lagta hai",
+      "pairs": [
+        {
+          "long": "Bina wajah",
+          "short": "Wajah pata ho",
+          "at": "l6",
+          "delay": 3.97
+        },
+        {
+          "long": "Samay pata nahi",
+          "short": "Samay pata ho",
+          "at": "l7",
+          "delay": 0.05
+        },
+        {
+          "long": "Khaali khade",
+          "short": "Kuch kaam mein",
+          "at": "l7",
+          "delay": 2.6
+        },
+        {
+          "long": "Nainsaafi lage",
+          "short": "Sahi kram mein",
+          "at": "l8",
+          "delay": 0.84
+        }
+      ],
+      "source": "David Maister, The Psychology of Waiting Lines (1985)"
+    },
+    {
+      "type": "docshot",
+      "from": "l9",
+      "grade": "warm",
+      "push": [
+        1,
+        1.05
+      ],
+      "tracker": {
+        "labels": [
+          "Maaniye",
+          "Wajah + samay",
+          "Kaam mein",
+          "Sahi kram"
+        ],
+        "active": 0
+      },
+      "visual": {
+        "set": "checkout",
+        "cast": {
+          "associate": "priya",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1040,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "camera": 930
+          }
+        ],
+        "zoom": 1.6,
+        "focusY": 440
+      },
+      "reel": {
+        "zoom": 0.95,
+        "camera": 930,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1.02,
+        1.07
+      ],
+      "tracker": {
+        "labels": [
+          "Maaniye",
+          "Wajah + samay",
+          "Kaam mein",
+          "Sahi kram"
+        ],
+        "active": 1
+      },
+      "visual": {
+        "set": "checkout",
+        "cast": {
+          "associate": "priya",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "x": 1040,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "camera": 960
+          }
+        ],
+        "zoom": 1.9,
+        "focusY": 430
+      },
+      "reel": {
+        "zoom": 1.05,
+        "camera": 930,
+        "focusY": 520
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.04
+      ],
+      "tracker": {
+        "labels": [
+          "Maaniye",
+          "Wajah + samay",
+          "Kaam mein",
+          "Sahi kram"
+        ],
+        "active": 2
+      },
+      "visual": {
+        "set": "checkout",
+        "cast": {
+          "associate": "priya",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 1040,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "camera": 1150
+          },
+          {
+            "at": "l11",
+            "delay": 2.31,
+            "associate": {
+              "x": 1220,
+              "look": "left",
+              "mouth": "talk"
+            }
+          },
+          {
+            "at": "l11",
+            "delay": 3.04,
+            "customer": {
+              "look": "right"
+            }
+          }
+        ],
+        "zoom": 1.1,
+        "focusY": 460
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1150,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "docqueue",
+      "from": "l12",
+      "kicker": "Naya counter khula",
+      "lanes": [
+        {
+          "n": 1,
+          "open": true,
+          "count": 6
+        },
+        {
+          "n": 2,
+          "open": true,
+          "count": 7
+        },
+        {
+          "n": 3,
+          "open": false,
+          "count": 0
+        },
+        {
+          "n": 4,
+          "open": false,
+          "count": 0
+        },
+        {
+          "n": 5,
+          "open": false,
+          "count": 0
+        }
+      ],
+      "you": {
+        "lane": 1,
+        "pos": 4,
+        "label": "Nikhil ji"
+      },
+      "open": {
+        "lane": 2,
+        "at": "l12",
+        "delay": 0.3
+      },
+      "wrong": {
+        "lane": 1,
+        "to": 2,
+        "label": "Peeche se daude",
+        "at": "l12",
+        "delay": 1.84
+      },
+      "right": {
+        "lane": 1,
+        "to": 2,
+        "label": "Aage wale ki baari",
+        "at": "l12",
+        "delay": 4.56
+      },
+      "caption": {
+        "text": "Baari, sahi kram mein",
+        "at": "l13",
+        "delay": 0.4
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l14",
+      "push": [
+        1,
+        1.04
+      ],
+      "stamp": {
+        "text": "Teen minute baad",
+        "delay": 0.2
+      },
+      "visual": {
+        "set": "checkout",
+        "cast": {
+          "associate": "priya",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 800,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1460,
+              "snap": true,
+              "look": "right",
+              "arms": "bag",
+              "mouth": "smile"
+            },
+            "camera": 1300
+          }
+        ],
+        "zoom": 1.1,
+        "focusY": 460,
+        "laneOpen": true,
+        "queue": 2
+      },
+      "reel": {
+        "zoom": 0.9,
+        "camera": 1500,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "docreceipt",
+      "from": "l15",
+      "head": "DSR CHECKOUT",
+      "items": [
+        {
+          "text": "Intezaar maaniye",
+          "at": "l15",
+          "delay": 0.05
+        },
+        {
+          "text": "Wajah + sahi samay",
+          "at": "l15",
+          "delay": 1.48
+        },
+        {
+          "text": "Intezaar ko kaam mein",
+          "at": "l15",
+          "delay": 3.68
+        },
+        {
+          "text": "Baari sahi kram mein",
+          "at": "l15",
+          "delay": 5.72
+        }
+      ],
+      "total": {
+        "label": "SHIKAYAT",
+        "value": "0",
+        "at": "l15",
+        "delay": 6.4
+      },
+      "foot": "Intezaar hua · par sahi tarah"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

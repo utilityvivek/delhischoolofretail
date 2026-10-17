@@ -1,0 +1,201 @@
+{
+  "title": "Long Queues and Waiting Complaints",
+  "subtitle": "Line ko hamesha chhota nahi kiya ja sakta, par intezaar ko halka kiya ja sakta hai: maaniye, wajah aur samay bataaiye, intezaar ko kaam mein badaliye, aur baari sahi kram mein.",
+  "learn": [
+    "Intezaar kyon lamba lagta hai: chaar niyam",
+    "Line mein khade customer se kya kahein",
+    "Naya counter khule toh baari kaise dein"
+  ],
+  "readTime": "6 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Long Queues and Waiting Complaints",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Ghatna",
+          "title": "Paanch counter, do khule"
+        },
+        {
+          "t": "story",
+          "icon": "cart",
+          "text": "Shaam saat baje, ek hypermarket ka checkout. Paanch counter hain, par chal sirf do rahe hain. Line mein Nikhil ji das minute se khade hain, haath mein tokri. Aakhir woh poochh lete hain: “Kitni der aur lagegi? Baaki counter band kyon hain?” Floor par Priya hain."
+        },
+        {
+          "t": "hourglass",
+          "title": "Intezaar kab lamba lagta hai",
+          "pairs": [
+            [
+              "Bina wajah ka",
+              "Wajah pata ho"
+            ],
+            [
+              "Kitni der, pata nahi",
+              "Samay pata ho"
+            ],
+            [
+              "Khaali khade",
+              "Kuch kaam mein"
+            ],
+            [
+              "Nainsaafi lage",
+              "Baari sahi kram mein"
+            ]
+          ],
+          "source": "David Maister, The Psychology of Waiting Lines (1985) ke kuch niyam. Yeh lekh ke niyam hain, kisi ek store ke aankde nahi."
+        },
+        {
+          "t": "dialog",
+          "title": "Priya ne kaise sambhaala",
+          "lines": [
+            [
+              "Nikhil ji",
+              "Kitni der aur lagegi? Baaki counter band kyon hain?",
+              "r"
+            ],
+            [
+              "Priya",
+              "Nikhil ji, maafi chahti hoon, aapko rukna pada.",
+              ""
+            ],
+            [
+              "Priya",
+              "Shaam ki bheed hai. Main supervisor se teesra counter khulwa rahi hoon. Lagbhag paanch minute.",
+              ""
+            ],
+            [
+              "Priya",
+              "Tab tak bataaiye, payment kaise karenge? Carry bag chahiye?",
+              ""
+            ],
+            [
+              "Nikhil ji",
+              "UPI se. Bag nahi chahiye.",
+              "r"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Intezaar ko halka karne ke chaar kadam"
+        },
+        {
+          "t": "steps4",
+          "items": [
+            {
+              "t": "Intezaar maaniye",
+              "d": "Line mein khade customer ko dekhiye, aur sabse pehle unke intezaar ko maaniye.",
+              "say": "Maafi chahti hoon, aapko rukna pada.",
+              "avoid": "“Sab line mein hain, wait kijiye.”"
+            },
+            {
+              "t": "Wajah aur sahi samay",
+              "d": "Kyon der ho rahi hai, aur kitni der lagegi, sach-sach bataaiye. Samay thoda zyaada bataaiye, kam nahi.",
+              "say": "Shaam ki bheed hai. Lagbhag paanch minute.",
+              "avoid": "“Bas do second” jab das minute lagein."
+            },
+            {
+              "t": "Intezaar ko kaam mein",
+              "d": "Line mein hi woh kaam karaaiye jo billing par samay leta hai.",
+              "say": "Payment kaise karenge? Carry bag chahiye?",
+              "avoid": "Customer ko khaali khada chhod dena."
+            },
+            {
+              "t": "Baari sahi kram mein",
+              "d": "Naya counter khule toh line mein sabse aage wale ko bulaaiye.",
+              "say": "Aap pehle se line mein the, aaiye, counter teen par.",
+              "avoid": "Jo pehle daud kar pahunche, unka bill pehle."
+            }
+          ]
+        },
+        {
+          "t": "lanemap",
+          "title": "Naya counter khula: kisko bulaayein?",
+          "wrong": "Peeche se daude",
+          "wrongWhy": "Jo line mein sabse peeche the, woh pehle pahunch gaye. Baaki sabko nainsaafi lagti hai.",
+          "right": "Aage wale ki baari",
+          "rightWhy": "Line mein sabse aage wale ko naye counter par bulaaiye. Baaki sab ek kadam aage badhte hain."
+        },
+        {
+          "t": "tip",
+          "title": "Line badhe toh pehle hi bataaiye",
+          "text": "Line lambi hone lage, toh shikayat ka intezaar mat kijiye. Store ke SOP ke hisaab se supervisor ko pehle hi bataaiye, taaki counter samay par khule."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Till ke liye taiyaari"
+        },
+        {
+          "t": "queuecard",
+          "head": "Queue card · apne store ke hisaab se bhariye",
+          "rows": [
+            {
+              "when": "Line mein ____ se zyaada log hon",
+              "do": "Supervisor ko bataaiye: naya counter khulwaaiye"
+            },
+            {
+              "when": "Koi customer ____ minute se zyaada ruka ho",
+              "do": "Khud jaakar maafi, wajah aur sahi samay bataaiye"
+            },
+            {
+              "when": "Line mein intezaar ho raha ho",
+              "do": "Payment ka tareeka, carry bag, e-bill pehle poochh lijiye"
+            },
+            {
+              "when": "Naya counter khule",
+              "do": "Line mein sabse aage wale ko bulaaiye"
+            }
+          ],
+          "foot": "Khaali jagah store manager ke saath bhariye · Delhi School of Retail"
+        },
+        {
+          "t": "quiz",
+          "title": "Jaldi jaanchiye: intezaar halka hoga ya bhaari?",
+          "items": [
+            {
+              "q": "“Bas do second, sir.” (aur das minute lagte hain)"
+            },
+            {
+              "q": "“Shaam ki bheed hai, lagbhag paanch minute. Tab tak payment ka tareeka bata dijiye.”"
+            },
+            {
+              "q": "Naya counter khulte hi jo customer pehle daud kar aaye, unka bill pehle."
+            },
+            {
+              "q": "“Aap line mein sabse aage the, aaiye counter teen par.”"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Bhaari: samay ka galat vaada",
+            "Halka: wajah + samay + kaam",
+            "Bhaari: nainsaafi",
+            "Halka: sahi kram"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Line chhoti na ho sake, toh intezaar halka kijiye.",
+          "hl": "intezaar halka",
+          "sub": "Maaniye · Wajah aur samay · Kaam mein · Sahi kram"
+        }
+      ]
+    }
+  ]
+}

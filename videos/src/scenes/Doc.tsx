@@ -1805,3 +1805,210 @@ export const DocFlow: React.FC<{ scene: Extract<Scene, { type: 'docflow' }> }> =
     </AbsoluteFill>
   );
 };
+
+// ---------- devices for "Lambi queue aur intezaar"
+
+// A top-down checkout map. Lanes are rows (columns on a reel) with the till at
+// the end; customers are dots. A closed lane can light up; then the wrong move
+// (the back of the line rushes over) and the right move (the front goes, the
+// rest step up) play on their cues.
+export const DocQueue: React.FC<{ scene: Extract<Scene, { type: 'docqueue' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const n = scene.lanes.length;
+  const openF = scene.open ? cue(scene.open, Infinity) : Infinity;
+  const wrongF = scene.wrong ? cue(scene.wrong, Infinity) : Infinity;
+  const rightF = scene.right ? cue(scene.right, Infinity) : Infinity;
+  const capF = scene.caption ? cue(scene.caption, Infinity) : Infinity;
+  const mv = (f: number, d = 22) => interpolate(frame - f, [0, d], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  // geometry: slot k of lane i (k = 0 is the front, next to the till)
+  const L = R
+    ? { x0: 120, x1: width - 120, tillY: 330, step: 92, top: 300, bottom: 1300 }
+    : { y0: 210, y1: 800, tillX: 1560, step: 92 };
+  const laneC = (i: number) => (R ? (L as any).x0 + ((i + 0.5) * ((L as any).x1 - (L as any).x0)) / n : (L as any).y0 + ((i + 0.5) * ((L as any).y1 - (L as any).y0)) / n);
+  const pos = (i: number, slot: number) => (R ? { x: laneC(i), y: (L as any).tillY + 120 + slot * (L as any).step } : { x: (L as any).tillX - 120 - slot * (L as any).step, y: laneC(i) });
+  const laneOpen = (i: number) => scene.lanes[i].open || (scene.open?.lane === i && frame >= openF);
+  const wrongP = mv(wrongF);
+  const undo = Number.isFinite(rightF) ? interpolate(frame - rightF, [0, 10], [1, 0], clamp) : 1;
+  const rightP = mv(rightF, 24);
+  const dots: React.ReactNode[] = [];
+  scene.lanes.forEach((ln, i) => {
+    for (let s = 0; s < ln.count; s++) {
+      let p = pos(i, s);
+      let col = '#8E9098', ring: string | null = null;
+      const op = 1;
+      const isYou = scene.you && scene.you.lane === i && scene.you.pos === s;
+      if (scene.right && scene.right.lane === i) {
+        if (s === 0) { const a = pos(i, 0), b = pos(scene.right.to, 0); p = { x: a.x + (b.x - a.x) * rightP, y: a.y + (b.y - a.y) * rightP }; if (rightP > 0) ring = C.lime; }
+        else { const a = pos(i, s), b = pos(i, s - 1); p = { x: a.x + (b.x - a.x) * rightP, y: a.y + (b.y - a.y) * rightP }; }
+      }
+      if (scene.wrong && scene.wrong.lane === i && s === ln.count - 1 && wrongP > 0) {
+        // the back of the line rushes to the new till, then goes back to its place
+        const b = pos(scene.wrong.to, 0);
+        const t = wrongP * undo;
+        p = { x: p.x + (b.x - p.x) * t, y: p.y + (b.y - p.y) * t };
+        if (undo > 0.02) ring = RED;
+      }
+      if (isYou) { col = C.lime; }
+      dots.push(
+        <g key={`${i}-${s}`} opacity={op}>
+          <circle cx={p.x} cy={p.y} r={R ? 30 : 28} fill={col} stroke={ring ?? 'rgba(0,0,0,0.35)'} strokeWidth={ring ? 7 : 3} />
+          {isYou ? <text x={p.x} y={p.y - (R ? 46 : 44)} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={R ? 30 : 28} fill={C.lime}>{scene.you!.label}</text> : null}
+        </g>,
+      );
+    }
+  });
+  const tag = (txt: string, x: number, y: number, col: string, p: number, mark: string) => (p <= 0.01 ? null : (
+    <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%, -100%)', opacity: p, display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(14,15,18,0.9)', border: `3px solid ${col}`, color: C.surface, borderRadius: 12, padding: R ? '8px 16px' : '8px 16px', fontFamily: FONT, fontSize: R ? 30 : 30, fontWeight: 760, whiteSpace: 'nowrap' }}>
+      <span style={{ color: col, fontWeight: 900 }}>{mark}</span>{txt}
+    </div>
+  ));
+  const wTo = scene.wrong ? pos(scene.wrong.to, 0) : { x: 0, y: 0 };
+  const rTo = scene.right ? pos(scene.right.to, 0) : { x: 0, y: 0 };
+  return (
+    <AbsoluteFill style={{ background: '#1B1D21', fontFamily: FONT }}>
+      {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 236 : 166, textAlign: 'center', fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.kicker}</div> : null}
+      <svg width={width} height={R ? 1920 : 1080} style={{ position: 'absolute', inset: 0 }}>
+        {/* floor tiles */}
+        {Array.from({ length: 30 }, (_, j) => <line key={j} x1={j * 80} y1={0} x2={j * 80} y2={1920} stroke="rgba(255,255,255,0.03)" strokeWidth={2} />)}
+        {scene.lanes.map((ln, i) => {
+          const on = laneOpen(i);
+          const lit = scene.open?.lane === i ? mv(openF, 8) : on ? 1 : 0;
+          if (R) {
+            const x = laneC(i), w = (L as any).x1 - (L as any).x0;
+            return (
+              <g key={i}>
+                <rect x={x - w / n / 2 + 10} y={(L as any).tillY - 70} width={w / n - 20} height={120} rx={14} fill={on ? '#2E3238' : '#24262B'} stroke={on ? C.lime : '#3A3C42'} strokeWidth={4} />
+                <text x={x} y={(L as any).tillY + 10} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={52} fill={on ? C.lime : '#55575E'}>{ln.n}</text>
+                <circle cx={x + w / n / 2 - 34} cy={(L as any).tillY - 46} r={10} fill={on ? C.lime : '#4A4C52'} opacity={0.4 + 0.6 * lit} />
+                <line x1={x} y1={(L as any).tillY + 70} x2={x} y2={(L as any).bottom} stroke="rgba(255,255,255,0.07)" strokeWidth={w / n - 60} strokeLinecap="round" />
+              </g>
+            );
+          }
+          const y = laneC(i), h = ((L as any).y1 - (L as any).y0) / n;
+          return (
+            <g key={i}>
+              <line x1={240} y1={y} x2={(L as any).tillX - 40} y2={y} stroke="rgba(255,255,255,0.06)" strokeWidth={h - 34} strokeLinecap="round" />
+              <rect x={(L as any).tillX} y={y - h / 2 + 10} width={180} height={h - 20} rx={14} fill={on ? '#2E3238' : '#24262B'} stroke={on ? C.lime : '#3A3C42'} strokeWidth={4} />
+              <text x={(L as any).tillX + 70} y={y + 18} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={820} fontSize={50} fill={on ? C.lime : '#55575E'}>{ln.n}</text>
+              <circle cx={(L as any).tillX + 142} cy={y} r={11} fill={on ? C.lime : '#4A4C52'} opacity={0.4 + 0.6 * lit} />
+              {!on ? <text x={(L as any).tillX + 200} y={y + 10} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={24} fill="#6A6C72">band</text> : null}
+            </g>
+          );
+        })}
+        {dots}
+      </svg>
+      {scene.wrong ? tag(scene.wrong.label, wTo.x, wTo.y - (R ? 60 : 50), RED, Math.min(wrongP, undo), '✕') : null}
+      {scene.right ? tag(scene.right.label, rTo.x, rTo.y - (R ? 60 : 50), C.lime, rightP, '✓') : null}
+      {scene.caption && frame >= capF ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 1330 : 820, textAlign: 'center', fontSize: R ? 40 : 38, fontWeight: 760, color: C.surface, opacity: mv(capF, 12) }}>{scene.caption.text}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+// An hourglass between two columns: what makes a wait feel long (left) and
+// what makes it feel short (right), lit pair by pair while the sand runs.
+export const DocHourglass: React.FC<{ scene: Extract<Scene, { type: 'dochourglass' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const k = spring({ frame: frame - 2, fps, config: SPRING.soft });
+  const fs = scene.pairs.map((p, i) => cue(p, 20 + i * 50));
+  const t = interpolate(frame, [0, duration], [0.08, 0.9], clamp);
+  const gw = R ? 220 : 240, gh = R ? 380 : 520;
+  const gx = width / 2 - gw / 2, gy = R ? 280 : 200;
+  const half = gh / 2 - 20;
+  const topSand = half * (1 - t), botSand = half * t;
+  const row = (txt: string, on: boolean, p: number, side: 'l' | 'r') => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 14, justifyContent: side === 'l' ? 'flex-end' : 'flex-start', opacity: on ? Math.min(1, p * 1.4) : 0.15, transform: `translateX(${(1 - p) * (side === 'l' ? -20 : 20)}px)`, minHeight: R ? 96 : 92 }}>
+      {side === 'r' ? <span style={{ width: 14, height: 14, borderRadius: '50%', background: C.lime, flexShrink: 0 }} /> : null}
+      <span style={{ fontSize: R ? 34 : 40, fontWeight: 760, color: side === 'l' ? CORAL : C.surface, letterSpacing: '-0.02em', lineHeight: 1.1, textAlign: side === 'l' ? 'right' : 'left' }}>{txt}</span>
+      {side === 'l' ? <span style={{ width: 14, height: 14, borderRadius: '50%', background: CORAL, flexShrink: 0 }} /> : null}
+    </div>
+  );
+  const colW = R ? 470 : 560;
+  return (
+    <AbsoluteFill style={{ background: NIGHT, fontFamily: FONT }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 220 : 164, textAlign: 'center', fontSize: R ? 30 : 28, fontWeight: 760, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.title}</div>
+      <svg width={gw + 40} height={gh + 40} style={{ position: 'absolute', left: gx - 20, top: gy + (R ? 30 : 20) }}>
+        <g transform="translate(20 20)">
+          <rect x={-10} y={-10} width={gw + 20} height={18} rx={6} fill="#8C6A4F" />
+          <rect x={-10} y={gh - 8} width={gw + 20} height={18} rx={6} fill="#8C6A4F" />
+          <path d={`M10 8 L${gw - 10} 8 Q${gw - 10} ${gh * 0.3} ${gw / 2 + 12} ${gh / 2} Q${gw - 10} ${gh * 0.7} ${gw - 10} ${gh - 8} L10 ${gh - 8} Q10 ${gh * 0.7} ${gw / 2 - 12} ${gh / 2} Q10 ${gh * 0.3} 10 8 Z`} fill="rgba(227,232,234,0.12)" stroke="rgba(255,255,255,0.5)" strokeWidth={4} />
+          <clipPath id="hgTop"><path d={`M10 8 L${gw - 10} 8 Q${gw - 10} ${gh * 0.3} ${gw / 2 + 12} ${gh / 2} L${gw / 2 - 12} ${gh / 2} Q10 ${gh * 0.3} 10 8 Z`} /></clipPath>
+          <clipPath id="hgBot"><path d={`M${gw / 2 - 12} ${gh / 2} L${gw / 2 + 12} ${gh / 2} Q${gw - 10} ${gh * 0.7} ${gw - 10} ${gh - 8} L10 ${gh - 8} Q10 ${gh * 0.7} ${gw / 2 - 12} ${gh / 2} Z`} /></clipPath>
+          <rect x={0} y={gh / 2 - topSand} width={gw} height={topSand} fill="#E8C27A" clipPath="url(#hgTop)" />
+          <rect x={0} y={gh - 8 - botSand} width={gw} height={botSand} fill="#E8C27A" clipPath="url(#hgBot)" />
+          <line x1={gw / 2} y1={gh / 2} x2={gw / 2} y2={gh - 8 - botSand} stroke="#E8C27A" strokeWidth={4} strokeDasharray="6 6" strokeDashoffset={-frame * 2} />
+        </g>
+      </svg>
+      {/* column heads */}
+      <div style={{ position: 'absolute', ...(R ? { left: 50, width: colW, top: gy + gh + 90 } : { right: width / 2 + gw / 2 + 60, width: colW, top: 230 }), textAlign: R ? 'left' : 'right', fontSize: R ? 24 : 24, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: CORAL, opacity: k }}>{scene.left}</div>
+      <div style={{ position: 'absolute', ...(R ? { right: 50, width: colW, top: gy + gh + 90, textAlign: 'right' } : { left: width / 2 + gw / 2 + 60, width: colW, top: 230 }), fontSize: R ? 24 : 24, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.lime, opacity: k }}>{scene.right}</div>
+      <div style={{ position: 'absolute', ...(R ? { left: 50, width: colW, top: gy + gh + 140 } : { right: width / 2 + gw / 2 + 60, width: colW, top: 290 }), display: 'flex', flexDirection: 'column', gap: R ? 10 : 14 }}>
+        {scene.pairs.map((p, i) => <React.Fragment key={i}>{R ? (
+          <div style={{ opacity: frame >= fs[i] ? 1 : 0.15 }}><span style={{ fontSize: 32, fontWeight: 760, color: CORAL }}>{p.long}</span></div>
+        ) : row(p.long, frame >= fs[i], interpolate(frame - fs[i], [0, 12], [0, 1], clamp), 'l')}</React.Fragment>)}
+      </div>
+      <div style={{ position: 'absolute', ...(R ? { right: 50, width: colW, top: gy + gh + 140 } : { left: width / 2 + gw / 2 + 60, width: colW, top: 290 }), display: 'flex', flexDirection: 'column', gap: R ? 10 : 14 }}>
+        {scene.pairs.map((p, i) => <React.Fragment key={i}>{R ? (
+          <div style={{ textAlign: 'right', opacity: frame >= fs[i] ? 1 : 0.15 }}><span style={{ fontSize: 32, fontWeight: 760, color: C.surface }}>{p.short}</span></div>
+        ) : row(p.short, frame >= fs[i], interpolate(frame - fs[i] - 6, [0, 12], [0, 1], clamp), 'r')}</React.Fragment>)}
+      </div>
+      {scene.source ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 1290 : 790, textAlign: 'center', fontSize: R ? 22 : 22, fontWeight: 560, color: 'rgba(255,255,255,0.5)', opacity: k }}>{scene.source}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+// A POS receipt printing out of a till printer, one line per point, ending in a total.
+export const DocReceipt: React.FC<{ scene: Extract<Scene, { type: 'docreceipt' }> }> = ({ scene }) => {
+  const { frame, fps, at } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const fs = scene.items.map((it, i) => cue(it, 20 + i * 30));
+  const totF = scene.total ? cue(scene.total, Infinity) : Infinity;
+  const lineH = R ? 82 : 66;
+  const W = R ? 760 : 700;
+  const printed = fs.filter((f) => frame >= f).length + (frame >= totF ? 1.6 : 0);
+  const lastF = Math.max(...fs.filter((f) => frame >= f), frame >= totF ? totF : -Infinity);
+  const feed = Number.isFinite(lastF) ? interpolate(frame - lastF, [0, 10], [0, 1], clamp) : 0;
+  const paperH = 120 + Math.max(0, printed - 1 + feed) * lineH;
+  const top = R ? 300 : 150;
+  const mono = 'ui-monospace, Menlo, monospace';
+  return (
+    <AbsoluteFill style={{ background: '#2A2C30', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 30%, #3A3D42 0%, #1E1F23 100%)' }} />
+      {/* paper */}
+      <div style={{ position: 'absolute', left: width / 2 - W / 2 + 30, top: top + 96, width: W - 60, height: paperH, background: '#FFFEFA', boxShadow: '0 30px 50px -30px rgba(0,0,0,0.7)', overflow: 'hidden', clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 12px), 96% 100%, 92% calc(100% - 12px), 88% 100%, 84% calc(100% - 12px), 80% 100%, 76% calc(100% - 12px), 72% 100%, 68% calc(100% - 12px), 64% 100%, 60% calc(100% - 12px), 56% 100%, 52% calc(100% - 12px), 48% 100%, 44% calc(100% - 12px), 40% 100%, 36% calc(100% - 12px), 32% 100%, 28% calc(100% - 12px), 24% 100%, 20% calc(100% - 12px), 16% 100%, 12% calc(100% - 12px), 8% 100%, 4% calc(100% - 12px), 0 100%)' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 14, padding: '0 34px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ textAlign: 'center', fontFamily: FONT, fontSize: R ? 30 : 28, fontWeight: 840, letterSpacing: '0.18em', color: C.ink, height: 70, display: 'flex', alignItems: 'center', justifyContent: 'center', borderBottom: '3px dashed #B9BBC2' }}>{scene.head}</div>
+          {scene.items.map((it, i) => frame >= fs[i] ? (
+            <div key={i} style={{ height: lineH, display: 'flex', alignItems: 'center', gap: 16, fontFamily: mono, fontSize: R ? 32 : 28, fontWeight: 700, color: C.ink }}>
+              <span style={{ color: '#6A6C75' }}>1 x</span>
+              <span style={{ flex: 1, fontFamily: FONT, fontSize: R ? 36 : 32, fontWeight: 760, letterSpacing: '-0.01em' }}>{it.text}</span>
+              <span style={{ color: '#3E6B12', fontWeight: 900 }}>✓</span>
+            </div>
+          ) : null)}
+          {scene.total && frame >= totF ? (
+            <div style={{ height: lineH * 1.6, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderTop: '3px dashed #B9BBC2' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', fontFamily: mono, fontSize: R ? 36 : 32, fontWeight: 900, color: C.ink }}>
+                <span>{scene.total.label}</span><span style={{ fontSize: R ? 60 : 54, background: C.lime, padding: '0 14px', borderRadius: 6 }}>{scene.total.value}</span>
+              </div>
+              {scene.foot ? <div style={{ textAlign: 'center', fontSize: R ? 24 : 22, fontWeight: 600, color: '#6A6C75', marginTop: 6 }}>{scene.foot}</div> : null}
+            </div>
+          ) : null}
+        </div>
+      </div>
+      {/* printer */}
+      <div style={{ position: 'absolute', left: width / 2 - W / 2, top, width: W, height: 110, borderRadius: 22, background: 'linear-gradient(180deg, #3B3E44, #202226)', boxShadow: '0 20px 40px -20px rgba(0,0,0,0.8)' }}>
+        <div style={{ position: 'absolute', left: 40, right: 40, bottom: 14, height: 12, borderRadius: 6, background: '#0B0B0D' }} />
+        <div style={{ position: 'absolute', left: 34, top: 26, width: 14, height: 14, borderRadius: '50%', background: C.lime, boxShadow: `0 0 12px ${C.lime}` }} />
+        <div style={{ position: 'absolute', right: 34, top: 20, fontSize: 20, fontWeight: 800, letterSpacing: '0.2em', color: '#8E9098' }}>POS · LANE 2</div>
+      </div>
+    </AbsoluteFill>
+  );
+};

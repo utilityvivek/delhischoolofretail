@@ -391,6 +391,22 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.foot) add('chime', d(s.foot, 0) + 2, 0.26);
         break;
       }
+      case 'docqueue': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        if (s.open) add('click', d(s.open, 0) + 2, 0.4);
+        if (s.wrong) { add('whoosh', d(s.wrong, 0), 0.3); add('pop', d(s.wrong, 0) + 16, 0.3); }
+        if (s.right) { add('whoosh-soft', d(s.right, 0), 0.3); add('chime', d(s.right, 0) + 18, 0.26); }
+        if (s.caption) add('tick', d(s.caption, 0) + 2, 0.24);
+        break;
+      }
+      case 'dochourglass':
+        add('whoosh-soft', startF + 2, 0.22);
+        s.pairs.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 50) + Math.round((x.delay ?? 0) * fps) + 2, 0.28));
+        break;
+      case 'docreceipt':
+        s.items.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 30) + Math.round((x.delay ?? 0) * fps) + 1, 0.3));
+        if (s.total) add('chime', at(s.total.at, startF, 0) + Math.round((s.total.delay ?? 0) * fps) + 2, 0.28);
+        break;
       case 'slate':
         add('whoosh-soft', startF, 0.22);
         add('click', startF + 12, 0.6);

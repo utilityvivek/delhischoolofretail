@@ -406,6 +406,13 @@ const BLOCK = {
   handoff: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="hof">${b.steps.map((st, i) => `<div class="hof-c"><b class="hof-n">${i + 1}</b><b class="hof-t">${esc(st.t)}</b><p>${esc(st.d)}</p><q>${esc(st.say)}</q></div>`).join('<span class="hof-ar">→</span>')}</div>`,
   // a printable handover slip
   handslip: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="hsl"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, counter par rakhiye')}</span><div class="hsl-in"><div class="hsl-h"><b>Handover</b><span>Kisse: ________ &nbsp;→&nbsp; Kisko: ________ &nbsp; Samay: ______</span></div>${b.rows.map((r, i) => `<div class="hsl-r"><span>${i + 1} · ${esc(r)}</span><i></i></div>`).join('')}<div class="hsl-f">${esc(b.foot ?? 'Customer ke saamne bataaiye · saath rahiye')}</div></div></div>`,
+  // what makes a wait feel long vs short, around a small hourglass
+  hourglass: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="hg"><div class="hg-c l"><span class="hg-k">${esc(b.left ?? 'Lamba lagta hai')}</span>${b.pairs.map((p) => `<p>${esc(p[0])}</p>`).join('')}</div><svg class="hg-i" viewBox="0 0 60 100" width="60" height="100"><rect x="4" y="2" width="52" height="6" rx="2" fill="#8C6A4F"/><rect x="4" y="92" width="52" height="6" rx="2" fill="#8C6A4F"/><path d="M10 8 L50 8 Q50 34 32 50 Q50 66 50 92 L10 92 Q10 66 28 50 Q10 34 10 8 Z" fill="#F6F6F2" stroke="#15171C" stroke-width="2.5"/><path d="M16 22 L44 22 Q42 36 30 44 Q18 36 16 22 Z" fill="#E8C27A"/><path d="M14 92 L46 92 Q44 78 30 72 Q16 78 14 92 Z" fill="#E8C27A"/></svg><div class="hg-c r"><span class="hg-k">${esc(b.right ?? 'Chhota lagta hai')}</span>${b.pairs.map((p) => `<p>${esc(p[1])}</p>`).join('')}</div>${b.source ? `<div class="hg-s">${esc(b.source)}</div>` : ''}</div>`,
+  // two small top-down lane maps: the wrong move and the right move when a till opens
+  lanemap: (b) => { const map = (good) => { const dots = (lane, n, hl) => Array.from({ length: n }, (_, i) => `<circle cx="${150 - i * 20}" cy="${lane}" r="7" fill="${hl === i ? (good ? '#C5F82A' : '#D9534F') : '#B9BBC2'}" stroke="#15171C" stroke-width="1.2"/>`).join(''); const mover = good ? 0 : 5; const from = [150 - mover * 20, 30]; return `<svg viewBox="0 0 220 96" width="100%"><rect x="168" y="20" width="40" height="20" rx="4" fill="#2E3238"/><text x="188" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#C5F82A">2</text><rect x="168" y="58" width="40" height="20" rx="4" fill="#2E3238" stroke="#C5F82A" stroke-width="1.5"/><text x="188" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#C5F82A">3</text>${dots(30, 6, mover)}<path d="M${from[0]} ${from[1] + 8} Q${from[0] + 20} 66 158 68" stroke="${good ? '#7FB069' : '#D9534F'}" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#a${good ? 'g' : 'b'})"/><defs><marker id="a${good ? 'g' : 'b'}" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="${good ? '#7FB069' : '#D9534F'}"/></marker></defs></svg>`; };
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lm"><div class="lm-c no"><span>✕ ${esc(b.wrong)}</span>${map(false)}<p>${esc(b.wrongWhy)}</p></div><div class="lm-c ok"><span>✓ ${esc(b.right)}</span>${map(true)}<p>${esc(b.rightWhy)}</p></div></div>`; },
+  // a printable queue card for the till, with blanks for the store's own numbers
+  queuecard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="qc"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, till ke paas lagaaiye')}</span><div class="qc-in"><div class="qc-h"><i></i><b>${esc(b.head)}</b></div>${b.rows.map((r) => `<div class="qc-r"><b>${esc(r.when)}</b><span>${esc(r.do)}</span></div>`).join('')}<div class="qc-f">${esc(b.foot ?? '')}</div></div></div>`,
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -1004,6 +1011,29 @@ const BLOCKS_CSS = `
 .hsl-r span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8A6A12; white-space: nowrap; }
 .hsl-r i { flex: 1; border-bottom: 1.5px dashed #B8A970; height: 14px; }
 .hsl-f { font-size: 10px; font-weight: 700; color: #8E9098; text-align: right; padding-top: 6px; }
+.hg { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: center; gap: 8px; background: #15171C; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+.hg-c p { margin: 0; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 13px; font-weight: 750; color: #fff; }
+.hg-c.l { text-align: right; }
+.hg-c.l p { color: #F0A58A; }
+.hg-k { display: block; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8E9098; margin-bottom: 2px; }
+.hg-c.r .hg-k { color: #C5F82A; }
+.hg-i { justify-self: center; }
+.hg-s { grid-column: 1 / -1; font-size: 10px; color: rgba(255,255,255,.5); text-align: center; margin-top: 4px; }
+.lm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.lm-c { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 12px; padding: 9px 12px; }
+.lm-c.no { border-top: 5px solid #D9534F; }
+.lm-c.ok { border-top: 5px solid #C5F82A; }
+.lm-c span { font-size: 12.5px; font-weight: 800; }
+.lm-c.no span { color: #B4492F; }
+.lm-c p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.4; color: #33353D; }
+.qc { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 14px 0 12px; }
+.qc-in { background: #fff; border: 1.5px solid #15171C; border-radius: 12px; overflow: hidden; }
+.qc-h { background: #C5F82A; display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.qc-h i { width: 12px; height: 12px; border-radius: 3px; background: #15171C; }
+.qc-h b { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+.qc-r { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #ECEAE3; font-size: 12px; line-height: 1.4; }
+.qc-r b { font-weight: 800; }
+.qc-f { font-size: 10px; font-weight: 700; color: #8E9098; padding: 6px 12px; text-align: right; }
 `;
 
 const html = e.pages
