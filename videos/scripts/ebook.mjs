@@ -338,6 +338,11 @@ const BLOCK = {
   ladder: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="lad">${b.steps.map((st, i) => `<div class="ls ${i === b.fit ? 'fit' : ''} ${i === b.steps.length - 1 && i !== b.fit ? 'top' : ''}" style="height:${(b.base ?? 104) + i * (b.rise ?? 26)}px">${i === b.fit && b.fitLabel ? `<i class="lf">${icon('user', undefined, 12)} ${esc(b.fitLabel)}</i>` : ''}<span>${esc(st.tier)}</span><b>${esc(st.label)}</b>${st.sub ? `<p>${esc(st.sub)}</p>` : ''}<strong>${esc(st.price)}</strong></div>`).join('')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`,
   // a printable index card: reason chip, what the customer says, the reply; dashed cut line around it
   script: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="scut"><span class="scis">✂ ${esc(b.cut ?? 'Kaat kar counter ke paas rakhiye')}</span><div class="scard"><div class="sc-h"><i>Script card</i><b>${esc(b.head)}</b></div>${b.rows.map((r) => `<div class="sc-r"><span class="sc-tag">${esc(r.tag)}</span><div><em class="sc-cue">${esc(r.cue)}</em><p>${esc(r.reply)}</p></div></div>`).join('')}${b.foot ? `<div class="sc-f">${esc(b.foot)}</div>` : ''}</div></div>`,
+  // big numbers side by side, each with a label and a sub-line; caption below
+  stats: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="stats">${b.items.map((it) => `<div class="st ${it.hl ? 'hl' : ''}"><b>${esc(it.value)}</b><span>${esc(it.label)}</span><em>${esc(it.sub ?? '')}</em></div>`).join(b.vs ? '<i class="st-vs">vs</i>' : '')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`,
+  // two products head to head: shared features band, difference rows, verdict side
+  versus: (b) => { const col = (s) => `<div class="vs-h ${b.verdict?.side === s ? 'pick' : ''}">${b.verdict?.side === s ? `<i>${esc(b.verdict.text)}</i>` : ''}<b>${esc(b[s].name)}</b><span>${esc(b[s].sub ?? '')}</span></div>`;
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="vsg"><div class="vs-top">${col('left')}<div class="vs-x">VS</div>${col('right')}</div><div class="vs-same"><span>${esc(b.sameLabel ?? 'Dono mein')}</span>${b.same.map((x) => `<em>✓ ${esc(x)}</em>`).join('')}</div>${b.diffs.map((d) => `<div class="vs-r"><div class="${d.pick === 'left' ? 'on' : ''}">${esc(d.left)}</div><span>${esc(d.label)}</span><div class="${d.pick === 'right' ? 'on' : ''}">${esc(d.right)}</div></div>`).join('')}</div>${b.caption ? `<p class="cap">${esc(b.caption)}</p>` : ''}`; },
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -593,6 +598,29 @@ const BLOCKS_CSS = `
 .sc-cue { display: block; background: none; padding: 0; font-size: 11px; color: #6A6C75; font-weight: 600; }
 .sc-r p { font-size: 13px; line-height: 1.4; font-weight: 650; margin-top: 1px; }
 .sc-f { padding: 7px 14px; font-size: 11.5px; color: #464852; background: #F6F6F2; }
+.stats { display: flex; align-items: stretch; gap: 10px; margin: 4px 0 4px; }
+.st { flex: 1; background: #fff; border: 1.5px solid #E4E4DE; border-radius: 14px; padding: 12px 16px; }
+.st b { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.st span { display: block; font-size: 12.5px; font-weight: 650; color: #464852; margin-top: 4px; }
+.st em { display: inline-block; margin-top: 8px; background: #EEEEE8; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 720; }
+.st.hl { background: #C5F82A; border-color: #15171C; }
+.st.hl em { background: #15171C; color: #C5F82A; }
+.st-vs { align-self: center; font-style: normal; font-weight: 800; color: #6A6C75; font-size: 14px; }
+.vsg { background: #fff; border: 1.5px solid #E4E4DE; border-radius: 16px; padding: 12px; }
+.vs-top { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: stretch; gap: 8px; }
+.vs-h { position: relative; text-align: center; border: 1.5px solid #E4E4DE; border-radius: 12px; padding: 12px 8px 9px; }
+.vs-h b { display: block; font-size: 16px; }
+.vs-h span { font-size: 11.5px; color: #6A6C75; font-weight: 600; }
+.vs-h.pick { border: 2px solid #15171C; background: rgba(197,248,42,.25); }
+.vs-h i { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; background: #15171C; color: #C5F82A; border-radius: 999px; padding: 1px 9px; font-size: 10.5px; font-weight: 760; }
+.vs-x { align-self: center; justify-self: center; width: 36px; height: 36px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+.vs-same { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; background: #F3F3EE; border-radius: 10px; padding: 7px 10px; margin: 8px 0 6px; }
+.vs-same span { font-size: 10px; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; color: #6A6C75; margin-right: 4px; }
+.vs-same em { background: #fff; border: 1px solid #15171C; border-radius: 999px; padding: 1px 8px; font-size: 11.5px; font-weight: 650; }
+.vs-r { display: grid; grid-template-columns: 1fr 120px 1fr; gap: 8px; align-items: center; padding: 3px 0; }
+.vs-r div { text-align: center; border: 1.5px solid #E4E4DE; border-radius: 9px; padding: 5px; font-size: 13.5px; font-weight: 700; }
+.vs-r div.on { background: #C5F82A; border-color: #15171C; }
+.vs-r span { text-align: center; font-size: 11.5px; color: #464852; font-weight: 650; }
 /* cover variants */
 .cv-lime { background: #C5F82A !important; color: #15171C; }
 .cv-lime .kicker { color: #15171C; opacity: .7; }

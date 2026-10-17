@@ -183,6 +183,36 @@ export type Scene = SceneBase &
         rows: { step: string; line: string; at?: string; delay?: number }[];
       }
     | {
+        type: 'narrow';
+        items: { label: string; sub?: string; color?: string; big?: boolean }[];
+        keep: number[];
+        narrow: { at?: string; delay?: number };
+        counter?: { from: string; to: string };
+      }
+    | {
+        type: 'rank';
+        title?: string;
+        items: { label: string; sub?: string; icon?: IconName }[];
+        picks: { index: number; at?: string; delay?: number }[];
+        dim?: { at?: string; delay?: number };
+      }
+    | {
+        type: 'versus';
+        left: { name: string; sub?: string; price?: string; color?: string; big?: boolean };
+        right: { name: string; sub?: string; price?: string; color?: string; big?: boolean };
+        same: { text: string; at?: string; delay?: number }[];
+        sameLabel?: string;
+        diffs: { label: string; left: string; right: string; pick?: 'left' | 'right'; at?: string; delay?: number }[];
+        verdict?: { side: 'left' | 'right'; text: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'phone';
+        listing: { title: string; price: string; rows: { k: string; v: string }[] };
+        checks: { text: string; row?: number; at?: string; delay?: number }[];
+        perks: { text: string; icon?: IconName; at?: string; delay?: number }[];
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
         type: 'tabs';
         title?: string;
         tabs: { label: string; icon?: IconName; title: string; text: string; say?: string; at?: string; delay?: number }[];

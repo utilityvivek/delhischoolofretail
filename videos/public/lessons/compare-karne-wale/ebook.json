@@ -1,0 +1,220 @@
+{
+  "title": "Helping Customers Who Are Comparing",
+  "subtitle": "Jab customer do ya zyada products ke beech atka ho: vikalp kam kijiye, unki priority jaaniye, aur imaandaar tulna se faisla aasaan banaaiye.",
+  "learn": [
+    "Zyada vikalp faisla kyon rokte hain, aur unhe kaise kam karein",
+    "Imaandaar tulna: pehle samaanta, phir fark, priority ke saath",
+    "Jab customer phone par online keemat dikhaaye"
+  ],
+  "readTime": "6 minute",
+  "cover": "ink",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Samasya",
+          "title": "Zyada vikalp, kam faisle"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Kavita ji air fryer lene aayi hain. Shelf par barah model hain: alag size, alag keemat, alag rang. Das minute ho gaye, aur woh ab bhi do model ke beech atki hain. Priya ne specifications ginaane ki jagah pehle do sawaal poochhe, aur paanch minute mein faisla ho gaya."
+        },
+        {
+          "t": "stats",
+          "title": "Ek prasiddh research",
+          "vs": true,
+          "items": [
+            {
+              "value": "24",
+              "label": "jam ke flavour stall par",
+              "sub": "~3% ne khareeda"
+            },
+            {
+              "value": "6",
+              "label": "jam ke flavour stall par",
+              "sub": "~30% ne khareeda",
+              "hl": true
+            }
+          ],
+          "caption": "Sheena Iyengar aur Mark Lepper ki ek prasiddh study (2000) mein, zyada flavour waali stall par log ruke zyada, par khareede bahut kam. Baad ki studies mein yeh asar hamesha itna bada nahi mila, isliye aankdon ko pakka niyam mat maaniye. Seekh saaf hai: kam aur sahi vikalp, faisla aasaan."
+        },
+        {
+          "t": "p",
+          "text": "Comparing customer ko aur jaankari nahi, saaf raasta chahiye. Aapka pehla kaam hai vikalp ko do, ya zyada se zyada teen tak laana."
+        },
+        {
+          "t": "tip",
+          "icon": "search",
+          "title": "Vikalp kaise kam karein?",
+          "text": "Teen filter lagaaiye: budget, istemaal (kitne log, kitni baar), aur ek must-have feature. Jo model teeno par khare utrein, sirf wahi dikhaaiye."
+        },
+        {
+          "t": "terms",
+          "title": "Teen sawaal jo vikalp kam karte hain",
+          "items": [
+            [
+              "Budget",
+              "\"Aapne kis range ka socha hai?\""
+            ],
+            [
+              "Istemaal",
+              "\"Kitne log, aur kitni baar istemaal karenge?\""
+            ],
+            [
+              "Must-have",
+              "\"Koi ek cheez jo zaroor chahiye?\""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Imaandaar tulna, chaar kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Vikalp kam kijiye",
+              "d": "Budget aur zaroorat se filter karke do-teen model hi saamne rakhiye."
+            },
+            {
+              "t": "Priority jaaniye",
+              "d": "Customer ke liye sabse zaroori do baatein poochhiye. Faisla unhi par tikega.",
+              "ex": "Ghar mein kitne log hain? Aap zyada kya banaati hain?"
+            },
+            {
+              "t": "Pehle samaanta, phir fark",
+              "d": "Jo dono mein same hai, woh pehle bataaiye. Phir har fark ko unki priority se jodiye."
+            },
+            {
+              "t": "Imaandaar sujhaav",
+              "d": "Jo sahi baithe, wahi sujhaaiye, chahe woh sasta ho. Pakki jaankari na ho toh tag, manual ya manager se confirm kijiye."
+            }
+          ]
+        },
+        {
+          "t": "versus",
+          "title": "Kavita ji ki tulna",
+          "left": {
+            "name": "Model A",
+            "sub": "4.2 L tokri"
+          },
+          "right": {
+            "name": "Model B",
+            "sub": "6.5 L tokri"
+          },
+          "same": [
+            "Digital panel",
+            "Timer",
+            "Ek jaisi warranty"
+          ],
+          "diffs": [
+            {
+              "label": "Tokri",
+              "left": "4.2 L",
+              "right": "6.5 L"
+            },
+            {
+              "label": "Kitne logon ke liye",
+              "left": "2–4 log",
+              "right": "4–6 log",
+              "pick": "left"
+            },
+            {
+              "label": "Keemat",
+              "left": "₹5,999",
+              "right": "₹8,499",
+              "pick": "left"
+            }
+          ],
+          "verdict": {
+            "side": "left",
+            "text": "Kavita ji ke liye"
+          },
+          "caption": "Udaaharan ke model aur aankde kaalpanik hain. Capacity aur logon ka andaaza hamesha brand ke manual ya tag se confirm kijiye."
+        },
+        {
+          "t": "quote",
+          "text": "Sasta sahi ho, toh sasta sujhaaiye. Imaandaari bhi service hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Online tulna",
+          "title": "Jab customer phone dikhaaye"
+        },
+        {
+          "t": "p",
+          "text": "Customer ka phone par keemat dekhna aam baat hai. Ise chunauti nahi, baat aage badhaane ka mauka maaniye: shaant rahiye, behas mat kijiye, aur barabar ki tulna kijiye."
+        },
+        {
+          "t": "side",
+          "left": {
+            "t": "checks",
+            "title": "Pehle jaanchiye",
+            "items": [
+              "Model number bilkul wahi hai?",
+              "Warranty kiski hai: brand ya seller?",
+              "Seller kaun hai?",
+              "Delivery aur installation kab tak?",
+              "Return ya exchange ki shartein"
+            ]
+          },
+          "right": [
+            {
+              "t": "chips",
+              "title": "Store ke fayde",
+              "items": [
+                "Abhi haath mein dekhiye",
+                "Aaj hi ghar le jaaiye",
+                "Sawaal ho toh store paas hai"
+              ]
+            },
+            {
+              "t": "tip",
+              "icon": "tag",
+              "title": "Offer aur price match",
+              "text": "Sirf wahi bataaiye jo store policy mein ho. Apni taraf se vaada nahi."
+            }
+          ]
+        },
+        {
+          "t": "worksheet",
+          "title": "Abhyaas: apne store ki ek tulna",
+          "text": "Apne section ke do milte-julte products chuniye aur yeh sheet bhariye.",
+          "head": [
+            "",
+            "Model A",
+            "Model B"
+          ],
+          "rows": [
+            "Dono mein same",
+            "Fark 1",
+            "Fark 2",
+            "Kis customer ke liye sahi?"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Tulna mein jeetna nahi, sahi faisle mein madad.",
+          "hl": "sahi faisle mein madad.",
+          "sub": "Kam vikalp · Unki priority · Imaandaar tulna"
+        }
+      ]
+    }
+  ],
+  "lesson": "Micro-lesson · Helping Customers Who Are Comparing"
+}

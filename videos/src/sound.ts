@@ -209,6 +209,37 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
       case 'scriptcard':
         s.rows.forEach((r, j) => add('tick', at(r.at, startF, 20 + j * 50) + Math.round((r.delay ?? 0) * fps) + 3, 0.34));
         break;
+      case 'narrow': {
+        s.items.forEach((_, j) => { if (j % 3 === 0) add('tick', startF + 4 + j * 2 + 2, 0.22); });
+        const nf = at(s.narrow.at, startF, 90) + Math.round((s.narrow.delay ?? 0) * fps);
+        add('whoosh', nf, 0.34);
+        add('pop-high', nf + 16, 0.42);
+        break;
+      }
+      case 'rank':
+        s.items.forEach((_, j) => add('tick', startF + 6 + j * 4 + 2, 0.22));
+        s.picks.forEach((p, k) => {
+          const f = at(p.at, startF, 40 + k * 40) + Math.round((p.delay ?? 0) * fps);
+          add('whoosh-soft', f, 0.3);
+          add('pop', f + 12, 0.42);
+        });
+        break;
+      case 'versus': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('pop', startF + 4, 0.4);
+        s.same.forEach((x, j) => add('click', d(x, 30 + j * 12) + 2, 0.36));
+        s.diffs.forEach((x, j) => add('tick', d(x, 80 + j * 30) + 2, 0.34));
+        if (s.verdict) add('chime', d(s.verdict, 200) + 3, 0.34);
+        break;
+      }
+      case 'phone': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('whoosh-soft', startF + 2, 0.3);
+        s.checks.forEach((x, j) => add('tick', d(x, 40 + j * 24) + 7, 0.34));
+        s.perks.forEach((x, j) => add('pop', d(x, 140 + j * 16) + 2, 0.38));
+        if (s.note) add('pop-high', d(s.note, 220) + 3, 0.38);
+        break;
+      }
       case 'tabs':
         s.tabs.forEach((t, j) => add('click', at(t.at, startF, 30 + j * 60) + Math.round((t.delay ?? 0) * fps) + 1, 0.42));
         if (s.note) add('pop-high', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);

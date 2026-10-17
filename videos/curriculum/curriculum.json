@@ -209,10 +209,11 @@
           "n": 6,
           "title": "Helping Customers Who Are Comparing",
           "slug": "compare-karne-wale-customer-ko-handle-karna",
-          "pdf": null,
+          "pdf": "Mini ebook",
           "review": false,
-          "status": "todo",
-          "titleHi": "Compare karne wale customer ko handle karna"
+          "status": "done",
+          "titleHi": "Compare karne wale customer ko handle karna",
+          "lessonSlug": "compare-karne-wale"
         },
         {
           "n": 7,

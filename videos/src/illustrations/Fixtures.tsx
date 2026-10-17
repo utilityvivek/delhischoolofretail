@@ -1,5 +1,6 @@
 import React from 'react';
 import { P } from './palette';
+import { AirFryerShape } from '../components/AirFryer';
 
 // Store fixtures for organised-retail scenes. All drawn on the floor line
 // (y = floor) in world units; no brand names or logos.
@@ -422,3 +423,85 @@ export const LuggagePlinth: React.FC<{ x: number }> = ({ x }) => (
     </g>
   </g>
 );
+
+// ---------- kitchen appliances
+
+const APP_COLORS = [P.ink, '#B9BBC2', '#8FA89A', '#C9785B', P.surface, '#4B5D7C', '#5A5C66', '#D9A441'];
+
+const Kettle: React.FC<{ x: number; y: number; c: string }> = ({ x, y, c }) => (
+  <g>
+    <path d={`M${x + 8} ${y} L${x + 14} ${y - 70} L${x + 62} ${y - 70} L${x + 68} ${y} Z`} fill={c} stroke="rgba(21,23,28,0.18)" strokeWidth={2} />
+    <path d={`M${x + 68} ${y - 58} q 22 4 18 30 q -4 18 -16 20`} stroke={c} strokeWidth={9} fill="none" strokeLinecap="round" />
+    <path d={`M${x + 12} ${y - 56} L${x - 6} ${y - 70}`} stroke={c} strokeWidth={9} strokeLinecap="round" />
+    <rect x={x + 4} y={y - 8} width={68} height={10} rx={4} fill={P.inkSoft} />
+  </g>
+);
+
+const Mixer: React.FC<{ x: number; y: number; c: string }> = ({ x, y, c }) => (
+  <g>
+    <rect x={x} y={y - 46} width={74} height={46} rx={10} fill={c} stroke="rgba(21,23,28,0.18)" strokeWidth={2} />
+    <circle cx={x + 37} cy={y - 22} r={8} fill="rgba(255,255,255,0.6)" />
+    <path d={`M${x + 12} ${y - 46} L${x + 8} ${y - 112} L${x + 66} ${y - 112} L${x + 62} ${y - 46} Z`} fill="rgba(227,232,234,0.9)" stroke={P.steel} strokeWidth={3} />
+    <rect x={x + 6} y={y - 122} width={62} height={12} rx={4} fill={P.inkSoft} />
+  </g>
+);
+
+const Box: React.FC<{ x: number; y: number; w: number; h: number; c: string }> = ({ x, y, w, h, c }) => (
+  <g>
+    <rect x={x} y={y - h} width={w} height={h} rx={5} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+    <rect x={x + 10} y={y - h + 12} width={w - 20} height={h * 0.5} rx={6} fill={c} opacity={0.85} />
+    <rect x={x + 10} y={y - 22} width={w * 0.5} height={8} rx={3} fill={P.inkSoft} />
+  </g>
+);
+
+// Wall shelving of kitchen appliances: air fryers, kettles, mixers and boxed stock.
+export const ApplianceWall: React.FC<{ x: number; width?: number }> = ({ x, width = 640 }) => {
+  const top = FLOOR - 600;
+  const shelves = [top + 170, top + 350, top + 530];
+  return (
+    <g>
+      <rect x={x - 20} y={top - 20} width={width + 40} height={600 - 54} rx={12} fill="#E5E8E4" />
+      <rect x={x - 20} y={top - 20} width={width + 40} height={30} rx={10} fill={P.ink} />
+      <rect x={x + 10} y={top - 10} width={22} height={11} rx={3} fill={P.lime} />
+      {shelves.map((sy, r) => {
+        const items: React.ReactNode[] = [];
+        let cx = x + 22, k = 0;
+        while (cx < x + width - 110) {
+          const t = (r + k) % 4, c = APP_COLORS[(r * 3 + k) % APP_COLORS.length];
+          if (t === 0) { items.push(<AirFryerShape key={k} x={cx} y={sy - 120} scale={1.05} color={c} big={k % 2 === 0} />); cx += 120; }
+          else if (t === 1) { items.push(<Kettle key={k} x={cx + 10} y={sy - 2} c={c} />); cx += 110; }
+          else if (t === 2) { items.push(<Mixer key={k} x={cx} y={sy - 2} c={c} />); cx += 100; }
+          else { items.push(<Box key={k} x={cx} y={sy - 2} w={96} h={120} c={c} />); cx += 112; }
+          k++;
+        }
+        return (
+          <g key={r}>
+            {items}
+            <rect x={x} y={sy} width={width} height={12} rx={3} fill={P.surface} stroke={P.borderStrong} strokeWidth={2} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// Demo counter with two air fryers side by side, each with its own tag.
+export const CompareCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 420 }) => {
+  const top = FLOOR - 230;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={224} rx={14} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+      <rect x={x} y={top} width={width} height={18} rx={8} fill="#E5E8E4" />
+      <AirFryerShape x={x + 50} y={top - 112} scale={1} color={P.ink} />
+      <AirFryerShape x={x + width - 170} y={top - 140} scale={1.25} color="#B9BBC2" big />
+      {[x + 92, x + width - 108].map((tx, i) => (
+        <g key={i} transform={`translate(${tx} ${top + 50})`}>
+          <rect x={-34} y={0} width={68} height={48} rx={8} fill={P.surface} stroke={P.borderStrong} strokeWidth={3} />
+          <rect x={-34} y={0} width={68} height={14} rx={6} fill={P.lime} />
+          <rect x={-22} y={24} width={44} height={6} rx={3} fill={P.inkSoft} />
+          <rect x={-22} y={34} width={28} height={6} rx={3} fill={P.mutedSoft} />
+        </g>
+      ))}
+    </g>
+  );
+};

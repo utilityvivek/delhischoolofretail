@@ -46,6 +46,10 @@ import { Decode } from './scenes/Decode';
 import { Strike } from './scenes/Strike';
 import { ScriptCard } from './scenes/ScriptCard';
 import { Tabs } from './scenes/Tabs';
+import { Narrow } from './scenes/Narrow';
+import { Rank } from './scenes/Rank';
+import { Versus } from './scenes/Versus';
+import { Phone } from './scenes/Phone';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -92,6 +96,10 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'strike': return <Strike scene={scene} />;
     case 'scriptcard': return <ScriptCard scene={scene} />;
     case 'tabs': return <Tabs scene={scene} />;
+    case 'narrow': return <Narrow scene={scene} />;
+    case 'rank': return <Rank scene={scene} />;
+    case 'versus': return <Versus scene={scene} />;
+    case 'phone': return <Phone scene={scene} />;
   }
 };
 
