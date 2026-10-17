@@ -1,0 +1,52 @@
+{
+  "title": "Payment Modes: Cash, Card and UPI",
+  "subtitle": "Teen payment modes, har ek ka sahi tareeka, aur ek niyam jo teeno par lagta hai: POS mein wahi mode, jisse payment sach mein aaya.",
+  "learn": [
+    "Cash, card aur UPI payment lene ka sahi tareeka",
+    "PIN aur customer ke phone ke saath kya kabhi nahi karna",
+    "Galat payment mode closing ka hisaab kaise bigaadta hai"
+  ],
+  "readTime": "5 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Payment Modes: Cash, Card and UPI",
+  "pages": [
+    { "blocks": [
+      { "t": "h", "num": "01", "label": "Shuruaat", "title": "Paisa gaya nahi, mode galat tha" },
+      { "t": "story", "icon": "clock", "text": "Raat ki closing. Drawer mein cash ₹1,200 kam hai, aur manager ke saath poori ginti dobara hoti hai. Wajah: dopahar mein ek customer ne ₹1,200 UPI se diye the, par bill par payment mode 'Cash' chuna gaya." },
+      { "t": "p", "text": "Closing par har mode ka total alag milaaya jaata hai: drawer ka cash, card machine ki settlement aur UPI report, sab POS ke figures se. Ek payment galat mode mein gaya, toh ek mode kam dikhta hai aur doosra zyada." },
+      { "t": "recontable", "title": "Closing par kya dikhta hai", "wrong": { "title": "Galat mode chuna", "rows": [["Cash", 18400, 17200], ["Card", 22600, 22600], ["UPI", 9300, 10500]] }, "right": { "title": "Sahi mode chuna", "rows": [["Cash", 17200, 17200], ["Card", 22600, 22600], ["UPI", 10500, 10500]] }, "note": "Udaaharan ke figures. Galat mode mein ek mode ka farq minus aur doosre ka plus hota hai; dono ka jod zero." },
+      { "t": "terms", "title": "Kuch shabd, aasaan bhasha mein", "items": [
+        ["Payment mode", "Customer ne kaise pay kiya: cash, card ya UPI. POS mein ise tender bhi kehte hain."],
+        ["Split payment", "Ek bill ka bhugtaan do modes mein, jaise kuch cash aur baaki card. POS mein dono hisse alag daale jaate hain."],
+        ["Settlement", "Card machine ka din bhar ka total, jo bank ko bheja jaata hai aur closing par milaaya jaata hai."],
+        ["Decline", "Jab card payment bank ki taraf se mana ho jaaye. Bill tab tak close nahi hota."]
+      ] }
+    ] },
+    { "blocks": [
+      { "t": "h", "num": "02", "label": "Teen modes", "title": "Har mode ka sahi tareeka" },
+      { "t": "p", "text": "Har payment ki shuruaat amount se kijiye: \"Aapka total ₹1,350 hai. Aap kaise pay karna chahenge?\" Phir mode ke hisaab se yeh kadam." },
+      { "t": "modecards", "items": [
+        { "mode": "cash", "t": "Cash", "steps": ["Total boliye", "Note lijiye aur jo mila use bolkar confirm kijiye: \"₹1,500 mile.\"", "Change aur receipt saath mein dijiye", "POS mein 'Cash' chuniye"], "never": "Bina bole note seedha drawer mein daalna" },
+        { "mode": "card", "t": "Card", "steps": ["Machine par amount daaliye", "Card customer ki nazar ke saamne tap, insert ya swipe", "PIN ke liye machine customer ki taraf ghumaaiye", "Approved aur slip ke baad hi bill close; POS mein 'Card'"], "never": "Customer se PIN poochhna, ya card nazar se door le jaana" },
+        { "mode": "upi", "t": "UPI", "steps": ["Customer store ka QR scan kare", "Woh amount aur store ka naam check kare", "PIN customer apne phone par khud daale", "Soundbox ya POS par payment aaye, tab bill close; POS mein 'UPI'"], "never": "Customer ka phone apne haath mein lena" }
+      ] },
+      { "t": "tip", "icon": "star", "title": "Tap karke card payment", "text": "RBI ke niyam ke hisaab se ek tay limit tak contactless card payment bina PIN ke ho sakti hai (2021 se yeh limit ₹5,000 hai, aur badal sakti hai). Usse badi rakam par PIN zaroori hai. Apne store aur bank ka current niyam manager se confirm kijiye." }
+    ] },
+    { "blocks": [
+      { "t": "h", "num": "03", "label": "Mushkil pal", "title": "Decline, split aur sahi shabd" },
+      { "t": "script", "head": "Payment ke mushkil pal", "rows": [
+        { "tag": "Card decline", "cue": "Machine par 'Declined' aaya.", "reply": "\"Ma'am, payment complete nahi hua. Kya aap doosra card ya UPI try karna chahengi?\"" },
+        { "tag": "Split payment", "cue": "\"Kuch cash de deta hoon, baaki card se.\"", "reply": "\"Bilkul. ₹350 cash mile; baaki ₹1,000 card par le leta hoon.\" (POS mein dono alag)" },
+        { "tag": "UPI screenshot", "cue": "Customer phone ki screen dikhata hai.", "reply": "\"Ek second, sir. Hamare soundbox par aate hi bill close kar deta hoon.\"" },
+        { "tag": "PIN bataane lage", "cue": "\"Mera PIN 4…\"", "reply": "\"Sir, PIN aap khud hi daaliye; main machine aapki taraf kar deta hoon.\"" }
+      ], "foot": "Amount boliye · Mode poochiye · PIN sirf customer ka · POS mein wahi mode" },
+      { "t": "quiz", "title": "Abhyaas", "items": [
+        { "q": "Bill ₹2,450. Customer ₹450 cash deta hai aur baaki card se. POS mein kya daalenge?" },
+        { "q": "Customer ne UPI se pay kiya, par aapne galti se 'Cash' chun liya. Closing par kya dikhega?" },
+        { "q": "Card machine par PIN daalte waqt machine kiski taraf honi chahiye?" }
+      ] },
+      { "t": "answers", "title": "Uttar:", "items": [["1.", "Split: Cash ₹450 + Card ₹2,000."], ["2.", "Cash kam aur UPI zyada, dono mein utna hi farq."], ["3.", "Customer ki taraf; PIN sirf customer daale."]] },
+      { "t": "rule", "text": "POS mein wahi mode, jisse payment sach mein aaya.", "hl": "wahi mode", "sub": "Amount · Mode · PIN customer ka · Sahi tender" }
+    ] }
+  ]
+}

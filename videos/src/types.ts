@@ -383,6 +383,60 @@ export type Scene = SceneBase &
         foot?: string;
       }
     | {
+        // the payment the customer made vs the mode keyed on the bill, and the gaps it leaves
+        type: 'mismatch';
+        paid: { mode: string; amount: string; at?: string; delay?: number };
+        billed: { mode: string; at?: string; delay?: number };
+        gaps?: { text: string; tone: 'red' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // POS payment screen: total, tender buttons, the rule, a split payment, the opening question
+        type: 'tender';
+        total: string;
+        modes: { mode: 'cash' | 'card' | 'upi'; label: string; at?: string; delay?: number }[];
+        rule?: { text: string; at?: string; delay?: number };
+        split?: { parts: [string, string][]; at?: string; delay?: number };
+        ask?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // card machine: amount, card in sight, PIN turned to the customer, never ask, approved + slip, decline note
+        type: 'cardterminal';
+        amount: string;
+        enter: { at?: string; delay?: number };
+        card: { text: string; at?: string; delay?: number };
+        pin: { text: string; at?: string; delay?: number };
+        never?: { text: string; at?: string; delay?: number };
+        approved: { at?: string; delay?: number };
+        decline?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // UPI: customer's phone scans the store QR, checks amount + name, enters PIN; the store side receives
+        type: 'upipay';
+        amount: string;
+        store: string;
+        scan: { at?: string; delay?: number };
+        check: { at?: string; delay?: number };
+        pin: { at?: string; delay?: number };
+        hands?: { text: string; at?: string; delay?: number };
+        received: { at?: string; delay?: number };
+      }
+    | {
+        // closing board: each mode's POS total vs the actual; a wrong tender shows as a gap until fixed
+        type: 'reconcile';
+        amount: string;
+        modes?: { at?: string; delay?: number };
+        rows: { label: string; pos: number; actual: number; fixedPos?: number; at?: string; delay?: number }[];
+        wrong?: { at?: string; delay?: number };
+        fix?: { at?: string; delay?: number };
+        match?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // recap as a POS keypad: each rule is a key pressed in turn, then Enter
+        type: 'keyrecap';
+        keys: { text: string; at?: string; delay?: number }[];
+        enter: { text: string; at?: string; delay?: number };
+      }
+    | {
         type: 'docshot';
         visual: Visual;
         push?: [number, number]; // scale from → to across the shot (Ken Burns)

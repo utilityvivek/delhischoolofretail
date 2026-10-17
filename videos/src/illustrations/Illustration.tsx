@@ -36,7 +36,7 @@ export type Visual = {
   focusY?: number; // world y to centre vertically (default frames the whole set)
   price?: string; // grocery set: the readable shelf-edge price
   laneOpen?: boolean; // checkout set: lane 3 open
-  queue?: number; // checkout set: background shoppers ahead of the customer in lane 2
+  queue?: number; // checkout / scanlane / billing: background shoppers waiting (billing: 0 hides them)
   clock?: string; // cashdesk set: wall clock time, e.g. "10:02"
   alerts?: { at?: string; items: { spot: 'drawer' | 'printer' | 'card'; text: string; delay?: number }[] }; // cashdesk: red warning pills
   printing?: { at?: string; delay?: number; tear?: number }; // cashdesk: a receipt rises from the printer; tear: seconds after `at` it is torn off
@@ -399,10 +399,11 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <rect x={500} y={FLOOR - 640} width={680} height={90} rx={14} fill={P.ink} />
             <rect x={530} y={FLOOR - 612} width={40} height={34} rx={8} fill={P.lime} />
             <rect x={590} y={FLOOR - 604} width={250} height={18} rx={6} fill="rgba(255,255,255,0.45)" />
-            <QueueFigures x={1420} />
+            {(visual.queue ?? 3) > 0 ? <QueueFigures x={1420} count={visual.queue ?? 3} /> : null}
             {assocEl}
             <BillingCounter x={580} width={500} />
             {custEl}
+            {mgrEl}
           </>
         ) : visual.set === 'optical' ? (
           <>

@@ -391,6 +391,58 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('chime', f + 26, 0.3);
         break;
       }
+      case 'mismatch': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('pop-high', d(s.paid, 20) + 4, 0.34);
+        add('whoosh-soft', d(s.billed, 80), 0.28);
+        add('pop', d(s.billed, 80) + 10, 0.42);
+        (s.gaps ?? []).forEach((g) => add('tick', d(g) + 2, 0.3));
+        break;
+      }
+      case 'tender': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.modes.forEach((m, j) => add('click', d(m, 20 + j * 12) + 2, 0.36));
+        if (s.rule) add('pop-high', d(s.rule) + 2, 0.36);
+        if (s.split) add('pop', d(s.split) + 2, 0.34);
+        if (s.ask) add('whoosh-soft', d(s.ask), 0.26);
+        break;
+      }
+      case 'cardterminal': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        const e = d(s.enter, 20);
+        for (let k = 0; k < 5; k++) add('tick', e + k * 4, 0.16);
+        add('whoosh-soft', d(s.card, 60), 0.26);
+        add('whoosh-soft', d(s.pin, 100), 0.22);
+        for (let k = 0; k < 4; k++) add('tick', d(s.pin, 100) + 16 + k * 15, 0.16);
+        if (s.never) add('pop', d(s.never) + 2, 0.4);
+        add('chime', d(s.approved, 160) + 2, 0.32);
+        if (s.decline) add('click', d(s.decline) + 2, 0.3);
+        break;
+      }
+      case 'upipay': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.scan, 20), 0.24);
+        add('tick', d(s.check, 60) + 2, 0.3);
+        for (let k = 0; k < 6; k++) add('tick', d(s.pin, 100) + 4 + k * 6, 0.14);
+        if (s.hands) add('pop', d(s.hands) + 2, 0.34);
+        add('pop-high', d(s.received, 160) + 2, 0.42);
+        add('chime', d(s.received, 160) + 10, 0.28);
+        break;
+      }
+      case 'reconcile': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.modes) add('whoosh-soft', d(s.modes, 10), 0.24);
+        s.rows.forEach((r, j) => add('click', d(r, 30 + j * 20) + 2, 0.32));
+        if (s.wrong) add('pop', d(s.wrong) + 2, 0.4);
+        if (s.fix) add('pop-high', d(s.fix) + 2, 0.38);
+        if (s.match) add('chime', d(s.match) + 2, 0.32);
+        break;
+      }
+      case 'keyrecap':
+        s.keys.forEach((k, j) => add('click', at(k.at, startF, 20 + j * 30) + Math.round((k.delay ?? 0) * fps) + 1, 0.4));
+        add('pop-high', at(s.enter.at, startF, 200) + Math.round((s.enter.delay ?? 0) * fps) + 2, 0.42);
+        add('chime', at(s.enter.at, startF, 200) + Math.round((s.enter.delay ?? 0) * fps) + 8, 0.3);
+        break;
       case 'chapter':
         add('whoosh-soft', startF, 0.26);
         break;

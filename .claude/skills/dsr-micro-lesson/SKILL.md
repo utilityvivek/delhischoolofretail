@@ -104,7 +104,14 @@ beep rings, a `beep: false` miss, a `dup` double scan struck by `fix`, `checks` 
 `barcodefix` (damaged label: no read, two struck don'ts, digits typed in, item found, fallback chip),
 `trolleyscan` (scan line sweeps a loaded trolley; the bottom tray is missed until asked), `scanpath`
 (top-down lane: rushed path vs one straight line, plus a glass wipe) and `barcoderecap` (rules appear as a
-barcode's digit groups, then a laser sweep and beep),
+barcode's digit groups, then a laser sweep and beep), and the payment devices (`src/scenes/Pay.tsx`):
+`mismatch` (what the customer paid on a phone vs the mode printed on the bill, ≠, gap pills), `tender`
+(POS payment screen: total, Cash/Card/UPI tiles, rule pill, split row, the opening question), `cardterminal`
+(card machine: amount typed, card in sight with tap waves, machine turns to the customer for the PIN, a
+struck "PIN bata dijiye?", approved + charge slip, decline chip), `upipay` (store QR → customer's phone:
+scan, store name + amount checked, PIN "customer khud", paid → soundbox "received" + POS chip),
+`reconcile` (closing board per mode: POS vs actual, a wrong tender shows −/+ gaps until the mode chip
+switches and the rows match) and `keyrecap` (recap as a POS keypad: rule keys press in turn, then ENTER),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -180,7 +187,7 @@ to the drawer / printer / card machine, `printing` raises a receipt from the pri
 use `zoom: 1.2, focusY: 525` and a first-beat `camera: 860` so the reel frames both people), `scanlane` (hypermarket
 checkout from the side: belt with groceries, flatbed scanner and tower, POS, bagging shelf, lane pole;
 `trolley` adds the customer's loaded trolley in front of the bagging shelf and `lowerRing` circles its
-bottom tray; cashier at 1060, customer at 1560), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
+bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
@@ -272,7 +279,8 @@ three for a new course and let the owner pick:
    `opencheck` (cut-out counter-opening checklist in four groups), `screenread` (mock POS screen with
    column callouts and a flagged double-scan row), `lookalike` (look-alike items table: pair, difference,
    action), `barcodeanat` (barcode with the digits highlighted + a no-scan decision flow and "kabhi nahi")
-   and `scancard` (printable scanner-side card with four rules). Block CSS is global: give new classes a
+   and `scancard` (printable scanner-side card with four rules), `modecards` (cash / card / UPI cards: steps
+   and a "kabhi nahi" line each) and `recontable` (closing board, wrong tender vs right, gaps per mode). Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page

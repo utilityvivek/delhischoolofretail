@@ -1,0 +1,463 @@
+{
+  "slug": "payment-modes",
+  "title": "Payment Modes: Cash, Card and UPI",
+  "titleHi": "Payment modes: cash, card, UPI",
+  "course": "Billing",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Raat ki closing. Drawer ginne par cash ₹1,200 kam nikalta hai, aur manager ke saath poori ginti dobara hoti hai.",
+      "say": "रात की क्लोज़िंग। ड्रॉअर गिनने पर कैश बारह सौ रुपये कम निकलता है, और मैनेजर के साथ पूरी गिनती दोबारा होती है।",
+      "start": 0.12,
+      "end": 7.277
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Paisa kahin gaya nahi tha. Dopahar mein ek customer ne ₹1,200 UPI se diye the, par bill par payment mode 'Cash' chuna gaya.",
+      "say": "पैसा कहीं गया नहीं था। दोपहर में एक कस्टमर ने बारह सौ रुपये यूपीआई से दिए थे, पर बिल पर पेमेंट मोड कैश चुना गया।",
+      "start": 7.72,
+      "end": 15.31
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Billing counter par teen main payment modes hain: cash, card aur UPI. Har mode ka apna sahi tareeka hai.",
+      "say": "बिलिंग काउंटर पर तीन मेन पेमेंट मोड्स हैं: कैश, कार्ड और यूपीआई। हर मोड का अपना सही तरीक़ा है।",
+      "start": 15.4,
+      "end": 22.19
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Aur ek niyam teeno par lagta hai: POS mein wahi mode chuniye jisse payment sach mein aaya. Kuch cash, kuch card ho, toh dono hisse alag daaliye.",
+      "say": "और एक नियम तीनों पर लगता है: पीओएस में वही मोड चुनिए जिससे पेमेंट सच में आया। कुछ कैश, कुछ कार्ड हो, तो दोनों हिस्से अलग डालिए।",
+      "start": 22.28,
+      "end": 31.23
+    },
+    {
+      "id": "l5",
+      "tag": "warmly",
+      "text": "Shuruaat hamesha amount se: \"Aapka total ₹1,350 hai. Aap kaise pay karna chahenge?\"",
+      "say": "शुरुआत हमेशा अमाउंट से: आपका टोटल तेरह सौ पचास रुपये है। आप कैसे पे करना चाहेंगे?",
+      "start": 31.32,
+      "end": 36.91
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Pehla, cash. Note lijiye, aur jo mila use bolkar confirm kijiye: \"₹1,500 mile.\"",
+      "say": "पहला, कैश। नोट लीजिए, और जो मिला उसे बोलकर कन्फ़र्म कीजिए: पंद्रह सौ रुपये मिले।",
+      "start": 37.0,
+      "end": 42.977
+    },
+    {
+      "id": "l7",
+      "text": "Phir change aur receipt saath mein dijiye.",
+      "say": "फिर चेंज और रसीद साथ में दीजिए।",
+      "start": 43.067,
+      "end": 45.39
+    },
+    {
+      "id": "l8",
+      "tag": "confident",
+      "text": "Doosra, card. Machine par amount daaliye, aur card ko customer ki nazar ke saamne hi tap, insert ya swipe hone dijiye.",
+      "say": "दूसरा, कार्ड। मशीन पर अमाउंट डालिए, और कार्ड को कस्टमर की नज़र के सामने ही टैप, इन्सर्ट या स्वाइप होने दीजिए।",
+      "start": 45.48,
+      "end": 53.07
+    },
+    {
+      "id": "l9",
+      "tag": "serious",
+      "text": "PIN customer khud daalta hai. Machine unki taraf ghumaaiye, aur PIN kabhi mat poochiye.",
+      "say": "पिन कस्टमर ख़ुद डालता है। मशीन उनकी तरफ़ घुमाइए, और पिन कभी मत पूछिए।",
+      "start": 53.16,
+      "end": 58.43
+    },
+    {
+      "id": "l10",
+      "text": "'Approved' aur slip aane ke baad hi bill close kijiye. Decline ho, toh vinamrata se doosra card ya mode poochiye.",
+      "say": "अप्रूव्ड और स्लिप आने के बाद ही बिल क्लोज़ कीजिए। डिक्लाइन हो, तो विनम्रता से दूसरा कार्ड या मोड पूछिए।",
+      "start": 58.52,
+      "end": 65.23
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Teesra, UPI. Customer store ka QR scan karta hai, amount aur store ka naam check karta hai, aur PIN apne phone par khud daalta hai.",
+      "say": "तीसरा, यूपीआई। कस्टमर स्टोर का क्यूआर स्कैन करता है, अमाउंट और स्टोर का नाम चेक करता है, और पिन अपने फ़ोन पर ख़ुद डालता है।",
+      "start": 65.32,
+      "end": 73.63
+    },
+    {
+      "id": "l12",
+      "text": "Unka phone haath mein mat lijiye. Payment aapke soundbox ya POS par aaye, tabhi bill close kijiye.",
+      "say": "उनका फ़ोन हाथ में मत लीजिए। पेमेंट आपके साउंडबॉक्स या पीओएस पर आए, तभी बिल क्लोज़ कीजिए।",
+      "start": 73.72,
+      "end": 79.55
+    },
+    {
+      "id": "l13",
+      "tag": "warmly",
+      "text": "Ab woh niyam. Payment jis mode se aaya, POS mein wahi button: Cash, Card ya UPI.",
+      "say": "अब वो नियम। पेमेंट जिस मोड से आया, पीओएस में वही बटन: कैश, कार्ड या यूपीआई।",
+      "start": 79.64,
+      "end": 86.03
+    },
+    {
+      "id": "l14",
+      "tag": "serious",
+      "text": "Closing par drawer ka cash, card machine ki settlement aur UPI report, teeno POS se milaaye jaate hain. Galat mode, toh hisaab galat.",
+      "say": "क्लोज़िंग पर ड्रॉअर का कैश, कार्ड मशीन की सेटलमेंट और यूपीआई रिपोर्ट, तीनों पीओएस से मिलाए जाते हैं। ग़लत मोड, तो हिसाब ग़लत।",
+      "start": 86.12,
+      "end": 94.67
+    },
+    {
+      "id": "l15",
+      "tag": "warmly",
+      "text": "Wahi dopahar, sahi tareeke se. ₹1,200 UPI se aaye, soundbox ne bataaya, aur cashier ne POS mein 'UPI' chuna.",
+      "say": "वही दोपहर, सही तरीक़े से। बारह सौ रुपये यूपीआई से आए, साउंडबॉक्स ने बताया, और कैशियर ने पीओएस में यूपीआई चुना।",
+      "start": 94.76,
+      "end": 102.59
+    },
+    {
+      "id": "l16",
+      "tag": "warmly",
+      "text": "Raat ko drawer, machine aur UPI report, teeno POS se poore milte hain.",
+      "say": "रात को ड्रॉअर, मशीन और यूपीआई रिपोर्ट, तीनों पीओएस से पूरे मिलते हैं।",
+      "start": 102.68,
+      "end": 108.35
+    },
+    {
+      "id": "l17",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "text": "Yaad rakhiye: amount boliye, mode poochiye, PIN sirf customer ka, aur POS mein wahi mode jo sach mein aaya.",
+      "say": "याद रखिए: अमाउंट बोलिए, मोड पूछिए, पिन सिर्फ़ कस्टमर का, और पीओएस में वही मोड जो सच में आया।",
+      "start": 108.44,
+      "end": 116.13
+    }
+  ],
+  "scenes": [
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "billing",
+        "queue": 0,
+        "wall": "#ECEAF1",
+        "label": "Raat 10:15 · Closing",
+        "cast": {
+          "associate": "priya",
+          "manager": "neha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 830,
+              "snap": true,
+              "look": "down",
+              "arms": "bill",
+              "mouth": "neutral"
+            },
+            "manager": {
+              "x": 1460,
+              "snap": true,
+              "look": "left",
+              "arms": "fold"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 3.6,
+            "bubble": {
+              "who": "manager",
+              "text": "Drawer mein ₹1,200 kam hain."
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 5.68,
+            "associate": {
+              "look": "right",
+              "arms": "open"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Main dobara ginti hoon, ma'am."
+            }
+          }
+        ],
+        "focusY": 520
+      }
+    },
+    {
+      "type": "mismatch",
+      "from": "l2",
+      "paid": {
+        "mode": "UPI",
+        "amount": "₹1,200",
+        "at": "l2",
+        "delay": 3.04
+      },
+      "billed": {
+        "mode": "Cash",
+        "at": "l2",
+        "delay": 5.84
+      },
+      "gaps": [
+        {
+          "text": "Drawer: ₹1,200 kam",
+          "tone": "red",
+          "at": "l2",
+          "delay": 1.04
+        },
+        {
+          "text": "UPI report: ₹1,200 zyada",
+          "tone": "amber",
+          "at": "l2",
+          "delay": 1.44
+        }
+      ]
+    },
+    {
+      "type": "tender",
+      "from": "l3",
+      "total": "₹1,350",
+      "modes": [
+        {
+          "mode": "cash",
+          "label": "Cash",
+          "at": "l3",
+          "delay": 2.68
+        },
+        {
+          "mode": "card",
+          "label": "Card",
+          "at": "l3",
+          "delay": 3.28
+        },
+        {
+          "mode": "upi",
+          "label": "UPI",
+          "at": "l3",
+          "delay": 3.96
+        }
+      ],
+      "rule": {
+        "text": "Jo aaya, wahi chuniye",
+        "at": "l4",
+        "delay": 2.8
+      },
+      "split": {
+        "parts": [
+          [
+            "Cash",
+            "₹350"
+          ],
+          [
+            "Card",
+            "₹1,000"
+          ]
+        ],
+        "at": "l4",
+        "delay": 5.44
+      },
+      "ask": {
+        "text": "Aapka total ₹1,350 hai. Aap kaise pay karna chahenge?",
+        "at": "l5",
+        "delay": 1.88
+      }
+    },
+    {
+      "type": "chat",
+      "from": "l6",
+      "setting": "Cash · Billing counter",
+      "messages": [
+        {
+          "who": "staff",
+          "name": "Priya",
+          "text": "Aapka total ₹1,350 hai.",
+          "at": "l6",
+          "delay": 0.2
+        },
+        {
+          "who": "customer",
+          "name": "Customer",
+          "text": "Yeh lijiye. (₹500 ke teen note)",
+          "at": "l6",
+          "delay": 1.44
+        },
+        {
+          "who": "staff",
+          "name": "Priya",
+          "text": "₹1,500 mile.",
+          "at": "l6",
+          "delay": 4.84
+        },
+        {
+          "who": "staff",
+          "name": "Priya",
+          "text": "Yeh rahe aapke ₹150, aur aapki receipt.",
+          "at": "l7",
+          "delay": 0.29
+        }
+      ]
+    },
+    {
+      "type": "cardterminal",
+      "from": "l8",
+      "amount": "₹1,350",
+      "enter": {
+        "at": "l8",
+        "delay": 1.48
+      },
+      "card": {
+        "text": "Customer ki nazar ke saamne",
+        "at": "l8",
+        "delay": 3.08
+      },
+      "pin": {
+        "text": "PIN: sirf customer",
+        "at": "l9",
+        "delay": 0.04
+      },
+      "never": {
+        "text": "\"Sir, PIN bata dijiye?\"",
+        "at": "l9",
+        "delay": 3.84
+      },
+      "approved": {
+        "at": "l10",
+        "delay": 0.04
+      },
+      "decline": {
+        "text": "Decline? Doosra card ya mode poochiye",
+        "at": "l10",
+        "delay": 3.24
+      }
+    },
+    {
+      "type": "upipay",
+      "from": "l11",
+      "amount": "₹1,200",
+      "store": "Aapka store",
+      "scan": {
+        "at": "l11",
+        "delay": 2.47
+      },
+      "check": {
+        "at": "l11",
+        "delay": 3.88
+      },
+      "pin": {
+        "at": "l11",
+        "delay": 6.32
+      },
+      "hands": {
+        "text": "Customer ka phone, customer ke haath mein",
+        "at": "l12",
+        "delay": 0.4
+      },
+      "received": {
+        "at": "l12",
+        "delay": 2.84
+      }
+    },
+    {
+      "type": "reconcile",
+      "from": "l13",
+      "amount": "₹1,200",
+      "modes": {
+        "at": "l13",
+        "delay": 2.76
+      },
+      "rows": [
+        {
+          "label": "Drawer ka cash",
+          "pos": 18400,
+          "actual": 17200,
+          "fixedPos": 17200,
+          "at": "l14",
+          "delay": 0.65
+        },
+        {
+          "label": "Card machine settlement",
+          "pos": 22600,
+          "actual": 22600,
+          "at": "l14",
+          "delay": 1.84
+        },
+        {
+          "label": "UPI report",
+          "pos": 9300,
+          "actual": 10500,
+          "fixedPos": 10500,
+          "at": "l14",
+          "delay": 3.4
+        }
+      ],
+      "wrong": {
+        "at": "l14",
+        "delay": 6.38
+      },
+      "fix": {
+        "at": "l15",
+        "delay": 6.88
+      },
+      "match": {
+        "text": "Teeno POS se milte hain",
+        "at": "l16",
+        "delay": 2.97
+      }
+    },
+    {
+      "type": "keyrecap",
+      "from": "l17",
+      "keys": [
+        {
+          "text": "Amount boliye",
+          "at": "l17",
+          "delay": 1.0
+        },
+        {
+          "text": "Mode poochiye",
+          "at": "l17",
+          "delay": 2.16
+        },
+        {
+          "text": "PIN sirf customer ka",
+          "at": "l17",
+          "delay": 3.24
+        },
+        {
+          "text": "Jo aaya, wahi mode",
+          "at": "l17",
+          "delay": 5.04
+        }
+      ],
+      "enter": {
+        "text": "Payment sahi",
+        "at": "l17",
+        "delay": 6.68
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

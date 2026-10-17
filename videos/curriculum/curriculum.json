@@ -397,8 +397,9 @@
           "slug": "payment-modes-cash-card-upi",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Payment modes: cash, card, UPI"
+          "status": "done",
+          "titleHi": "Payment modes: cash, card, UPI",
+          "lessonSlug": "payment-modes"
         },
         {
           "n": 4,

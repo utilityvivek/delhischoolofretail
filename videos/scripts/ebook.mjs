@@ -441,6 +441,13 @@ const BLOCK = {
   // a printable card for beside the scanner
   scancard: (b) => { const strip = Array.from({ length: 46 }, (_, i) => `<rect x="${i * 6}" y="0" width="${1 + ((i * 7) % 3)}" height="22" fill="#15171C"/>`).join('');
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sck"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, scanner ke paas lagaaiye')}</span><div class="sck-in"><svg viewBox="0 0 276 22" width="100%" height="22" preserveAspectRatio="none">${strip}</svg><div class="sck-h">${esc(b.head)}</div><div class="sck-g">${b.rules.map((r, i) => `<div><b>${String(i + 1).padStart(2, '0')}</b><strong>${esc(r.t)}</strong><span>${esc(r.d)}</span></div>`).join('')}</div><div class="sck-f"><span>${esc(b.foot ?? '')}</span><span>Delhi School of Retail</span></div></div></div>`; },
+  // three payment modes side by side: steps and a "kabhi nahi" line each
+  modecards: (b) => { const ic = { cash: '<rect x="4" y="12" width="40" height="24" rx="4"/><circle cx="24" cy="24" r="6"/>', card: '<rect x="4" y="10" width="40" height="28" rx="5"/><path d="M4 18 h40"/><rect x="10" y="25" width="10" height="7" rx="1.5"/>', upi: '<rect x="13" y="4" width="22" height="40" rx="5"/><rect x="18" y="13" width="5" height="5"/><rect x="25" y="13" width="5" height="5"/><rect x="18" y="20" width="5" height="5"/><path d="M21 37 h6"/>' };
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="mdc">${b.items.map((it) => `<div class="mdc-c"><div class="mdc-h"><svg viewBox="0 0 48 48" width="26" height="26" fill="none" stroke="#C5F82A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${ic[it.mode] ?? ''}</svg><b>${esc(it.t)}</b></div><ol>${it.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><div class="mdc-x"><b>Kabhi nahi</b>${esc(it.never)}</div></div>`).join('')}</div>`; },
+  // a mini closing board: one payment keyed in the wrong mode shows up as a gap in two rows
+  recontable: (b) => { const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+    const tbl = (title, rows, ok) => `<div class="rct-t ${ok ? 'ok' : 'no'}"><span class="rct-k">${esc(title)}</span><table><tr><th>Mode</th><th>POS</th><th>Asli</th><th>Farq</th></tr>${rows.map((r) => { const d = r[2] - r[1]; return `<tr><td>${esc(r[0])}</td><td>${inr(r[1])}</td><td>${inr(r[2])}</td><td class="${d === 0 ? 'z' : d < 0 ? 'm' : 'p'}">${d === 0 ? '✓ 0' : `${d > 0 ? '+' : '−'}${inr(Math.abs(d))}`}</td></tr>`; }).join('')}</table></div>`;
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="rct">${tbl(b.wrong.title, b.wrong.rows, false)}${tbl(b.right.title, b.right.rows, true)}</div>${b.note ? `<p class="rct-n">${esc(b.note)}</p>` : ''}`; },
   // traffic-light decision rows
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
@@ -1168,6 +1175,27 @@ const BLOCKS_CSS = `
 .sck-g strong { font-size: 12.5px; }
 .sck-g span { font-size: 10.5px; color: #464852; line-height: 1.35; }
 .sck-f { display: flex; justify-content: space-between; margin-top: 9px; padding-top: 6px; border-top: 1px solid #E4E4DE; font-size: 10px; font-weight: 700; color: #6A6C75; }
+.mdc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+.mdc-c { border: 1.5px solid #15171C; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+.mdc-h { display: flex; align-items: center; gap: 8px; background: #15171C; color: #fff; padding: 8px 10px; }
+.mdc-h b { font-size: 14px; }
+.mdc-c ol { margin: 8px 10px 8px 26px; padding: 0; font-size: 11px; line-height: 1.4; flex: 1; }
+.mdc-c li { margin-bottom: 4px; }
+.mdc-x { background: #FBEDEC; color: #8A2B2E; font-size: 10.5px; line-height: 1.35; padding: 7px 10px; border-top: 1px solid #E5484D; }
+.mdc-x b { display: block; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; }
+.rct { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 8px; }
+.rct-t { border-radius: 12px; padding: 8px 10px 6px; border: 1.5px solid #E5484D; background: #FFF8F7; }
+.rct-t.ok { border-color: #15171C; background: #F7FCE9; }
+.rct-k { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 99px; padding: 2px 9px; margin-bottom: 6px; background: #E5484D; color: #fff; }
+.rct-t.ok .rct-k { background: #C5F82A; color: #15171C; }
+.rct table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.rct th { text-align: right; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: #6A6C75; padding: 3px 4px; border-bottom: 1px solid #D6D6CF; }
+.rct th:first-child, .rct td:first-child { text-align: left; }
+.rct td { text-align: right; padding: 4px; border-bottom: 1px solid #EEEEE8; font-weight: 650; }
+.rct td.m { color: #C0392B; font-weight: 800; }
+.rct td.p { color: #B9770E; font-weight: 800; }
+.rct td.z { color: #2F8F4E; font-weight: 800; }
+.rct-n { font-size: 11px; color: #464852; margin: 4px 0 12px; }
 `;
 
 const html = e.pages
