@@ -7,7 +7,7 @@ import { Icon } from '../components/Icon';
 import { RED, Tick, clamp, useCue } from './Counter';
 
 // Confirming UPI before billing (course 4): customer's screen vs the store's
-// device, the store-side check, the PIN rule, a pending payment on hold and a
+// own app / POS, the store-side check, the PIN rule, a pending payment on hold and a
 // stamp recap.
 
 const AMBER = '#E9A23B';
@@ -15,15 +15,6 @@ const GREEN = '#2F8F4E';
 
 const Check: React.FC<{ size: number; color?: string }> = ({ size, color = '#fff' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24"><path d="M4 12.5 L10 18 L20 6" fill="none" stroke={color} strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
-
-const Soundbox: React.FC<{ size: number; on: boolean; loud: boolean; frame: number }> = ({ size, on, loud, frame }) => (
-  <svg width={size} height={size * 0.85} viewBox="0 0 200 170">
-    <rect x={10} y={30} width={140} height={130} rx={32} fill="#3A3D45" />
-    {Array.from({ length: 4 }, (_, r) => Array.from({ length: 4 }, (_, c) => <circle key={`${r}${c}`} cx={45 + c * 24} cy={62 + r * 24} r={5} fill="#8E9098" />))}
-    <circle cx={128} cy={48} r={8} fill={on ? C.lime : '#24262B'} />
-    {loud ? [0, 1, 2].map((i) => <path key={i} d={`M${160 + i * 12} ${74 - i * 10} Q${174 + i * 16} 96 ${160 + i * 12} ${118 + i * 10}`} fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round" opacity={0.35 + 0.65 * Math.max(0, Math.sin(frame / 5 - i))} />) : null}
-  </svg>
 );
 
 // ---------- twoscreens
@@ -70,7 +61,11 @@ export const TwoScreens: React.FC<{ scene: Extract<Scene, { type: 'twoscreens' }
   const store = (
     <div style={{ display: 'flex', flexDirection: R ? 'row' : 'column', alignItems: 'center', gap: R ? 16 : 14, opacity: frame >= storeF ? Math.min(1, sp * 1.5) : 0.25 }}>
       {!R ? <span style={{ fontSize: 24, fontWeight: 740, color: C.muted, letterSpacing: '0.06em' }}>STORE KA DEVICE</span> : null}
-      <Soundbox size={R ? 150 : 200} on={false} loud={false} frame={frame} />
+      <div style={{ width: R ? 270 : 290, background: '#1F2633', color: C.surface, borderRadius: 22, padding: R ? '12px 16px' : '16px 20px' }}>
+        <div style={{ fontSize: R ? 17 : 18, fontWeight: 720, color: '#8E9AAD', letterSpacing: '0.08em' }}>MERCHANT APP · POS</div>
+        <div style={{ marginTop: 10, border: '2px dashed #4A5568', borderRadius: 12, padding: R ? '10px 8px' : '14px 10px', textAlign: 'center', fontSize: R ? 30 : 34, fontWeight: 800, color: '#6B778A' }}>₹ —</div>
+        <div style={{ marginTop: 8, fontSize: 20, fontWeight: 700, color: '#B9C3D3', textAlign: 'center' }}>Koi naya payment nahi</div>
+      </div>
       <div style={{ background: C.surface, border: `3px solid ${C.ink}`, borderRadius: 18, padding: R ? '12px 18px' : '14px 22px', fontSize: R ? 26 : 30, fontWeight: 760, maxWidth: R ? 520 : 360, textAlign: R ? 'left' : 'center' }}>{scene.store.text}</div>
     </div>
   );
@@ -208,7 +203,7 @@ export const PinFlow: React.FC<{ scene: Extract<Scene, { type: 'pinflow' }> }> =
                 Approve
                 {frame >= decF ? <div style={{ position: 'absolute', left: 8, right: 8, top: '50%', height: 4, background: RED, transform: `scaleX(${st})`, transformOrigin: 'left' }} /> : null}
               </div>
-              <div style={{ flex: 1, background: frame >= decF ? C.lime : C.sunken, border: `3px solid ${C.ink}`, borderRadius: 14, padding: '10px 0', fontSize: 26, fontWeight: 800 }}>Decline</div>
+              <div style={{ flex: 1, background: C.sunken, border: `3px solid ${C.borderStrong}`, borderRadius: 14, padding: '10px 0', fontSize: 26, fontWeight: 800, color: C.muted }}>Decline</div>
             </div>
           </div>
         </div>

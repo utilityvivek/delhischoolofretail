@@ -432,7 +432,14 @@
               "text": "Payment aa gaya. Thank you, sir!"
             }
           }
-        ]
+        ],
+        "appCard": {
+          "amount": "₹2,400",
+          "status": "SUCCESS",
+          "time": "18:44",
+          "at": "l15",
+          "delay": 1.8
+        }
       }
     },
     {

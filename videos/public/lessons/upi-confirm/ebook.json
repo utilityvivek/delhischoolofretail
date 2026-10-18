@@ -44,7 +44,7 @@
             "head": "Store ki taraf",
             "items": [
               "Merchant app ya POS mein abhi ka naya UPI payment",
-              "Amount, status ('Success', 'Received' ya 'Paid'; 'Pending' nahi) aur time is bill se milein",
+              "Amount, UPI payment ka status ('Success' ya 'Received' jaisa; 'Pending' nahi) aur time is bill se milein",
               "Soundbox sirf ishaara hai; woh chup bhi reh sakta hai"
             ],
             "foot": "Pehli dono baatein milein, tabhi proof"
@@ -64,7 +64,7 @@
             ],
             [
               "Approve request",
-              "Koi aapse paise maang raha ho (collect request, AutoPay/mandate, link ya QR) aur 'Approve', PIN, fingerprint ya face maange; approve karne se paisa aapke account se jaata hai, aur mandate mein aage bhi kat sakta hai. 1 Oct 2025 se NPCI ne logon ke beech (P2P) collect request band kar di hai, isliye ab aisi request aaye toh aur shak kijiye; jo request aapne khud shuru nahi ki, use approve mat kijiye."
+              "Koi aapse paise maang raha ho (collect request, AutoPay/mandate, link ya QR) aur 'Approve', PIN, fingerprint ya face maange; approve karne se paisa aapke account se jaata hai, aur mandate mein aage bhi kat sakta hai. 1 Oct 2025 se NPCI ne logon ke beech (P2P) collect request band kar di hai, isliye ab aisi request aaye toh aur shak kijiye. Store ke phone par aisi koi bhi request aaye, toh kuch mat dabaaiye; manager ko dikhaaiye."
             ],
             [
               "Reference number",
@@ -84,7 +84,7 @@
         },
         {
           "t": "p",
-          "text": "Store ke merchant app ya POS par teen cheezein milaaiye: amount bill jitna, status 'Success', 'Received' ya 'Paid' jaisa, aur time abhi ka, koi purani entry nahi. Soundbox sirf ishaara hai; faisla app ya POS se. Phir status ke hisaab se aage badhiye."
+          "text": "Store ke merchant app ya POS par teen cheezein milaaiye: amount bill jitna, UPI payment ka status 'Success' ya 'Received' jaisa (bill ka apna status nahi), aur time abhi ka, koi purani entry nahi. Soundbox sirf ishaara hai; faisla app ya POS se. Phir status ke hisaab se aage badhiye."
         },
         {
           "t": "statusflow",
@@ -94,7 +94,7 @@
               "tone": "green",
               "steps": [
                 "Amount bill jitna hai",
-                "Status 'Success', 'Received' ya 'Paid'",
+                "UPI status 'Success' ya 'Received' jaisa",
                 "Time abhi ka, purani entry nahi",
                 "Ab bill close kijiye"
               ],
@@ -127,7 +127,7 @@
           "t": "tip",
           "icon": "lock",
           "title": "PIN ya approval sirf paisa bhejne ke liye",
-          "text": "Paisa lene ke liye kabhi PIN, fingerprint ya face approval nahi lagta. Store ke phone par koi request 'Approve'/'Pay' dabaane ya PIN/fingerprint dene ko kahe, toh mat kijiye; manager ko dikhaaiye. Payment Pending ho, toh bill close mat kijiye aur manager se pooche bina dobara payment mat lijiye; UTR note kijiye, kyunki woh baad mein Success bhi ho sakta hai. Fail ho aur customer ka paisa kat gaya ho, toh woh RBI ki tay samay-seema mein apne aap lautna chahiye; aap koi din ka vaada mat kijiye, customer ko apne bank ya app se confirm karne ko kahiye."
+          "text": "Paisa lene ke liye kabhi PIN, fingerprint ya face approval nahi lagta. Store ke phone par koi request 'Approve'/'Pay' dabaane ya PIN/fingerprint dene ko kahe, toh mat kijiye; manager ko dikhaaiye. Payment Pending ho, toh bill close mat kijiye; Success ya Failed dikhne tak dobara payment mat lijiye, zaroorat ho toh manager ko bulaaiye. UTR note kijiye, kyunki payment baad mein Success bhi ho sakta hai. Fail ho aur customer ka paisa kat gaya ho, toh woh RBI ki tay samay-seema mein apne aap lautna chahiye; aap koi din ka vaada mat kijiye, customer ko apne bank ya app se confirm karne ko kahiye."
         }
       ]
     },
@@ -145,13 +145,13 @@
           "checks": [
             "App ya POS mein naya payment (soundbox sirf ishaara)",
             "Amount = bill",
-            "Status: Success / Received / Paid",
+            "UPI status: Success / Received",
             "Time: abhi ka, purana nahi"
           ],
           "never": [
             "Customer ka screen ya screenshot proof",
             "Paisa lene ke liye UPI PIN ya fingerprint/face approval",
-            "Koi 'Approve' / 'Pay' request jo aapne shuru nahi ki"
+            "Store ke phone par koi bhi Approve / Pay / PIN request"
           ],
           "pending": "Bill hold, UTR note. Success ya Failed dikhne tak dobara payment nahi. Zaroorat ho toh manager."
         },

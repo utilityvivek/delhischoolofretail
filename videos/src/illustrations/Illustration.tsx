@@ -44,6 +44,7 @@ export type Visual = {
   lowerRing?: { at?: string; delay?: number }; // scanlane: ring the trolley's bottom tray
   reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for square / portrait frames
   soundSay?: { text: string; at?: string; delay?: number }; // gadget set: the soundbox announces a payment
+  appCard?: { amount: string; status?: string; time?: string; at?: string; delay?: number }; // the store's merchant app confirms the payment (card in the stage corner)
 };
 
 // Free wall spots (left x) for the brand poster or banner in each set.
@@ -289,8 +290,11 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
               const p = spring({ frame: frame - f, fps, config: SPRING.pop });
               const sx = 780 + 192, sy = FLOOR - 264 - 54;
               const w = 40 + visual.soundSay.text.length * 19;
+              // once the app card confirms, the soundbox bubble steps back: it is only a hint
+              const appF = visual.appCard ? at(visual.appCard.at, 0) + Math.round((visual.appCard.delay ?? 0) * fps) : Infinity;
+              const dim = interpolate(frame - appF, [0, 10], [1, 0.45], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
               return (
-                <g opacity={Math.min(1, p * 1.6)}>
+                <g opacity={Math.min(1, p * 1.6) * dim}>
                   {[0, 1, 2].map((i) => <path key={i} d={`M${sx + 40 + i * 14} ${sy + 4 - i * 8} Q${sx + 54 + i * 18} ${sy + 26} ${sx + 40 + i * 14} ${sy + 48 + i * 8}`} stroke={P.ink} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.4 + 0.6 * Math.max(0, Math.sin(frame / 5 - i))} />)}
                   <g transform={`translate(${sx} ${sy - 70}) scale(${0.7 + 0.3 * p})`}>
                     <rect x={-w / 2} y={-34} width={w} height={68} rx={34} fill={P.lime} stroke={P.ink} strokeWidth={4} />
@@ -480,6 +484,23 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             minX={cx - vw / 2 + 24 * (vh / height)} maxX={cx + vw / 2 - 24 * (vh / height)} />
         ) : null}
       </svg>
+      {visual.appCard ? (() => {
+        const ac = visual.appCard;
+        const f = at(ac.at, 0) + Math.round((ac.delay ?? 0) * fps);
+        if (frame < f) return null;
+        const p = spring({ frame: frame - f, fps, config: SPRING.pop });
+        const sq = height >= width * 0.95;
+        return (
+          <div style={{ position: 'absolute', right: 22, bottom: 22, fontFamily: FONT, background: '#1F2633', color: C.surface, borderRadius: 22, border: `3px solid ${C.ink}`, padding: sq ? '14px 20px' : '16px 24px', boxShadow: '0 30px 60px -30px rgba(21,23,28,0.6)', opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 30}px) scale(${0.9 + 0.1 * p})`, transformOrigin: 'bottom right' }}>
+            <div style={{ fontSize: 18, fontWeight: 720, color: '#8E9AAD', letterSpacing: '0.08em' }}>MERCHANT APP · STORE</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 6 }}>
+              <span style={{ fontSize: sq ? 44 : 48, fontWeight: 840, letterSpacing: '-0.03em' }}>{ac.amount}</span>
+              <span style={{ background: '#2F8F4E', borderRadius: 999, padding: '4px 14px', fontSize: 22, fontWeight: 820 }}>{ac.status ?? 'SUCCESS'}</span>
+            </div>
+            {ac.time ? <div style={{ fontSize: 20, fontWeight: 700, color: '#B9C3D3', marginTop: 4 }}>Received via UPI · {ac.time}</div> : null}
+          </div>
+        );
+      })() : null}
       {visual.label ? (
         <div
           style={{

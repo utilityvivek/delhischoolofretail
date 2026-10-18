@@ -197,7 +197,8 @@ checkout from the side: belt with groceries, flatbed scanner and tower, POS, bag
 `trolley` adds the customer's loaded trolley in front of the bagging shelf and `lowerRing` circles its
 bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `gadget` (electronics
 accessories store: headphone pegboard, the cash desk, BILLING sign; `soundSay` makes the soundbox announce a
-payment in a lime pill; cashier at 1160, customer at 690; `arms: "show"` holds a phone out with a payment
+payment in a lime pill; `appCard` (any set) pops the store's merchant-app confirmation into the stage corner
+and dims the soundbox pill, since the app is the proof and the sound only a hint; cashier at 1160, customer at 690; `arms: "show"` holds a phone out with a payment
 screen), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
