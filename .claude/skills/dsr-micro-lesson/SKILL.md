@@ -114,8 +114,10 @@ scan, store name + amount checked, PIN "customer khud", paid → soundbox "recei
 switches and the rows match) and `keyrecap` (recap as a POS keypad: rule keys press in turn, then ENTER),
 and the UPI-check devices (`src/scenes/Upi.tsx`): `twoscreens` (customer's "Successful" phone stamped PROOF
 NAHI, trap tags, the store's silent soundbox), `merchantcheck` (store-device chips, a merchant-app payment
-card with amount / status / time ringed as each is checked, a "nothing came" rule), `pinflow` (receiving
-needs no PIN vs a PIN sends money out; a collect request on the store phone with Approve struck),
+card with amount / status / time ringed as each is checked, a "nothing came" rule; a device with `hint: true`
+draws as a dashed, muted chip, e.g. the soundbox, which is only a hint, never proof), `pinflow` (receiving
+needs no PIN or approval vs a UPI PIN / fingerprint approval sends money out; an approve request on the store
+phone with Approve struck, optional `request.note` for a fake "Receive" note),
 `pendinghold` (POS bill with a spinning PENDING pill and a HOLD stamp, a polite line, check-before-retry, a
 double debit, manager chip) and `stamprecap` (recap lines tick on a bill, then a CONFIRMED stamp lands),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
@@ -291,7 +293,7 @@ three for a new course and let the owner pick:
    and `scancard` (printable scanner-side card with four rules), `modecards` (cash / card / UPI cards: steps
    and a "kabhi nahi" line each) and `recontable` (closing board, wrong tender vs right, gaps per mode), `proofsides` (customer side vs store side:
    what is and is not proof), `statusflow` (SUCCESS / PENDING / FAILED: steps and a line each) and `upicard`
-   (printable UPI payment check card). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
+   (printable UPI payment check card; `cut` overrides the scissor caption). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
