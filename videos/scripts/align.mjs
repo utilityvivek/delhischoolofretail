@@ -18,8 +18,9 @@
 // `w` matches a word exactly or as its start, ignoring । , : ; ? and quotes.
 // The keys stay in lesson.json, so re-running after a new take re-times all cues.
 
-import { readFileSync } from 'node:fs';
-import { readLesson, writeLesson } from './lib/lesson.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { lessonDir, readLesson, writeLesson } from './lib/lesson.mjs';
 
 const [slug, wordsFile] = process.argv.slice(2);
 if (!slug || !wordsFile) {
@@ -80,6 +81,9 @@ const walk = (o, from, path) => {
 };
 lesson.scenes.forEach((s, k) => walk(s, s.from, `scenes[${k}] ${s.type}`));
 
+// `npm run estimate` clears the voiceover; point it back at the take so the render has the voice
+if (existsSync(join(lessonDir(slug), 'voiceover.mp3'))) lesson.voiceover = 'voiceover.mp3';
+else console.warn('warning: no voiceover.mp3 in the lesson folder; the render will have no voice');
 writeLesson(slug, lesson);
 for (const ln of lesson.lines) console.log(`${ln.id.padEnd(4)} ${ln.start.toFixed(2).padStart(7)} → ${ln.end.toFixed(2).padStart(7)}`);
 console.log(`${set} cues set from the voice.`);
