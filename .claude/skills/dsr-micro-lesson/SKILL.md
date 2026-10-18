@@ -48,6 +48,29 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   without stopping for approval. Still ask (AskUserQuestion) when a fact or SOP
   would otherwise have to be assumed.
 
+## Lean production (owner rule: same quality, far less session usage)
+
+Topic 7 used ~60% of a session. The cost came from process, not from the video, so:
+
+- **Research: one pass, by you.** 6–10 WebSearch calls (standard mode), notes in a short
+  scratch file. No multi-agent workflows, no separate critic. Page fetches are usually
+  blocked here; search excerpts are enough, so say so in the claims table.
+- **Fact-check: one agent, once, only for `review: true` topics** (law, money, safety),
+  given the script lines and told to return at most 10 must-fix items. Other topics: check
+  the claims yourself against your research notes.
+- **Reuse before building.** There are 100+ scene types and 25+ sets. Configure existing
+  devices first; build at most one or two new devices or one new set per lesson, only where
+  the topic needs a picture nothing existing can show. Keep the variety rule by changing
+  sequence, set, cast and device config, not by writing new components every time.
+- **Timing: `npm run align -- <slug> <words.json>`** sets line windows and every cue that
+  carries a `w` word (see `scripts/align.mjs`). Write `w` cues in lesson.json while
+  scripting; never write a per-lesson align script.
+- **Look at few, small images:** one storyboard pass, at most one round of fix stills, then
+  `npm run spotcheck -- <slug>` (one frame per scene, small tiles) after the render. Don't
+  re-read big files or research dumps; grep for what you need.
+- **One lesson per session.** Start a fresh session for each new topic; this skill and the
+  repo carry everything needed. Long sessions resend all earlier context on every step.
+
 ## Brand
 
 Bricolage Grotesque; paper #F6F6F2, ink #15171C, ink-soft #464852, lime
@@ -263,8 +286,9 @@ square and portrait frames (the reel), so a wide set can be framed separately fo
   file, that is a paid ASR run), download its `words_download_url`, then
   `npm run clean-voice -- <slug> words.json`. It mutes everything between one
   line's last word and the next line's first word (throat clears, hums,
-  breaths) without touching speech. Then `npm run retime -- <slug>
-  voiceover.mp3` and check the printed timings.
+  breaths) without touching speech. Then `npm run align -- <slug> words.json` (line windows
+  from the words, plus every `w` cue); `npm run retime` is only the fallback when there is no
+  words file.
 
 ## Course plan
 

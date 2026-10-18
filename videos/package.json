@@ -17,7 +17,9 @@
     "hero": "node scripts/hero.mjs",
     "social": "node scripts/social.mjs",
     "ebook": "node scripts/ebook.mjs",
-    "clean-voice": "node scripts/clean-voice.mjs"
+    "clean-voice": "node scripts/clean-voice.mjs",
+    "align": "node scripts/align.mjs",
+    "spotcheck": "node scripts/spotcheck.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",
