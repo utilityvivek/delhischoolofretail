@@ -120,6 +120,15 @@ needs no PIN or approval vs a UPI PIN / fingerprint approval sends money out; an
 phone with Approve struck, optional `request.note` for a fake "Receive" note),
 `pendinghold` (POS bill with a spinning PENDING pill and a HOLD stamp, a polite line, check-before-retry, a
 double debit, manager chip) and `stamprecap` (recap lines tick on a bill, then a CONFIRMED stamp lands),
+and the cash devices (`src/scenes/Cash.tsx`; notes and coins stay stylised: colour + denomination, not real
+proportions, no portrait or bank text, no ₹2000): `notedrop` (overhead open drawer: the customer's note slides
+straight into its slot, change goes back, then claim / reply bubbles, `?` rings on look-alike slots, a manager
+chip and a `rule` pill), `steprail` (five-step rail; panels for say-aloud bubbles, the note on the cashier-side
+change tray with the drawer struck, and the POS cash tender typed with change), `countup` (count-up ladder from
+`bill` to `paid`: hops with denomination chips, running total, change laid out coins first, POS match, order
+chips, an ask bubble, then the note drops into the drawer and it shuts; optional mini `rail`), `onedeal` (one
+transaction at a time: requests shake against Len-den 1, a hold chip, a POORA stamp, the request moves to
+Len-den 2; restart and manager chips) and `coinrecap` (recap words on coins that drop into a row, then a banner),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -195,7 +204,10 @@ to the drawer / printer / card machine, `printing` raises a receipt from the pri
 use `zoom: 1.2, focusY: 525` and a first-beat `camera: 860` so the reel frames both people), `scanlane` (hypermarket
 checkout from the side: belt with groceries, flatbed scanner and tower, POS, bagging shelf, lane pole;
 `trolley` adds the customer's loaded trolley in front of the bagging shelf and `lowerRing` circles its
-bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `gadget` (electronics
+bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
+tray, a customer pole display and the POS monitor; `tray` lists what lies in the tray state by state, `pole`
+sets the display text state by state; cashier at 1160, customer at ~600; use `zoom: 1.2, focusY: 525`,
+`reel: {zoom: 1.15, camera: 900}`), `gadget` (electronics
 accessories store: headphone pegboard, the cash desk, BILLING sign; `soundSay` makes the soundbox announce a
 payment in a lime pill; `appCard` (any set) pops the store's merchant-app confirmation into the stage corner
 and dims the soundbox pill, since the app is the proof and the sound only a hint; cashier at 1160, customer at 690; `arms: "show"` holds a phone out with a payment
@@ -294,7 +306,10 @@ three for a new course and let the owner pick:
    and `scancard` (printable scanner-side card with four rules), `modecards` (cash / card / UPI cards: steps
    and a "kabhi nahi" line each) and `recontable` (closing board, wrong tender vs right, gaps per mode), `proofsides` (customer side vs store side:
    what is and is not proof), `statusflow` (SUCCESS / PENDING / FAILED: steps and a line each) and `upicard`
-   (printable UPI payment check card; `cut` overrides the scissor caption). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
+   (printable UPI payment check card; `cut` overrides the scissor caption), `twopaths` (wrong vs right path as step chains with an outcome badge),
+   `stepstrip` (five step cards: word, what to do, what to say), `countladder` (worked count-up rows from bill to
+   note with hop chips, plus blank practice rows), `ifthen` (situation / kya karein / kya kahein table) and
+   `tillcard` (printable cash-counter card: five steps, kabhi nahi, foot line). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page

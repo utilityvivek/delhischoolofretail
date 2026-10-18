@@ -63,6 +63,7 @@ import { CounterTop, Devices, Drawer, OpenSign, PosScreen, Printer } from './sce
 import { BarcodeFix, BarcodeRecap, ScanBeam, ScanPath, SkuSplit, TrolleyScan } from './scenes/Scan';
 import { CardTerminal, KeyRecap, Mismatch, Reconcile, Tender, UpiPay } from './scenes/Pay';
 import { MerchantCheck, PendingHold, PinFlow, StampRecap, TwoScreens } from './scenes/Upi';
+import { CoinRecap, CountUp, NoteDrop, OneDeal, StepRail } from './scenes/Cash';
 import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
@@ -146,6 +147,11 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'pinflow': return <PinFlow scene={scene} />;
     case 'pendinghold': return <PendingHold scene={scene} />;
     case 'stamprecap': return <StampRecap scene={scene} />;
+    case 'notedrop': return <NoteDrop scene={scene} />;
+    case 'steprail': return <StepRail scene={scene} />;
+    case 'countup': return <CountUp scene={scene} />;
+    case 'onedeal': return <OneDeal scene={scene} />;
+    case 'coinrecap': return <CoinRecap scene={scene} />;
     case 'docshot': return <DocShot scene={scene} />;
     case 'chapter': return <Chapter scene={scene} />;
     case 'doccard': return <DocCard scene={scene} />;

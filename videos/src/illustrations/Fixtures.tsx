@@ -1612,3 +1612,113 @@ export const HeadphoneWall: React.FC<{ x: number; width?: number }> = ({ x, widt
     </g>
   );
 };
+
+// ---------- homeware store (home & kitchen): crockery wall, pendant lamps, till desk
+
+// Wooden shelf unit with plates on rails, stacked bowls and mugs, lime shelf
+// tags, and a closed cabinet below.
+export const CrockeryWall: React.FC<{ x: number; width?: number }> = ({ x, width = 560 }) => {
+  const top = FLOOR - 640;
+  const shelves = [top + 150, top + 300, top + 450];
+  const tones = ['#F2F0EA', '#C9D8CF', '#E7C9B5', '#9DB4CF', '#F2F0EA', '#D9CBB4'];
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={480} rx={10} fill="#E6D8C3" stroke="#CDBA9C" strokeWidth={3} />
+      <rect x={x + 14} y={top + 14} width={width - 28} height={452} rx={6} fill="#F1E8DA" />
+      {shelves.map((sy, s) => (
+        <g key={s}>
+          <rect x={x + 8} y={sy} width={width - 16} height={14} rx={3} fill="#CDBA9C" />
+          {s === 0 ? Array.from({ length: Math.floor((width - 60) / 64) }, (_, i) => {
+            const cx = x + 52 + i * 64, col = tones[i % tones.length];
+            return (
+              <g key={i}>
+                <circle cx={cx} cy={sy - 52} r={46} fill={col} stroke="rgba(21,23,28,0.18)" strokeWidth={2.5} />
+                <circle cx={cx} cy={sy - 52} r={30} fill="none" stroke="rgba(21,23,28,0.12)" strokeWidth={2.5} />
+                <rect x={cx - 46} y={sy - 10} width={92} height={10} rx={3} fill="#B9A585" />
+              </g>
+            );
+          }) : null}
+          {s === 1 ? Array.from({ length: Math.floor((width - 60) / 120) }, (_, i) => {
+            const bx = x + 50 + i * 120, col = tones[(i + 2) % tones.length];
+            return (
+              <g key={i}>
+                {[0, 1, 2].map((q) => <path key={q} d={`M${bx - 4} ${sy - 18 - q * 26} Q${bx + 46} ${sy + 14 - q * 26} ${bx + 96} ${sy - 18 - q * 26} Z`} fill={col} stroke="rgba(21,23,28,0.18)" strokeWidth={2.5} />)}
+              </g>
+            );
+          }) : null}
+          {s === 2 ? Array.from({ length: Math.floor((width - 60) / 84) }, (_, i) => {
+            const mx = x + 44 + i * 84, col = tones[(i + 1) % tones.length];
+            return (
+              <g key={i}>
+                <rect x={mx} y={sy - 66} width={50} height={66} rx={8} fill={col} stroke="rgba(21,23,28,0.18)" strokeWidth={2.5} />
+                <path d={`M${mx + 50} ${sy - 54} q22 0 22 20 q0 20 -22 20`} fill="none" stroke={col === '#F2F0EA' ? '#C9CBD1' : col} strokeWidth={7} />
+              </g>
+            );
+          }) : null}
+          <rect x={x + width / 2 - 26} y={sy + 16} width={52} height={20} rx={4} fill={P.lime} />
+        </g>
+      ))}
+      <rect x={x - 6} y={FLOOR - 160} width={width + 12} height={154} rx={10} fill="#E6D8C3" stroke="#CDBA9C" strokeWidth={3} />
+      {[0, 1, 2].map((i) => <rect key={i} x={x + 14 + i * ((width - 16) / 3)} y={FLOOR - 146} width={(width - 16) / 3 - 14} height={126} rx={6} fill="#EFE4D3" stroke="#D8C6AA" strokeWidth={2} />)}
+      {[0, 1, 2].map((i) => <rect key={i} x={x + (i + 0.5) * ((width - 16) / 3) - 12} y={FLOOR - 90} width={24} height={6} rx={3} fill="#B9A585" />)}
+    </g>
+  );
+};
+
+export const PendantLamp: React.FC<{ x: number; drop?: number }> = ({ x, drop = 200 }) => (
+  <g>
+    <line x1={x} y1={0} x2={x} y2={drop} stroke={P.inkSoft} strokeWidth={3} />
+    <path d={`M${x - 46} ${drop + 58} L${x - 18} ${drop} L${x + 18} ${drop} L${x + 46} ${drop + 58} Z`} fill={P.ink} />
+    <ellipse cx={x} cy={drop + 58} rx={46} ry={8} fill="#F6E7B8" />
+  </g>
+);
+
+// A note lying in the change tray (front view, slightly tilted so it reads).
+const TRAY_NOTE: Record<string, string> = { '₹500': '#B9B4A7', '₹200': '#E9B949', '₹100': '#A99BD3', '₹50': '#7CC4D6', '₹20': '#C9D46A', '₹10': '#B07D56' };
+
+// Till desk: wooden front, the change tray on the cashier's side (in view of
+// both, under the cashier's hand), a pole display facing the customer (bill / tender / change) and the
+// cashier's POS monitor at the far end. `tray` lists what lies in the
+// tray; `pole` is the text on the customer display.
+export const TillDesk: React.FC<{ x: number; width?: number; tray?: string[]; pole?: string }> = ({ x, width = 680, tray = [], pole }) => {
+  const top = FLOOR - 250;
+  const tx = x + 330, px = x + 190, mon = x + width - 70;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={244} rx={12} fill="#D9C3A2" stroke="#BFA47E" strokeWidth={3} />
+      {Array.from({ length: Math.floor(width / 40) }, (_, i) => <rect key={i} x={x + 12 + i * 40} y={top + 16} width={28} height={206} rx={6} fill="#E4D1B3" />)}
+      <rect x={x - 12} y={top - 16} width={width + 24} height={24} rx={8} fill="#5B4A3A" />
+      {/* change tray, customer end */}
+      <g transform={`translate(${tx} ${top - 16})`}>
+        <path d="M0 0 L150 0 L140 -34 L10 -34 Z" fill="#3A3D45" />
+        <rect x={6} y={-6} width={138} height={6} rx={2} fill="#2B2E35" />
+        {tray.map((d, i) => {
+          const coin = !(d in TRAY_NOTE); // ₹1 / ₹2 / ₹5 or a 'coin' entry
+          const nx = 18 + i * 34;
+          return coin ? (
+            <g key={i}><circle cx={nx + 14} cy={-20} r={13} fill="#C9CBD1" stroke="rgba(21,23,28,0.3)" strokeWidth={2} /></g>
+          ) : (
+            <g key={i} transform={`translate(${nx} -30) rotate(${-8 + (i % 3) * 6})`}>
+              <rect x={0} y={-26} width={66} height={32} rx={4} fill={TRAY_NOTE[d] ?? '#C9CBD1'} stroke="rgba(21,23,28,0.3)" strokeWidth={2} />
+              <text x={33} y={-4} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={17} fill={P.ink}>{d}</text>
+            </g>
+          );
+        })}
+      </g>
+      {/* customer pole display */}
+      <g transform={`translate(${px} ${top - 16})`}>
+        <rect x={-6} y={-150} width={12} height={150} fill={P.steel} />
+        <rect x={-30} y={-6} width={60} height={8} rx={3} fill={P.steel} />
+        <rect x={-92} y={-214} width={184} height={74} rx={10} fill={P.ink} />
+        <rect x={-82} y={-204} width={164} height={54} rx={5} fill="#15241A" />
+        {pole ? <text x={0} y={-166} textAnchor="middle" fontFamily="ui-monospace, Menlo, monospace" fontWeight={700} fontSize={pole.length > 11 ? 20 : 26} fill="#7CF29A">{pole}</text> : null}
+      </g>
+      {/* cashier's POS monitor (back to the customer) */}
+      <g transform={`translate(${mon} ${top - 16})`}>
+        <rect x={-8} y={-60} width={16} height={60} fill={P.steel} />
+        <rect x={-96} y={-190} width={192} height={132} rx={12} fill="#2F3238" />
+        <rect x={-30} y={-8} width={60} height={8} rx={3} fill={P.steel} />
+      </g>
+    </g>
+  );
+};

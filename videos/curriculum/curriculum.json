@@ -417,8 +417,9 @@
           "slug": "note-counter-pe-change-gin-ke-do",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Note counter pe, change gin ke do"
+          "status": "done",
+          "titleHi": "Note counter pe, change gin ke do",
+          "lessonSlug": "change-gin-ke"
         },
         {
           "n": 6,

@@ -1,0 +1,534 @@
+{
+  "slug": "change-gin-ke",
+  "title": "Cash Handling: Count the Change Back",
+  "titleHi": "Note counter pe, change gin ke do",
+  "course": "Billing",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": "Viraj",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Home and kitchen store mein shaam ka rush. Kavita ji ka bill ₹175 hai, aur woh ₹500 ka note deti hain.",
+      "say": "होम एंड किचन स्टोर में शाम का रश। कविता जी का बिल एक सौ पचहत्तर रुपये है, और वो पाँच सौ का नोट देती हैं।",
+      "start": 0.04,
+      "end": 7.31
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Rohit note seedha drawer mein rakhta hai, aur ₹25 wapas deta hai.",
+      "say": "रोहित नोट सीधा ड्रॉअर में रखता है, और पच्चीस रुपये वापस देता है।",
+      "start": 7.4,
+      "end": 11.777
+    },
+    {
+      "id": "l3",
+      "text": "Kavita ji kehti hain, \"Maine ₹500 diya tha.\" Rohit ko lagta hai, note ₹200 ka tha.",
+      "say": "कविता जी कहती हैं, मैंने पाँच सौ दिया था। रोहित को लगता है, नोट दो सौ का था।",
+      "start": 11.867,
+      "end": 17.55
+    },
+    {
+      "id": "l4",
+      "tag": "serious",
+      "text": "Note ab baaki notes ke saath drawer mein hai. Kaun sahi hai, yeh jaanne ke liye manager ko poora drawer ginna padega, aur queue ruki rahegi.",
+      "say": "नोट अब बाक़ी नोटों के साथ ड्रॉअर में है। कौन सही है, यह जानने के लिए मैनेजर को पूरा ड्रॉअर गिनना पड़ेगा, और क्यू रुकी रहेगी।",
+      "start": 17.64,
+      "end": 26.43
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Isliye niyam: note counter pe, change gin ke do. Iske paanch kadam hain.",
+      "say": "इसलिए नियम: नोट काउंटर पे, चेंज गिन के दो। इसके पाँच क़दम हैं।",
+      "start": 26.52,
+      "end": 31.63
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Ek, boliye. \"Bill ₹175 hai.\" Note lete hi boliye, \"₹500 mile.\"",
+      "say": "एक, बोलिए। बिल एक सौ पचहत्तर रुपये है। नोट लेते ही बोलिए, पाँच सौ मिले।",
+      "start": 31.72,
+      "end": 37.217
+    },
+    {
+      "id": "l7",
+      "text": "Do, rakhiye. Note drawer mein nahi, apni taraf counter par ya change tray mein, jahan aap dono dekh sakein.",
+      "say": "दो, रखिए। नोट ड्रॉअर में नहीं, अपनी तरफ़ काउंटर पर या चेंज ट्रे में, जहाँ आप दोनों देख सकें।",
+      "start": 37.307,
+      "end": 44.097
+    },
+    {
+      "id": "l8",
+      "text": "Teen, POS mein mila hua amount daaliye. Screen change dikhati hai: ₹325.",
+      "say": "तीन, पीओएस में मिला हुआ अमाउंट डालिए। स्क्रीन चेंज दिखाती है: तीन सौ पच्चीस रुपये।",
+      "start": 44.187,
+      "end": 50.335
+    },
+    {
+      "id": "l9",
+      "tag": "confident",
+      "text": "Chaar, giniye. Bill se shuru karke note tak, bolkar.",
+      "say": "चार, गिनिए। बिल से शुरू करके नोट तक, बोलकर।",
+      "start": 50.425,
+      "end": 54.67
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "175. ₹5 ka sikka, 180. ₹20, 200. ₹100, 300. ₹200, 500.",
+      "say": "एक सौ पचहत्तर। पाँच का सिक्का, एक सौ अस्सी। बीस, दो सौ। सौ, तीन सौ। दो सौ, पाँच सौ।",
+      "start": 54.76,
+      "end": 62.817
+    },
+    {
+      "id": "l11",
+      "text": "Pehle sikke, phir note, phir receipt. Aur kahiye, \"₹325 wapas, ek baar check kar lijiye.\"",
+      "say": "पहले सिक्के, फिर नोट, फिर रसीद। और कहिए, तीन सौ पच्चीस वापस, एक बार चेक कर लीजिए।",
+      "start": 62.907,
+      "end": 68.903
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Paanch, band. Ab customer ka note drawer mein jaata hai, aur drawer band.",
+      "say": "पाँच, बंद। अब कस्टमर का नोट ड्रॉअर में जाता है, और ड्रॉअर बंद।",
+      "start": 68.993,
+      "end": 74.03
+    },
+    {
+      "id": "l13",
+      "tag": "serious",
+      "text": "Beech mein customer chhutte maange ya note badalna chahe, toh pehle yeh len-den poora kijiye. Drawer band, phir nayi request, store policy ke hisaab se.",
+      "say": "बीच में कस्टमर छुट्टे माँगे या नोट बदलना चाहे, तो पहले यह लेन-देन पूरा कीजिए। ड्रॉअर बंद, फिर नई रिक्वेस्ट, स्टोर पॉलिसी के हिसाब से।",
+      "start": 74.12,
+      "end": 82.91
+    },
+    {
+      "id": "l14",
+      "text": "Ginti beech mein toot jaaye, toh diya hua change tray mein wapas rakhwaaiye, aur bill se dobara giniye. Confusion ho, toh drawer band rakhiye aur manager ko bulaaiye.",
+      "say": "गिनती बीच में टूट जाए, तो दिया हुआ चेंज ट्रे में वापस रखवाइए, और बिल से दोबारा गिनिए। कन्फ़्यूज़न हो, तो ड्रॉअर बंद रखिए और मैनेजर को बुलाइए।",
+      "start": 83.0,
+      "end": 92.27
+    },
+    {
+      "id": "l15",
+      "tag": "warmly",
+      "text": "Ab wahi shaam, sahi tareeke se. Rohit bolta hai, \"₹500 mile, ma'am,\" aur note apni taraf tray mein rakhta hai.",
+      "say": "अब वही शाम, सही तरीक़े से। रोहित बोलता है, पाँच सौ मिले, मैम, और नोट अपनी तरफ़ ट्रे में रखता है।",
+      "start": 92.36,
+      "end": 99.215
+    },
+    {
+      "id": "l16",
+      "tag": "warmly",
+      "text": "Change bolkar ginta hai, phir note drawer mein. Koi behes nahi, aur queue chalti rehti hai.",
+      "say": "चेंज बोलकर गिनता है, फिर नोट ड्रॉअर में। कोई बहस नहीं, और क्यू चलती रहती है।",
+      "start": 99.305,
+      "end": 105.55
+    },
+    {
+      "id": "l17",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "text": "Yaad rakhiye: boliye, rakhiye, daaliye, giniye, band. Note counter pe, change gin ke do.",
+      "say": "याद रखिए: बोलिए, रखिए, डालिए, गिनिए, बंद। नोट काउंटर पे, चेंज गिन के दो।",
+      "start": 105.64,
+      "end": 113.33
+    }
+  ],
+  "scenes": [
+    {
+      "type": "notedrop",
+      "from": "l1",
+      "bill": "₹175",
+      "note": {
+        "d": "₹500",
+        "at": "l1",
+        "delay": 5.44
+      },
+      "drop": {
+        "at": "l2",
+        "delay": 1.16
+      },
+      "change": {
+        "items": [
+          "₹20",
+          "₹5"
+        ],
+        "text": "₹25 wapas",
+        "at": "l2",
+        "delay": 2.52
+      },
+      "claim": {
+        "who": "Kavita ji",
+        "text": "Maine ₹500 diya tha.",
+        "at": "l3",
+        "delay": 1.33
+      },
+      "reply": {
+        "who": "Rohit",
+        "text": "Ma'am, ₹200 tha.",
+        "at": "l3",
+        "delay": 2.93
+      },
+      "doubt": {
+        "text": "Note drawer mein mil gaya: proof nahi",
+        "at": "l4",
+        "delay": 0.64
+      },
+      "manager": {
+        "text": "Manager: poora drawer count",
+        "at": "l4",
+        "delay": 4.72
+      },
+      "rule": {
+        "text": "Note counter pe, change gin ke do",
+        "at": "l5",
+        "delay": 1.2
+      }
+    },
+    {
+      "type": "steprail",
+      "from": "l6",
+      "steps": [
+        {
+          "label": "Boliye",
+          "at": "l6",
+          "delay": 0.71
+        },
+        {
+          "label": "Rakhiye",
+          "at": "l7",
+          "delay": 0.69
+        },
+        {
+          "label": "Daaliye",
+          "at": "l8",
+          "delay": 0.73
+        },
+        {
+          "label": "Giniye"
+        },
+        {
+          "label": "Band"
+        }
+      ],
+      "say": [
+        {
+          "text": "Bill ₹175 hai.",
+          "at": "l6",
+          "delay": 1.44
+        },
+        {
+          "text": "₹500 mile.",
+          "at": "l6",
+          "delay": 4.56
+        }
+      ],
+      "note": {
+        "d": "₹500",
+        "at": "l7",
+        "delay": 2.85
+      },
+      "notDrawer": {
+        "text": "Drawer mein nahi",
+        "at": "l7",
+        "delay": 1.89
+      },
+      "view": {
+        "text": "Dono ki nazar ke saamne",
+        "at": "l7",
+        "delay": 5.33
+      },
+      "pos": {
+        "bill": "₹175",
+        "tender": "₹500",
+        "at": "l8",
+        "delay": 1.85,
+        "change": {
+          "text": "₹325",
+          "at": "l8",
+          "delay": 0.04
+        }
+      }
+    },
+    {
+      "type": "countup",
+      "from": "l9",
+      "note": "₹500",
+      "rail": {
+        "labels": [
+          "Boliye",
+          "Rakhiye",
+          "Daaliye",
+          "Giniye",
+          "Band"
+        ],
+        "active": 3
+      },
+      "start": {
+        "at": "l9",
+        "delay": 0.0
+      },
+      "hops": [
+        {
+          "d": "₹5",
+          "coin": true,
+          "to": 180,
+          "at": "l10",
+          "delay": 1.4
+        },
+        {
+          "d": "₹20",
+          "to": 200,
+          "at": "l10",
+          "delay": 3.52
+        },
+        {
+          "d": "₹100",
+          "to": 300,
+          "at": "l10",
+          "delay": 5.16
+        },
+        {
+          "d": "₹200",
+          "to": 500,
+          "at": "l10",
+          "delay": 6.6
+        }
+      ],
+      "match": {
+        "text": "₹325 = POS change",
+        "at": "l10",
+        "delay": 8.27
+      },
+      "order": {
+        "items": [
+          "Sikke",
+          "Note",
+          "Receipt"
+        ],
+        "at": "l11",
+        "delay": 0.04
+      },
+      "ask": {
+        "text": "Ek baar check kar lijiye.",
+        "at": "l11",
+        "delay": 3.45
+      },
+      "close": {
+        "text": "Note andar, drawer band",
+        "at": "l12",
+        "delay": 1.49
+      },
+      "bill": 175,
+      "paid": 500
+    },
+    {
+      "type": "onedeal",
+      "from": "l13",
+      "deal": {
+        "title": "Len-den 1",
+        "rows": [
+          "Bill ₹175",
+          "₹500 mile",
+          "Change ₹325 diya"
+        ]
+      },
+      "intrude": [
+        {
+          "text": "₹100 ke chhutte bhi de dijiye",
+          "at": "l13",
+          "delay": 0.92
+        },
+        {
+          "text": "Yeh note badal dijiye",
+          "at": "l13",
+          "delay": 1.96
+        }
+      ],
+      "hold": {
+        "text": "Pehle yeh len-den poora",
+        "at": "l13",
+        "delay": 3.2
+      },
+      "close": {
+        "text": "POORA · DRAWER BAND",
+        "at": "l13",
+        "delay": 5.12
+      },
+      "next": {
+        "text": "Len-den 2 · nayi request",
+        "at": "l13",
+        "delay": 6.28
+      },
+      "restart": {
+        "text": "Ginti tooti? Change tray mein, phir se giniye",
+        "at": "l14",
+        "delay": 1.8
+      },
+      "manager": {
+        "text": "Confusion? Drawer band, manager",
+        "at": "l14",
+        "delay": 6.8
+      }
+    },
+    {
+      "type": "story",
+      "from": "l15",
+      "visual": {
+        "set": "homeware",
+        "label": "Sahi tareeka",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 900
+        },
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "pole": [
+          {
+            "text": "BILL 175",
+            "at": "l15",
+            "delay": 0.0
+          },
+          {
+            "text": "CASH 500",
+            "at": "l15",
+            "delay": 3.52
+          },
+          {
+            "text": "CHANGE 325",
+            "at": "l16",
+            "delay": 0.04
+          }
+        ],
+        "tray": [
+          {
+            "notes": [],
+            "at": "l15",
+            "delay": 0.0
+          },
+          {
+            "notes": [
+              "₹500"
+            ],
+            "at": "l15",
+            "delay": 5.72
+          },
+          {
+            "notes": [
+              "₹500",
+              "₹5",
+              "₹20",
+              "₹100",
+              "₹200"
+            ],
+            "at": "l16",
+            "delay": 0.04
+          },
+          {
+            "notes": [],
+            "at": "l16",
+            "delay": 1.97
+          }
+        ],
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 600,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l15",
+            "delay": 3.52,
+            "bubble": {
+              "who": "associate",
+              "text": "₹500 mile, ma'am."
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 0.04,
+            "bubble": {
+              "who": "associate",
+              "text": "180, 200, 300, 500."
+            }
+          },
+          {
+            "at": "l16",
+            "delay": 2.73,
+            "customer": {
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Bilkul sahi. Thank you!"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "coinrecap",
+      "from": "l17",
+      "coins": [
+        {
+          "text": "Boliye",
+          "at": "l17",
+          "delay": 1.08
+        },
+        {
+          "text": "Rakhiye",
+          "at": "l17",
+          "delay": 1.96
+        },
+        {
+          "text": "Daaliye",
+          "at": "l17",
+          "delay": 2.8
+        },
+        {
+          "text": "Giniye",
+          "at": "l17",
+          "delay": 3.64
+        },
+        {
+          "text": "Band",
+          "at": "l17",
+          "delay": 4.4
+        }
+      ],
+      "line": {
+        "text": "Note counter pe, change gin ke do",
+        "at": "l17",
+        "delay": 5.16
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

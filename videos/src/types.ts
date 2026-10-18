@@ -473,6 +473,60 @@ export type Scene = SceneBase &
         manager?: { text: string; at?: string; delay?: number };
       }
     | {
+        // cold open: the customer's note goes straight into the drawer, change goes back, then a dispute nobody can settle
+        type: 'notedrop';
+        bill: string;
+        note: { d: string; at?: string; delay?: number };
+        drop: { at?: string; delay?: number };
+        change: { items: string[]; text: string; at?: string; delay?: number };
+        claim: { who?: string; text: string; at?: string; delay?: number };
+        reply: { who?: string; text: string; at?: string; delay?: number };
+        doubt: { text: string; at?: string; delay?: number };
+        manager?: { text: string; at?: string; delay?: number };
+        rule?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // five-step rail; the first three shown as panels: say the amounts, note on the tray (not the drawer), POS tender + change
+        type: 'steprail';
+        steps: { label: string; at?: string; delay?: number }[];
+        say: { text: string; at?: string; delay?: number }[];
+        note: { d: string; at?: string; delay?: number };
+        notDrawer?: { text: string; at?: string; delay?: number };
+        view?: { text: string; at?: string; delay?: number };
+        pos: { bill: string; tender: string; at?: string; delay?: number; change: { text: string; at?: string; delay?: number } };
+      }
+    | {
+        // count up from the bill to the note on a ladder, change laid out coins first, then the note goes in and the drawer shuts
+        type: 'countup';
+        bill: number;
+        paid: number;
+        note: string;
+        start?: { at?: string; delay?: number };
+        hops: { d: string; coin?: boolean; to: number; at?: string; delay?: number }[];
+        match?: { text: string; at?: string; delay?: number };
+        order?: { items: string[]; at?: string; delay?: number };
+        ask?: { text: string; at?: string; delay?: number };
+        close?: { text: string; at?: string; delay?: number };
+        rail?: { labels: string[]; active: number };
+      }
+    | {
+        // one transaction at a time: requests mid-way are held, the first deal closes, then the request becomes a new deal
+        type: 'onedeal';
+        deal: { title: string; rows: string[] };
+        intrude: { text: string; at?: string; delay?: number }[];
+        hold: { text: string; at?: string; delay?: number };
+        close: { text: string; at?: string; delay?: number };
+        next: { text: string; at?: string; delay?: number };
+        restart?: { text: string; at?: string; delay?: number };
+        manager?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // recap as coins landing in a row, then the rule banner
+        type: 'coinrecap';
+        coins: { text: string; at?: string; delay?: number }[];
+        line: { text: string; at?: string; delay?: number };
+      }
+    | {
         // recap as a bill: lines tick, then a CONFIRMED stamp lands
         type: 'stamprecap';
         stamp: string;

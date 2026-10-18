@@ -1,0 +1,275 @@
+{
+  "title": "Cash Handling: Count the Change Back",
+  "subtitle": "Cash payment mein galti aur behes, dono ek aadat se rukti hain: customer ka note saamne rakhiye, aur change bolkar giniye.",
+  "learn": [
+    "Customer ka note drawer mein kab jaaye, aur kyon",
+    "Bill se note tak count-up ka tareeka",
+    "Beech mein request, tooti ginti ya behes ho toh kya karein"
+  ],
+  "readTime": "5 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Cash Handling: Count the Change Back",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Note kahan gaya?"
+        },
+        {
+          "t": "p",
+          "text": "Shaam ka rush. Kavita ji ka bill ₹175 hai, woh ₹500 ka note deti hain. Rohit note seedha drawer mein rakh deta hai aur ₹25 lauta deta hai. Kavita ji kehti hain ki note ₹500 ka tha; Rohit ko lagta hai ₹200 ka tha. Note ab baaki notes mein mil chuka hai."
+        },
+        {
+          "t": "twopaths",
+          "title": "Ek hi note, do raaste",
+          "wrong": {
+            "head": "Galat: note seedha drawer mein",
+            "steps": [
+              "Note liya",
+              "Seedha drawer mein",
+              "Change andaaze se",
+              "\"Maine ₹500 diya tha\""
+            ],
+            "end": "Manager ko poora drawer ginna padega"
+          },
+          "right": {
+            "head": "Sahi: note counter pe, change gin ke",
+            "steps": [
+              "\"₹500 mile\"",
+              "Note apni taraf tray mein",
+              "POS: change ₹325",
+              "Bill se note tak ginti"
+            ],
+            "end": "Note andar, drawer band"
+          }
+        },
+        {
+          "t": "p",
+          "text": "Jab tak change customer ke haath mein na pahunche, customer ka note dono ki nazar ke saamne rehta hai. Behes ho bhi, toh note wahin hai: ek nazar mein faisla. Yeh aadat galti se bhi bachaati hai, aur jaan-boojhkar ki gayi confusion se bhi."
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Tender",
+              "Customer ne jo amount diya, jaise ₹500 ka note. POS mein yahi 'mila hua amount' daala jaata hai."
+            ],
+            [
+              "Change tray",
+              "Counter par cashier ki taraf rakhi tray, jahan customer ka note aur dene wala change dono ko dikhe."
+            ],
+            [
+              "Count-up",
+              "Change ginne ka tareeka: bill ke amount se shuru karke, har sikka aur note jodte hue, mile hue amount tak bolkar ginna."
+            ],
+            [
+              "Float",
+              "Shift ki shuruaat mein drawer mein rakha gaya tay chhutta, jisse change diya jaata hai."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Paanch kadam, ek ginti"
+        },
+        {
+          "t": "stepstrip",
+          "steps": [
+            {
+              "word": "Boliye",
+              "do": "Bill bataaiye, aur note lete hi mila hua amount bolkar confirm kijiye.",
+              "say": "Bill ₹175 hai. ₹500 mile."
+            },
+            {
+              "word": "Rakhiye",
+              "do": "Note drawer mein nahi; apni taraf counter par ya change tray mein.",
+              "say": "Note dono ki nazar ke saamne"
+            },
+            {
+              "word": "Daaliye",
+              "do": "POS mein mila hua amount daaliye. Screen change dikhati hai.",
+              "say": "Change: ₹325"
+            },
+            {
+              "word": "Giniye",
+              "do": "Bill se note tak, bolkar. Pehle sikke, phir note, phir receipt.",
+              "say": "₹325 wapas, ek baar check kar lijiye."
+            },
+            {
+              "word": "Band",
+              "do": "Change dene ke baad hi note drawer mein, aur drawer band.",
+              "say": "Agle customer se pehle drawer band"
+            }
+          ]
+        },
+        {
+          "t": "countladder",
+          "title": "Count-up: bill se note tak",
+          "rows": [
+            {
+              "bill": 175,
+              "paid": 500,
+              "hops": [
+                [
+                  "₹5",
+                  180
+                ],
+                [
+                  "₹20",
+                  200
+                ],
+                [
+                  "₹100",
+                  300
+                ],
+                [
+                  "₹200",
+                  500
+                ]
+              ]
+            },
+            {
+              "bill": 640,
+              "paid": 1000,
+              "hops": [
+                [
+                  "₹10",
+                  650
+                ],
+                [
+                  "₹50",
+                  700
+                ],
+                [
+                  "₹100",
+                  800
+                ],
+                [
+                  "₹200",
+                  1000
+                ]
+              ]
+            }
+          ],
+          "practiceLabel": "Ab aap giniye (uttar agle page par)",
+          "practice": [
+            {
+              "bill": 285,
+              "paid": 500,
+              "slots": 3
+            },
+            {
+              "bill": 1130,
+              "paid": 1500,
+              "slots": 4
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "check",
+          "title": "POS change dikhata hai, phir bhi giniye",
+          "text": "Screen wahi change dikhati hai jo aapne type kiya. Galat amount type hua toh change bhi galat hoga. Bolkar ginne se aap bhi check kar lete hain, aur customer bhi saath mein dekh leta hai. Sikke pehle dijiye: note ke upar rakhe sikke aksar gir jaate hain."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Counter card",
+          "title": "Jab beech mein kuch ho"
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Customer beech mein chhutte maange ya note badalna chahe",
+              "do": "Pehle yeh len-den poora kijiye, drawer band. Phir nayi request, store policy ke hisaab se.",
+              "say": "Ek second, ma'am, pehle yeh bill poora kar leta hoon."
+            },
+            {
+              "if": "Ginti beech mein toot jaaye",
+              "do": "Diya hua change tray mein wapas rakhwaaiye, aur bill se dobara giniye.",
+              "say": "Main ek baar phir se gin deta hoon."
+            },
+            {
+              "if": "Customer kahe, \"Maine ₹500 diya tha\"",
+              "do": "Note tray mein hai toh saath mein dekh lijiye. Drawer mein ja chuka ho toh behes nahi: manager ko bulaaiye. Apne aap drawer se paise mat dijiye.",
+              "say": "Ma'am, main manager ko bulata hoon, woh check kar lenge."
+            },
+            {
+              "if": "Drawer mein chhutta kam pad jaaye",
+              "do": "Store process ke hisaab se manager se change mangwaaiye. Customer ka poora change dijiye.",
+              "say": "Do minute, ma'am, change mangwa raha hoon."
+            }
+          ]
+        },
+        {
+          "t": "tillcard",
+          "head": "Change dene ka tareeka",
+          "steps": [
+            [
+              "Boliye",
+              "Bill aur mila hua amount, dono bolkar"
+            ],
+            [
+              "Rakhiye",
+              "Note apni taraf tray mein, drawer mein nahi"
+            ],
+            [
+              "Daaliye",
+              "POS mein mila hua amount; change screen par"
+            ],
+            [
+              "Giniye",
+              "Bill se note tak bolkar; pehle sikke"
+            ],
+            [
+              "Band",
+              "Change dene ke baad note andar, drawer band"
+            ]
+          ],
+          "never": [
+            "Note seedha drawer mein",
+            "Bina gine change ka dher",
+            "Do len-den ek saath",
+            "Behes, ya drawer se apne aap bharpaai"
+          ],
+          "foot": "Ginti tooti? Change tray mein, bill se dobara. Confusion? Drawer band, manager ko bulaaiye."
+        },
+        {
+          "t": "answers",
+          "title": "Uttar:",
+          "items": [
+            [
+              "A.",
+              "285 → 290 (₹5) → 300 (₹10) → 500 (₹200) = ₹215"
+            ],
+            [
+              "B.",
+              "1,130 → 1,150 (₹20) → 1,200 (₹50) → 1,300 (₹100) → 1,500 (₹200) = ₹370"
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Note counter pe, change gin ke do.",
+          "hl": "change gin ke do",
+          "sub": "Boliye · Rakhiye · Daaliye · Giniye · Band"
+        }
+      ]
+    }
+  ]
+}

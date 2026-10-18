@@ -455,6 +455,15 @@ const BLOCK = {
   // a printable UPI check card for the till
   upicard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="upc"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, billing counter par rakhiye')}</span><div class="upc-in"><div class="upc-h"><i>UPI</i><b>${esc(b.head)}</b></div><div class="upc-g"><div><span class="upc-k">Store ke device par</span>${b.checks.map((c) => `<p><span>☐</span>${esc(c)}</p>`).join('')}</div><div class="upc-x"><span class="upc-k">Kabhi nahi</span>${b.never.map((c) => `<p>✕ ${esc(c)}</p>`).join('')}</div></div><div class="upc-f"><b>Pending?</b> ${esc(b.pending)}</div><div class="upc-b">Delhi School of Retail</div></div></div>`,
   // traffic-light decision rows
+  twopaths: (b) => { const row = (r, k) => `<div class="tp-r ${k}"><span class="tp-l">${esc(r.head)}</span><div class="tp-c">${r.steps.map((x, i) => `${i ? '<i>→</i>' : ''}<span>${esc(x)}</span>`).join('')}<i>→</i><b>${esc(r.end)}</b></div></div>`;
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tp">${row(b.wrong, 'no')}${row(b.right, 'ok')}</div>`; },
+  stepstrip: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ss5">${b.steps.map((st, i) => `<div class="ss5-c"><div class="ss5-h"><b>${i + 1}</b><span>${esc(st.word)}</span></div><p>${esc(st.do)}</p>${st.say ? `<q>${esc(st.say)}</q>` : ''}</div>`).join('')}</div>`,
+  countladder: (b) => { const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+    const worked = b.rows.map((r) => `<div class="cl-r"><span class="cl-b">Bill ${inr(r.bill)}<span class="cl-m">Mile ${inr(r.paid)}</span></span><div class="cl-h"><span class="cl-n">${r.bill}</span>${r.hops.map(([d, to]) => `<span class="cl-a">+${esc(d)}</span><span class="cl-n">${to}</span>`).join('')}</div><span class="cl-t">Change ${inr(r.paid - r.bill)}</span></div>`).join('');
+    const prac = (b.practice ?? []).map((r, i) => `<div class="cl-r cl-p"><span class="cl-b">${String.fromCharCode(65 + i)}. Bill ${inr(r.bill)}<span class="cl-m">Mile ${inr(r.paid)}</span></span><div class="cl-h"><span class="cl-n">${r.bill}</span>${Array.from({ length: r.slots ?? 3 }, () => '<span class="cl-a">+__</span><span class="cl-n cl-x">___</span>').join('')}</div><span class="cl-t">Change ₹____</span></div>`).join('');
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cl">${worked}${prac ? `<div class="cl-k">${esc(b.practiceLabel ?? 'Ab aap giniye')}</div>${prac}` : ''}</div>`; },
+  ifthen: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="itn"><div class="itn-hd"><span>Agar…</span><span>Kya karein</span><span>Kya kahein</span></div>${b.rows.map((r) => `<div class="itn-r"><b>${esc(r.if)}</b><p>${esc(r.do)}</p><q>${esc(r.say)}</q></div>`).join('')}</div>`,
+  tillcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tcd"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, cash drawer ke paas rakhiye')}</span><div class="tcd-in"><div class="tcd-h"><i>₹</i><b>${esc(b.head)}</b></div><div class="tcd-g"><div>${b.steps.map(([w, line], i) => `<p><span>${i + 1}</span><b>${esc(w)}</b>${esc(line)}</p>`).join('')}</div><div class="tcd-x"><span class="tcd-k">Kabhi nahi</span>${b.never.map((c) => `<p>✕ ${esc(c)}</p>`).join('')}</div></div>${b.foot ? `<div class="tcd-f">${esc(b.foot)}</div>` : ''}<div class="tcd-b">Delhi School of Retail</div></div></div>`,
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
   receipt: (b) => { const tot = b.items.reduce((s, [, p]) => s + (parseFloat(String(p).replace(/[^\d.]/g, '')) || 0), 0);
@@ -1233,6 +1242,56 @@ const BLOCKS_CSS = `
 .upc-x p { color: #8A2B2E; }
 .upc-f { margin-top: 8px; background: #FFF1D6; border-radius: 8px; padding: 6px 10px; font-size: 11px; }
 .upc-b { margin-top: 6px; text-align: right; font-size: 9.5px; font-weight: 700; color: #9A9CA3; }
+.tp { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; }
+.tp-r { border-radius: 12px; padding: 10px 12px; border: 1.5px solid #E5484D; background: #FFF8F7; }
+.tp-r.ok { border-color: #15171C; background: #F7FCE9; }
+.tp-l { display: block; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8A2B2E; margin-bottom: 6px; }
+.tp-r.ok .tp-l { color: #2F6B1E; }
+.tp-c { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.tp-c span { background: #fff; border: 1px solid #D6D6CF; border-radius: 8px; padding: 4px 8px; font-size: 11.5px; line-height: 1.3; }
+.tp-c i { font-style: normal; font-weight: 800; color: #6A6C75; }
+.tp-c b { border-radius: 8px; padding: 4px 9px; font-size: 11.5px; background: #E5484D; color: #fff; }
+.tp-r.ok .tp-c b { background: #C5F82A; color: #15171C; border: 1.5px solid #15171C; }
+.ss5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 14px; }
+.ss5-c { border: 1.5px solid #15171C; border-radius: 12px; padding: 9px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.ss5-h { display: flex; align-items: center; gap: 6px; }
+.ss5-h b { width: 22px; height: 22px; border-radius: 50%; background: #15171C; color: #C5F82A; display: grid; place-items: center; font-size: 11px; }
+.ss5-h span { font-size: 14px; font-weight: 800; }
+.ss5-c p { margin: 0; font-size: 10.8px; line-height: 1.35; }
+.ss5-c q { margin-top: auto; font-size: 10.5px; font-weight: 650; color: #464852; border-top: 1px dashed #D6D6CF; padding-top: 5px; }
+.cl { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 14px; }
+.cl-r { display: grid; grid-template-columns: 96px 1fr 100px; align-items: center; gap: 8px; border: 1.5px solid #D6D6CF; border-radius: 10px; padding: 7px 10px; background: #fff; }
+.cl-b { font-size: 12px; font-weight: 800; display: flex; flex-direction: column; }
+.cl-b .cl-m { font-weight: 600; font-size: 10.5px; color: #6A6C75; }
+.cl-h { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px; }
+.cl-n { font-size: 12.5px; font-weight: 800; }
+.cl-a { font-size: 9.8px; font-weight: 700; background: #EEEEE8; border-radius: 99px; padding: 2px 5px; white-space: nowrap; }
+.cl-t { justify-self: end; font-size: 12px; font-weight: 800; background: #C5F82A; border: 1.5px solid #15171C; border-radius: 8px; padding: 3px 8px; }
+.cl-k { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6A6C75; margin-top: 4px; }
+.cl-p { background: #FAFAF7; border-style: dashed; }
+.cl-p .cl-t { background: #fff; border-style: dashed; }
+.cl-x { color: #B9BBC2; font-weight: 600; font-size: 11px; }
+.itn { border: 1.5px solid #D6D6CF; border-radius: 12px; overflow: hidden; margin: 10px 0 14px; }
+.itn-hd, .itn-r { display: grid; grid-template-columns: 1.05fr 1.35fr 1.15fr; gap: 10px; padding: 7px 11px; }
+.itn-hd { background: #15171C; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.itn-r { border-top: 1px solid #E6E6E0; align-items: start; }
+.itn-r:nth-child(odd) { background: #FAFAF7; }
+.itn-r b { font-size: 11.5px; line-height: 1.35; }
+.itn-r p { margin: 0; font-size: 11px; line-height: 1.4; }
+.itn-r q { font-size: 10.8px; font-weight: 650; color: #464852; line-height: 1.4; }
+.tcd { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 14px 0 12px; }
+.tcd-in { border: 2px solid #15171C; border-radius: 16px; padding: 12px 14px; background: #fff; }
+.tcd-h { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1.5px solid #15171C; }
+.tcd-h i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-weight: 850; font-size: 13px; }
+.tcd-h b { font-size: 16px; }
+.tcd-g { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; margin-top: 8px; }
+.tcd-g p { margin: 4px 0; font-size: 11.5px; display: flex; gap: 7px; align-items: baseline; line-height: 1.35; }
+.tcd-g p span { width: 18px; height: 18px; border-radius: 50%; background: #15171C; color: #C5F82A; font-size: 10px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+.tcd-g p b { min-width: 52px; }
+.tcd-k { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6A6C75; margin-bottom: 4px; }
+.tcd-x p { color: #8A2B2E; }
+.tcd-f { margin-top: 8px; background: #F2F7E3; border-radius: 8px; padding: 6px 10px; font-size: 11px; }
+.tcd-b { margin-top: 6px; text-align: right; font-size: 9.5px; font-weight: 700; color: #9A9CA3; }
 `;
 
 const html = e.pages

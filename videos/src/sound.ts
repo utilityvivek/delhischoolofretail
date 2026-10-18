@@ -480,6 +480,51 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('pop', at(s.seal.at, startF, 200) + Math.round((s.seal.delay ?? 0) * fps) + 3, 0.5);
         add('chime', at(s.seal.at, startF, 200) + Math.round((s.seal.delay ?? 0) * fps) + 8, 0.3);
         break;
+      case 'notedrop': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.note, 20), 0.24);
+        add('click', d(s.drop, 60) + 16, 0.36);
+        add('tick', d(s.change, 90) + 4, 0.28);
+        add('pop', d(s.claim) + 2, 0.36);
+        add('pop', d(s.reply) + 2, 0.32);
+        add('pop-high', d(s.doubt) + 2, 0.36);
+        if (s.manager) add('click', d(s.manager) + 2, 0.3);
+        if (s.rule) { add('pop', d(s.rule) + 3, 0.46); add('chime', d(s.rule) + 8, 0.22); }
+        break;
+      }
+      case 'steprail': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.steps.forEach((x) => { if (x.at) add('click', d(x) + 2, 0.32); });
+        s.say.forEach((x, j) => add('pop', d(x, 20 + j * 40) + 2, 0.3));
+        add('whoosh-soft', d(s.note), 0.24);
+        if (s.notDrawer) add('pop-high', d(s.notDrawer) + 2, 0.32);
+        add('tick', d(s.pos) + 2, 0.26);
+        add('pop', d(s.pos.change) + 2, 0.4);
+        break;
+      }
+      case 'countup': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.hops.forEach((h, j) => add(h.coin ? 'tick' : 'click', d(h, 30 + j * 40) + 4, 0.34));
+        if (s.match) add('pop', d(s.match) + 2, 0.4);
+        if (s.ask) add('pop', d(s.ask) + 2, 0.28);
+        if (s.close) { add('whoosh-soft', d(s.close), 0.24); add('click', d(s.close) + 30, 0.4); }
+        break;
+      }
+      case 'onedeal': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.intrude.forEach((x, j) => add('pop-high', d(x, 20 + j * 40) + 2, 0.3));
+        add('pop', d(s.hold) + 2, 0.4);
+        add('click', d(s.close) + 2, 0.4);
+        add('whoosh-soft', d(s.next), 0.24);
+        if (s.restart) add('tick', d(s.restart) + 2, 0.3);
+        if (s.manager) add('click', d(s.manager) + 2, 0.3);
+        break;
+      }
+      case 'coinrecap':
+        s.coins.forEach((x, j) => add('tick', at(x.at, startF, 10 + j * 16) + Math.round((x.delay ?? 0) * fps) + 12, 0.36));
+        add('pop', at(s.line.at, startF, 120) + Math.round((s.line.delay ?? 0) * fps) + 3, 0.46);
+        add('chime', at(s.line.at, startF, 120) + Math.round((s.line.delay ?? 0) * fps) + 8, 0.3);
+        break;
       case 'chapter':
         add('whoosh-soft', startF, 0.26);
         break;
