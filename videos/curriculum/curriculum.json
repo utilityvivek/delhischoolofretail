@@ -447,8 +447,9 @@
           "slug": "void-aur-cancel-kab-aur-kaise",
           "pdf": null,
           "review": true,
-          "status": "todo",
-          "titleHi": "Void aur cancel: kab aur kaise"
+          "status": "done",
+          "titleHi": "Void aur cancel: kab aur kaise",
+          "lessonSlug": "void-cancel"
         },
         {
           "n": 9,

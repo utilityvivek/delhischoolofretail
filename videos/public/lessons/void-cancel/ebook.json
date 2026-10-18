@@ -1,0 +1,231 @@
+{
+  "title": "Voids and Cancellations: When and How",
+  "subtitle": "Void delete nahi, record hai. Payment se pehle customer ko bata kar, sahi reason ke saath theek kijiye; payment ke baad supervisor.",
+  "learn": [
+    "Void kya hai, aur delete se kaise alag hai",
+    "Line void ke teen kadam, aur kab approval lagta hai",
+    "Payment ke baad kya karein, aur kya kabhi nahi"
+  ],
+  "readTime": "5 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Voids and Cancellations: When and How",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Void: delete nahi, record"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Saturday shaam, ek brand store ka billing counter. Meera ka bill ban raha hai: handbag, wallet aur belt. Payment se pehle Meera kehti hain, 'Yeh belt nahi chahiye.' Aur Priya dekhti hain ki screen par wallet do baar scan hua hai. Do galtiyan, aur dono ka ilaaj ek hi: void, sahi tareeke se."
+        },
+        {
+          "t": "p",
+          "text": "Void ka matlab hai bill se ek line, ya poora bill, hataana. Par yeh delete jaisa nahi hai. Line bill ke total se hat jaati hai, lekin POS ke record mein rehti hai: aam taur par aapki login ID, time aur reason ke saath. Isliye void ek chhota button hai, par ek pakka record bhi."
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Void",
+              "Bill se line hataana, record ke saath. Line total mein nahi judti, par POS ke log mein dikhti hai."
+            ],
+            [
+              "Line void",
+              "Chalu bill mein se ek item ki line hataana, payment se pehle."
+            ],
+            [
+              "Bill cancel",
+              "Payment se pehle poora bill hataana, jab customer poori khareedari chhod dein. Kai POS ise transaction void kehte hain."
+            ],
+            [
+              "Reason",
+              "Void ki wajah, jo POS ki list se chuni jaati hai: jaise double scan ya customer ne mana kiya. Naam har store ke POS mein alag ho sakte hain."
+            ],
+            [
+              "Approval",
+              "Kai stores mein void ya bill cancel par supervisor ki ID ya code lagta hai. Yeh store policy hai."
+            ],
+            [
+              "Void report",
+              "Ek report jo dikhati hai kisne, kab, kitne ka aur kis reason se void kiya. Zyaadatar stores mein supervisor ise dekhte hain."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Kab aur kaise",
+          "title": "Galti ke hisaab se sahi kadam"
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Ek item do baar scan ho gaya",
+              "do": "Customer ko bataiye, duplicate line void kijiye, reason: double scan.",
+              "say": "Ma'am, yeh do baar scan ho gaya tha, ek hata rahi hoon."
+            },
+            {
+              "if": "Customer ko ek item nahi chahiye (payment se pehle)",
+              "do": "Us item ki line void, reason: customer ne mana kiya. Item alag rakhiye, store ke tareeke se wapas shelf par.",
+              "say": "Theek hai, ma'am, belt hata deti hoon."
+            },
+            {
+              "if": "Galat size, rang ya quantity scan hui",
+              "do": "Galat line void, sahi item scan. Naya total padhiye.",
+              "say": "Sahi size scan kar diya hai, ab total yeh hai."
+            },
+            {
+              "if": "Customer poori khareedari chhod dein",
+              "do": "Poora bill cancel, store policy ke hisaab se. POS approval maange toh supervisor.",
+              "say": "Koi baat nahi, ma'am. Main bill cancel kar deti hoon."
+            },
+            {
+              "if": "Price ya offer screen par alag dikhe",
+              "do": "Void karke kam price par dobara mat ringiye. Supervisor ko bulaaiye.",
+              "say": "Ek minute, ma'am, main supervisor se check karwa leti hoon."
+            },
+            {
+              "if": "Payment ho chuka hai",
+              "do": "Bill khud void nahi. Supervisor ko bulaaiye; paisa kaise wapas jaayega, yeh payment mode aur store policy tay karte hain.",
+              "say": "Ma'am, main supervisor ko bulaati hoon, woh aapki madad karenge."
+            }
+          ]
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Customer ko bataiye",
+              "d": "Void se pehle, customer ke saamne, saaf shabdon mein.",
+              "ex": "Ma'am, wallet do baar scan ho gaya tha. Ek wallet aur belt, dono hata rahi hoon."
+            },
+            {
+              "t": "Line chuniye, void, reason",
+              "d": "Sahi line chuniye, void kijiye, aur POS ki list se sahi reason. POS approval maange, toh supervisor ko bulaaiye."
+            },
+            {
+              "t": "Naya total padhiye aur dikhaiye",
+              "d": "Customer display par naya total dikhaiye, phir payment.",
+              "ex": "Ma'am, ab total ₹3,498 hai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Record",
+          "title": "Saaf reason, saaf record"
+        },
+        {
+          "t": "billanat",
+          "title": "Void ke baad bill aisa dikhta hai",
+          "head": "POS · BILL · PRIYA",
+          "lines": [
+            {
+              "text": "Handbag",
+              "amount": "₹2,499"
+            },
+            {
+              "text": "Wallet",
+              "amount": "₹999"
+            },
+            {
+              "text": "Wallet",
+              "amount": "₹999",
+              "kind": "void",
+              "n": 1
+            },
+            {
+              "text": "Reason: double scan",
+              "amount": "",
+              "kind": "why"
+            },
+            {
+              "text": "Belt",
+              "amount": "₹799",
+              "kind": "void",
+              "n": 2
+            },
+            {
+              "text": "Reason: customer ne mana kiya",
+              "amount": "",
+              "kind": "why"
+            },
+            {
+              "text": "Total",
+              "amount": "₹3,498",
+              "kind": "total",
+              "n": 3
+            }
+          ],
+          "notes": [
+            [
+              "Line hati, record nahi.",
+              "Void line total mein nahi judti, par log mein dikhti hai."
+            ],
+            [
+              "Reason sahi chuniye.",
+              "Har void ka reason; isse supervisor ko samajh aata hai ki kya hua."
+            ],
+            [
+              "Naya total.",
+              "₹5,296 se ₹3,498. Customer display par dikhaiye, phir payment."
+            ]
+          ]
+        },
+        {
+          "t": "verdicts",
+          "title": "Sahi ya galat?",
+          "items": [
+            {
+              "ok": true,
+              "text": "Customer ko bata kar, unke saamne line void ki.",
+              "why": "Customer jaanta hai ki kya hata, aur total par bharosa rehta hai."
+            },
+            {
+              "ok": false,
+              "text": "Customer cash de kar chale gaye, phir bill void kar diya.",
+              "why": "Paid bill ka void sirf supervisor ke saath, store policy se. Akele kiya void chori jaisa dikhta hai."
+            },
+            {
+              "ok": false,
+              "text": "Drawer mein cash kam tha, ek void se milaa diya.",
+              "why": "Cash na mile, toh supervisor ko bataiye. Void se hisaab chhupta hai, sudharta nahi."
+            },
+            {
+              "ok": false,
+              "text": "Supervisor ka code pata tha, khud daal diya.",
+              "why": "Har ID aur code apne maalik ka. Share karna ya istemaal karna nahi."
+            },
+            {
+              "ok": true,
+              "text": "Voids zyada ho rahe hain, supervisor se scanning ki madad maangi.",
+              "why": "Zyada voids aksar training ka sawaal hote hain. Jaldi poochhna accha hai."
+            }
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Payment se pehle aap, baad mein supervisor.",
+          "hl": "supervisor",
+          "sub": "Void hamesha customer ke saamne, unhein bata kar, sahi reason ke saath"
+        }
+      ]
+    }
+  ]
+}

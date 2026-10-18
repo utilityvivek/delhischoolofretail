@@ -634,6 +634,30 @@ export type Scene = SceneBase &
         stamp?: { text: string; at?: string; delay?: number };
       }
     | {
+        // POS bill before payment: a line is selected, a reason menu opens, the line is struck VOID
+        // (it stays on screen, logged), the total recounts; side panel with the told-the-customer bubble
+        type: 'voidpos';
+        title?: string;
+        items: { name: string; price: number }[];
+        flag?: { item: number; text: string; at?: string; delay?: number };
+        steps?: { num: number; text: string; at?: string; delay?: number }[]; // num, not n: align reads n as a word occurrence
+        say?: { who: string; text: string; at?: string; delay?: number };
+        reasons: string[];
+        voids: { item: number; reason: number; select: { at?: string; delay?: number }; done: { at?: string; delay?: number } }[];
+        note?: { text: string; sub?: string; at?: string; delay?: number };
+        display?: { label: string; at?: string; delay?: number };
+      }
+    | {
+        // the bill's timeline with a payment gate: what the cashier may do before payment, what goes to
+        // the supervisor after it; a token moves along the stages
+        type: 'voidtime';
+        stages: { label: string; icon: IconName }[];
+        gate: number;
+        marks: { pos: number; at?: string; delay?: number }[];
+        before: { title: string; at?: string; delay?: number; rows: { text: string; sub?: string; icon: IconName; at?: string; delay?: number }[] };
+        after: { title: string; at?: string; delay?: number; rows: { text: string; sub?: string; icon: IconName; at?: string; delay?: number }[] };
+      }
+    | {
         // recap as a bill: lines tick, then a CONFIRMED stamp lands
         type: 'stamprecap';
         stamp: string;

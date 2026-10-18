@@ -11,8 +11,8 @@ import { RED, Tick, clamp, useCue } from './Counter';
 // coupon checked by the POS, the sign-vs-POS mismatch fork, the POS log, the
 // savings said aloud, and a recap on a perforated coupon.
 
-const GREEN = '#2F8F4E';
-const SCREEN = '#1E2530';
+export const GREEN = '#2F8F4E';
+export const SCREEN = '#1E2530';
 
 // Indian digit grouping: 2697 -> 2,697; 150000 -> 1,50,000
 export const inr = (n: number, dec = 0) => {
@@ -23,14 +23,14 @@ export const inr = (n: number, dec = 0) => {
   return `${neg ? '−' : ''}₹${rest ? `${rest},` : ''}${last3}${frac ? `.${frac}` : ''}`;
 };
 
-const StepBadge: React.FC<{ n: number; text: string; p: number; R: boolean }> = ({ n, text, p, R }) => (
+export const StepBadge: React.FC<{ n: number; text: string; p: number; R: boolean }> = ({ n, text, p, R }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 14, alignSelf: 'flex-start', background: C.ink, color: C.surface, borderRadius: 999, padding: '8px 26px 8px 8px', fontSize: R ? 34 : 30, fontWeight: 760, opacity: Math.min(1, p * 1.5), transform: `translateX(${(1 - p) * -24}px)` }}>
     <span style={{ width: R ? 50 : 46, height: R ? 50 : 46, borderRadius: '50%', background: C.lime, color: C.ink, display: 'grid', placeItems: 'center', fontWeight: 850 }}>{n}</span>
     {text}
   </div>
 );
 
-const Chip: React.FC<{ text: string; tone: 'ok' | 'no' | 'warn' | 'ink' | 'lime'; icon?: IconName; p: number; size: number }> = ({ text, tone, icon, p, size }) => {
+export const Chip: React.FC<{ text: string; tone: 'ok' | 'no' | 'warn' | 'ink' | 'lime'; icon?: IconName; p: number; size: number }> = ({ text, tone, icon, p, size }) => {
   const bg = { ok: '#EAF6EE', no: '#FFF1F0', warn: '#FFF4E0', ink: C.ink, lime: C.lime }[tone];
   const bd = { ok: GREEN, no: RED, warn: '#E9A23B', ink: C.ink, lime: C.ink }[tone];
   const fg = tone === 'ink' ? C.surface : C.ink;

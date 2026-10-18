@@ -169,6 +169,12 @@ roads with barriers, the supervisor road and `after` chips), `auditlog` (POS log
 lock rule card and a shield card), `savingsay` (the saving said aloud with the customer display; `paid` pill, then
 the receipt with the offer line ringed, since the receipt only exists after payment) and `couponrecap` (recap on a
 perforated coupon: header stub, numbered stubs tick, stamp),
+and the void devices (`src/scenes/Void.tsx`): `voidpos` (POS bill before payment: a `flag` chip on the duplicate
+line, `steps` badges (use `num`, not `n`, which align reads as a word occurrence), the told-the-customer `say` card, a
+reason menu per void between `select` and `done`, the line struck VOID with its reason (it stays on screen, logged),
+the total counting down, a store-policy `note` and a mini customer `display`) and `voidtime` (the bill's stages on a rail
+with a red payment `gate`, a BILL token moving by `marks`, and before/after cards: cashier fixes vs supervisor + store
+policy),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -361,7 +367,8 @@ three for a new course and let the owner pick:
    small amount → big order, what, where), `rolechain` (who does what as linked role cards), `billanat` (dark POS bill
    with numbered callouts and notes), `coupontc` (mock coupon + reason / matlab / aap kya kahein table), `offertypes`
    (offer cards: where it applies, what to check), `redlines` (lock-icon never-do list) and `offercard` (printable
-   POS-side card: steps, a mismatch box, a pre-shift checklist). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
+   POS-side card: steps, a mismatch box, a pre-shift checklist); `billanat` lines also take `kind: "void"`
+   (struck amount + VOID tag) and `kind: "why"` (italic reason row under a void). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page

@@ -1368,6 +1368,10 @@ const BLOCKS_CSS = `
 .ban-r.offer { color: #C5F82A; font-weight: 750; }
 .ban-r.total { border-top: 1px dashed #3A4558; margin-top: 4px; padding-top: 6px; font-size: 14px; font-weight: 800; color: #fff; }
 .ban-r.save { justify-content: center; background: #C5F82A; color: #15171C; border-radius: 999px; font-weight: 800; margin-top: 6px; }
+.ban-r.void { color: #7E8899; }
+.ban-r.void b { text-decoration: line-through; }
+.ban-r.void span::after { content: 'VOID'; background: #E5484D; color: #fff; font-size: 8.5px; font-weight: 850; letter-spacing: 0.06em; padding: 1px 6px; border-radius: 4px; }
+.ban-r.why { color: #AFC0D6; font-size: 10.5px; font-style: italic; padding: 0 0 3px 22px; }
 .ban-l p { display: flex; gap: 7px; margin: 0 0 6px; font-size: 11px; line-height: 1.35; }
 .ban-l i { font-style: normal; width: 17px; height: 17px; border-radius: 50%; background: #15171C; color: #C5F82A; font-size: 9.5px; font-weight: 850; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
 .ctc { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; margin: 8px 0 4px; }
