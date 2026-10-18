@@ -1722,3 +1722,107 @@ export const TillDesk: React.FC<{ x: number; width?: number; tray?: string[]; po
     </g>
   );
 };
+
+// ---------- sale floor (apparel store during a sale): tee table with an offer standee, counter with a customer display
+
+const TEES = ['#F2F0EA', '#4B5D7C', '#C9785B', '#8FA89A', '#2F3238', '#D9A441', '#B4677A', '#9DB4CF'];
+
+// Folded tee stack (front view), used on the table and on the counter.
+const TeeStack: React.FC<{ x: number; y: number; n: number; seed?: number; w?: number }> = ({ x, y, n, seed = 0, w = 96 }) => (
+  <g>
+    {Array.from({ length: n }, (_, k) => {
+      const c = TEES[(seed + k * 3) % TEES.length];
+      return (
+        <g key={k}>
+          <rect x={x} y={y - 20 - k * 20} width={w} height={20} rx={5} fill={c} stroke="rgba(21,23,28,0.16)" strokeWidth={2} />
+          <path d={`M${x + w / 2 - 12} ${y - 20 - k * 20} q12 9 24 0`} stroke="rgba(21,23,28,0.18)" strokeWidth={2} fill="none" />
+        </g>
+      );
+    })}
+  </g>
+);
+
+// Display table of folded tees with an acrylic offer standee in the middle.
+export const TeeTable: React.FC<{ x: number; width?: number; offer?: string; sub?: string }> = ({ x, width = 380, offer = 'BUY 2 GET 1', sub = 'Select styles' }) => {
+  const top = FLOOR - 230;
+  const sw = 210, sx = x + width / 2 - sw / 2;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={22} rx={6} fill="#E6D8C3" stroke="#CDBA9C" strokeWidth={3} />
+      <rect x={x + 18} y={top + 22} width={16} height={208} fill="#BFA47E" />
+      <rect x={x + width - 34} y={top + 22} width={16} height={208} fill="#BFA47E" />
+      <rect x={x + 40} y={top + 120} width={width - 80} height={14} rx={4} fill="#CDBA9C" />
+      <TeeStack x={x + 14} y={top} n={4} seed={0} w={80} />
+      <TeeStack x={x + width - 94} y={top} n={3} seed={2} w={80} />
+      <TeeStack x={x + 40} y={top + 120} n={3} seed={5} w={86} />
+      <TeeStack x={x + width - 126} y={top + 120} n={3} seed={1} w={86} />
+      {/* acrylic standee */}
+      <g>
+        <rect x={sx + 20} y={top - 12} width={sw - 40} height={12} rx={3} fill="#C9CBD1" />
+        <rect x={sx} y={top - 176} width={sw} height={166} rx={10} fill={P.surface} stroke={P.ink} strokeWidth={4} />
+        <rect x={sx} y={top - 176} width={sw} height={38} rx={10} fill={P.ink} />
+        <rect x={sx} y={top - 150} width={sw} height={12} fill={P.ink} />
+        <text x={sx + sw / 2} y={top - 149} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={22} letterSpacing={3} fill={P.surface}>OFFER</text>
+        <text x={sx + sw / 2} y={top - 86} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={850} fontSize={offer.length > 11 ? 30 : 36} letterSpacing={-0.5} fill={P.ink}>{offer}</text>
+        <rect x={sx + 26} y={top - 70} width={sw - 52} height={6} rx={3} fill={P.lime} />
+        <text x={sx + sw / 2} y={top - 34} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={650} fontSize={19} fill={P.inkSoft}>{sub}</text>
+      </g>
+    </g>
+  );
+};
+
+export type SaleScreen = { lines?: string[]; total?: string; save?: string };
+
+// Sale counter: laminate front, a customer display on a stand at the
+// customer's end (lines, total, a lime savings pill), card machine, the
+// customer's folded tees, and the cashier's POS monitor (back to the
+// customer) at the far end.
+export const SaleCounter: React.FC<{ x: number; width?: number; screen?: SaleScreen; items?: number }> = ({ x, width = 600, screen, items = 0 }) => {
+  const top = FLOOR - 250;
+  const dx = x + 120, mon = x + width - 80;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={244} rx={12} fill="#EDE6DC" stroke="#CDBFAE" strokeWidth={3} />
+      {Array.from({ length: Math.floor((width - 24) / 48) }, (_, i) => <rect key={i} x={x + 16 + i * 48} y={top + 18} width={34} height={204} rx={6} fill="#F4EEE6" />)}
+      <rect x={x - 12} y={top - 16} width={width + 24} height={24} rx={8} fill="#2F3238" />
+      <rect x={x + width - 150} y={top + 30} width={110} height={8} rx={4} fill={P.lime} />
+      {/* folded tees on the counter */}
+      {items > 0 ? <TeeStack x={x + 250} y={top - 16} n={items} seed={1} w={104} /> : null}
+      {/* card machine lying on the counter */}
+      <g transform={`translate(${x + 400} ${top - 16})`}>
+        <path d="M0 0 L70 0 L64 -30 L6 -30 Z" fill={P.inkSoft} />
+        <rect x={14} y={-27} width={42} height={12} rx={3} fill="#9DB4CF" />
+      </g>
+      {/* customer display */}
+      <g transform={`translate(${dx} ${top - 16})`}>
+        <rect x={-7} y={-96} width={14} height={96} fill={P.steel} />
+        <rect x={-36} y={-6} width={72} height={8} rx={3} fill={P.steel} />
+        <rect x={-136} y={-304} width={272} height={212} rx={14} fill={P.ink} />
+        <rect x={-126} y={-294} width={252} height={192} rx={8} fill="#1E2530" />
+        {screen ? (
+          <g fontFamily="Bricolage Grotesque">
+            {(screen.lines ?? []).slice(0, 3).map((l, i) => (
+              <text key={i} x={-110} y={-264 + i * 25} fontWeight={650} fontSize={20} fill="#B9C3D3">{l}</text>
+            ))}
+            {screen.total ? <line x1={-110} y1={-194} x2={110} y2={-194} stroke="#3A4558" strokeWidth={2} /> : null}
+            {screen.total ? <text x={-110} y={-160} fontWeight={820} fontSize={30} fill={P.surface}>{screen.total}</text> : null}
+            {screen.save ? (
+              <g>
+                <rect x={-112} y={-148} width={224} height={34} rx={17} fill={P.lime} />
+                <text x={0} y={-123} textAnchor="middle" fontWeight={820} fontSize={21} fill={P.ink}>{screen.save}</text>
+              </g>
+            ) : null}
+          </g>
+        ) : (
+          <text x={0} y={-190} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={24} fill="#8E9AAD">Welcome</text>
+        )}
+      </g>
+      {/* cashier's POS monitor (back to the customer) */}
+      <g transform={`translate(${mon} ${top - 16})`}>
+        <rect x={-8} y={-60} width={16} height={60} fill={P.steel} />
+        <rect x={-96} y={-190} width={192} height={132} rx={12} fill="#2F3238" />
+        <rect x={-30} y={-8} width={60} height={8} rx={3} fill={P.steel} />
+      </g>
+    </g>
+  );
+};

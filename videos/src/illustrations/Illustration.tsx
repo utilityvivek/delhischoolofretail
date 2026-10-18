@@ -6,7 +6,7 @@ import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST, PERSON_VARIANT, managerLook } from './cast';
 import { STORE_BRANDING } from './branding';
-import { CrockeryWall, PendantLamp, TillDesk, HeadphoneWall, LoadedTrolley, ScanCounter, AlertPill, BagShelf, CashDesk, WallClock, cashDeskSpots, EyeTestCorner, OrderDesk, PickupShelf, CheckoutLane, ImpulseRack, QueueLine, BeautyCounter, BeautyWall, TesterTable, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { TeeTable, SaleCounter, type SaleScreen, CrockeryWall, PendantLamp, TillDesk, HeadphoneWall, LoadedTrolley, ScanCounter, AlertPill, BagShelf, CashDesk, WallClock, cashDeskSpots, EyeTestCorner, OrderDesk, PickupShelf, CheckoutLane, ImpulseRack, QueueLine, BeautyCounter, BeautyWall, TesterTable, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -23,7 +23,7 @@ export type Beat = {
   bubble?: { who: 'associate' | 'customer' | 'manager'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
-export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports' | 'beauty' | 'checkout' | 'eyewear' | 'cashdesk' | 'scanlane' | 'gadget' | 'homeware';
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports' | 'beauty' | 'checkout' | 'eyewear' | 'cashdesk' | 'scanlane' | 'gadget' | 'homeware' | 'sale';
 export type Visual = {
   set: SetName;
   cast?: { associate?: string; customer?: string; manager?: string }; // names from cast.ts
@@ -47,6 +47,9 @@ export type Visual = {
   appCard?: { amount: string; status?: string; time?: string; at?: string; delay?: number }; // the store's merchant app confirms the payment (card in the stage corner)
   tray?: { notes: string[]; at?: string; delay?: number }[]; // homeware: what lies in the change tray, state by state
   pole?: { text: string; at?: string; delay?: number }[]; // homeware: the customer display text, state by state
+  screen?: (SaleScreen & { at?: string; delay?: number })[]; // sale: the customer display (lines, total, savings pill), state by state
+  items?: { n: number; at?: string; delay?: number }[]; // sale: folded tees lying on the counter, state by state
+  offer?: { text: string; sub?: string }; // sale: the table standee
 };
 
 // Free wall spots (left x) for the brand poster or banner in each set.
@@ -73,9 +76,10 @@ const BRAND_SLOTS: Partial<Record<SetName, { x: number; y?: number; w?: number }
   scanlane: [{ x: 1320, y: FLOOR - 560, w: 150 }],
   gadget: [{ x: 1520 }],
   homeware: [{ x: 1480 }],
+  sale: [{ x: 1880 }],
 };
 
-const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300, beauty: 2300, checkout: 2500, eyewear: 2400, cashdesk: 1800, scanlane: 2000, gadget: 1800, homeware: 1800 };
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300, beauty: 2300, checkout: 2500, eyewear: 2400, cashdesk: 1800, scanlane: 2000, gadget: 1800, homeware: 1800, sale: 2140 };
 // each set has its own wall/floor tint so lessons don't all look alike
 const THEME: Record<SetName, { wall: string; floor: string }> = {
   store: { wall: P.wall, floor: P.floor },
@@ -101,6 +105,7 @@ const THEME: Record<SetName, { wall: string; floor: string }> = {
   scanlane: { wall: '#F0F3EE', floor: '#DFE3DC' },
   gadget: { wall: '#EEF0F5', floor: '#DCDFE6' },
   homeware: { wall: '#F7EFE8', floor: '#E7DED4' },
+  sale: { wall: '#F3F0F4', floor: '#E2DEE3' },
 };
 const SPEED = 330; // world units per second when walking
 
@@ -145,7 +150,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
   const theme = THEME[visual.set];
-  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350, checkout: 560, eyewear: 1770, cashdesk: 1060, scanlane: 1060, gadget: 1160, homeware: 1160 };
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350, checkout: 560, eyewear: 1770, cashdesk: 1060, scanlane: 1060, gadget: 1160, homeware: 1160, sale: 1500 };
   const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
@@ -324,6 +329,19 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <ScanCounter x={560} width={980} />
             {custEl}
             {visual.trolley ? <LoadedTrolley x={1260} flip ring={visual.lowerRing ? spring({ frame: frame - at(visual.lowerRing.at, 0) - Math.round((visual.lowerRing.delay ?? 0) * fps), fps, config: SPRING.snappy }) : 0} /> : null}
+          </>
+        ) : visual.set === 'sale' ? (
+          <>
+            <Entrance x={40} width={220} />
+            <HangSign x={330} width={400} y={FLOOR - 650} text="SEASON SALE" />
+            <TeeTable x={330} width={400} offer={visual.offer?.text} sub={visual.offer?.sub} />
+            <Rack x={770} width={300} tagText="SALE" />
+            <HangSign x={1500} width={260} y={FLOOR - 650} text="BILLING" />
+            {assocEl}
+            <SaleCounter x={1220} width={600} screen={latest(visual.screen)} items={latest(visual.items)?.n ?? 0} />
+            {custEl}
+            {mgrEl}
+            {measureEl}
           </>
         ) : visual.set === 'homeware' ? (
           <>
