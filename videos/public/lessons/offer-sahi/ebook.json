@@ -10,72 +10,290 @@
   "cover": "paper",
   "lesson": "Micro-lesson · Applying Discounts, Coupons and Offers Correctly",
   "pages": [
-    { "blocks": [
-      { "t": "h", "num": "01", "label": "Shuruaat", "title": "₹1.80 ki galti, ₹5,501 ka order" },
-      { "t": "p", "text": "Ek retail store mein ₹30 ke biscuit par 6% ka offer chal raha tha, par bill mein nahi laga. Customer ne ₹1.80 wapas maange, aur store ne mana kar diya. Consumer commission ne ise unfair trade practice maana, aur store ko ₹1.80 wapas, ₹500 harjaana aur ₹5,000 case ka kharcha dene ka order diya. Offer ki galti chhoti lagti hai, par customer ka bharosa aur store ka naam, dono daav par hote hain." },
-      { "t": "casebox", "title": "Aise reported cases", "items": [
-        { "small": "₹1.80", "big": "₹5,501", "what": "Advertised 6% offer bill mein nahi laga", "where": "Jaipur District Commission-II; Rajasthan State Commission ne faisla kaayam rakha" },
-        { "small": "₹194", "big": "₹15,194", "what": "Buy 1 Get 1 mein dono item charge hue", "where": "Bathinda District Commission, Punjab, 2024" }
-      ], "note": "News reports ke aadhaar par. Order par appeal ho sakti hai; store ke naam jaan-boojhkar nahi diye." },
-      { "t": "rolechain", "title": "Offer kaun lagata hai?", "items": [
-        { "who": "HEAD OFFICE", "role": "Offer tay karta hai", "points": [ "Offer, dates, items aur shartein", "POS mein set karke store tak" ] },
-        { "who": "POS", "role": "Offer khud lagata hai", "points": [ "Eligible items scan hote hi", "Coupon ki shartein check karta hai" ] },
-        { "who": "CASHIER", "role": "Check karta hai", "points": [ "Har item scan, free wala bhi", "Offer line aur bachat dekhiye", "Match nahi? Supervisor" ] }
-      ] },
-      { "t": "terms", "title": "Kuch shabd, aasaan bhasha mein", "items": [
-        [ "Offer", "Store ka discount, jaise Flat 30% ya Buy 2 Get 1. POS khud lagata hai." ],
-        [ "Coupon", "Code wala discount. Scan ya enter hota hai; shartein POS check karta hai." ],
-        [ "Manual discount", "Haath se diya discount. Sirf store policy aur approval se." ],
-        [ "Club karna", "Do offer ek saath. 'Cannot be clubbed' matlab ek bill par ek hi." ],
-        [ "Gift voucher", "Discount nahi, payment ka tareeka hai." ]
-      ] }
-    ] },
-    { "blocks": [
-      { "t": "h", "num": "02", "label": "Kya karein", "title": "Bill par offer, coupon aur bachat" },
-      { "t": "billanat", "title": "Sahi bill aisa dikhta hai", "head": "POS · BILL · 3 ITEMS", "lines": [
-        { "text": "Tee · Navy", "amount": "₹999", "n": 1 },
-        { "text": "Tee · Rust", "amount": "₹899" },
-        { "text": "Tee · Sage (free)", "amount": "₹799", "n": 2 },
-        { "text": "Offer · Buy 2 Get 1", "amount": "−₹799", "kind": "offer", "n": 3 },
-        { "text": "Total", "amount": "₹1,898", "kind": "total" },
-        { "text": "Aapki bachat ₹799", "amount": "", "kind": "save", "n": 4 }
-      ], "notes": [
-        [ "Har item scan.", "Teeno T-shirt bill par, free wali bhi. Tabhi offer lagta hai aur stock sahi rehta hai." ],
-        [ "Free item.", "Kaunsa item free hoga, yeh offer ka rule tay karta hai; aam taur par sabse kam keemat wala." ],
-        [ "Offer ki line.", "Naam aur amount ke saath dikhni chahiye. Na dikhe, toh payment se pehle rukiye." ],
-        [ "Bachat bataiye.", "'Ma'am, aapki ₹799 ki bachat hui, total ₹1,898.' Phir receipt par line dikhaiye." ]
-      ] },
-      { "t": "coupontc", "title": "Coupon reject ho, toh reason padhiye", "coupon": { "value": "₹200 OFF", "terms": [ "Min bill ₹1,499", "Valid till 31 Oct", "Not valid with other offers", "Ek bill par ek coupon" ], "code": "SALE200" }, "rows": [
-        [ "Date nikal gayi", "Coupon ki validity khatam", "Ma'am, is coupon ki date nikal chuki hai, isliye system ise nahi le raha." ],
-        [ "Minimum bill nahi", "Bill shart se kam hai", "Sir, yeh coupon ₹1,499 ke bill par lagta hai; abhi bill usse kam hai." ],
-        [ "Item shaamil nahi", "Item coupon ki list mein nahi", "Sir, yeh item is coupon mein shaamil nahi hai; T&C mein likha hai." ],
-        [ "Club nahi hota", "Doosre offer ke saath nahi", "Ma'am, yeh coupon offer wale items par nahi chalta; offer mein aapki ₹799 ki bachat ho rahi hai." ]
-      ], "note": "Reason saaf bataiye, customer par shak nahi. Pakka na ho, toh: 'Ek minute, main supervisor se confirm kar leta hoon.' Amount khud type mat kijiye." }
-    ] },
-    { "blocks": [
-      { "t": "h", "num": "03", "label": "Match na ho toh", "title": "Board kuch kahe, POS kuch aur" },
-      { "t": "p", "text": "Board par offer likha hai, par POS mein nahi lag raha: behas nahi, andaaza nahi, aur haath se discount nahi. Supervisor ko bulaaiye. Woh offer ki details (dates, items, size) check karke store policy ke hisaab se faisla karenge. Board purana ya galat ho, toh supervisor se theek karwaaiye." },
-      { "t": "offertypes", "title": "Kaunsa offer kahan lagta hai", "items": [
-        { "name": "Flat % / sale price", "where": "POS, item par", "check": "Tag ka offer aur screen ka price match" },
-        { "name": "Buy 2 Get 1", "where": "POS, sab items scan hone par", "check": "Free item bhi scan; offer ki line" },
-        { "name": "Bill-value offer", "where": "POS, bill total par", "check": "Minimum bill; shart saaf bataiye" },
-        { "name": "Store coupon", "where": "POS, code scan ya enter", "check": "Reject ho toh reason padhiye" },
-        { "name": "Bank card offer", "where": "Card machine, payment par", "check": "Charge slip par discount dikhe" },
-        { "name": "Gift voucher", "where": "Payment step", "check": "Discount nahi, payment hai" }
-      ] },
-      { "t": "redlines", "title": "Kabhi nahi", "items": [
-        "Bina approval manual discount ya price change",
-        "Coupon na chale, toh amount type karna",
-        "Free item bina scan bag mein daalna",
-        "Supervisor ka PIN ya password istemaal karna",
-        "Customer se behas, ya offer ki shart chhupana",
-        "Supervisor se pehle 'haan, mil jaayega' kehna"
-      ] },
-      { "t": "offercard", "head": "Offer wala bill: 3 kadam", "steps": [
-        [ "Scan", "Har item, free wala bhi" ],
-        [ "Coupon", "Code scan ya enter; amount type nahi" ],
-        [ "Bachat", "Payment se pehle bataiye, receipt par dikhaiye" ]
-      ], "mismatch": [ "Match nahi?", "Behas nahi, discount nahi: supervisor ko bulaaiye." ], "morningTitle": "Shift se pehle poochiye", "morning": [ "Aaj kaunse offer live hain?", "Kab tak chalenge?", "Kin items par nahi?", "Minimum bill kitna?", "Club ho sakta hai?" ] }
-    ] }
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "₹1.80 ki galti, ₹5,501.80 ka order"
+        },
+        {
+          "t": "p",
+          "text": "Ek retail store mein ₹30 ke biscuit par 6% ka offer chal raha tha, par bill mein nahi laga. Customer ne ₹1.80 wapas maange, aur store ne mana kar diya. Consumer commission ne ise unfair trade practice maana; appeal ke baad bhi company ko ₹1.80 wapas, ₹500 harjaana aur ₹5,000 case ka kharcha, kul ₹5,501.80 dene ka order hua. Offer ki galti chhoti lagti hai, par customer ka bharosa aur store ka naam, dono daav par hote hain."
+        },
+        {
+          "t": "casebox",
+          "title": "Aise reported cases",
+          "items": [
+            {
+              "small": "₹1.80",
+              "big": "₹5,501.80",
+              "what": "Advertised 6% offer bill mein nahi laga",
+              "where": "Jaipur District Commission-II; Rajasthan State Commission ne faisla kaayam rakha"
+            },
+            {
+              "small": "₹194",
+              "big": "₹15,194",
+              "what": "Buy 1 Get 1 mein dono item charge hue",
+              "where": "Bathinda District Commission, Punjab, 2024"
+            }
+          ],
+          "note": "News reports ke aadhaar par. Order par appeal ho sakti hai; store ke naam jaan-boojhkar nahi diye."
+        },
+        {
+          "t": "rolechain",
+          "title": "Offer kaun lagata hai?",
+          "items": [
+            {
+              "who": "HEAD OFFICE",
+              "role": "Offer tay karta hai",
+              "points": [
+                "Offer, dates, items aur shartein",
+                "POS mein set karke store tak"
+              ]
+            },
+            {
+              "who": "POS",
+              "role": "Offer khud lagata hai",
+              "points": [
+                "Eligible items scan hote hi",
+                "Coupon ki shartein check karta hai"
+              ]
+            },
+            {
+              "who": "CASHIER",
+              "role": "Check karta hai",
+              "points": [
+                "Har item scan, free wala bhi",
+                "Offer line aur bachat dekhiye",
+                "Match nahi? Supervisor"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Offer",
+              "Store ka discount, jaise Flat 30% ya Buy 2 Get 1. POS khud lagata hai."
+            ],
+            [
+              "Coupon",
+              "Code wala discount. Scan ya enter hota hai; shartein POS check karta hai."
+            ],
+            [
+              "Manual discount",
+              "Haath se diya discount. Sirf store policy aur approval se."
+            ],
+            [
+              "Club karna",
+              "Do offer ek saath. 'Cannot be clubbed' matlab ek bill par ek hi."
+            ],
+            [
+              "Gift voucher",
+              "Discount nahi, payment ka tareeka hai."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Kya karein",
+          "title": "Bill par offer, coupon aur bachat"
+        },
+        {
+          "t": "billanat",
+          "title": "Sahi bill aisa dikhta hai",
+          "head": "POS · BILL · 3 ITEMS",
+          "lines": [
+            {
+              "text": "Tee · Navy",
+              "amount": "₹999",
+              "n": 1
+            },
+            {
+              "text": "Tee · Rust",
+              "amount": "₹899"
+            },
+            {
+              "text": "Tee · Sage (free)",
+              "amount": "₹799",
+              "n": 2
+            },
+            {
+              "text": "Offer · Buy 2 Get 1",
+              "amount": "−₹799",
+              "kind": "offer",
+              "n": 3
+            },
+            {
+              "text": "Total",
+              "amount": "₹1,898",
+              "kind": "total"
+            },
+            {
+              "text": "Aapki bachat ₹799",
+              "amount": "",
+              "kind": "save",
+              "n": 4
+            }
+          ],
+          "notes": [
+            [
+              "Har item scan.",
+              "Teeno T-shirt bill par, free wali bhi. Tabhi offer lagta hai aur stock sahi rehta hai."
+            ],
+            [
+              "Free item.",
+              "Kaunsa item free hoga, yeh offer ka rule tay karta hai; aam taur par sabse kam keemat wala."
+            ],
+            [
+              "Offer ki line.",
+              "Naam aur amount ke saath dikhni chahiye. Na dikhe, toh payment se pehle rukiye."
+            ],
+            [
+              "Bachat bataiye.",
+              "'Ma'am, aapki ₹799 ki bachat hui, total ₹1,898.' Phir receipt par line dikhaiye."
+            ]
+          ]
+        },
+        {
+          "t": "coupontc",
+          "title": "Coupon reject ho, toh reason padhiye",
+          "coupon": {
+            "value": "₹200 OFF",
+            "terms": [
+              "Min bill ₹1,499",
+              "Valid till 31 Oct",
+              "Not valid with other offers",
+              "Ek bill par ek coupon"
+            ],
+            "code": "SALE200"
+          },
+          "rows": [
+            [
+              "Date nikal gayi",
+              "Coupon ki validity khatam",
+              "Ma'am, is coupon ki date nikal chuki hai, isliye system ise nahi le raha."
+            ],
+            [
+              "Minimum bill nahi",
+              "Bill shart se kam hai",
+              "Sir, yeh coupon ₹1,499 ke bill par lagta hai; abhi bill usse kam hai."
+            ],
+            [
+              "Item shaamil nahi",
+              "Item coupon ki list mein nahi",
+              "Sir, yeh item is coupon mein shaamil nahi hai; T&C mein likha hai."
+            ],
+            [
+              "Club nahi hota",
+              "Doosre offer ke saath nahi",
+              "Ma'am, yeh coupon offer wale items par nahi chalta; offer mein aapki ₹799 ki bachat ho rahi hai."
+            ]
+          ],
+          "note": "Reason saaf bataiye, customer par shak nahi. Pakka na ho, toh: 'Ek minute, main supervisor se confirm kar leta hoon.' Amount khud type mat kijiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Match na ho toh",
+          "title": "Board kuch kahe, POS kuch aur"
+        },
+        {
+          "t": "p",
+          "text": "Board par offer likha hai, par POS mein nahi lag raha: behas nahi, andaaza nahi, haath se discount nahi, aur customer ko khud mana bhi nahi. Supervisor ko bulaaiye: 'Ma'am, ek minute, main supervisor se offer check karwata hoon.' Woh offer ki shartein (dates, items, size) check karke store policy se faisla karenge. Galti board ki ho ya POS ki, supervisor se theek karwaaiye, taaki agle customer ke saath na ho."
+        },
+        {
+          "t": "offertypes",
+          "title": "Kaunsa offer kahan lagta hai",
+          "items": [
+            {
+              "name": "Flat % / sale price",
+              "where": "POS, item par",
+              "check": "Tag ka offer aur screen ka price match"
+            },
+            {
+              "name": "Buy 2 Get 1",
+              "where": "POS, sab items scan hone par",
+              "check": "Free item bhi scan; offer ki line"
+            },
+            {
+              "name": "Bill-value offer",
+              "where": "POS, bill total par",
+              "check": "Minimum bill; shart saaf bataiye"
+            },
+            {
+              "name": "Store coupon",
+              "where": "POS, code scan ya enter",
+              "check": "Reject ho toh reason padhiye"
+            },
+            {
+              "name": "Bank card offer",
+              "where": "Card machine, payment par",
+              "check": "Charge slip par discount dikhe"
+            },
+            {
+              "name": "Gift voucher",
+              "where": "Payment step",
+              "check": "Discount nahi, payment hai"
+            }
+          ]
+        },
+        {
+          "t": "redlines",
+          "title": "Kabhi nahi",
+          "items": [
+            "Bina approval manual discount ya price change",
+            "Zubaani 'haan' par discount; approval POS mein darj ho",
+            "Coupon na chale, toh amount type karna",
+            "Free item bina scan bag mein daalna",
+            "Apna login share karna, ya supervisor ka PIN lena",
+            "Customer se behas, ya khud se mana karna"
+          ]
+        },
+        {
+          "t": "offercard",
+          "head": "Offer wala bill: 3 kadam",
+          "steps": [
+            [
+              "Scan",
+              "Har item, free wala bhi"
+            ],
+            [
+              "Coupon",
+              "Code scan ya enter; amount type nahi"
+            ],
+            [
+              "Bachat",
+              "Payment se pehle bataiye; display par line dikhaiye"
+            ]
+          ],
+          "mismatch": [
+            "Match nahi?",
+            "Behas nahi, discount nahi: supervisor ko bulaaiye."
+          ],
+          "morningTitle": "Shift se pehle poochiye",
+          "morning": [
+            "Aaj kaunse offer live hain?",
+            "Kab tak chalenge?",
+            "Kin items par nahi?",
+            "Minimum bill kitna?",
+            "Club ho sakta hai?"
+          ]
+        }
+      ]
+    }
   ]
 }

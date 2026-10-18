@@ -603,6 +603,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.step) add('click', d(s.step) + 2, 0.3);
         add('whoosh-soft', d(s.screen, 0), 0.22);
         add('pop', d(s.say, 10) + 2, 0.3);
+        if (s.paid) add('pop-high', d(s.paid) + 2, 0.32);
         add('whoosh-soft', d(s.receipt, 30), 0.22);
         if (s.ring) add('chime', d(s.ring) + 3, 0.26);
         break;

@@ -4,35 +4,697 @@
   "titleHi": "Discount, coupon aur offers sahi lagana",
   "course": "Billing",
   "lessonLabel": "Micro-lesson",
-  "voiceover": null,
+  "voiceover": "voiceover.mp3",
   "voice": "Viraj",
   "lines": [
-    {"id":"l1","tag":"serious","text":"Ek retail store mein ₹30 ke biscuit par 6% ka offer chal raha tha, par bill mein nahi laga. Customer ne ₹1.80 wapas maange, aur mana ho gaya.","say":"एक रिटेल स्टोर में तीस रुपये के बिस्कुट पर छह परसेंट का ऑफ़र चल रहा था, पर बिल में नहीं लगा। कस्टमर ने एक रुपया अस्सी पैसे वापस माँगे, और मना हो गया।","start":0.15,"end":11.43},
-    {"id":"l2","tag":"serious","text":"Maamla consumer commission pahuncha, aur store ko kul ₹5,501 dene ka order hua. Offer ki chhoti galti, bada nuksaan.","say":"मामला कंज़्यूमर कमीशन पहुँचा, और स्टोर को कुल पाँच हज़ार पाँच सौ एक रुपये देने का ऑर्डर हुआ। ऑफ़र की छोटी ग़लती, बड़ा नुक़सान।","start":11.78,"end":19.78},
-    {"id":"l3","tag":"calm","text":"Ab ek fashion store, sale ka Sunday. Anjali 'Buy 2 Get 1' wali table se teen T-shirt laati hain, aur phone pe ek app coupon bhi dikhaati hain.","say":"अब एक फ़ैशन स्टोर, सेल का संडे। अंजलि 'बाय टू गेट वन' वाली टेबल से तीन टी-शर्ट लाती हैं, और फ़ोन पे एक ऐप कूपन भी दिखाती हैं।","start":20.13,"end":31.41},
-    {"id":"l4","tag":"confident","text":"Counter pe Harpreet ka rule saaf hai: offer head office tay karta hai, POS khud lagata hai, aur cashier use check karta hai.","say":"काउंटर पे हरप्रीत का रूल साफ़ है: ऑफ़र हेड ऑफ़िस तय करता है, पीओएस ख़ुद लगाता है, और कैशियर उसे चेक करता है।","start":31.76,"end":41.29},
-    {"id":"l5","tag":"confident","text":"Pehla kadam: har item scan kijiye, free wala bhi. Teesri T-shirt bina scan kiye bag mein gayi, toh bill mein offer ki line nahi aayegi, aur stock ka hisaab bigad jaayega.","say":"पहला कदम: हर आइटम स्कैन कीजिए, फ़्री वाला भी। तीसरी टी-शर्ट बिना स्कैन किए बैग में गई, तो बिल में ऑफ़र की लाइन नहीं आएगी, और स्टॉक का हिसाब बिगड़ जाएगा।","start":41.64,"end":54.44},
-    {"id":"l6","tag":"calm","text":"Teeno scan hote hi POS offer lagata hai, aur screen pe offer ki line aati hai: ₹799 kam. Total wahi ₹1,898, par ab bill aur stock dono sahi.","say":"तीनों स्कैन होते ही पीओएस ऑफ़र लगाता है, और स्क्रीन पे ऑफ़र की लाइन आती है: सात सौ निन्यानवे रुपये कम। टोटल वही अठारह सौ अट्ठानवे, पर अब बिल और स्टॉक दोनों सही।","start":54.79,"end":66.42},
-    {"id":"l7","tag":"confident","text":"Doosra kadam: coupon. Code scan ya enter kijiye; discount ka amount khud type mat kijiye. Coupon ki shartein POS check karta hai.","say":"दूसरा कदम: कूपन। कोड स्कैन या एंटर कीजिए; डिस्काउंट का अमाउंट ख़ुद टाइप मत कीजिए। कूपन की शर्तें पीओएस चेक करता है।","start":66.77,"end":75.75},
-    {"id":"l8","tag":"calm","text":"Coupon na lage, toh POS ka reason padhiye. Aam taur par chaar reason hote hain: date nikal gayi, minimum bill poora nahi, item shaamil nahi, ya doosre offer ke saath nahi chalta.","say":"कूपन न लगे, तो पीओएस का रीज़न पढ़िए। आम तौर पर चार रीज़न होते हैं: डेट निकल गई, मिनिमम बिल पूरा नहीं, आइटम शामिल नहीं, या दूसरे ऑफ़र के साथ नहीं चलता।","start":76.1,"end":89.45},
-    {"id":"l9","tag":"warmly","text":"Anjali ka coupon offer ke saath nahi chalta. Harpreet vinamrata se batate hain: 'Ma'am, Buy 2 Get 1 mein aapki ₹799 ki bachat pehle se ho rahi hai.'","say":"अंजलि का कूपन ऑफ़र के साथ नहीं चलता। हरप्रीत विनम्रता से बताते हैं: 'मैम, बाय टू गेट वन में आपकी सात सौ निन्यानवे रुपये की बचत पहले से हो रही है।'","start":89.8,"end":101.08},
-    {"id":"l10","tag":"serious","text":"Ab ulta case: board pe offer likha hai, par POS mein lag nahi raha. Customer se behas nahi, aur haath se discount bhi nahi.","say":"अब उल्टा केस: बोर्ड पे ऑफ़र लिखा है, पर पीओएस में लग नहीं रहा। कस्टमर से बहस नहीं, और हाथ से डिस्काउंट भी नहीं।","start":101.43,"end":111.35},
-    {"id":"l11","tag":"calm","text":"Supervisor ko bulaaiye. Woh offer ki details check karenge, aur store ki policy ke hisaab se faisla karenge. Board galat ho, toh use theek karwaaiye.","say":"सुपरवाइज़र को बुलाइए। वो ऑफ़र की डिटेल्स चेक करेंगे, और स्टोर की पॉलिसी के हिसाब से फ़ैसला करेंगे। बोर्ड ग़लत हो, तो उसे ठीक करवाइए।","start":111.7,"end":121.83},
-    {"id":"l12","tag":"confident","text":"Manual discount sirf store policy aur approval ke saath lagta hai, aur har discount aapki login ID ke saath record hota hai. Sahi kaam ka yahi record aapko bachata hai.","say":"मैनुअल डिस्काउंट सिर्फ़ स्टोर पॉलिसी और अप्रूवल के साथ लगता है, और हर डिस्काउंट आपकी लॉगिन आईडी के साथ रिकॉर्ड होता है। सही काम का यही रिकॉर्ड आपको बचाता है।","start":122.18,"end":134.05},
-    {"id":"l13","tag":"warmly","text":"Teesra kadam: payment se pehle bachat bataiye: 'Ma'am, aapki ₹799 ki bachat hui, total ₹1,898.' Customer display aur receipt pe offer ki line dikhaiye.","say":"तीसरा कदम: पेमेंट से पहले बचत बताइए: 'मैम, आपकी सात सौ निन्यानवे रुपये की बचत हुई, टोटल अठारह सौ अट्ठानवे।' कस्टमर डिस्प्ले और रसीद पे ऑफ़र की लाइन दिखाइए।","start":134.4,"end":144.68},
-    {"id":"l14","tag":"warmly","text":"Anjali receipt pe bachat dekhti hain, aur payment karti hain. Bill saaf, customer ka bharosa pakka, aur stock ka hisaab sahi.","say":"अंजलि रसीद पे बचत देखती हैं, और पेमेंट करती हैं। बिल साफ़, कस्टमर का भरोसा पक्का, और स्टॉक का हिसाब सही।","start":145.03,"end":153.8},
-    {"id":"l15","tag":"confident","text":"Yaad rakhiye: har item scan, free wala bhi; coupon scan, amount type nahi; payment se pehle bachat bataiye. Aur offer match na ho, toh supervisor.","say":"याद रखिए: हर आइटम स्कैन, फ़्री वाला भी; कूपन स्कैन, अमाउंट टाइप नहीं; पेमेंट से पहले बचत बताइए। और ऑफ़र मैच न हो, तो सुपरवाइज़र।","start":154.15,"end":164.99}
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Ek retail store mein ₹30 ke biscuit par 6% ka offer chal raha tha, par bill mein nahi laga. Customer ne ₹1.80 wapas maange, aur mana ho gaya.",
+      "say": "एक रिटेल स्टोर में तीस रुपये के बिस्कुट पर छह परसेंट का ऑफ़र चल रहा था, पर बिल में नहीं लगा। कस्टमर ने एक रुपया अस्सी पैसे वापस माँगे, और मना हो गया।",
+      "start": 0.093,
+      "end": 9.79
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Maamla consumer commission pahuncha, aur company ko ₹5,500 se zyada dene ka order hua. Offer ki chhoti galti, bada nuksaan.",
+      "say": "मामला कंज़्यूमर कमीशन पहुँचा, और कंपनी को पाँच हज़ार पाँच सौ रुपये से ज़्यादा देने का ऑर्डर हुआ। ऑफ़र की छोटी ग़लती, बड़ा नुक़सान।",
+      "start": 9.88,
+      "end": 18.35
+    },
+    {
+      "id": "l3",
+      "tag": "calm",
+      "text": "Ab ek fashion store, sale ka Sunday. Anjali 'Buy 2 Get 1' wali table se teen T-shirt laati hain, aur phone pe ek app coupon bhi dikhaati hain.",
+      "say": "अब एक फ़ैशन स्टोर, सेल का संडे। अंजलि 'बाय टू गेट वन' वाली टेबल से तीन टी-शर्ट लाती हैं, और फ़ोन पे एक ऐप कूपन भी दिखाती हैं।",
+      "start": 18.44,
+      "end": 26.83
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Counter pe Harpreet ka rule saaf hai: offer head office tay karta hai, POS khud lagata hai, aur cashier use check karta hai.",
+      "say": "काउंटर पे हरप्रीत का रूल साफ़ है: ऑफ़र हेड ऑफ़िस तय करता है, पीओएस ख़ुद लगाता है, और कैशियर उसे चेक करता है।",
+      "start": 26.92,
+      "end": 34.263
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Pehla kadam: har item scan kijiye, free wala bhi. Teesri T-shirt bina scan kiye bag mein gayi, toh bill mein offer ki line nahi aayegi, aur stock ka hisaab bigad jaayega.",
+      "say": "पहला कदम: हर आइटम स्कैन कीजिए, फ़्री वाला भी। तीसरी टी-शर्ट बिना स्कैन किए बैग में गई, तो बिल में ऑफ़र की लाइन नहीं आएगी, और स्टॉक का हिसाब बिगड़ जाएगा।",
+      "start": 34.353,
+      "end": 44.27
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teeno scan hone par POS offer lagata hai, aur screen pe offer ki line aati hai: ₹799 kam. Total wahi ₹1,898, par ab bill aur stock dono sahi.",
+      "say": "तीनों स्कैन होने पर पीओएस ऑफ़र लगाता है, और स्क्रीन पे ऑफ़र की लाइन आती है: सात सौ निन्यानवे रुपये कम। टोटल वही अठारह सौ अट्ठानवे, पर अब बिल और स्टॉक दोनों सही।",
+      "start": 44.36,
+      "end": 55.179
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Doosra kadam: coupon. Code scan ya enter kijiye; discount ka amount khud type mat kijiye. Coupon ki shartein POS check karta hai.",
+      "say": "दूसरा कदम: कूपन। कोड स्कैन या एंटर कीजिए; डिस्काउंट का अमाउंट ख़ुद टाइप मत कीजिए। कूपन की शर्तें पीओएस चेक करता है।",
+      "start": 55.28,
+      "end": 63.63
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Coupon na lage, toh POS ka message padhiye. Kuch aam reason: date nikal gayi, minimum bill poora nahi, item shaamil nahi, ya doosre offer ke saath nahi chalta.",
+      "say": "कूपन न लगे, तो पीओएस का मैसेज पढ़िए। कुछ आम रीज़न: डेट निकल गई, मिनिमम बिल पूरा नहीं, आइटम शामिल नहीं, या दूसरे ऑफ़र के साथ नहीं चलता।",
+      "start": 63.72,
+      "end": 73.55
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Harpreet vinamrata se batate hain: 'Ma'am, yeh coupon doosre offer ke saath nahi chalta. Par Buy 2 Get 1 mein aapki ₹799 ki bachat pehle se ho rahi hai.'",
+      "say": "हरप्रीत विनम्रता से बताते हैं: 'मैम, यह कूपन दूसरे ऑफ़र के साथ नहीं चलता। पर बाय टू गेट वन में आपकी सात सौ निन्यानवे रुपये की बचत पहले से हो रही है।'",
+      "start": 73.64,
+      "end": 83.15
+    },
+    {
+      "id": "l10",
+      "tag": "serious",
+      "text": "Ab ulta case: board pe offer likha hai, par POS mein lag nahi raha. Customer se behas nahi, aur haath se discount bhi nahi.",
+      "say": "अब उल्टा केस: बोर्ड पे ऑफ़र लिखा है, पर पीओएस में लग नहीं रहा। कस्टमर से बहस नहीं, और हाथ से डिस्काउंट भी नहीं।",
+      "start": 83.24,
+      "end": 90.75
+    },
+    {
+      "id": "l11",
+      "tag": "calm",
+      "text": "Supervisor ko bulaaiye, aur customer ko khud mana mat kijiye. Woh offer ki shartein check karke, store policy se faisla karenge. Galti board ki ho ya POS ki, theek karwaaiye.",
+      "say": "सुपरवाइज़र को बुलाइए, और कस्टमर को ख़ुद मना मत कीजिए। वो ऑफ़र की शर्तें चेक करके, स्टोर पॉलिसी से फ़ैसला करेंगे। ग़लती बोर्ड की हो या पीओएस की, ठीक करवाइए।",
+      "start": 90.84,
+      "end": 101.31
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Manual discount sirf store policy ke andar, aur approval darj ho, zubaani nahi. Har discount aapki login ID pe record hota hai; login share mat kijiye. Yahi record aapko bachata hai.",
+      "say": "मैनुअल डिस्काउंट सिर्फ़ स्टोर पॉलिसी के अंदर, और अप्रूवल दर्ज हो, ज़ुबानी नहीं। हर डिस्काउंट आपकी लॉगिन आईडी पे रिकॉर्ड होता है; लॉगिन शेयर मत कीजिए। यही रिकॉर्ड आपको बचाता है।",
+      "start": 101.4,
+      "end": 112.75
+    },
+    {
+      "id": "l13",
+      "tag": "warmly",
+      "text": "Teesra kadam: payment se pehle bachat bataiye: 'Ma'am, aapki ₹799 ki bachat hui, total ₹1,898.' Customer display pe offer ki line dikhaiye.",
+      "say": "तीसरा कदम: पेमेंट से पहले बचत बताइए: 'मैम, आपकी सात सौ निन्यानवे रुपये की बचत हुई, टोटल अठारह सौ अट्ठानवे।' कस्टमर डिस्प्ले पे ऑफ़र की लाइन दिखाइए।",
+      "start": 112.84,
+      "end": 122.75
+    },
+    {
+      "id": "l14",
+      "tag": "warmly",
+      "text": "Anjali display pe bachat dekh kar payment karti hain, aur receipt pe bhi offer ki line aati hai. Bill saaf, customer ka bharosa pakka, aur stock ka hisaab sahi.",
+      "say": "अंजलि डिस्प्ले पे बचत देख कर पेमेंट करती हैं, और रसीद पे भी ऑफ़र की लाइन आती है। बिल साफ़, कस्टमर का भरोसा पक्का, और स्टॉक का हिसाब सही।",
+      "start": 122.84,
+      "end": 131.95
+    },
+    {
+      "id": "l15",
+      "tag": "confident",
+      "text": "Yaad rakhiye: har item scan, free wala bhi; coupon code scan ya enter, amount type nahi; payment se pehle bachat bataiye. Aur offer match na ho, toh supervisor.",
+      "say": "याद रखिए: हर आइटम स्कैन, फ़्री वाला भी; कूपन कोड स्कैन या एंटर, अमाउंट टाइप नहीं; पेमेंट से पहले बचत बताइए। और ऑफ़र मैच न हो, तो सुपरवाइज़र।",
+      "start": 132.04,
+      "end": 142.45
+    }
   ],
   "scenes": [
-    {"type":"stakes","from":"l1","bill":{"title":"BILL · RETAIL STORE","lines":[{"text":"Biscuit × 1","amount":"₹30.00"},{"text":"Offer 6%","amount":"−₹1.80","missing":true}],"total":"₹30.00"},"gap":{"text":"₹1.80 kam nahi hua","at":"l1","delay":4.2},"big":{"from":1.8,"to":5501,"label":"CONSUMER COMMISSION KA ORDER","at":"l2","delay":1.6,"parts":[{"text":"₹1.80 wapas","at":"l2","delay":3.4},{"text":"₹500 harjaana","at":"l2","delay":3.8},{"text":"₹5,000 case ka kharcha","at":"l2","delay":4.2}]},"foot":{"text":"Reported consumer case · Jaipur, Rajasthan","at":"l2","delay":5}},
-    {"type":"story","from":"l3","visual":{"set":"sale","zoom":1.2,"focusY":525,"reel":{"zoom":1.15,"camera":1330},"cast":{"associate":"harpreet","customer":"anjali"},"label":"Sale ka Sunday","offer":{"text":"BUY 2 GET 1","sub":"Select styles"},"items":[{"n":0},{"n":3,"at":"l3","delay":4}],"beats":[{"associate":{"x":1540,"snap":true,"look":"left","mouth":"smile"},"customer":{"x":640,"snap":true,"look":"right","arms":"down"}},{"at":"l3","delay":1.2,"customer":{"x":1130}},{"at":"l3","delay":6.2,"customer":{"arms":"coupon","mouth":"smile"}}]}},
-    {"type":"billbuild","from":"l4","chain":{"items":[{"who":"HEAD OFFICE","text":"Offer tay karta hai"},{"who":"POS","text":"Khud lagata hai"},{"who":"CASHIER","text":"Check karta hai"}],"at":"l4","delay":2,"gap":1.4},"step":{"n":1,"text":"Har item scan, free wala bhi","at":"l5","delay":0.2},"items":[{"name":"Tee · Navy","price":999,"at":"l5","delay":1.4},{"name":"Tee · Rust","price":899,"at":"l5","delay":2.2},{"name":"Tee · Sage","price":799,"free":true,"at":"l6","delay":0.3}],"skip":{"item":2,"text":"Bina scan, seedha bag mein","noOffer":"Offer line nahi aayi","flags":["Bill: offer line nahi","Stock: 1 T-shirt bina record"],"fixed":"Ab scan hui: record sahi","at":"l5","delay":4},"offer":{"name":"Offer · Buy 2 Get 1","amount":799,"at":"l6","delay":2.6},"ring":{"at":"l6","delay":3.4}},
-    {"type":"couponcheck","from":"l7","step":{"n":2,"text":"Coupon: code scan kijiye","at":"l7","delay":0.2},"coupon":{"value":"₹200 OFF","terms":["Min bill ₹1,499","Valid till 31 Oct","Not valid with other offers"],"code":"SALE200","hot":2},"scan":{"at":"l7","delay":1.6},"typed":{"text":"₹200","note":"Amount type nahi","at":"l7","delay":3.6,"strike":{"at":"l7","delay":4.6}},"result":{"text":"Coupon apply nahi hua","reason":"Not valid with other offers","at":"l7","delay":6.4},"reasons":[{"text":"Date nikal gayi","icon":"clock","at":"l8","delay":4},{"text":"Minimum bill poora nahi","icon":"rupee","at":"l8","delay":5},{"text":"Item shaamil nahi","icon":"tag","at":"l8","delay":6.4},{"text":"Doosre offer ke saath nahi","icon":"lock","at":"l8","delay":7.6}],"hitIndex":3,"hit":{"at":"l8","delay":9}},
-    {"type":"story","from":"l9","visual":{"set":"sale","zoom":1.2,"focusY":525,"reel":{"zoom":1.15,"camera":1330},"cast":{"associate":"harpreet","customer":"anjali"},"label":"Coupon nahi chala","offer":{"text":"BUY 2 GET 1","sub":"Select styles"},"items":[{"n":3}],"screen":[{"lines":["Tee · Navy   ₹999","Tee · Rust   ₹899","Tee · Sage   FREE"],"total":"₹1,898","save":"Bachat ₹799"}],"beats":[{"camera":1330,"associate":{"x":1540,"snap":true,"look":"left","mouth":"neutral"},"customer":{"x":1130,"snap":true,"look":"right","arms":"coupon"}},{"at":"l9","delay":3.4,"associate":{"mouth":"smile"},"bubble":{"who":"associate","text":"Ma'am, offer mein ₹799 ki bachat pehle se ho rahi hai."}},{"at":"l9","delay":8,"customer":{"arms":"down","mouth":"smile"},"bubble":{"who":"customer","text":"Achha, theek hai."}}]}},
-    {"type":"forkpath","from":"l10","sign":{"kicker":"OFFER","text":"BUY 2 GET 1","sub":"Select styles"},"pos":{"lines":["Tee · Navy   ₹999","Tee · Rust   ₹899","Tee · Sage   ₹799"],"miss":"Offer nahi laga","at":"l10","delay":1.6},"neq":{"at":"l10","delay":3},"paths":[{"text":"Customer se behas","at":"l10","delay":4.6},{"text":"Haath se discount","lock":true,"sub":"Bina approval nahi","at":"l10","delay":6},{"text":"Supervisor ko bulaaiye","ok":true,"at":"l11","delay":0.1}],"after":[{"text":"Offer details check","icon":"search","at":"l11","delay":1.8},{"text":"Store policy se faisla","icon":"store","at":"l11","delay":3.6},{"text":"Board galat? Theek karwaaiye","icon":"tag","tone":"warn","at":"l11","delay":6.2}]},
-    {"type":"auditlog","from":"l12","title":"POS LOG · AAJ","login":"Harpreet","rows":[{"time":"16:42","text":"Offer auto · Buy 2 Get 1 · −₹799","tag":"System","tone":"ok","at":"l12","delay":0.3},{"time":"16:43","text":"Coupon SALE200 · reject","tag":"Doosra offer","tone":"no","at":"l12","delay":1.3},{"time":"16:51","text":"Manual discount · request","tag":"Approval","tone":"lock","at":"l12","delay":2.3}],"rule":{"text":"Manual discount: sirf store policy aur approval se","at":"l12","delay":1},"shield":{"text":"Har discount aapki login ID pe record. Yahi record aapko bachata hai.","at":"l12","delay":6.4}},
-    {"type":"savingsay","from":"l13","step":{"n":3,"text":"Payment se pehle bachat bataiye","at":"l13","delay":0.2},"say":{"who":"HARPREET","text":"Ma'am, aapki ₹799 ki bachat hui, total ₹1,898.","at":"l13","delay":2},"screen":{"lines":[{"text":"3 items","amount":"₹2,697"},{"text":"Offer B2G1","amount":"−₹799"}],"total":"₹1,898","save":"Aapki bachat ₹799"},"receipt":{"lines":[{"text":"Tee · Navy","amount":"₹999"},{"text":"Tee · Rust","amount":"₹899"},{"text":"Tee · Sage","amount":"₹799"},{"text":"Offer B2G1","amount":"−₹799","offer":true}],"total":"₹1,898","save":"Aapki bachat: ₹799","at":"l13","delay":5.6},"ring":{"at":"l13","delay":7}},
-    {"type":"story","from":"l14","visual":{"set":"sale","zoom":1.2,"focusY":525,"reel":{"zoom":1.15,"camera":1330},"cast":{"associate":"harpreet","customer":"anjali"},"label":"Bill saaf","offer":{"text":"BUY 2 GET 1","sub":"Select styles"},"items":[{"n":3},{"n":0,"at":"l14","delay":4}],"screen":[{"lines":["3 items"],"total":"₹1,898","save":"Aapki bachat ₹799"}],"beats":[{"camera":1330,"associate":{"x":1540,"snap":true,"look":"left","mouth":"smile"},"customer":{"x":1130,"snap":true,"look":"right","arms":"bill","mouth":"smile"}},{"at":"l14","delay":2.2,"bubble":{"who":"customer","text":"Thank you!"}},{"at":"l14","delay":4,"customer":{"arms":"bag"},"bubble":null}]}},
-    {"type":"couponrecap","from":"l15","kicker":"YAAD RAKHIYE","title":"Offer sahi","stubs":[{"text":"Har item scan","sub":"Free wala bhi","at":"l15","delay":0.8},{"text":"Coupon scan","sub":"Amount type nahi","at":"l15","delay":3},{"text":"Bachat bataiye","sub":"Payment se pehle","at":"l15","delay":5.4},{"text":"Match nahi?","sub":"Supervisor ko bulaaiye","at":"l15","delay":7.6}],"stamp":{"text":"SAHI OFFER","at":"l15","delay":9.2}}
-  ]
+    {
+      "type": "stakes",
+      "from": "l1",
+      "bill": {
+        "title": "BILL · RETAIL STORE",
+        "lines": [
+          {
+            "text": "Biscuit × 1",
+            "amount": "₹30.00"
+          },
+          {
+            "text": "Offer 6%",
+            "amount": "−₹1.80",
+            "missing": true
+          }
+        ],
+        "total": "₹30.00"
+      },
+      "gap": {
+        "text": "₹1.80 kam nahi hua",
+        "at": "l1",
+        "delay": 4.71
+      },
+      "big": {
+        "from": 1.8,
+        "to": 5501.8,
+        "label": "CONSUMER COMMISSION KA ORDER",
+        "at": "l2",
+        "delay": 2.12,
+        "parts": [
+          {
+            "text": "₹1.80 wapas",
+            "at": "l2",
+            "delay": 4.56
+          },
+          {
+            "text": "₹500 harjaana",
+            "at": "l2",
+            "delay": 4.96
+          },
+          {
+            "text": "₹5,000 case ka kharcha",
+            "at": "l2",
+            "delay": 5.36
+          }
+        ],
+        "dec": 2
+      },
+      "foot": {
+        "text": "Reported consumer case · Jaipur, Rajasthan",
+        "at": "l2",
+        "delay": 5.96
+      }
+    },
+    {
+      "type": "story",
+      "from": "l3",
+      "visual": {
+        "set": "sale",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1330
+        },
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "label": "Sale ka Sunday",
+        "offer": {
+          "text": "BUY 2 GET 1",
+          "sub": "Select styles"
+        },
+        "items": [
+          {
+            "n": 0
+          },
+          {
+            "n": 3,
+            "at": "l3",
+            "delay": 4.68
+          }
+        ],
+        "beats": [
+          {
+            "associate": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 640,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l3",
+            "delay": 2.57,
+            "customer": {
+              "x": 1130
+            }
+          },
+          {
+            "at": "l3",
+            "delay": 6.06,
+            "customer": {
+              "arms": "coupon",
+              "mouth": "smile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "billbuild",
+      "from": "l4",
+      "chain": {
+        "items": [
+          {
+            "who": "HEAD OFFICE",
+            "text": "Offer tay karta hai"
+          },
+          {
+            "who": "POS",
+            "text": "Khud lagata hai"
+          },
+          {
+            "who": "CASHIER",
+            "text": "Check karta hai"
+          }
+        ],
+        "at": "l4",
+        "delay": 2.36,
+        "gap": 1.6
+      },
+      "step": {
+        "n": 1,
+        "text": "Har item scan, free wala bhi",
+        "at": "l5",
+        "delay": 0.1
+      },
+      "items": [
+        {
+          "name": "Tee · Navy",
+          "price": 999,
+          "at": "l5",
+          "delay": 1.01
+        },
+        {
+          "name": "Tee · Rust",
+          "price": 899,
+          "at": "l5",
+          "delay": 1.57
+        },
+        {
+          "name": "Tee · Sage",
+          "price": 799,
+          "free": true,
+          "at": "l6",
+          "delay": 0.04
+        }
+      ],
+      "skip": {
+        "item": 2,
+        "text": "Bina scan, seedha bag mein",
+        "noOffer": "Offer line nahi aayi",
+        "flags": [
+          "Bill: offer line nahi",
+          "Stock: 1 T-shirt bina record"
+        ],
+        "fixed": "Ab scan hui: record sahi",
+        "at": "l5",
+        "delay": 3.57
+      },
+      "offer": {
+        "name": "Offer · Buy 2 Get 1",
+        "amount": 799,
+        "at": "l6",
+        "delay": 1.72
+      },
+      "ring": {
+        "at": "l6",
+        "delay": 4.84
+      }
+    },
+    {
+      "type": "couponcheck",
+      "from": "l7",
+      "step": {
+        "n": 2,
+        "text": "Coupon: code scan kijiye",
+        "at": "l7",
+        "delay": 0.1
+      },
+      "coupon": {
+        "value": "₹200 OFF",
+        "terms": [
+          "Min bill ₹1,499",
+          "Valid till 31 Oct",
+          "Not valid with other offers"
+        ],
+        "code": "SALE200",
+        "hot": 2
+      },
+      "scan": {
+        "at": "l7",
+        "delay": 1.76
+      },
+      "typed": {
+        "text": "₹200",
+        "note": "Amount type nahi",
+        "at": "l7",
+        "delay": 3.68,
+        "strike": {
+          "at": "l7",
+          "delay": 5.2
+        }
+      },
+      "result": {
+        "text": "Coupon apply nahi hua",
+        "reason": "Not valid with other offers",
+        "at": "l7",
+        "delay": 6.56
+      },
+      "reasons": [
+        {
+          "text": "Date nikal gayi",
+          "icon": "clock",
+          "at": "l8",
+          "delay": 4.12
+        },
+        {
+          "text": "Minimum bill poora nahi",
+          "icon": "rupee",
+          "at": "l8",
+          "delay": 5.16
+        },
+        {
+          "text": "Item shaamil nahi",
+          "icon": "tag",
+          "at": "l8",
+          "delay": 6.6
+        },
+        {
+          "text": "Doosre offer ke saath nahi",
+          "icon": "lock",
+          "at": "l8",
+          "delay": 8.0
+        }
+      ],
+      "hitIndex": 3,
+      "hit": {
+        "at": "l8",
+        "delay": 10.19
+      }
+    },
+    {
+      "type": "story",
+      "from": "l9",
+      "visual": {
+        "set": "sale",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1330
+        },
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "label": "Coupon nahi chala",
+        "offer": {
+          "text": "BUY 2 GET 1",
+          "sub": "Select styles"
+        },
+        "items": [
+          {
+            "n": 3
+          }
+        ],
+        "screen": [
+          {
+            "lines": [
+              "Tee · Navy   ₹999",
+              "Tee · Rust   ₹899",
+              "Tee · Sage   FREE"
+            ],
+            "total": "₹1,898",
+            "save": "Bachat ₹799"
+          }
+        ],
+        "beats": [
+          {
+            "camera": 1330,
+            "associate": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "x": 1130,
+              "snap": true,
+              "look": "right",
+              "arms": "coupon"
+            }
+          },
+          {
+            "at": "l9",
+            "delay": 1.99,
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, yeh coupon doosre offer ke saath nahi chalta."
+            }
+          },
+          {
+            "at": "l9",
+            "delay": 4.84,
+            "associate": {
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Par offer mein ₹799 ki bachat pehle se ho rahi hai."
+            }
+          },
+          {
+            "at": "l9",
+            "delay": 9.78,
+            "customer": {
+              "arms": "down",
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Achha, theek hai."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "forkpath",
+      "from": "l10",
+      "sign": {
+        "kicker": "OFFER",
+        "text": "BUY 2 GET 1",
+        "sub": "Select styles"
+      },
+      "pos": {
+        "lines": [
+          "Tee · Navy   ₹999",
+          "Tee · Rust   ₹899",
+          "Tee · Sage   ₹799"
+        ],
+        "miss": "Offer nahi laga",
+        "at": "l10",
+        "delay": 2.73
+      },
+      "neq": {
+        "at": "l10",
+        "delay": 3.56
+      },
+      "paths": [
+        {
+          "text": "Customer se behas",
+          "at": "l10",
+          "delay": 5.04
+        },
+        {
+          "text": "Haath se discount",
+          "lock": true,
+          "sub": "Bina approval nahi",
+          "at": "l10",
+          "delay": 5.92
+        },
+        {
+          "text": "Khud se mana karna",
+          "at": "l11",
+          "delay": 2.44
+        },
+        {
+          "text": "Supervisor ko bulaaiye",
+          "ok": true,
+          "at": "l11",
+          "delay": 0.1
+        }
+      ],
+      "after": [
+        {
+          "text": "Offer ki shartein check",
+          "icon": "search",
+          "at": "l11",
+          "delay": 4.28
+        },
+        {
+          "text": "Store policy se faisla",
+          "icon": "store",
+          "at": "l11",
+          "delay": 5.4
+        },
+        {
+          "text": "Board ya POS galat? Theek karwaaiye",
+          "icon": "tag",
+          "tone": "warn",
+          "at": "l11",
+          "delay": 7.32
+        }
+      ]
+    },
+    {
+      "type": "auditlog",
+      "from": "l12",
+      "title": "POS LOG · AAJ",
+      "login": "Harpreet",
+      "rows": [
+        {
+          "time": "16:42",
+          "text": "Offer auto · Buy 2 Get 1 · −₹799",
+          "tag": "System",
+          "tone": "ok",
+          "at": "l12",
+          "delay": 0.2
+        },
+        {
+          "time": "16:43",
+          "text": "Coupon SALE200 · reject",
+          "tag": "Doosra offer",
+          "tone": "no",
+          "at": "l12",
+          "delay": 1.0
+        },
+        {
+          "time": "16:51",
+          "text": "Manual discount · request",
+          "tag": "Approval",
+          "tone": "lock",
+          "at": "l12",
+          "delay": 1.8
+        }
+      ],
+      "rule": {
+        "text": "Manual discount: sirf store policy ke andar · approval darj ho, zubaani nahi",
+        "at": "l12",
+        "delay": 1.32
+      },
+      "shield": {
+        "text": "Har discount aapki login ID pe record · login share nahi",
+        "at": "l12",
+        "delay": 5.08
+      }
+    },
+    {
+      "type": "savingsay",
+      "from": "l13",
+      "step": {
+        "n": 3,
+        "text": "Payment se pehle bachat bataiye",
+        "at": "l13",
+        "delay": 0.1
+      },
+      "say": {
+        "who": "HARPREET",
+        "text": "Ma'am, aapki ₹799 ki bachat hui, total ₹1,898.",
+        "at": "l13",
+        "delay": 2.89
+      },
+      "screen": {
+        "lines": [
+          {
+            "text": "3 items",
+            "amount": "₹2,697"
+          },
+          {
+            "text": "Offer B2G1",
+            "amount": "−₹799"
+          }
+        ],
+        "total": "₹1,898",
+        "save": "Aapki bachat ₹799",
+        "delay": 0.97
+      },
+      "receipt": {
+        "lines": [
+          {
+            "text": "Tee · Navy",
+            "amount": "₹999"
+          },
+          {
+            "text": "Tee · Rust",
+            "amount": "₹899"
+          },
+          {
+            "text": "Tee · Sage",
+            "amount": "₹799"
+          },
+          {
+            "text": "Offer B2G1",
+            "amount": "−₹799",
+            "offer": true
+          }
+        ],
+        "total": "₹1,898",
+        "save": "Aapki bachat: ₹799",
+        "at": "l14",
+        "delay": 2.84
+      },
+      "ring": {
+        "at": "l14",
+        "delay": 3.72
+      },
+      "paid": {
+        "text": "PAID",
+        "at": "l14",
+        "delay": 1.76
+      }
+    },
+    {
+      "type": "couponrecap",
+      "from": "l15",
+      "kicker": "YAAD RAKHIYE",
+      "title": "Offer sahi",
+      "stubs": [
+        {
+          "text": "Har item scan",
+          "sub": "Free wala bhi",
+          "at": "l15",
+          "delay": 0.92
+        },
+        {
+          "text": "Coupon code",
+          "sub": "Scan ya enter, amount nahi",
+          "at": "l15",
+          "delay": 3.0
+        },
+        {
+          "text": "Bachat bataiye",
+          "sub": "Payment se pehle",
+          "at": "l15",
+          "delay": 6.12
+        },
+        {
+          "text": "Match nahi?",
+          "sub": "Supervisor ko bulaaiye",
+          "at": "l15",
+          "delay": 8.12
+        }
+      ],
+      "stamp": {
+        "text": "SAHI OFFER",
+        "at": "l15",
+        "delay": 10.56
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
 }

@@ -571,7 +571,7 @@ export type Scene = SceneBase &
         type: 'stakes';
         bill: { title: string; lines: { text: string; amount: string; missing?: boolean }[]; total: string; at?: string; delay?: number };
         gap: { text: string; at?: string; delay?: number };
-        big: { from: number; to: number; label: string; at?: string; delay?: number; parts?: { text: string; at?: string; delay?: number }[] };
+        big: { from: number; to: number; dec?: number; label: string; at?: string; delay?: number; parts?: { text: string; at?: string; delay?: number }[] }; // dec: decimals on the final figure
         foot?: { text: string; at?: string; delay?: number };
       }
     | {
@@ -622,6 +622,7 @@ export type Scene = SceneBase &
         say: { who: string; text: string; at?: string; delay?: number };
         screen: { lines: { text: string; amount: string }[]; total: string; save: string; at?: string; delay?: number };
         receipt: { lines: { text: string; amount: string; offer?: boolean }[]; total: string; save: string; at?: string; delay?: number };
+        paid?: { text: string; at?: string; delay?: number }; // payment taken: a green pill on the display (the receipt comes after this)
         ring?: { at?: string; delay?: number };
       }
     | {

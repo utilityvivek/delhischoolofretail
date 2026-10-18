@@ -437,8 +437,9 @@
           "slug": "discount-coupon-aur-offers-sahi-lagana",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Discount, coupon aur offers sahi lagana"
+          "status": "done",
+          "titleHi": "Discount, coupon aur offers sahi lagana",
+          "lessonSlug": "offer-sahi"
         },
         {
           "n": 8,

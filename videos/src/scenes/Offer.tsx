@@ -53,7 +53,7 @@ export const Stakes: React.FC<{ scene: Extract<Scene, { type: 'stakes' }> }> = (
   const missP = frame >= gapF ? 1 : 0;
   const t = interpolate(frame - bigF, [6, 6 + fps * 1.4], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
   const val = scene.big.from + (scene.big.to - scene.big.from) * t;
-  const shown = val < 10 ? inr(val, 2) : inr(Math.round(val));
+  const shown = t >= 1 ? inr(scene.big.to, scene.big.dec ?? 0) : val < 10 ? inr(val, 2) : inr(Math.round(val));
   const bill = (
     <div style={{ width: R ? '100%' : 560, background: C.surface, border: `2px solid ${C.borderStrong}`, borderRadius: 18, padding: R ? '24px 30px 34px' : '26px 32px 36px', boxShadow: '0 30px 60px -40px rgba(21,23,28,0.45)', opacity: Math.min(1, bp * 1.4), transform: `translateY(${(1 - bp) * 30}px) rotate(${(1 - bp) * -2}deg)`, position: 'relative' }}>
       <div style={{ fontSize: R ? 28 : 22, fontWeight: 760, letterSpacing: '0.12em', color: C.muted }}>{scene.bill.title}</div>
@@ -385,12 +385,12 @@ export const ForkPath: React.FC<{ scene: Extract<Scene, { type: 'forkpath' }> }>
           </div>
         );
       })}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, paddingLeft: R ? 0 : 60 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', flexDirection: R ? 'column' : 'row', gap: 12, paddingLeft: R ? 0 : 60 }}>
         {(scene.after ?? []).map((x, i) => {
           const f = cue(x, 140 + i * 24);
           return frame >= f ? (
             <React.Fragment key={i}>
-              {i > 0 ? <span style={{ alignSelf: 'center', opacity: pop(f, 'snappy') }}><Icon name="arrow" size={28} strokeWidth={3} /></span> : null}
+              {i > 0 && !R && x.tone !== 'warn' ? <span style={{ alignSelf: 'center', opacity: pop(f, 'snappy') }}><Icon name="arrow" size={28} strokeWidth={3} /></span> : null}
               <Chip text={x.text} tone={x.tone === 'warn' ? 'warn' : 'ink'} icon={x.icon as IconName | undefined} p={pop(f, 'pop')} size={R ? 33 : 32} />
             </React.Fragment>
           ) : null;
@@ -476,13 +476,16 @@ export const SavingSay: React.FC<{ scene: Extract<Scene, { type: 'savingsay' }> 
   const { frame, cue, pop } = useCue();
   const L = useLayout();
   const R = L.isReel;
-  const stepF = cue(scene.step), sayF = cue(scene.say, 10), scF = cue(scene.screen, 0), rcF = cue(scene.receipt, 30), ringF = cue(scene.ring);
-  const sp = pop(sayF, 'soft'), cp = pop(scF, 'soft'), rp = pop(rcF, 'soft'), gp = pop(ringF, 'pop');
+  const stepF = cue(scene.step), sayF = cue(scene.say, 10), scF = cue(scene.screen, 0), rcF = cue(scene.receipt, 30), ringF = cue(scene.ring), paidF = cue(scene.paid);
+  const sp = pop(sayF, 'soft'), cp = pop(scF, 'soft'), rp = pop(rcF, 'soft'), gp = pop(ringF, 'pop'), pp = pop(paidF, 'pop');
   const display = (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(1, cp * 1.5), transform: `translateY(${(1 - cp) * 30}px)` }}>
       <div style={{ width: R ? 470 : 470, background: C.ink, borderRadius: 26, padding: 12 }}>
         <div style={{ background: SCREEN, borderRadius: 16, padding: R ? '18px 22px' : '20px 26px', display: 'flex', flexDirection: 'column', gap: 8, color: C.surface }}>
-          <div style={{ fontSize: 18, fontWeight: 760, letterSpacing: '0.12em', color: '#8E9AAD' }}>CUSTOMER DISPLAY</div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 18, fontWeight: 760, letterSpacing: '0.12em', color: '#8E9AAD' }}>CUSTOMER DISPLAY</span>
+            {scene.paid && frame >= paidF ? <span style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#2F8F4E', color: C.surface, borderRadius: 999, padding: '3px 12px', fontSize: 18, fontWeight: 820, transform: `scale(${0.7 + 0.3 * pp})`, opacity: Math.min(1, pp * 1.5) }}><Icon name="check" size={18} strokeWidth={3} color={C.surface} />{scene.paid.text}</span> : null}
+          </div>
           {scene.screen.lines.map((l, i) => (
             <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: R ? 26 : 26, fontWeight: 680, color: '#B9C3D3' }}><span>{l.text}</span><span style={{ fontVariantNumeric: 'tabular-nums' }}>{l.amount}</span></div>
           ))}

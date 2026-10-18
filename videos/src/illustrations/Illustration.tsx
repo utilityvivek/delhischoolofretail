@@ -333,7 +333,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
         ) : visual.set === 'sale' ? (
           <>
             <Entrance x={40} width={220} />
-            <HangSign x={300} width={360} y={FLOOR - 650} text="SEASON SALE" />
+            <HangSign x={300} width={360} y={FLOOR - 560} text="SEASON SALE" />
             <TeeTable x={330} width={400} offer={visual.offer?.text} sub={visual.offer?.sub} />
             <Rack x={770} width={300} tagText="SALE" />
             <HangSign x={1500} width={260} y={FLOOR - 650} text="BILLING" />

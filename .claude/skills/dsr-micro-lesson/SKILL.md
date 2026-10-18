@@ -137,6 +137,15 @@ and the see-through numeral, `tilt` rocks the card in 3D while thread and corner
 zones ring and number as named), `mythflip` (rule bar with three ticks and a machine chip, then cards flip;
 `front` / `back` set the labels), `suspectflow` (never-do list, law line, the polite request, supervisor, a
 `hold` chip for the note meanwhile, store SOP) and `posterrecap` (recap as a pinned counter poster),
+and the offer devices (`src/scenes/Offer.tsx`; no real brands, coupons or bank offers): `stakes` (a bill with the
+missed offer line, then an order amount counting up with chips; `big.dec` sets the final decimals), `billbuild`
+(role chain chips, then a POS bill that fills as items scan; `skip` drops the free item into a bag with flags until
+it is scanned, then the offer line and a FREE ring), `couponcheck` (app coupon on a phone, code scanned into the
+POS field, a typed amount struck, the reject message, reason chips with `hitIndex`), `forkpath` (sign ≠ POS, blocked
+roads with barriers, the supervisor road and `after` chips), `auditlog` (POS log rows typed against the login, a
+lock rule card and a shield card), `savingsay` (the saving said aloud with the customer display; `paid` pill, then
+the receipt with the offer line ringed, since the receipt only exists after payment) and `couponrecap` (recap on a
+perforated coupon: header stub, numbered stubs tick, stamp),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -212,7 +221,11 @@ to the drawer / printer / card machine, `printing` raises a receipt from the pri
 use `zoom: 1.2, focusY: 525` and a first-beat `camera: 860` so the reel frames both people), `scanlane` (hypermarket
 checkout from the side: belt with groceries, flatbed scanner and tower, POS, bagging shelf, lane pole;
 `trolley` adds the customer's loaded trolley in front of the bagging shelf and `lowerRing` circles its
-bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
+bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `queue: 0` (no shoppers, e.g. at closing) and a `manager`, `sale` (apparel store on a
+sale day: SEASON SALE sign, tee table with an offer standee (`offer: {text, sub}`), SALE rack, BILLING counter with a
+customer display (`screen` states: `lines`, `total`, `save` pill) and folded tees (`items` states: `{n}`); cashier at
+1540, customer at 1130; `zoom: 1.2, focusY: 525`, `reel: {zoom: 1.15, camera: 1330}`; the customer can hold a phone
+with a coupon, `arms: "coupon"`), `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
 tray, a customer pole display and the POS monitor; `tray` lists what lies in the tray state by state, `pole`
 sets the display text state by state; cashier at 1160, customer at ~600; use `zoom: 1.2, focusY: 525`,
 `reel: {zoom: 1.15, camera: 900}`), `gadget` (electronics
@@ -320,7 +333,11 @@ three for a new course and let the owner pick:
    `tillcard` (printable cash-counter card: five steps, kabhi nahi, foot line), `threechecks` (three check columns with how-to and points),
    `featureposter` (printable poster: the diagram card with numbered pins plus a legend grouped by check; `pin`
    overrides a pin position), `denomtable` (feature table across denominations), `doubtflow` (numbered steps with
-   say / why lines; `tone: "no"` for a never-do step) and `mythbust` (myth vs fact rows). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
+   say / why lines; `tone: "no"` for a never-do step) and `mythbust` (myth vs fact rows), `casebox` (reported cases:
+   small amount → big order, what, where), `rolechain` (who does what as linked role cards), `billanat` (dark POS bill
+   with numbered callouts and notes), `coupontc` (mock coupon + reason / matlab / aap kya kahein table), `offertypes`
+   (offer cards: where it applies, what to check), `redlines` (lock-icon never-do list) and `offercard` (printable
+   POS-side card: steps, a mismatch box, a pre-shift checklist). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page
