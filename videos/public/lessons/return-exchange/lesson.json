@@ -7,28 +7,435 @@
   "voiceover": null,
   "voice": "Viraj",
   "lines": [
-    {"id":"l1","tag":"calm","text":"Somvaar subah, fashion store ka exchange counter. Arjun ek shirt laate hain: 'Size chhota hai, badal sakte hain?'","say":"सोमवार सुबह, फ़ैशन स्टोर का एक्सचेंज काउंटर। अर्जुन एक शर्ट लाते हैं: 'साइज़ छोटा है, बदल सकते हैं?'","start":0.15,"end":7.76},
-    {"id":"l2","tag":"confident","text":"Return aur exchange do baaton par tikta hai: store ki policy, aur kharab item par customer ka haq.","say":"रिटर्न और एक्सचेंज दो बातों पर टिकता है: स्टोर की पॉलिसी, और ख़राब आइटम पर कस्टमर का हक़।","start":8.11,"end":15.55},
-    {"id":"l3","tag":"calm","text":"Size ya pasand badalne par, faisla store ki policy karti hai: kitne din, kaunse items, exchange ya refund.","say":"साइज़ या पसंद बदलने पर, फ़ैसला स्टोर की पॉलिसी करती है: कितने दिन, कौन से आइटम, एक्सचेंज या रिफ़ंड।","start":15.9,"end":23.69},
-    {"id":"l4","tag":"serious","text":"Par item kharab nikle, toh 'no return' bolkar mana nahi. Consumer commissions aise mana karne ko unfair trade practice maan chuke hain; supervisor ko bulaaiye.","say":"पर आइटम ख़राब निकले, तो 'नो रिटर्न' बोलकर मना नहीं। कंज़्यूमर कमीशन ऐसे मना करने को अनफ़ेयर ट्रेड प्रैक्टिस मान चुके हैं; सुपरवाइज़र को बुलाइए।","start":24.04,"end":34.16},
-    {"id":"l5","tag":"confident","text":"Ab chaar check. Pehla: bill, ya POS mein us purchase ka record.","say":"अब चार चेक। पहला: बिल, या पीओएस में उस परचेज़ का रिकॉर्ड।","start":34.51,"end":39.64},
-    {"id":"l6","tag":"calm","text":"Doosra: policy ke din. Teesra: tag laga ho, item unused aur bina dhula ho. Chautha: item policy mein ho; jaise innerwear ya final sale aksar bahar hote hain.","say":"दूसरा: पॉलिसी के दिन। तीसरा: टैग लगा हो, आइटम अनयूज़्ड और बिना धुला हो। चौथा: आइटम पॉलिसी में हो; जैसे इनरवियर या फ़ाइनल सेल अक्सर बाहर होते हैं।","start":39.99,"end":51.81},
-    {"id":"l7","tag":"confident","text":"Arjun ka bill teen din purana hai, tag lage hain. POS mein return hamesha original bill se jodkar kijiye, haath se minus entry karke nahi.","say":"अर्जुन का बिल तीन दिन पुराना है, टैग लगे हैं। पीओएस में रिटर्न हमेशा ओरिजिनल बिल से जोड़कर कीजिए, हाथ से माइनस एंट्री करके नहीं।","start":52.16,"end":62.28},
-    {"id":"l8","tag":"calm","text":"Tab tax, offer aur stock, sab sahi palat-te hain. Aur paisa usi raaste wapas jaata hai: card pe card, UPI pe UPI, cash pe cash.","say":"तब टैक्स, ऑफ़र और स्टॉक, सब सही पलटते हैं। और पैसा उसी रास्ते वापस जाता है: कार्ड पे कार्ड, यूपीआई पे यूपीआई, कैश पे कैश।","start":62.63,"end":73.3},
-    {"id":"l9","tag":"serious","text":"Card ya UPI ke payment ka refund apne man se cash mein mat dijiye; policy kuch aur kahe, toh supervisor tay karenge. Exchange ya credit note bhi policy se.","say":"कार्ड या यूपीआई के पेमेंट का रिफ़ंड अपने मन से कैश में मत दीजिए; पॉलिसी कुछ और कहे, तो सुपरवाइज़र तय करेंगे। एक्सचेंज या क्रेडिट नोट भी पॉलिसी से।","start":73.65,"end":85.31},
-    {"id":"l10","tag":"serious","text":"Teen jawab kabhi nahi: kharab item par 'no return, no exchange', 'card tha, cash le lijiye', aur 'bill nahi? chalo, waise hi kar dete hain'.","say":"तीन जवाब कभी नहीं: ख़राब आइटम पर 'नो रिटर्न, नो एक्सचेंज', 'कार्ड था, कैश ले लीजिए', और 'बिल नहीं? चलो, वैसे ही कर देते हैं'।","start":85.66,"end":96.51},
-    {"id":"l11","tag":"warmly","text":"Policy mana kare, toh reason ke saath vinamrata se: 'Sir, yeh item policy ke dinon se bahar hai. Main supervisor se ek baar confirm kar leti hoon.'","say":"पॉलिसी मना करे, तो रीज़न के साथ विनम्रता से: 'सर, यह आइटम पॉलिसी के दिनों से बाहर है। मैं सुपरवाइज़र से एक बार कन्फ़र्म कर लेती हूँ।'","start":96.86,"end":107.93},
-    {"id":"l12","tag":"warmly","text":"Ritu bade size se exchange karti hain, POS exchange bill deta hai, aur Arjun khush hokar jaate hain.","say":"रितु बड़े साइज़ से एक्सचेंज करती हैं, पीओएस एक्सचेंज बिल देता है, और अर्जुन ख़ुश होकर जाते हैं।","start":108.28,"end":115.72},
-    {"id":"l13","tag":"confident","text":"Yaad rakhiye: chaar check, bill, din, haalat, policy. Return original bill se, refund usi raaste. Kharab item par mana nahi, aur shak ho toh supervisor.","say":"याद रखिए: चार चेक, बिल, दिन, हालत, पॉलिसी। रिटर्न ओरिजिनल बिल से, रिफ़ंड उसी रास्ते। ख़राब आइटम पर मना नहीं, और शक हो तो सुपरवाइज़र।","start":116.07,"end":127.09}
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Somvaar subah, fashion store ka exchange counter. Arjun ek shirt laate hain: 'Size chhota hai, badal sakte hain?'",
+      "say": "सोमवार सुबह, फ़ैशन स्टोर का एक्सचेंज काउंटर। अर्जुन एक शर्ट लाते हैं: 'साइज़ छोटा है, बदल सकते हैं?'",
+      "start": 0.15,
+      "end": 7.76
+    },
+    {
+      "id": "l2",
+      "tag": "confident",
+      "text": "Return aur exchange do baaton par tikta hai: store ki policy, aur kharab item par customer ka haq.",
+      "say": "रिटर्न और एक्सचेंज दो बातों पर टिकता है: स्टोर की पॉलिसी, और ख़राब आइटम पर कस्टमर का हक़।",
+      "start": 8.11,
+      "end": 15.55
+    },
+    {
+      "id": "l3",
+      "tag": "calm",
+      "text": "Size ya pasand badalne par, faisla store ki policy karti hai: kitne din, kaunse items, exchange ya refund.",
+      "say": "साइज़ या पसंद बदलने पर, फ़ैसला स्टोर की पॉलिसी करती है: कितने दिन, कौन से आइटम, एक्सचेंज या रिफ़ंड।",
+      "start": 15.9,
+      "end": 23.69
+    },
+    {
+      "id": "l4",
+      "tag": "serious",
+      "text": "Par item kharab nikle, toh 'no return' bolkar mana nahi. Consumer commissions aise mana karne ko unfair trade practice maan chuke hain; supervisor ko bulaaiye.",
+      "say": "पर आइटम ख़राब निकले, तो 'नो रिटर्न' बोलकर मना नहीं। कंज़्यूमर कमीशन ऐसे मना करने को अनफ़ेयर ट्रेड प्रैक्टिस मान चुके हैं; सुपरवाइज़र को बुलाइए।",
+      "start": 24.04,
+      "end": 34.16
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Ab chaar check. Pehla: bill, ya POS mein us purchase ka record.",
+      "say": "अब चार चेक। पहला: बिल, या पीओएस में उस परचेज़ का रिकॉर्ड।",
+      "start": 34.51,
+      "end": 39.64
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Doosra: policy ke din. Teesra: tag laga ho, item unused aur bina dhula ho. Chautha: item policy mein ho; jaise innerwear ya final sale aksar bahar hote hain.",
+      "say": "दूसरा: पॉलिसी के दिन। तीसरा: टैग लगा हो, आइटम अनयूज़्ड और बिना धुला हो। चौथा: आइटम पॉलिसी में हो; जैसे इनरवियर या फ़ाइनल सेल अक्सर बाहर होते हैं।",
+      "start": 39.99,
+      "end": 51.81
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Arjun ka bill teen din purana hai, tag lage hain. POS mein return hamesha original bill se jodkar kijiye, haath se minus entry karke nahi.",
+      "say": "अर्जुन का बिल तीन दिन पुराना है, टैग लगे हैं। पीओएस में रिटर्न हमेशा ओरिजिनल बिल से जोड़कर कीजिए, हाथ से माइनस एंट्री करके नहीं।",
+      "start": 52.16,
+      "end": 62.28
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Tab tax, offer aur stock, sab sahi palat-te hain. Aur paisa usi raaste wapas jaata hai: card pe card, UPI pe UPI, cash pe cash.",
+      "say": "तब टैक्स, ऑफ़र और स्टॉक, सब सही पलटते हैं। और पैसा उसी रास्ते वापस जाता है: कार्ड पे कार्ड, यूपीआई पे यूपीआई, कैश पे कैश।",
+      "start": 62.63,
+      "end": 73.3
+    },
+    {
+      "id": "l9",
+      "tag": "serious",
+      "text": "Card ya UPI ke payment ka refund apne man se cash mein mat dijiye; policy kuch aur kahe, toh supervisor tay karenge. Exchange ya credit note bhi policy se.",
+      "say": "कार्ड या यूपीआई के पेमेंट का रिफ़ंड अपने मन से कैश में मत दीजिए; पॉलिसी कुछ और कहे, तो सुपरवाइज़र तय करेंगे। एक्सचेंज या क्रेडिट नोट भी पॉलिसी से।",
+      "start": 73.65,
+      "end": 85.31
+    },
+    {
+      "id": "l10",
+      "tag": "serious",
+      "text": "Teen jawab kabhi nahi: kharab item par 'no return, no exchange', 'card tha, cash le lijiye', aur 'bill ya record nahi? chalo, waise hi kar dete hain'.",
+      "say": "तीन जवाब कभी नहीं: ख़राब आइटम पर 'नो रिटर्न, नो एक्सचेंज', 'कार्ड था, कैश ले लीजिए', और 'बिल या रिकॉर्ड नहीं? चलो, वैसे ही कर देते हैं'।",
+      "start": 85.66,
+      "end": 96.51
+    },
+    {
+      "id": "l11",
+      "tag": "warmly",
+      "text": "Policy mana kare, toh reason ke saath vinamrata se: 'Sir, yeh item policy ke dinon se bahar hai. Main supervisor se ek baar confirm kar leti hoon.'",
+      "say": "पॉलिसी मना करे, तो रीज़न के साथ विनम्रता से: 'सर, यह आइटम पॉलिसी के दिनों से बाहर है। मैं सुपरवाइज़र से एक बार कन्फ़र्म कर लेती हूँ।'",
+      "start": 96.86,
+      "end": 107.93
+    },
+    {
+      "id": "l12",
+      "tag": "warmly",
+      "text": "Ritu bade size se exchange karti hain, POS exchange bill deta hai, aur Arjun khush hokar jaate hain.",
+      "say": "रितु बड़े साइज़ से एक्सचेंज करती हैं, पीओएस एक्सचेंज बिल देता है, और अर्जुन ख़ुश होकर जाते हैं।",
+      "start": 108.28,
+      "end": 115.72
+    },
+    {
+      "id": "l13",
+      "tag": "confident",
+      "text": "Yaad rakhiye: chaar check, bill, din, haalat, policy. Return original bill se, refund usi raaste. Kharab item par 'no return' nahi, supervisor ko bulaaiye.",
+      "say": "याद रखिए: चार चेक, बिल, दिन, हालत, पॉलिसी। रिटर्न ओरिजिनल बिल से, रिफ़ंड उसी रास्ते। ख़राब आइटम पर 'नो रिटर्न' नहीं, सुपरवाइज़र को बुलाइए।",
+      "start": 116.07,
+      "end": 127.09
+    }
   ],
   "scenes": [
-    {"type":"story","from":"l1","visual":{"set":"fashion","zoom":1.2,"focusY":525,"reel":{"zoom":1.15,"camera":1170},"cast":{"associate":"ritu","customer":"arjun"},"label":"Somvaar · Exchange counter","beats":[{"associate":{"x":1360,"snap":true,"look":"left","mouth":"smile"},"customer":{"x":640,"snap":true,"look":"right","arms":"bag"}},{"at":"l1","w":"अर्जुन","customer":{"x":980}},{"at":"l1","w":"साइज़","pad":-0.1,"bubble":{"who":"customer","text":"Size chhota hai, badal sakte hain?"}}]}},
-    {"type":"tabs","from":"l2","title":"Faisla kaun karta hai?","tabs":[{"label":"Mann badla","icon":"tag","title":"Store policy","text":"Kitne din, kaunse items, exchange ya refund: yeh store ki policy tay karti hai.","at":"l3","w":"साइज़"},{"label":"Item kharab","icon":"bolt","title":"Customer ka haq","text":"'No return' bolkar mana nahi. Supervisor ko bulaaiye.","at":"l4","w":"आइटम"}],"note":{"text":"Consumer commissions: kharab item ka return mana karna = unfair trade practice","at":"l4","w":"कंज़्यूमर"}},
-    {"type":"checklist","from":"l5","title":"Return se pehle 4 check","badge":"Counter","items":[{"text":"Bill, ya POS mein purchase record","at":"l5","w":"बिल"},{"text":"Policy ke din ke andar","at":"l6","w":"दूसरा"},{"text":"Tag laga, unused, bina dhula","at":"l6","w":"तीसरा"},{"text":"Item policy mein (innerwear, final sale?)","at":"l6","w":"चौथा"}],"visual":{"set":"fashion","zoom":1.25,"focusY":520,"reel":{"zoom":1.2,"camera":1170},"cast":{"associate":"ritu","customer":"arjun"},"beats":[{"camera":1170,"associate":{"x":1360,"snap":true,"look":"left","arms":"bill"},"customer":{"x":980,"snap":true,"look":"right","arms":"down"}}]}},
-    {"type":"refundroute","from":"l7","title":"PAISA USI RAASTE WAPAS","bill":{"title":"BILL #F-2047","date":"15 Oct","lines":[{"text":"Shirt · Olive · M","amount":"₹1,499","hot":true}],"total":"₹1,499","mode":"UPI"},"pos":{"text":"RETURN · original bill se","at":"l7","w":"ओरिजिनल"},"routes":[{"from":"Card","to":"Card","at":"l8","w":"कार्ड"},{"from":"UPI","to":"UPI","at":"l8","w":"यूपीआई"},{"from":"Cash","to":"Cash","at":"l8","w":"कैश"},{"from":"Card / UPI","to":"Cash","sub":"Apne man se nahi","ok":false,"at":"l9","w":"कैश"}],"note":{"text":"Exchange ya credit note: store policy se","at":"l9","w":"एक्सचेंज"}},
-    {"type":"strike","from":"l10","title":"Kabhi nahi","items":[{"quote":"No return, no exchange!","reason":"Kharab item: supervisor","at":"l10","w":"ख़राब","strike":{"at":"l10","w":"एक्सचेंज","end":true}},{"quote":"Card tha, cash le lijiye.","reason":"Refund usi raaste","at":"l10","w":"कार्ड","strike":{"at":"l10","w":"लीजिए","end":true}},{"quote":"Bill nahi? Waise hi kar dete hain.","reason":"Record ke bina nahi","at":"l10","w":"बिल","strike":{"at":"l10","w":"$end"}}]},
-    {"type":"scriptcard","from":"l11","title":"Policy mana kare toh","head":"Reason + madad","rows":[{"step":"Reason","line":"Sir, yeh item policy ke dinon se bahar hai.","at":"l11","w":"सर"},{"step":"Madad","line":"Main supervisor se ek baar confirm kar leti hoon.","at":"l11","w":"मैं"}]},
-    {"type":"story","from":"l12","visual":{"set":"fashion","zoom":1.2,"focusY":525,"reel":{"zoom":1.15,"camera":1170},"cast":{"associate":"ritu","customer":"arjun"},"label":"Exchange ho gaya","beats":[{"camera":1170,"associate":{"x":1360,"snap":true,"look":"left","mouth":"smile","arms":"box"},"customer":{"x":980,"snap":true,"look":"right","arms":"down"}},{"at":"l12","w":"पीओएस","associate":{"arms":"down"},"customer":{"arms":"bill","mouth":"smile"},"bubble":{"who":"customer","text":"Thank you!"}},{"at":"l12","w":"अर्जुन","customer":{"arms":"bag","x":640},"bubble":null}]}},
-    {"type":"recap","from":"l13","variant":"ink","head":"Yaad rakhiye","text":"Return original bill se, refund usi raaste.","highlight":"usi raaste","chips":["Bill · din · haalat · policy","Kharab item: mana nahi","Shak? Supervisor"]}
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1170
+        },
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "label": "Somvaar · Exchange counter",
+        "beats": [
+          {
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 640,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l1",
+            "w": "अर्जुन",
+            "customer": {
+              "x": 980
+            }
+          },
+          {
+            "at": "l1",
+            "w": "साइज़",
+            "pad": -0.1,
+            "bubble": {
+              "who": "customer",
+              "text": "Size chhota hai, badal sakte hain?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "tabs",
+      "from": "l2",
+      "title": "Faisla kaun karta hai?",
+      "tabs": [
+        {
+          "label": "Mann badla",
+          "icon": "tag",
+          "title": "Store policy",
+          "text": "Kitne din, kaunse items, exchange ya refund: yeh store ki policy tay karti hai.",
+          "at": "l3",
+          "w": "साइज़"
+        },
+        {
+          "label": "Item kharab",
+          "icon": "bolt",
+          "title": "Customer ka haq",
+          "text": "'No return' bolkar mana nahi. Supervisor ko bulaaiye.",
+          "at": "l4",
+          "w": "आइटम"
+        }
+      ],
+      "note": {
+        "text": "Consumer commissions: kharab item ka return mana karna = unfair trade practice",
+        "at": "l4",
+        "w": "कंज़्यूमर"
+      }
+    },
+    {
+      "type": "checklist",
+      "from": "l5",
+      "title": "Return se pehle 4 check",
+      "badge": "Counter",
+      "items": [
+        {
+          "text": "Bill, ya POS mein purchase record",
+          "at": "l5",
+          "w": "बिल"
+        },
+        {
+          "text": "Policy ke din ke andar",
+          "at": "l6",
+          "w": "दूसरा"
+        },
+        {
+          "text": "Tag laga, unused, bina dhula",
+          "at": "l6",
+          "w": "तीसरा"
+        },
+        {
+          "text": "Item policy mein (innerwear, final sale?)",
+          "at": "l6",
+          "w": "चौथा"
+        }
+      ],
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.25,
+        "focusY": 520,
+        "reel": {
+          "zoom": 1.2,
+          "camera": 1170
+        },
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "camera": 1170,
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 980,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "refundroute",
+      "from": "l7",
+      "title": "PAISA USI RAASTE WAPAS",
+      "bill": {
+        "title": "BILL #F-2047",
+        "date": "15 Oct",
+        "lines": [
+          {
+            "text": "Shirt · Olive · M",
+            "amount": "₹1,499",
+            "hot": true
+          }
+        ],
+        "total": "₹1,499",
+        "mode": "UPI"
+      },
+      "pos": {
+        "text": "RETURN · original bill se",
+        "at": "l7",
+        "w": "ओरिजिनल"
+      },
+      "routes": [
+        {
+          "from": "Card",
+          "to": "Card",
+          "at": "l8",
+          "w": "कार्ड"
+        },
+        {
+          "from": "UPI",
+          "to": "UPI",
+          "at": "l8",
+          "w": "यूपीआई"
+        },
+        {
+          "from": "Cash",
+          "to": "Cash",
+          "at": "l8",
+          "w": "कैश"
+        },
+        {
+          "from": "Card / UPI",
+          "to": "Cash",
+          "sub": "Apne man se nahi",
+          "ok": false,
+          "at": "l9",
+          "w": "कैश"
+        }
+      ],
+      "note": {
+        "text": "Exchange ya credit note: store policy se",
+        "at": "l9",
+        "w": "एक्सचेंज"
+      }
+    },
+    {
+      "type": "strike",
+      "from": "l10",
+      "title": "Kabhi nahi",
+      "items": [
+        {
+          "quote": "No return, no exchange!",
+          "reason": "Kharab item: supervisor",
+          "at": "l10",
+          "w": "ख़राब",
+          "strike": {
+            "at": "l10",
+            "w": "एक्सचेंज",
+            "end": true
+          }
+        },
+        {
+          "quote": "Card tha, cash le lijiye.",
+          "reason": "Refund usi raaste",
+          "at": "l10",
+          "w": "कार्ड",
+          "strike": {
+            "at": "l10",
+            "w": "लीजिए",
+            "end": true
+          }
+        },
+        {
+          "quote": "Bill ya record nahi? Waise hi kar dete hain.",
+          "reason": "Record ke bina nahi",
+          "at": "l10",
+          "w": "बिल",
+          "strike": {
+            "at": "l10",
+            "w": "$end"
+          }
+        }
+      ]
+    },
+    {
+      "type": "scriptcard",
+      "from": "l11",
+      "title": "Policy mana kare toh",
+      "head": "Reason + madad",
+      "rows": [
+        {
+          "step": "Reason",
+          "line": "Sir, yeh item policy ke dinon se bahar hai.",
+          "at": "l11",
+          "w": "सर"
+        },
+        {
+          "step": "Madad",
+          "line": "Main supervisor se ek baar confirm kar leti hoon.",
+          "at": "l11",
+          "w": "मैं"
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "from": "l12",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1170
+        },
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "label": "Exchange ho gaya",
+        "beats": [
+          {
+            "camera": 1170,
+            "associate": {
+              "x": 1360,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "box"
+            },
+            "customer": {
+              "x": 980,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "पीओएस",
+            "associate": {
+              "arms": "down"
+            },
+            "customer": {
+              "arms": "bill",
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Thank you!"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "अर्जुन",
+            "customer": {
+              "arms": "bag",
+              "x": 640
+            },
+            "bubble": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "from": "l13",
+      "variant": "ink",
+      "head": "Yaad rakhiye",
+      "text": "Return original bill se, refund usi raaste.",
+      "highlight": "usi raaste",
+      "chips": [
+        "Bill · din · haalat · policy",
+        "Kharab item: 'no return' nahi",
+        "Shak? Supervisor"
+      ]
+    }
   ]
 }

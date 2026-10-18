@@ -169,6 +169,8 @@ roads with barriers, the supervisor road and `after` chips), `auditlog` (POS log
 lock rule card and a shield card), `savingsay` (the saving said aloud with the customer display; `paid` pill, then
 the receipt with the offer line ringed, since the receipt only exists after payment) and `couponrecap` (recap on a
 perforated coupon: header stub, numbered stubs tick, stamp),
+and `refundroute` (`src/scenes/Returns.tsx`: the original bill stamped RETURN, then refund routes back to the paying mode;
+`ok: false` strikes a route, plus a store-policy `note`; checklist items now take `delay`/`w` cues),
 and the void devices (`src/scenes/Void.tsx`): `voidpos` (POS bill before payment: a `flag` chip on the duplicate
 line, `steps` badges (use `num`, not `n`, which align reads as a word occurrence), the told-the-customer `say` card, a
 reason menu per void between `select` and `done`, the line struck VOID with its reason (it stays on screen, logged),

@@ -457,8 +457,9 @@
           "slug": "return-aur-exchange-counter-pe",
           "pdf": null,
           "review": true,
-          "status": "todo",
-          "titleHi": "Return aur exchange counter pe"
+          "status": "done",
+          "titleHi": "Return aur exchange counter pe",
+          "lessonSlug": "return-exchange"
         },
         {
           "n": 10,
