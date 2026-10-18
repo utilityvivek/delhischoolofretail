@@ -608,6 +608,14 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.ring) add('chime', d(s.ring) + 3, 0.26);
         break;
       }
+      case 'refundroute': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.bill, 0), 0.22);
+        if (s.pos) add('pop', d(s.pos) + 2, 0.36);
+        s.routes.forEach((x, j) => add(x.ok === false ? 'tick' : 'pop-high', d(x, 30 + j * 20) + 2, 0.3));
+        if (s.note) add('click', d(s.note) + 2, 0.28);
+        break;
+      }
       case 'couponrecap':
         s.stubs.forEach((x, j) => add('tick', at(x.at, startF, 30 + j * 30) + Math.round((x.delay ?? 0) * fps) + 2, 0.34));
         if (s.stamp) { add('pop', at(s.stamp.at, startF, 200) + Math.round((s.stamp.delay ?? 0) * fps) + 3, 0.44); add('chime', at(s.stamp.at, startF, 200) + Math.round((s.stamp.delay ?? 0) * fps) + 8, 0.28); }
@@ -775,7 +783,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       case 'checklist':
         s.items.forEach((it, j) => {
-          const f = at(it.at, startF, checkDelay(j));
+          const f = at(it.at, startF, checkDelay(j)) + Math.round((it.delay ?? 0) * fps);
           add('click', f + 2, 0.38);
           add('tick', f + CHECK_TICK + 2, 0.3);
         });

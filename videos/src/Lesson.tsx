@@ -66,6 +66,7 @@ import { MerchantCheck, PendingHold, PinFlow, StampRecap, TwoScreens } from './s
 import { CoinRecap, CountUp, NoteDrop, OneDeal, StepRail } from './scenes/Cash';
 import { MythFlip, NoteCheck, PosterRecap, SuspectFlow, WrongWays } from './scenes/NoteCheck';
 import { VoidPos, VoidTime } from './scenes/Void';
+import { RefundRoute } from './scenes/Returns';
 import { AuditLog, BillBuild, CouponCheck, CouponRecap, ForkPath, SavingSay, Stakes } from './scenes/Offer';
 import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
@@ -167,6 +168,7 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'auditlog': return <AuditLog scene={scene} />;
     case 'savingsay': return <SavingSay scene={scene} />;
     case 'couponrecap': return <CouponRecap scene={scene} />;
+    case 'refundroute': return <RefundRoute scene={scene} />;
     case 'voidpos': return <VoidPos scene={scene} />;
     case 'voidtime': return <VoidTime scene={scene} />;
     case 'docshot': return <DocShot scene={scene} />;

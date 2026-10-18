@@ -50,7 +50,7 @@ export type Scene = SceneBase &
         nodes: { label: string; value: string; prev?: string; dir?: 'up' | 'down'; op?: string }[]; // op: sign after the node
         flag?: { node: number; at: string; note: string };
       }
-    | { type: 'checklist'; title: string; badge?: string; items: { text: string; at?: string }[]; visual?: Visual }
+    | { type: 'checklist'; title: string; badge?: string; items: { text: string; at?: string; delay?: number }[]; visual?: Visual }
     | {
         type: 'tree';
         nodes: { id: string; label: string; sub?: string; parent?: string; at?: string; delay?: number }[]; // delay: seconds after `at`
@@ -656,6 +656,15 @@ export type Scene = SceneBase &
         marks: { pos: number; at?: string; delay?: number }[];
         before: { title: string; at?: string; delay?: number; rows: { text: string; sub?: string; icon: IconName; at?: string; delay?: number }[] };
         after: { title: string; at?: string; delay?: number; rows: { text: string; sub?: string; icon: IconName; at?: string; delay?: number }[] };
+      }
+    | {
+        // return against the original bill (RETURN stamp), then refund routes back to the paying mode; ok:false strikes a route
+        type: 'refundroute';
+        title?: string;
+        bill: { title: string; date: string; lines: { text: string; amount: string; hot?: boolean }[]; total: string; mode: string; at?: string; delay?: number };
+        pos?: { text: string; at?: string; delay?: number };
+        routes: { from: string; to: string; sub?: string; ok?: boolean; at?: string; delay?: number }[];
+        note?: { text: string; at?: string; delay?: number };
       }
     | {
         // recap as a bill: lines tick, then a CONFIRMED stamp lands
