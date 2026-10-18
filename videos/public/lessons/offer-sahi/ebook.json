@@ -213,7 +213,7 @@
         },
         {
           "t": "p",
-          "text": "Board par offer likha hai, par POS mein nahi lag raha: behas nahi, andaaza nahi, haath se discount nahi, aur customer ko khud mana bhi nahi. Supervisor ko bulaaiye: 'Ma'am, ek minute, main supervisor se offer check karwata hoon.' Woh offer ki shartein (dates, items, size) check karke store policy se faisla karenge. Galti board ki ho ya POS ki, supervisor se theek karwaaiye, taaki agle customer ke saath na ho."
+          "text": "Board par offer hai, POS mein nahi: behas nahi, haath se discount nahi, khud se mana bhi nahi. Bataiye: 'Ma'am, ek minute, main supervisor se offer check karwata hoon.' Supervisor shartein check karke store policy se faisla karenge. Galti board ki ho ya POS ki, theek karwaaiye."
         },
         {
           "t": "offertypes",
@@ -256,10 +256,10 @@
           "title": "Kabhi nahi",
           "items": [
             "Bina approval manual discount ya price change",
-            "Zubaani 'haan' par discount; approval POS mein darj ho",
+            "Sirf zubaani 'haan' par discount",
             "Coupon na chale, toh amount type karna",
             "Free item bina scan bag mein daalna",
-            "Apna login share karna, ya supervisor ka PIN lena",
+            "Apna login share karna",
             "Customer se behas, ya khud se mana karna"
           ]
         },
