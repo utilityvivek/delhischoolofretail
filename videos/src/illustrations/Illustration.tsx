@@ -395,6 +395,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <BillingCounter x={1330} width={460} flip />
             {custEl}
+            {mgrEl}
             {measureEl}
           </>
         ) : visual.set === 'whitegoods' ? (

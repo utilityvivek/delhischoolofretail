@@ -64,6 +64,7 @@ import { BarcodeFix, BarcodeRecap, ScanBeam, ScanPath, SkuSplit, TrolleyScan } f
 import { CardTerminal, KeyRecap, Mismatch, Reconcile, Tender, UpiPay } from './scenes/Pay';
 import { MerchantCheck, PendingHold, PinFlow, StampRecap, TwoScreens } from './scenes/Upi';
 import { CoinRecap, CountUp, NoteDrop, OneDeal, StepRail } from './scenes/Cash';
+import { MythFlip, NoteCheck, PosterRecap, SuspectFlow, WrongWays } from './scenes/NoteCheck';
 import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
@@ -152,6 +153,11 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'countup': return <CountUp scene={scene} />;
     case 'onedeal': return <OneDeal scene={scene} />;
     case 'coinrecap': return <CoinRecap scene={scene} />;
+    case 'wrongways': return <WrongWays scene={scene} />;
+    case 'notecheck': return <NoteCheck scene={scene} />;
+    case 'mythflip': return <MythFlip scene={scene} />;
+    case 'suspectflow': return <SuspectFlow scene={scene} />;
+    case 'posterrecap': return <PosterRecap scene={scene} />;
     case 'docshot': return <DocShot scene={scene} />;
     case 'chapter': return <Chapter scene={scene} />;
     case 'doccard': return <DocCard scene={scene} />;

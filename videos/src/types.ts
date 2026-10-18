@@ -527,6 +527,46 @@ export type Scene = SceneBase &
         line: { text: string; at?: string; delay?: number };
       }
     | {
+        // two wrong reactions struck out, then the right way as three checks (feel / light / tilt)
+        type: 'wrongways';
+        wrong: { text: string; sub?: string; at?: string; delay?: number; strike?: { at?: string; delay?: number } }[];
+        right: { text: string; at?: string; delay?: number; checks: { kind: 'feel' | 'light' | 'tilt'; text: string; at?: string; delay?: number }[] };
+      }
+    | {
+        // a schematic (non-realistic) note checked three ways in turn; zones ring and number as they are named
+        type: 'notecheck';
+        denom: string;
+        steps: { kind: 'feel' | 'light' | 'tilt'; title: string; at?: string; delay?: number; zones: { zone: 'bleed' | 'portrait' | 'see' | 'thread' | 'water' | 'numeral' | 'emblem' | 'idmark' | 'panel'; text: string; at?: string; delay?: number }[] }[];
+      }
+    | {
+        // one feature is not enough (three ticks, a machine chip), then myth cards flip to ASLI
+        type: 'mythflip';
+        front?: string; // card front label (default "NAKLI HAI?")
+        back?: string; // card back badge (default "ASLI")
+        rule: { text: string; at?: string; delay?: number };
+        tool?: { text: string; at?: string; delay?: number };
+        cards: { text: string; sub?: string; at?: string; delay?: number }[];
+      }
+    | {
+        // a doubtful note: what never happens, the law line, the polite request, supervisor, store SOP
+        type: 'suspectflow';
+        never: { text: string; at?: string; delay?: number }[];
+        law?: { text: string; at?: string; delay?: number };
+        say: { text: string; at?: string; delay?: number };
+        supervisor: { text: string; at?: string; delay?: number };
+        hold?: { text: string; at?: string; delay?: number }; // what to do with the note while waiting
+        sop?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // recap as a printed counter poster: three check tiles, then rules tick
+        type: 'posterrecap';
+        title: string;
+        tag: string;
+        checks: { kind: 'feel' | 'light' | 'tilt'; text: string; at?: string; delay?: number }[];
+        rulesTitle: string;
+        rules: { text: string; at?: string; delay?: number }[];
+      }
+    | {
         // recap as a bill: lines tick, then a CONFIRMED stamp lands
         type: 'stamprecap';
         stamp: string;

@@ -129,6 +129,14 @@ change tray with the drawer struck, and the POS cash tender typed with change), 
 chips, an ask bubble, then the note drops into the drawer and it shuts; optional mini `rail`), `onedeal` (one
 transaction at a time: requests shake against Len-den 1, a hold chip, a POORA stamp, the request moves to
 Len-den 2; restart and manager chips) and `coinrecap` (recap words on coins that drop into a row, then a banner),
+and the note-check devices (`src/scenes/NoteCheck.tsx`; banknotes are only ever a labelled diagram card:
+3:2-ish, "DIAGRAM · ASLI NOTE NAHI", no portrait, emblem, bank text or serial numbers): `wrongways` (two wrong
+reactions struck, then the right way as three check tiles), `notecheck` (one diagram card checked three ways
+in turn: `feel` ripples and a fingertip over raised zones, `light` backlight reveals watermark, continuous thread
+and the see-through numeral, `tilt` rocks the card in 3D while thread and corner numeral shift green to blue;
+zones ring and number as named), `mythflip` (rule bar with three ticks and a machine chip, then cards flip;
+`front` / `back` set the labels), `suspectflow` (never-do list, law line, the polite request, supervisor, a
+`hold` chip for the note meanwhile, store SOP) and `posterrecap` (recap as a pinned counter poster),
 and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
@@ -309,7 +317,10 @@ three for a new course and let the owner pick:
    (printable UPI payment check card; `cut` overrides the scissor caption), `twopaths` (wrong vs right path as step chains with an outcome badge),
    `stepstrip` (five step cards: word, what to do, what to say), `countladder` (worked count-up rows from bill to
    note with hop chips, plus blank practice rows), `ifthen` (situation / kya karein / kya kahein table) and
-   `tillcard` (printable cash-counter card: five steps, kabhi nahi, foot line). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
+   `tillcard` (printable cash-counter card: five steps, kabhi nahi, foot line), `threechecks` (three check columns with how-to and points),
+   `featureposter` (printable poster: the diagram card with numbered pins plus a legend grouped by check; `pin`
+   overrides a pin position), `denomtable` (feature table across denominations), `doubtflow` (numbered steps with
+   say / why lines; `tone: "no"` for a never-do step) and `mythbust` (myth vs fact rows). Note `q` adds its own quote marks, so don't quote `say` text. Block CSS is global: give new classes a
    block prefix (`fs-ex`, not `ex`), since a bare `.ex` collides with an existing style.
    Covers: `ink`, `lime` or `paper`; rotate them. Pick blocks that suit
    the topic and don't copy the previous ebook's page plan. The thank-you page

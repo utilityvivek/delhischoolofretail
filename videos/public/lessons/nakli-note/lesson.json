@@ -1,0 +1,548 @@
+{
+  "slug": "nakli-note",
+  "title": "Spotting Counterfeit Notes: The Basics",
+  "titleHi": "Nakli note ki pehchaan: basics",
+  "course": "Billing",
+  "lessonLabel": "Micro-lesson",
+  "voiceover": "voiceover.mp3",
+  "voice": "Viraj",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Sports store mein Saturday ka rush. Sharma ji ke jooton ka bill ₹1,850 hai; woh ₹500 ke chaar note dete hain.",
+      "say": "स्पोर्ट्स स्टोर में सैटरडे का रश। शर्मा जी के जूतों का बिल अठारह सौ पचास रुपये है; वो पाँच सौ के चार नोट देते हैं।",
+      "start": 0.04,
+      "end": 7.87
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Neha ko ek note haath mein kuch alag lagta hai: chikna, aur rang thoda fika.",
+      "say": "नेहा को एक नोट हाथ में कुछ अलग लगता है: चिकना, और रंग थोड़ा फीका।",
+      "start": 7.96,
+      "end": 13.597
+    },
+    {
+      "id": "l3",
+      "text": "Yahan do galtiyan aam hain: sabke saamne \"Yeh nakli hai!\" kehna, ya rush mein note drawer mein daal dena.",
+      "say": "यहाँ दो ग़लतियाँ आम हैं: सबके सामने, यह नक़ली है, कहना, या रश में नोट ड्रॉअर में डाल देना।",
+      "start": 14.227,
+      "end": 21.31
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Sahi tareeka: note ko teen tarah check kijiye: chhuiye, roshni mein dekhiye, aur jhukaaiye.",
+      "say": "सही तरीक़ा: नोट को तीन तरह चेक कीजिए: छूइए, रोशनी में देखिए, और झुकाइए।",
+      "start": 21.4,
+      "end": 27.383
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Pehla, chhuiye. ₹500 ke note par Gandhi ji ka chitra, Ashok stambh, dono kinaron ki lakeerein, aur pehchaan ka nishaan ubhre hue hote hain.",
+      "say": "पहला, छूइए। पाँच सौ के नोट पर गांधी जी का चित्र, अशोक स्तंभ, दोनों किनारों की लकीरें, और पहचान का निशान उभरे हुए होते हैं।",
+      "start": 27.473,
+      "end": 36.11
+    },
+    {
+      "id": "l6",
+      "text": "Doosra, Gandhi ji wali taraf se roshni mein dekhiye. Daayein khaali hisse mein watermark: chitra aur 500. Thread ek seedhi lakeer dikhta hai, aur baayein taraf aadha-aadha 500 milkar poora dikhta hai.",
+      "say": "दूसरा, गांधी जी वाली तरफ़ से रोशनी में देखिए। दाएँ ख़ाली हिस्से में वॉटरमार्क: चित्र और पाँच सौ। थ्रेड एक सीधी लकीर दिखता है, और बाएँ तरफ़ आधा-आधा पाँच सौ मिलकर पूरा दिखता है।",
+      "start": 36.2,
+      "end": 48.417
+    },
+    {
+      "id": "l7",
+      "text": "Teesra, jhukaaiye. Thread ka rang hare se neela hota hai, aur neeche daayein ₹500 bhi hare se neela. ₹200 par bhi yahi do badlaav hain.",
+      "say": "तीसरा, झुकाइए। थ्रेड का रंग हरे से नीला होता है, और नीचे दाएँ पाँच सौ भी हरे से नीला। दो सौ पर भी यही दो बदलाव हैं।",
+      "start": 48.507,
+      "end": 56.91
+    },
+    {
+      "id": "l8",
+      "tag": "confident",
+      "text": "Ek feature kaafi nahi; kam se kam do-teen check kijiye. Counter par note-check machine ho, toh woh bhi, par haath ka check bhi. Machine sirf madad hai, faisla nahi.",
+      "say": "एक फ़ीचर काफ़ी नहीं; कम से कम दो-तीन चेक कीजिए। काउंटर पर नोट चेक करने की मशीन हो, तो वो भी, पर हाथ का चेक भी। मशीन सिर्फ़ मदद है, फ़ैसला नहीं।",
+      "start": 57.0,
+      "end": 67.15
+    },
+    {
+      "id": "l9",
+      "tag": "calm",
+      "text": "Aur dhyaan rahe: sirf ghisa hua, ganda ya likha hua hone se note nakli nahi ho jaata. Number mein star, ya naye design ke note par alag Governor ka signature bhi nakli hone ki nishaani nahi hai.",
+      "say": "और ध्यान रहे: सिर्फ़ घिसा हुआ, गंदा या लिखा हुआ होने से नोट नक़ली नहीं हो जाता। नंबर में स्टार, या नए डिज़ाइन के नोट पर अलग गवर्नर का सिग्नेचर भी नक़ली होने की निशानी नहीं है।",
+      "start": 67.24,
+      "end": 79.55
+    },
+    {
+      "id": "l10",
+      "tag": "serious",
+      "text": "Shak ho, toh note drawer mein nahi, aur kabhi change mein nahi. Nakli note ko jaante hue, ya nakli hone ki thos wajah hote hue, aage chalaana kanoonan jurm hai.",
+      "say": "शक हो, तो नोट ड्रॉअर में नहीं, और कभी चेंज में नहीं। नक़ली नोट को जानते हुए, या नक़ली होने की ठोस वजह होते हुए, आगे चलाना क़ानूनन जुर्म है।",
+      "start": 79.64,
+      "end": 89.55
+    },
+    {
+      "id": "l11",
+      "tag": "warmly",
+      "text": "Customer par ilzaam mat lagaaiye; ho sakta hai unhe bhi yeh note kahin se mila ho. Kahiye: \"Sir, yeh note check mein clear nahi ho raha. Kya aap doosra note de denge?\"",
+      "say": "कस्टमर पर इल्ज़ाम मत लगाइए; हो सकता है उन्हें भी यह नोट कहीं से मिला हो। कहिए: सर, यह नोट चेक में क्लियर नहीं हो रहा। क्या आप दूसरा नोट दे देंगे?",
+      "start": 89.64,
+      "end": 98.737
+    },
+    {
+      "id": "l12",
+      "text": "Phir supervisor ko bulaaiye. Tab tak note customer ke saamne hi rakhiye; us par kuch likhiye, phaadiye ya stamp mat kijiye. Us note ka aage kya hoga, yeh store SOP ke hisaab se supervisor tay karenge.",
+      "say": "फिर सुपरवाइज़र को बुलाइए। तब तक नोट कस्टमर के सामने ही रखिए; उस पर कुछ लिखिए, फाड़िए या स्टैम्प मत कीजिए। उस नोट का आगे क्या होगा, यह स्टोर एसओपी के हिसाब से सुपरवाइज़र तय करेंगे।",
+      "start": 98.827,
+      "end": 110.91
+    },
+    {
+      "id": "l13",
+      "tag": "warmly",
+      "text": "Ab wahi pal, sahi tareeke se. Neha teenon check karti hai, aur vinamrata se doosra note maangti hai.",
+      "say": "अब वही पल, सही तरीक़े से। नेहा तीनों चेक करती है, और विनम्रता से दूसरा नोट माँगती है।",
+      "start": 111.0,
+      "end": 117.23
+    },
+    {
+      "id": "l14",
+      "tag": "warmly",
+      "text": "Supervisor Vikram aate hain. Sharma ji doosra note dete hain, bill close hota hai, aur koi tamasha nahi.",
+      "say": "सुपरवाइज़र विक्रम आते हैं। शर्मा जी दूसरा नोट देते हैं, बिल क्लोज़ होता है, और कोई तमाशा नहीं।",
+      "start": 117.32,
+      "end": 123.41
+    },
+    {
+      "id": "l15",
+      "tag": "calm",
+      "pauseBefore": "long",
+      "text": "Yaad rakhiye: chhuiye, roshni mein dekhiye, jhukaaiye. Shak ho toh: drawer nahi, change nahi, ilzaam nahi. Doosra note, aur supervisor.",
+      "say": "याद रखिए: छूइए, रोशनी में देखिए, झुकाइए। शक हो तो: ड्रॉअर नहीं, चेंज नहीं, इल्ज़ाम नहीं। दूसरा नोट, और सुपरवाइज़र।",
+      "start": 124.2,
+      "end": 134.29
+    }
+  ],
+  "scenes": [
+    {
+      "type": "story",
+      "from": "l1",
+      "visual": {
+        "set": "sports",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1380
+        },
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji",
+          "manager": "vikram"
+        },
+        "label": "Saturday ka rush",
+        "beats": [
+          {
+            "camera": 1420,
+            "associate": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l1",
+            "delay": 6.36,
+            "customer": {
+              "arms": "bill"
+            },
+            "associate": {
+              "arms": "bill"
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 2.0,
+            "customer": {
+              "arms": "down"
+            },
+            "associate": {
+              "look": "down",
+              "mouth": "neutral"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Yeh note kuch alag lag raha hai..."
+            }
+          },
+          {
+            "at": "l2",
+            "delay": 6.19,
+            "bubble": null
+          }
+        ]
+      }
+    },
+    {
+      "type": "wrongways",
+      "from": "l3",
+      "wrong": [
+        {
+          "text": "\"Yeh nakli hai!\" sabke saamne",
+          "sub": "Customer ki beizzati, aur ho sakta hai note asli ho",
+          "at": "l3",
+          "delay": 1.85,
+          "strike": {
+            "at": "l4",
+            "delay": 0.04
+          }
+        },
+        {
+          "text": "Rush mein drawer mein",
+          "sub": "Shak wala note aage chal jaata hai",
+          "at": "l3",
+          "delay": 5.05,
+          "strike": {
+            "at": "l4",
+            "delay": 0.34
+          }
+        }
+      ],
+      "right": {
+        "text": "Sahi tareeka: teen check",
+        "at": "l4",
+        "delay": 0.04,
+        "checks": [
+          {
+            "kind": "feel",
+            "text": "Chhuiye",
+            "at": "l4",
+            "delay": 3.12
+          },
+          {
+            "kind": "light",
+            "text": "Roshni mein dekhiye",
+            "at": "l4",
+            "delay": 3.84
+          },
+          {
+            "kind": "tilt",
+            "text": "Jhukaaiye",
+            "at": "l4",
+            "delay": 5.16
+          }
+        ]
+      }
+    },
+    {
+      "type": "notecheck",
+      "from": "l5",
+      "denom": "500",
+      "steps": [
+        {
+          "kind": "feel",
+          "title": "Chhuiye",
+          "at": "l5",
+          "delay": 0.0,
+          "zones": [
+            {
+              "zone": "portrait",
+              "text": "Gandhi ji ka chitra, ubhra hua",
+              "at": "l5",
+              "delay": 2.57
+            },
+            {
+              "zone": "emblem",
+              "text": "Ashok stambh",
+              "at": "l5",
+              "delay": 3.73
+            },
+            {
+              "zone": "bleed",
+              "text": "Kinare ki lakeerein (dono taraf 5-5)",
+              "at": "l5",
+              "delay": 4.81
+            },
+            {
+              "zone": "idmark",
+              "text": "Pehchaan ka nishaan (gol)",
+              "at": "l5",
+              "delay": 6.45
+            }
+          ]
+        },
+        {
+          "kind": "light",
+          "title": "Roshni mein",
+          "at": "l6",
+          "delay": 0.0,
+          "zones": [
+            {
+              "zone": "water",
+              "text": "Watermark: chitra + 500",
+              "at": "l6",
+              "delay": 4.36
+            },
+            {
+              "zone": "thread",
+              "text": "Thread: ek seedhi lakeer",
+              "at": "l6",
+              "delay": 6.89
+            },
+            {
+              "zone": "see",
+              "text": "Aadha-aadha 500 milkar poora",
+              "at": "l6",
+              "delay": 9.08
+            }
+          ]
+        },
+        {
+          "kind": "tilt",
+          "title": "Jhukaaiye",
+          "at": "l7",
+          "delay": 0.0,
+          "zones": [
+            {
+              "zone": "thread",
+              "text": "Thread: hara → neela",
+              "at": "l7",
+              "delay": 1.55
+            },
+            {
+              "zone": "numeral",
+              "text": "₹500: hara → neela",
+              "at": "l7",
+              "delay": 3.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mythflip",
+      "from": "l8",
+      "rule": {
+        "text": "Ek feature kaafi nahi: 2-3 check",
+        "at": "l8",
+        "delay": 0.3
+      },
+      "tool": {
+        "text": "Machine bhi, haath bhi",
+        "at": "l8",
+        "delay": 4.76
+      },
+      "cards": [
+        {
+          "text": "Ghisa, ganda ya likha hua note",
+          "sub": "Sirf isse nakli nahi",
+          "at": "l9",
+          "delay": 1.44
+        },
+        {
+          "text": "Number mein star (*)",
+          "sub": "RBI ka replacement note",
+          "at": "l9",
+          "delay": 6.32
+        },
+        {
+          "text": "Alag Governor ka signature",
+          "sub": "Design wahi ho, toh shak ki wajah nahi",
+          "at": "l9",
+          "delay": 9.0
+        }
+      ],
+      "front": "NAKLI KI NISHAANI?",
+      "back": "NAHI"
+    },
+    {
+      "type": "suspectflow",
+      "from": "l10",
+      "never": [
+        {
+          "text": "Drawer mein",
+          "at": "l10",
+          "delay": 1.16
+        },
+        {
+          "text": "Change mein",
+          "at": "l10",
+          "delay": 2.68
+        },
+        {
+          "text": "Ilzaam",
+          "at": "l11",
+          "delay": 0.6
+        }
+      ],
+      "law": {
+        "text": "Jaante hue nakli note chalaana: kanoonan jurm",
+        "at": "l10",
+        "delay": 3.76
+      },
+      "say": {
+        "text": "Sir, yeh note check mein clear nahi ho raha. Kya aap doosra note de denge?",
+        "at": "l11",
+        "delay": 5.0
+      },
+      "supervisor": {
+        "text": "Supervisor ko bulaaiye",
+        "at": "l12",
+        "delay": 0.21
+      },
+      "sop": {
+        "text": "Note ka aage kya: store SOP",
+        "at": "l12",
+        "delay": 9.21
+      },
+      "hold": {
+        "text": "Tab tak note saamne: na likhna, na phaadna, na stamp",
+        "at": "l12",
+        "delay": 1.61
+      }
+    },
+    {
+      "type": "story",
+      "from": "l13",
+      "visual": {
+        "set": "sports",
+        "zoom": 1.2,
+        "focusY": 525,
+        "reel": {
+          "zoom": 1.15,
+          "camera": 1470
+        },
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji",
+          "manager": "vikram"
+        },
+        "label": "Sahi tareeka",
+        "beats": [
+          {
+            "camera": 1420,
+            "associate": {
+              "x": 1560,
+              "snap": true,
+              "look": "down",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l13",
+            "delay": 4.04,
+            "associate": {
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, kya aap doosra note de denge?"
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 0.04,
+            "manager": {
+              "x": 1770,
+              "look": "left"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Haan, zaroor."
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 1.76,
+            "customer": {
+              "arms": "bill",
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "manager",
+              "text": "Main dekh leta hoon."
+            }
+          },
+          {
+            "at": "l14",
+            "delay": 3.52,
+            "customer": {
+              "arms": "bag"
+            },
+            "associate": {
+              "arms": "bill"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Thank you, sir!"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "posterrecap",
+      "from": "l15",
+      "title": "NOTE CHECK",
+      "tag": "BILLING COUNTER",
+      "checks": [
+        {
+          "kind": "feel",
+          "text": "Chhuiye",
+          "at": "l15",
+          "delay": 1.08
+        },
+        {
+          "kind": "light",
+          "text": "Roshni mein dekhiye",
+          "at": "l15",
+          "delay": 1.84
+        },
+        {
+          "kind": "tilt",
+          "text": "Jhukaaiye",
+          "at": "l15",
+          "delay": 3.12
+        }
+      ],
+      "rulesTitle": "Shak ho toh",
+      "rules": [
+        {
+          "text": "Drawer nahi, change nahi, ilzaam nahi",
+          "at": "l15",
+          "delay": 5.12
+        },
+        {
+          "text": "Doosra note, aur supervisor",
+          "at": "l15",
+          "delay": 8.0
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true
+  }
+}

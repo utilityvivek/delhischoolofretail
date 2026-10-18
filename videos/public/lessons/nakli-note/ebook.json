@@ -1,0 +1,276 @@
+{
+  "title": "Spotting Counterfeit Notes: The Basics",
+  "subtitle": "Note alag lage, toh na ilzaam, na jaldi. Teen check kijiye, aur shak ho toh shaanti se store SOP ke hisaab se aage badhiye.",
+  "learn": [
+    "₹500 note ke features: chhuiye, roshni mein dekhiye, jhukaaiye",
+    "Kya nakli ki nishaani nahi hai",
+    "Shak ho toh counter par kya karein, kya nahi"
+  ],
+  "readTime": "5 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Spotting Counterfeit Notes: The Basics",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Note alag lage, toh?"
+        },
+        {
+          "t": "p",
+          "text": "Saturday ka rush. Sharma ji jooton ke ₹1,850 ke liye ₹500 ke chaar note dete hain. Neha ko ek note chikna aur fika lagta hai. Yahan do galtiyan aam hain: sabke saamne 'yeh nakli hai' kehna, ya rush mein note drawer mein daal dena. Sahi raasta: teen check, phir shaanti se agla kadam."
+        },
+        {
+          "t": "p",
+          "text": "RBI ki Annual Report 2025-26 ke mutabiq, banks mein pakde gaye nakli notes mein sabse zyada ₹500 ke the. Isliye ₹500 ka check sabse pehle seekhiye."
+        },
+        {
+          "t": "threechecks",
+          "title": "Teen check, ₹500 par",
+          "items": [
+            {
+              "kind": "feel",
+              "title": "Chhuiye",
+              "how": "Ungli pheriye",
+              "points": [
+                "Gandhi ji ka chitra ubhra hua",
+                "Ashok stambh ubhra hua",
+                "Kinare ki lakeerein: dono taraf 5-5",
+                "Pehchaan ka nishaan: gol, ₹500"
+              ]
+            },
+            {
+              "kind": "light",
+              "title": "Roshni mein",
+              "how": "Gandhi ji wali taraf se",
+              "points": [
+                "Daayein khaali hisse mein watermark: chitra aur 500",
+                "Thread ek seedhi lakeer dikhta hai",
+                "Baayein taraf aadha-aadha 500 milkar poora"
+              ]
+            },
+            {
+              "kind": "tilt",
+              "title": "Jhukaaiye",
+              "how": "Note ko halka sa ghumaaiye",
+              "points": [
+                "Thread ka rang hare se neela",
+                "Neeche daayein ₹500 hare se neela",
+                "₹200 par bhi yahi dono badlaav"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Watermark",
+              "Note ke khaali hisse mein chhupi tasveer aur ank, jo sirf roshni ki taraf rakhne par dikhte hain."
+            ],
+            [
+              "Security thread",
+              "Note mein lambi patti, jo saamne tukdon mein dikhti hai aur roshni mein ek seedhi lakeer."
+            ],
+            [
+              "See-through register",
+              "Ank ka aadha hissa aage, aadha peeche chhapa hota hai; roshni mein dono milkar poora ank bante hain."
+            ],
+            [
+              "Ubhri chhapai",
+              "Kuch hisson ki chhapai ungli se mehsoos hoti hai; ghise hue note par yeh kam lag sakti hai."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Counter poster",
+          "title": "Ek nazar, nau check"
+        },
+        {
+          "t": "featureposter",
+          "denom": "500",
+          "head": "₹500 NOTE CHECK",
+          "sub": "Chhuiye · Roshni · Jhukaaiye",
+          "items": [
+            {
+              "check": "feel",
+              "zone": "portrait",
+              "text": "Gandhi ji ka chitra: ubhri chhapai"
+            },
+            {
+              "check": "feel",
+              "zone": "emblem",
+              "text": "Ashok stambh: ubhri chhapai"
+            },
+            {
+              "check": "feel",
+              "zone": "bleed",
+              "text": "Kinare ki lakeerein: dono taraf 5-5"
+            },
+            {
+              "check": "feel",
+              "zone": "idmark",
+              "text": "Pehchaan ka nishaan: gol, ₹500"
+            },
+            {
+              "check": "light",
+              "zone": "water",
+              "text": "Watermark: chitra aur 500"
+            },
+            {
+              "check": "light",
+              "zone": "thread",
+              "pin": [
+                58,
+                30
+              ],
+              "text": "Thread: roshni mein ek seedhi lakeer"
+            },
+            {
+              "check": "light",
+              "zone": "see",
+              "text": "Aadha-aadha 500 milkar poora"
+            },
+            {
+              "check": "tilt",
+              "zone": "thread",
+              "pin": [
+                58,
+                72
+              ],
+              "text": "Thread: hara se neela"
+            },
+            {
+              "check": "tilt",
+              "zone": "numeral",
+              "text": "Neeche daayein ₹500: hara se neela",
+              "pin": [
+                78,
+                92
+              ]
+            }
+          ],
+          "foot": "Ek feature kaafi nahi: kam se kam 2-3 check. Machine sirf madad hai, faisla nahi."
+        },
+        {
+          "t": "denomtable",
+          "title": "₹500 aur ₹200 mein kya dekhein",
+          "cols": [
+            "₹500",
+            "₹200"
+          ],
+          "rows": [
+            [
+              "Jhukaane par thread",
+              "Hara se neela",
+              "Hara se neela"
+            ],
+            [
+              "Neeche daayein ank",
+              "₹500: hara se neela",
+              "₹200: hara se neela"
+            ],
+            [
+              "Kinare ki ubhri lakeerein",
+              "5, dono taraf",
+              "4, beech mein 2 gol, dono taraf"
+            ],
+            [
+              "Pehchaan ka ubhra nishaan",
+              "Gol, ₹500",
+              "'H', micro-text ₹200"
+            ],
+            [
+              "Watermark (roshni mein)",
+              "Chitra aur 500",
+              "Chitra aur 200"
+            ]
+          ],
+          "note": "Features RBI ki published list ke hisaab se. Poori jaankari RBI ki banknote website par: indiancurrency.rbi.org.in"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Shak ho toh",
+          "title": "Shaanti se, SOP se"
+        },
+        {
+          "t": "doubtflow",
+          "steps": [
+            {
+              "tone": "no",
+              "do": "Note drawer mein nahi, aur kabhi change mein nahi",
+              "why": "Nakli note ko jaante hue, ya nakli hone ki thos wajah hote hue, aage chalaana kanoonan jurm hai."
+            },
+            {
+              "do": "Ilzaam nahi; vinamrata se doosra note maangiye",
+              "say": "Sir, yeh note check mein clear nahi ho raha. Kya aap doosra note de denge?",
+              "why": "Ho sakta hai customer ko bhi yeh note kahin se mila ho."
+            },
+            {
+              "do": "Supervisor ko bulaaiye",
+              "say": "Ek minute, sir, main supervisor ko bula leti hoon."
+            },
+            {
+              "do": "Tab tak note customer ke saamne rakhiye",
+              "why": "Na likhiye, na phaadiye, na stamp kijiye. Note jabt karna aur stamp lagaana bank ka kaam hai."
+            },
+            {
+              "do": "Aage ka faisla: store SOP ke hisaab se supervisor",
+              "why": "Note lautana hai ya rakhna hai, yeh store ki policy tay karti hai; khud faisla mat kijiye."
+            }
+          ]
+        },
+        {
+          "t": "mythbust",
+          "title": "Yeh nakli ki nishaani nahi",
+          "items": [
+            {
+              "myth": "Ghisa, ganda ya likha hua note",
+              "fact": "Sirf isse nakli nahi; asli note bhi ghis jaata hai"
+            },
+            {
+              "myth": "Number mein star (*)",
+              "fact": "RBI ka replacement note"
+            },
+            {
+              "myth": "Same design, alag Governor ka signature",
+              "fact": "Shak ki wajah nahi"
+            },
+            {
+              "myth": "Thread chitra ke thoda paas ya door",
+              "fact": "Dono tarah ke note chalan mein hain"
+            },
+            {
+              "myth": "Machine ne beep kiya",
+              "fact": "Machine madad hai; haath se 2-3 check aur supervisor"
+            },
+            {
+              "myth": "Phone app ne denomination bata diya",
+              "fact": "RBI ka MANI app sirf denomination batata hai, asli-nakli nahi"
+            }
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Chhuiye, roshni mein dekhiye, jhukaaiye.",
+          "hl": "jhukaaiye",
+          "sub": "Shak ho toh: drawer nahi, change nahi, ilzaam nahi · Doosra note, aur supervisor"
+        }
+      ]
+    }
+  ]
+}

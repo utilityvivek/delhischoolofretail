@@ -464,6 +464,17 @@ const BLOCK = {
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cl">${worked}${prac ? `<div class="cl-k">${esc(b.practiceLabel ?? 'Ab aap giniye')}</div>${prac}` : ''}</div>`; },
   ifthen: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="itn"><div class="itn-hd"><span>Agar…</span><span>Kya karein</span><span>Kya kahein</span></div>${b.rows.map((r) => `<div class="itn-r"><b>${esc(r.if)}</b><p>${esc(r.do)}</p><q>${esc(r.say)}</q></div>`).join('')}</div>`,
   tillcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tcd"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, cash drawer ke paas rakhiye')}</span><div class="tcd-in"><div class="tcd-h"><i>₹</i><b>${esc(b.head)}</b></div><div class="tcd-g"><div>${b.steps.map(([w, line], i) => `<p><span>${i + 1}</span><b>${esc(w)}</b>${esc(line)}</p>`).join('')}</div><div class="tcd-x"><span class="tcd-k">Kabhi nahi</span>${b.never.map((c) => `<p>✕ ${esc(c)}</p>`).join('')}</div></div>${b.foot ? `<div class="tcd-f">${esc(b.foot)}</div>` : ''}<div class="tcd-b">Delhi School of Retail</div></div></div>`,
+  threechecks: (b) => { const ic = { feel: '<path d="M18 26 V10 a3 3 0 0 1 6 0 v13"/><path d="M24 22 v-3 a3 3 0 0 1 6 0 v5"/><path d="M30 23 a3 3 0 0 1 6 0 v7 c0 8 -5 13 -12 13 c-6 0 -9 -3 -12 -8 l-4 -7 a3 3 0 0 1 5 -3 l3 4"/>', light: '<circle cx="24" cy="20" r="10"/><path d="M20 34 h8 M21 39 h6 M10 8 l3 3 M38 8 l-3 3 M4 20 h4 M40 20 h4"/>', tilt: '<rect x="8" y="14" width="26" height="16" rx="3" transform="rotate(-18 21 22)"/><path d="M36 10 a14 14 0 0 1 4 18"/><path d="M40 28 l-5 -1 M40 28 l1 -5"/>' };
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tc3">${b.items.map((it, i) => `<div class="tc3-c"><div class="tc3-h"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="#15171C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${ic[it.kind]}</svg><b>${i + 1}. ${esc(it.title)}</b></div>${it.how ? `<span class="tc3-w">${esc(it.how)}</span>` : ''}${it.points.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`).join('')}</div>`; },
+  featureposter: (b) => { const z = { bleed: [6, 27, 'l'], see: [17, 79, 'l'], portrait: [41, 18, 't'], water: [72, 18, 't'], thread: [58, 50, 'r'], emblem: [87, 64, 'r'], idmark: [94, 30, 'r'], numeral: [89, 92, 'r'] };
+    const card = `<svg viewBox="0 0 1000 640" class="fp-svg"><rect x="3" y="3" width="994" height="634" rx="30" fill="#FAF9F5" stroke="#15171C" stroke-width="5"/><text x="36" y="60" font-weight="800" font-size="30" fill="#15171C">₹${esc(b.denom)}</text><text x="36" y="92" font-weight="700" font-size="19" letter-spacing="3" fill="#6A6C75">DIAGRAM · ASLI NOTE NAHI</text>${[0, 1, 2, 3, 4].map((i) => `<line x1="34" y1="${214 + i * 46}" x2="74" y2="${194 + i * 46}" stroke="#15171C" stroke-width="6" stroke-linecap="round"/><line x1="966" y1="${294 + i * 40}" x2="986" y2="${280 + i * 40}" stroke="#15171C" stroke-width="6" stroke-linecap="round"/>`).join('')}<g transform="translate(140 470)"><path d="M0 45 Q45 0 90 45" fill="none" stroke="#464852" stroke-width="6"/><path d="M0 45 Q45 90 90 45" fill="none" stroke="#464852" stroke-width="6" stroke-dasharray="6 8"/></g><rect x="290" y="120" width="240" height="330" rx="120" fill="none" stroke="#464852" stroke-width="5" stroke-dasharray="14 10"/><text x="410" y="293" text-anchor="middle" font-weight="700" font-size="26" fill="#6A6C75">CHITRA</text>${Array.from({ length: 11 }, (_, i) => `<rect x="568" y="${18 + i * 56}" width="24" height="34" rx="5" fill="#2F8F4E"/>`).join('')}<rect x="640" y="120" width="170" height="210" rx="80" fill="#EFEDE6" stroke="#B9BBC2" stroke-width="3"/><text x="725" y="235" text-anchor="middle" font-weight="700" font-size="22" fill="#9A9CA3">WATERMARK</text><rect x="840" y="345" width="60" height="130" rx="10" fill="none" stroke="#464852" stroke-width="4" stroke-dasharray="8 6"/><circle cx="938" cy="208" r="30" fill="none" stroke="#15171C" stroke-width="5"/><text x="890" y="604" text-anchor="middle" font-weight="850" font-size="62" fill="#2F8F4E">₹${esc(b.denom)}</text></svg>`;
+    const pins = b.items.map((it, i) => { const p = it.pin ?? z[it.zone]; return p ? `<span class="fp-pin" style="left:${p[0]}%;top:${p[1]}%">${i + 1}</span>` : ''; }).join('');
+    const groups = ['feel', 'light', 'tilt'].map((k) => ({ k, items: b.items.map((it, i) => ({ ...it, n: i + 1 })).filter((it) => it.check === k) }));
+    const gname = { feel: 'Chhuiye', light: 'Roshni mein', tilt: 'Jhukaaiye' };
+    return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="fp"><span class="scis">✂ ${esc(b.cut ?? 'Print karke billing counter par lagaaiye')}</span><div class="fp-in"><div class="fp-h"><b>${esc(b.head)}</b><span>${esc(b.sub ?? '')}</span></div><div class="fp-card">${card}${pins}</div><div class="fp-l">${groups.map((g) => `<div><span class="fp-k">${gname[g.k]}</span>${g.items.map((it) => `<p><i>${it.n}</i>${esc(it.text)}</p>`).join('')}</div>`).join('')}</div>${b.foot ? `<div class="fp-f">${esc(b.foot)}</div>` : ''}<div class="fp-b">Delhi School of Retail · diagram sirf samajhne ke liye</div></div></div>`; },
+  denomtable: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<table class="dnt"><tr><th></th>${b.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${b.rows.map((r) => `<tr><td>${esc(r[0])}</td>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${b.note ? `<p class="dnt-n">${esc(b.note)}</p>` : ''}`,
+  doubtflow: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dbf">${b.steps.map((st, i) => `<div class="dbf-s ${st.tone ?? ''}"><b>${i + 1}</b><div><strong>${esc(st.do)}</strong>${st.say ? `<q>${esc(st.say)}</q>` : ''}${st.why ? `<span>${esc(st.why)}</span>` : ''}</div></div>`).join('')}</div>`,
+  mythbust: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="mtb">${b.items.map((it) => `<div class="mtb-r"><span class="mtb-q">${esc(it.myth)}</span><span class="mtb-a">✓ ${esc(it.fact)}</span></div>`).join('')}</div>`,
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
   receipt: (b) => { const tot = b.items.reduce((s, [, p]) => s + (parseFloat(String(p).replace(/[^\d.]/g, '')) || 0), 0);
@@ -1292,6 +1303,43 @@ const BLOCKS_CSS = `
 .tcd-x p { color: #8A2B2E; }
 .tcd-f { margin-top: 8px; background: #F2F7E3; border-radius: 8px; padding: 6px 10px; font-size: 11px; }
 .tcd-b { margin-top: 6px; text-align: right; font-size: 9.5px; font-weight: 700; color: #9A9CA3; }
+.tc3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+.tc3-c { border: 1.5px solid #15171C; border-radius: 12px; padding: 10px 11px; background: #fff; }
+.tc3-h { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+.tc3-h b { font-size: 13.5px; }
+.tc3-w { display: block; font-size: 10px; font-weight: 700; color: #6A6C75; margin-bottom: 4px; }
+.tc3-c p { margin: 4px 0; font-size: 11px; line-height: 1.35; padding-left: 9px; border-left: 2px solid #C5F82A; }
+.fp { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 12px 0; }
+.fp-in { border: 2px solid #15171C; border-radius: 16px; padding: 12px 14px; background: #fff; }
+.fp-h { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #15171C; padding-bottom: 6px; }
+.fp-h b { font-size: 20px; letter-spacing: -.02em; }
+.fp-h span { font-size: 10px; font-weight: 800; letter-spacing: .1em; color: #6A6C75; text-transform: uppercase; }
+.fp-card { position: relative; width: 64%; margin: 10px auto 6px; }
+.fp-svg { width: 100%; display: block; }
+.fp-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #15171C; color: #C5F82A; border: 2px solid #C5F82A; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+.fp-l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+.fp-k { display: block; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #15171C; background: #C5F82A; border-radius: 6px; padding: 2px 7px; width: fit-content; margin-bottom: 4px; }
+.fp-l p { margin: 3px 0; font-size: 10.6px; line-height: 1.35; display: flex; gap: 6px; }
+.fp-l p i { font-style: normal; width: 16px; height: 16px; border-radius: 50%; background: #15171C; color: #C5F82A; font-size: 9px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+.fp-f { margin-top: 8px; background: #FFF4E0; border-radius: 8px; padding: 6px 10px; font-size: 10.8px; }
+.fp-b { margin-top: 6px; text-align: right; font-size: 9px; font-weight: 700; color: #9A9CA3; }
+.dnt { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 11px; }
+.dnt th { background: #15171C; color: #fff; text-align: left; padding: 6px 9px; font-size: 10.5px; }
+.dnt td { border-bottom: 1px solid #E6E6E0; padding: 6px 9px; vertical-align: top; }
+.dnt td:first-child { font-weight: 750; width: 34%; }
+.dnt-n { font-size: 10px; color: #6A6C75; margin: 2px 0 10px; }
+.dbf { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 12px; }
+.dbf-s { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid #D6D6CF; border-radius: 10px; padding: 7px 10px; background: #fff; }
+.dbf-s.no { border-color: #E5484D; background: #FFF8F7; }
+.dbf-s > b { width: 22px; height: 22px; border-radius: 50%; background: #15171C; color: #C5F82A; display: grid; place-items: center; font-size: 11px; flex-shrink: 0; }
+.dbf-s.no > b { background: #E5484D; color: #fff; }
+.dbf-s strong { display: block; font-size: 12px; }
+.dbf-s q { display: block; font-size: 11px; font-weight: 650; color: #464852; margin-top: 2px; }
+.dbf-s span { display: block; font-size: 10.5px; color: #6A6C75; margin-top: 2px; }
+.mtb { display: flex; flex-direction: column; gap: 5px; margin: 8px 0 12px; }
+.mtb-r { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; border-bottom: 1px dashed #D6D6CF; padding: 5px 0; font-size: 11px; line-height: 1.35; }
+.mtb-q { font-weight: 700; }
+.mtb-a { color: #2F6B1E; font-weight: 650; }
 `;
 
 const html = e.pages

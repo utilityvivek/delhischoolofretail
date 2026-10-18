@@ -427,8 +427,9 @@
           "slug": "nakli-note-ki-pehchaan-basics",
           "pdf": "Poster: security features to check",
           "review": true,
-          "status": "todo",
-          "titleHi": "Nakli note ki pehchaan: basics"
+          "status": "done",
+          "titleHi": "Nakli note ki pehchaan: basics",
+          "lessonSlug": "nakli-note"
         },
         {
           "n": 7,

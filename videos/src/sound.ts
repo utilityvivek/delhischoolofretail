@@ -525,6 +525,39 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('pop', at(s.line.at, startF, 120) + Math.round((s.line.delay ?? 0) * fps) + 3, 0.46);
         add('chime', at(s.line.at, startF, 120) + Math.round((s.line.delay ?? 0) * fps) + 8, 0.3);
         break;
+      case 'wrongways': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.wrong.forEach((w, j) => { add('pop', d(w, 10 + j * 40) + 2, 0.32); if (w.strike) add('tick', d(w.strike) + 2, 0.3); });
+        add('whoosh-soft', d(s.right), 0.24);
+        s.right.checks.forEach((c, j) => add('pop-high', d(c, 40 + j * 14) + 2, 0.3));
+        break;
+      }
+      case 'notecheck': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.steps.forEach((st, j) => { add('whoosh-soft', d(st, 10 + j * 150), 0.24); st.zones.forEach((z) => add('click', d(z) + 2, 0.3)); });
+        break;
+      }
+      case 'mythflip': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('pop', d(s.rule, 6) + 2, 0.36);
+        if (s.tool) add('click', d(s.tool) + 2, 0.3);
+        s.cards.forEach((c, j) => add('pop-high', d(c, 60 + j * 30) + 8, 0.3));
+        break;
+      }
+      case 'suspectflow': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.never.forEach((x, j) => add('tick', d(x, 20 + j * 20) + 2, 0.32));
+        add('pop', d(s.say) + 2, 0.34);
+        add('click', d(s.supervisor) + 2, 0.32);
+        if (s.hold) add('tick', d(s.hold) + 2, 0.28);
+        if (s.sop) add('pop-high', d(s.sop) + 2, 0.3);
+        break;
+      }
+      case 'posterrecap':
+        s.checks.forEach((x, j) => add('pop', at(x.at, startF, 20 + j * 20) + Math.round((x.delay ?? 0) * fps) + 2, 0.34));
+        s.rules.forEach((x, j) => add('tick', at(x.at, startF, 90 + j * 20) + Math.round((x.delay ?? 0) * fps) + 2, 0.3));
+        add('chime', at(s.rules[s.rules.length - 1].at, startF, 200) + Math.round((s.rules[s.rules.length - 1].delay ?? 0) * fps) + 12, 0.28);
+        break;
       case 'chapter':
         add('whoosh-soft', startF, 0.26);
         break;
