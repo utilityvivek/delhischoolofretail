@@ -553,6 +553,64 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.sop) add('pop-high', d(s.sop) + 2, 0.3);
         break;
       }
+      case 'stakes': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.bill, 4), 0.22);
+        add('pop', d(s.gap) + 2, 0.36);
+        add('whoosh', d(s.big) + 4, 0.26);
+        add('chime', d(s.big) + Math.round(fps * 1.5), 0.26);
+        (s.big.parts ?? []).forEach((x, j) => add('tick', d(x, 40 + j * 14) + 2, 0.28));
+        break;
+      }
+      case 'billbuild': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.chain) s.chain.items.forEach((_, j) => add('pop', d(s.chain, 0) + Math.round((s.chain?.gap ?? 0.9) * fps * j) + 2, 0.28));
+        if (s.step) add('click', d(s.step) + 2, 0.3);
+        s.items.forEach((x, j) => add('pop-high', d(x, 30 + j * 30) + 2, 0.3));
+        if (s.skip) add('tick', d(s.skip) + 4, 0.34);
+        add('pop', d(s.offer) + 2, 0.38);
+        if (s.ring) add('chime', d(s.ring) + 4, 0.24);
+        break;
+      }
+      case 'couponcheck': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.coupon, 0), 0.22);
+        if (s.step) add('click', d(s.step) + 2, 0.3);
+        add('pop-high', d(s.scan) + 6, 0.32);
+        if (s.typed) { add('click', d(s.typed) + 2, 0.26); if (s.typed.strike) add('tick', d(s.typed.strike) + 2, 0.32); }
+        add('pop', d(s.result) + 2, 0.36);
+        s.reasons.forEach((x, j) => add('tick', d(x, 60 + j * 20) + 2, 0.28));
+        if (s.hit) add('pop', d(s.hit) + 2, 0.32);
+        break;
+      }
+      case 'forkpath': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.sign, 0), 0.22);
+        if (s.neq) add('pop', d(s.neq) + 2, 0.34);
+        s.paths.forEach((x, j) => add(x.ok ? 'pop-high' : 'tick', d(x, 40 + j * 30) + 2, 0.32));
+        (s.after ?? []).forEach((x, j) => add('click', d(x, 140 + j * 24) + 2, 0.26));
+        break;
+      }
+      case 'auditlog': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.rows.forEach((x, j) => add('click', d(x, 20 + j * 30) + 2, 0.26));
+        if (s.rule) add('pop', d(s.rule) + 2, 0.32);
+        if (s.shield) add('pop-high', d(s.shield) + 2, 0.32);
+        break;
+      }
+      case 'savingsay': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.step) add('click', d(s.step) + 2, 0.3);
+        add('whoosh-soft', d(s.screen, 0), 0.22);
+        add('pop', d(s.say, 10) + 2, 0.3);
+        add('whoosh-soft', d(s.receipt, 30), 0.22);
+        if (s.ring) add('chime', d(s.ring) + 3, 0.26);
+        break;
+      }
+      case 'couponrecap':
+        s.stubs.forEach((x, j) => add('tick', at(x.at, startF, 30 + j * 30) + Math.round((x.delay ?? 0) * fps) + 2, 0.34));
+        if (s.stamp) { add('pop', at(s.stamp.at, startF, 200) + Math.round((s.stamp.delay ?? 0) * fps) + 3, 0.44); add('chime', at(s.stamp.at, startF, 200) + Math.round((s.stamp.delay ?? 0) * fps) + 8, 0.28); }
+        break;
       case 'posterrecap':
         s.checks.forEach((x, j) => add('pop', at(x.at, startF, 20 + j * 20) + Math.round((x.delay ?? 0) * fps) + 2, 0.34));
         s.rules.forEach((x, j) => add('tick', at(x.at, startF, 90 + j * 20) + Math.round((x.delay ?? 0) * fps) + 2, 0.3));

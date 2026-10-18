@@ -475,6 +475,13 @@ const BLOCK = {
   denomtable: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<table class="dnt"><tr><th></th>${b.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${b.rows.map((r) => `<tr><td>${esc(r[0])}</td>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${b.note ? `<p class="dnt-n">${esc(b.note)}</p>` : ''}`,
   doubtflow: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dbf">${b.steps.map((st, i) => `<div class="dbf-s ${st.tone ?? ''}"><b>${i + 1}</b><div><strong>${esc(st.do)}</strong>${st.say ? `<q>${esc(st.say)}</q>` : ''}${st.why ? `<span>${esc(st.why)}</span>` : ''}</div></div>`).join('')}</div>`,
   mythbust: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="mtb">${b.items.map((it) => `<div class="mtb-r"><span class="mtb-q">${esc(it.myth)}</span><span class="mtb-a">✓ ${esc(it.fact)}</span></div>`).join('')}</div>`,
+  casebox: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cbx">${b.items.map((it) => `<div class="cbx-r"><div class="cbx-n"><span>${esc(it.small)}</span><i>→</i><b>${esc(it.big)}</b></div><div class="cbx-t"><strong>${esc(it.what)}</strong><span>${esc(it.where)}</span></div></div>`).join('')}${b.note ? `<p class="cbx-x">${esc(b.note)}</p>` : ''}</div>`,
+  rolechain: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="rch">${b.items.map((it, i) => `${i ? '<i class="rch-a">→</i>' : ''}<div class="rch-c ${i === b.items.length - 1 ? 'me' : ''}"><span>${esc(it.who)}</span><b>${esc(it.role)}</b>${it.points.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`).join('')}</div>`,
+  billanat: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ban"><div class="ban-b"><div class="ban-h">${esc(b.head ?? 'POS · BILL')}</div>${b.lines.map((l) => `<div class="ban-r ${l.kind ?? ''}"><span>${l.n ? `<i>${l.n}</i>` : ''}${esc(l.text)}</span><b>${esc(l.amount)}</b></div>`).join('')}</div><div class="ban-l">${b.notes.map((x, i) => `<p><i>${i + 1}</i><span><b>${esc(x[0])}</b> ${esc(x[1])}</span></p>`).join('')}</div></div>`,
+  coupontc: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ctc"><div class="ctc-t"><b>${esc(b.coupon.value)}</b>${b.coupon.terms.map((t) => `<span>${esc(t)}</span>`).join('')}<em>${esc(b.coupon.code)}</em></div><table class="ctc-g"><tr><th>Reason</th><th>Matlab</th><th>Aap kya kahein</th></tr>${b.rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><q>${esc(r[2])}</q></td></tr>`).join('')}</table></div>${b.note ? `<p class="ctc-n">${esc(b.note)}</p>` : ''}`,
+  offertypes: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="oft">${b.items.map((it) => `<div class="oft-c"><b>${esc(it.name)}</b><span class="oft-w"><i>Kahan lagta hai</i>${esc(it.where)}</span><span><i>Aap check karein</i>${esc(it.check)}</span></div>`).join('')}</div>`,
+  redlines: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="rdl">${b.items.map((x) => `<div class="rdl-r">${icon('lock', '#E5484D', 15)}<span>${esc(x)}</span></div>`).join('')}</div>`,
+  offercard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="ofc"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, POS ke paas rakhiye')}</span><div class="ofc-in"><div class="ofc-h"><i>%</i><b>${esc(b.head)}</b></div><div class="ofc-g"><div>${b.steps.map(([w, line], i) => `<p><span>${i + 1}</span><b>${esc(w)}</b>${esc(line)}</p>`).join('')}<div class="ofc-m"><b>${esc(b.mismatch[0])}</b> ${esc(b.mismatch[1])}</div></div><div class="ofc-x"><span class="ofc-k">${esc(b.morningTitle ?? 'Shift se pehle')}</span>${b.morning.map((c) => `<p><span class="ofc-box"></span>${esc(c)}</p>`).join('')}</div></div><div class="ofc-b">Delhi School of Retail</div></div></div>`,
   signals: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="sig">${b.items.map((it) => `<div class="sg ${it.color}"><div class="lamp">${['green', 'yellow', 'red'].map((c) => `<i class="${c === it.color ? 'on ' + c : ''}"></i>`).join('')}</div><div><b>${esc(it.title)}</b><p>${esc(it.text)}</p>${it.say ? `<q>${esc(it.say)}</q>` : ''}</div></div>`).join('')}</div>`,
   dialog: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="dialog">${b.lines.map(([who, t, side]) => `<div class="bub ${side === 'r' ? 'r' : ''}"><span>${esc(who)}</span><p>${esc(t)}</p></div>`).join('')}</div>`,
   receipt: (b) => { const tot = b.items.reduce((s, [, p]) => s + (parseFloat(String(p).replace(/[^\d.]/g, '')) || 0), 0);
@@ -1336,6 +1343,67 @@ const BLOCKS_CSS = `
 .dbf-s strong { display: block; font-size: 12px; }
 .dbf-s q { display: block; font-size: 11px; font-weight: 650; color: #464852; margin-top: 2px; }
 .dbf-s span { display: block; font-size: 10.5px; color: #6A6C75; margin-top: 2px; }
+.cbx { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; }
+.cbx-r { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; border: 1.5px solid #D6D6CF; border-radius: 12px; padding: 8px 12px; background: #fff; }
+.cbx-n { display: flex; align-items: baseline; gap: 6px; }
+.cbx-n span { font-size: 12px; font-weight: 700; color: #8A2B2E; }
+.cbx-n i { font-style: normal; color: #9A9CA3; }
+.cbx-n b { font-size: 19px; font-weight: 850; letter-spacing: -0.02em; }
+.cbx-t strong { display: block; font-size: 11.5px; line-height: 1.35; }
+.cbx-t span { display: block; font-size: 10px; color: #6A6C75; margin-top: 2px; }
+.cbx-x { font-size: 10px; color: #6A6C75; margin: 2px 0 0; }
+.rch { display: flex; align-items: stretch; gap: 6px; margin: 8px 0 12px; }
+.rch-a { font-style: normal; align-self: center; font-weight: 800; color: #6A6C75; }
+.rch-c { flex: 1; border: 1.5px solid #15171C; border-radius: 12px; padding: 8px 10px; background: #fff; }
+.rch-c.me { background: #F2FBD6; }
+.rch-c > span { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; color: #6A6C75; }
+.rch-c > b { display: block; font-size: 13px; margin: 2px 0 4px; }
+.rch-c p { margin: 2px 0; font-size: 10.5px; line-height: 1.35; color: #464852; }
+.ban { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin: 8px 0 10px; }
+.ban-b { background: #1E2530; color: #E6EAF0; border-radius: 12px; padding: 10px 12px; font-size: 11.5px; }
+.ban-h { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; color: #8E9AAD; border-bottom: 1px solid #2E3A4D; padding-bottom: 5px; margin-bottom: 4px; }
+.ban-r { display: flex; justify-content: space-between; padding: 3px 0; }
+.ban-r span { display: flex; align-items: center; gap: 6px; }
+.ban-r i { font-style: normal; width: 16px; height: 16px; border-radius: 50%; background: #C5F82A; color: #15171C; font-size: 9.5px; font-weight: 850; display: grid; place-items: center; }
+.ban-r.offer { color: #C5F82A; font-weight: 750; }
+.ban-r.total { border-top: 1px dashed #3A4558; margin-top: 4px; padding-top: 6px; font-size: 14px; font-weight: 800; color: #fff; }
+.ban-r.save { justify-content: center; background: #C5F82A; color: #15171C; border-radius: 999px; font-weight: 800; margin-top: 6px; }
+.ban-l p { display: flex; gap: 7px; margin: 0 0 6px; font-size: 11px; line-height: 1.35; }
+.ban-l i { font-style: normal; width: 17px; height: 17px; border-radius: 50%; background: #15171C; color: #C5F82A; font-size: 9.5px; font-weight: 850; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+.ctc { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; margin: 8px 0 4px; }
+.ctc-t { border: 2px solid #15171C; border-radius: 12px; padding: 10px 11px; background: #fff; display: flex; flex-direction: column; gap: 3px; position: relative; }
+.ctc-t b { font-size: 20px; font-weight: 850; letter-spacing: -0.02em; border-bottom: 3px solid #C5F82A; padding-bottom: 3px; margin-bottom: 3px; }
+.ctc-t span { font-size: 10px; color: #464852; }
+.ctc-t em { font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .18em; border-top: 1.5px dashed #9A9CA3; margin-top: 5px; padding-top: 5px; text-align: center; }
+.ctc-g { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.ctc-g th { background: #15171C; color: #fff; text-align: left; padding: 5px 7px; font-size: 10px; }
+.ctc-g td { border-bottom: 1px solid #E6E6E0; padding: 5px 7px; vertical-align: top; line-height: 1.3; }
+.ctc-g td:first-child { font-weight: 750; width: 24%; }
+.ctc-g q { color: #464852; font-weight: 600; }
+.ctc-n { font-size: 10px; color: #6A6C75; margin: 4px 0 10px; }
+.oft { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 10px; }
+.oft-c { border: 1.5px solid #D6D6CF; border-radius: 10px; padding: 7px 9px; background: #fff; display: flex; flex-direction: column; gap: 3px; }
+.oft-c > b { font-size: 12px; }
+.oft-c span { font-size: 10px; line-height: 1.3; color: #464852; }
+.oft-c span i { display: block; font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9A9CA3; }
+.oft-w { background: #F2FBD6; border-radius: 6px; padding: 3px 5px; }
+.rdl { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; margin: 8px 0 10px; }
+.rdl-r { display: flex; gap: 7px; align-items: flex-start; font-size: 11px; line-height: 1.35; border-bottom: 1px dashed #F0C9C9; padding: 4px 0; }
+.rdl-r svg { flex-shrink: 0; margin-top: 1px; }
+.ofc { position: relative; border: 1.5px dashed #9A9CA3; border-radius: 14px; padding: 16px 14px 12px; margin: 14px 0 12px; }
+.ofc-in { border: 2px solid #15171C; border-radius: 16px; padding: 12px 14px; background: #fff; }
+.ofc-h { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1.5px solid #15171C; }
+.ofc-h i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: #C5F82A; border: 1.5px solid #15171C; display: grid; place-items: center; font-weight: 850; font-size: 13px; }
+.ofc-h b { font-size: 16px; }
+.ofc-g { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-top: 8px; }
+.ofc-g p { margin: 4px 0; font-size: 11.5px; display: flex; gap: 7px; align-items: baseline; line-height: 1.35; }
+.ofc-g p span { width: 18px; height: 18px; border-radius: 50%; background: #15171C; color: #C5F82A; font-size: 10px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+.ofc-g p b { min-width: 58px; }
+.ofc-m { margin-top: 6px; background: #FFF4E0; border: 1.5px solid #E9A23B; border-radius: 8px; padding: 5px 9px; font-size: 11px; }
+.ofc-k { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6A6C75; margin-bottom: 4px; }
+.ofc-x p { font-size: 11px; }
+.ofc-x .ofc-box { width: 11px; height: 11px; border-radius: 3px; background: #fff; border: 1.5px solid #15171C; }
+.ofc-b { margin-top: 6px; text-align: right; font-size: 9.5px; font-weight: 700; color: #9A9CA3; }
 .mtb { display: flex; flex-direction: column; gap: 5px; margin: 8px 0 12px; }
 .mtb-r { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; border-bottom: 1px dashed #D6D6CF; padding: 5px 0; font-size: 11px; line-height: 1.35; }
 .mtb-q { font-weight: 700; }

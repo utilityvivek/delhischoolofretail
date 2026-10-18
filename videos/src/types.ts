@@ -567,6 +567,72 @@ export type Scene = SceneBase &
         rules: { text: string; at?: string; delay?: number }[];
       }
     | {
+        // what a missed offer cost: a bill with the offer line missing, then the commission's order counting up
+        type: 'stakes';
+        bill: { title: string; lines: { text: string; amount: string; missing?: boolean }[]; total: string; at?: string; delay?: number };
+        gap: { text: string; at?: string; delay?: number };
+        big: { from: number; to: number; label: string; at?: string; delay?: number; parts?: { text: string; at?: string; delay?: number }[] };
+        foot?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // POS bill that fills as items scan; a skipped free item in the bag, then the offer line and the FREE ring
+        type: 'billbuild';
+        title?: string;
+        chain?: { items: { who: string; text: string }[]; at?: string; delay?: number; gap?: number }; // gap: seconds between chips
+        step?: { n: number; text: string; at?: string; delay?: number };
+        items: { name: string; price: number; free?: boolean; at?: string; delay?: number }[];
+        skip?: { item: number; text: string; noOffer: string; flags: string[]; fixed: string; at?: string; delay?: number };
+        offer: { name: string; amount: number; at?: string; delay?: number };
+        ring?: { at?: string; delay?: number };
+      }
+    | {
+        // a coupon on the customer's phone: code scanned (a typed amount struck), the POS result, the four usual reasons
+        type: 'couponcheck';
+        step?: { n: number; text: string; at?: string; delay?: number };
+        coupon: { value: string; terms: string[]; code: string; hot?: number; at?: string; delay?: number };
+        scan: { at?: string; delay?: number };
+        typed?: { text: string; note: string; at?: string; delay?: number; strike?: { at?: string; delay?: number } };
+        result: { text: string; reason: string; at?: string; delay?: number };
+        reasons: { text: string; icon: string; at?: string; delay?: number }[];
+        hitIndex?: number;
+        hit?: { at?: string; delay?: number };
+      }
+    | {
+        // the sign says an offer, the POS does not: two blocked roads, the supervisor road and what follows
+        type: 'forkpath';
+        sign: { kicker: string; text: string; sub: string; at?: string; delay?: number };
+        pos: { lines: string[]; miss: string; at?: string; delay?: number };
+        neq?: { at?: string; delay?: number };
+        paths: { text: string; sub?: string; ok?: boolean; lock?: boolean; at?: string; delay?: number }[];
+        after?: { text: string; icon?: string; tone?: 'ink' | 'warn'; at?: string; delay?: number }[];
+      }
+    | {
+        // the POS log: offers, coupons and manual discounts recorded against the login, a lock rule and a shield
+        type: 'auditlog';
+        title: string;
+        login: string;
+        rows: { time: string; text: string; tag?: string; tone?: 'ok' | 'lock' | 'no' | 'info'; at?: string; delay?: number }[];
+        rule?: { text: string; at?: string; delay?: number };
+        shield?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // the saving said aloud before payment, with the customer display and the receipt's offer line ringed
+        type: 'savingsay';
+        step?: { n: number; text: string; at?: string; delay?: number };
+        say: { who: string; text: string; at?: string; delay?: number };
+        screen: { lines: { text: string; amount: string }[]; total: string; save: string; at?: string; delay?: number };
+        receipt: { lines: { text: string; amount: string; offer?: boolean }[]; total: string; save: string; at?: string; delay?: number };
+        ring?: { at?: string; delay?: number };
+      }
+    | {
+        // recap on a perforated coupon: a header stub, numbered stubs that tick, then a stamp
+        type: 'couponrecap';
+        kicker: string;
+        title: string;
+        stubs: { text: string; sub?: string; at?: string; delay?: number }[];
+        stamp?: { text: string; at?: string; delay?: number };
+      }
+    | {
         // recap as a bill: lines tick, then a CONFIRMED stamp lands
         type: 'stamprecap';
         stamp: string;
