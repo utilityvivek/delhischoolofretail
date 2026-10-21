@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261021-a" />
 <style>
 .lh { max-width: var(--max-w); margin: 0 auto; padding: 24px 28px 40px; }
 .lh-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
@@ -107,13 +107,13 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  import { paintNavEarly } from './js/util.js?v=20261021-a';
   paintNavEarly({ currentPage: 'home' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, collection, getDocs, query, where, orderBy } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, coursePrice } from './js/util.js?v=20261017-b';
-  import { loadGame, levelFor } from './js/game.js?v=20261017-b';
+  import { setupNav, applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, coursePrice } from './js/util.js?v=20261021-a';
+  import { loadGame, levelFor } from './js/game.js?v=20261021-a';
   import { istDay } from './js/game-rules.js?v=20261016-a';
 
   setupNav();
@@ -138,8 +138,8 @@
   const ts = (e) => e.enrolledAt?.toMillis?.() || e.enrolledAt?.seconds * 1000 || 0;
 
   onAuthStateChanged(auth, async (user) => {
-    // Signed out: the public home page. Instructors: their portal.
-    if (!user) { location.replace('index.html'); return; }
+    // Signed out: sign in. Instructors: their portal.
+    if (!user) { location.replace('login.html'); return; }
     let loaded = { user: {}, game: null };
     try { loaded = await loadGame(user.uid); } catch (err) { console.warn('[game]', err.code || err.message); }
     const userData = loaded.user || {};

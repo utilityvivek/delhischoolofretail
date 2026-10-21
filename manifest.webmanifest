@@ -36,6 +36,6 @@
     { "name": "Continue learning", "short_name": "Continue", "url": "/learn.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
     { "name": "Browse courses", "short_name": "Courses", "url": "/courses.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
     { "name": "My certificates", "short_name": "Certificates", "url": "/dashboard.html?tab=completed&source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
-    { "name": "Verify a certificate", "short_name": "Verify", "url": "/verify.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] }
+    { "name": "Leaderboard", "short_name": "Leaderboard", "url": "/leaderboard.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] }
   ]
 }

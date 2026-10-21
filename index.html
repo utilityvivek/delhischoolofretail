@@ -9,13 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#F6F6F2" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="DSR" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261021-a" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
@@ -323,98 +318,36 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  // Separate module so the menu works before (or without) Firebase loading
-  // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  // Public website: no sign-in here. Courses are read straight from the
+  // public course list, without the Firebase library.
+  import { paintNavEarly, setupNav, escapeHtml, courseCardHtml, categoriesFrom, fixLinks } from './js/util.js?v=20261021-a';
+  import { listCourses } from './js/public-db.js?v=20261021-a';
   paintNavEarly({ currentPage: 'landing', footer: 'full' });
-</script>
-<script type="module">
-  import {
-    auth, db, onAuthStateChanged, signOut,
-    doc, getDoc, collection, getDocs, query, orderBy
-  } from './js/firebase.js?v=20261016-a';
-  import { applyAuthToNav, escapeHtml, courseCardHtml, categoriesFrom } from './js/util.js?v=20261017-b';
-
-  // ---------- data
-  let coursesPromise = null;
-  function loadCourses() {
-    coursesPromise ??= (async () => {
-      try {
-        const snap = await getDocs(query(collection(db, 'courses'), orderBy('createdAt', 'desc')));
-        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      } catch {
-        try {
-          const snap = await getDocs(collection(db, 'courses'));
-          return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        } catch (err) {
-          console.warn('[home courses]', err.code);
-          return [];
-        }
-      }
-    })();
-    return coursesPromise;
-  }
+  setupNav();
 
   const lessonCount = (c) => (Array.isArray(c.lessons) ? c.lessons.length : 0);
 
-  // ---------- signed out: popular courses
-  async function renderPopular() {
-    // Only courses with lessons are worth featuring
-    const courses = (await loadCourses()).filter(c => lessonCount(c) > 0);
+  // ---------- popular courses (only courses with lessons are worth featuring)
+  (async () => {
+    let courses = [];
+    try { courses = (await listCourses()).filter(c => lessonCount(c) > 0); }
+    catch (err) { console.warn('[home courses]', err.code || err.message); }
     if (!courses.length) return;
-    document.getElementById('popular-grid').innerHTML = courses.slice(0, 3)
-      .map(c => courseCardHtml(c)).join('');
+    document.getElementById('popular-grid').innerHTML = courses.slice(0, 3).map(c => courseCardHtml(c)).join('');
     document.getElementById('popular').hidden = false;
     const cats = categoriesFrom(courses).slice(0, 6);
     if (cats.length) {
-      document.getElementById('topics').innerHTML = cats
-        .map(c => `<a href="courses.html?cat=${encodeURIComponent(c)}">${escapeHtml(c)}</a>`).join('');
+      const topics = document.getElementById('topics');
+      topics.innerHTML = cats.map(c => `<a href="courses.html?cat=${encodeURIComponent(c)}">${escapeHtml(c)}</a>`).join('');
+      fixLinks(topics);
     }
-  }
+  })();
 
   // ---------- hiring managers: format the ID as XXX-XXX-XXX while typing
   const hireId = document.getElementById('hire-id');
   hireId.addEventListener('input', () => {
     const raw = hireId.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9);
     hireId.value = raw.length > 6 ? `${raw.slice(0, 3)}-${raw.slice(3, 6)}-${raw.slice(6)}` : raw.length > 3 ? `${raw.slice(0, 3)}-${raw.slice(3)}` : raw;
-  });
-
-  // ---------- signed in: the page stays the same; a few buttons lead to their own home
-  function personalise(user, role) {
-    const btn = document.querySelector('.side-learn .btn');
-    if (!btn) return;
-    if (role === 'instructor') { btn.href = 'instructor.html'; btn.textContent = 'Open the instructor portal'; }
-    else { btn.href = 'learn.html'; btn.textContent = 'Go to my learning home'; }
-  }
-
-  // ---------- auth
-  renderPopular();
-
-  onAuthStateChanged(auth, async (user) => {
-    let role = 'learner';
-    let userData = null;
-    if (user) {
-      try {
-        const snap = await getDoc(doc(db, 'users', user.uid));
-        if (snap.exists()) {
-          userData = snap.data();
-          if (userData.role) role = userData.role;
-        }
-      } catch {}
-    }
-
-    applyAuthToNav(user, {
-      role,
-      streak: userData?.streak,
-      game: userData?.game,
-      currentPage: 'landing',
-      footer: 'full',
-      onSignOut: async () => {
-        await signOut(auth);
-        window.location.reload();
-      }
-    });
-    if (user) personalise(user, role);
   });
 </script>
 

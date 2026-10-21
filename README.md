@@ -1,31 +1,40 @@
 # delhischoolofretail.com
 
-Free learning marketplace for India's retail workforce.
+Learning for India's retail workforce, on two addresses served by **one Cloudflare Pages project** from this repo:
 
-Static site (HTML + CSS + vanilla JS modules). Hosted on **Cloudflare Pages**, auto-deployed from GitHub.
-**Firebase** handles auth + database (called from the browser via SDK CDN — no backend code).
+| Address | What lives there |
+|---|---|
+| **delhischoolofretail.com** (the website) | Home, about, contact, campus hiring, sponsor a course, policies, certificate and resume verification. No sign-in and no Firebase library: it reads public course and certificate data directly. |
+| **app.delhischoolofretail.com** (the app) | Sign-in, courses and lessons, learner home, My learning, leaderboard, resume builder, practice lab, instructor portal. The installable app (PWA) lives here. |
 
-- **Videos:** Bunny.net Stream
-- **PDFs / course hero images:** committed to this repo under `pdfs/` and `course-images/`
+- **Which page lives where:** `js/sites.js` (one list, used by the browser and the server).
+- **Routing:** `functions/_middleware.js` sends a page asked for on the wrong address to the right one (old links and bookmarks keep working), opens the learner home at `app.delhischoolofretail.com/`, rewrites links between the two to full addresses, and keeps personal app pages out of search results. `_routes.json` keeps images, CSS and JS from going through it.
+- **Anywhere else** (your computer, `*.pages.dev` preview links) everything is served from one address, as before.
+- **Sign-in** happens only on the app. Learners signed in before the split sign in once more on the app. The app leaves a small `dsr_app` cookie (role only) on `.delhischoolofretail.com` so the website can show "Open my learning" instead of "Sign in".
+- **Firebase** handles sign-in and the database; **Bunny.net** hosts videos and files.
 
----
+### Switching on app.delhischoolofretail.com (one time)
+The split is **off** until step 4, so the live site keeps working on one address while you set this up.
+1. **Cloudflare** → Workers & Pages → this project → **Custom domains** → **Set up a custom domain** → `app.delhischoolofretail.com` → Activate. (DNS on Cloudflare: the record is created for you.)
+2. **Firebase console** → Authentication → **Settings** → **Authorized domains** → **Add domain** → `app.delhischoolofretail.com`. Without this, Google sign-in on the app fails with `auth/unauthorized-domain`.
+3. **Bunny.net** (only if you set allowed referrers/domains on the video library or storage zone): add `app.delhischoolofretail.com` there too, or lesson videos won't play on the app.
+4. **The switch:** Cloudflare → this project → **Settings** → **Variables and Secrets** → **Add** → type **Text**, name `APP_HOST`, value `app.delhischoolofretail.com` (Production) → Save → **Deployments** → **Retry deployment** on the latest one.
+5. Check: `delhischoolofretail.com/courses.html` should now open on `app.delhischoolofretail.com`, and `app.delhischoolofretail.com/` should open the learner home. To undo, delete the `APP_HOST` variable and retry the deployment.
 
 ## Folder structure
 
 ```
 delhischoolofretail/
-├── index.html              # landing (search hero / personal home)
-├── login.html              # learner signin/signup
-├── instructor-login.html   # instructor-only signin
-├── courses.html            # browse + search + filter courses
-├── course.html             # course detail + lesson player
-├── dashboard.html          # learner dashboard
-├── instructor.html         # instructor portal
-├── verify.html, about.html, contact.html, privacy.html, terms.html, refund.html, 404.html
-├── assets/style.css
-├── js/firebase.js, js/util.js
-├── _headers                # Cloudflare Pages security + cache headers
-├── firestore.rules         # security rules — deploy via Firebase CLI
+├── index.html, about.html, contact.html, hire.html, sponsor.html     # website
+├── terms.html, privacy.html, refund.html, shipping.html, data-protection.html
+├── verify.html, resume-view.html, 404.html                           # website (public checks)
+├── learn.html, login.html, instructor-login.html, courses.html, course.html,
+├── dashboard.html, leaderboard.html, resume.html, practice.html, instructor.html, offline.html   # app
+├── assets/  (style.css, icons/, screens/)
+├── js/      (sites.js, util.js, firebase.js, public-db.js, game.js, forms.js, business.js, ...)
+├── functions/  (_middleware.js router, api/ server code)
+├── _headers, _routes.json, manifest.webmanifest, sw.js
+├── firestore.rules
 └── README.md
 ```
 
@@ -72,8 +81,8 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ## Domain checklist (delhischoolofretail.com)
 
-1. **Cloudflare Pages custom domains** — both `delhischoolofretail.com` and `www.delhischoolofretail.com` (see above).
-2. **Firebase Auth** — add `delhischoolofretail.com`, `www.delhischoolofretail.com` and your `*.pages.dev` domain under Authorized domains (see below), otherwise Google sign-in fails with `auth/unauthorized-domain`.
+1. **Cloudflare Pages custom domains** — `delhischoolofretail.com`, `www.delhischoolofretail.com` and `app.delhischoolofretail.com` (see above). The router already sends `www` to the bare domain.
+2. **Firebase Auth** — add `app.delhischoolofretail.com` and your `*.pages.dev` domain under Authorized domains, otherwise Google sign-in fails with `auth/unauthorized-domain`.
 3. **Mailboxes** — the site links to `hello@`, `partners@`, `teach@`, `press@`, `privacy@`, `security@delhischoolofretail.com`. Cloudflare **Email Routing** (free) can forward all of them to your Gmail.
 
 ---
@@ -149,13 +158,13 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 
 | Who | Home | Logo, "Home" link and app start go to |
 |---|---|---|
-| Visitor (signed out) | `index.html`, the public home page | `index.html` |
+| Visitor (signed out) | `index.html` on the website | `index.html` |
 | Learner | `learn.html`: next lesson, streak, level, shortcuts, next courses | `learn.html` |
 | Instructor | `instructor.html`: numbers, getting-started checklist, courses with Live/Draft status | `instructor.html` |
 
-`index.html` looks the same for everyone; signed-in people just see their own menu, and the "Start learning" button points to their home. After sign-in, `login.html` sends learners to `learn.html` and instructors to `instructor.html` (or back to the page they came from). `learn.html` sends signed-out visitors to `index.html` and instructors to their portal.
+`index.html` (the website) looks the same for everyone and has no sign-in. On the app, `login.html` sends learners to `learn.html` and instructors to `instructor.html` after sign-in (or back to the page they came from); `app.delhischoolofretail.com/` opens `learn.html`, which sends signed-out visitors to sign in and instructors to their portal.
 
-The home page always shows the full footer; other pages show a slim footer to signed-in people. To avoid the menu switching a moment after each page loads, pages draw it from a small note in the browser (`dsr-nav` in localStorage: name, email, photo, role, streak and XP) that's saved when someone signs in and cleared when they sign out. The menu stays hidden until it's drawn, and is corrected if sign-in turns out to have changed.
+The website always shows the full footer; app pages show a slim footer to signed-in people. To avoid the menu switching a moment after each page loads, pages draw it from a small note in the browser (`dsr-nav` in localStorage: name, email, photo, role, streak and XP) that's saved when someone signs in and cleared when they sign out. The menu stays hidden until it's drawn, and is corrected if sign-in turns out to have changed.
 
 Courses with no lessons are drafts: they're hidden from the Courses page and from paths until a lesson is added. Instructor numbers (learners and certificates per course) come from `/api/instructor/stats`, which returns counts only.
 
@@ -163,13 +172,13 @@ Courses with no lessons are drafts: they're hidden from the Courses page and fro
 
 - `manifest.webmanifest`: name, colours, start page (`/learn.html`), icons (`assets/icons/`, including maskable ones for Android), screenshots (`assets/screens/`) and shortcuts.
 - `sw.js`: pages load from the network first and fall back to the last saved copy or `offline.html`; our CSS, JS and images load from the saved copy and refresh in the background. It never touches other websites (Firebase, videos, payments) or `/api/`. Bump `VERSION` in `sw.js` to clear old saved files.
-- Every page links the manifest and sets the theme colour and iPhone home-screen tags. The learner home shows an "Install" card when the browser offers it (on iPhone it explains Share → Add to Home Screen).
+- App pages link the manifest and set the iPhone home-screen tags; the website has none, and removes any service worker left from before the split. The learner home shows an "Install" card when the browser offers it (on iPhone it explains Share → Add to Home Screen).
 
 **Making store apps with PWABuilder**
-1. Open [pwabuilder.com](https://www.pwabuilder.com), enter `https://delhischoolofretail.com` and start. The manifest, service worker and security checks should all pass.
+1. Open [pwabuilder.com](https://www.pwabuilder.com), enter `https://app.delhischoolofretail.com` (the app, not the website) and start. The manifest, service worker and security checks should all pass.
 2. Choose **Package for stores → Android**. Use a package ID like `com.delhischoolofretail.app`. Download the zip; it has the app bundle (`.aab`), a **signing key** and `assetlinks.json`.
 3. Keep the signing key and its passwords somewhere safe and private. You need them for every future update, and they must never go into this repo or a chat.
-4. Put `assetlinks.json` in this repo at `.well-known/assetlinks.json` and deploy, so the Android app opens without a browser bar. (`_headers` already serves it as JSON.)
+4. Put `assetlinks.json` in this repo at `.well-known/assetlinks.json` and deploy (it's then served at `app.delhischoolofretail.com/.well-known/assetlinks.json`), so the Android app opens without a browser bar. (`_headers` already serves it as JSON.)
 5. Upload the `.aab` in Google Play Console. PWABuilder can also make Microsoft Store and iOS packages.
 
 To refresh the screenshots or icons after a redesign, regenerate the PNGs at the same sizes (phone 1080×1920, wide 1920×1080; icons 96, 192, 512, 1024 and maskable 192/512 with the logo inside the middle 80%).

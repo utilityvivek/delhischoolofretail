@@ -1,12 +1,40 @@
 // Shared UI utilities
 
 import { BUSINESS } from './business.js?v=20261016-a';
+import { crossHref, hostSide } from './sites.js?v=20261021-a';
 
-// Installable app: register the service worker (live site only) and keep the
-// browser's "install" offer so the learner home can show its own button.
+// Website and app on separate addresses? The server says so with a
+// <meta name="dsr-hosts"> tag once the split is switched on. Without it (or
+// on your computer and preview links) everything is one address.
+const HOSTS = (() => {
+  const m = typeof document !== 'undefined' && document.querySelector('meta[name="dsr-hosts"]');
+  const [main, app] = (m?.content || '').split('|');
+  return main && app ? { main, app, protocol: location.protocol, port: location.port || undefined } : null;
+})();
+// 'site' on the website, 'app' on the app, null when it's all one address
+const SIDE = HOSTS ? hostSide(location.hostname, HOSTS) : null;
+
+/** A page link that works from here: relative, or the full address on the other side. */
+export function href(path) {
+  return HOSTS ? crossHref(path, location.hostname, HOSTS) : path;
+}
+/** Point links inside markup we build at the right address. */
+export function fixLinks(root) {
+  if (!SIDE || !root) return root;
+  root.querySelectorAll?.('a[href]').forEach(a => { const v = a.getAttribute('href'); const f = href(v); if (f !== v) a.setAttribute('href', f); });
+  return root;
+}
+function fixLinksHtml(html) {
+  return SIDE ? html.replace(/href="([^"]*)"/g, (m, v) => `href="${href(v)}"`) : html;
+}
+
+// Installable app: the service worker and the "install" offer belong to the
+// app. The public website has none, and removes any left from before the split.
 if (typeof window !== 'undefined' && !window.__dsrPwa) {
   window.__dsrPwa = true;
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  if ('serviceWorker' in navigator && SIDE === 'site') {
+    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  } else if ('serviceWorker' in navigator && location.protocol === 'https:') {
     const register = () => navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[sw]', err.message));
     if (document.readyState === 'complete') register(); else window.addEventListener('load', register);
   }
@@ -173,6 +201,20 @@ function readNavHint() {
 export function rememberSignIn(user, role = 'learner') { writeNavHint(user, role, undefined, undefined); }
 export function clearNavHint() {
   try { localStorage.removeItem(NAV_HINT); } catch {}
+  setAppCookie(null);
+}
+// A small cookie shared with the public website, so its menu can offer
+// "Open my learning" to people signed in on the app. Holds only the role.
+const APP_COOKIE = 'dsr_app';
+function setAppCookie(role) {
+  if (SIDE !== 'app') return;
+  document.cookie = role
+    ? `${APP_COOKIE}=${role}; Domain=.${HOSTS.main}; Path=/; Max-Age=2592000; SameSite=Lax; Secure`
+    : `${APP_COOKIE}=; Domain=.${HOSTS.main}; Path=/; Max-Age=0; SameSite=Lax; Secure`;
+}
+function appCookieRole() {
+  const m = (typeof document !== 'undefined' ? document.cookie : '').match(/(?:^|;\s*)dsr_app=(learner|instructor)/);
+  return m ? m[1] : '';
 }
 function writeNavHint(user, role, streak, game) {
   if (!user) { clearNavHint(); return; }
@@ -186,6 +228,7 @@ function writeNavHint(user, role, streak, game) {
     game: game !== undefined ? (game ? { xp: game.xp, freezes: game.freezes, freezeWeek: game.freezeWeek } : null) : (same ? prev.game : null)
   };
   try { localStorage.setItem(NAV_HINT, JSON.stringify(hint)); } catch {}
+  setAppCookie(role === 'instructor' ? 'instructor' : 'learner');
 }
 async function signOutFromHint() {
   clearNavHint();
@@ -201,6 +244,8 @@ async function signOutFromHint() {
  * was signed in last time on this device (or the signed-out menu).
  */
 export function paintNavEarly(options = {}) {
+  // The public website never has a signed-in session of its own
+  if (SIDE === 'site') return applyAuthToNav(null, { ...options, early: true });
   const h = readNavHint();
   if (!h?.uid) return applyAuthToNav(null, { ...options, early: true });
   const user = { uid: h.uid, displayName: h.displayName, email: h.email, photoURL: h.photoURL };
@@ -227,7 +272,7 @@ export function applyAuthToNav(user, options = {}) {
   const cur = (page) => ([].concat(page).includes(currentPage) ? ' class="is-current"' : '');
   // Each role has its own home: the public page, the learner home, or the instructor portal
   const homeHref = !user ? 'index.html' : isInstructor ? 'instructor.html' : 'learn.html';
-  document.querySelectorAll('.nav .brand').forEach(a => a.setAttribute('href', homeHref));
+  document.querySelectorAll('.nav .brand').forEach(a => a.setAttribute('href', href(homeHref)));
   const displayName = user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'You')) : '';
 
   // ---- DESKTOP LINKS
@@ -276,6 +321,9 @@ export function applyAuthToNav(user, options = {}) {
              <div class="profile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="shipping.html">Shipping</a><a href="data-protection.html">Your data</a></div>
            </div>
          </div>
+         <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
+      : appCookieRole() && SIDE === 'site'
+      ? `<a href="${appCookieRole() === 'instructor' ? 'instructor.html' : 'learn.html'}" class="btn btn-dark">${appCookieRole() === 'instructor' ? 'Open the instructor portal' : 'Open my learning'}</a>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
       : `<a href="login.html" class="btn btn-ghost">Sign in</a>
          <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
@@ -371,6 +419,7 @@ export function applyAuthToNav(user, options = {}) {
   }
 
   renderFooter(!!user, { full: footerMode === 'full', homeHref, isInstructor });
+  [navLinks, navCta, menu, document.querySelector('.tabbar'), document.querySelector('footer.site-footer')].forEach(fixLinks);
   document.querySelectorAll('.nav').forEach(n => n.classList.add('is-ready'));
 
   // Re-bind since markup was replaced
@@ -775,7 +824,7 @@ export function courseCardHtml(c, opts = {}) {
       <a href="${preview}" class="btn btn-light">Preview</a>`;
   }
 
-  return `
+  return fixLinksHtml(`
     <article class="ccard">
       <a href="${preview}" class="ccard-cover${c.heroImageUrl ? '' : ' is-empty'}" tabindex="-1" aria-hidden="true"
         ${c.heroImageUrl ? `style="background-image:url('${escapeHtml(c.heroImageUrl)}')"` : ''}></a>
@@ -790,7 +839,7 @@ export function courseCardHtml(c, opts = {}) {
         ${enrollment && !enrollment.completed ? `<div class="ccard-prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>` : ''}
         <div class="ccard-actions">${actions}</div>
       </div>
-    </article>`;
+    </article>`);
 }
 
 export function courseTagHtml(c, i = 0, opts = {}) {
@@ -801,7 +850,7 @@ export function courseTagHtml(c, i = 0, opts = {}) {
   const img = c.heroImageUrl
     ? `<div class="ptag-img" style="background-image:url('${escapeHtml(c.heroImageUrl)}')"></div>`
     : '';
-  return `
+  return fixLinksHtml(`
     <a href="${href}" class="ptag ${TAG_VARIANTS[i % TAG_VARIANTS.length]}">
       <span class="ptag-hole" aria-hidden="true"></span>
       <span class="ptag-head">${escapeHtml(c.category || 'General')}</span>
@@ -814,5 +863,5 @@ export function courseTagHtml(c, i = 0, opts = {}) {
           <span class="ptag-meta">${metaHtml}</span>
         </span>
       </span>
-    </a>`;
+    </a>`);
 }

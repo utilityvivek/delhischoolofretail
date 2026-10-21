@@ -8,13 +8,8 @@
 <meta name="robots" content="noindex" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#F6F6F2" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="DSR" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261021-a" />
 <link rel="stylesheet" href="assets/resume.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,27 +68,17 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  import { paintNavEarly } from './js/util.js?v=20261021-a';
   paintNavEarly({ currentPage: 'verify' });
 </script>
 <script type="module">
-  import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261017-b';
-  import { renderResume, qrSvg, loadQrLibrary, verifyUrl } from './js/resume.js?v=20261017-b';
+  import { getPublicDoc } from './js/public-db.js?v=20261021-a';
+  import { setupNav, escapeHtml, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261021-a';
+  import { renderResume, qrSvg, loadQrLibrary, verifyUrl } from './js/resume.js?v=20261021-a';
 
   setupNav();
   const root = document.getElementById('rv-root');
 
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) return;
-    let data = {};
-    try { const s = await getDoc(doc(db, 'users', user.uid)); data = s.exists() ? s.data() : {}; } catch {}
-    applyAuthToNav(user, { role: data.role || 'learner', streak: data.streak, game: data.game, currentPage: 'verify',
-      onSignOut: async () => { await signOut(auth); location.reload(); } });
-  });
-
-  const id = normalizeCertId(getQueryParam('id') || '');
-  if (id.length !== 9) showLookup(); else load(id);
 
   function lookupForm(value = '') {
     return `<form class="rv-form" id="rv-form">
@@ -120,28 +105,26 @@
   const tsDate = (v) => v?.toDate ? v.toDate() : v?.seconds ? new Date(v.seconds * 1000) : null;
 
   async function load(rid) {
-    let snap;
+    let r;
     try {
-      snap = await getDoc(doc(db, 'resumes', rid));
+      r = await getPublicDoc(`resumes/${rid}`);
     } catch (err) {
       root.innerHTML = `<section class="rv-card"><h1>Couldn't check this resume</h1><p class="rv-note">${escapeHtml(err.message)}</p></section>`;
       return;
     }
-    if (!snap.exists()) {
+    if (!r) {
       root.innerHTML = `<section class="rv-card"><div class="rv-top"><div class="rv-icon bad" aria-hidden="true">✕</div><div>
         <h1>No resume found</h1><p>No Delhi School of Retail resume has the ID <b>${escapeHtml(formatCertId(rid))}</b>. Check the ID for typos. A resume that cannot be found here was not issued by us.</p></div></div>
         ${lookupForm(formatCertId(rid))}</section>`;
       wireLookup();
       return;
     }
-    const r = snap.data();
 
     // Check every listed certificate against the public certificate record
     const checks = await Promise.all((r.courses || []).map(async (c) => {
       try {
-        const cs = await getDoc(doc(db, 'certificates', c.certId));
-        if (!cs.exists()) return { c, ok: false };
-        const cert = cs.data();
+        const cert = await getPublicDoc(`certificates/${c.certId}`);
+        if (!cert) return { c, ok: false };
         return { c, ok: cert.userId === r.userId, cert };
       } catch { return { c, ok: false }; }
     }));
@@ -204,6 +187,10 @@
     box.style.transform = `scale(${scale})`;
     stage.style.height = `${sheet.offsetHeight * scale + pad * 2}px`;
   }
+
+  // Start once everything above is defined
+  const id = normalizeCertId(getQueryParam('id') || '');
+  if (id.length !== 9) showLookup(); else load(id);
 </script>
 </body>
 </html>

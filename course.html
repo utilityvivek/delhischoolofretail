@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261017-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261021-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -967,12 +967,12 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261017-b';
+  import { paintNavEarly } from './js/util.js?v=20261021-a';
   paintNavEarly({ currentPage: 'course' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261017-b';
+  import { setupNav } from './js/util.js?v=20261021-a';
   setupNav();
 </script>
 <script type="module">
@@ -982,9 +982,9 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261017-b';
-import { sendLead } from './js/forms.js?v=20261017-b';
-import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261017-b';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261021-a';
+import { sendLead } from './js/forms.js?v=20261021-a';
+import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 
 setupNav();
 
@@ -2300,7 +2300,7 @@ function openBuySheet(price) {
     const btn = e.currentTarget;
     btn.disabled = true;
     try {
-      const r = await sendLead('course-interest', { consent: true, fields: { courseId, courseTitle: course.title } });
+      const r = await sendLead('course-interest', { consent: true, fields: { courseId, courseTitle: course.title } }, currentUser);
       if (r.notConfigured) {
         location.href = `mailto:hello@delhischoolofretail.com?subject=${encodeURIComponent(`Notify me: ${course.title}`)}&body=${encodeURIComponent(`Please tell me when I can buy this course.\n\n${currentUser.displayName || ''} <${currentUser.email || ''}>`)}`;
         btn.disabled = false;

@@ -1,13 +1,14 @@
 // Sends the site's forms to our server (/api/lead), which saves them for the
 // team. Before the server is set up, the person's email app opens instead
 // with everything filled in, so no message is lost.
-import { auth } from './firebase.js?v=20261016-a';
-import { toast } from './util.js?v=20261017-b';
+import { toast } from './util.js?v=20261021-a';
 
-/** POST one form. Returns { ok } or { notConfigured: true }; throws with a readable message. */
-export async function sendLead(type, data) {
+/**
+ * POST one form. Returns { ok } or { notConfigured: true }; throws with a readable message.
+ * user: the signed-in Firebase user on app pages (adds their account); none on the public website.
+ */
+export async function sendLead(type, data, user = null) {
   const headers = { 'Content-Type': 'application/json' };
-  const user = auth.currentUser;
   if (user) headers.Authorization = `Bearer ${await user.getIdToken()}`;
   let res;
   try {

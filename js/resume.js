@@ -1,7 +1,7 @@
 // Resume rendering shared by the builder (resume.html) and the public,
 // verifiable view (resume-view.html). Three A4 templates; the browser's
 // print engine turns them into a 1–2 page PDF.
-import { escapeHtml, formatCertId } from './util.js?v=20261017-b';
+import { escapeHtml, formatCertId } from './util.js?v=20261021-a';
 
 export const TEMPLATES = [
   { id: 'classic', name: 'Classic', desc: 'One column, clear sections' },
