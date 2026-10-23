@@ -8,6 +8,7 @@ import type { Line, Scene } from '../types';
 import type { IconName } from '../components/Icon';
 import { Icon } from '../components/Icon';
 import { RED } from './Report';
+import { inr } from './Offer';
 
 // Documentary mode: full-bleed reconstructed shots with slow camera moves,
 // chapter cards and text cards, under a film chrome (letterbox, grain,
@@ -2234,6 +2235,96 @@ export const DocWeek: React.FC<{ scene: Extract<Scene, { type: 'docweek' }> }> =
             );
           })}
         </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "End of Day: Cash Closing"
+
+// The day-end closing sheet on a clipboard, seen from above on the dark cash
+// desk. Each mode's row writes in its POS figure and counts up the actual
+// figure; on its check cue it gets a lime "Mila" tick or a red gap pill. A
+// register note, two signatures and a SEALED stamp can follow.
+export const DocTally: React.FC<{ scene: Extract<Scene, { type: 'doctally' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const rowF = scene.rows.map((r, i) => cue(r, 15 + i * 30));
+  const chkF = scene.rows.map((r) => cue(r.check, Infinity));
+  const noteF = cue(scene.note, Infinity), signF = cue(scene.sign, Infinity), sealF = cue(scene.seal, Infinity);
+  const W = R ? 980 : 1240;
+  const top = R ? 290 : 120;
+  const rowH = R ? 128 : 104;
+  const cols = R ? [230, 230, 230, 210] : [300, 300, 300, 260];
+  const mono = 'ui-monospace, Menlo, monospace';
+  const pen = '#1D3C8F';
+  const fsz = R ? 34 : 32;
+  return (
+    <AbsoluteFill style={{ background: '#2B2722', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 35%, #4A4239 0%, #221E1A 100%)' }} />
+      <div style={{ position: 'absolute', left: width / 2 - W / 2, top, width: W, transform: `scale(${push}) rotate(-0.6deg)`, transformOrigin: '50% 40%' }}>
+        {/* clipboard */}
+        <div style={{ position: 'absolute', inset: '-26px -26px -26px -26px', borderRadius: 26, background: 'linear-gradient(160deg, #A9875E, #7C5E3E)', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.85)' }} />
+        <div style={{ position: 'absolute', left: W / 2 - 130, top: -52, width: 260, height: 64, borderRadius: 14, background: 'linear-gradient(180deg, #C9CCD2, #8E9198)', boxShadow: '0 8px 14px -6px rgba(0,0,0,0.6)' }} />
+        <div style={{ position: 'relative', background: '#FFFEFA', borderRadius: 8, padding: R ? '44px 34px 34px' : '40px 46px 30px' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', borderBottom: `4px solid ${C.ink}`, paddingBottom: 14 }}>
+            <span style={{ fontSize: R ? 44 : 44, fontWeight: 840, letterSpacing: '-0.02em', color: C.ink }}>{scene.title}</span>
+            {scene.sub ? <span style={{ fontSize: R ? 26 : 26, fontWeight: 650, color: C.muted }}>{scene.sub}</span> : null}
+          </div>
+          <div style={{ display: 'flex', fontSize: R ? 22 : 22, fontWeight: 800, letterSpacing: '0.12em', color: C.muted, padding: '14px 0 8px', borderBottom: `2px solid ${C.borderStrong}` }}>
+            {['MODE', 'POS KE HISAAB SE', 'ASAL', 'FARK'].map((h, i) => <span key={h} style={{ width: cols[i], textAlign: i === 0 ? 'left' : 'right' }}>{h}</span>)}
+          </div>
+          {scene.rows.map((r, i) => {
+            const t = frame - rowF[i];
+            const on = interpolate(t, [0, 10], [0, 1], clamp);
+            const counted = Math.round(interpolate(t, [8, 32], [0, r.actual], { ...clamp, easing: Easing.out(Easing.cubic) }) / 10) * 10;
+            const c = frame - chkF[i];
+            const cs = c >= 0 ? spring({ frame: c, fps, config: SPRING.snappy }) : 0;
+            const gap = r.actual - r.pos;
+            return (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', height: rowH, borderBottom: `2px dashed ${C.borderStrong}`, opacity: on, background: c >= 0 && gap !== 0 ? `rgba(180,73,47,${0.08 * cs})` : 'transparent' }}>
+                <span style={{ width: cols[0], fontSize: R ? 38 : 38, fontWeight: 800, color: C.ink }}>{r.label}</span>
+                <span style={{ width: cols[1], textAlign: 'right', fontFamily: mono, fontSize: fsz, fontWeight: 800, color: C.ink }}>{t >= 0 ? inr(r.pos) : ''}</span>
+                <span style={{ width: cols[2], textAlign: 'right', fontFamily: mono, fontSize: fsz + 2, fontWeight: 800, color: pen, fontStyle: 'italic' }}>{t >= 8 ? inr(counted) : ''}</span>
+                <span style={{ width: cols[3], display: 'flex', justifyContent: 'flex-end' }}>
+                  {c >= 0 ? (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: R ? '8px 18px' : '8px 18px', borderRadius: 999, fontSize: R ? 28 : 28, fontWeight: 840, border: `3px solid ${C.ink}`, background: gap === 0 ? C.lime : RED, color: gap === 0 ? C.ink : '#FFF', transform: `scale(${0.6 + 0.4 * cs})` }}>
+                      {gap === 0 ? '✓ Mila' : `${inr(Math.abs(gap))} ${gap < 0 ? 'kam' : 'zyaada'}`}
+                    </span>
+                  ) : null}
+                </span>
+              </div>
+            );
+          })}
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, minHeight: R ? 210 : 150, paddingTop: 18 }}>
+            <div style={{ flex: 1 }}>
+              {scene.note && frame >= noteF ? (
+                <div style={{ display: 'inline-block', fontFamily: mono, fontStyle: 'italic', fontSize: R ? 28 : 28, fontWeight: 760, color: pen, borderLeft: `6px solid ${RED}`, paddingLeft: 14, opacity: interpolate(frame - noteF, [0, 10], [0, 1], clamp), maxWidth: R ? 420 : 520 }}>{scene.note.text}</div>
+              ) : null}
+            </div>
+            {scene.sign ? scene.sign.names.map((n, k) => {
+              const f = signF + k * Math.round(0.9 * fps);
+              const p = frame >= f ? interpolate(frame - f, [0, 18], [0, 1], clamp) : 0;
+              return (
+                <div key={k} style={{ width: R ? 220 : 250, textAlign: 'center' }}>
+                  <div style={{ height: R ? 64 : 60, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden' }}>
+                    <span style={{ fontFamily: 'cursive', fontStyle: 'italic', fontSize: R ? 46 : 44, fontWeight: 600, color: pen, clipPath: `inset(0 ${100 - p * 100}% 0 0)`, whiteSpace: 'nowrap' }}>{n}</span>
+                  </div>
+                  <div style={{ borderTop: `2px solid ${C.ink}`, marginTop: 4, paddingTop: 6, fontSize: R ? 22 : 22, fontWeight: 760, color: C.muted, letterSpacing: '0.08em' }}>{scene.sign!.roles[k].toUpperCase()}</div>
+                </div>
+              );
+            }) : null}
+          </div>
+        </div>
+        {scene.seal && frame >= sealF ? (() => {
+          const s = spring({ frame: frame - sealF, fps, config: { damping: 12, stiffness: 180, mass: 0.7 } });
+          return (
+            <div style={{ position: 'absolute', left: R ? 50 : 70, bottom: R ? 70 : 50, transform: `rotate(-8deg) scale(${interpolate(s, [0, 1], [1.8, 1])})`, opacity: Math.min(1, s * 1.4), border: `6px solid ${RED}`, borderRadius: 12, padding: '8px 22px', color: RED, fontSize: R ? 40 : 42, fontWeight: 900, letterSpacing: '0.14em', background: 'rgba(255,254,250,0.6)', mixBlendMode: 'multiply' }}>{scene.seal.text}</div>
+          );
+        })() : null}
       </div>
     </AbsoluteFill>
   );

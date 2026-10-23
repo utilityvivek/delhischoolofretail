@@ -182,7 +182,7 @@ and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
 
-**Documentary mode (owner liked it; use it for course 3, "Difficult Customers, Simple Solutions").** `"mode": "doc"` in lesson.json switches the
+**Documentary mode (owner rule: the default style for new lessons from course 4 topic 11 on; scenes show what the voice is saying, line by line).** `"mode": "doc"` in lesson.json switches the
 lesson to a documentary look: `docshot` scenes (full-bleed illustration with film framing:
 `visual.zoom`/`focusY`/first-beat `camera`, a slow `push`, optional `grade`, `tag`, `stamp`,
 `lowerThird`, and overlays `meter`, `talk`, `notes`; `reel` overrides the framing for 9:16),
@@ -214,11 +214,13 @@ lane opens, the wrong move (back of the line rushes) then the right move (front 
 `dochourglass` (what makes a wait feel long vs short, pair by pair) and `docreceipt` (a POS receipt
 printing the recap with a total), `docphone` (phone close-up: `message` thread, `call` screen with live
 transcript, or `reminder`; a `side` card ticks points off), `docaxis` (trust scale with pins and a bracket)
-and `docweek` (week planner recap), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
+and `docweek` (week planner recap), `doctally` (day-end closing sheet on a clipboard: per mode the POS figure and the counted
+figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws two signatures and `seal` stamps it), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
 meter on reels). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
-in a blazer via `managerLook`). Vary the devices from one doc lesson
+in a blazer via `managerLook`). Any regular device (`drawer`, `calc` …) can sit in a doc lesson: it is shown as a paper insert on the
+stage. The `cashdesk` set draws a `manager` too. Vary the devices from one doc lesson
 to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 
@@ -381,7 +383,8 @@ three for a new course and let the owner pick:
    one-page `npm run pdf` are retired.
 6. Spot-check frames against captions, send both MP4s (and the PDF), and commit on the working branch (never `main`, no PR unless asked).
 
-Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell`.
+Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE` set to the headless shell under `/opt/pw-browsers/` (e.g.
+`chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`; the version folder changes, so `ls` it), after `npm ci` in `videos/`.
 
 ## Related skills
 

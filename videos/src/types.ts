@@ -891,6 +891,17 @@ export type Scene = SceneBase &
         source?: string;
       }
     | {
+        // day-end closing sheet on a clipboard: per mode the POS figure and the counted figure, then a
+        // tick (mila) or a red gap pill; optional register note, two signatures and a SEALED stamp
+        type: 'doctally';
+        title: string;
+        sub?: string;
+        rows: { label: string; pos: number; actual: number; at?: string; delay?: number; check?: { at?: string; delay?: number } }[];
+        note?: { text: string; at?: string; delay?: number };
+        sign?: { names: [string, string]; roles: [string, string]; at?: string; delay?: number };
+        seal?: { text: string; at?: string; delay?: number };
+      }
+    | {
         // a POS receipt printing out line by line as the recap, with a total
         type: 'docreceipt';
         head: string;

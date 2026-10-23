@@ -477,8 +477,9 @@
           "slug": "end-of-day-cash-closing-aur-tally",
           "pdf": "Checklist: end-of-day cash closing",
           "review": false,
-          "status": "todo",
-          "titleHi": "End of day: cash closing aur tally"
+          "status": "done",
+          "titleHi": "End of day: cash closing aur tally",
+          "lessonSlug": "din-ka-hisaab"
         }
       ],
       "titleHi": "Counter pe champion"

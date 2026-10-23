@@ -361,6 +361,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <CashDesk x={680} width={660} print={visual.printing && !(visual.printing.tear !== undefined && frame >= at(visual.printing.at, 0) + Math.round(visual.printing.tear * fps)) ? interpolate(frame - at(visual.printing.at, 0) - Math.round((visual.printing.delay ?? 0) * fps), [0, 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0} />
             {custEl}
+            {mgrEl}
             {(visual.alerts?.items ?? []).map((a, i) => {
               const sp: { x: number; y: number; ax?: number; ay?: number } = cashDeskSpots(680)[a.spot];
               const f = at(visual.alerts?.at, 0) + Math.round((a.delay ?? 0) * fps);
