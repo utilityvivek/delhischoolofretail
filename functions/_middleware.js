@@ -41,6 +41,8 @@ class LinkFixer {
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
+  // Claude Code skills are kept in the repo but are not part of the website
+  if (url.pathname.startsWith('/.claude/')) return new Response('Not found', { status: 404 });
   const hosts = hostsFrom(env, url);
   const here = hosts && hostSide(url.hostname, hosts);
   if (!here || url.pathname.startsWith('/api/')) return next();
