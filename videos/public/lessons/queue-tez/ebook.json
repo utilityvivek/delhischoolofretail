@@ -1,0 +1,178 @@
+{
+  "title": "Keeping the Queue Moving",
+  "subtitle": "Tez matlab jaldbaazi nahi. Taiyaar counter, scan ke saath sawaal, aur atke item par line kabhi nahi rukti.",
+  "learn": [
+    "Counter par samay kahan jaata hai",
+    "Har bill ka rhythm: chaar aadatein",
+    "Lambi line par signal, aur rush mein vinamrata"
+  ],
+  "readTime": "4 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Keeping the Queue Moving",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Line ruk kyon rahi hai?"
+        },
+        {
+          "t": "p",
+          "text": "Shaam ka rush. Rohit ke counter par paanch log hain, aur har bill atak-atak kar chal raha hai. Rohit dheema nahi hai; uska samay chhoti cheezon mein ja raha hai: carry bag dhoondhna, chhutte ke liye rukna, aur price check ke liye counter chhod dena. Queue tez chalane ka matlab jaldbaazi nahi; matlab hai har bill bina ruke, sahi aur saaf."
+        },
+        {
+          "t": "two",
+          "leftTitle": "Samay yahan jaata hai",
+          "left": [
+            "Bags, chhutta ya roll khatam, beech bill mein dhoondhna",
+            "Total ke baad poochhna: 'Payment kaise karenge?'",
+            "Price check ke liye khud counter chhodna",
+            "Ek bill ke beech doosra customer"
+          ],
+          "rightTitle": "Samay yahan bachta hai",
+          "right": [
+            "Rush se pehle counter taiyaar",
+            "Scan ke saath payment aur bag ka sawaal",
+            "Atke item par runner ya supervisor",
+            "Ek waqt, ek bill"
+          ]
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Rush",
+              "Din ke woh ghante jab line sabse lambi hoti hai."
+            ],
+            [
+              "Runner",
+              "Floor ka saathi jo price check ya item laane mein madad karta hai."
+            ],
+            [
+              "Signal",
+              "Supervisor ko bataana ki line lambi ho rahi hai (store ka tareeka)."
+            ],
+            [
+              "Bagging",
+              "Scan ke saath saamaan bag mein rakhna."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Kya karein",
+          "title": "Har bill ka rhythm"
+        },
+        {
+          "t": "stepstrip",
+          "title": "Chaar aadatein",
+          "steps": [
+            {
+              "word": "Taiyaar",
+              "do": "Rush se pehle bags, chhutta, printer roll haath ke paas",
+              "say": ""
+            },
+            {
+              "word": "Sawaal",
+              "do": "Scan karte-karte payment aur carry bag poochhiye",
+              "say": "Ma'am, payment kaise karenge? Carry bag chahiye?"
+            },
+            {
+              "word": "Bhaari pehle",
+              "do": "Bhaari saamaan pehle, naazuk baad mein; bagging saath-saath",
+              "say": ""
+            },
+            {
+              "word": "Madad",
+              "do": "Item atke toh line mat rokiye; runner ya supervisor",
+              "say": "Ek minute, ma'am, main madad bulaata hoon."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Kyun kaam karta hai",
+          "text": "Jo cheez total ke baad poochhi jaati hai, woh har bill mein kuch second jodti hai. Wahi sawaal scan ke saath poochha jaaye, toh total aate hi payment taiyaar hota hai, aur line bina ruke chalti hai."
+        },
+        {
+          "t": "checks",
+          "title": "Rush se pehle: counter check",
+          "cols": 2,
+          "items": [
+            "Carry bags gine hue, haath ke paas",
+            "Chhutta: chhote note aur sikke",
+            "Printer roll, aur ek spare",
+            "Card machine aur UPI QR chalu",
+            "Pen, bag clip, sticker",
+            "Supervisor ka signal kaise dena hai, pata"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Counter par",
+          "title": "Lambi line, shaant counter"
+        },
+        {
+          "t": "ifthen",
+          "title": "Aam situations",
+          "rows": [
+            {
+              "if": "Line lambi hone lagi",
+              "do": "Supervisor ko signal; counter kab khulega, store ka rule",
+              "say": "(Supervisor ko) Counter 2 par line lambi ho rahi hai."
+            },
+            {
+              "if": "Barcode nahi chala / price check",
+              "do": "Line mat rokiye; runner ya supervisor",
+              "say": "Ma'am, ek minute, main abhi check karwata hoon."
+            },
+            {
+              "if": "Agla customer bechain",
+              "do": "Nazar milaaiye, ek line boliye",
+              "say": "Bas ek minute, ma'am."
+            },
+            {
+              "if": "Naya counter khula",
+              "do": "Line mein sabse aage wale ko bulaaiye",
+              "say": "Line mein sabse aage, idhar aaiye."
+            }
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Kabhi nahi",
+          "left": [
+            "Counter chhodkar khud item dhoondhna",
+            "Ek saath do customers ke bill",
+            "Jaldi mein item bina scan bag mein"
+          ],
+          "rightTitle": "Hamesha",
+          "right": [
+            "Pehle se taiyaar counter",
+            "Scan ke saath sawaal",
+            "Lambi line par signal"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Tez matlab bina ruke, jaldbaazi nahi.",
+          "hl": "bina ruke",
+          "sub": "Har bill sahi, saaf, aur line chalti rahe."
+        }
+      ]
+    }
+  ]
+}
