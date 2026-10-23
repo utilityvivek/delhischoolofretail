@@ -682,7 +682,7 @@ export type Scene = SceneBase &
         tag?: string; // small corner tag, e.g. "Udaaharan"
         stamp?: { text: string; at?: string; delay?: number };
         lowerThird?: { name: string; role: string; side?: 'left' | 'right'; at?: string; delay?: number }; // side: landscape only
-        meter?: { label: string; reelTop?: number; points: { value: number; at?: string; delay?: number }[] };
+        meter?: { label: string; reelTop?: number; hideValue?: boolean; points: { value: number; at?: string; delay?: number }[] };
         talk?: { rows: { who: string; color: 'coral' | 'lime'; segments: [number, number][] }[]; at?: string; seconds: number };
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
@@ -913,6 +913,22 @@ export type Scene = SceneBase &
           time?: string;
           at?: string;
           delay?: number;
+          status?: { kind: 'ok' | 'fixed' | 'note'; text: string; at?: string; delay?: number };
+        }[];
+        foot?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // the store's switch plate: one rocker per system, labelled on cue, flipped on with a lit LED on its
+        // own cue, then an optional status chip (ok / fixed / note) under it
+        type: 'docswitch';
+        title?: string;
+        switches: {
+          label: string;
+          sub?: string;
+          icon: IconName;
+          at?: string;
+          delay?: number;
+          on?: { at?: string; delay?: number };
           status?: { kind: 'ok' | 'fixed' | 'note'; text: string; at?: string; delay?: number };
         }[];
         foot?: { text: string; at?: string; delay?: number };

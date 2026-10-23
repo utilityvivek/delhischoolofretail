@@ -296,7 +296,7 @@ const Meter: React.FC<{ meter: NonNullable<Extract<Scene, { type: 'docshot' }>['
   return (
     <div style={{ position: 'absolute', right, top, width: W, height: H, background: 'rgba(14,15,18,0.62)', borderRadius: 14, fontFamily: FONT }}>
       <div style={{ position: 'absolute', left: 18, top: 12, fontSize: L.isReel ? 28 : 24, fontWeight: 760, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.85)' }}>{meter.label}</div>
-      <div style={{ position: 'absolute', right: 18, top: 10, fontSize: L.isReel ? 34 : 30, fontWeight: 800, color: cur > 0.6 ? RED : C.surface, fontVariantNumeric: 'tabular-nums' }}>{Math.round(cur * 100)}</div>
+      <div style={{ position: 'absolute', right: 18, top: 10, fontSize: L.isReel ? 34 : 30, fontWeight: 800, color: cur > 0.6 ? RED : C.surface, fontVariantNumeric: 'tabular-nums' }}>{meter.hideValue ? '' : Math.round(cur * 100)}</div>
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
         <line x1={10} y1={H - 30} x2={W - 10} y2={H - 30} stroke="rgba(255,255,255,0.25)" strokeWidth={2} />
         <path d={path} stroke={RED} strokeWidth={5} fill="none" strokeLinejoin="round" strokeLinecap="round" />
@@ -2420,6 +2420,81 @@ export const DocRoute: React.FC<{ scene: Extract<Scene, { type: 'docroute' }> }>
       ) : null}
       {scene.foot && frame >= footF ? (
         <div style={{ position: 'absolute', left: 0, right: 0, top: R ? box.y - 72 : 140, display: 'flex', justifyContent: 'center', opacity: interpolate(frame - footF, [0, 10], [0, 1], clamp) }}>
+          <span style={{ background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '10px 28px', fontSize: R ? 32 : 28, fontWeight: 840 }}>{scene.foot.text}</span>
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "Lights, Music, AC and Signage Check"
+
+// The store's switch plate in close-up: a brushed plate with one rocker per
+// system. Each label lights on its cue, the rocker flips up with a lime LED on
+// its `on` cue, and a status chip can follow. Two rows of two on reels.
+export const DocSwitch: React.FC<{ scene: Extract<Scene, { type: 'docswitch' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const n = scene.switches.length;
+  const cols = R ? 2 : n;
+  const cell = R ? { w: 380, h: 420 } : { w: 300, h: 420 };
+  const gap = R ? 40 : 34;
+  const plateW = cols * cell.w + (cols - 1) * gap + (R ? 100 : 120);
+  const rows = Math.ceil(n / cols);
+  const plateH = rows * cell.h + (rows - 1) * gap + (R ? 100 : 90);
+  const top = R ? 400 : 250;
+  const footF = cue(scene.foot, Infinity);
+  const TONE = { ok: { bg: C.lime, fg: C.ink, mark: '✓' }, fixed: { bg: '#FFFFFF', fg: C.ink, mark: '✓' }, note: { bg: '#F2B84B', fg: C.ink, mark: '✎' } } as const;
+  return (
+    <AbsoluteFill style={{ background: '#2E2B27', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #4A4540 0%, #1C1A17 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 150, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', left: width / 2 - plateW / 2, top, width: plateW, height: plateH, transform: `scale(${push})`, transformOrigin: '50% 40%', borderRadius: 26, background: 'linear-gradient(160deg, #E4E2DD 0%, #C9C6BF 55%, #B7B3AB 100%)', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.85), inset 0 2px 0 rgba(255,255,255,0.7)' }}>
+        {[[18, 18], [plateW - 30, 18], [18, plateH - 30], [plateW - 30, plateH - 30]].map(([x, y], k) => (
+          <div key={k} style={{ position: 'absolute', left: x, top: y, width: 12, height: 12, borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, #F2F1EE, #8E8A83)' }} />
+        ))}
+        <div style={{ position: 'absolute', left: R ? 50 : 60, top: R ? 50 : 45, display: 'grid', gridTemplateColumns: `repeat(${cols}, ${cell.w}px)`, gap }}>
+          {scene.switches.map((sw, i) => {
+            const lf = cue(sw, 15 + i * 25);
+            const of = sw.on ? cue(sw.on, Infinity) : Infinity;
+            const sf = sw.status ? cue(sw.status, Infinity) : Infinity;
+            const shown = interpolate(frame - lf, [0, 10], [0.25, 1], clamp);
+            const flip = frame >= of ? spring({ frame: frame - of, fps, config: { damping: 14, stiffness: 260, mass: 0.6 } }) : 0;
+            const glow = frame >= of ? 0.75 + 0.25 * Math.sin((frame - of) * 0.25) : 0;
+            const ss = frame >= sf ? spring({ frame: frame - sf, fps, config: SPRING.snappy }) : 0;
+            const tone = sw.status ? TONE[sw.status.kind] : TONE.ok;
+            return (
+              <div key={i} style={{ height: cell.h, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: shown }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: C.ink, borderRadius: 999, padding: '8px 18px 8px 10px' }}>
+                  <span style={{ width: R ? 40 : 34, height: R ? 40 : 34, borderRadius: '50%', background: flip > 0.5 ? C.lime : '#3A3D45', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Icon name={sw.icon} size={R ? 24 : 20} color={flip > 0.5 ? C.ink : '#C9CBD1'} />
+                  </span>
+                  <span style={{ fontSize: R ? 34 : 28, fontWeight: 840, color: '#FFFFFF' }}>{sw.label}</span>
+                </div>
+                {/* rocker */}
+                <div style={{ position: 'relative', width: R ? 150 : 130, height: R ? 210 : 180, borderRadius: 18, background: 'linear-gradient(180deg, #F6F5F2, #D9D6D0)', boxShadow: 'inset 0 0 0 3px #A9A59D, 0 10px 16px -8px rgba(0,0,0,0.5)' }}>
+                  <div style={{ position: 'absolute', left: 14, right: 14, top: 14, bottom: 14, borderRadius: 12, background: flip > 0.5 ? '#E9F8B8' : '#ECEAE6', transform: `perspective(400px) rotateX(${interpolate(flip, [0, 1], [-16, 16])}deg)`, boxShadow: `inset 0 ${interpolate(flip, [0, 1], [-14, 14])}px 18px rgba(0,0,0,0.18)` }}>
+                    <div style={{ position: 'absolute', left: '50%', top: interpolate(flip, [0, 1], [70, 18]) + '%', width: 34, height: 8, marginLeft: -17, borderRadius: 4, background: flip > 0.5 ? '#6E9A12' : '#A9A59D' }} />
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span style={{ width: 18, height: 18, borderRadius: '50%', background: glow > 0 ? C.lime : '#5B5F68', boxShadow: glow > 0 ? `0 0 ${18 * glow}px ${C.lime}` : 'none', border: '2px solid #2A2C30' }} />
+                  <span style={{ fontSize: R ? 24 : 22, fontWeight: 800, letterSpacing: '0.14em', color: glow > 0 ? '#2F3A12' : '#6A6C75' }}>{glow > 0 ? 'ON' : 'OFF'}</span>
+                </div>
+                {sw.sub ? <span style={{ fontSize: R ? 24 : 21, fontWeight: 650, color: '#45474F', textAlign: 'center', maxWidth: cell.w - 20 }}>{sw.sub}</span> : null}
+                {sw.status && ss > 0 ? (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 16px', borderRadius: 999, background: tone.bg, color: tone.fg, border: `3px solid ${C.ink}`, fontSize: R ? 24 : 21, fontWeight: 840, transform: `scale(${0.6 + 0.4 * ss})` }}>{tone.mark} {sw.status.text}</span>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      {scene.foot && frame >= footF ? (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: R ? top - 82 : top + plateH + 26, display: 'flex', justifyContent: 'center', opacity: interpolate(frame - footF, [0, 10], [0, 1], clamp) }}>
           <span style={{ background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '10px 28px', fontSize: R ? 32 : 28, fontWeight: 840 }}>{scene.foot.text}</span>
         </div>
       ) : null}

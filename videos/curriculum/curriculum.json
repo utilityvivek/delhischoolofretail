@@ -507,8 +507,9 @@
           "slug": "lights-music-ac-signage-check",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Lights, music, AC, signage check"
+          "status": "done",
+          "titleHi": "Lights, music, AC, signage check",
+          "lessonSlug": "mahaul-check"
         },
         {
           "n": 3,
