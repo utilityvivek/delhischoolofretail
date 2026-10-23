@@ -13,7 +13,7 @@ export const pointDelay = (i: number) => 8 + i * 14;
 export const Points: React.FC<{ scene: Extract<Scene, { type: 'points' }> }> = ({ scene }) => {
   const { frame, fps, at } = useScene();
   const L = useLayout();
-  const starts = scene.items.map((it, i) => at(it.at, pointDelay(i)));
+  const starts = scene.items.map((it, i) => at(it.at, pointDelay(i)) + Math.round((it.delay ?? 0) * fps));
   const activeIdx = starts.reduce((acc, s, i) => (frame >= s ? i : acc), -1);
   const v = scene.visual;
   const many = scene.items.length > 3;

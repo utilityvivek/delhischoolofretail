@@ -28,7 +28,7 @@ export const Flow: React.FC<{ scene: Extract<Scene, { type: 'flow' }> }> = ({ sc
   const { frame, fps, at } = useScene();
   const L = useLayout();
   const R = L.isReel;
-  const starts = scene.steps.map((s, i) => at(s.at, flowDelay(i)));
+  const starts = scene.steps.map((s, i) => at(s.at, flowDelay(i)) + Math.round((s.delay ?? 0) * fps));
   const active = starts.reduce((acc, s, i) => (frame >= s ? i : acc), -1);
   const title = spring({ frame, fps, config: SPRING.snappy });
 

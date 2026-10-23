@@ -55,7 +55,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       }
       case 'points':
-        s.items.forEach((it, j) => add('click', at(it.at, startF, pointDelay(j)) + 2, 0.45));
+        s.items.forEach((it, j) => add('click', at(it.at, startF, pointDelay(j)) + Math.round((it.delay ?? 0) * fps) + 2, 0.45));
         break;
       case 'chat':
         s.messages.forEach((m, j) => add('pop-high', at(m.at, startF, chatDelay(j)) + Math.round((m.delay ?? 0) * fps) + 3, 0.34));
@@ -76,7 +76,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.note) add('pop', at(s.note.at, startF, 0) + 3, 0.45);
         break;
       case 'flow':
-        s.steps.forEach((st, j) => add('pop', at(st.at, startF, flowDelay(j)) + 3, 0.42));
+        s.steps.forEach((st, j) => add('pop', at(st.at, startF, flowDelay(j)) + Math.round((st.delay ?? 0) * fps) + 3, 0.42));
         break;
       case 'chain':
         add('pop', startF + 8, 0.4);
@@ -107,8 +107,8 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         s.items.forEach((it, j) => add('pop', at(it.at, startF, timelineDelay(j)) + Math.round((it.delay ?? 0) * fps) + 3, 0.42));
         break;
       case 'split':
-        add('whoosh-soft', at(s.right.at, startF, 30), 0.32);
-        if (s.verdict) add('pop-high', at(s.verdict.at, startF, 0) + 3, 0.45);
+        add('whoosh-soft', at(s.right.at, startF, 30) + Math.round((s.right.delay ?? 0) * fps), 0.32);
+        if (s.verdict) add('pop-high', at(s.verdict.at, startF, 0) + Math.round((s.verdict.delay ?? 0) * fps) + 3, 0.45);
         break;
       case 'fab':
         s.rows.forEach((r, ri) => r.cells.forEach((c, ci) => add(ci === r.cells.length - 1 ? 'pop' : 'click', at(c.at, startF, 20 + ri * 40 + ci * 12) + Math.round((c.delay ?? 0) * fps) + 2, 0.38)));
@@ -188,8 +188,8 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       }
       case 'signals':
-        s.items.forEach((it, j) => add('pop-high', at(it.at, startF, 10 + j * 40) + 2, 0.4));
-        if (s.note) add('pop', at(s.note.at, startF, 0) + 3, 0.4);
+        s.items.forEach((it, j) => add('pop-high', at(it.at, startF, 10 + j * 40) + Math.round((it.delay ?? 0) * fps) + 2, 0.4));
+        if (s.note) add('pop', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);
         break;
       case 'decode': {
         const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);

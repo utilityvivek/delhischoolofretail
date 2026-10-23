@@ -386,6 +386,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <QueueLine x={1160} count={visual.queue ?? 3} gap={115} />
             {assocEl}
             {custEl}
+            {mgrEl}
             <CheckoutLane x={1560} n={2} open />
             <CheckoutLane x={2060} n={3} open={!!visual.laneOpen} />
             {measureEl}

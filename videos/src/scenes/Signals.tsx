@@ -14,9 +14,9 @@ export const Signals: React.FC<{ scene: Extract<Scene, { type: 'signals' }> }> =
   const { frame, fps, at } = useScene();
   const L = useLayout();
   const R = L.isReel;
-  const starts = scene.items.map((it, i) => at(it.at, 10 + i * 40));
+  const starts = scene.items.map((it, i) => at(it.at, 10 + i * 40) + Math.round((it.delay ?? 0) * fps));
   const active = starts.reduce((acc, s, i) => (frame >= s ? i : acc), -1);
-  const noteF = scene.note ? at(scene.note.at, 0) : Infinity;
+  const noteF = scene.note ? at(scene.note.at, 0) + Math.round((scene.note.delay ?? 0) * fps) : Infinity;
   const np = spring({ frame: Number.isFinite(noteF) ? frame - noteF : -1, fps, config: SPRING.pop });
   const title = spring({ frame, fps, config: SPRING.snappy });
   const lamp = R ? 90 : 110;

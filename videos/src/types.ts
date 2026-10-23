@@ -21,7 +21,7 @@ export type Scene = SceneBase &
     | { type: 'story'; visual: Visual }
     | { type: 'tag'; head: string; title: string; price: string; unit?: string; meta?: string }
     | { type: 'bigNumber'; value: string; unit: string; caption?: string; icon?: IconName; countdown?: boolean }
-    | { type: 'points'; title?: string; items: { icon: IconName; text: string; at?: string }[]; visual?: Visual }
+    | { type: 'points'; title?: string; items: { icon: IconName; text: string; at?: string; delay?: number }[]; visual?: Visual }
     | {
         type: 'chat';
         setting: string;
@@ -42,7 +42,7 @@ export type Scene = SceneBase &
         focus?: { row: number; at: string }[];
       }
     | { type: 'pace'; title?: string; bars: { label: string; value: number; display?: string; at?: string }[]; note?: { text: string; at?: string } }
-    | { type: 'flow'; title?: string; steps: { title: string; text: string; at?: string }[] }
+    | { type: 'flow'; title?: string; steps: { title: string; text: string; at?: string; delay?: number }[] }
     | {
         type: 'chain';
         labels?: [string, string]; // pill above: before / after switchAt
@@ -81,8 +81,8 @@ export type Scene = SceneBase &
     | {
         type: 'split';
         left: { label: string; visual: Visual; tone?: 'bad' | 'good' };
-        right: { label: string; visual: Visual; tone?: 'bad' | 'good'; at?: string };
-        verdict?: { text: string; at: string; side: 'left' | 'right' };
+        right: { label: string; visual: Visual; tone?: 'bad' | 'good'; at?: string; delay?: number };
+        verdict?: { text: string; at: string; delay?: number; side: 'left' | 'right' };
       }
     | {
         type: 'fab';
@@ -163,8 +163,8 @@ export type Scene = SceneBase &
     | {
         type: 'signals';
         title?: string;
-        items: { color: 'green' | 'yellow' | 'red'; title: string; text: string; at?: string }[];
-        note?: { text: string; at?: string };
+        items: { color: 'green' | 'yellow' | 'red'; title: string; text: string; at?: string; delay?: number }[];
+        note?: { text: string; at?: string; delay?: number };
       }
     | {
         type: 'decode';
