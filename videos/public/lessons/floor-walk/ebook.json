@@ -1,0 +1,165 @@
+{
+  "title": "Before Opening: The 20-Minute Floor Walk",
+  "subtitle": "Store khulne se pehle, bahar se andar, customer ki nazar se. Har stop par dekhiye, theek kijiye, ya note kijiye.",
+  "learn": [
+    "Opening floor walk kya hai, aur customer ki nazar kyon",
+    "Walk ka raasta aur har stop par kya dekhna hai",
+    "Kya wahin theek karein, kya log mein likhein"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Before Opening: The Floor Walk",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Pehla customer kya dekhega?"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Shanivaar, subah 10:40. Mall ke ek fashion store ko 11 baje khulna hai. Store manager Ritu aur associate Neha main darwaaze se andar aati hain, bilkul waise jaise pehla customer aayega, aur poore floor ka ek chakkar lagaati hain."
+        },
+        {
+          "t": "p",
+          "text": "Opening floor walk ka matlab hai: store khulne se pehle, lagbhag 20 minute mein, customer ki nazar se poore floor ko dekhna. Andar se kaam karte hue hum kai cheezein dekh hi nahi paate: ek purana tag, trial room mein pade kapde, ya exit ke saamne rakha carton. Customer ke raaste par chalne se yeh sab saamne aa jaata hai."
+        },
+        {
+          "t": "cards",
+          "cols": 3,
+          "items": [
+            {
+              "icon": "search",
+              "t": "Dekhiye",
+              "d": "Customer ke raaste par, unki nazar se."
+            },
+            {
+              "icon": "hands",
+              "t": "Theek kijiye",
+              "d": "Chhoti cheez, wahin aur usi waqt."
+            },
+            {
+              "icon": "chat",
+              "t": "Note kijiye",
+              "d": "Jo aapke haath mein nahi, use log mein likhiye aur bataaiye."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Raasta",
+          "title": "Har stop par kya dekhein"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Entrance",
+              "d": "Glass saaf, offer aur signage seedhe, darwaaze ke saamne koi rukaavat nahi.",
+              "ex": "Pehla impression yahin banta hai."
+            },
+            {
+              "t": "Racks aur shelves",
+              "d": "Stock bhara hua, sizes kram mein, har item par sahi price tag.",
+              "ex": "Tag par shak ho toh POS se daam check kijiye; andaaze se kabhi nahi."
+            },
+            {
+              "t": "Trial rooms",
+              "d": "Saaf aur khaali, hangers aur hooks theek, lock aur mirror kaam kar rahe.",
+              "ex": "Lock kharab ho toh room band, aur log mein entry."
+            },
+            {
+              "t": "Peeche ka raasta aur fire exit",
+              "d": "Exit ka raasta poori tarah khula: carton, trolley ya stock kuch bhi saamne nahi.",
+              "ex": "Yeh hamesha turant theek hota hai."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Raasta tay rakhiye",
+          "text": "Har din ek hi kram mein chaliye, entrance se andar ki taraf. Tay raaste par koi jagah chhootti nahi, aur walk 20 minute mein poora ho jaata hai. Aapke store ka raasta aur samay store manager tay karte hain."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Theek ya note",
+          "title": "Kya wahin, kya log mein"
+        },
+        {
+          "t": "table",
+          "title": "Udaaharan: Ritu aur Neha ka walk",
+          "head": [
+            "Samay",
+            "Stop",
+            "Kya mila",
+            "Kya kiya"
+          ],
+          "rows": [
+            [
+              "10:42",
+              "Entrance",
+              "Sab theek",
+              "Kuch nahi"
+            ],
+            [
+              "10:46",
+              "Racks",
+              "Jacket par purana tag",
+              "POS se check, sahi tag lagaaya"
+            ],
+            [
+              "10:50",
+              "Trial rooms",
+              "Kal ke kapde, hangers",
+              "Wapas floor par"
+            ],
+            [
+              "10:51",
+              "Trial rooms",
+              "Room 3 ka lock kharab",
+              "Log mein likha, maintenance ko bataaya, room band"
+            ],
+            [
+              "10:54",
+              "Fire exit",
+              "Saamne carton",
+              "Turant stockroom mein"
+            ]
+          ],
+          "hl": [
+            3
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Opening walk checklist (print kijiye)",
+          "cols": 2,
+          "items": [
+            "Entrance: glass saaf, sign seedha",
+            "Darwaaza aur raasta khula",
+            "Racks: stock aur sizes",
+            "Har item par sahi price tag",
+            "Trial rooms saaf aur khaali",
+            "Trial room lock aur mirror",
+            "Fire exit ka raasta khula",
+            "Jo baaki hai, log mein likha"
+          ]
+        }
+      ]
+    }
+  ]
+}

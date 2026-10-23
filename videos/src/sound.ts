@@ -732,6 +732,16 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('whoosh-soft', startF + 2, 0.22);
         s.pairs.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 50) + Math.round((x.delay ?? 0) * fps) + 2, 0.28));
         break;
+      case 'docroute': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.stops.forEach((st, j) => {
+          add('whoosh-soft', d(st, 15 + j * 40), 0.2);
+          add('tick', d(st, 15 + j * 40) + 22, 0.28);
+          if (st.status) add(st.status.kind === 'note' ? 'click' : 'pop', d(st.status, 0) + 2, 0.32);
+        });
+        if (s.foot) add('chime', d(s.foot, 0) + 2, 0.26);
+        break;
+      }
       case 'doctally': {
         const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
         s.rows.forEach((r, j) => {

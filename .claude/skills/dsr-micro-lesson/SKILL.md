@@ -215,12 +215,13 @@ lane opens, the wrong move (back of the line rushes) then the right move (front 
 printing the recap with a total), `docphone` (phone close-up: `message` thread, `call` screen with live
 transcript, or `reminder`; a `side` card ticks points off), `docaxis` (trust scale with pins and a bracket)
 and `docweek` (week planner recap), `doctally` (day-end closing sheet on a clipboard: per mode the POS figure and the counted
-figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws two signatures and `seal` stamps it), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
+figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws two signatures and `seal` stamps it), `docroute` (top-down store plan: the walk route draws stop by stop
+from the entrance, a status chip per stop (`ok` / `fixed` / `note`) and a clock with each stop's `time`), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
 meter on reels). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
 in a blazer via `managerLook`). Any regular device (`drawer`, `calc` …) can sit in a doc lesson: it is shown as a paper insert on the
-stage. The `cashdesk` set draws a `manager` too. Vary the devices from one doc lesson
+stage. The `cashdesk`, `fashion` and `trialroom` sets draw a `manager` too; with a `tracker`, `flags` sit below it. Vary the devices from one doc lesson
 to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 

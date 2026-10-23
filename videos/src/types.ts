@@ -902,6 +902,22 @@ export type Scene = SceneBase &
         seal?: { text: string; at?: string; delay?: number };
       }
     | {
+        // top-down floor plan of the store: the walk route draws stop by stop from the entrance, a dot
+        // walks it, each stop gets a status chip (ok / fixed / note) and a wall clock shows the stop's time
+        type: 'docroute';
+        title?: string;
+        stops: {
+          label: string;
+          sub?: string;
+          pos?: [number, number]; // fractions of the plan; defaults follow a U from the entrance
+          time?: string;
+          at?: string;
+          delay?: number;
+          status?: { kind: 'ok' | 'fixed' | 'note'; text: string; at?: string; delay?: number };
+        }[];
+        foot?: { text: string; at?: string; delay?: number };
+      }
+    | {
         // a POS receipt printing out line by line as the recap, with a total
         type: 'docreceipt';
         head: string;

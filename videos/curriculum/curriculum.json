@@ -497,8 +497,9 @@
           "slug": "opening-se-pehle-20-minute-ka-floor-walk",
           "pdf": "Checklist: store opening",
           "review": false,
-          "status": "todo",
-          "titleHi": "Opening se pehle: 20 minute ka floor walk"
+          "status": "done",
+          "titleHi": "Opening se pehle: 20 minute ka floor walk",
+          "lessonSlug": "floor-walk"
         },
         {
           "n": 2,

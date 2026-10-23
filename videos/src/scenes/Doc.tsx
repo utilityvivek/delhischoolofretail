@@ -116,7 +116,7 @@ export const DocShot: React.FC<{ scene: Extract<Scene, { type: 'docshot' }> }> =
       {scene.freeze && frozen ? <Callouts callouts={scene.freeze.callouts} f0={freezeF} /> : null}
       {scene.tracker ? <Tracker tracker={scene.tracker} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
       {scene.clock ? <Stopwatch clock={scene.clock} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
-      {scene.flags ? <Flags flags={scene.flags} top={imgTop + (R ? 236 : 30)} right={pad} /> : null}
+      {scene.flags ? <Flags flags={scene.flags} top={imgTop + (R ? 236 : 30) + (scene.tracker ? (R ? 64 : 56) : 0)} right={pad} /> : null}
       {scene.promise ? <PromiseTag promise={scene.promise} top={imgTop + (R ? 290 : 80)} right={pad + 20} /> : null}
       {scene.trip ? <Trip trip={scene.trip} left={pad} top={imgTop + (R ? 236 : 30)} /> : null}
     </AbsoluteFill>
@@ -2326,6 +2326,103 @@ export const DocTally: React.FC<{ scene: Extract<Scene, { type: 'doctally' }> }>
           );
         })() : null}
       </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "Before Opening: The Floor Walk"
+
+// A top-down plan of the store on the night background. From the entrance the
+// walk route draws to each stop on its cue while a dot walks it; each stop can
+// then get a status chip (lime ok, ink fixed, amber note) and the clock in the
+// corner shows the time at the latest stop.
+const ROUTE_POS: [number, number][] = [[0.1, 0.9], [0.14, 0.42], [0.5, 0.14], [0.86, 0.36], [0.8, 0.82]];
+export const DocRoute: React.FC<{ scene: Extract<Scene, { type: 'docroute' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width, height } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const box = R ? { x: 90, y: 400, w: width - 180, h: 840 } : { x: 400, y: 220, w: 1120, h: 480 };
+  const pts = scene.stops.map((st, i) => {
+    const [fx, fy] = st.pos ?? ROUTE_POS[i % ROUTE_POS.length];
+    return { x: box.x + fx * box.w, y: box.y + fy * box.h };
+  });
+  const door = { x: box.x + 0.1 * box.w, y: box.y + box.h };
+  const fs = scene.stops.map((st, i) => cue(st, 15 + i * 40));
+  const stF = scene.stops.map((st) => (st.status ? cue(st.status, Infinity) : Infinity));
+  const footF = cue(scene.foot, Infinity);
+  const SEG = 22; // frames to walk one leg
+  const legP = (i: number) => interpolate(frame - fs[i], [0, SEG], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  // the walker: on the newest leg that has started
+  let walker = door;
+  scene.stops.forEach((_, i) => {
+    if (frame >= fs[i]) {
+      const a = i === 0 ? door : pts[i - 1];
+      const t = legP(i);
+      walker = { x: a.x + (pts[i].x - a.x) * t, y: a.y + (pts[i].y - a.y) * t };
+    }
+  });
+  const reached = scene.stops.map((_, i) => frame >= fs[i] + SEG);
+  const lastTime = scene.stops.reduce<string | undefined>((acc, st, i) => (frame >= fs[i] && st.time ? st.time : acc), undefined);
+  const TONE = { ok: { bg: C.lime, fg: C.ink, mark: '✓' }, fixed: { bg: '#FFFFFF', fg: C.ink, mark: '✓' }, note: { bg: '#F2B84B', fg: C.ink, mark: '✎' } } as const;
+  const lbl = R ? 34 : 30;
+  return (
+    <AbsoluteFill style={{ background: NIGHT, overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, #1F2A3A 0%, #0E0F12 75%)' }} />
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 50%' }}>
+        <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
+          <defs>
+            <pattern id="dr-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 L0 0 0 40" fill="none" stroke="rgba(150,190,255,0.08)" strokeWidth="1.5" /></pattern>
+          </defs>
+          <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="url(#dr-grid)" />
+          {/* walls with a door gap */}
+          <path d={`M ${door.x - 70} ${box.y + box.h} L ${box.x} ${box.y + box.h} L ${box.x} ${box.y} L ${box.x + box.w} ${box.y} L ${box.x + box.w} ${box.y + box.h} L ${door.x + 70} ${box.y + box.h}`} fill="none" stroke="#C9D6EA" strokeWidth={6} strokeLinejoin="round" />
+          {scene.stops.map((_, i) => {
+            if (frame < fs[i]) return null;
+            const a = i === 0 ? door : pts[i - 1];
+            const b = pts[i];
+            const t = legP(i);
+            return <line key={i} x1={a.x} y1={a.y} x2={a.x + (b.x - a.x) * t} y2={a.y + (b.y - a.y) * t} stroke={C.lime} strokeWidth={5} strokeLinecap="round" strokeDasharray="14 12" opacity={0.95} />;
+          })}
+          {scene.stops.map((_, i) => (
+            <circle key={i} cx={pts[i].x} cy={pts[i].y} r={R ? 22 : 20} fill={reached[i] ? C.lime : '#1B2230'} stroke={reached[i] ? C.ink : '#6F7F99'} strokeWidth={4} />
+          ))}
+          {frame >= fs[0] ? <circle cx={walker.x} cy={walker.y} r={R ? 14 : 12} fill="#FFFFFF" stroke={C.lime} strokeWidth={5} /> : null}
+        </svg>
+        <div style={{ position: 'absolute', left: door.x - 90, top: box.y + box.h + 14, width: 180, textAlign: 'center', color: '#C9D6EA', fontSize: R ? 24 : 22, fontWeight: 800, letterSpacing: '0.16em' }}>↑ ENTRANCE</div>
+        {scene.stops.map((st, i) => {
+          const p = pts[i];
+          const on = interpolate(frame - fs[i], [SEG - 6, SEG + 6], [0, 1], clamp);
+          const left = p.x > box.x + box.w * 0.6;
+          const s = frame >= stF[i] ? spring({ frame: frame - stF[i], fps, config: SPRING.snappy }) : 0;
+          const tone = st.status ? TONE[st.status.kind] : TONE.ok;
+          return (
+            <div key={i} style={{ position: 'absolute', top: p.y - (R ? 40 : 36), ...(left ? { right: width - p.x + 36 } : { left: p.x + 36 }), opacity: on, display: 'flex', flexDirection: 'column', alignItems: left ? 'flex-end' : 'flex-start', gap: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ width: R ? 38 : 34, height: R ? 38 : 34, borderRadius: '50%', background: C.ink, border: `3px solid ${C.lime}`, color: C.lime, fontSize: R ? 22 : 20, fontWeight: 900, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+                <span style={{ fontSize: lbl, fontWeight: 840, color: '#FFFFFF', letterSpacing: '-0.01em' }}>{st.label}</span>
+              </div>
+              {st.sub ? <span style={{ fontSize: R ? 24 : 22, fontWeight: 620, color: '#9FB0C8' }}>{st.sub}</span> : null}
+              {st.status && s > 0 ? (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 16px', borderRadius: 999, background: tone.bg, color: tone.fg, border: `3px solid ${C.ink}`, fontSize: R ? 24 : 22, fontWeight: 840, transform: `scale(${0.6 + 0.4 * s})`, transformOrigin: left ? 'right center' : 'left center' }}>{tone.mark} {st.status.text}</span>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+      {scene.title ? <div style={{ position: 'absolute', left: R ? 90 : 400, top: R ? 300 : 160, fontSize: R ? 26 : 22, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null}
+      {lastTime ? (
+        <div style={{ position: 'absolute', right: R ? 90 : 400, top: R ? 280 : 140, display: 'flex', alignItems: 'center', gap: 12, background: '#1B2230', border: '3px solid #3A4760', borderRadius: 16, padding: R ? '10px 22px' : '8px 20px' }}>
+          <span style={{ fontSize: R ? 22 : 20, fontWeight: 800, letterSpacing: '0.14em', color: '#9FB0C8' }}>SAMAY</span>
+          <span style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: R ? 44 : 40, fontWeight: 900, color: '#FFFFFF' }}>{lastTime}</span>
+        </div>
+      ) : null}
+      {scene.foot && frame >= footF ? (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: R ? box.y - 72 : 140, display: 'flex', justifyContent: 'center', opacity: interpolate(frame - footF, [0, 10], [0, 1], clamp) }}>
+          <span style={{ background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '10px 28px', fontSize: R ? 32 : 28, fontWeight: 840 }}>{scene.foot.text}</span>
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

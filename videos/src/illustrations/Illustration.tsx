@@ -278,6 +278,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <TrialRooms x={760} open={visual.trialOpen ?? -1} />
             {assocEl}
             {custEl}
+            {mgrEl}
           </>
         ) : visual.set === 'fashion' ? (
           <>
@@ -289,6 +290,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <BillingCounter x={1110} width={440} />
             {custEl}
+            {mgrEl}
             {measureEl}
           </>
         ) : visual.set === 'gadget' ? (
