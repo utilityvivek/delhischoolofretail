@@ -467,8 +467,9 @@
           "slug": "queue-ko-tez-chalana",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Queue ko tez chalana"
+          "status": "done",
+          "titleHi": "Queue ko tez chalana",
+          "lessonSlug": "queue-tez"
         },
         {
           "n": 11,

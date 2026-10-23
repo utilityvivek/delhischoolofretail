@@ -98,6 +98,7 @@ Scene types (`videos/src/types.ts`): `hook`, `story`, `points`, `bigNumber`,
 `ladder` (good/better/best steps, arrow + pin on the step that fits the need),
 `balance` (extra price on one pan, benefits tip it back), `calc` (a worked sum
 as tiles, result counts up), `signals` (traffic light: green/yellow/red cards),
+(`flow` steps, `signals` cards, `split` items and `points` items also take `delay`/`w` cues),
 `decode` (a customer phrase branching into its possible meanings), `strike`
 (reflex replies struck through, with the reason), `scriptcard` (ruled index
 card, highlighter on the row being spoken), `tabs` (one tab per case, the panel
@@ -244,7 +245,7 @@ style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (
 corner, background shoppers), `whitegoods` (washing machines, fridges, delivery desk), `fashion` (rack, wall cubbies, exchange
 counter, policy board), `beauty` (department-store beauty counter: tester table, lit skin-care wall,
 glass counter with mirror, staff-room door), `checkout` (hypermarket tills with numbered lane lights,
-a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead), `eyewear`
+a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead, and it draws a `manager` too), `eyewear`
 (eye-test corner, frame wall, ready-for-pickup shelf, order desk with phone; `arms: "phone"` puts a phone
 to the ear), `cashdesk` (brand-store cash desk: card machine, UPI QR standee, soundbox, receipt printer and
 POS monitor, bag shelf, wall clock; `clock` sets the time, `alerts` pins red warning pills with leader lines
