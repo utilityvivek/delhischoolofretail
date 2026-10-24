@@ -1,0 +1,152 @@
+{
+  "title": "Expiry and Near-Expiry Checks",
+  "subtitle": "Har hafte ek tay din, har pack uthaakar check. Expired turant alag, near-expiry par sticker, sab log sheet mein.",
+  "learn": [
+    "Expired aur near-expiry ka fark",
+    "Weekly expiry check ka tareeka",
+    "Log sheet, testers aur PAO symbol"
+  ],
+  "readTime": "5 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Expiry aur near-expiry check",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Teen din purani expiry, poora naam kharab"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Ek customer ne beauty counter se face cream li. Ghar jaakar dekha, expiry teen din pehle nikal chuki thi. Shikayat aayi, refund dena pada, aur store ka naam kharab hua. Pack peeche chhupa tha; kisi ne uthaakar date dekhi hi nahi."
+        },
+        {
+          "t": "terms",
+          "title": "Do shabd",
+          "items": [
+            [
+              "Expired",
+              "Jiski date nikal chuki. Shelf par kabhi nahi, free sample bhi nahi."
+            ],
+            [
+              "Near-expiry",
+              "Jiski date jaldi aane wali hai, store ki tay window ke andar (jaise agle 30 din)."
+            ],
+            [
+              "PAO (12M)",
+              "Khule dabbe ka nishaan: kholne ke baad kitne mahine tak theek."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Har hafte, tay din, har pack uthaakar.",
+          "hl": "har pack",
+          "sub": "Sirf aage wala nahi"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Weekly expiry check"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Tay din, section by section",
+              "d": "Jaise har Somvaar subah. Ek section poora, phir agla."
+            },
+            {
+              "t": "Har pack uthaaiye",
+              "d": "Aage aur peeche dono. Purana maal aksar peeche chhupa hota hai."
+            },
+            {
+              "t": "Expired: turant alag",
+              "d": "\"Expired, not for sale\" dabbe mein. Staff room mein, floor se door."
+            },
+            {
+              "t": "Near-expiry: sticker aur aage",
+              "d": "Pehle bike isliye aage. Manager ko bataaiye; discount ya vendor return manager tay karte hain."
+            },
+            {
+              "t": "Log sheet bhariye",
+              "d": "Product, batch, expiry, qty, kya kiya, aur sign."
+            },
+            {
+              "t": "Testers",
+              "d": "Kholte hi opening date likhiye. PAO waqt poora ho to naya tester."
+            }
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Pack par date padhi nahi ja rahi",
+              "do": "Mat bechiye. Alag rakhiye aur manager se poochhiye."
+            },
+            {
+              "if": "Customer near-expiry pack khareed raha hai",
+              "do": "Store policy ke hisaab se date bataaiye, taaki use pata ho.",
+              "say": "Ma'am, iski expiry agle mahine hai, aap fresh wala lena chahengi?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Log sheet",
+          "title": "Expiry check log sheet (print kijiye)"
+        },
+        {
+          "t": "worksheet",
+          "title": "Section: ________   Date: ________",
+          "text": "Har check ke baad bhariye. Action: Hataya / Sticker + aage / Theek.",
+          "head": [
+            "Product",
+            "Batch",
+            "EXP",
+            "Qty",
+            "Action",
+            "Sign"
+          ],
+          "rows": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Check ke baad",
+          "cols": 2,
+          "items": [
+            "Har pack uthaaya",
+            "Expired dabba staff room mein",
+            "Near-expiry par sticker",
+            "Manager ko list di",
+            "Testers par opening date",
+            "Log sheet sign"
+          ]
+        }
+      ]
+    }
+  ]
+}

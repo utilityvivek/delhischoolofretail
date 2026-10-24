@@ -617,8 +617,9 @@
           "slug": "expiry-aur-near-expiry-check",
           "pdf": "Log sheet: expiry check",
           "review": false,
-          "status": "todo",
-          "titleHi": "Expiry aur near-expiry check"
+          "status": "done",
+          "titleHi": "Expiry aur near-expiry check",
+          "lessonSlug": "expiry-check"
         },
         {
           "n": 6,

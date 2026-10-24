@@ -3274,11 +3274,25 @@ export const DocFifo: React.FC<{ scene: Extract<Scene, { type: 'docfifo' }> }> =
             {[['MFG', pk.mfg, mp, '#8E9098', pk.mfgRing?.text ?? ''], ['EXP', pk.exp, ep, C.lime, pk.expRing?.text ?? '']].map(([k, v, p, col, lab], i) => (
               <div key={i} style={{ position: 'relative', display: 'flex', alignItems: 'baseline', gap: 18, fontVariantNumeric: 'tabular-nums' }}>
                 <span style={{ fontSize: R ? 30 : 28, fontWeight: 860, letterSpacing: '0.14em', color: '#6A6C75', width: R ? 110 : 96 }}>{k as string}</span>
-                <span style={{ fontSize: R ? 50 : 46, fontWeight: 880, color: C.ink }}>{v as string}</span>
+                <span style={{ fontSize: R ? 50 : 46, fontWeight: 880, color: C.ink, filter: i === 1 && pk.smudged ? 'blur(7px)' : 'none' }}>{v as string}</span>
                 {ring(p as number, col as string, lab as string, i === 1)}
               </div>
             ))}
-            <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>{Array.from({ length: 28 }, (_, k) => <div key={k} style={{ width: k % 3 ? 4 : 8, height: 60, background: C.ink }} />)}</div>
+            {pk.pao ? (() => {
+              const pf = cue(pk.pao, Infinity);
+              const pp = frame >= pf ? spring({ frame: frame - pf, fps, config: SPRING.pop }) : 0;
+              return (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+                  <svg width={R ? 110 : 100} height={R ? 110 : 100} viewBox="0 0 100 100" style={{ transform: `scale(${1 + 0.12 * pp})` }}>
+                    <path d="M18 26 L34 8 L80 8 L64 26 Z" fill="none" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
+                    <rect x={18} y={34} width={64} height={56} rx={8} fill="none" stroke={C.ink} strokeWidth={5} />
+                    <text x={50} y={72} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={900} fontSize={26} fill={C.ink}>{pk.pao.text}</text>
+                    {pp > 0 ? <circle cx={50} cy={50} r={48} fill="none" stroke={C.lime} strokeWidth={6} strokeDasharray={310} strokeDashoffset={310 * (1 - Math.min(1, pp))} /> : null}
+                  </svg>
+                  {pp > 0 ? <span style={{ background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: R ? '6px 16px' : '6px 18px', fontSize: R ? 24 : 24, fontWeight: 860, opacity: Math.min(1, pp * 1.5) }}>{pk.pao.label}</span> : null}
+                </div>
+              );
+            })() : <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>{Array.from({ length: 28 }, (_, k) => <div key={k} style={{ width: k % 3 ? 4 : 8, height: 60, background: C.ink }} />)}</div>}
           </div>
         </div>
         {flagsEl(R ? 1220 : 880)}
