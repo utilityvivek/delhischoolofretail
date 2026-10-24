@@ -55,7 +55,8 @@ export type Visual = {
   padlock?: { at?: string; delay?: number }; // shopfront: the padlock snaps on the shutter
   cartons?: number; // backroom: delivered cartons stacked on the floor (default 9)
   openBox?: { at?: string; delay?: number }; // backroom: a cut-open carton of garments appears on the receiving table
-  torn?: boolean; // backroom: one carton in the stack is torn
+  torn?: boolean; // backroom: one carton in the stack is torn (appliance: its corner is crushed)
+  backroomKind?: 'apparel' | 'appliance'; // backroom: brown apparel cartons (default) or white appliance boxes on a pallet
 };
 
 // Free wall spots (left x) for the brand poster or banner in each set.
@@ -287,10 +288,10 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
           </>
         ) : visual.set === 'backroom' ? (
           <>
-            <Backroom layer="back" x={0} width={2000} cartons={visual.cartons ?? 9} open={false} torn={!!visual.torn} />
+            <Backroom layer="back" kind={visual.backroomKind ?? 'apparel'} x={0} width={2000} cartons={visual.cartons ?? 9} open={false} torn={!!visual.torn} />
             {custEl}
             {assocEl}
-            <Backroom layer="front" x={0} width={2000} cartons={0} open={!!visual.openBox && frame >= cueF(visual.openBox)} torn={false} />
+            <Backroom layer="front" kind={visual.backroomKind ?? 'apparel'} x={0} width={2000} cartons={0} open={!!visual.openBox && frame >= cueF(visual.openBox)} torn={false} />
             {mgrEl}
           </>
         ) : visual.set === 'footwear' ? (

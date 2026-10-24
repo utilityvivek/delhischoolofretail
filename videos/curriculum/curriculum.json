@@ -587,8 +587,9 @@
           "slug": "damage-ya-short-maal-kaise-note-karein",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Damage ya short maal: kaise note karein"
+          "status": "done",
+          "titleHi": "Damage ya short maal: kaise note karein",
+          "lessonSlug": "damage-short-delivery"
         },
         {
           "n": 3,

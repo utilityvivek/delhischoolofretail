@@ -2073,6 +2073,21 @@ const PromiseTag: React.FC<{ promise: NonNullable<Extract<Scene, { type: 'docsho
 // A phone close-up. Message: a thread of bubbles. Call: contact, running timer
 // and the live transcript. Reminder: an alarm card. A side card can tick off
 // the points of the call as they are said.
+// A white appliance carton with a crushed top corner, for photos of a damaged delivery.
+const DentedCarton: React.FC<{ w: number }> = ({ w }) => (
+  <svg width={w} height={w * 0.8} viewBox="0 0 200 160" style={{ display: 'block' }}>
+    <path d="M30 40 L60 18 L190 18 L160 40 Z" fill="#E4E1DA" />
+    <path d="M160 40 L190 18 L190 128 L160 150 Z" fill="#D2CEC5" />
+    <path d="M10 40 L160 40 L160 150 L10 150 Z" fill="#F4F2EE" stroke="#C9C6BF" strokeWidth={2} />
+    <rect x={10} y={108} width={150} height={20} fill="#3F6FB5" />
+    <rect x={24} y={60} width={34} height={38} rx={6} fill="#3F6FB5" />
+    <rect x={98} y={56} width={48} height={14} rx={3} fill="#C9C6BF" />
+    <path d="M120 40 L160 40 L160 82 Z" fill="#9C978A" />
+    <path d="M120 40 L142 58 L160 82" fill="none" stroke="#5E5A50" strokeWidth={3} strokeLinejoin="round" />
+    <path d="M130 50 l8 2 M148 66 l6 -2" stroke="#5E5A50" strokeWidth={2.5} strokeLinecap="round" />
+  </svg>
+);
+
 export const DocPhone: React.FC<{ scene: Extract<Scene, { type: 'docphone' }> }> = ({ scene }) => {
   const { frame, fps, at, duration } = useScene();
   const { width } = useVideoConfig();
@@ -2105,6 +2120,35 @@ export const DocPhone: React.FC<{ scene: Extract<Scene, { type: 'docphone' }> }>
         </div>
       );
     }
+    if (scene.mode === 'camera') {
+      // the shot framing moves per photo: whole carton, then closer, then the crushed corner
+      const shots = [{ s: 1, x: 0, y: 0 }, { s: 1.6, x: 40, y: 30 }, { s: 2.3, x: -90, y: 70 }, { s: 1.3, x: 20, y: -10 }];
+      const cur = shots[Math.max(0, lastI + 1) % shots.length];
+      const prev = shots[Math.max(0, lastI) % shots.length];
+      const mv = lastI >= 0 ? interpolate(frame - fs[lastI], [6, 26], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 0;
+      const sc = prev.s + (cur.s - prev.s) * mv, tx = prev.x + (cur.x - prev.x) * mv, ty = prev.y + (cur.y - prev.y) * mv;
+      const flash = lastI >= 0 ? interpolate(frame - fs[lastI], [0, 2, 7], [0, 0.9, 0], clamp) : 0;
+      return (
+        <div style={{ position: 'absolute', inset: 0, background: '#0B0C0E' }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 60, bottom: 150, background: 'linear-gradient(180deg, #E9E6DF, #CFCAC0)', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', left: '50%', top: '52%', transform: `translate(-50%, -50%) translate(${tx}px, ${ty}px) scale(${sc})` }}><DentedCarton w={260} /></div>
+            {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b], k) => (
+              <div key={k} style={{ position: 'absolute', [a ? 'right' : 'left']: 40, [b ? 'bottom' : 'top']: 40, width: 34, height: 34, borderColor: '#FFE14A', borderStyle: 'solid', borderWidth: 0, ...(a ? { borderRightWidth: 4 } : { borderLeftWidth: 4 }), ...(b ? { borderBottomWidth: 4 } : { borderTopWidth: 4 }) } as React.CSSProperties} />
+            ))}
+            <div style={{ position: 'absolute', left: 14, top: 12, background: 'rgba(0,0,0,0.55)', color: '#FFFFFF', borderRadius: 8, padding: '4px 10px', fontSize: 18, fontWeight: 760 }}>{scene.title}</div>
+            {lastI >= 0 ? <div style={{ position: 'absolute', right: 14, top: 12, background: '#FFE14A', color: C.ink, borderRadius: 8, padding: '4px 10px', fontSize: 18, fontWeight: 820 }}>{scene.lines[lastI].text}</div> : null}
+            <div style={{ position: 'absolute', inset: 0, background: '#FFFFFF', opacity: flash }} />
+          </div>
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 22px' }}>
+            <div style={{ display: 'flex', gap: 6 }}>
+              {scene.lines.map((l, i) => frame >= fs[i] ? <div key={i} style={{ width: 44, height: 44, borderRadius: 8, overflow: 'hidden', border: '2px solid #FFFFFF', background: '#E9E6DF', display: 'grid', placeItems: 'center' }}><DentedCarton w={40} /></div> : null)}
+            </div>
+            <div style={{ width: 74, height: 74, borderRadius: '50%', border: '5px solid #FFFFFF', display: 'grid', placeItems: 'center' }}><div style={{ width: 58, height: 58, borderRadius: '50%', background: flash > 0.1 ? '#C9CBD1' : '#FFFFFF' }} /></div>
+            <div style={{ width: 44, fontSize: 18, fontWeight: 800, color: '#FFE14A', textAlign: 'right' }}>{Math.max(0, lastI + 1)}</div>
+          </div>
+        </div>
+      );
+    }
     if (scene.mode === 'reminder') {
       const k = spring({ frame: frame - 6, fps, config: SPRING.pop });
       const ring = Math.sin(frame * 0.9) * 6 * Math.max(0, 1 - frame / 45);
@@ -2130,7 +2174,7 @@ export const DocPhone: React.FC<{ scene: Extract<Scene, { type: 'docphone' }> }>
             if (frame < fs[i]) return null;
             const s = spring({ frame: frame - fs[i], fps, config: SPRING.pop });
             const me = l.from === 'me';
-            return <div key={i} style={{ alignSelf: me ? 'flex-end' : 'flex-start', maxWidth: '86%', background: me ? '#DCF8C6' : '#FFFFFF', borderRadius: me ? '14px 14px 4px 14px' : '14px 14px 14px 4px', padding: '10px 14px', fontSize: 24, fontWeight: 620, color: C.ink, lineHeight: 1.3, boxShadow: '0 2px 4px rgba(0,0,0,0.12)', transform: `scale(${interpolate(s, [0, 1], [0.8, 1])})`, transformOrigin: me ? 'right bottom' : 'left bottom', opacity: Math.min(1, s * 2) }}>{l.text}</div>;
+            return <div key={i} style={{ alignSelf: me ? 'flex-end' : 'flex-start', maxWidth: '86%', background: me ? '#DCF8C6' : '#FFFFFF', borderRadius: me ? '14px 14px 4px 14px' : '14px 14px 14px 4px', padding: '10px 14px', fontSize: 24, fontWeight: 620, color: C.ink, lineHeight: 1.3, boxShadow: '0 2px 4px rgba(0,0,0,0.12)', transform: `scale(${interpolate(s, [0, 1], [0.8, 1])})`, transformOrigin: me ? 'right bottom' : 'left bottom', opacity: Math.min(1, s * 2) }}>{l.photo ? <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>{[0, 1, 2].map((k) => <div key={k} style={{ width: 86, height: 70, borderRadius: 8, background: '#E9E6DF', display: 'grid', placeItems: 'center', overflow: 'hidden' }}><DentedCarton w={80 + k * 14} /></div>)}</div> : null}{l.text}</div>;
           })}
         </div>
       </div>
@@ -2881,7 +2925,7 @@ export const DocMatch: React.FC<{ scene: Extract<Scene, { type: 'docmatch' }> }>
           return (
             <div key={j} style={{ position: 'absolute', left: colX(j), top, width: colW, height: bodyH, borderRadius: 10, background: '#FBFAF6', boxShadow: '0 40px 70px -40px rgba(0,0,0,0.9)', opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 60}px) rotate(${(j - 1) * 0.5}deg)` }}>
               <div style={{ height: headH, borderBottom: '3px solid #15171C', padding: R ? '16px 14px' : '14px 18px', boxSizing: 'border-box' }}>
-                <div style={{ fontSize: R ? 36 : 40, fontWeight: 880, color: C.ink, letterSpacing: '-0.01em' }}>{c.label}</div>
+                <div style={{ fontSize: R ? (n >= 4 ? 27 : 36) : 40, fontWeight: 880, color: C.ink, letterSpacing: '-0.01em' }}>{c.label}</div>
                 {c.sub ? <div style={{ fontSize: R ? 22 : 23, fontWeight: 650, color: '#5A5C66', marginTop: 4, lineHeight: 1.2 }}>{c.sub}</div> : null}
               </div>
             </div>
@@ -2930,6 +2974,75 @@ export const DocMatch: React.FC<{ scene: Extract<Scene, { type: 'docmatch' }> }>
         ) : null}
         {scene.note && np > 0 ? (
           <div style={{ position: 'absolute', left: R ? width / 2 - 380 : colX(n - 1) - 120, top: top + bodyH + (R ? 40 : 26), width: R ? 760 : 560, transform: `rotate(-2deg) scale(${0.7 + 0.3 * np})`, opacity: Math.min(1, np * 1.5), background: '#FFE97A', borderRadius: 6, padding: R ? '18px 24px' : '14px 22px', boxShadow: '0 20px 30px -18px rgba(0,0,0,0.7)', fontSize: R ? 32 : 28, fontWeight: 760, color: '#1F3A8A', fontStyle: 'italic' }}>{scene.note.text}</div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "Recording Damaged or Short Deliveries"
+
+// The vendor's delivery challan in close-up on the receiving table: printed
+// header and item lines, then the receiver's remark handwritten line by line
+// in blue, two signatures drawn on cue (receiver, then delivery person) and a
+// red "received subject to remarks" stamp.
+export const DocChallan: React.FC<{ scene: Extract<Scene, { type: 'docchallan' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.035], clamp);
+  const W = R ? 960 : 1180;
+  const left = width / 2 - W / 2;
+  const top = R ? 300 : 150;
+  const BLUE = '#1F3A8A';
+  const signF = cue(scene.signs, Infinity);
+  const sign2F = Number.isFinite(signF) ? signF + Math.round((scene.signs?.second ?? 1.2) * fps) : Infinity;
+  const stampF = cue(scene.stamp, Infinity);
+  const sp = frame >= stampF ? spring({ frame: frame - stampF, fps, config: { damping: 11, stiffness: 220, mass: 0.6 } }) : 0;
+  const sig = (f: number) => interpolate(frame - f, [0, 16], [0, 1], clamp);
+  const fsz = R ? 30 : 28;
+  return (
+    <AbsoluteFill style={{ background: '#B9A98F', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #D8C9AE 0%, #8E7E64 100%)' }} />
+      <div style={{ position: 'absolute', left, top, width: W, transform: `scale(${push}) rotate(${R ? 0 : -0.8}deg)`, transformOrigin: '50% 30%', background: '#FBFAF4', borderRadius: 6, boxShadow: '0 50px 80px -40px rgba(0,0,0,0.8)', padding: R ? '28px 34px' : '26px 40px', boxSizing: 'border-box' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '3px solid #15171C', paddingBottom: 12 }}>
+          <div>
+            <div style={{ fontSize: R ? 22 : 20, fontWeight: 800, letterSpacing: '0.2em', color: '#6A6C75' }}>DELIVERY CHALLAN</div>
+            <div style={{ fontSize: R ? 36 : 34, fontWeight: 860, color: C.ink }}>{scene.vendor}</div>
+          </div>
+          <div style={{ textAlign: 'right', fontSize: R ? 24 : 22, fontWeight: 700, color: '#45474F', lineHeight: 1.4 }}>No. {scene.number}<br />{scene.date}</div>
+        </div>
+        {scene.items.map((it, i) => (
+          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '2px solid #E2DFD6', fontSize: fsz, fontWeight: 700, color: C.ink }}>
+            <span>{it.text}</span><span style={{ fontVariantNumeric: 'tabular-nums' }}>{it.qty}</span>
+          </div>
+        ))}
+        <div style={{ marginTop: 16, fontSize: R ? 22 : 20, fontWeight: 800, letterSpacing: '0.16em', color: '#6A6C75' }}>REMARKS</div>
+        <div style={{ minHeight: scene.remark.length * (R ? 52 : 48), backgroundImage: 'repeating-linear-gradient(transparent 0 46px, #DAD6CB 46px 48px)', paddingTop: 4 }}>
+          {scene.remark.map((r, i) => {
+            const f = cue(r, 20 + i * 30);
+            const p = interpolate(frame - f, [0, 10 + r.text.length * 0.7], [0, 1], clamp);
+            return <div key={i} style={{ height: R ? 52 : 48, fontSize: R ? 29 : 32, fontWeight: 700, fontStyle: 'italic', color: BLUE, whiteSpace: 'nowrap' }}>{r.text.slice(0, Math.floor(p * r.text.length))}</div>;
+          })}
+        </div>
+        {scene.signs ? (
+          <div style={{ display: 'flex', gap: 40, marginTop: 22 }}>
+            {[0, 1].map((k) => {
+              const p = sig(k ? sign2F : signF);
+              return (
+                <div key={k} style={{ flex: 1 }}>
+                  <svg width="100%" height={60} viewBox="0 0 300 60" preserveAspectRatio="xMinYMid meet">
+                    <path d={k ? 'M10 44 C 40 10, 60 50, 90 26 S 140 8, 160 40 S 220 50, 280 20' : 'M10 40 C 30 8, 50 8, 60 36 S 90 52, 110 22 S 150 6, 170 34 S 230 44, 290 14'} fill="none" stroke={BLUE} strokeWidth={4} strokeLinecap="round" strokeDasharray={420} strokeDashoffset={420 * (1 - p)} />
+                  </svg>
+                  <div style={{ borderTop: '2px solid #15171C', paddingTop: 6, fontSize: R ? 22 : 20, fontWeight: 760, color: '#45474F' }}>{scene.signs!.roles[k]}{p > 0.5 ? ` · ${scene.signs!.names[k]}` : ''}</div>
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
+        {scene.stamp && sp > 0 ? (
+          <div style={{ position: 'absolute', right: R ? 24 : 50, bottom: R ? 130 : 120, transform: `rotate(-10deg) scale(${interpolate(sp, [0, 1], [1.8, 1])})`, opacity: Math.min(1, sp * 2), border: `5px solid ${RED}`, color: RED, borderRadius: 10, padding: '6px 18px', fontSize: R ? 30 : 30, fontWeight: 880, letterSpacing: '0.08em', textAlign: 'center', lineHeight: 1.15, maxWidth: R ? 360 : 420, background: 'rgba(255,255,255,0.6)' }}>{scene.stamp.text}</div>
         ) : null}
       </div>
     </AbsoluteFill>

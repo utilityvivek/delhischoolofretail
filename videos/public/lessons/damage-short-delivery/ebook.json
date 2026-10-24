@@ -1,0 +1,173 @@
+{
+  "title": "Recording Damaged or Short Deliveries",
+  "subtitle": "Kam ya kharab maal aaye to usi waqt, usi kaagaz par likhiye. Photo, remark, dono sign, GRN mein alag, aur usi din manager ko.",
+  "learn": [
+    "Short, damage aur galat maal mein fark",
+    "Photo aur challan remark ka sahi tareeka",
+    "GRN, damage tag aur debit note"
+  ],
+  "readTime": "5 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Damage ya short maal",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Bina remark ka sign, bina saboot ka claim"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Electronics store mein das mixer grinder aane the. Aath carton aaye, aur ek ka kona daba tha. Delivery wala bola: sign kar dijiye, baaki kal aa jaayega. Agar Vikram bina likhe sign karta, to kaagaz kehta ki das carton theek haalat mein mile, aur claim mushkil ho jaata."
+        },
+        {
+          "t": "cards",
+          "cols": 3,
+          "items": [
+            {
+              "icon": "cart",
+              "t": "Short",
+              "d": "Invoice ya challan se kam maal aaya."
+            },
+            {
+              "icon": "cross",
+              "t": "Damage",
+              "d": "Carton ya product toota, daba, ya geela."
+            },
+            {
+              "icon": "tag",
+              "t": "Galat maal",
+              "d": "Model, size ya colour order se alag."
+            }
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Jo dikhe, usi waqt, usi kaagaz par likhiye.",
+          "hl": "usi waqt,",
+          "sub": "Sign ke baad likha remark kaam nahi aata"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Chhe kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Kholne se pehle photo",
+              "d": "Damaged carton ki chaaron taraf se photo, label ke saath, aur damage ka close-up."
+            },
+            {
+              "t": "Saamne kholiye",
+              "d": "Delivery wale ke saamne carton kholiye. Andar product bhi kharab ho to uski photo."
+            },
+            {
+              "t": "Challan par remark",
+              "d": "Jo dikha wahi likhiye: kitna aaya, kaunsa carton, kya kharab. Andaaza ya ilzaam nahi.",
+              "ex": "10 ki jagah 8 carton mile. Carton #3: kona daba, andar jar toota. Photo li gayi."
+            },
+            {
+              "t": "Dono sign",
+              "d": "Remark ke neeche apna aur delivery wale ka sign. Ek copy store mein."
+            },
+            {
+              "t": "GRN mein alag",
+              "d": "Aaya, theek aur damaged alag likhiye. Stock mein sirf theek maal."
+            },
+            {
+              "t": "Tag aur manager",
+              "d": "Damaged piece damage area mein, tag ke saath (kya kharab, date, naam). Usi din manager ko photo ke saath."
+            }
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Mat likhiye (andaaza)",
+          "left": [
+            "Driver ne giraya hoga",
+            "Vendor ki galti",
+            "Shayad raaste mein toota",
+            "Sab theek (bina dekhe)"
+          ],
+          "rightTitle": "Likhiye (jo dikha)",
+          "right": [
+            "Carton #3 ka kona daba",
+            "Andar jar toota",
+            "10 ki jagah 8 carton",
+            "Photo li gayi"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Aage kya",
+          "title": "Manager, debit note aur baaki maal"
+        },
+        {
+          "t": "terms",
+          "title": "Do shabd",
+          "items": [
+            [
+              "Debit note",
+              "Store ki taraf se vendor ko maang: kam ya kharab maal ka paisa bill se kaatiye."
+            ],
+            [
+              "Credit note",
+              "Vendor ka jawab: haan, itna paisa adjust kar diya."
+            ]
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Damage carton kholne ke baad dikha",
+              "do": "Photo lijiye, product alag rakhiye aur usi din manager ko bataaiye. Vendor claim ka waqt kam deta hai.",
+              "say": "Sir, carton #5 ke andar bhi damage mila, photo bhej raha hoon."
+            },
+            {
+              "if": "Delivery wala remark ke saath sign karne se mana kare",
+              "do": "Remark likhiye, uski photo lijiye aur turant manager ko bataaiye.",
+              "say": "Main sirf jo dikha woh likh raha hoon, aap bhi dekh lijiye."
+            },
+            {
+              "if": "Baaki carton baad mein aayein",
+              "do": "Unka alag GRN banaaiye, phir se ginti aur check ke saath."
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Damage / short delivery checklist",
+          "cols": 2,
+          "items": [
+            "Cartons gine, invoice se milaaye",
+            "Damaged carton ki photo (kholne se pehle)",
+            "Saamne khola, andar ki photo",
+            "Challan par saaf remark",
+            "Apna aur delivery wale ka sign",
+            "GRN: aaya / theek / damaged",
+            "Damaged piece par tag",
+            "Damage area mein rakha",
+            "Usi din manager ko bataya",
+            "Copy file mein"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -749,6 +749,13 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         });
         break;
       }
+      case 'docchallan': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.remark.forEach((r, j) => add('tick', d(r, 20 + j * 30) + 1, 0.2));
+        if (s.signs) { add('whoosh-soft', d(s.signs, 0), 0.22); add('whoosh-soft', d(s.signs, 0) + Math.round((s.signs.second ?? 1.2) * fps), 0.22); }
+        if (s.stamp) add('click', d(s.stamp, 0) + 4, 0.6);
+        break;
+      }
       case 'docmatch': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         s.cols.forEach((c, j) => add('whoosh-soft', d(c, 6 + j * 10), 0.2));
@@ -805,7 +812,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
       case 'docphone': {
         const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
         add('whoosh-soft', startF + 2, 0.22);
-        s.lines.forEach((l, j) => add(s.mode === 'message' ? 'pop-high' : 'tick', d(l, 20 + j * 40) + 2, 0.3));
+        s.lines.forEach((l, j) => add(s.mode === 'message' ? 'pop-high' : s.mode === 'camera' ? 'click' : 'tick', d(l, 20 + j * 40) + 2, s.mode === 'camera' ? 0.55 : 0.3));
         (s.side?.items ?? []).forEach((x, j) => add('click', d(x, 40 + j * 40) + 2, 0.26));
         break;
       }

@@ -934,6 +934,18 @@ export type Scene = SceneBase &
         note?: { text: string; at?: string; delay?: number };
       }
     | {
+        // the delivery challan in close-up: header and item lines, a handwritten remark written line by line,
+        // two signatures drawn on cue and a red "received subject to remarks" stamp
+        type: 'docchallan';
+        vendor: string;
+        number: string;
+        date: string;
+        items: { text: string; qty: string }[];
+        remark: { text: string; at?: string; delay?: number }[];
+        signs?: { names: [string, string]; roles: [string, string]; at?: string; delay?: number; second?: number };
+        stamp?: { text: string; at?: string; delay?: number };
+      }
+    | {
         type: 'dockeys';
         title?: string;
         safe?: { bag?: { at?: string; delay?: number }; shut?: { at?: string; delay?: number }; drawer?: { text: string; at?: string; delay?: number } };
@@ -999,10 +1011,10 @@ export type Scene = SceneBase &
         // a phone close-up: a message thread, a call screen with live transcript, or a reminder;
         // an optional side card ticks off points as they are said
         type: 'docphone';
-        mode: 'message' | 'call' | 'reminder';
+        mode: 'message' | 'call' | 'reminder' | 'camera'; // camera: viewfinder on a dented carton, one photo per line (its text = the shot)
         title: string;
         sub?: string;
-        lines: { text: string; from?: 'them' | 'me'; at?: string; delay?: number }[];
+        lines: { text: string; from?: 'them' | 'me'; photo?: boolean; at?: string; delay?: number }[];
         side?: { title: string; items: { text: string; at?: string; delay?: number }[] };
       }
     | {

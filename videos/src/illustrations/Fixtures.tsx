@@ -1902,9 +1902,28 @@ export const ShopFront: React.FC<{ x: number; width: number; shutter: number; li
 // floor (`cartons`, taped, one can be `torn`), a receiving table with a
 // clipboard and, with `open`, a cut-open carton of folded garments, and steel
 // racks of stock along the right wall.
-export const Backroom: React.FC<{ x: number; width: number; cartons: number; open: boolean; torn: boolean; layer: 'back' | 'front' }> = ({ x, width, cartons, open, torn, layer }) => {
+export const Backroom: React.FC<{ x: number; width: number; cartons: number; open: boolean; torn: boolean; layer: 'back' | 'front'; kind?: 'apparel' | 'appliance' }> = ({ x, width, cartons, open, torn, layer, kind = 'apparel' }) => {
+  const app = kind === 'appliance';
   const top = FLOOR - 620;
-  const box = (bx: number, by: number, w: number, h: number, k: number, rip = false) => (
+  const box = (bx: number, by: number, w: number, h: number, k: number, rip = false) => app ? (
+    <g key={k}>
+      <rect x={bx} y={by} width={w} height={h} rx={4} fill="#F4F2EE" stroke="#C9C6BF" strokeWidth={3} />
+      <rect x={bx} y={by + h * 0.62} width={w} height={h * 0.2} fill="#3F6FB5" />
+      <g transform={`translate(${bx + 14} ${by + 12})`}>
+        <rect x={6} y={18} width={26} height={30} rx={5} fill="#3F6FB5" />
+        <path d="M8 18 L12 4 L28 4 L30 18 Z" fill="#9DB6DA" />
+        <rect x={10} y={46} width={18} height={6} rx={2} fill="#2D4F82" />
+      </g>
+      <rect x={bx + w - 54} y={by + 14} width={40} height={10} rx={3} fill="#C9C6BF" />
+      {rip ? (
+        <g>
+          <path d={`M${bx + w - 46} ${by - 1} L${bx + w + 1} ${by - 1} L${bx + w + 1} ${by + 44} Z`} fill="#ECE8E0" />
+          <path d={`M${bx + w - 46} ${by} L${bx + w - 18} ${by + 22} L${bx + w} ${by + 44}`} fill="none" stroke="#8C8778" strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M${bx + w - 30} ${by + 14} l10 4 M${bx + w - 14} ${by + 28} l8 -2`} stroke="#8C8778" strokeWidth={3} strokeLinecap="round" />
+        </g>
+      ) : null}
+    </g>
+  ) : (
     <g key={k}>
       <rect x={bx} y={by} width={w} height={h} rx={4} fill="#C9A77C" stroke="#A88A62" strokeWidth={3} />
       <rect x={bx + w / 2 - 9} y={by} width={18} height={h} fill="#E2CDA8" opacity={0.9} />
@@ -1924,10 +1943,16 @@ export const Backroom: React.FC<{ x: number; width: number; cartons: number; ope
     <g>
       {open ? (
         <g>
-          <rect x={x + 1020} y={FLOOR - 300} width={150} height={74} rx={4} fill="#C9A77C" stroke="#A88A62" strokeWidth={3} />
+          <rect x={x + 1020} y={FLOOR - 300} width={150} height={74} rx={4} fill={app ? '#F4F2EE' : '#C9A77C'} stroke={app ? '#C9C6BF' : '#A88A62'} strokeWidth={3} />
           <path d={`M${x + 1020} ${FLOOR - 300} l-30 -40 l40 0 Z`} fill="#D8C3A0" />
           <path d={`M${x + 1170} ${FLOOR - 300} l30 -40 l-40 0 Z`} fill="#D8C3A0" />
-          {[0, 1, 2].map((k) => <rect key={k} x={x + 1032 + k * 44} y={FLOOR - 318} width={40} height={22} rx={4} fill={[P.denim[1], P.denim[1], P.garment[0]][k]} />)}
+          {app ? (
+            <g transform={`translate(${x + 1070} ${FLOOR - 352})`}>
+              <rect x={6} y={26} width={40} height={40} rx={6} fill="#3F6FB5" />
+              <path d="M8 26 L14 2 L38 2 L44 26 Z" fill="#9DB6DA" />
+              <path d="M36 8 l-6 10 l8 2 l-8 12" fill="none" stroke="#E5484D" strokeWidth={3} strokeLinecap="round" />
+            </g>
+          ) : [0, 1, 2].map((k) => <rect key={k} x={x + 1032 + k * 44} y={FLOOR - 318} width={40} height={22} rx={4} fill={[P.denim[1], P.denim[1], P.garment[0]][k]} />)}
         </g>
       ) : null}
       <rect x={x + 1230} y={FLOOR - 250} width={120} height={22} rx={3} fill="#FFFFFF" transform={`rotate(-6 ${x + 1290} ${FLOOR - 240})`} />
@@ -1954,14 +1979,20 @@ export const Backroom: React.FC<{ x: number; width: number; cartons: number; ope
         <g key={s}>
           <rect x={rackX} y={top + 30 + s * 150} width={560} height={12} fill={P.steel} />
           {Array.from({ length: 4 }, (_, k) => (
-            <rect key={k} x={rackX + 18 + k * 136} y={top + 30 + s * 150 - (s === 0 ? 70 : 96)} width={118} height={s === 0 ? 70 : 96} rx={4} fill={['#C9A77C', '#D8C3A0', '#BFA078', '#D2B88E'][(k + s) % 4]} />
+            <rect key={k} x={rackX + 18 + k * 136} y={top + 30 + s * 150 - (s === 0 ? 70 : 96)} width={118} height={s === 0 ? 70 : 96} rx={4} fill={(app ? ['#F4F2EE', '#DDE6F2', '#F4F2EE', '#E9E6DF'] : ['#C9A77C', '#D8C3A0', '#BFA078', '#D2B88E'])[(k + s) % 4]} stroke={app ? '#C9C6BF' : 'none'} strokeWidth={2} />
           ))}
         </g>
       ))}
       <rect x={rackX - 6} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
       <rect x={rackX + 552} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
-      {/* floor stack of today's delivery */}
-      {stack}
+      {/* floor stack of today's delivery (appliances sit on a pallet) */}
+      {app ? (
+        <g>
+          <rect x={sx - 16} y={FLOOR - 40} width={3 * (bw + 6) + 50} height={14} fill="#B48D5E" />
+          <rect x={sx - 16} y={FLOOR - 26} width={3 * (bw + 6) + 50} height={12} fill="#9C7A50" />
+        </g>
+      ) : null}
+      <g transform={app ? 'translate(0 -40)' : undefined}>{stack}</g>
     </g>
   );
 };
