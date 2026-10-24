@@ -776,6 +776,21 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.28));
         break;
       }
+      case 'voxphoto': case 'voxtitle': case 'voxfold': case 'voxstack': case 'voxrail': case 'voxfaceout': case 'voxifthen': case 'voxlist': {
+        // paper sounds: a soft tick for every cue in the scene, a whoosh for the big moves; the photo's own beats stay silent
+        const d = (c: { at?: string; delay?: number }) => at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps);
+        const big = new Set(['fix', 'sort', 'hooks', 'spacing', 'look', 'backs']);
+        const walk = (o: unknown, key: string) => {
+          if (!o || typeof o !== 'object') return;
+          if (Array.isArray(o)) { o.forEach((x) => walk(x, key)); return; }
+          const c = o as Record<string, unknown>;
+          if (key === 'visual') return;
+          if (typeof c.at === 'string' && key !== '') add(big.has(key) ? 'whoosh-soft' : 'tick', d(c as { at?: string; delay?: number }) + 1, big.has(key) ? 0.26 : 0.2);
+          for (const [k, v] of Object.entries(c)) if (v && typeof v === 'object') walk(v, k);
+        };
+        walk(s, '');
+        break;
+      }
       case 'doczones': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         s.zones.forEach((z) => { if (z.on) add('whoosh-soft', d(z.on, 0), 0.2); });

@@ -715,10 +715,11 @@
           "n": 4,
           "title": "Folding and Hanging Standards",
           "slug": "folding-aur-hanging-standards",
-          "pdf": "Guide: folding standards",
+          "pdf": "Cheat sheet: folding and hanging standards",
           "review": false,
-          "status": "todo",
-          "titleHi": "Folding aur hanging standards"
+          "status": "done",
+          "titleHi": "Folding aur hanging standards",
+          "lessonSlug": "folding-hanging"
         },
         {
           "n": 5,

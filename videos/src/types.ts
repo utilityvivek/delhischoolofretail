@@ -959,6 +959,93 @@ export type Scene = SceneBase &
         exit?: { x: number; y: number; at?: string; delay?: number };
       }
     | {
+        // Vox mode: a store shot as a taped print on paper, with hand-drawn circles, arrows and torn-paper notes
+        // (`notes` x / y = the point to circle, tx / ty = the label, all fractions of the print; `reel` overrides)
+        type: 'voxphoto';
+        visual: Visual;
+        reel?: { zoom?: number; camera?: number; focusY?: number };
+        head?: string;
+        kicker?: string;
+        hl?: string;
+        headOn?: { at?: string; delay?: number };
+        stamp?: string;
+        notes?: VoxNote[];
+      }
+    | {
+        // Vox mode: a big serif statement line by line, `hl` highlighted, then torn paper `chips`
+        type: 'voxtitle';
+        kicker?: string;
+        lines: { text: string; hl?: string; at?: string; delay?: number }[];
+        chips?: { text: string; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: a T-shirt folded on a board; `steps` light in order and drive the stages:
+        // lay face down, board on, sides in, bottom up, flip, logo circled
+        type: 'voxfold';
+        kicker?: string;
+        head: string;
+        hl?: string;
+        color?: string;
+        steps: { label: string; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: a folded stack on a table, messy (shuffled, crooked, `extra` pieces over the limit) until `fix`;
+        // `notes` add the fold-edge arrow, size tags, the max-height line or the alignment line with a hand label
+        type: 'voxstack';
+        kicker?: string;
+        head: string;
+        hl?: string;
+        items: { size: string; color: string }[]; // standard order, top to bottom
+        extra?: number;
+        fix?: { at?: string; delay?: number };
+        notes?: { kind: 'edge' | 'sizes' | 'height' | 'align'; text: string; at?: string; delay?: number }[];
+        stamp?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // Vox mode: a hanging rail from the front: `wrong` hooks turn on `hooks`, `sort` puts sizes in order, `markers`
+        // pop size dividers, `spacing` opens a crowded rail; `zoom` circles one item in close-up whose `fixes` close the
+        // buttons, straighten the collar and tuck the tag; `notes` point at an item from above (or below with `low`)
+        type: 'voxrail';
+        kicker?: string;
+        head: string;
+        hl?: string;
+        items: { kind: 'shirt' | 'tee' | 'dress' | 'jacket'; color: string; size: string }[];
+        wrong?: number[];
+        hooks?: { at?: string; delay?: number };
+        sort?: { at?: string; delay?: number };
+        markers?: { at?: string; delay?: number };
+        spacing?: { at?: string; delay?: number };
+        zoom?: { item: number; at?: string; delay?: number; fixes?: { label: string; at?: string; delay?: number }[] };
+        notes?: { item?: number; lx?: number; low?: boolean; text: string; tone?: 'red' | 'blue'; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: a face-out arm: the full `look` in front on cue, then the same product behind in `sizes` order
+        type: 'voxfaceout';
+        kicker?: string;
+        head: string;
+        hl?: string;
+        color: string;
+        layer?: string;
+        sizes: string[];
+        look?: { at?: string; delay?: number };
+        backs?: { at?: string; delay?: number };
+        notes?: { x: number; y: number; tx: number; ty: number; text: string; reel?: { x: number; y: number; tx: number; ty: number }; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: torn "Agar…" cards, each with an arrow to a sticky note of what to do (`then`)
+        type: 'voxifthen';
+        kicker?: string;
+        head: string;
+        hl?: string;
+        rows: { text: string; at?: string; delay?: number; then: { text: string; tone?: 'red' | 'yellow'; at?: string; delay?: number } }[];
+      }
+    | {
+        // Vox mode: recap on a ruled notebook page, each row highlighted and ticked on cue
+        type: 'voxlist';
+        head: string;
+        rows: { text: string; at?: string; delay?: number }[];
+      }
+    | {
         // shelf height zones on one gondola, 0-7 ft: four `zones` top to bottom (stretch, eye, touch, stoop) whose
         // labels fade in on `on`; `spot` lights one band and dims the rest (zone -1 clears); `items` stand on their
         // zone's shelf (`qty` facings, `kind` box / bag / bottle / jar, `tag` pill, `on` to appear), `bad` rings one
@@ -1235,3 +1322,5 @@ export type Lesson = {
   lines: Line[];
   scenes: Scene[];
 };
+
+export type VoxNote = { x: number; y: number; r?: number; tx: number; ty: number; text: string; tone?: 'red' | 'ink' | 'green'; reel?: { x: number; y: number; tx: number; ty: number }; at?: string; delay?: number };

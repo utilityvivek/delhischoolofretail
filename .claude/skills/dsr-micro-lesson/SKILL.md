@@ -308,6 +308,25 @@ not stock clip-art. Use `"snap": true` on an actor's first beat to place them
 without a walk-in. Any `visual` can take `reel: {zoom, camera, focusY}`, a framing override used only for
 square and portrait frames (the reel), so a wide set can be framed separately for 9:16.
 
+### Vox style (explainer collage)
+
+When the owner asks for a "Vox-style" video, keep `mode: "doc"` (same header, karaoke captions and ©) and
+build every scene from the `vox*` devices in `src/scenes/Vox.tsx`: warm textured paper with fibres, moving
+film grain and a vignette; DM Serif Display headlines (`VoxHead`: red kicker + serif line, `hl` part swept
+with a yellow highlighter); torn paper cards held with tape; hand-drawn red circles, arrows and notes in
+Caveat. Fonts: `public/fonts/DMSerifDisplay.woff2`, `Caveat-Bold.woff2` (OFL), loaded in `Root.tsx`.
+Devices: `voxphoto` (a store set shot as a taped print, `notes` circle a point x / y and label it at tx / ty,
+fractions of the print, `reel` overrides; `stamp` caption strip; optional `head`), `voxtitle` (big serif
+statement line by line with `hl`, then torn `chips`), `voxfold` (T-shirt folded on a board; six `steps` drive
+the stages: face down, board, sides in, bottom up, flip, logo circled), `voxstack` (folded stack messy →
+standard on `fix`, `extra` pieces over the limit leave; `notes` kinds edge / sizes / height / align),
+`voxrail` (rail from the front: `wrong` hooks turn on `hooks`, `sort` into size order, `markers` size
+dividers, `spacing` opens a crowded rail; `zoom` close-up whose `fixes` close buttons, straighten the
+collar, tuck the tag; `notes` point at an item, `low` from below, `lx` landscape label x), `voxfaceout`
+(face-out arm: full `look` in front, `sizes` behind on `backs`), `voxifthen` ("Agar…" cards → sticky note
+of what to do), `voxlist` (recap on a ruled notebook page, rows highlighted and ticked). Paper ticks and
+whooshes come from `sound.ts` automatically for every cue. First lesson in this style: `folding-hanging`.
+
 ## Voice
 
 - ElevenLabs connector, model **eleven_v4**, voice **Viraj**
