@@ -1,0 +1,149 @@
+{
+  "title": "The Closing Checklist",
+  "subtitle": "Store ko aise band kijiye ki kal subah woh khulne ke liye ready ho. Aakhri customer ko time, recovery, closing walk, aur kal ke liye note.",
+  "learn": [
+    "Closing checklist kyon zaroori hai",
+    "Band hone se pehle ke 30 minute ka plan",
+    "Closing walk aur opening team ke liye note"
+  ],
+  "readTime": "4 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · The Closing Checklist",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Raat ki jaldi, subah ki pareshani"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Kal raat sab jaldi mein nikle. Aaj subah trial room mein kapde pade the aur tables par sab bikhra tha. Opening team ka aadha ghanta isi mein chala gaya, customers ke aane se pehle."
+        },
+        {
+          "t": "p",
+          "text": "Closing checklist ka kaam hai store ko aise band karna ki kal subah woh khulne ke liye ready ho. Achhi closing ka faayda agli subah dikhta hai: opening team ka pehla ghanta customers ke liye hota hai, safai ke liye nahi."
+        },
+        {
+          "t": "cards",
+          "cols": 3,
+          "items": [
+            {
+              "icon": "clock",
+              "t": "Aakhri customer",
+              "d": "15 minute pehle politely bataaiye, jaldi mat kijiye."
+            },
+            {
+              "icon": "hands",
+              "t": "Recovery",
+              "d": "Fold, sizes, trial rooms, damage aur holds."
+            },
+            {
+              "icon": "check",
+              "t": "Walk + note",
+              "d": "Closing walk, phir opening team ke liye note."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Plan",
+          "title": "Aakhri 30 minute"
+        },
+        {
+          "t": "timelog",
+          "rows": [
+            {
+              "time": "9:30",
+              "step": "Shuruaat",
+              "text": "Floor par jo kaam bina customer ko disturb kiye ho sakta hai, shuru: fold, re-hang."
+            },
+            {
+              "time": "9:45",
+              "step": "Aakhri customer",
+              "text": "Politely bataaiye ki store 10 baje band hoga; unhe aaraam se shopping karne dijiye."
+            },
+            {
+              "time": "9:45",
+              "step": "Recovery",
+              "text": "Sizes chhote se bade, trial rooms khaali, damaged items damage bin mein, holds par naam aur date."
+            },
+            {
+              "time": "9:50",
+              "step": "Safai",
+              "text": "Floor saaf, dustbins khaali. Cash closing apne alag process se."
+            },
+            {
+              "time": "9:52",
+              "step": "Closing walk",
+              "text": "Entrance se peeche tak ek round, haath mein checklist."
+            },
+            {
+              "time": "9:58",
+              "step": "Note",
+              "text": "Opening team ke liye note: naya stock, kharab cheezein, holds."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Aakhri customer bhi poora customer hai",
+          "text": "Kaha jaata hai \"Ma'am, store 10 baje band hoga, aap aaraam se dekhiye.\" Customer ke saamne lights band karna ya shutter girana unhe bhagaana hai; aur woh customer agli baar nahi aata."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Checklist",
+          "title": "Print kijiye, roz bhariye"
+        },
+        {
+          "t": "two",
+          "leftTitle": "Kabhi nahi",
+          "left": [
+            "Customer ke saamne lights band",
+            "Trial room mein kapde chhod dena",
+            "Damaged item rack par",
+            "Bina walk ke checklist sign"
+          ],
+          "rightTitle": "Hamesha",
+          "right": [
+            "Aakhri customer ko poora time",
+            "Recovery saath saath",
+            "Holds par naam aur date",
+            "Kal ke liye note"
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Store closing checklist (print kijiye)",
+          "cols": 2,
+          "items": [
+            "Aakhri customer ko time diya",
+            "Kapde fold, re-hang",
+            "Sizes chhote se bade",
+            "Trial rooms khaali",
+            "Damaged items: damage bin",
+            "Holds: naam + date tag",
+            "Floor saaf, dustbins khaali",
+            "Closing walk kiya",
+            "Opening team ke liye note",
+            "Sign: ________"
+          ]
+        }
+      ]
+    }
+  ]
+}

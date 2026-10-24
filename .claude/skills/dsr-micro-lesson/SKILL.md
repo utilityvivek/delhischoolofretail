@@ -40,6 +40,13 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
 - Hinglish in a professional register; warm but business-like.
 - **Captions sit just above the © line (owner rule).** Doc subtitles are anchored at the bottom of the frame,
   directly above "© Delhi School of Retail" (landscape and reel); keep shot overlays (notes, bubbles, flags) clear of that strip.
+- **One-line karaoke captions (owner rule).** A doc caption is always a single line (≤52 chars landscape,
+  ≤28 reel, chunked through the line) with the word being spoken highlighted in lime. The highlight follows
+  the voice through `marks` (per-word `[start, end, letters]`), which `npm run align` writes on every line,
+  so always re-run align after a new take; without marks it falls back to a linear sweep.
+- **Anchor every cue.** A flag, status or insert with a `delay` but no `at` is timed from the scene's fallback
+  (a route status never shows), so keep `at` on it when you hand-tune a delay. Check the last cue of a scene lands
+  before the scene cuts, and that a speech bubble is not clipped at the top on a close zoom (≤1.1 with a bubble).
 - **Plain, urban word choice (owner rule).** Use the everyday English word a store team actually says
   instead of formal or heavy Hindi: environment (not maahaul), percent (not pratishat), average (not
   ausat), order / sequence (not kram), temperature (not taapmaan), problem (not samasya), customer

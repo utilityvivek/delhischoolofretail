@@ -255,6 +255,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <FoldTable x={560} folding={folding ? frame * 0.16 : 0} />
             {custEl}
+            {mgrEl}
           </>
         ) : visual.set === 'footwear' ? (
           <>

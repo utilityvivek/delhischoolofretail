@@ -8,6 +8,7 @@ export type Line = {
   text: string; // exactly what is said; used for captions
   start: number;
   end: number;
+  marks?: [number, number, number][]; // spoken words: start, end, letters (set by align)
 };
 
 type SceneBase = {

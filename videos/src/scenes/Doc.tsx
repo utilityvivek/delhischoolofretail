@@ -959,27 +959,51 @@ export const DocChrome: React.FC<{ category: string }> = ({ category }) => {
   );
 };
 
-// Plain documentary subtitles: white on a soft dark band, two lines max.
+// Documentary subtitles (owner rules): one line at a time, sitting just above
+// the © line, with the word being spoken highlighted in lime. The Roman
+// caption words are mapped onto the spoken (Devanagari) word timings by
+// letter share; without `marks` the line is paced evenly.
 export const DocSubtitles: React.FC<{ lines: Line[] }> = ({ lines }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps } = useVideoConfig();
   const L = useLayout();
   const t = (frame - bodyStartFrame(fps)) / fps;
   const line = lines.find((l) => t >= l.start - 0.05 && t < l.end + 0.25);
   if (!line) return null;
-  // split long lines into ~2-line chunks by sentence/clause, shown in turn
-  const words = line.text.split(' ');
-  const per = L.isReel ? 9 : 14;
-  const parts: string[] = [];
-  for (let i = 0; i < words.length; i += per) parts.push(words.slice(i, i + per).join(' '));
-  const dur = Math.max(0.01, line.end - line.start);
-  const idx = Math.min(parts.length - 1, Math.floor(((t - line.start) / dur) * parts.length));
-  const bar = barH(width, height);
+  const words = line.text.split(' ').filter(Boolean);
+  // how far through the line the voice is, 0..1, weighted by letters
+  let f: number;
+  if (line.marks && line.marks.length) {
+    const total = line.marks.reduce((a, m) => a + m[2], 0) || 1;
+    f = line.marks.reduce((a, [s0, e0, n]) => a + n * Math.min(1, Math.max(0, (t - s0) / Math.max(0.05, e0 - s0))), 0) / total;
+  } else f = Math.min(1, Math.max(0, (t - line.start) / Math.max(0.01, line.end - line.start)));
+  const lens = words.map((w) => w.replace(/[^\p{L}\p{N}]/gu, '').length || 1);
+  const tot = lens.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  let active = words.length - 1;
+  for (let k = 0; k < words.length; k++) { acc += lens[k]; if (acc / tot > f + 1e-6) { active = k; break; } }
+  if (t > line.end) active = words.length; // line done: nothing lit
+  // one-line chunks
+  const max = L.isReel ? 28 : 52;
+  const chunks: number[][] = [];
+  let cur: number[] = [], len = 0;
+  words.forEach((w, k) => {
+    if (cur.length && len + 1 + w.length > max) { chunks.push(cur); cur = []; len = 0; }
+    cur.push(k); len += (cur.length > 1 ? 1 : 0) + w.length;
+  });
+  if (cur.length) chunks.push(cur);
+  const ci = Math.max(0, chunks.findIndex((c) => c.includes(Math.min(active, words.length - 1))));
+  const chunk = chunks[ci] ?? chunks[chunks.length - 1];
   // owner rule: the caption sits at the bottom, just above the © line (bottom 26 landscape / 64 reel)
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: L.isReel ? 132 : 66, display: 'flex', justifyContent: 'center', padding: '0 80px' }}>
-      <div style={{ maxWidth: L.isReel ? 920 : 1400, textAlign: 'center', fontFamily: FONT, fontSize: L.isReel ? 46 : 42, fontWeight: 620, lineHeight: 1.3, color: C.surface, background: 'rgba(0,0,0,0.55)', padding: '8px 22px', borderRadius: 8, textShadow: '0 2px 6px rgba(0,0,0,0.5)' }}>
-        {parts[Math.max(0, idx)]}
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: L.isReel ? 132 : 66, display: 'flex', justifyContent: 'center', padding: '0 40px' }}>
+      <div style={{ whiteSpace: 'nowrap', textAlign: 'center', fontFamily: FONT, fontSize: L.isReel ? 44 : 42, fontWeight: 650, lineHeight: 1.3, color: C.surface, background: 'rgba(0,0,0,0.6)', padding: '8px 18px', borderRadius: 8, textShadow: '0 2px 6px rgba(0,0,0,0.5)' }}>
+        {chunk.map((k, n) => (
+          <span key={k}>
+            {n ? ' ' : ''}
+            <span style={k === active ? { background: C.lime, color: C.ink, borderRadius: 6, padding: '0 4px', margin: '0 -1px', textShadow: 'none' } : { opacity: k < active ? 1 : 0.85 }}>{words[k]}</span>
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -1322,7 +1346,7 @@ export const DocSop: React.FC<{ scene: Extract<Scene, { type: 'docsop' }> }> = (
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)', pointerEvents: 'none' }} />
         </div>
         {scene.insert.stamp && st > 0.01 ? (
-          <div style={{ position: 'absolute', left: width / 2 + W / 2 - (R ? 180 : 150), top: top + head + 18 + idx * rowH - (R ? 44 : 40), transform: `rotate(-10deg) scale(${interpolate(st, [0, 1], [1.8, 1])})`, opacity: Math.min(1, st * 2), border: `5px solid ${RED}`, color: RED, borderRadius: 10, padding: '4px 16px', fontSize: R ? 40 : 36, fontWeight: 860, letterSpacing: '0.12em', background: 'rgba(255,255,255,0.75)' }}>{scene.insert.stamp}</div>
+          <div style={{ position: 'absolute', left: width / 2 + W / 2 - (R ? 270 : 150), top: top + head + 18 + idx * rowH - (R ? 44 : 40), transform: `rotate(-10deg) scale(${interpolate(st, [0, 1], [1.8, 1])})`, opacity: Math.min(1, st * 2), border: `5px solid ${RED}`, color: RED, borderRadius: 10, padding: '4px 16px', fontSize: R ? 40 : 36, fontWeight: 860, letterSpacing: '0.12em', background: 'rgba(255,255,255,0.75)' }}>{scene.insert.stamp}</div>
         ) : null}
         {scene.note && np > 0 ? (
           <div style={{ position: 'absolute', left: width / 2 - W / 2 + 10, top: top + cardH + (R ? 44 : 26), display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(14,15,18,0.82)', color: C.surface, borderRadius: 10, padding: '10px 20px', fontSize: R ? 34 : 30, fontWeight: 700, opacity: np, transform: `translateY(${(1 - np) * 10}px)` }}>

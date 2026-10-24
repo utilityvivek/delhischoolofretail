@@ -55,6 +55,9 @@ lesson.lines.forEach((ln, k) => {
   if (next) e = Math.min(e, next.start - 0.09);
   ln.end = +e.toFixed(3);
 });
+// per-word timing [start, end, letters] for the karaoke caption (the caption's Roman words are
+// mapped onto the spoken words by letter share, since the two scripts differ word by word)
+lesson.lines.forEach((ln) => { ln.marks = LW[ln.id].map((w) => [+w.start.toFixed(3), +w.end.toFixed(3), strip(w.text).length]); });
 const start = Object.fromEntries(lesson.lines.map((ln) => [ln.id, ln.start]));
 
 let set = 0;

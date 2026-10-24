@@ -1,0 +1,2006 @@
+{
+  "slug": "closing-checklist",
+  "title": "The Closing Checklist",
+  "titleHi": "Closing checklist",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Raat 9:30. Mall mein ek fashion store, jo das baje band hota hai.",
+      "say": "रात नौ तीस। मॉल में एक फ़ैशन स्टोर, जो दस बजे बंद होता है।",
+      "start": 0.12,
+      "end": 4.85,
+      "marks": [
+        [
+          0.16,
+          0.48,
+          3
+        ],
+        [
+          0.64,
+          0.8,
+          2
+        ],
+        [
+          0.88,
+          1.36,
+          3
+        ],
+        [
+          1.92,
+          2.16,
+          3
+        ],
+        [
+          2.2,
+          2.28,
+          3
+        ],
+        [
+          2.3,
+          2.4,
+          2
+        ],
+        [
+          2.48,
+          2.76,
+          5
+        ],
+        [
+          2.8,
+          3.32,
+          5
+        ],
+        [
+          3.52,
+          3.68,
+          2
+        ],
+        [
+          3.76,
+          3.92,
+          2
+        ],
+        [
+          4,
+          4.16,
+          3
+        ],
+        [
+          4.24,
+          4.4,
+          3
+        ],
+        [
+          4.427,
+          4.6,
+          4
+        ],
+        [
+          4.64,
+          4.8,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Kal raat sab jaldi mein nikle. Aaj subah trial room mein kapde pade the, aur table par sab bikhra tha. Opening team ka aadha ghanta isi mein gaya.",
+      "say": "कल रात सब जल्दी में निकले। आज सुबह ट्रायल रूम में कपड़े पड़े थे, और टेबल पर सब बिखरा था। ओपनिंग टीम का आधा घंटा इसी में गया।",
+      "start": 5.464,
+      "end": 13.95,
+      "marks": [
+        [
+          5.504,
+          5.6,
+          2
+        ],
+        [
+          5.64,
+          5.92,
+          3
+        ],
+        [
+          6,
+          6.16,
+          2
+        ],
+        [
+          6.24,
+          6.44,
+          5
+        ],
+        [
+          6.48,
+          6.56,
+          3
+        ],
+        [
+          6.6,
+          7.36,
+          5
+        ],
+        [
+          7.44,
+          7.6,
+          2
+        ],
+        [
+          7.64,
+          7.92,
+          4
+        ],
+        [
+          7.947,
+          8.16,
+          6
+        ],
+        [
+          8.24,
+          8.32,
+          3
+        ],
+        [
+          8.36,
+          8.48,
+          3
+        ],
+        [
+          8.52,
+          8.8,
+          5
+        ],
+        [
+          8.827,
+          9,
+          4
+        ],
+        [
+          9.04,
+          9.44,
+          2
+        ],
+        [
+          9.52,
+          9.68,
+          2
+        ],
+        [
+          9.733,
+          9.92,
+          4
+        ],
+        [
+          10,
+          10.24,
+          2
+        ],
+        [
+          10.28,
+          10.4,
+          2
+        ],
+        [
+          10.44,
+          10.72,
+          5
+        ],
+        [
+          10.8,
+          11.36,
+          2
+        ],
+        [
+          11.44,
+          11.72,
+          6
+        ],
+        [
+          11.76,
+          11.92,
+          3
+        ],
+        [
+          12,
+          12.16,
+          2
+        ],
+        [
+          12.24,
+          12.48,
+          3
+        ],
+        [
+          12.56,
+          12.88,
+          4
+        ],
+        [
+          12.92,
+          13.12,
+          3
+        ],
+        [
+          13.16,
+          13.28,
+          3
+        ],
+        [
+          13.32,
+          14,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Closing checklist ka kaam hai: store ko aise band karna, ki kal subah woh khulne ke liye ready ho.",
+      "say": "क्लोज़िंग चेकलिस्ट का काम है: स्टोर को ऐसे बंद करना, कि कल सुबह वो खुलने के लिए रेडी हो।",
+      "start": 14.04,
+      "end": 19.703,
+      "marks": [
+        [
+          14.08,
+          14.4,
+          9
+        ],
+        [
+          14.48,
+          14.8,
+          8
+        ],
+        [
+          14.84,
+          14.96,
+          2
+        ],
+        [
+          15,
+          15.12,
+          3
+        ],
+        [
+          15.2,
+          15.68,
+          2
+        ],
+        [
+          15.72,
+          15.96,
+          5
+        ],
+        [
+          16,
+          16.24,
+          2
+        ],
+        [
+          16.32,
+          16.52,
+          3
+        ],
+        [
+          16.56,
+          16.72,
+          3
+        ],
+        [
+          16.8,
+          17.28,
+          4
+        ],
+        [
+          17.36,
+          17.52,
+          2
+        ],
+        [
+          17.56,
+          17.68,
+          2
+        ],
+        [
+          17.76,
+          18,
+          4
+        ],
+        [
+          18.08,
+          18.24,
+          2
+        ],
+        [
+          18.267,
+          18.52,
+          5
+        ],
+        [
+          18.56,
+          18.64,
+          2
+        ],
+        [
+          18.68,
+          18.88,
+          3
+        ],
+        [
+          18.907,
+          19.12,
+          4
+        ],
+        [
+          19.2,
+          19.76,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Pehla rule: aakhri customer ko jaldi mat kijiye. Band hone se pandrah minute pehle politely bataaiye, aur unhe aaraam se shopping karne dijiye.",
+      "say": "पहला रूल: आख़िरी कस्टमर को जल्दी मत कीजिए। बंद होने से पंद्रह मिनट पहले पोलाइटली बताइए, और उन्हें आराम से शॉपिंग करने दीजिए।",
+      "start": 19.793,
+      "end": 27.87,
+      "marks": [
+        [
+          19.833,
+          20.04,
+          4
+        ],
+        [
+          20.08,
+          20.72,
+          3
+        ],
+        [
+          20.8,
+          21.08,
+          6
+        ],
+        [
+          21.12,
+          21.48,
+          6
+        ],
+        [
+          21.52,
+          21.76,
+          2
+        ],
+        [
+          21.8,
+          22,
+          5
+        ],
+        [
+          22.08,
+          22.16,
+          2
+        ],
+        [
+          22.24,
+          22.88,
+          5
+        ],
+        [
+          22.96,
+          23.12,
+          3
+        ],
+        [
+          23.2,
+          23.36,
+          4
+        ],
+        [
+          23.44,
+          23.6,
+          2
+        ],
+        [
+          23.68,
+          23.92,
+          6
+        ],
+        [
+          24,
+          24.24,
+          4
+        ],
+        [
+          24.28,
+          24.56,
+          4
+        ],
+        [
+          24.64,
+          25.04,
+          8
+        ],
+        [
+          25.08,
+          25.68,
+          5
+        ],
+        [
+          25.72,
+          25.8,
+          2
+        ],
+        [
+          25.84,
+          26.16,
+          6
+        ],
+        [
+          26.2,
+          26.48,
+          4
+        ],
+        [
+          26.56,
+          26.64,
+          2
+        ],
+        [
+          26.68,
+          26.933,
+          6
+        ],
+        [
+          26.96,
+          27.16,
+          4
+        ],
+        [
+          27.2,
+          27.92,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Saath saath recovery shuru: kapde fold, rack par sizes chhote se bade, aur trial rooms se saare kapde wapas floor par.",
+      "say": "साथ साथ रिकवरी शुरू: कपड़े फ़ोल्ड, रैक पर साइज़ेज़ छोटे से बड़े, और ट्रायल रूम्स से सारे कपड़े वापस फ़्लोर पर।",
+      "start": 27.96,
+      "end": 35.87,
+      "marks": [
+        [
+          28,
+          28.24,
+          3
+        ],
+        [
+          28.32,
+          28.56,
+          3
+        ],
+        [
+          28.64,
+          29.04,
+          6
+        ],
+        [
+          29.12,
+          29.76,
+          4
+        ],
+        [
+          29.8,
+          30.08,
+          5
+        ],
+        [
+          30.16,
+          30.8,
+          6
+        ],
+        [
+          30.88,
+          31.12,
+          3
+        ],
+        [
+          31.16,
+          31.28,
+          2
+        ],
+        [
+          31.36,
+          31.84,
+          8
+        ],
+        [
+          31.92,
+          32.16,
+          4
+        ],
+        [
+          32.24,
+          32.32,
+          2
+        ],
+        [
+          32.4,
+          32.88,
+          4
+        ],
+        [
+          32.92,
+          33,
+          2
+        ],
+        [
+          33.04,
+          33.36,
+          6
+        ],
+        [
+          33.44,
+          33.68,
+          5
+        ],
+        [
+          33.72,
+          33.92,
+          2
+        ],
+        [
+          33.96,
+          34.24,
+          4
+        ],
+        [
+          34.32,
+          34.64,
+          5
+        ],
+        [
+          34.693,
+          34.96,
+          4
+        ],
+        [
+          35.04,
+          35.28,
+          6
+        ],
+        [
+          35.36,
+          35.84,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Jo kapde damaged hain, woh damage bin mein. Aur jo customer ke liye hold par hain, unpar naam aur date ka tag.",
+      "say": "जो कपड़े डैमेज्ड हैं, वो डैमेज बिन में। और जो कस्टमर के लिए होल्ड पर हैं, उन पर नाम और डेट का टैग।",
+      "start": 35.96,
+      "end": 42.35,
+      "marks": [
+        [
+          36,
+          36.08,
+          2
+        ],
+        [
+          36.16,
+          36.48,
+          5
+        ],
+        [
+          36.52,
+          36.88,
+          7
+        ],
+        [
+          36.96,
+          37.28,
+          3
+        ],
+        [
+          37.32,
+          37.44,
+          2
+        ],
+        [
+          37.52,
+          37.76,
+          5
+        ],
+        [
+          37.84,
+          38,
+          3
+        ],
+        [
+          38.08,
+          38.48,
+          3
+        ],
+        [
+          38.52,
+          38.6,
+          2
+        ],
+        [
+          38.64,
+          38.72,
+          2
+        ],
+        [
+          38.8,
+          39.12,
+          6
+        ],
+        [
+          39.2,
+          39.28,
+          2
+        ],
+        [
+          39.307,
+          39.52,
+          3
+        ],
+        [
+          39.56,
+          39.76,
+          5
+        ],
+        [
+          39.84,
+          39.92,
+          2
+        ],
+        [
+          40,
+          40.4,
+          3
+        ],
+        [
+          40.427,
+          40.48,
+          2
+        ],
+        [
+          40.56,
+          40.72,
+          2
+        ],
+        [
+          40.8,
+          41.2,
+          3
+        ],
+        [
+          41.24,
+          41.36,
+          2
+        ],
+        [
+          41.44,
+          41.6,
+          3
+        ],
+        [
+          41.68,
+          41.76,
+          2
+        ],
+        [
+          41.8,
+          42.4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l7",
+      "tag": "calm",
+      "text": "Phir floor saaf, dustbins khaali, aur billing counter ki cash closing apne alag process se.",
+      "say": "फिर फ़्लोर साफ़, डस्टबिन्स ख़ाली, और बिलिंग काउंटर की कैश क्लोज़िंग अपने अलग प्रोसेस से।",
+      "start": 42.44,
+      "end": 48.03,
+      "marks": [
+        [
+          42.48,
+          42.64,
+          3
+        ],
+        [
+          42.72,
+          42.96,
+          6
+        ],
+        [
+          43.04,
+          43.6,
+          4
+        ],
+        [
+          43.64,
+          44.08,
+          9
+        ],
+        [
+          44.16,
+          44.72,
+          5
+        ],
+        [
+          44.76,
+          44.88,
+          2
+        ],
+        [
+          44.96,
+          45.2,
+          6
+        ],
+        [
+          45.28,
+          45.56,
+          6
+        ],
+        [
+          45.6,
+          45.76,
+          2
+        ],
+        [
+          45.84,
+          46,
+          3
+        ],
+        [
+          46.08,
+          46.48,
+          9
+        ],
+        [
+          46.56,
+          46.88,
+          4
+        ],
+        [
+          46.92,
+          47.12,
+          3
+        ],
+        [
+          47.2,
+          47.52,
+          7
+        ],
+        [
+          47.56,
+          48.08,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l8",
+      "tag": "confident",
+      "text": "Aakhir mein closing walk: entrance se peeche tak ek round, haath mein checklist.",
+      "say": "आख़िर में क्लोज़िंग वॉक: एंट्रेंस से पीछे तक एक राउंड, हाथ में चेकलिस्ट।",
+      "start": 48.12,
+      "end": 52.823,
+      "marks": [
+        [
+          48.16,
+          48.44,
+          5
+        ],
+        [
+          48.48,
+          48.64,
+          3
+        ],
+        [
+          48.72,
+          49.08,
+          9
+        ],
+        [
+          49.12,
+          49.68,
+          3
+        ],
+        [
+          49.76,
+          50.08,
+          8
+        ],
+        [
+          50.16,
+          50.32,
+          2
+        ],
+        [
+          50.4,
+          50.64,
+          4
+        ],
+        [
+          50.72,
+          50.88,
+          2
+        ],
+        [
+          50.907,
+          50.96,
+          2
+        ],
+        [
+          51.04,
+          51.6,
+          5
+        ],
+        [
+          51.64,
+          51.84,
+          3
+        ],
+        [
+          51.88,
+          52,
+          3
+        ],
+        [
+          52.04,
+          52.88,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "l9",
+      "tag": "calm",
+      "text": "Jo kal subah karna hai, woh opening team ke liye note mein. Jaise, naya stock aaya hai, ya ek light kharab hai.",
+      "say": "जो कल सुबह करना है, वो ओपनिंग टीम के लिए नोट में। जैसे, नया स्टॉक आया है, या एक लाइट ख़राब है।",
+      "start": 52.913,
+      "end": 59.31,
+      "marks": [
+        [
+          52.953,
+          53.04,
+          2
+        ],
+        [
+          53.12,
+          53.28,
+          2
+        ],
+        [
+          53.36,
+          53.56,
+          4
+        ],
+        [
+          53.6,
+          53.88,
+          4
+        ],
+        [
+          53.92,
+          54.24,
+          2
+        ],
+        [
+          54.28,
+          54.4,
+          2
+        ],
+        [
+          54.48,
+          54.773,
+          6
+        ],
+        [
+          54.8,
+          55.04,
+          3
+        ],
+        [
+          55.08,
+          55.16,
+          2
+        ],
+        [
+          55.2,
+          55.36,
+          3
+        ],
+        [
+          55.44,
+          55.6,
+          3
+        ],
+        [
+          55.68,
+          56.08,
+          3
+        ],
+        [
+          56.12,
+          56.72,
+          4
+        ],
+        [
+          56.76,
+          56.96,
+          3
+        ],
+        [
+          57,
+          57.28,
+          5
+        ],
+        [
+          57.32,
+          57.52,
+          3
+        ],
+        [
+          57.6,
+          58,
+          2
+        ],
+        [
+          58.027,
+          58.08,
+          2
+        ],
+        [
+          58.12,
+          58.24,
+          2
+        ],
+        [
+          58.28,
+          58.48,
+          4
+        ],
+        [
+          58.56,
+          58.8,
+          5
+        ],
+        [
+          58.88,
+          59.36,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l10",
+      "tag": "serious",
+      "text": "Aur kabhi nahi: customer ke saamne lights band karna, ya checklist bina dekhe sign kar dena.",
+      "say": "और कभी नहीं: कस्टमर के सामने लाइट्स बंद करना, या चेकलिस्ट बिना देखे साइन कर देना।",
+      "start": 59.4,
+      "end": 64.983,
+      "marks": [
+        [
+          59.44,
+          59.6,
+          2
+        ],
+        [
+          59.68,
+          59.96,
+          3
+        ],
+        [
+          60,
+          60.56,
+          4
+        ],
+        [
+          60.6,
+          60.96,
+          6
+        ],
+        [
+          61,
+          61.12,
+          2
+        ],
+        [
+          61.16,
+          61.48,
+          5
+        ],
+        [
+          61.52,
+          61.813,
+          6
+        ],
+        [
+          61.84,
+          62,
+          3
+        ],
+        [
+          62.08,
+          62.56,
+          4
+        ],
+        [
+          62.64,
+          62.8,
+          2
+        ],
+        [
+          62.88,
+          63.28,
+          8
+        ],
+        [
+          63.36,
+          63.6,
+          4
+        ],
+        [
+          63.68,
+          63.92,
+          4
+        ],
+        [
+          64,
+          64.24,
+          4
+        ],
+        [
+          64.32,
+          64.4,
+          2
+        ],
+        [
+          64.44,
+          65.04,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "l11",
+      "tag": "warmly",
+      "text": "Agli subah opening team aati hai, aur store pehle se ready hai. Unka pehla ghanta customers ke liye hai.",
+      "say": "अगली सुबह ओपनिंग टीम आती है, और स्टोर पहले से रेडी है। उनका पहला घंटा कस्टमर्स के लिए है।",
+      "start": 65.073,
+      "end": 71.303,
+      "marks": [
+        [
+          65.113,
+          65.32,
+          4
+        ],
+        [
+          65.36,
+          65.68,
+          4
+        ],
+        [
+          65.76,
+          66.053,
+          6
+        ],
+        [
+          66.08,
+          66.24,
+          3
+        ],
+        [
+          66.32,
+          66.56,
+          3
+        ],
+        [
+          66.6,
+          66.96,
+          2
+        ],
+        [
+          67,
+          67.08,
+          2
+        ],
+        [
+          67.12,
+          67.44,
+          5
+        ],
+        [
+          67.6,
+          67.88,
+          4
+        ],
+        [
+          67.92,
+          68.04,
+          2
+        ],
+        [
+          68.08,
+          68.28,
+          4
+        ],
+        [
+          68.32,
+          68.72,
+          2
+        ],
+        [
+          68.76,
+          69.12,
+          4
+        ],
+        [
+          69.16,
+          69.44,
+          4
+        ],
+        [
+          69.52,
+          69.84,
+          4
+        ],
+        [
+          70,
+          70.48,
+          8
+        ],
+        [
+          70.56,
+          70.613,
+          2
+        ],
+        [
+          70.64,
+          70.8,
+          3
+        ],
+        [
+          70.84,
+          71.36,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: aakhri customer ko time, floor recovery, damage aur holds alag, closing walk, aur kal ke liye note.",
+      "say": "याद रखिए: आख़िरी कस्टमर को टाइम, फ़्लोर रिकवरी, डैमेज और होल्ड्स अलग, क्लोज़िंग वॉक, और कल के लिए नोट।",
+      "start": 71.393,
+      "end": 78.93,
+      "marks": [
+        [
+          71.433,
+          71.6,
+          3
+        ],
+        [
+          71.64,
+          72.24,
+          4
+        ],
+        [
+          72.32,
+          72.6,
+          6
+        ],
+        [
+          72.64,
+          73,
+          6
+        ],
+        [
+          73.04,
+          73.12,
+          2
+        ],
+        [
+          73.28,
+          73.84,
+          4
+        ],
+        [
+          73.92,
+          74.12,
+          6
+        ],
+        [
+          74.16,
+          74.88,
+          6
+        ],
+        [
+          74.92,
+          75.36,
+          5
+        ],
+        [
+          75.4,
+          75.52,
+          2
+        ],
+        [
+          75.6,
+          75.92,
+          7
+        ],
+        [
+          76,
+          76.56,
+          3
+        ],
+        [
+          76.6,
+          77,
+          9
+        ],
+        [
+          77.04,
+          77.52,
+          3
+        ],
+        [
+          77.56,
+          77.68,
+          2
+        ],
+        [
+          77.76,
+          77.92,
+          2
+        ],
+        [
+          78,
+          78.08,
+          2
+        ],
+        [
+          78.12,
+          78.24,
+          3
+        ],
+        [
+          78.32,
+          78.88,
+          3
+        ]
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "store",
+        "cast": {
+          "associate": "vikram",
+          "customer": "anjali",
+          "manager": "harpreet"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 740,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1100,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l1",
+            "w": "दस",
+            "associate": {
+              "look": "right"
+            },
+            "delay": 3.64
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 800,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Mall · fashion store · raat 9:30",
+        "delay": 0.2
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "trialroom",
+        "cast": {
+          "associate": "vikram",
+          "customer": "anjali",
+          "manager": "harpreet"
+        },
+        "zoom": 1.2,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 300,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l2",
+            "w": "सुबह",
+            "associate": {
+              "x": 880,
+              "look": "right",
+              "arms": "open"
+            },
+            "delay": 2.18
+          }
+        ],
+        "trialOpen": 1
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 820,
+        "focusY": 560
+      },
+      "grade": "mono",
+      "tag": "Aaj subah",
+      "flags": {
+        "items": [
+          {
+            "text": "Trial room mein kapde",
+            "icon": "bag",
+            "tone": "amber",
+            "at": "l2",
+            "w": "ट्रायल",
+            "delay": 2.48
+          },
+          {
+            "text": "Opening team: 30 min gaye",
+            "icon": "clock",
+            "tone": "red",
+            "at": "l2",
+            "w": "आधा",
+            "delay": 6.78
+          }
+        ]
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l3",
+      "kicker": "Closing checklist",
+      "lines": [
+        {
+          "text": "Aaj raat store band",
+          "at": "l3",
+          "w": "बंद",
+          "delay": 2.52
+        },
+        {
+          "text": "Kal subah khulne ke liye ready",
+          "at": "l3",
+          "w": "रेडी",
+          "delay": 4.87
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l4",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "store",
+        "cast": {
+          "associate": "vikram",
+          "customer": "anjali",
+          "manager": "harpreet"
+        },
+        "zoom": 1.1,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 900,
+            "associate": {
+              "x": 740,
+              "snap": true,
+              "look": "right",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1100,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l4",
+            "w": "पंद्रह",
+            "associate": {
+              "x": 900,
+              "mouth": "talk"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, 10 baje band. Aaraam se dekhiye."
+            },
+            "delay": 3.89
+          },
+          {
+            "at": "l4",
+            "w": "आराम",
+            "bubble": null,
+            "associate": {
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile",
+              "look": "right"
+            },
+            "delay": 6.41
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 950,
+        "focusY": 560
+      },
+      "lowerThird": {
+        "name": "Vikram",
+        "role": "Sales associate",
+        "side": "left",
+        "at": "l4",
+        "delay": 0.3
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l5",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "store",
+        "cast": {
+          "associate": "vikram",
+          "customer": "anjali",
+          "manager": "harpreet"
+        },
+        "zoom": 1.2,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 900,
+            "associate": {
+              "x": 740,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "folding": true
+          },
+          {
+            "at": "l5",
+            "w": "रैक",
+            "folding": false,
+            "associate": {
+              "x": 1000,
+              "look": "right",
+              "arms": "explain"
+            },
+            "delay": 2.92
+          },
+          {
+            "at": "l5",
+            "w": "ट्रायल",
+            "associate": {
+              "x": 1150,
+              "look": "right",
+              "arms": "box"
+            },
+            "delay": 5.08
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 800,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "9:45 · recovery",
+        "delay": 0.2
+      },
+      "notes": {
+        "title": "Recovery",
+        "items": [
+          {
+            "text": "Kapde fold",
+            "at": "l5",
+            "w": "फ़ोल्ड",
+            "delay": 2.2
+          },
+          {
+            "text": "Sizes: S → XL",
+            "at": "l5",
+            "w": "साइज़ेज़",
+            "delay": 3.4
+          },
+          {
+            "text": "Trial rooms → floor",
+            "at": "l5",
+            "w": "ट्रायल",
+            "delay": 5.08
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l6",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "store",
+        "cast": {
+          "associate": "vikram",
+          "customer": "anjali",
+          "manager": "harpreet"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "beats": [
+          {
+            "camera": 1000,
+            "associate": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "arms": "box"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1350,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l6",
+            "w": "होल्ड",
+            "associate": {
+              "arms": "bill",
+              "look": "right"
+            },
+            "manager": {
+              "mouth": "talk",
+              "arms": "explain"
+            },
+            "delay": 3.6
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1100,
+        "focusY": 560
+      },
+      "lowerThird": {
+        "name": "Harpreet",
+        "role": "Store manager",
+        "side": "left",
+        "at": "l6",
+        "delay": 0.3
+      },
+      "notes": {
+        "title": "Alag rakhiye",
+        "items": [
+          {
+            "text": "Damaged → damage bin",
+            "at": "l6",
+            "w": "डैमेज",
+            "delay": 0.56
+          },
+          {
+            "text": "Hold: naam + date ka tag",
+            "at": "l6",
+            "w": "होल्ड",
+            "delay": 3.6
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "store",
+        "cast": {
+          "associate": "vikram",
+          "customer": "anjali",
+          "manager": "harpreet"
+        },
+        "zoom": 1.1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 600,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1300,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l7",
+            "w": "डस्टबिन्स",
+            "associate": {
+              "x": 900,
+              "look": "right"
+            },
+            "delay": 1.2
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 900,
+        "focusY": 560
+      },
+      "notes": {
+        "title": "Phir",
+        "items": [
+          {
+            "text": "Floor saaf",
+            "at": "l7",
+            "w": "फ़्लोर",
+            "delay": 0.28
+          },
+          {
+            "text": "Dustbins khaali",
+            "at": "l7",
+            "w": "डस्टबिन्स",
+            "delay": 1.2
+          },
+          {
+            "text": "Cash closing: alag process",
+            "at": "l7",
+            "w": "कैश",
+            "delay": 3.4
+          }
+        ]
+      }
+    },
+    {
+      "type": "docroute",
+      "from": "l8",
+      "title": "Closing walk",
+      "stops": [
+        {
+          "label": "Entrance",
+          "sub": "Saaf, raasta khula",
+          "time": "9:52",
+          "at": "l8",
+          "w": "एंट्रेंस",
+          "status": {
+            "kind": "ok",
+            "text": "Theek",
+            "at": "l8",
+            "w": "एंट्रेंस",
+            "pad": 0.9,
+            "delay": 2.54
+          },
+          "delay": 1.64
+        },
+        {
+          "label": "Floor",
+          "sub": "Fold, sizes",
+          "time": "9:54",
+          "at": "l8",
+          "w": "पीछे",
+          "status": {
+            "kind": "ok",
+            "text": "Recovery done",
+            "at": "l8",
+            "w": "पीछे",
+            "pad": 0.9,
+            "delay": 3.18
+          },
+          "delay": 2.28
+        },
+        {
+          "label": "Trial rooms",
+          "sub": "Khaali",
+          "time": "9:56",
+          "at": "l8",
+          "w": "राउंड",
+          "status": {
+            "kind": "ok",
+            "text": "Khaali",
+            "at": "l8",
+            "w": "राउंड",
+            "pad": 0.9,
+            "delay": 3.82
+          },
+          "delay": 2.92
+        },
+        {
+          "label": "Counter",
+          "sub": "Damage bin, holds",
+          "time": "9:58",
+          "at": "l8",
+          "w": "चेकलिस्ट",
+          "status": {
+            "kind": "ok",
+            "text": "Ready",
+            "at": "l8",
+            "delay": 4.2
+          },
+          "delay": 3.7
+        }
+      ]
+    },
+    {
+      "type": "docmemo",
+      "from": "l9",
+      "title": "OPENING TEAM KE LIYE",
+      "tag": "Note · raat 9:58",
+      "lines": [
+        "Naya stock aaya: 2 carton, stockroom mein",
+        "Trial room 2 ki light kharab",
+        "Hold: Mrs Kapoor, blue kurta M (kal tak)"
+      ],
+      "marks": [
+        {
+          "line": 0,
+          "note": "Subah unpack",
+          "at": "l9",
+          "w": "नया",
+          "delay": 3.85
+        },
+        {
+          "line": 1,
+          "note": "Maintenance ko call",
+          "at": "l9",
+          "w": "लाइट",
+          "delay": 5.37
+        }
+      ]
+    },
+    {
+      "type": "docredact",
+      "from": "l10",
+      "kicker": "Kabhi nahi",
+      "rows": [
+        {
+          "bad": "Customer ke saamne lights band",
+          "good": "Aakhri customer ko poora time",
+          "at": "l10",
+          "w": "लाइट्स",
+          "fixAt": "l10",
+          "fixDelay": 3.0,
+          "delay": 2.12
+        },
+        {
+          "bad": "Bina dekhe sign",
+          "good": "Walk karke, phir sign",
+          "at": "l10",
+          "w": "बिना",
+          "fixAt": "l10",
+          "fixDelay": 5.0,
+          "delay": 3.96
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "store",
+        "cast": {
+          "associate": "vikram",
+          "customer": "anjali",
+          "manager": "harpreet"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": -200,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": -400,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l11",
+            "w": "ओपनिंग",
+            "associate": {
+              "x": 740,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "manager": {
+              "x": 500,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "delay": 0.69
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 700,
+        "focusY": 560
+      },
+      "grade": "warm",
+      "stamp": {
+        "text": "Agli subah · 10:40",
+        "delay": 0.2
+      },
+      "notes": {
+        "title": "Store ready",
+        "items": [
+          {
+            "text": "Floor set",
+            "at": "l11",
+            "w": "रेडी",
+            "delay": 3.01
+          },
+          {
+            "text": "Pehla ghanta: customers",
+            "at": "l11",
+            "w": "घंटा",
+            "delay": 4.45
+          }
+        ]
+      }
+    },
+    {
+      "type": "docsop",
+      "from": "l12",
+      "title": "CLOSING CHECKLIST",
+      "steps": [
+        "Aakhri customer ko time",
+        "Floor recovery",
+        "Damage aur holds alag",
+        "Closing walk"
+      ],
+      "insert": {
+        "index": 4,
+        "text": "Kal ke liye note",
+        "stamp": "ZAROORI",
+        "delay": 5.9,
+        "at": "l12"
+      }
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

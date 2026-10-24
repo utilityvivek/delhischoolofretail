@@ -547,8 +547,9 @@
           "slug": "closing-checklist",
           "pdf": "Checklist: store closing",
           "review": false,
-          "status": "todo",
-          "titleHi": "Closing checklist"
+          "status": "done",
+          "titleHi": "Closing checklist",
+          "lessonSlug": "closing-checklist"
         },
         {
           "n": 7,
