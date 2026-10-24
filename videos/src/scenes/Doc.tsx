@@ -2039,7 +2039,7 @@ export const DocReceipt: React.FC<{ scene: Extract<Scene, { type: 'docreceipt' }
       <div style={{ position: 'absolute', left: width / 2 - W / 2, top, width: W, height: 110, borderRadius: 22, background: 'linear-gradient(180deg, #3B3E44, #202226)', boxShadow: '0 20px 40px -20px rgba(0,0,0,0.8)' }}>
         <div style={{ position: 'absolute', left: 40, right: 40, bottom: 14, height: 12, borderRadius: 6, background: '#0B0B0D' }} />
         <div style={{ position: 'absolute', left: 34, top: 26, width: 14, height: 14, borderRadius: '50%', background: C.lime, boxShadow: `0 0 12px ${C.lime}` }} />
-        <div style={{ position: 'absolute', right: 34, top: 20, fontSize: 20, fontWeight: 800, letterSpacing: '0.2em', color: '#8E9098' }}>POS · LANE 2</div>
+        <div style={{ position: 'absolute', right: 34, top: 20, fontSize: 20, fontWeight: 800, letterSpacing: '0.2em', color: '#8E9098' }}>{scene.printer ?? 'POS · LANE 2'}</div>
       </div>
     </AbsoluteFill>
   );
@@ -2838,6 +2838,99 @@ export const DocKeys: React.FC<{ scene: Extract<Scene, { type: 'dockeys' }> }> =
       <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 45%' }}>
         {safeEl}
         {keysEl}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "GRN Basics"
+
+// The three documents laid side by side on the receiving desk: one paper card
+// per column (PO, invoice, the counted goods) rises on its cue, item rows fill
+// across left to right, and each row can end in a status pill (lime ok, red
+// short / diff, amber extra) that rings the cells that disagree. A lime ribbon
+// `badge` spans the cards; a sticky `note` lands under them.
+export const DocMatch: React.FC<{ scene: Extract<Scene, { type: 'docmatch' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.03], clamp);
+  const n = scene.cols.length;
+  const itemW = R ? 300 : 380, colW = R ? (n >= 4 ? 160 : n === 3 ? 214 : 300) : n >= 4 ? 240 : n === 3 ? 300 : 380, gap = R ? 12 : 22, statusW = R ? 0 : 300;
+  const total = itemW + n * (colW + gap) + (statusW ? gap + statusW : 0);
+  const left = width / 2 - total / 2;
+  const top = R ? 430 : 268;
+  const headH = R ? 130 : 124, rowH = R ? 138 : 100;
+  const TONE = { ok: { bg: C.lime, fg: C.ink, mark: '✓' }, short: { bg: RED, fg: '#FFFFFF', mark: '−' }, diff: { bg: RED, fg: '#FFFFFF', mark: '≠' }, extra: { bg: '#F2B84B', fg: C.ink, mark: '+' } } as const;
+  const colF = scene.cols.map((c, j) => cue(c, 6 + j * 10));
+  const rowF = scene.rows.map((r, i) => cue(r, 4 + i * 4));
+  const badgeF = cue(scene.badge, Infinity), noteF = cue(scene.note, Infinity);
+  const bp = frame >= badgeF ? spring({ frame: frame - badgeF, fps, config: SPRING.pop }) : 0;
+  const np = frame >= noteF ? spring({ frame: frame - noteF, fps, config: SPRING.pop }) : 0;
+  const colX = (j: number) => left + itemW + gap + j * (colW + gap);
+  const bodyH = headH + scene.rows.length * rowH + 24;
+  return (
+    <AbsoluteFill style={{ background: '#22252B', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #3D414A 0%, #16181C 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 168, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 45%' }}>
+        {/* column cards */}
+        {scene.cols.map((c, j) => {
+          const p = frame >= colF[j] ? spring({ frame: frame - colF[j], fps, config: SPRING.soft }) : 0;
+          return (
+            <div key={j} style={{ position: 'absolute', left: colX(j), top, width: colW, height: bodyH, borderRadius: 10, background: '#FBFAF6', boxShadow: '0 40px 70px -40px rgba(0,0,0,0.9)', opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 60}px) rotate(${(j - 1) * 0.5}deg)` }}>
+              <div style={{ height: headH, borderBottom: '3px solid #15171C', padding: R ? '16px 14px' : '14px 18px', boxSizing: 'border-box' }}>
+                <div style={{ fontSize: R ? 36 : 40, fontWeight: 880, color: C.ink, letterSpacing: '-0.01em' }}>{c.label}</div>
+                {c.sub ? <div style={{ fontSize: R ? 22 : 23, fontWeight: 650, color: '#5A5C66', marginTop: 4, lineHeight: 1.2 }}>{c.sub}</div> : null}
+              </div>
+            </div>
+          );
+        })}
+        {/* rows */}
+        {scene.rows.map((r, i) => {
+          const f = rowF[i];
+          if (frame < f) return null;
+          const p = interpolate(frame - f, [0, 8], [0, 1], clamp);
+          const y = top + headH + 12 + i * rowH;
+          const sf = r.status ? cue(r.status, Infinity) : Infinity;
+          const sp = frame >= sf ? spring({ frame: frame - sf, fps, config: SPRING.pop }) : 0;
+          const tone = r.status ? TONE[r.status.kind] : TONE.ok;
+          const pill = r.status && sp > 0 ? (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: R ? '4px 14px' : '6px 18px', borderRadius: 999, background: tone.bg, color: tone.fg, border: `3px solid ${C.ink}`, fontSize: R ? 24 : 24, fontWeight: 860, whiteSpace: 'nowrap', transform: `scale(${0.6 + 0.4 * sp})`, transformOrigin: 'left center' }}>{tone.mark} {r.status.text}</span>
+          ) : null;
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: 'absolute', left, top: y, width: itemW, height: rowH - 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8, opacity: p, transform: `translateX(${(1 - p) * -20}px)` }}>
+                <span style={{ fontSize: R ? 30 : 36, fontWeight: 820, color: '#FFFFFF', lineHeight: 1.1 }}>{r.item}</span>
+                {R ? <div style={{ height: 40 }}>{pill}</div> : null}
+              </div>
+              {r.vals.map((v, j) => {
+                const vf = Math.max(f, colF[j]) + j * 5;
+                const vp = interpolate(frame - vf, [0, 6], [0, 1], clamp);
+                const ringed = (r.ring ?? []).includes(j) && sp > 0;
+                return (
+                  <div key={j} style={{ position: 'absolute', left: colX(j), top: y, width: colW, height: rowH - 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <span style={{ position: 'relative', fontSize: R ? 44 : 50, fontWeight: 760, color: '#1F3A8A', fontStyle: 'italic', opacity: vp, fontVariantNumeric: 'tabular-nums' }}>
+                      {v}
+                      {ringed ? <svg style={{ position: 'absolute', left: -26, top: -14, overflow: 'visible' }} width={(v.length * 26) + 52} height={78}><ellipse cx={(v.length * 26) / 2 + 26} cy={39} rx={(v.length * 26) / 2 + 22} ry={34} fill="none" stroke={RED} strokeWidth={5} strokeDasharray={400} strokeDashoffset={400 * (1 - sp)} /></svg> : null}
+                    </span>
+                  </div>
+                );
+              })}
+              {!R ? <div style={{ position: 'absolute', left: colX(n), top: y, width: statusW, height: rowH - 12, display: 'flex', alignItems: 'center' }}>{pill}</div> : null}
+              <div style={{ position: 'absolute', left: colX(0), top: y + rowH - 12, width: n * (colW + gap) - gap, height: 2, background: '#D8D6CF', opacity: p }} />
+            </React.Fragment>
+          );
+        })}
+        {scene.badge && bp > 0 ? (
+          <div style={{ position: 'absolute', left: colX(0) - 10, top: top - (R ? 70 : 62), width: n * (colW + gap) - gap + 20, display: 'flex', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * bp})`, opacity: Math.min(1, bp * 1.5) }}>
+            <span style={{ background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: R ? '8px 26px' : '8px 30px', fontSize: R ? 30 : 28, fontWeight: 880 }}>{scene.badge.text}</span>
+          </div>
+        ) : null}
+        {scene.note && np > 0 ? (
+          <div style={{ position: 'absolute', left: R ? width / 2 - 380 : colX(n - 1) - 120, top: top + bodyH + (R ? 40 : 26), width: R ? 760 : 560, transform: `rotate(-2deg) scale(${0.7 + 0.3 * np})`, opacity: Math.min(1, np * 1.5), background: '#FFE97A', borderRadius: 6, padding: R ? '18px 24px' : '14px 22px', boxShadow: '0 20px 30px -18px rgba(0,0,0,0.7)', fontSize: R ? 32 : 28, fontWeight: 760, color: '#1F3A8A', fontStyle: 'italic' }}>{scene.note.text}</div>
+        ) : null}
       </div>
     </AbsoluteFill>
   );

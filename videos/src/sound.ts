@@ -749,6 +749,14 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         });
         break;
       }
+      case 'docmatch': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.cols.forEach((c, j) => add('whoosh-soft', d(c, 6 + j * 10), 0.2));
+        s.rows.forEach((r, j) => { if (r.at) add('tick', d(r, 0) + 2, 0.24); if (r.status) add(r.status.kind === 'ok' ? 'pop' : 'click', d(r.status, 0) + 2, 0.32); });
+        if (s.badge) add('chime', d(s.badge, 0) + 2, 0.26);
+        if (s.note) add('pop', d(s.note, 0) + 2, 0.26);
+        break;
+      }
       case 'dockeys': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         if (s.safe?.bag) add('whoosh', d(s.safe.bag, 0), 0.3);

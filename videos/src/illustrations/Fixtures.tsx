@@ -1896,3 +1896,72 @@ export const ShopFront: React.FC<{ x: number; width: number; shutter: number; li
     </g>
   );
 };
+
+// The store's backroom receiving bay: a roller door open to the service lane
+// (the vendor's van backed up to it), the delivered cartons stacked on the
+// floor (`cartons`, taped, one can be `torn`), a receiving table with a
+// clipboard and, with `open`, a cut-open carton of folded garments, and steel
+// racks of stock along the right wall.
+export const Backroom: React.FC<{ x: number; width: number; cartons: number; open: boolean; torn: boolean; layer: 'back' | 'front' }> = ({ x, width, cartons, open, torn, layer }) => {
+  const top = FLOOR - 620;
+  const box = (bx: number, by: number, w: number, h: number, k: number, rip = false) => (
+    <g key={k}>
+      <rect x={bx} y={by} width={w} height={h} rx={4} fill="#C9A77C" stroke="#A88A62" strokeWidth={3} />
+      <rect x={bx + w / 2 - 9} y={by} width={18} height={h} fill="#E2CDA8" opacity={0.9} />
+      <rect x={bx + 12} y={by + h - 30} width={w * 0.34} height={16} rx={3} fill="#FFFFFF" opacity={0.85} />
+      {rip ? <path d={`M${bx + w * 0.62} ${by + 6} l14 22 l-10 14 l16 20`} fill="none" stroke="#6B4E34" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /> : null}
+    </g>
+  );
+  // floor stack: rows of 3 boxes from the floor up
+  const stack: React.ReactNode[] = [];
+  const bw = 120, bh = 96, sx = x + 600;
+  for (let i = 0; i < cartons; i++) {
+    const row = Math.floor(i / 3), col = i % 3;
+    stack.push(box(sx + col * (bw + 6) + (row % 2) * 30, FLOOR - 14 - (row + 1) * (bh + 4), bw, bh, i, torn && i === 1));
+  }
+  const rackX = x + width - 600;
+  if (layer === 'front') return (
+    <g>
+      {open ? (
+        <g>
+          <rect x={x + 1020} y={FLOOR - 300} width={150} height={74} rx={4} fill="#C9A77C" stroke="#A88A62" strokeWidth={3} />
+          <path d={`M${x + 1020} ${FLOOR - 300} l-30 -40 l40 0 Z`} fill="#D8C3A0" />
+          <path d={`M${x + 1170} ${FLOOR - 300} l30 -40 l-40 0 Z`} fill="#D8C3A0" />
+          {[0, 1, 2].map((k) => <rect key={k} x={x + 1032 + k * 44} y={FLOOR - 318} width={40} height={22} rx={4} fill={[P.denim[1], P.denim[1], P.garment[0]][k]} />)}
+        </g>
+      ) : null}
+      <rect x={x + 1230} y={FLOOR - 250} width={120} height={22} rx={3} fill="#FFFFFF" transform={`rotate(-6 ${x + 1290} ${FLOOR - 240})`} />
+      <rect x={x + 960} y={FLOOR - 226} width={440} height={22} rx={4} fill={P.wood} />
+      <rect x={x + 980} y={FLOOR - 204} width={14} height={190} fill="#A89A82" />
+      <rect x={x + 1366} y={FLOOR - 204} width={14} height={190} fill="#A89A82" />
+    </g>
+  );
+  return (
+    <g>
+      {/* roller door, rolled up, opening onto the service lane with the van's back */}
+      <rect x={x + 40} y={top} width={460} height={620 - 14} fill="#BFC6CC" />
+      <rect x={x + 40} y={top + 330} width={460} height={620 - 14 - 330} fill="#9FA6AC" />
+      <rect x={x + 90} y={top + 120} width={360} height={360} rx={18} fill="#F4F5F2" stroke="#C9CCD0" strokeWidth={6} />
+      <rect x={x + 110} y={top + 150} width={150} height={300} rx={8} fill="#E2E5E8" />
+      <rect x={x + 280} y={top + 150} width={150} height={300} rx={8} fill="#E2E5E8" />
+      <rect x={x + 100} y={top + 470} width={340} height={26} rx={6} fill="#5C5F67" />
+      <rect x={x + 20} y={top - 40} width={500} height={56} rx={8} fill="#7A7D85" />
+      {[0, 1, 2].map((i) => <line key={i} x1={x + 24} y1={top - 30 + i * 16} x2={x + 516} y2={top - 30 + i * 16} stroke="#5E6168" strokeWidth={3} />)}
+      <rect x={x + 20} y={top} width={22} height={620 - 14} fill="#6C6F78" />
+      <rect x={x + 498} y={top} width={22} height={620 - 14} fill="#6C6F78" />
+      {/* steel racks with stock cartons */}
+      {[0, 1, 2, 3].map((s) => (
+        <g key={s}>
+          <rect x={rackX} y={top + 30 + s * 150} width={560} height={12} fill={P.steel} />
+          {Array.from({ length: 4 }, (_, k) => (
+            <rect key={k} x={rackX + 18 + k * 136} y={top + 30 + s * 150 - (s === 0 ? 70 : 96)} width={118} height={s === 0 ? 70 : 96} rx={4} fill={['#C9A77C', '#D8C3A0', '#BFA078', '#D2B88E'][(k + s) % 4]} />
+          ))}
+        </g>
+      ))}
+      <rect x={rackX - 6} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
+      <rect x={rackX + 552} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
+      {/* floor stack of today's delivery */}
+      {stack}
+    </g>
+  );
+};

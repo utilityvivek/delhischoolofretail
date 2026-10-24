@@ -924,6 +924,16 @@ export type Scene = SceneBase &
         // the back office in close-up: the safe (cash bag goes in, door shuts, drawer left empty) and/or the key
         // cabinet (keys hang on cue, `out` lifts one off its hook) beside the key register (cells written on cue,
         // "~" draws a signature), with red "never" pills
+        // documents side by side (PO, invoice, what came): column cards rise on cue, item rows fill across,
+        // a status pill per row (ok / short / extra / diff) rings the cells in `ring`, a ribbon `badge`, a sticky `note`
+        type: 'docmatch';
+        title?: string;
+        cols: { label: string; sub?: string; at?: string; delay?: number }[];
+        rows: { item: string; vals: string[]; at?: string; delay?: number; ring?: number[]; status?: { kind: 'ok' | 'short' | 'extra' | 'diff'; text: string; at?: string; delay?: number } }[];
+        badge?: { text: string; at?: string; delay?: number };
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
         type: 'dockeys';
         title?: string;
         safe?: { bag?: { at?: string; delay?: number }; shut?: { at?: string; delay?: number }; drawer?: { text: string; at?: string; delay?: number } };
@@ -980,6 +990,7 @@ export type Scene = SceneBase &
         // a POS receipt printing out line by line as the recap, with a total
         type: 'docreceipt';
         head: string;
+        printer?: string; // label on the printer head (default "POS · LANE 2")
         items: { text: string; at?: string; delay?: number }[];
         total?: { label: string; value: string; at?: string; delay?: number };
         foot?: string;

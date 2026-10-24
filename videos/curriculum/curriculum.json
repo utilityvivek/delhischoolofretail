@@ -577,8 +577,9 @@
           "slug": "grn-basics-po-invoice-aur-maal-milao",
           "pdf": "Checklist: goods receiving (GRN)",
           "review": false,
-          "status": "todo",
-          "titleHi": "GRN basics: PO, invoice aur maal milao"
+          "status": "done",
+          "titleHi": "GRN basics: PO, invoice aur maal milao",
+          "lessonSlug": "grn-basics"
         },
         {
           "n": 2,

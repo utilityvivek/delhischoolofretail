@@ -44,6 +44,10 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   ≤28 reel, chunked through the line) with the word being spoken highlighted in lime. The highlight follows
   the voice through `marks` (per-word `[start, end, letters]`), which `npm run align` writes on every line,
   so always re-run align after a new take; without marks it falls back to a linear sweep.
+- **Enough information to understand the topic (owner rule).** A script teaches the topic, not just names it:
+  define every term the first time it is said (e.g. GRN, PO, invoice), explain why it matters, give the steps in
+  order with what to check at each, show one worked example with real-looking numbers, and say what to do when
+  things go wrong (short, extra, wrong rate). A lesson may run longer (up to ~2 min of voice) to do this.
 - **Every visual matches the voice (owner rule).** Each line gets a picture of exactly what is said, timed to the
   word: if the voice says "shutter lock", the shutter comes down and the padlock snaps on; if it lists steps, they
   light one by one. When no device can show a line faithfully, build one (or rewrite the line) rather than reuse a
@@ -231,14 +235,14 @@ survey number), `docradio` (walkie-talkie close-up: LCD channel, TX/RX lights, r
 counter), `docflow` (decision flowchart recap), `docqueue` (top-down checkout lanes as rows of dots: a
 lane opens, the wrong move (back of the line rushes) then the right move (front goes, rest step up)),
 `dochourglass` (what makes a wait feel long vs short, pair by pair) and `docreceipt` (a POS receipt
-printing the recap with a total), `docphone` (phone close-up: `message` thread, `call` screen with live
+printing the recap with a total; `printer` relabels the printer head), `docphone` (phone close-up: `message` thread, `call` screen with live
 transcript, or `reminder`; a `side` card ticks points off), `docaxis` (trust scale with pins and a bracket)
 and `docweek` (week planner recap), `doctally` (day-end closing sheet on a clipboard: per mode the POS figure and the counted
 figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws two signatures and `seal` stamps it), `docroute` (top-down store plan: the walk route draws stop by stop
 from the entrance, a status chip per stop (`ok` / `fixed` / `note`) and a clock with each stop's `time`), `docswitch` (the store's switch plate:
 one rocker per system, labelled on cue, flipped ON with a lit LED by `on`, then a status chip), `docboard` (huddle whiteboard: rows written in marker
 on cue, key in a marker colour, optional `ring` and `tick`; keep it to 5 rows), `dochours` (back-office tablet: hourly footfall bars, then a lime
-`peak` band, an amber hatched `prep` window and a red `now` line on cue), `dockeys` (back office: `safe` = cash bag drops in, door swings shut with the dial spinning, an empty till drawer chip; `keys` = wall key cabinet, keys hang on cue and `out` lifts one away, `holders` chip, a `register` written cell by cell with `~` for a signature, red `never` pills), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
+`peak` band, an amber hatched `prep` window and a red `now` line on cue), `docmatch` (documents side by side: column cards (PO / invoice / counted goods / GRN) rise on cue, item rows fill across, a status pill per row (`ok`, `short`, `extra`, `diff`) rings the cells listed in `ring`, a ribbon `badge`, a sticky `note`; 2–4 columns), `dockeys` (back office: `safe` = cash bag drops in, door swings shut with the dial spinning, an empty till drawer chip; `keys` = wall key cabinet, keys hang on cue and `out` lifts one away, `holders` chip, a `register` written cell by cell with `~` for a signature, red `never` pills), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
 meter on reels, `meter.hideValue` hides its number when it would read as a real measurement). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
@@ -283,7 +287,7 @@ bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `q
 sale day: SEASON SALE sign, tee table with an offer standee (`offer: {text, sub}`), SALE rack, BILLING counter with a
 customer display (`screen` states: `lines`, `total`, `save` pill) and folded tees (`items` states: `{n}`); cashier at
 1540, customer at 1130; `zoom: 1.2, focusY: 525`, `reel: {zoom: 1.15, camera: 1330}`; the customer can hold a phone
-with a coupon, `arms: "coupon"`), `shopfront` (a shop seen from the mall corridor at night: lit glass front, rolling shutter; `shutter` is a list of states (0 up, 1 shut; the first is the start, later ones ease over 1.6 s), `lightsOff` and `padlock` cues; actors stand outside, ~700–1100; use `zoom: 0.8, focusY: 430`, reel `zoom: 0.8, camera: 900`), `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
+with a coupon, `arms: "coupon"`), `backroom` (stockroom receiving bay: roller door open to the vendor's van, `cartons` stacked on the floor (`torn` adds a torn one), a receiving table that the associate stands behind (associate ~1180, delivery person in the customer slot ~470–880), `openBox` puts a cut-open carton on the table, steel racks of stock; `zoom: 1.0, focusY: 460` keeps speech bubbles inside the frame), `shopfront` (a shop seen from the mall corridor at night: lit glass front, rolling shutter; `shutter` is a list of states (0 up, 1 shut; the first is the start, later ones ease over 1.6 s), `lightsOff` and `padlock` cues; actors stand outside, ~700–1100; use `zoom: 0.8, focusY: 430`, reel `zoom: 0.8, camera: 900`), `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
 tray, a customer pole display and the POS monitor; `tray` lists what lies in the tray state by state, `pole`
 sets the display text state by state; cashier at 1160, customer at ~600; use `zoom: 1.2, focusY: 525`,
 `reel: {zoom: 1.15, camera: 900}`), `gadget` (electronics
