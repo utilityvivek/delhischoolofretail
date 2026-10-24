@@ -1054,6 +1054,31 @@ export type Scene = SceneBase &
         rows: { text: string; at?: string; delay?: number }[];
       }
     | {
+        // a colour-blocked apparel wall: shelves of folded polo stacks over a rail of side-hung polos, one column per
+        // colour (`cols`, left to right; `group` marks neutrals kept apart from the light-to-dark run; `pattern: check`
+        // for prints). `mixed` starts jumbled and `sort` sends every piece to its column; `blocks` tints the columns
+        // and labels them; `groups` bracket a run of columns; `gradient` draws the light-to-dark bar; `eye` runs the
+        // customer's eye path; `spot` dims all but some columns; `sizes` tags one column S..XL; `wrong` hangs a piece
+        // of colour `col` in column `inCol` until `fix`; `empty` clears a column until `refill`
+        type: 'doccolour';
+        title?: string;
+        header?: string;
+        cols: { name: string; hex: string; group?: string; pattern?: 'check' }[];
+        stack?: number;
+        rail?: number;
+        mixed?: boolean;
+        sort?: { at?: string; delay?: number };
+        blocks?: { at?: string; delay?: number };
+        groups?: { first: number; last: number; label: string; at?: string; delay?: number }[];
+        gradient?: { at?: string; delay?: number };
+        eye?: { at?: string; delay?: number };
+        spot?: { cols: number[]; at?: string; delay?: number }[];
+        sizes?: { col: number; at?: string; delay?: number };
+        wrong?: { col: number; inCol: number; at?: string; delay?: number; fix?: { at?: string; delay?: number } };
+        empty?: { col: number; refill?: { at?: string; delay?: number } };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // shelf height zones on one gondola, 0-7 ft: four `zones` top to bottom (stretch, eye, touch, stoop) whose
         // labels fade in on `on`; `spot` lights one band and dims the rest (zone -1 clears); `items` stand on their
         // zone's shelf (`qty` facings, `kind` box / bag / bottle / jar, `tag` pill, `on` to appear), `bad` rings one

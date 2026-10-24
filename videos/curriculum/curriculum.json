@@ -726,10 +726,11 @@
           "n": 5,
           "title": "The Simple Rule of Colour Blocking",
           "slug": "colour-blocking-ka-simple-rule",
-          "pdf": null,
+          "pdf": "Cheat sheet: colour blocking a wall",
           "review": false,
-          "status": "todo",
-          "titleHi": "Colour blocking ka simple rule"
+          "status": "done",
+          "titleHi": "Colour blocking ka simple rule",
+          "lessonSlug": "colour-blocking"
         },
         {
           "n": 6,
