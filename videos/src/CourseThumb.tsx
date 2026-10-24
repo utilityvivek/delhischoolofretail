@@ -9,6 +9,9 @@ export type CourseThumbProps = { title: string; category: string; variant: 'ink'
 
 // split a title into two balanced lines by word count
 const twoLines = (t: string): [string, string] => {
+  // a subtitle after a colon becomes the second line
+  const c = t.indexOf(': ');
+  if (c > 0) return [t.slice(0, c + 1), t.slice(c + 2)];
   const w = t.split(' ');
   if (w.length < 2) return [t, ''];
   const k = Math.ceil(w.length / 2);
@@ -74,6 +77,7 @@ export const CourseThumb: React.FC<CourseThumbProps> = ({ title, category, varia
   if (variant === 'paper') {
     // editorial: paper, ink title, lime marker behind the second line
     const [a, b] = twoLines(title);
+    const fs = Math.min(112, Math.floor(2050 / Math.max(a.length, b.length)));
     return (
       <AbsoluteFill style={{ background: C.paper, padding: 72, justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -81,10 +85,10 @@ export const CourseThumb: React.FC<CourseThumbProps> = ({ title, category, varia
           <Logo size={88} />
         </div>
         <div>
-          <Title text={a} color={C.ink} size={112} />
+          <Title text={a} color={C.ink} size={fs} />
           <div style={{ display: 'inline-block', position: 'relative', marginTop: 8 }}>
             <div style={{ position: 'absolute', left: -10, right: -14, top: '38%', bottom: -6, background: C.lime, borderRadius: 8 }} />
-            <div style={{ position: 'relative' }}><Title text={b} color={C.ink} size={112} /></div>
+            <div style={{ position: 'relative', whiteSpace: 'nowrap' }}><Title text={b} color={C.ink} size={fs} /></div>
           </div>
         </div>
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 16, background: C.ink }} />
@@ -94,13 +98,14 @@ export const CourseThumb: React.FC<CourseThumbProps> = ({ title, category, varia
   if (variant === 'outline') {
     // ink, first line solid white, second line outlined, lime footer strip
     const [a, b] = twoLines(title);
+    const fs = Math.min(116, Math.floor(2050 / Math.max(a.length, b.length)));
     return (
       <AbsoluteFill style={{ background: C.ink, overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 85% 20%, rgba(197,248,42,0.16), transparent 55%)' }} />
         <div style={{ position: 'absolute', left: 72, top: 70 }}><Logo size={84} /></div>
         <div style={{ position: 'absolute', left: 72, right: 72, top: 200 }}>
-          <Title text={a} color={C.surface} size={116} />
-          <div style={{ fontFamily: FONT, fontWeight: 780, fontSize: 116, lineHeight: 0.98, letterSpacing: '-0.045em', color: 'transparent', WebkitTextStroke: `3px ${C.lime}`, marginTop: 6 }}>{b}</div>
+          <Title text={a} color={C.surface} size={fs} />
+          <div style={{ whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 780, fontSize: fs, lineHeight: 0.98, letterSpacing: '-0.045em', color: 'transparent', WebkitTextStroke: `3px ${C.lime}`, marginTop: 6 }}>{b}</div>
         </div>
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 92, background: C.lime, display: 'flex', alignItems: 'center', padding: '0 72px', justifyContent: 'space-between' }}>
           <span style={{ fontFamily: FONT, fontWeight: 750, fontSize: 34, color: C.ink }}>{category}</span>
