@@ -3224,3 +3224,121 @@ export const DocShelf: React.FC<{ scene: Extract<Scene, { type: 'docshelf' }> }>
     </AbsoluteFill>
   );
 };
+
+// ---------- device for "FIFO and FEFO"
+
+// One shelf lane seen from the side: the customer's side is on the left
+// ("aage"), the back of the shelf on the right ("peeche"). Each pack carries
+// its date sticker; `states` reorder the packs front to back and `out` lifts
+// packs above the shelf (taken out to check, or waiting to go back), easing
+// between states. `flags` pin pills over the lane. With `pack`, a single pack
+// in close-up shows its MFG and EXP lines and rings each on its cue.
+export const DocFifo: React.FC<{ scene: Extract<Scene, { type: 'docfifo' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.035], clamp);
+  const TONE = { old: { bg: '#F2E6C9', band: '#C9A24A' }, new: { bg: '#E3F0FB', band: '#3F6FB5' }, exp: { bg: '#F6D9D6', band: '#C2453B' } } as const;
+  const title = scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 156, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null;
+  const flagsEl = (top: number) => (
+    <div style={{ position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', padding: '0 40px' }}>
+      {(scene.flags ?? []).map((f, k) => {
+        const ff = cue(f, Infinity);
+        if (frame < ff) return null;
+        const p = spring({ frame: frame - ff, fps, config: SPRING.pop });
+        const bg = f.tone === 'red' ? RED : f.tone === 'amber' ? '#F2B84B' : C.lime;
+        return <span key={k} style={{ background: bg, color: f.tone === 'red' ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: R ? '8px 20px' : '8px 24px', fontSize: R ? 28 : 28, fontWeight: 860, transform: `scale(${0.6 + 0.4 * p})`, opacity: Math.min(1, p * 1.5), whiteSpace: 'nowrap' }}>{f.text}</span>;
+      })}
+    </div>
+  );
+
+  if (scene.pack) {
+    const pk = scene.pack;
+    const mF = pk.mfgRing ? cue(pk.mfgRing, Infinity) : Infinity, eF = pk.expRing ? cue(pk.expRing, Infinity) : Infinity;
+    const mp = frame >= mF ? interpolate(frame - mF, [0, 14], [0, 1], clamp) : 0, ep = frame >= eF ? interpolate(frame - eF, [0, 14], [0, 1], clamp) : 0;
+    const PW = R ? 540 : 560, PH = R ? 740 : 640;
+    const ring = (p: number, color: string, label: string, right: boolean) => p > 0 ? (
+      <>
+        <svg style={{ position: 'absolute', left: -24, top: -16, overflow: 'visible' }} width={PW - 40} height={92}><rect x={4} y={4} width={PW - 48} height={84} rx={42} fill="none" stroke={color} strokeWidth={6} strokeDasharray={1400} strokeDashoffset={1400 * (1 - p)} /></svg>
+        <span style={{ position: 'absolute', ...(R ? { left: PW - 64, top: 12 } : { [right ? 'left' : 'right']: PW - 10, top: 8 }), whiteSpace: 'nowrap', background: color, color: color === C.lime ? C.ink : '#FFFFFF', border: `3px solid ${C.ink}`, borderRadius: 999, padding: R ? '4px 12px' : '6px 18px', fontSize: R ? 21 : 26, fontWeight: 860, opacity: p } as React.CSSProperties}>{label}</span>
+      </>
+    ) : null;
+    return (
+      <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, #4A463F 0%, #1A1815 100%)' }} />
+        {title}
+        <div style={{ position: 'absolute', left: width / 2 - PW / 2 - (R ? 90 : 0), top: R ? 360 : 200, width: PW, height: PH, transform: `scale(${push})`, borderRadius: 26, background: 'linear-gradient(160deg, #F7F3EA, #E6DECD)', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.9)', overflow: 'visible' }}>
+          <div style={{ height: PH * 0.42, borderRadius: '26px 26px 0 0', background: 'linear-gradient(160deg, #3F6FB5, #2D4F82)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontSize: R ? 54 : 48, fontWeight: 900, letterSpacing: '-0.02em' }}>{pk.name}</div>
+          <div style={{ padding: R ? '40px 40px' : '34px 36px', display: 'flex', flexDirection: 'column', gap: R ? 40 : 34 }}>
+            {[['MFG', pk.mfg, mp, '#8E9098', pk.mfgRing?.text ?? ''], ['EXP', pk.exp, ep, C.lime, pk.expRing?.text ?? '']].map(([k, v, p, col, lab], i) => (
+              <div key={i} style={{ position: 'relative', display: 'flex', alignItems: 'baseline', gap: 18, fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontSize: R ? 30 : 28, fontWeight: 860, letterSpacing: '0.14em', color: '#6A6C75', width: R ? 110 : 96 }}>{k as string}</span>
+                <span style={{ fontSize: R ? 50 : 46, fontWeight: 880, color: C.ink }}>{v as string}</span>
+                {ring(p as number, col as string, lab as string, i === 1)}
+              </div>
+            ))}
+            <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>{Array.from({ length: 28 }, (_, k) => <div key={k} style={{ width: k % 3 ? 4 : 8, height: 60, background: C.ink }} />)}</div>
+          </div>
+        </div>
+        {flagsEl(R ? 1220 : 880)}
+      </AbsoluteFill>
+    );
+  }
+
+  const units = scene.units ?? [];
+  const states = scene.states ?? [];
+  const uw = R ? 118 : 190, uh = R ? 190 : 270, gap = R ? 12 : 24;
+  const maxN = Math.max(...states.map((s) => s.order.length), 1);
+  const laneW = maxN * uw + (maxN - 1) * gap;
+  const left = width / 2 - laneW / 2;
+  const base = R ? 1000 : 790;
+  // slot positions for a state: order → x, out → raised row above
+  const place = (st: { order: string[]; out?: string[] } | undefined, id: string) => {
+    if (!st) return null;
+    const i = st.order.indexOf(id);
+    if (i >= 0) return { x: left + i * (uw + gap), y: 0, o: 1 };
+    const j = (st.out ?? []).indexOf(id);
+    if (j >= 0) return { x: left + j * (uw + gap) + uw * 0.3, y: -(uh + (R ? 60 : 40)), o: 1 };
+    return null;
+  };
+  const stF = states.map((s, i) => (i === 0 ? -1 : cue(s, Infinity)));
+  let cur = 0;
+  stF.forEach((f, i) => { if (frame >= f) cur = i; });
+  const tr = cur > 0 ? interpolate(frame - stF[cur], [0, Math.round(fps * 0.7)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 1;
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, #4A463F 0%, #1A1815 100%)' }} />
+      {title}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 60%' }}>
+        {/* the shelf: board, back panel, the customer's side marked */}
+        <div style={{ position: 'absolute', left: left - 40, top: base - uh - 60, width: laneW + 80, height: uh + 60, background: 'rgba(255,255,255,0.05)', borderRight: '10px solid #6C6F78' }} />
+        <div style={{ position: 'absolute', left: left - 60, top: base, width: laneW + 120, height: 24, background: 'linear-gradient(180deg, #B5B8BF, #8E9198)', borderRadius: 3 }} />
+        <div style={{ position: 'absolute', left: left - 60, top: base + 40, display: 'flex', alignItems: 'center', gap: 10, fontSize: R ? 26 : 24, fontWeight: 820, color: C.lime }}><Icon name="eye" size={R ? 30 : 28} color={C.lime} /> AAGE · customer ki taraf</div>
+        <div style={{ position: 'absolute', right: width - (left + laneW + 60), top: base + 40, fontSize: R ? 26 : 24, fontWeight: 820, color: 'rgba(255,255,255,0.6)' }}>PEECHE</div>
+        {units.map((u) => {
+          const a = place(states[Math.max(0, cur - 1)], u.id) ?? place(states[cur], u.id);
+          const b = place(states[cur], u.id);
+          const prevVisible = cur > 0 ? place(states[cur - 1], u.id) : b;
+          let x: number, y: number, o: number;
+          if (b && prevVisible) { x = prevVisible.x + (b.x - prevVisible.x) * tr; y = prevVisible.y + (b.y - prevVisible.y) * tr; o = 1; }
+          else if (b) { x = b.x + (1 - tr) * 220; y = b.y; o = tr; } // arrives from the back
+          else if (prevVisible) { x = prevVisible.x; y = prevVisible.y - tr * 60; o = 1 - tr; } // leaves
+          else return null;
+          void a;
+          const t = TONE[u.tone];
+          return (
+            <div key={u.id} style={{ position: 'absolute', left: x, top: base - uh + y, width: uw, height: uh, opacity: o, borderRadius: 14, background: t.bg, border: '3px solid rgba(0,0,0,0.25)', boxShadow: '0 16px 24px -14px rgba(0,0,0,0.8)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ height: uh * 0.28, background: t.band }} />
+              <div style={{ margin: R ? '10px 8px' : '14px 12px', background: '#FFFFFF', borderRadius: 6, padding: R ? '6px 4px' : '8px 6px', textAlign: 'center' }}>
+                <div style={{ fontSize: R ? 22 : 30, fontWeight: 900, color: C.ink, lineHeight: 1.05 }}>{u.top}</div>
+                {u.sub ? <div style={{ fontSize: R ? 15 : 20, fontWeight: 760, color: '#5A5C66', marginTop: 4 }}>{u.sub}</div> : null}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {flagsEl(R ? 400 : 196)}
+    </AbsoluteFill>
+  );
+};

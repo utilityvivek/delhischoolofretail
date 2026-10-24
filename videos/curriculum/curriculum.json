@@ -607,8 +607,9 @@
           "slug": "fifo-aur-fefo-pehle-kya-bikega",
           "pdf": "Poster: FIFO vs FEFO",
           "review": false,
-          "status": "todo",
-          "titleHi": "FIFO aur FEFO: pehle kya bikega"
+          "status": "done",
+          "titleHi": "FIFO aur FEFO: pehle kya bikega",
+          "lessonSlug": "fifo-fefo"
         },
         {
           "n": 5,

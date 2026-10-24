@@ -1,0 +1,2113 @@
+{
+  "slug": "fifo-fefo",
+  "title": "FIFO and FEFO: What Sells First",
+  "titleHi": "FIFO aur FEFO: pehle kya bikega",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Subah das baje. Supermarket ka dairy aur biscuit section. Rohit shelf bhar raha hai.",
+      "say": "सुबह दस बजे। सुपरमार्केट का डेयरी और बिस्किट सेक्शन। रोहित शेल्फ़ भर रहा है।",
+      "start": 0.12,
+      "end": 5.517,
+      "marks": [
+        [
+          0.16,
+          0.48,
+          4
+        ],
+        [
+          0.56,
+          0.72,
+          2
+        ],
+        [
+          0.8,
+          1.52,
+          3
+        ],
+        [
+          1.6,
+          2.16,
+          11
+        ],
+        [
+          2.2,
+          2.32,
+          2
+        ],
+        [
+          2.4,
+          2.8,
+          5
+        ],
+        [
+          2.84,
+          2.92,
+          2
+        ],
+        [
+          2.96,
+          3.28,
+          7
+        ],
+        [
+          3.32,
+          4.16,
+          6
+        ],
+        [
+          4.2,
+          4.48,
+          5
+        ],
+        [
+          4.64,
+          4.88,
+          6
+        ],
+        [
+          4.92,
+          5.04,
+          2
+        ],
+        [
+          5.12,
+          5.28,
+          3
+        ],
+        [
+          5.32,
+          5.467,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Naya maal aaya, aur jaldi mein Rohit use seedha aage rakh deta hai. Purane packet peeche chale jaate hain.",
+      "say": "नया माल आया, और जल्दी में रोहित उसे सीधा आगे रख देता है। पुराने पैकेट पीछे चले जाते हैं।",
+      "start": 6.12,
+      "end": 12.11,
+      "marks": [
+        [
+          6.16,
+          6.36,
+          3
+        ],
+        [
+          6.4,
+          6.6,
+          3
+        ],
+        [
+          6.64,
+          7.2,
+          3
+        ],
+        [
+          7.28,
+          7.44,
+          2
+        ],
+        [
+          7.48,
+          7.68,
+          5
+        ],
+        [
+          7.76,
+          7.88,
+          3
+        ],
+        [
+          7.92,
+          8.16,
+          5
+        ],
+        [
+          8.2,
+          8.48,
+          3
+        ],
+        [
+          8.52,
+          8.8,
+          4
+        ],
+        [
+          8.84,
+          9,
+          3
+        ],
+        [
+          9.04,
+          9.16,
+          2
+        ],
+        [
+          9.2,
+          9.4,
+          4
+        ],
+        [
+          9.44,
+          9.92,
+          2
+        ],
+        [
+          9.947,
+          10.24,
+          6
+        ],
+        [
+          10.32,
+          10.72,
+          5
+        ],
+        [
+          10.773,
+          11,
+          4
+        ],
+        [
+          11.04,
+          11.173,
+          3
+        ],
+        [
+          11.2,
+          11.467,
+          4
+        ],
+        [
+          11.493,
+          12.096,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l3",
+      "tag": "serious",
+      "text": "Do hafte baad, wahi purane packet peeche expire milte hain. Paisa gaya. Aur agar customer ne expired packet utha liya, to bharosa bhi gaya.",
+      "say": "दो हफ़्ते बाद, वही पुराने पैकेट पीछे एक्सपायर मिलते हैं। पैसा गया। और अगर कस्टमर ने एक्सपायर्ड पैकेट उठा लिया, तो भरोसा भी गया।",
+      "start": 12.2,
+      "end": 20.83,
+      "marks": [
+        [
+          12.24,
+          12.36,
+          2
+        ],
+        [
+          12.4,
+          12.72,
+          6
+        ],
+        [
+          12.8,
+          13.32,
+          3
+        ],
+        [
+          13.36,
+          13.6,
+          3
+        ],
+        [
+          13.68,
+          14,
+          6
+        ],
+        [
+          14.04,
+          14.4,
+          5
+        ],
+        [
+          14.44,
+          14.8,
+          4
+        ],
+        [
+          14.84,
+          15.28,
+          8
+        ],
+        [
+          15.32,
+          15.573,
+          5
+        ],
+        [
+          15.6,
+          16.107,
+          3
+        ],
+        [
+          16.133,
+          16.36,
+          4
+        ],
+        [
+          16.4,
+          17,
+          3
+        ],
+        [
+          17.04,
+          17.147,
+          2
+        ],
+        [
+          17.173,
+          17.36,
+          3
+        ],
+        [
+          17.4,
+          17.76,
+          6
+        ],
+        [
+          17.8,
+          17.867,
+          2
+        ],
+        [
+          17.893,
+          18.32,
+          10
+        ],
+        [
+          18.36,
+          18.64,
+          5
+        ],
+        [
+          18.72,
+          18.92,
+          3
+        ],
+        [
+          18.96,
+          19.547,
+          4
+        ],
+        [
+          19.573,
+          19.68,
+          2
+        ],
+        [
+          19.76,
+          20.08,
+          5
+        ],
+        [
+          20.16,
+          20.213,
+          2
+        ],
+        [
+          20.24,
+          20.887,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Isse bachne ke do niyam hain: FIFO aur FEFO.",
+      "say": "इससे बचने के दो नियम हैं: फ़ीफ़ो और फ़ेफ़ो।",
+      "start": 20.92,
+      "end": 24.51,
+      "marks": [
+        [
+          20.96,
+          21.2,
+          4
+        ],
+        [
+          21.28,
+          21.52,
+          4
+        ],
+        [
+          21.6,
+          21.84,
+          2
+        ],
+        [
+          21.88,
+          22,
+          2
+        ],
+        [
+          22.04,
+          22.28,
+          4
+        ],
+        [
+          22.32,
+          22.84,
+          3
+        ],
+        [
+          22.88,
+          23.44,
+          6
+        ],
+        [
+          23.52,
+          23.68,
+          2
+        ],
+        [
+          23.76,
+          24.56,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "FIFO yaani First In, First Out: jo maal pehle aaya, woh pehle bikega. Isliye naya maal hamesha peeche, aur purana aage.",
+      "say": "फ़ीफ़ो यानी फ़र्स्ट इन, फ़र्स्ट आउट: जो माल पहले आया, वो पहले बिकेगा। इसलिए नया माल हमेशा पीछे, और पुराना आगे।",
+      "start": 24.6,
+      "end": 33.07,
+      "marks": [
+        [
+          24.64,
+          25.2,
+          6
+        ],
+        [
+          25.24,
+          25.6,
+          4
+        ],
+        [
+          25.64,
+          25.92,
+          7
+        ],
+        [
+          26,
+          26.28,
+          2
+        ],
+        [
+          26.32,
+          26.6,
+          7
+        ],
+        [
+          26.64,
+          27.24,
+          3
+        ],
+        [
+          27.28,
+          27.36,
+          2
+        ],
+        [
+          27.44,
+          27.68,
+          3
+        ],
+        [
+          27.72,
+          27.96,
+          4
+        ],
+        [
+          28,
+          28.427,
+          3
+        ],
+        [
+          28.453,
+          28.64,
+          2
+        ],
+        [
+          28.68,
+          28.907,
+          4
+        ],
+        [
+          28.933,
+          29.64,
+          6
+        ],
+        [
+          29.68,
+          30.08,
+          5
+        ],
+        [
+          30.16,
+          30.32,
+          3
+        ],
+        [
+          30.4,
+          30.64,
+          3
+        ],
+        [
+          30.72,
+          31.12,
+          5
+        ],
+        [
+          31.16,
+          31.707,
+          4
+        ],
+        [
+          31.733,
+          31.84,
+          2
+        ],
+        [
+          31.92,
+          32.4,
+          6
+        ],
+        [
+          32.48,
+          33.12,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "FEFO yaani First Expiry, First Out: jiski expiry pehle hai, woh pehle bikega, chahe woh baad mein aaya ho.",
+      "say": "फ़ेफ़ो यानी फ़र्स्ट एक्सपायरी, फ़र्स्ट आउट: जिसकी एक्सपायरी पहले है, वो पहले बिकेगा, चाहे वो बाद में आया हो।",
+      "start": 33.16,
+      "end": 40.19,
+      "marks": [
+        [
+          33.2,
+          33.76,
+          6
+        ],
+        [
+          33.8,
+          34.08,
+          4
+        ],
+        [
+          34.16,
+          34.44,
+          7
+        ],
+        [
+          34.48,
+          35.12,
+          9
+        ],
+        [
+          35.16,
+          35.4,
+          7
+        ],
+        [
+          35.44,
+          36,
+          3
+        ],
+        [
+          36.04,
+          36.32,
+          5
+        ],
+        [
+          36.36,
+          36.8,
+          9
+        ],
+        [
+          36.88,
+          37.2,
+          4
+        ],
+        [
+          37.24,
+          37.547,
+          2
+        ],
+        [
+          37.573,
+          37.76,
+          2
+        ],
+        [
+          37.8,
+          38,
+          4
+        ],
+        [
+          38.08,
+          38.68,
+          6
+        ],
+        [
+          38.72,
+          38.96,
+          4
+        ],
+        [
+          39.013,
+          39.12,
+          2
+        ],
+        [
+          39.16,
+          39.36,
+          3
+        ],
+        [
+          39.387,
+          39.48,
+          3
+        ],
+        [
+          39.52,
+          39.68,
+          3
+        ],
+        [
+          39.72,
+          40.247,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Jahan expiry date hoti hai, jaise dairy, biscuit, dawai aur cosmetics, wahan FEFO. Baaki maal, jaise kapde ya bartan, ke liye FIFO kaafi hai.",
+      "say": "जहाँ एक्सपायरी डेट होती है, जैसे डेयरी, बिस्किट, दवाई और कॉस्मेटिक्स, वहाँ फ़ेफ़ो। बाकी माल, जैसे कपड़े या बर्तन, के लिए फ़ीफ़ो काफ़ी है।",
+      "start": 40.28,
+      "end": 49.87,
+      "marks": [
+        [
+          40.32,
+          40.52,
+          4
+        ],
+        [
+          40.56,
+          41.04,
+          9
+        ],
+        [
+          41.12,
+          41.28,
+          3
+        ],
+        [
+          41.32,
+          41.56,
+          4
+        ],
+        [
+          41.6,
+          41.947,
+          2
+        ],
+        [
+          41.973,
+          42.24,
+          4
+        ],
+        [
+          42.32,
+          42.8,
+          5
+        ],
+        [
+          42.84,
+          43.44,
+          7
+        ],
+        [
+          43.48,
+          43.84,
+          4
+        ],
+        [
+          43.92,
+          44,
+          2
+        ],
+        [
+          44.08,
+          44.907,
+          11
+        ],
+        [
+          44.933,
+          45.28,
+          4
+        ],
+        [
+          45.3,
+          46.04,
+          6
+        ],
+        [
+          46.08,
+          46.36,
+          4
+        ],
+        [
+          46.4,
+          46.747,
+          3
+        ],
+        [
+          46.773,
+          47.04,
+          4
+        ],
+        [
+          47.12,
+          47.52,
+          5
+        ],
+        [
+          47.56,
+          47.68,
+          2
+        ],
+        [
+          47.72,
+          48.28,
+          5
+        ],
+        [
+          48.32,
+          48.4,
+          2
+        ],
+        [
+          48.44,
+          48.64,
+          3
+        ],
+        [
+          48.72,
+          49.04,
+          6
+        ],
+        [
+          49.08,
+          49.36,
+          5
+        ],
+        [
+          49.4,
+          49.927,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Restock kaise karein? Pehle shelf ka purana maal bahar nikaaliye, aur uski date dekhiye.",
+      "say": "रीस्टॉक कैसे करें? पहले शेल्फ़ का पुराना माल बाहर निकालिए, और उसकी डेट देखिए।",
+      "start": 49.96,
+      "end": 55.07,
+      "marks": [
+        [
+          50,
+          50.4,
+          7
+        ],
+        [
+          50.48,
+          50.72,
+          4
+        ],
+        [
+          50.76,
+          51.32,
+          4
+        ],
+        [
+          51.36,
+          51.68,
+          4
+        ],
+        [
+          51.72,
+          51.98,
+          6
+        ],
+        [
+          52,
+          52.16,
+          2
+        ],
+        [
+          52.2,
+          52.56,
+          6
+        ],
+        [
+          52.6,
+          52.8,
+          3
+        ],
+        [
+          52.88,
+          53.12,
+          4
+        ],
+        [
+          53.147,
+          53.72,
+          7
+        ],
+        [
+          53.76,
+          53.84,
+          2
+        ],
+        [
+          53.88,
+          54.16,
+          4
+        ],
+        [
+          54.2,
+          54.4,
+          3
+        ],
+        [
+          54.44,
+          55.127,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "l9",
+      "tag": "calm",
+      "text": "Phir naya maal peeche rakhiye, aur purana wapas uske aage. Ise stock rotation kehte hain.",
+      "say": "फिर नया माल पीछे रखिए, और पुराना वापस उसके आगे। इसे स्टॉक रोटेशन कहते हैं।",
+      "start": 55.16,
+      "end": 60.59,
+      "marks": [
+        [
+          55.2,
+          55.36,
+          3
+        ],
+        [
+          55.44,
+          55.68,
+          3
+        ],
+        [
+          55.72,
+          56,
+          3
+        ],
+        [
+          56.04,
+          56.28,
+          4
+        ],
+        [
+          56.32,
+          56.853,
+          4
+        ],
+        [
+          56.88,
+          57.04,
+          2
+        ],
+        [
+          57.067,
+          57.52,
+          6
+        ],
+        [
+          57.56,
+          57.867,
+          4
+        ],
+        [
+          57.893,
+          58.12,
+          4
+        ],
+        [
+          58.16,
+          58.68,
+          3
+        ],
+        [
+          58.72,
+          58.96,
+          3
+        ],
+        [
+          59.04,
+          59.32,
+          5
+        ],
+        [
+          59.36,
+          59.8,
+          6
+        ],
+        [
+          59.84,
+          60.107,
+          4
+        ],
+        [
+          60.133,
+          60.575,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Date padhna bhi zaroori hai. MFG matlab banne ki date. EXP ya Best Before matlab kab tak theek hai. Shelf ke liye hamesha expiry wali date dekhiye.",
+      "say": "डेट पढ़ना भी ज़रूरी है। एम-एफ़-जी मतलब बनने की डेट। ई-एक्स-पी या बेस्ट बिफ़ोर मतलब कब तक ठीक है। शेल्फ़ के लिए हमेशा एक्सपायरी वाली डेट देखिए।",
+      "start": 60.68,
+      "end": 70.91,
+      "marks": [
+        [
+          60.72,
+          61.04,
+          3
+        ],
+        [
+          61.08,
+          61.32,
+          5
+        ],
+        [
+          61.36,
+          61.44,
+          2
+        ],
+        [
+          61.48,
+          61.8,
+          6
+        ],
+        [
+          61.84,
+          62.36,
+          2
+        ],
+        [
+          62.4,
+          63.04,
+          9
+        ],
+        [
+          63.12,
+          63.44,
+          4
+        ],
+        [
+          63.52,
+          63.8,
+          4
+        ],
+        [
+          63.84,
+          63.96,
+          2
+        ],
+        [
+          64,
+          64.6,
+          3
+        ],
+        [
+          64.64,
+          65.28,
+          9
+        ],
+        [
+          65.36,
+          65.6,
+          2
+        ],
+        [
+          65.64,
+          65.88,
+          5
+        ],
+        [
+          65.92,
+          66.48,
+          6
+        ],
+        [
+          66.56,
+          66.96,
+          4
+        ],
+        [
+          67,
+          67.12,
+          2
+        ],
+        [
+          67.2,
+          67.36,
+          2
+        ],
+        [
+          67.4,
+          67.6,
+          3
+        ],
+        [
+          67.64,
+          68.12,
+          2
+        ],
+        [
+          68.16,
+          68.46,
+          6
+        ],
+        [
+          68.48,
+          68.56,
+          2
+        ],
+        [
+          68.6,
+          68.8,
+          3
+        ],
+        [
+          68.88,
+          69.32,
+          5
+        ],
+        [
+          69.36,
+          69.8,
+          9
+        ],
+        [
+          69.84,
+          70.04,
+          4
+        ],
+        [
+          70.08,
+          70.24,
+          3
+        ],
+        [
+          70.28,
+          70.968,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "l11",
+      "tag": "serious",
+      "text": "Aur expired maal shelf par kabhi nahi. Mile to turant hataaiye, alag rakhiye, aur manager ko bataaiye.",
+      "say": "और एक्सपायर्ड माल शेल्फ़ पर कभी नहीं। मिले तो तुरंत हटाइए, अलग रखिए, और मैनेजर को बताइए।",
+      "start": 71,
+      "end": 77.07,
+      "marks": [
+        [
+          71.04,
+          71.12,
+          2
+        ],
+        [
+          71.16,
+          71.72,
+          10
+        ],
+        [
+          71.76,
+          72.08,
+          3
+        ],
+        [
+          72.16,
+          72.44,
+          6
+        ],
+        [
+          72.46,
+          72.64,
+          2
+        ],
+        [
+          72.72,
+          72.92,
+          3
+        ],
+        [
+          72.96,
+          73.52,
+          4
+        ],
+        [
+          73.56,
+          73.8,
+          4
+        ],
+        [
+          73.84,
+          74.08,
+          2
+        ],
+        [
+          74.12,
+          74.36,
+          5
+        ],
+        [
+          74.4,
+          75,
+          5
+        ],
+        [
+          75.04,
+          75.253,
+          3
+        ],
+        [
+          75.307,
+          75.72,
+          4
+        ],
+        [
+          75.76,
+          75.92,
+          2
+        ],
+        [
+          75.96,
+          76.28,
+          6
+        ],
+        [
+          76.32,
+          76.373,
+          2
+        ],
+        [
+          76.4,
+          77.127,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "l12",
+      "tag": "warmly",
+      "text": "Ab Rohit har restock par yahi karta hai. Shelf par sabse aage hamesha woh, jo sabse pehle bikna chahiye.",
+      "say": "अब रोहित हर रीस्टॉक पर यही करता है। शेल्फ़ पर सबसे आगे हमेशा वो, जो सबसे पहले बिकना चाहिए।",
+      "start": 77.16,
+      "end": 83.95,
+      "marks": [
+        [
+          77.2,
+          77.36,
+          2
+        ],
+        [
+          77.4,
+          77.76,
+          5
+        ],
+        [
+          77.84,
+          78,
+          2
+        ],
+        [
+          78.04,
+          78.48,
+          7
+        ],
+        [
+          78.52,
+          78.64,
+          2
+        ],
+        [
+          78.72,
+          78.92,
+          3
+        ],
+        [
+          78.96,
+          79.227,
+          4
+        ],
+        [
+          79.253,
+          79.72,
+          2
+        ],
+        [
+          79.76,
+          80.08,
+          6
+        ],
+        [
+          80.12,
+          80.24,
+          2
+        ],
+        [
+          80.32,
+          80.72,
+          4
+        ],
+        [
+          80.8,
+          81.04,
+          3
+        ],
+        [
+          81.12,
+          81.52,
+          5
+        ],
+        [
+          81.6,
+          82.027,
+          2
+        ],
+        [
+          82.053,
+          82.24,
+          2
+        ],
+        [
+          82.32,
+          82.64,
+          4
+        ],
+        [
+          82.72,
+          82.96,
+          4
+        ],
+        [
+          82.987,
+          83.24,
+          5
+        ],
+        [
+          83.28,
+          84.007,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "l13",
+      "tag": "confident",
+      "text": "Yaad rakhiye: FIFO, pehle aaya pehle bika. FEFO, pehle expiry pehle bika. Naya peeche, purana aage, aur expired kabhi nahi.",
+      "say": "याद रखिए: फ़ीफ़ो, पहले आया पहले बिका। फ़ेफ़ो, पहले एक्सपायरी पहले बिका। नया पीछे, पुराना आगे, और एक्सपायर्ड कभी नहीं।",
+      "start": 84.04,
+      "end": 93.65,
+      "marks": [
+        [
+          84.08,
+          84.28,
+          3
+        ],
+        [
+          84.32,
+          85,
+          4
+        ],
+        [
+          85.04,
+          85.72,
+          6
+        ],
+        [
+          85.76,
+          86.04,
+          4
+        ],
+        [
+          86.08,
+          86.48,
+          3
+        ],
+        [
+          86.52,
+          86.8,
+          4
+        ],
+        [
+          86.827,
+          87.4,
+          4
+        ],
+        [
+          87.44,
+          88.107,
+          6
+        ],
+        [
+          88.133,
+          88.4,
+          4
+        ],
+        [
+          88.48,
+          88.96,
+          9
+        ],
+        [
+          89.04,
+          89.28,
+          4
+        ],
+        [
+          89.307,
+          89.88,
+          4
+        ],
+        [
+          89.92,
+          90.16,
+          3
+        ],
+        [
+          90.24,
+          90.747,
+          4
+        ],
+        [
+          90.773,
+          91.2,
+          6
+        ],
+        [
+          91.28,
+          91.8,
+          3
+        ],
+        [
+          91.84,
+          91.92,
+          2
+        ],
+        [
+          92,
+          92.8,
+          10
+        ],
+        [
+          92.88,
+          93.04,
+          3
+        ],
+        [
+          93.12,
+          93.6,
+          4
+        ]
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "supermarket",
+        "cast": {
+          "associate": "rohit",
+          "customer": "meera"
+        },
+        "zoom": 1.05,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 700,
+              "snap": true,
+              "look": "left",
+              "arms": "box"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 700,
+        "focusY": 540
+      },
+      "stamp": {
+        "text": "Supermarket · dairy & biscuits · 10:00",
+        "delay": 0.2
+      },
+      "lowerThird": {
+        "name": "Rohit",
+        "role": "Store associate",
+        "side": "right",
+        "at": "l1",
+        "delay": 2
+      }
+    },
+    {
+      "type": "docfifo",
+      "from": "l2",
+      "title": "Jaldi mein restock",
+      "units": [
+        {
+          "id": "o1",
+          "top": "EXP 26 Oct",
+          "sub": "Purana",
+          "tone": "old"
+        },
+        {
+          "id": "o2",
+          "top": "EXP 26 Oct",
+          "sub": "Purana",
+          "tone": "old"
+        },
+        {
+          "id": "o3",
+          "top": "EXP 26 Oct",
+          "sub": "Purana",
+          "tone": "old"
+        },
+        {
+          "id": "n1",
+          "top": "EXP 9 Nov",
+          "sub": "Naya",
+          "tone": "new"
+        },
+        {
+          "id": "n2",
+          "top": "EXP 9 Nov",
+          "sub": "Naya",
+          "tone": "new"
+        },
+        {
+          "id": "n3",
+          "top": "EXP 9 Nov",
+          "sub": "Naya",
+          "tone": "new"
+        }
+      ],
+      "states": [
+        {
+          "order": [
+            "o1",
+            "o2",
+            "o3"
+          ]
+        },
+        {
+          "order": [
+            "n1",
+            "n2",
+            "n3",
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "at": "l2",
+          "w": "आगे",
+          "delay": 2.72
+        }
+      ],
+      "flags": [
+        {
+          "text": "Naya aage, purana peeche",
+          "tone": "red",
+          "at": "l2",
+          "w": "पीछे",
+          "delay": 4.65
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "supermarket",
+        "cast": {
+          "associate": "rohit",
+          "customer": "meera"
+        },
+        "zoom": 1.05,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 850,
+            "customer": {
+              "x": 900,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "associate": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l3",
+            "w": "कस्टमर",
+            "customer": {
+              "mouth": "neutral",
+              "look": "forward"
+            },
+            "delay": 5.2
+          },
+          {
+            "at": "l3",
+            "w": "भरोसा",
+            "customer": {
+              "mouth": "neutral",
+              "look": "down"
+            },
+            "delay": 7.56
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 900,
+        "focusY": 540
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Peeche wale packet expired",
+            "icon": "clock",
+            "tone": "amber",
+            "at": "l3",
+            "w": "एक्सपायर",
+            "delay": 2.64
+          },
+          {
+            "text": "Paisa gaya",
+            "icon": "rupee",
+            "tone": "red",
+            "at": "l3",
+            "w": "पैसा",
+            "delay": 3.93
+          },
+          {
+            "text": "Bharosa gaya",
+            "icon": "cross",
+            "tone": "red",
+            "at": "l3",
+            "w": "भरोसा",
+            "delay": 7.56
+          }
+        ]
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l4",
+      "kicker": "Do niyam",
+      "lines": [
+        {
+          "text": "FIFO",
+          "at": "l4",
+          "w": "फ़ीफ़ो",
+          "delay": 1.96
+        },
+        {
+          "text": "FEFO",
+          "at": "l4",
+          "w": "फ़ेफ़ो",
+          "delay": 2.84
+        }
+      ]
+    },
+    {
+      "type": "docfifo",
+      "from": "l5",
+      "title": "FIFO · First In, First Out",
+      "units": [
+        {
+          "id": "o1",
+          "top": "Somvaar",
+          "sub": "Pehle aaya",
+          "tone": "old"
+        },
+        {
+          "id": "o2",
+          "top": "Somvaar",
+          "sub": "Pehle aaya",
+          "tone": "old"
+        },
+        {
+          "id": "o3",
+          "top": "Somvaar",
+          "sub": "Pehle aaya",
+          "tone": "old"
+        },
+        {
+          "id": "n1",
+          "top": "Guruvaar",
+          "sub": "Baad mein",
+          "tone": "new"
+        },
+        {
+          "id": "n2",
+          "top": "Guruvaar",
+          "sub": "Baad mein",
+          "tone": "new"
+        },
+        {
+          "id": "n3",
+          "top": "Guruvaar",
+          "sub": "Baad mein",
+          "tone": "new"
+        }
+      ],
+      "states": [
+        {
+          "order": [
+            "o1",
+            "o2",
+            "o3"
+          ]
+        },
+        {
+          "order": [
+            "o1",
+            "o2",
+            "o3",
+            "n1",
+            "n2",
+            "n3"
+          ],
+          "at": "l5",
+          "w": "पीछे",
+          "delay": 6.56
+        }
+      ],
+      "flags": [
+        {
+          "text": "Pehle aaya, pehle bikega",
+          "tone": "lime",
+          "at": "l5",
+          "w": "बिकेगा",
+          "delay": 4.33
+        },
+        {
+          "text": "Naya peeche, purana aage",
+          "tone": "lime",
+          "at": "l5",
+          "w": "आगे",
+          "delay": 7.88
+        }
+      ]
+    },
+    {
+      "type": "docfifo",
+      "from": "l6",
+      "title": "FEFO · First Expiry, First Out",
+      "units": [
+        {
+          "id": "a1",
+          "top": "EXP 20 Nov",
+          "sub": "Pehle aaya",
+          "tone": "old"
+        },
+        {
+          "id": "a2",
+          "top": "EXP 20 Nov",
+          "sub": "Pehle aaya",
+          "tone": "old"
+        },
+        {
+          "id": "b1",
+          "top": "EXP 2 Nov",
+          "sub": "Baad mein aaya",
+          "tone": "exp"
+        },
+        {
+          "id": "b2",
+          "top": "EXP 2 Nov",
+          "sub": "Baad mein aaya",
+          "tone": "exp"
+        }
+      ],
+      "states": [
+        {
+          "order": [
+            "a1",
+            "a2",
+            "b1",
+            "b2"
+          ]
+        },
+        {
+          "order": [
+            "b1",
+            "b2",
+            "a1",
+            "a2"
+          ],
+          "at": "l6",
+          "w": "पहले",
+          "n": 2,
+          "delay": 4.64
+        }
+      ],
+      "flags": [
+        {
+          "text": "Jiski expiry pehle, woh aage",
+          "tone": "lime",
+          "at": "l6",
+          "w": "चाहे",
+          "delay": 5.56
+        }
+      ]
+    },
+    {
+      "type": "docmatch",
+      "from": "l7",
+      "title": "Kahan kaunsa niyam",
+      "cols": [
+        {
+          "label": "Expiry date?",
+          "sub": "Pack par"
+        },
+        {
+          "label": "Niyam",
+          "sub": "Shelf par"
+        }
+      ],
+      "rows": [
+        {
+          "item": "Dairy, bread",
+          "vals": [
+            "Haan",
+            "FEFO"
+          ],
+          "at": "l7",
+          "w": "डेयरी",
+          "delay": 2.04
+        },
+        {
+          "item": "Biscuit, snacks",
+          "vals": [
+            "Haan",
+            "FEFO"
+          ],
+          "at": "l7",
+          "w": "बिस्किट",
+          "delay": 2.56
+        },
+        {
+          "item": "Dawai, cosmetics",
+          "vals": [
+            "Haan",
+            "FEFO"
+          ],
+          "at": "l7",
+          "w": "दवाई",
+          "delay": 3.2
+        },
+        {
+          "item": "Kapde, bartan",
+          "vals": [
+            "Nahi",
+            "FIFO"
+          ],
+          "at": "l7",
+          "w": "कपड़े",
+          "delay": 6.84
+        }
+      ]
+    },
+    {
+      "type": "docfifo",
+      "from": "l8",
+      "title": "Restock · stock rotation",
+      "units": [
+        {
+          "id": "o1",
+          "top": "EXP 28 Oct",
+          "sub": "Purana",
+          "tone": "old"
+        },
+        {
+          "id": "o2",
+          "top": "EXP 28 Oct",
+          "sub": "Purana",
+          "tone": "old"
+        },
+        {
+          "id": "n1",
+          "top": "EXP 9 Nov",
+          "sub": "Naya",
+          "tone": "new"
+        },
+        {
+          "id": "n2",
+          "top": "EXP 9 Nov",
+          "sub": "Naya",
+          "tone": "new"
+        },
+        {
+          "id": "n3",
+          "top": "EXP 9 Nov",
+          "sub": "Naya",
+          "tone": "new"
+        }
+      ],
+      "states": [
+        {
+          "order": [
+            "o1",
+            "o2"
+          ]
+        },
+        {
+          "order": [],
+          "out": [
+            "o1",
+            "o2"
+          ],
+          "at": "l8",
+          "w": "बाहर",
+          "delay": 2.92
+        },
+        {
+          "order": [
+            "",
+            "",
+            "n1",
+            "n2",
+            "n3"
+          ],
+          "out": [
+            "o1",
+            "o2"
+          ],
+          "at": "l9",
+          "w": "पीछे",
+          "delay": 0.88
+        },
+        {
+          "order": [
+            "o1",
+            "o2",
+            "n1",
+            "n2",
+            "n3"
+          ],
+          "at": "l9",
+          "w": "आगे",
+          "delay": 3
+        }
+      ],
+      "flags": [
+        {
+          "text": "Date dekhi: 28 Oct",
+          "tone": "amber",
+          "at": "l8",
+          "w": "डेट",
+          "delay": 4.24
+        },
+        {
+          "text": "Stock rotation",
+          "tone": "lime",
+          "at": "l9",
+          "w": "रोटेशन",
+          "delay": 4.2
+        }
+      ]
+    },
+    {
+      "type": "docfifo",
+      "from": "l10",
+      "title": "Date kaise padhein",
+      "pack": {
+        "name": "Biscuit 200 g",
+        "mfg": "02 OCT 2026",
+        "exp": "01 APR 2027",
+        "mfgRing": {
+          "text": "Banne ki date",
+          "at": "l10",
+          "w": "एम-एफ़-जी",
+          "delay": 1.72
+        },
+        "expRing": {
+          "text": "Yeh dekhiye",
+          "at": "l10",
+          "w": "ई-एक्स-पी",
+          "delay": 3.96
+        }
+      },
+      "flags": [
+        {
+          "text": "Shelf ke liye: expiry date",
+          "tone": "lime",
+          "at": "l10",
+          "w": "एक्सपायरी",
+          "delay": 8.68
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "supermarket",
+        "cast": {
+          "associate": "rohit",
+          "customer": "meera"
+        },
+        "zoom": 1.05,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 700,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l11",
+            "w": "हटाइए",
+            "associate": {
+              "arms": "box",
+              "look": "right"
+            },
+            "delay": 3.4
+          },
+          {
+            "at": "l11",
+            "w": "मैनेजर",
+            "associate": {
+              "x": 1000
+            },
+            "delay": 4.96
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 800,
+        "focusY": 540
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Expired: shelf par kabhi nahi",
+            "icon": "cross",
+            "tone": "red",
+            "at": "l11",
+            "w": "कभी",
+            "delay": 1.72
+          },
+          {
+            "text": "Alag rakha, manager ko bataya",
+            "icon": "check",
+            "tone": "amber",
+            "at": "l11",
+            "w": "मैनेजर",
+            "delay": 4.96
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "supermarket",
+        "cast": {
+          "associate": "rohit",
+          "customer": "meera"
+        },
+        "zoom": 1.05,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 640,
+              "snap": true,
+              "look": "left",
+              "arms": "box"
+            },
+            "customer": {
+              "x": 1100,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "आगे",
+            "customer": {
+              "x": 900,
+              "mouth": "smile"
+            },
+            "associate": {
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "delay": 3.64
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 800,
+        "focusY": 540
+      },
+      "notes": {
+        "title": "Har restock par",
+        "items": [
+          {
+            "text": "Sabse aage: jo pehle bike",
+            "at": "l12",
+            "w": "सबसे",
+            "n": 2,
+            "delay": 5.16
+          }
+        ]
+      }
+    },
+    {
+      "type": "docboard",
+      "from": "l13",
+      "title": "FIFO · FEFO",
+      "sub": "Restock board",
+      "rows": [
+        {
+          "k": "FIFO",
+          "v": "Pehle aaya, pehle bika",
+          "color": "blue",
+          "at": "l13",
+          "w": "फ़ीफ़ो",
+          "delay": 1
+        },
+        {
+          "k": "FEFO",
+          "v": "Pehle expiry, pehle bika",
+          "color": "green",
+          "at": "l13",
+          "w": "फ़ेफ़ो",
+          "delay": 3.4
+        },
+        {
+          "k": "Naya",
+          "v": "Peeche",
+          "color": "blue",
+          "at": "l13",
+          "w": "नया",
+          "delay": 5.88
+        },
+        {
+          "k": "Purana",
+          "v": "Aage",
+          "color": "blue",
+          "at": "l13",
+          "w": "पुराना",
+          "delay": 6.73
+        },
+        {
+          "k": "Expired",
+          "v": "Shelf par kabhi nahi",
+          "color": "red",
+          "at": "l13",
+          "w": "एक्सपायर्ड",
+          "delay": 7.96
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

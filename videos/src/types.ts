@@ -938,6 +938,17 @@ export type Scene = SceneBase &
         // two signatures drawn on cue and a red "received subject to remarks" stamp
         // top-down plan of the backroom: zones fill in on cue (x/y/w/h as fractions of the plan), racks with codes,
         // a rack `pick` opens its shelves with a callout, an `aisle` that can be `blocked` (cartons, red X) then `clear`, an exit sign
+        // FIFO / FEFO. lane: one shelf lane from the side, customer side on the left; `units` are dated packs and
+        // each `state` sets their order front→back (`out` lifts packs above the shelf); positions ease between states.
+        // pack: one pack close-up with MFG and EXP lines that ring on cue.
+        type: 'docfifo';
+        title?: string;
+        units?: { id: string; top: string; sub?: string; tone: 'old' | 'new' | 'exp' }[];
+        states?: { order: string[]; out?: string[]; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+        pack?: { name: string; mfg: string; exp: string; mfgRing?: { text: string; at?: string; delay?: number }; expRing?: { text: string; at?: string; delay?: number } };
+      }
+    | {
         type: 'docplan';
         title?: string;
         zones: { label: string; sub?: string; x: number; y: number; w: number; h: number; tone: 'lime' | 'amber' | 'red' | 'blue' | 'grey'; at?: string; delay?: number }[];
