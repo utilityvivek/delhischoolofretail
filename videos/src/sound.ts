@@ -767,6 +767,19 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.exit) add('pop', d(s.exit, 0) + 2, 0.26);
         break;
       }
+      case 'docmrp': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        const pk = s.pack;
+        if (pk?.mrpRing) add('pop', d(pk.mrpRing, 0) + 2, 0.3);
+        if (pk?.taxRing) add('tick', d(pk.taxRing, 0) + 2, 0.26);
+        if (pk?.scale?.low) add('pop', d(pk.scale.low, 0) + 2, 0.28);
+        if (pk?.scale?.high) add('click', d(pk.scale.high, 0) + 2, 0.32);
+        if (pk?.scale?.pin) add('tick', d(pk.scale.pin, 0) + 2, 0.26);
+        if (pk?.sticker) { add('whoosh-soft', d(pk.sticker, 0), 0.24); if (pk.sticker.strike) add('click', d(pk.sticker.strike, 0) + 2, 0.4); if (pk.sticker.move) add('whoosh-soft', d(pk.sticker.move, 0), 0.22); }
+        (s.tag?.rows ?? []).forEach((r) => { if (r.ring) add('tick', d(r.ring, 0) + 2, 0.26); });
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.3));
+        break;
+      }
       case 'docface': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         if (s.pull) add('whoosh-soft', d(s.pull, 0), 0.26);

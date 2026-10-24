@@ -647,8 +647,9 @@
           "slug": "price-tag-aur-mrp-sahi-dikhna",
           "pdf": null,
           "review": true,
-          "status": "todo",
-          "titleHi": "Price tag aur MRP sahi dikhna"
+          "status": "done",
+          "titleHi": "Price tag aur MRP sahi dikhna",
+          "lessonSlug": "price-tag-mrp"
         },
         {
           "n": 9,

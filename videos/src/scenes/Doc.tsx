@@ -3584,3 +3584,155 @@ export const DocFace: React.FC<{ scene: Extract<Scene, { type: 'docface' }> }> =
     </AbsoluteFill>
   );
 };
+
+// ---------- device for "Correct price tags and MRP"
+
+// MRP and the shelf tag in close-up. `pack`: the back label of a pack with its
+// MRP line ("incl. of all taxes") ringed on cue, a price bar from ₹0 past the
+// MRP (allowed zone below, never zone above, a pin for the selling price) and a
+// store sticker that wrongly covers the MRP, is struck, then moves aside so
+// the MRP shows again. `tag`: a shelf price tag whose rows ring one by one.
+export const DocMrp: React.FC<{ scene: Extract<Scene, { type: 'docmrp' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.035], clamp);
+  const pop = (f: number) => (frame >= f ? spring({ frame: frame - f, fps, config: SPRING.pop }) : 0);
+  const draw = (f: number) => interpolate(frame - f, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const pill = (text: string, tone: 'red' | 'lime' | 'amber', p: number, extra?: React.CSSProperties) => (
+    <span style={{ background: tone === 'red' ? RED : tone === 'amber' ? '#F2B84B' : C.lime, color: tone === 'red' ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: 22, padding: '8px 20px', fontSize: R ? 26 : 26, fontWeight: 860, opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(p, 1)})`, lineHeight: 1.2, display: 'inline-block', ...extra }}>{text}</span>
+  );
+  // a hand-drawn oval hugging the text, revealed left to right
+  const ringed = (node: React.ReactNode, p: number, color: string) => (
+    <span style={{ position: 'relative', display: 'inline-block' }}>
+      {node}
+      {p > 0 ? <span style={{ position: 'absolute', inset: '-10px -18px', border: `6px solid ${color}`, borderRadius: '50%', clipPath: `inset(0 ${100 - p * 100}% 0 0)`, pointerEvents: 'none' }} /> : null}
+    </span>
+  );
+  const title = scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 160, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null;
+  // pills collected in cue order: flags plus (on reels) the tag-row ring labels
+  const stack: { text: string; tone: 'red' | 'lime' | 'amber'; f: number }[] = (scene.flags ?? []).map((f) => ({ text: f.text, tone: f.tone, f: cue(f, Infinity) }));
+  if (R && scene.tag) scene.tag.rows.forEach((r) => { if (r.ring) stack.push({ text: r.ring.text, tone: 'lime', f: cue(r.ring, Infinity) }); });
+  if (R && scene.pack) [scene.pack.mrpRing, scene.pack.taxRing].forEach((r) => { if (r) stack.push({ text: r.text, tone: 'lime', f: cue(r, Infinity) }); });
+  stack.sort((a, b) => a.f - b.f);
+  const stackEl = (
+    <div style={{ position: 'absolute', ...(R ? { left: 40, right: 40, top: scene.view === 'pack' ? 1220 : 1150, alignItems: 'center' } : { right: 60, width: 360, top: 200, alignItems: 'flex-end' }), display: 'flex', flexDirection: 'column', gap: 12, textAlign: R ? 'center' : 'right' }}>
+      {stack.filter((f) => frame >= f.f).slice(R ? -3 : -5).map((f, k) => <React.Fragment key={k}>{pill(f.text, f.tone, pop(f.f))}</React.Fragment>)}
+    </div>
+  );
+  const bg = (
+    <>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 45% 50%, #4A463F 0%, #1A1815 100%)' }} />
+      {title}
+    </>
+  );
+
+  if (scene.view === 'tag' && scene.tag) {
+    const tg = scene.tag;
+    const TW = R ? 900 : 860;
+    const left = R ? (width - TW) / 2 : 260;
+    const top = R ? 420 : 250;
+    return (
+      <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+        {bg}
+        <div style={{ position: 'absolute', left, top, width: TW, transform: `scale(${push})`, transformOrigin: '50% 40%' }}>
+          <div style={{ background: '#FFFFFF', borderRadius: 14, borderLeft: `28px solid ${C.lime}`, boxShadow: '0 40px 70px -36px rgba(0,0,0,0.9)', padding: R ? '30px 40px 30px' : '28px 40px 28px', display: 'flex', flexDirection: 'column', gap: R ? 18 : 14 }}>
+            {tg.rows.map((r, i) => {
+              const f = r.ring ? cue(r.ring, Infinity) : Infinity;
+              const p = draw(f);
+              const fs = r.size === 'xl' ? (R ? 130 : 120) : r.size === 'm' ? (R ? 44 : 40) : (R ? 32 : 30);
+              return (
+                <div key={i} style={{ position: 'relative', alignSelf: 'flex-start' }}>
+                  <div style={{ position: 'relative', fontSize: fs, fontWeight: r.size === 'xl' ? 900 : r.size === 'm' ? 820 : 720, color: r.size === 's' ? C.inkSoft : C.ink, letterSpacing: r.size === 'xl' ? '-0.04em' : 0, lineHeight: 1.05, whiteSpace: 'nowrap' }}>
+                    {ringed(r.text, p, C.lime)}
+                  </div>
+                  {!R && r.ring && frame >= f ? <div style={{ position: 'absolute', left: TW - 40 + 30, top: '50%', transform: 'translateY(-50%)', whiteSpace: 'nowrap' }}>{pill(r.ring.text, 'lime', pop(f))}</div> : null}
+                </div>
+              );
+            })}
+            {tg.offer ? <div style={{ alignSelf: 'stretch', background: '#F2B84B', borderRadius: 8, padding: '8px 16px', fontSize: R ? 30 : 28, fontWeight: 860, color: C.ink }}>{tg.offer}</div> : null}
+            <div style={{ display: 'flex', gap: 4, height: 34, marginTop: 4 }}>{Array.from({ length: 34 }, (_, k) => <div key={k} style={{ width: k % 3 ? 3 : 7, background: C.ink }} />)}</div>
+          </div>
+        </div>
+        {stackEl}
+      </AbsoluteFill>
+    );
+  }
+
+  const pk = scene.pack!;
+  const LW = R ? 520 : 580, LH = R ? 700 : 660;
+  const lx = R ? 40 : 230, ly = R ? 380 : 220;
+  const mF = pk.mrpRing ? cue(pk.mrpRing, Infinity) : Infinity, tF = pk.taxRing ? cue(pk.taxRing, Infinity) : Infinity;
+  const st = pk.sticker;
+  const sF = st ? cue(st, Infinity) : Infinity, sxF = st?.strike ? cue(st.strike, Infinity) : Infinity, smF = st?.move ? cue(st.move, Infinity) : Infinity;
+  const sIn = interpolate(frame - sF, [0, 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const sMove = interpolate(frame - smF, [0, 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const lineRow = (text: string, fs: number, weight: number, ringF: number, ringText?: string, rowKey?: string) => {
+    const p = draw(ringF);
+    return (
+      <div key={rowKey} style={{ position: 'relative', alignSelf: 'flex-start', fontSize: fs, fontWeight: weight, color: C.ink, whiteSpace: 'nowrap', lineHeight: 1.15 }}>
+        {ringed(text, p, C.lime)}
+        {!R && ringText && frame >= ringF ? <div style={{ position: 'absolute', left: '100%', marginLeft: 40, top: '50%', transform: 'translateY(-50%)', zIndex: 3, whiteSpace: 'nowrap' }}>{pill(ringText, 'lime', pop(ringF), { fontSize: R ? 22 : 24, padding: '6px 14px' })}</div> : null}
+      </div>
+    );
+  };
+  const sc = pk.scale;
+  const barTop = R ? 420 : 240, barBot = R ? 1060 : 860, bx = R ? 600 : 1180;
+  const yOf = (v: number) => (sc ? barBot - (v / sc.max) * (barBot - barTop) : 0);
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      {bg}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '40% 55%' }}>
+        {/* back label of the pack */}
+        <div style={{ position: 'absolute', left: lx, top: ly, width: LW, height: LH, borderRadius: 26, background: 'linear-gradient(160deg, #F7F3EA, #E6DECD)', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.9)' }}>
+          <div style={{ height: R ? 150 : 140, borderRadius: '26px 26px 0 0', background: 'linear-gradient(160deg, #6B8F71, #4B6B52)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontSize: R ? 44 : 42, fontWeight: 900, letterSpacing: '-0.02em', textAlign: 'center', padding: '0 20px' }}>{pk.name}</div>
+          <div style={{ padding: R ? '28px 34px' : '26px 36px', display: 'flex', flexDirection: 'column', gap: R ? 14 : 12 }}>
+            <div style={{ fontSize: R ? 28 : 26, fontWeight: 720, color: C.inkSoft }}>Net quantity: {pk.qty}</div>
+            <div style={{ position: 'relative' }}>
+              {lineRow(`MRP ${pk.mrp}`, R ? 58 : 56, 900, mF, pk.mrpRing?.text, 'mrp')}
+              {st && frame >= sF ? (
+                <div style={{ position: 'absolute', left: (R ? -6 : -8) + sMove * (R ? 170 : LW + 40), top: -8 + sMove * (R ? 540 : 140) - (1 - sIn) * 80, opacity: sIn, transform: `rotate(${-4 + sMove * 8}deg)`, background: '#FFE14D', border: `3px solid ${C.ink}`, borderRadius: 10, padding: R ? '10px 18px' : '10px 18px', fontSize: R ? 40 : 40, fontWeight: 900, color: C.ink, whiteSpace: 'nowrap', boxShadow: '0 12px 20px -10px rgba(0,0,0,0.6)', zIndex: 4 }}>
+                  {st.text}
+                  {frame >= sxF && sMove < 1 ? <svg style={{ position: 'absolute', left: -10, top: -10, overflow: 'visible' }} width={1} height={1}><path d={`M0 0 L${R ? 300 : 300} 80 M${R ? 300 : 300} 0 L0 80`} stroke={RED} strokeWidth={9} strokeLinecap="round" pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - draw(sxF))} /></svg> : null}
+                  {sMove >= 1 ? <span style={{ position: 'absolute', right: -24, top: -24, width: 46, height: 46, borderRadius: 23, background: C.lime, border: `3px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>✓</span> : null}
+                </div>
+              ) : null}
+            </div>
+            {lineRow('(Incl. of all taxes)', R ? 30 : 30, 760, tF, pk.taxRing?.text, 'tax')}
+            <div style={{ height: R ? 30 : 34 }} />
+            <div style={{ fontSize: R ? 24 : 22, fontWeight: 620, color: C.inkSoft, lineHeight: 1.5 }}>Mfd. by: ________________<br />Best before: 24 months</div>
+            <div style={{ display: 'flex', gap: 5, height: 60, marginTop: 6 }}>{Array.from({ length: 30 }, (_, k) => <div key={k} style={{ width: k % 3 ? 4 : 8, background: C.ink }} />)}</div>
+          </div>
+        </div>
+        {/* price bar: allowed below the MRP, never above it */}
+        {sc ? (() => {
+          const lF = sc.low ? cue(sc.low, Infinity) : Infinity, hF = sc.high ? cue(sc.high, Infinity) : Infinity, pF = sc.pin ? cue(sc.pin, Infinity) : Infinity;
+          const lp = draw(lF), hp = draw(hF), pp = pop(pF);
+          const my = yOf(sc.mrp);
+          const labW = R ? 360 : 380;
+          return (
+            <>
+              <div style={{ position: 'absolute', left: bx, top: barTop, width: 56, height: barBot - barTop, borderRadius: 28, background: '#3B3833', border: '3px solid #5A564E', overflow: 'hidden' }}>
+                <div style={{ position: 'absolute', left: 0, right: 0, top: my - barTop, bottom: 0, background: '#4CAF6A', opacity: lp }} />
+                <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: my - barTop, background: RED, opacity: hp, backgroundImage: 'repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,0.18) 12px 22px)' }} />
+              </div>
+              <div style={{ position: 'absolute', left: bx - 24, top: my - 3, width: 104, height: 6, background: '#FFFFFF' }} />
+              <div style={{ position: 'absolute', left: bx + 80, top: my - 22, fontSize: R ? 28 : 32, fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>MRP {pk.mrp}</div>
+              <div style={{ position: 'absolute', left: bx + 80, top: barBot - 30, fontSize: R ? 24 : 26, fontWeight: 760, color: '#B9B4A7' }}>₹0</div>
+              {sc.high && frame >= hF ? <div style={{ position: 'absolute', left: bx + 80, top: (barTop + my) / 2 - 30, width: labW }}>{pill(sc.high.text, 'red', pop(hF), R ? { fontSize: 22, padding: '6px 14px' } : undefined)}</div> : null}
+              {sc.low && frame >= lF ? <div style={{ position: 'absolute', left: bx + 80, top: my + (barBot - my) * 0.62 - 26, width: labW }}>{pill(sc.low.text, 'lime', pop(lF), R ? { fontSize: 22, padding: '6px 14px' } : undefined)}</div> : null}
+              {sc.pin && frame >= pF ? (
+                <div style={{ position: 'absolute', left: bx - 10, top: yOf(sc.pin.value) - 22, display: 'flex', alignItems: 'center', gap: 12, transform: `scale(${0.6 + 0.4 * Math.min(pp, 1)})`, transformOrigin: '0 50%', opacity: Math.min(1, pp * 1.5) }}>
+                  <div style={{ width: 76, height: 44, borderRadius: 22, background: '#FFFFFF', border: `4px solid ${C.ink}` }} />
+                  <span style={{ background: '#FFFFFF', color: C.ink, borderRadius: 10, padding: '4px 12px', fontSize: R ? 24 : 26, fontWeight: 860, whiteSpace: 'nowrap' }}>{sc.pin.text}</span>
+                </div>
+              ) : null}
+            </>
+          );
+        })() : null}
+      </div>
+      {stackEl}
+    </AbsoluteFill>
+  );
+};

@@ -959,6 +959,27 @@ export type Scene = SceneBase &
         exit?: { x: number; y: number; at?: string; delay?: number };
       }
     | {
+        // MRP and shelf tags. pack: the back label of a pack in close-up (name, net quantity, MRP, "incl. of all taxes"),
+        // `mrpRing` / `taxRing` ring those lines; `scale` is a price bar from ₹0 up past the MRP: `low` lights the
+        // allowed zone below it, `high` the never zone above, `pin` marks a selling price; a `sticker` slides over the
+        // MRP, is struck on `strike` and moves aside on `move` so the MRP shows again.
+        // tag: a shelf price tag in close-up whose rows ring on cue.
+        type: 'docmrp';
+        title?: string;
+        view: 'pack' | 'tag';
+        pack?: {
+          name: string;
+          qty: string;
+          mrp: string;
+          mrpRing?: { text: string; at?: string; delay?: number };
+          taxRing?: { text: string; at?: string; delay?: number };
+          scale?: { mrp: number; max: number; low?: { text: string; at?: string; delay?: number }; high?: { text: string; at?: string; delay?: number }; pin?: { value: number; text: string; at?: string; delay?: number } };
+          sticker?: { text: string; at?: string; delay?: number; strike?: { at?: string; delay?: number }; move?: { at?: string; delay?: number } };
+        };
+        tag?: { offer?: string; rows: { text: string; size: 's' | 'm' | 'xl'; ring?: { text: string; at?: string; delay?: number } }[] };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // a shelf bay front-on for facing: products pushed `back` sit small and dark until `pull` brings them to the
         // edge (top shelf first, left to right), `turned` labels face out on `turn`, a `stray` item and `damaged`
         // units fly to the go-back / damage bins on `goback`, crooked price tags straighten on `tags`, `count`
