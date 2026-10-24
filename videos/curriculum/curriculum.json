@@ -687,8 +687,9 @@
           "slug": "vm-kyun-zaroori-hai",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "VM kyun zaroori hai"
+          "status": "done",
+          "titleHi": "VM kyun zaroori hai",
+          "lessonSlug": "vm-kyun"
         },
         {
           "n": 2,

@@ -767,6 +767,12 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.exit) add('pop', d(s.exit, 0) + 2, 0.26);
         break;
       }
+      case 'docwindow': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.stores.forEach((st) => { if (st.fix) add('whoosh-soft', d(st.fix, 0), 0.26); });
+        (s.callouts ?? []).forEach((c) => add(c.tone === 'red' ? 'click' : 'pop', d(c, 0) + 2, 0.28));
+        break;
+      }
       case 'doctransfer': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         if (s.move) { add('whoosh-soft', d(s.move, 0), 0.26); if (s.move.arrive) add('click', d(s.move.arrive, 0), 0.3); }

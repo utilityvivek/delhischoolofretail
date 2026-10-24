@@ -3932,3 +3932,159 @@ export const DocTransfer: React.FC<{ scene: Extract<Scene, { type: 'doctransfer'
     </AbsoluteFill>
   );
 };
+
+// ---------- device for "Why visual merchandising matters"
+
+// One shopfront as an SVG (760 × 560): fascia, display window, open door.
+// `neat`: warm light, spotlights, a mannequin in a full look, a rail and a
+// folded stack in colour order, a new-season poster. `messy`: dim, garments
+// jumbled and tilted, a pile on the floor, an old torn SALE sign.
+const RAIL = ['#7E2D3A', '#A33F4F', '#C75B6A', '#E08A97', '#F2B8C0', '#F7D8DC'];
+const JUMBLE = ['#3F6FB5', '#E9B949', '#7E2D3A', '#6B8F71', '#C9CBD1', '#E07B39', '#5D6068', '#A99BD3'];
+const Front: React.FC<{ name: string; neat: boolean }> = ({ name, neat }) => {
+  const garment = (x: number, y: number, col: string, rot = 0, k = 0) => (
+    <g key={k} transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <path d="M-4 -8 Q0 -16 4 -8" stroke="#5D6068" strokeWidth={3} fill="none" />
+      <path d="M-22 0 L-8 -8 L8 -8 L22 0 L18 12 L14 10 L14 110 L-14 110 L-14 10 L-18 12 Z" fill={col} stroke="rgba(0,0,0,0.18)" strokeWidth={2} />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 760 560" width="100%" height="100%" style={{ display: 'block' }}>
+      <defs>
+        <linearGradient id={`in-${neat ? 'n' : 'm'}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={neat ? '#FFF3DA' : '#9E9B94'} />
+          <stop offset="1" stopColor={neat ? '#F1DDB8' : '#7C7972'} />
+        </linearGradient>
+      </defs>
+      {/* wall and fascia */}
+      <rect x={0} y={0} width={760} height={560} fill={neat ? '#E9E4DA' : '#BDB8AE'} />
+      <rect x={0} y={0} width={760} height={78} fill={C.ink} />
+      <text x={380} y={52} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={34} letterSpacing="0.08em" fill={neat ? '#FFFFFF' : '#8E9098'}>{name}</text>
+      {/* display window */}
+      <rect x={24} y={100} width={450} height={430} fill={`url(#in-${neat ? 'n' : 'm'})`} stroke="#5D6068" strokeWidth={8} />
+      {neat ? (
+        <>
+          {[110, 250, 390].map((x, i) => <path key={i} d={`M${x} 104 L${x - 50} 330 L${x + 50} 330 Z`} fill="rgba(255,236,170,0.35)" />)}
+          {/* rail in colour order */}
+          <line x1={46} y1={170} x2={196} y2={170} stroke="#5D6068" strokeWidth={5} />
+          {RAIL.map((col, i) => garment(58 + i * 26, 182, col, 0, i))}
+          {/* mannequin in a full look */}
+          <g transform="translate(300 0)">
+            <circle cx={0} cy={180} r={26} fill="#E6D2BC" />
+            <rect x={-6} y={204} width={12} height={16} fill="#E6D2BC" />
+            <path d="M-46 228 L-18 216 L18 216 L46 228 L40 300 L52 470 L-52 470 L-40 300 Z" fill="#7E2D3A" />
+            <path d="M-40 222 Q0 300 40 222 L48 236 Q0 330 -48 236 Z" fill="#E9B949" opacity={0.95} />
+            <rect x={-30} y={470} width={60} height={14} rx={4} fill="#5D6068" />
+            <rect x={-4} y={484} width={8} height={30} fill="#5D6068" />
+            <rect x={-40} y={512} width={80} height={10} rx={4} fill="#5D6068" />
+          </g>
+          {/* folded stack, colour order */}
+          {RAIL.slice(0, 5).map((col, i) => <rect key={i} x={386} y={470 - i * 18} width={72} height={16} rx={3} fill={col} stroke="rgba(0,0,0,0.15)" />)}
+          <rect x={380} y={488} width={84} height={42} fill="#CDBA9C" />
+          <rect x={60} y={360} width={150} height={96} rx={6} fill={C.ink} />
+          <text x={135} y={400} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={22} fill={C.lime}>NEW</text>
+          <text x={135} y={430} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={20} fill="#FFFFFF">FESTIVE</text>
+        </>
+      ) : (
+        <>
+          {[[60, 160, -14], [96, 176, 9], [140, 150, -4], [190, 184, 18], [236, 160, -22], [300, 176, 6], [340, 150, 26], [400, 170, -12]].map(([x, y, r], i) => garment(x, y, JUMBLE[i % JUMBLE.length], r, i))}
+          {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={70 + i * 54 + (i % 2) * 10} y={470 - (i % 3) * 12} width={70} height={22} rx={4} fill={JUMBLE[(i + 3) % JUMBLE.length]} transform={`rotate(${(i % 2 ? 8 : -10)} ${100 + i * 54} 480)`} />)}
+          <g transform="rotate(-9 340 360)">
+            <rect x={270} y={320} width={170} height={84} fill="#F2E8C8" stroke="#B9A585" strokeWidth={3} />
+            <path d="M440 320 L408 320 L440 352 Z" fill="#7C7972" />
+            <text x={355} y={372} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={40} fill="#C9A0A0">SALE</text>
+          </g>
+          <rect x={24} y={100} width={450} height={430} fill="rgba(20,20,24,0.28)" />
+        </>
+      )}
+      {/* door */}
+      <rect x={496} y={100} width={240} height={460} fill={neat ? '#F6E7C8' : '#6E6B66'} stroke="#5D6068" strokeWidth={8} />
+      <rect x={496} y={100} width={240} height={460} fill="rgba(255,255,255,0.12)" />
+      <rect x={606} y={300} width={8} height={70} rx={4} fill="#5D6068" />
+    </svg>
+  );
+};
+
+export const DocWindow: React.FC<{ scene: Extract<Scene, { type: 'docwindow' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const n = scene.stores.length;
+  const SW = n === 1 ? (R ? 900 : 860) : R ? 520 : 760;
+  const SH = (SW * 560) / 760;
+  const gap = R ? 12 : 120;
+  const totalW = n * SW + (n - 1) * gap;
+  const x0 = width / 2 - totalW / 2;
+  const top = R ? (n === 1 ? 420 : 560) : n === 1 ? 190 : 200;
+  const floorY = top + SH;
+  const corridorH = R ? 300 : 160;
+  const wk = scene.walkers;
+  const wF = wk ? cue(wk, 0) : Infinity;
+  const stF = wk?.stopAt ? cue(wk.stopAt, Infinity) : Infinity;
+  const SHIRTS = ['#3F6FB5', '#E07B39', '#6B8F71', '#A99BD3', '#E9B949', '#C75B6A', '#4A4D57'];
+  const span = width + 200;
+  const speed = R ? 5 : 7;
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #3A3732 0%, #1E1C19 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 156, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime, zIndex: 3 }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 60%' }}>
+        {/* corridor floor */}
+        <div style={{ position: 'absolute', left: 0, right: 0, top: floorY, height: corridorH + 400, background: 'linear-gradient(180deg, #D9D4C9, #B9B3A6)' }} />
+        {scene.stores.map((st, i) => {
+          const fF = st.fix ? cue(st.fix, Infinity) : Infinity;
+          const fp = st.state === 'neat' ? 1 : interpolate(frame - fF, [0, 22], [0, 1], clamp);
+          return (
+            <div key={i} style={{ position: 'absolute', left: x0 + i * (SW + gap), top, width: SW, height: SH, boxShadow: '0 30px 60px -30px rgba(0,0,0,0.8)' }}>
+              <div style={{ position: 'absolute', inset: 0, opacity: 1 - fp }}><Front name={st.name} neat={false} /></div>
+              <div style={{ position: 'absolute', inset: 0, opacity: fp }}><Front name={st.name} neat /></div>
+              {/* callouts on this front */}
+              {(scene.callouts ?? []).filter((c) => c.store === i).map((c, k) => {
+                const f = cue(c, Infinity);
+                if (frame < f) return null;
+                const p = spring({ frame: frame - f, fps, config: SPRING.pop });
+                const red = c.tone === 'red';
+                const right = c.x < 0.5;
+                return (
+                  <div key={k} style={{ position: 'absolute', left: c.x * SW, top: c.y * SH, zIndex: 4 }}>
+                    <div style={{ position: 'absolute', left: -11, top: -11, width: 22, height: 22, borderRadius: 11, background: red ? RED : C.lime, border: `3px solid ${C.ink}`, transform: `scale(${Math.min(1, p)})` }} />
+                    <span style={{ position: 'absolute', top: -20, ...(right ? { left: 22 } : { right: 22 }), background: red ? RED : C.lime, color: red ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: 18, padding: R ? '4px 12px' : '5px 14px', fontSize: R ? 22 : 24, fontWeight: 860, whiteSpace: 'nowrap', opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(1, p)})`, transformOrigin: right ? '0 50%' : '100% 50%' }}>{c.text}</span>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+        {/* shoppers in the corridor */}
+        {wk ? Array.from({ length: wk.count }, (_, i) => {
+          const sF = wF + i * Math.round(fps * 1.1);
+          if (frame < sF) return null;
+          const tgt = wk.stopAt ? wk.stopAt.store : -1;
+          const doorX = tgt >= 0 ? x0 + tgt * (SW + gap) + SW * (616 / 760) : Infinity;
+          let x = -60 + (frame - sF) * speed;
+          let y = floorY + (R ? 60 : 30) + (i % 3) * (R ? 40 : 26);
+          let o = 1;
+          // shoppers who reach the store's door after the stop cue turn in
+          const reachF = sF + (doorX + 60) / speed;
+          const stops = tgt >= 0 && i % 2 === 0 && reachF >= stF;
+          if (stops && x >= doorX) {
+            const t = frame - reachF;
+            x = doorX;
+            y -= interpolate(t, [0, 24], [0, R ? 90 : 70], clamp);
+            o = interpolate(t, [10, 28], [1, 0], clamp);
+          }
+          if (x > span || o <= 0) return null;
+          const sc = R ? 0.9 : 0.8;
+          const bob = Math.sin((frame - sF) / 4) * 3;
+          return (
+            <div key={i} style={{ position: 'absolute', left: x - 22 * sc, top: y - 120 * sc + bob, opacity: o, transform: `scale(${sc})`, transformOrigin: '50% 100%', zIndex: 2 }}>
+              <svg width={44} height={120} viewBox="0 0 44 120"><circle cx={22} cy={16} r={14} fill={['#C99B76', '#A9785A', '#E3BFA0'][i % 3]} /><rect x={6} y={32} width={32} height={50} rx={12} fill={SHIRTS[i % SHIRTS.length]} /><rect x={9} y={80} width={11} height={38} rx={5} fill="#3A3D45" /><rect x={24} y={80} width={11} height={38} rx={5} fill="#3A3D45" /></svg>
+            </div>
+          );
+        }) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};

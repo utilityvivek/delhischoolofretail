@@ -959,6 +959,17 @@ export type Scene = SceneBase &
         exit?: { x: number; y: number; at?: string; delay?: number };
       }
     | {
+        // storefronts seen from the mall corridor (one or two): a `messy` front (dim, jumbled racks, old sale sign)
+        // or a `neat` one (lit window, mannequin in a full look, racks in colour order); `fix` turns a messy front
+        // neat on cue; shoppers walk the corridor from `walkers` and, after `stopAt.at`, turn into that store;
+        // `callouts` pin labels to points on a front (x / y as fractions)
+        type: 'docwindow';
+        title?: string;
+        stores: { name: string; state: 'messy' | 'neat'; fix?: { at?: string; delay?: number } }[];
+        walkers?: { count: number; at?: string; delay?: number; stopAt?: { store: number; at?: string; delay?: number } };
+        callouts?: { store: number; x: number; y: number; text: string; tone: 'lime' | 'red'; at?: string; delay?: number }[];
+      }
+    | {
         // stock moving between two places: a `src` and a `dst` card with stock counters, a carton that travels the
         // dashed route on `move` (arriving on `arrive`), document chips riding on it (`docs`), status chips pinned to
         // either end or the route (`chips`), and counters that tick to new values (`srcCount` / `dstCount`)
