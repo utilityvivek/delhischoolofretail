@@ -625,10 +625,11 @@
           "n": 6,
           "title": "Never an Empty Shelf: Replenishment",
           "slug": "shelf-kabhi-khaali-nahi-replenishment",
-          "pdf": null,
+          "pdf": "Pull list: shelf walk",
           "review": false,
-          "status": "todo",
-          "titleHi": "Shelf kabhi khaali nahi: replenishment"
+          "status": "done",
+          "titleHi": "Shelf kabhi khaali nahi: replenishment",
+          "lessonSlug": "replenishment"
         },
         {
           "n": 7,

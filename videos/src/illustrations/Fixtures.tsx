@@ -717,7 +717,7 @@ export const HangSign: React.FC<{ x: number; width: number; y: number; text: str
 const SACK = ['#EFE6D3', '#E2D2B0', '#F3EEE2', '#D9C7A3'];
 // Aisle shelving with shelf-edge price labels. `feature` makes one label on
 // the eye-level shelf big enough to read (and to circle in a freeze frame).
-export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; feature?: { col: number; price: string } }> = ({ x, width = 640, seed = 0, feature }) => {
+export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; feature?: { col: number; price: string }; gap?: number; gapLabel?: string }> = ({ x, width = 640, seed = 0, feature, gap = 0, gapLabel }) => {
   const top = FLOOR - 560;
   const rowsY = [top + 150, top + 270, top + 390, top + 510];
   const sack = (sx: number, y: number, w: number, h: number, c: string, band: string, k: number) => (
@@ -753,7 +753,20 @@ export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; fe
         return (
           <g key={r}>
             {items}
+            {/* an empty slot on the bottom row (the atta sacks): the back of the shelf shows through */}
+            {r === 3 && gap > 0 ? (
+              <g opacity={gap}>
+                <rect x={x + 250} y={y - 108} width={260} height={108} fill="#C9CFCB" />
+                <rect x={x + 250} y={y - 108} width={260} height={10} fill="rgba(0,0,0,0.08)" />
+              </g>
+            ) : null}
             <rect x={x} y={y} width={width} height={26} rx={3} fill="#F4F1E6" stroke={P.borderStrong} strokeWidth={2} />
+            {r === 3 && gapLabel ? (
+              <g>
+                <rect x={x + 330} y={y + 3} width={100} height={20} rx={3} fill="#FFFFFF" stroke={P.ink} strokeWidth={2} />
+                <text x={x + 380} y={y + 18} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={13} fill={P.ink}>{gapLabel}</text>
+              </g>
+            ) : null}
             {Array.from({ length: n }, (_, i) => {
               const lx = x + 30 + i * 120;
               if (feature && r === 1 && i === feature.col) {

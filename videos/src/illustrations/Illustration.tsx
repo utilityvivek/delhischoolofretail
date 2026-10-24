@@ -55,6 +55,7 @@ export type Visual = {
   padlock?: { at?: string; delay?: number }; // shopfront: the padlock snaps on the shutter
   cartons?: number; // backroom: delivered cartons stacked on the floor (default 9)
   messy?: { at?: string; delay?: number; clean?: { at?: string; delay?: number } }; // backroom: boxes strewn across the floor and racks jumbled (from its cue; `clean` tidies it)
+  shelfGap?: { label?: string; at?: string; delay?: number; refill?: { at?: string; delay?: number } }; // grocery: an empty slot on the bottom row (shown from its cue; `refill` fills it)
   rackLabels?: boolean; // backroom: bay signs (A MEN, B WOMEN) and shelf numbers on the racks
   openBox?: { at?: string; delay?: number }; // backroom: a cut-open carton of garments appears on the receiving table
   torn?: boolean; // backroom: one carton in the stack is torn (appliance: its corner is crushed)
@@ -497,7 +498,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <BillingCounter x={80} width={400} />
             <Trolley x={560} />
             <HangSign x={1100} width={780} y={FLOOR - 660} text="AISLE 4 · CHAWAL · DAAL · ATTA" />
-            <AisleShelf x={1060} width={680} feature={{ col: 4, price: visual.price ?? '₹199' }} />
+            <AisleShelf x={1060} width={680} feature={{ col: 4, price: visual.price ?? '₹199' }} gapLabel={visual.shelfGap?.label} gap={visual.shelfGap ? (frame >= cueF(visual.shelfGap) ? 1 : 0) * (1 - interpolate(frame - cueF(visual.shelfGap.refill), [0, 18], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })) : 0} />
             <AisleShelf x={1800} width={460} seed={3} />
             {assocEl}
             {custEl}

@@ -1,0 +1,145 @@
+{
+  "title": "Never an Empty Shelf: Replenishment",
+  "subtitle": "Maal store mein ho aur shelf par na ho, to sale khoti hai. Tay waqt par shelf walk, min level, pull list, aur sahi tareeke se refill.",
+  "learn": [
+    "Shelf par out of stock kyon hota hai",
+    "Min level aur pull list",
+    "Refill ka sahi tareeka aur kab"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Shelf kabhi khaali nahi",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Maal backroom mein, customer bahar"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Shaam chhe baje ek customer ko 5 kilo atta chahiye tha. Shelf khaali thi, Vikram ne kaha: khatam ho gaya. Customer chala gaya. Usi waqt backroom mein atta ke chhe bag pade the."
+        },
+        {
+          "t": "terms",
+          "title": "Teen shabd",
+          "items": [
+            [
+              "Shelf par out of stock",
+              "Store mein maal hai, par shelf par nahi. Customer ke liye maal hai hi nahi."
+            ],
+            [
+              "Replenishment",
+              "Shelf ko time par, backroom ke maal se bharte rehna."
+            ],
+            [
+              "Min level",
+              "Shelf par kitne bachne par refill karna hai. Jaise 8 ki jagah mein 3 bache."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Khaali hone ka intezaar nahi: min level par bhariye.",
+          "hl": "min level par",
+          "sub": "Peak se pehle sabse zaroori"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Refill ke chhe kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Tay waqt par shelf walk",
+              "d": "Khulne par, peak se pehle, aur peak ke baad. Har aisle ka round."
+            },
+            {
+              "t": "Min level check",
+              "d": "Jo item apne min level par ya usse neeche hai, use note kijiye."
+            },
+            {
+              "t": "Pull list",
+              "d": "Item, backroom location, aur kitne chahiye.",
+              "ex": "Atta 5 kg · B-3 · 5 bag"
+            },
+            {
+              "t": "Backroom se laaiye",
+              "d": "Trolley mein, list ke hisaab se."
+            },
+            {
+              "t": "Purana aage, naya peeche",
+              "d": "Bharte waqt rotation, label customer ki taraf."
+            },
+            {
+              "t": "Backroom bhi khaali?",
+              "d": "Usi waqt manager ko, taaki order jaaye."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Bharte waqt bhi customer pehle",
+          "text": "Trolley ek taraf, aisle ka raasta khula. Koi kuch poochhe to kaam rokiye aur madad kijiye; refill thodi der ruk sakta hai, customer nahi."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Pull list aur shelf walk"
+        },
+        {
+          "t": "worksheet",
+          "title": "Pull list · Aisle: ____  Waqt: ____",
+          "text": "Shelf walk mein bhariye, phir backroom se maal laaiye.",
+          "head": [
+            "Item",
+            "Location",
+            "Shelf par",
+            "Min level",
+            "Kitne laane",
+            "Bhara (✓)"
+          ],
+          "rows": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Customer jo maange woh shelf aur backroom dono mein nahi",
+              "do": "Sach bataaiye, milta-julta option dikhaaiye, aur manager ko turant bataaiye.",
+              "say": "Sir, abhi 5 kg khatam hai, 10 kg wala hai, ya kal tak aa jaayega."
+            },
+            {
+              "if": "Peak shuru hone wala hai aur kai item min level par hain",
+              "do": "Pehle sabse zyada bikne wale items bhariye, phir baaki."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

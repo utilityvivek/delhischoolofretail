@@ -946,6 +946,7 @@ export type Scene = SceneBase &
         units?: { id: string; top: string; sub?: string; tone: 'old' | 'new' | 'exp' }[];
         states?: { order: string[]; out?: string[]; at?: string; delay?: number }[];
         flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+        minMark?: { slot: number; label: string; at?: string; delay?: number }; // a dashed min-level line after this many packs from the front
         pack?: { name: string; mfg: string; exp: string; smudged?: boolean; mfgRing?: { text: string; at?: string; delay?: number }; expRing?: { text: string; at?: string; delay?: number }; pao?: { text: string; label: string; at?: string; delay?: number } }; // smudged: the date can't be read; pao: open-jar period-after-opening symbol
       }
     | {

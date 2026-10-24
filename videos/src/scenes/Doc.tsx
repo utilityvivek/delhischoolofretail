@@ -3302,8 +3302,10 @@ export const DocFifo: React.FC<{ scene: Extract<Scene, { type: 'docfifo' }> }> =
 
   const units = scene.units ?? [];
   const states = scene.states ?? [];
-  const uw = R ? 118 : 190, uh = R ? 190 : 270, gap = R ? 12 : 24;
   const maxN = Math.max(...states.map((s) => s.order.length), 1);
+  const gap = R ? 12 : 24;
+  // long lanes shrink the packs so the whole lane fits the frame
+  const uw = Math.min(R ? 118 : 190, Math.floor(((R ? 960 : 1720) - gap * (maxN - 1)) / maxN)), uh = R ? 190 : 270;
   const laneW = maxN * uw + (maxN - 1) * gap;
   const left = width / 2 - laneW / 2;
   const base = R ? 1000 : 790;
@@ -3329,6 +3331,16 @@ export const DocFifo: React.FC<{ scene: Extract<Scene, { type: 'docfifo' }> }> =
         <div style={{ position: 'absolute', left: left - 40, top: base - uh - 60, width: laneW + 80, height: uh + 60, background: 'rgba(255,255,255,0.05)', borderRight: '10px solid #6C6F78' }} />
         <div style={{ position: 'absolute', left: left - 60, top: base, width: laneW + 120, height: 24, background: 'linear-gradient(180deg, #B5B8BF, #8E9198)', borderRadius: 3 }} />
         <div style={{ position: 'absolute', left: left - 60, top: base + 40, display: 'flex', alignItems: 'center', gap: 10, fontSize: R ? 26 : 24, fontWeight: 820, color: C.lime }}><Icon name="eye" size={R ? 30 : 28} color={C.lime} /> AAGE · customer ki taraf</div>
+        {scene.minMark && frame >= cue(scene.minMark, Infinity) ? (() => {
+          const mx = left + scene.minMark.slot * (uw + gap) - gap / 2;
+          const mp = interpolate(frame - cue(scene.minMark, Infinity), [0, 10], [0, 1], clamp);
+          return (
+            <>
+              <div style={{ position: 'absolute', left: mx - 2, top: base - uh - 50, width: 4, height: (uh + 74) * mp, backgroundImage: `repeating-linear-gradient(180deg, ${C.lime} 0 12px, transparent 12px 22px)` }} />
+              <span style={{ position: 'absolute', left: mx, top: base - uh - 90, transform: 'translateX(-50%)', background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '6px 18px', fontSize: R ? 24 : 24, fontWeight: 860, whiteSpace: 'nowrap', opacity: mp }}>{scene.minMark.label}</span>
+            </>
+          );
+        })() : null}
         <div style={{ position: 'absolute', right: width - (left + laneW + 60), top: base + 40, fontSize: R ? 26 : 24, fontWeight: 820, color: 'rgba(255,255,255,0.6)' }}>PEECHE</div>
         {units.map((u) => {
           const a = place(states[Math.max(0, cur - 1)], u.id) ?? place(states[cur], u.id);
