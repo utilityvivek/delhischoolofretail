@@ -657,8 +657,9 @@
           "slug": "cycle-count-roz-thoda-thoda",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Cycle count: roz thoda thoda"
+          "status": "done",
+          "titleHi": "Cycle count: roz thoda thoda",
+          "lessonSlug": "cycle-count"
         },
         {
           "n": 10,

@@ -3736,3 +3736,115 @@ export const DocMrp: React.FC<{ scene: Extract<Scene, { type: 'docmrp' }> }> = (
     </AbsoluteFill>
   );
 };
+
+// ---------- device for "Cycle counts"
+
+// A cycle-count sheet on a clipboard. Each row's location `parts` pop in as
+// chips and add up into the count cell; with `blind` the system column stays
+// masked until `reveal`; `variance` shows count minus system as a pill; a
+// second person's `recount` fills its cell. Beside it a `reasons` card lists
+// what to check, one `found` turns lime, and `approve` stamps the sheet.
+export const DocCount: React.FC<{ scene: Extract<Scene, { type: 'doccount' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.03], clamp);
+  const pop = (f: number) => (frame >= f ? spring({ frame: frame - f, fps, config: SPRING.pop }) : 0);
+  const pill = (text: string, tone: 'red' | 'lime' | 'amber', p: number, extra?: React.CSSProperties) => (
+    <span style={{ background: tone === 'red' ? RED : tone === 'amber' ? '#F2B84B' : C.lime, color: tone === 'red' ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: 22, padding: '6px 16px', fontSize: R ? 24 : 24, fontWeight: 860, opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(p, 1)})`, display: 'inline-block', whiteSpace: 'nowrap', ...extra }}>{text}</span>
+  );
+  const revF = scene.reveal ? cue(scene.reveal, Infinity) : -1;
+  const varF = scene.variance ? cue(scene.variance, Infinity) : Infinity;
+  const mask = scene.blind ? 1 - interpolate(frame - revF, [0, 14], [0, 1], clamp) : 0;
+  const SW = R ? 1000 : 1060;
+  const sx = R ? 40 : 110, sy = R ? 360 : 190;
+  const cols = R ? [330, 150, 150, 170, 170] : [390, 150, 150, 170, 170];
+  const colX = cols.map((_, i) => cols.slice(0, i).reduce((a, b) => a + b, 0));
+  const fs = R ? 30 : 30;
+  const cell = (i: number, node: React.ReactNode, extra?: React.CSSProperties) => (
+    <div style={{ position: 'absolute', left: colX[i], width: cols[i], top: 0, height: '100%', display: 'flex', alignItems: 'center', justifyContent: i === 0 ? 'flex-start' : 'center', paddingLeft: i === 0 ? 24 : 0, ...extra }}>{node}</div>
+  );
+  const head = ['Item', 'Count', 'System', 'Variance', 'Recount'];
+  const flags = (scene.flags ?? []).map((f) => ({ ...f, f: cue(f, Infinity) })).filter((f) => frame >= f.f);
+  const rs = scene.reasons;
+  const ap = scene.approve;
+  const apF = ap ? cue(ap, Infinity) : Infinity;
+  const apP = pop(apF);
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 40% 50%, #4A463F 0%, #1A1815 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 156, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', left: sx, top: sy, width: SW, transform: `scale(${push})`, transformOrigin: '50% 30%' }}>
+        {/* clipboard and sheet */}
+        <div style={{ position: 'absolute', left: SW / 2 - 110, top: -26, width: 220, height: 52, borderRadius: 12, background: '#80838B', border: '4px solid #5D6068', zIndex: 2 }} />
+        <div style={{ background: '#FFFDF5', borderRadius: 16, boxShadow: '0 50px 80px -40px rgba(0,0,0,0.9)', padding: R ? '44px 0 28px' : '44px 0 26px', position: 'relative' }}>
+          <div style={{ padding: '0 24px 14px', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', borderBottom: `3px solid ${C.ink}` }}>
+            <span style={{ fontSize: R ? 32 : 30, fontWeight: 900, letterSpacing: '0.06em', color: C.ink }}>{scene.head}</span>
+            {scene.sub ? <span style={{ fontSize: R ? 22 : 22, fontWeight: 700, color: C.inkSoft }}>{scene.sub}</span> : null}
+          </div>
+          <div style={{ position: 'relative', height: 54, borderBottom: '2px solid #D9D4C6' }}>
+            {head.map((h, i) => cell(i, <span style={{ fontSize: R ? 20 : 20, fontWeight: 840, letterSpacing: '0.12em', color: C.inkSoft, textTransform: 'uppercase' }}>{h}</span>))}
+          </div>
+          {scene.rows.map((r, k) => {
+            const parts = (r.parts ?? []).map((pt) => ({ ...pt, f: cue(pt, Infinity) }));
+            const shown = parts.filter((pt) => frame >= pt.f);
+            const cF = r.countAt ? cue(r.countAt, Infinity) : parts.length ? Infinity : 0;
+            const sum = shown.reduce((a, pt) => a + pt.qty, 0);
+            const allIn = parts.length > 0 && shown.length === parts.length;
+            const countShown = frame >= cF || shown.length > 0;
+            const cv = frame >= cF ? r.count : sum;
+            const v = r.count - r.system;
+            const vp = pop(varF + k * 4);
+            const rc = r.recount;
+            const rcF = rc ? cue(rc, Infinity) : Infinity;
+            const rcP = pop(rcF);
+            return (
+              <div key={k} style={{ borderBottom: '2px solid #E4DFD1', padding: '6px 0 10px' }}>
+                <div style={{ position: 'relative', height: R ? 66 : 62 }}>
+                  {cell(0, <span style={{ fontSize: fs, fontWeight: 820, color: C.ink }}>{r.item}</span>)}
+                  {cell(1, countShown ? <span style={{ fontSize: R ? 46 : 44, fontWeight: 900, color: '#1F4FA0', fontVariantNumeric: 'tabular-nums', padding: '0 10px', borderBottom: allIn || frame >= cF ? `4px solid #1F4FA0` : 'none' }}>{cv}</span> : <span style={{ fontSize: 30, color: '#C9C3B4' }}>—</span>)}
+                  {cell(2, <span style={{ position: 'relative', fontSize: R ? 40 : 40, fontWeight: 860, color: C.ink, fontVariantNumeric: 'tabular-nums' }}>{r.system}{mask > 0 ? <span style={{ position: 'absolute', left: -46, right: -46, top: -10, bottom: -10, borderRadius: 10, background: '#5D6068', opacity: mask, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 880, letterSpacing: '0.14em', color: '#FFFFFF' }}>BLIND</span> : null}</span>)}
+                  {cell(3, frame >= varF ? pill(v === 0 ? '0 ✓' : v > 0 ? `+${v}` : `−${-v}`, v === 0 ? 'lime' : v > 0 ? 'amber' : 'red', vp, { fontSize: R ? 30 : 30 }) : null)}
+                  {cell(4, rc && frame >= rcF ? <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(1, rcP * 1.5) }}><span style={{ fontSize: R ? 40 : 40, fontWeight: 900, color: '#1F4FA0' }}>{rc.qty}</span><span style={{ fontSize: 18, fontWeight: 760, color: C.inkSoft }}>{rc.by}</span></span> : null)}
+                </div>
+                {parts.length ? (
+                  <div style={{ display: 'flex', gap: 10, paddingLeft: 24, flexWrap: 'wrap', minHeight: 40 }}>
+                    {parts.map((pt, i) => frame >= pt.f ? <span key={i} style={{ background: '#E9F0FA', border: '2px solid #1F4FA0', color: '#1F4FA0', borderRadius: 999, padding: '3px 14px', fontSize: R ? 22 : 22, fontWeight: 800, transform: `scale(${0.7 + 0.3 * Math.min(1, pop(pt.f))})` }}>{pt.label}: {pt.qty}</span> : null)}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+          {ap && frame >= apF ? (
+            <div style={{ position: 'absolute', right: 30, bottom: -34, transform: `rotate(-8deg) scale(${1.6 - 0.6 * Math.min(1, apP)})`, opacity: Math.min(1, apP * 1.6), border: `5px solid #1F9D55`, color: '#1F9D55', borderRadius: 10, padding: '6px 16px', fontSize: R ? 26 : 26, fontWeight: 900, letterSpacing: '0.08em', background: 'rgba(255,253,245,0.9)', textAlign: 'center' }}>
+              {ap.text}<div style={{ fontSize: 18, fontWeight: 760, letterSpacing: 0 }}>{ap.by}</div>
+            </div>
+          ) : null}
+        </div>
+      </div>
+      {/* right column (reel: below): flags, then the reasons card */}
+      <div style={{ position: 'absolute', ...(R ? { left: 40, right: 40, top: 1000 } : { left: 1230, right: 60, top: 190 }), display: 'flex', flexDirection: 'column', gap: 12, alignItems: R ? 'center' : 'flex-start' }}>
+        {flags.slice(R ? -2 : -3).map((f, k) => <React.Fragment key={k}>{pill(f.text, f.tone, pop(f.f), { whiteSpace: 'normal', lineHeight: 1.2 })}</React.Fragment>)}
+        {rs && rs.items.some((it) => frame >= cue(it, Infinity)) ? (
+          <div style={{ background: '#FFFFFF', borderRadius: 14, padding: '16px 20px', boxShadow: '0 30px 50px -30px rgba(0,0,0,0.8)', width: R ? 760 : '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ fontSize: 20, fontWeight: 860, letterSpacing: '0.14em', color: C.inkSoft, textTransform: 'uppercase' }}>{rs.title ?? 'Wajah dhoondhiye'}</div>
+            {rs.items.map((it, i) => {
+              const f = cue(it, Infinity);
+              if (frame < f) return null;
+              const p = Math.min(1, pop(f));
+              const fd = it.found ? cue(it.found, Infinity) : Infinity;
+              const hit = frame >= fd;
+              const others = rs.items.some((o) => o.found && frame >= cue(o.found, Infinity));
+              return (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: p * (others && !hit ? 0.4 : 1), transform: `translateX(${(1 - p) * 20}px)` }}>
+                  <span style={{ width: 30, height: 30, borderRadius: 8, border: `3px solid ${C.ink}`, background: hit ? C.lime : '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, fontWeight: 900, flexShrink: 0 }}>{hit ? '✓' : '?'}</span>
+                  <span style={{ fontSize: R ? 26 : 25, fontWeight: 760, color: C.ink, lineHeight: 1.2 }}>{it.text}{hit && it.found ? <b style={{ display: 'block', fontSize: R ? 22 : 21, color: '#1F7A3F' }}>{it.found.text}</b> : null}</span>
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};

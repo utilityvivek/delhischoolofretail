@@ -767,6 +767,16 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.exit) add('pop', d(s.exit, 0) + 2, 0.26);
         break;
       }
+      case 'doccount': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.rows.forEach((r) => { (r.parts ?? []).forEach((pt) => add('tick', d(pt, 0) + 1, 0.24)); if (r.recount) add('tick', d(r.recount, 0) + 2, 0.26); });
+        if (s.reveal) add('whoosh-soft', d(s.reveal, 0), 0.22);
+        if (s.variance) add('pop', d(s.variance, 0) + 2, 0.3);
+        (s.reasons?.items ?? []).forEach((it) => { add('tick', d(it, 0) + 1, 0.2); if (it.found) add('chime', d(it.found, 0) + 2, 0.26); });
+        if (s.approve) add('click', d(s.approve, 0) + 4, 0.55);
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.3));
+        break;
+      }
       case 'docmrp': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         const pk = s.pack;

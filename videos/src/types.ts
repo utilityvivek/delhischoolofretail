@@ -959,6 +959,29 @@ export type Scene = SceneBase &
         exit?: { x: number; y: number; at?: string; delay?: number };
       }
     | {
+        // a cycle-count sheet on a clipboard: per row the location `parts` add up into the count cell, the system
+        // column stays masked (blind) until `reveal`, `variance` pills show count minus system, a second person's
+        // `recount` fills in; a `reasons` card lists what to check (one `found` turns lime) and `approve` stamps it
+        type: 'doccount';
+        title?: string;
+        head: string;
+        sub?: string;
+        rows: {
+          item: string;
+          parts?: { label: string; qty: number; at?: string; delay?: number }[]; // qty, not n: align reads n as a word occurrence
+          count: number;
+          countAt?: { at?: string; delay?: number };
+          system: number;
+          recount?: { qty: number; by: string; at?: string; delay?: number };
+        }[];
+        blind?: boolean;
+        reveal?: { at?: string; delay?: number };
+        variance?: { at?: string; delay?: number };
+        reasons?: { title?: string; items: { text: string; at?: string; delay?: number; found?: { text: string; at?: string; delay?: number } }[] };
+        approve?: { text: string; by: string; at?: string; delay?: number };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // MRP and shelf tags. pack: the back label of a pack in close-up (name, net quantity, MRP, "incl. of all taxes"),
         // `mrpRing` / `taxRing` ring those lines; `scale` is a price bar from ₹0 up past the MRP: `low` lights the
         // allowed zone below it, `high` the never zone above, `pin` marks a selling price; a `sticker` slides over the
