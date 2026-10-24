@@ -952,11 +952,25 @@ export type Scene = SceneBase &
     | {
         type: 'docplan';
         title?: string;
-        zones: { label: string; sub?: string; x: number; y: number; w: number; h: number; tone: 'lime' | 'amber' | 'red' | 'blue' | 'grey'; at?: string; delay?: number }[];
-        racks?: { code: string; sub?: string; x: number; y: number; w: number; h: number; at?: string; delay?: number }[];
+        zones: { label: string; sub?: string; x: number; y: number; w: number; h: number; tone: 'lime' | 'amber' | 'red' | 'blue' | 'grey'; at?: string; delay?: number; on?: { at?: string; delay?: number } }[]; // `w` is the width: cue a zone by voice word through `on`
+        racks?: { code: string; sub?: string; x: number; y: number; w: number; h: number; at?: string; delay?: number; on?: { at?: string; delay?: number } }[];
         pick?: { rack: number; shelf: number; shelves: number; text: string; at?: string; delay?: number };
         aisle?: { x: number; y: number; w: number; h: number; label?: string; at?: string; delay?: number; blocked?: { at?: string; delay?: number }; clear?: { text: string; at?: string; delay?: number } };
         exit?: { x: number; y: number; at?: string; delay?: number };
+      }
+    | {
+        // stock moving between two places: a `src` and a `dst` card with stock counters, a carton that travels the
+        // dashed route on `move` (arriving on `arrive`), document chips riding on it (`docs`), status chips pinned to
+        // either end or the route (`chips`), and counters that tick to new values (`srcCount` / `dstCount`)
+        type: 'doctransfer';
+        title?: string;
+        src: { name: string; sub?: string; stock?: number; icon?: IconName }; // not `from`: that is the scene's start line
+        dst: { name: string; sub?: string; stock?: number; icon?: IconName };
+        move?: { label: string; at?: string; delay?: number; arrive?: { at?: string; delay?: number } };
+        docs?: { text: string; at?: string; delay?: number }[];
+        chips?: { text: string; side: 'src' | 'dst' | 'path'; tone: 'red' | 'lime' | 'amber' | 'ink'; at?: string; delay?: number }[];
+        srcCount?: { qty: number; at?: string; delay?: number };
+        dstCount?: { qty: number; at?: string; delay?: number };
       }
     | {
         // a cycle-count sheet on a clipboard: per row the location `parts` add up into the count cell, the system

@@ -1,0 +1,186 @@
+{
+  "title": "Stock Transfers and Vendor Returns",
+  "subtitle": "Maal store se bahar jaaye, to system entry aur document saath chalein. Transfer aur vendor return ka sahi tareeka, taaki stock dono taraf sach rahe.",
+  "learn": [
+    "Transfer out, in transit, transfer in",
+    "Transfer note aur farak par kya karein",
+    "Vendor return (RTV) ka tareeka"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Stock transfer aur vendor return",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Bees gaye, atharah pahunche"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Ek fashion store ne bees kurte doosri branch bheje. Na system entry, na document. Agle count mein yahan bees kam, aur wahan sirf atharah. Kisi ke paas saboot nahi tha ki kitne gaye, aur do kahan gaye."
+        },
+        {
+          "t": "terms",
+          "title": "Paanch shabd",
+          "items": [
+            [
+              "Stock transfer",
+              "Maal ek store se doosre store ya warehouse bhejna."
+            ],
+            [
+              "Transfer note",
+              "Transfer out entry se bana document: kya, kitna, kahan se kahan."
+            ],
+            [
+              "In transit",
+              "Maal raste mein: na bhejne wale ke stock mein, na paane wale ke."
+            ],
+            [
+              "Vendor return (RTV)",
+              "Maal wapas supplier ko: damage, galat maal, recall, vendor policy."
+            ],
+            [
+              "Debit note",
+              "RTV ka document: kitna maal, kis wajah se wapas gaya."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Bina document, kuch bahar nahi.",
+          "hl": "kuch bahar nahi",
+          "sub": "Chahe vendor ka aadmi ho ya doosri branch ka saathi"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Stock transfer, kadam se kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Approval",
+              "d": "Manager ki approval ke bina koi transfer nahi."
+            },
+            {
+              "t": "Transfer out entry",
+              "d": "System mein entry; transfer note banta hai.",
+              "ex": "TN-0412 · Kurta M 10 + L 10 = 20 pcs"
+            },
+            {
+              "t": "Gino aur milao",
+              "d": "Maal note se milaiye, copy carton par lagaiye."
+            },
+            {
+              "t": "Dono sign",
+              "d": "Bhejne wala aur le jaane wala, note par sign aur date."
+            },
+            {
+              "t": "Transfer in",
+              "d": "Paane wala store gin kar, note se milakar hi transfer in kare."
+            },
+            {
+              "t": "Farak? Usi din",
+              "d": "Note par likhiye, photo lijiye, dono store manager ko bataiye."
+            }
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Kabhi nahi",
+          "left": [
+            "Bina approval transfer",
+            "Bina system entry maal bahar",
+            "Bina gine transfer in",
+            "Farak par chup rehna"
+          ],
+          "rightTitle": "Hamesha",
+          "right": [
+            "Note carton ke saath",
+            "Dono taraf sign",
+            "Farak usi din report",
+            "Note ki copy file mein"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Vendor return",
+          "title": "RTV ka sahi tareeka"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Vendor approval",
+              "d": "Return ki approval, vendor ki shart aur time limit ke andar."
+            },
+            {
+              "t": "Alag RTV jagah",
+              "d": "Label: vendor, wajah, date. Bikne wale maal se door."
+            },
+            {
+              "t": "RTV entry",
+              "d": "System mein entry; return document / debit note banta hai."
+            },
+            {
+              "t": "Gin kar pack",
+              "d": "Document se milaiye; vendor ke aadmi se sign aur date."
+            }
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Vendor ka aadmi bina document maal maange",
+              "do": "Maal mat dijiye. Supervisor ko bulaaiye, pehle document.",
+              "say": "Sir, document ban jaaye, phir maal de dete hain."
+            },
+            {
+              "if": "Transfer mein note se kam maal mila",
+              "do": "Note par likhiye, photo, dono store manager ko usi din."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Transfer out ke baad maal kis status mein hota hai?"
+            },
+            {
+              "q": "20 bheje, 18 mile. Kya karenge?"
+            },
+            {
+              "q": "RTV maal kahan rakhte hain?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "In transit.",
+            "Note par likho, photo, dono manager ko usi din.",
+            "Alag RTV jagah, label ke saath."
+          ]
+        }
+      ]
+    }
+  ]
+}

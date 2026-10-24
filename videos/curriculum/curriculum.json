@@ -667,8 +667,9 @@
           "slug": "stock-transfer-aur-vendor-return",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Stock transfer aur vendor return"
+          "status": "done",
+          "titleHi": "Stock transfer aur vendor return",
+          "lessonSlug": "stock-transfer-rtv"
         }
       ],
       "titleHi": "Stock ki samajh"

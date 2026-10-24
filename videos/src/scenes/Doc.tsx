@@ -3101,7 +3101,7 @@ export const DocPlan: React.FC<{ scene: Extract<Scene, { type: 'docplan' }> }> =
           </div>
         ) : null}
         {scene.zones.map((z, i) => {
-          const f = cue(z, 10 + i * 14);
+          const f = cue(z.on ?? z, 10 + i * 14);
           if (frame < f) return null;
           const p = interpolate(frame - f, [0, 12], [0, 1], clamp);
           const [bg, fg] = TONE[z.tone];
@@ -3113,7 +3113,7 @@ export const DocPlan: React.FC<{ scene: Extract<Scene, { type: 'docplan' }> }> =
           );
         })}
         {(scene.racks ?? []).map((r, i) => {
-          const f = cue(r, 6 + i * 4);
+          const f = cue(r.on ?? r, 6 + i * 4);
           if (frame < f) return null;
           const p = interpolate(frame - f, [0, 10], [0, 1], clamp);
           const picked = pk && pk.rack === i && pp > 0;
@@ -3842,6 +3842,90 @@ export const DocCount: React.FC<{ scene: Extract<Scene, { type: 'doccount' }> }>
                 </div>
               );
             })}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "Stock transfers and vendor returns"
+
+// Stock leaving one place for another: two cards (from / to) with stock
+// counters, a dashed route between them (left to right on landscape, top to
+// bottom on reels), a carton that travels it on `move` and lands on
+// `arrive`, document chips riding on the carton, status chips pinned to
+// either card or the route, and counters that tick to new values.
+export const DocTransfer: React.FC<{ scene: Extract<Scene, { type: 'doctransfer' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.03], clamp);
+  const pop = (f: number) => (frame >= f ? spring({ frame: frame - f, fps, config: SPRING.pop }) : 0);
+  const tone = (t: 'red' | 'lime' | 'amber' | 'ink') => (t === 'red' ? { bg: RED, fg: '#FFFFFF' } : t === 'amber' ? { bg: '#F2B84B', fg: C.ink } : t === 'ink' ? { bg: C.ink, fg: '#FFFFFF' } : { bg: C.lime, fg: C.ink });
+  const CW = R ? 520 : 420, CH = R ? 250 : 300;
+  const A = R ? { x: 540, y: 470 } : { x: 380, y: 560 };
+  const B = R ? { x: 540, y: 1250 } : { x: 1540, y: 560 };
+  const mv = scene.move;
+  const mF = mv ? cue(mv, Infinity) : Infinity;
+  const aF = mv?.arrive ? cue(mv.arrive, Infinity) : mF + Math.round(2.2 * fps);
+  const t = frame < mF ? 0 : interpolate(frame, [mF, Math.max(mF + 1, aF)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  // route endpoints sit at the facing card edges
+  const P0 = R ? { x: A.x, y: A.y + CH / 2 + 20 } : { x: A.x + CW / 2 + 20, y: A.y };
+  const P1 = R ? { x: B.x, y: B.y - CH / 2 - 20 } : { x: B.x - CW / 2 - 20, y: B.y };
+  // the carton stops short of the receiving card
+  const Q1 = R ? { x: B.x, y: B.y - CH / 2 - 90 } : { x: B.x - CW / 2 - 110, y: B.y };
+  const box = { x: P0.x + (Q1.x - P0.x) * t, y: P0.y + (Q1.y - P0.y) * t - Math.sin(t * Math.PI) * (R ? 0 : 40) };
+  const count = (base: number | undefined, c: { qty: number; at?: string; delay?: number } | undefined) => {
+    if (base === undefined) return null;
+    if (!c) return base;
+    const f = cue(c, Infinity);
+    return Math.round(interpolate(frame - f, [0, 18], [base, c.qty], clamp));
+  };
+  const card = (n: { name: string; sub?: string; stock?: number; icon?: IconName }, pos: { x: number; y: number }, val: number | null, side: 'src' | 'dst') => {
+    const chips = (scene.chips ?? []).filter((c) => c.side === side).map((c) => ({ ...c, f: cue(c, Infinity) })).filter((c) => frame >= c.f);
+    return (
+      <div style={{ position: 'absolute', left: pos.x - CW / 2, top: pos.y - CH / 2, width: CW, height: CH }}>
+        <div style={{ width: '100%', height: '100%', background: '#FFFDF5', borderRadius: 18, boxShadow: '0 40px 70px -36px rgba(0,0,0,0.9)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, borderTop: `14px solid ${side === 'src' ? C.lime : '#9DB4CF'}` }}>
+          {n.icon ? <Icon name={n.icon} size={R ? 46 : 50} color={C.ink} /> : null}
+          <div style={{ fontSize: R ? 38 : 38, fontWeight: 900, color: C.ink, textAlign: 'center', lineHeight: 1.05 }}>{n.name}</div>
+          {n.sub ? <div style={{ fontSize: R ? 24 : 22, fontWeight: 720, color: C.inkSoft }}>{n.sub}</div> : null}
+          {val !== null ? <div style={{ marginTop: 4, fontSize: R ? 26 : 24, fontWeight: 760, color: C.inkSoft }}>System stock: <b style={{ fontSize: R ? 40 : 40, color: '#1F4FA0', fontVariantNumeric: 'tabular-nums' }}>{val}</b></div> : null}
+        </div>
+        <div style={{ position: 'absolute', left: R ? CW + 20 : -40, right: R ? -520 : -40, ...(R ? { top: 10 } : { top: CH + 22 }), display: 'flex', flexDirection: 'column', alignItems: R ? 'flex-start' : 'center', gap: 10 }}>
+          {chips.map((c, k) => { const p = pop(c.f); const tn = tone(c.tone); return <span key={k} style={{ background: tn.bg, color: tn.fg, border: `3px solid ${C.ink}`, borderRadius: 22, padding: '6px 16px', fontSize: R ? 24 : 26, fontWeight: 860, opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(1, p)})`, whiteSpace: R ? 'normal' : 'nowrap', maxWidth: R ? 230 : undefined }}>{c.text}</span>; })}
+        </div>
+      </div>
+    );
+  };
+  const pathChips = (scene.chips ?? []).filter((c) => c.side === 'path').map((c) => ({ ...c, f: cue(c, Infinity) })).filter((c) => frame >= c.f);
+  const docs = (scene.docs ?? []).map((d) => ({ ...d, f: cue(d, Infinity) })).filter((d) => frame >= d.f);
+  const mid = { x: (P0.x + P1.x) / 2, y: (P0.y + P1.y) / 2 };
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, #4A463F 0%, #1A1815 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 156, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 50%' }}>
+        <svg style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }} width={1} height={1}>
+          <line x1={P0.x} y1={P0.y} x2={P1.x} y2={P1.y} stroke="rgba(255,255,255,0.35)" strokeWidth={6} strokeDasharray="18 16" />
+          <path d={R ? `M${P1.x - 20} ${P1.y - 26} L${P1.x} ${P1.y} L${P1.x + 20} ${P1.y - 26}` : `M${P1.x - 26} ${P1.y - 20} L${P1.x} ${P1.y} L${P1.x - 26} ${P1.y + 20}`} stroke="rgba(255,255,255,0.5)" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        {card(scene.src, A, count(scene.src.stock, scene.srcCount), 'src')}
+        {card(scene.dst, B, count(scene.dst.stock, scene.dstCount), 'dst')}
+        {/* status chips on the route */}
+        <div style={{ position: 'absolute', left: R ? mid.x + 70 : mid.x - 260, width: R ? 380 : 520, top: R ? mid.y - 60 : mid.y - 190, display: 'flex', flexDirection: 'column', alignItems: R ? 'flex-start' : 'center', gap: 10 }}>
+          {pathChips.map((c, k) => { const p = pop(c.f); const tn = tone(c.tone); return <span key={k} style={{ background: tn.bg, color: tn.fg, border: `3px solid ${C.ink}`, borderRadius: 22, padding: '6px 16px', fontSize: R ? 24 : 26, fontWeight: 860, opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(1, p)})`, whiteSpace: 'nowrap' }}>{c.text}</span>; })}
+        </div>
+        {/* the carton with its documents */}
+        {mv && frame >= mF - 6 ? (
+          <div style={{ position: 'absolute', left: box.x - 80, top: box.y - 70, width: 160, opacity: interpolate(frame - mF + 6, [0, 6], [0, 1], clamp) }}>
+            <div style={{ height: 120, borderRadius: 8, background: 'linear-gradient(180deg, #D9B98A, #C49D68)', border: '3px solid #8E6B3E', position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 12 }}>
+              <div style={{ position: 'absolute', left: 64, top: 0, width: 32, height: '100%', background: 'rgba(255,255,255,0.25)' }} />
+              <span style={{ position: 'relative', background: '#FFFFFF', borderRadius: 4, padding: '2px 8px', fontSize: 20, fontWeight: 860, color: C.ink, whiteSpace: 'nowrap' }}>{mv.label}</span>
+            </div>
+            <div style={{ position: 'absolute', ...(R ? { left: 180, top: 0 } : { left: -40, bottom: 140 }), display: 'flex', flexDirection: 'column', gap: 8, alignItems: R ? 'flex-start' : 'center', width: R ? 300 : 240 }}>
+              {docs.map((d, k) => { const p = pop(d.f); return <span key={k} style={{ background: '#FFFFFF', color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 8, padding: '5px 12px', fontSize: R ? 22 : 22, fontWeight: 840, opacity: Math.min(1, p * 1.5), transform: `rotate(${k % 2 ? 2 : -2}deg) scale(${0.6 + 0.4 * Math.min(1, p)})`, whiteSpace: 'nowrap', boxShadow: '0 10px 16px -10px rgba(0,0,0,0.7)' }}>📄 {d.text}</span>; })}
+            </div>
           </div>
         ) : null}
       </div>
