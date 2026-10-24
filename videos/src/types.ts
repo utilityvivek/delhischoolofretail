@@ -959,6 +959,22 @@ export type Scene = SceneBase &
         exit?: { x: number; y: number; at?: string; delay?: number };
       }
     | {
+        // a planogram sheet beside the real shelf. `sheet`: bay, version, date and shelves of blocks (name, code,
+        // facings). `actual`: what is on the shelf now (else the sheet's layout); `fill` places the sheet's layout
+        // item by item, top shelf first; `checks` marks each actual item (ok / swap / facings / missing); `fix` turns
+        // the shelf into the sheet's layout; `reads` ring parts of the sheet with a label; `view: "sheet"` hides the shelf
+        type: 'docplano';
+        title?: string;
+        view?: 'both' | 'sheet';
+        sheet: { bay: string; version: string; date: string; shelves: { num: string; items: { name: string; code: string; facings: number; color: string }[] }[] };
+        actual?: { items: { name: string; facings: number; color: string; mark?: 'ok' | 'swap' | 'facings' | 'missing' }[] }[];
+        fill?: { at?: string; delay?: number; step?: number };
+        checks?: { at?: string; delay?: number };
+        fix?: { at?: string; delay?: number };
+        reads?: { target: 'header' | 'shelfnum' | 'block'; shelf?: number; item?: number; text: string; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // storefronts seen from the mall corridor (one or two): a `messy` front (dim, jumbled racks, old sale sign)
         // or a `neat` one (lit window, mannequin in a full look, racks in colour order); `fix` turns a messy front
         // neat on cue; shoppers walk the corridor from `walkers` and, after `stopAt.at`, turn into that store;

@@ -4088,3 +4088,150 @@ export const DocWindow: React.FC<{ scene: Extract<Scene, { type: 'docwindow' }> 
     </AbsoluteFill>
   );
 };
+
+// ---------- device for "Reading and following a planogram"
+
+// The planogram sheet (paper, blueprint lines: bay / version / date header,
+// numbered shelves, one block per product with its code and facings) beside
+// the real shelf, where each product shows as that many packs. `reads` ring
+// parts of the sheet; `fill` puts packs on the empty shelf in the sheet's
+// order (top shelf first, left to right); `checks` marks what is on the
+// shelf against the sheet; `fix` swaps the shelf to the sheet's layout.
+export const DocPlano: React.FC<{ scene: Extract<Scene, { type: 'docplano' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.03], clamp);
+  const pop = (f: number) => (frame >= f ? spring({ frame: frame - f, fps, config: SPRING.pop }) : 0);
+  const sh = scene.sheet;
+  const ns = sh.shelves.length;
+  const both = scene.view !== 'sheet';
+  // sheet box and shelf box
+  const S = R ? { x: 50, y: 330, w: 980, h: both ? 620 : 900 } : { x: both ? 80 : 360, y: 200, w: both ? 860 : 1200, h: 640 };
+  const A = R ? { x: 50, y: 990, w: 980, h: 580 } : { x: 1010, y: 200, w: 830, h: 640 };
+  const headH = R ? 92 : 96;
+  const rowH = (S.h - headH - 30) / ns;
+  const maxF = Math.max(...sh.shelves.map((r) => r.items.reduce((a, it) => a + it.facings, 0)));
+  const numW = R ? 70 : 76;
+  const unitS = (S.w - numW - 40) / maxF;
+  const ring = (p: number) => (p > 0 ? <span style={{ position: 'absolute', inset: '-8px -10px', border: `5px solid ${C.lime}`, borderRadius: 14, clipPath: `inset(0 ${100 - p * 100}% 0 0)`, pointerEvents: 'none', boxShadow: '0 0 0 2px rgba(21,23,28,0.4)' }} /> : null);
+  const reads = (scene.reads ?? []).map((r) => ({ ...r, f: cue(r, Infinity) }));
+  const readP = (target: string, si?: number, ii?: number) => {
+    const r = reads.find((x) => x.target === target && (x.shelf ?? 0) === (si ?? 0) && (x.item ?? 0) === (ii ?? 0));
+    return r ? { p: interpolate(frame - r.f, [0, 12], [0, 1], clamp), r } : { p: 0, r: null };
+  };
+  const label = (r: { text: string; f: number } | null, place: React.CSSProperties) => (r && frame >= r.f ? (
+    <span style={{ position: 'absolute', ...place, zIndex: 5, background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 18, padding: '4px 14px', fontSize: R ? 22 : 22, fontWeight: 860, whiteSpace: 'nowrap', transform: `scale(${0.6 + 0.4 * Math.min(1, pop(r.f))})`, opacity: Math.min(1, pop(r.f) * 1.5) }}>{r.text}</span>
+  ) : null);
+  // the shelf
+  const fillF = scene.fill ? cue(scene.fill, Infinity) : -Infinity;
+  const step = Math.round((scene.fill?.step ?? 0.35) * fps);
+  const chkF = scene.checks ? cue(scene.checks, Infinity) : Infinity;
+  const fixF = scene.fix ? cue(scene.fix, Infinity) : Infinity;
+  const fixP = interpolate(frame - fixF, [0, 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  type PRow = { name: string; facings: number; color: string; mark?: 'ok' | 'swap' | 'facings' | 'missing' }[];
+  const planRows: PRow[] = sh.shelves.map((r) => r.items.map((it) => ({ name: it.name, facings: it.facings, color: it.color, mark: 'ok' as const })));
+  const actRows: PRow[] = scene.actual ? scene.actual.map((r) => r.items) : planRows;
+  const aRowH = (A.h - 40) / ns;
+  const unitA = (A.w - 60) / maxF;
+  const shelfRow = (rows: PRow[], opacity: number, showMarks: boolean, filling: boolean) => rows.map((row, si) => {
+    const base = A.y + 20 + (si + 1) * aRowH - 14;
+    let x = A.x + 30;
+    let k0 = rows.slice(0, si).reduce((a, r) => a + r.length, 0);
+    return (
+      <React.Fragment key={si}>
+        {row.map((it, ii) => {
+          const k = k0 + ii;
+          const appear = filling ? interpolate(frame - fillF - k * step, [0, 8], [0, 1], clamp) : 1;
+          const w = it.facings * unitA;
+          const x0 = x; x += w;
+          const packH = Math.min(aRowH - 50, R ? 120 : 130);
+          const mk = it.mark ?? 'ok';
+          const mp = showMarks ? pop(chkF + k * 4) : 0;
+          return (
+            <div key={ii} style={{ position: 'absolute', left: x0, top: base - packH - (1 - appear) * 30, width: w, height: packH, opacity: opacity * appear }}>
+              {mk === 'missing' ? (
+                <div style={{ position: 'absolute', inset: 4, border: '3px dashed rgba(255,255,255,0.35)', borderRadius: 6 }} />
+              ) : Array.from({ length: it.facings }, (_, q) => (
+                <div key={q} style={{ position: 'absolute', left: q * unitA + 3, bottom: 0, width: unitA - 6, height: packH, borderRadius: 8, background: it.color, border: '2px solid rgba(0,0,0,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '100%', background: '#FFFDF5', fontSize: R ? 12 : 13, fontWeight: 840, color: C.ink, textAlign: 'center', lineHeight: 1.05, padding: '3px 1px' }}>{it.name}</div>
+                </div>
+              ))}
+              {mp > 0 ? (
+                mk === 'ok' ? (
+                  <span style={{ position: 'absolute', right: -6, top: -14, width: 34, height: 34, borderRadius: 17, background: C.lime, border: `3px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 900, transform: `scale(${Math.min(1, mp)})` }}>✓</span>
+                ) : (
+                  <>
+                    <span style={{ position: 'absolute', inset: -6, border: `5px solid ${RED}`, borderRadius: 10, opacity: Math.min(1, mp) }} />
+                    <span style={{ position: 'absolute', left: '50%', top: -26, transform: `translateX(-50%) scale(${0.6 + 0.4 * Math.min(1, mp)})`, background: RED, color: '#FFFFFF', border: `3px solid ${C.ink}`, borderRadius: 14, padding: '2px 10px', fontSize: R ? 18 : 18, fontWeight: 860, whiteSpace: 'nowrap', zIndex: 4 }}>{mk === 'swap' ? 'Galat jagah' : mk === 'facings' ? 'Facings galat' : 'Missing'}</span>
+                  </>
+                )
+              ) : null}
+            </div>
+          );
+        })}
+      </React.Fragment>
+    );
+  });
+  const flags = (scene.flags ?? []).map((f) => ({ ...f, f: cue(f, Infinity) })).filter((f) => frame >= f.f);
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, #4A463F 0%, #1A1815 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 156, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime, zIndex: 3 }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 50%' }}>
+        {/* planogram sheet */}
+        <div style={{ position: 'absolute', left: S.x, top: S.y, width: S.w, height: S.h, background: '#F7F8FB', borderRadius: 12, boxShadow: '0 40px 70px -36px rgba(0,0,0,0.9)', backgroundImage: 'linear-gradient(rgba(63,111,181,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(63,111,181,0.08) 1px, transparent 1px)', backgroundSize: '24px 24px' }}>
+          <div style={{ position: 'relative', height: headH, margin: '0 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '3px solid #3F6FB5' }}>
+            <span style={{ position: 'relative', fontSize: R ? 30 : 30, fontWeight: 900, color: '#1F3E73', letterSpacing: '0.04em' }}>PLANOGRAM · {sh.bay}{ring(readP('header').p)}</span>
+            <span style={{ fontSize: R ? 22 : 22, fontWeight: 760, color: '#3F6FB5', textAlign: 'right', lineHeight: 1.2 }}>{sh.version}<br />{sh.date}</span>
+            {label(readP('header').r, { left: 0, top: headH - 10 })}
+          </div>
+          {sh.shelves.map((row, si) => {
+            const y = headH + 10 + si * rowH;
+            let x = numW + 20;
+            const np = readP('shelfnum', si);
+            return (
+              <React.Fragment key={si}>
+                <div style={{ position: 'absolute', left: 18, top: y + rowH / 2 - 26, width: numW - 10, height: 52, borderRadius: 10, background: '#1F3E73', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: R ? 24 : 24, fontWeight: 900 }}>{row.num}{ring(np.p)}</div>
+                {label(np.r, { left: 10, top: y + rowH / 2 + 30 })}
+                <div style={{ position: 'absolute', left: numW + 16, right: 16, top: y + rowH - 8, height: 4, background: '#3F6FB5', opacity: 0.6 }} />
+                {row.items.map((it, ii) => {
+                  const w = it.facings * unitS;
+                  const x0 = x; x += w;
+                  const bp = readP('block', si, ii);
+                  return (
+                    <div key={ii} style={{ position: 'absolute', left: x0 + 3, top: y + 8, width: w - 6, height: rowH - 22, border: '3px solid #3F6FB5', borderRadius: 8, background: `${it.color}33`, padding: '6px 8px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', overflow: 'visible' }}>
+                      <span style={{ fontSize: R ? 18 : 18, fontWeight: 860, color: '#1F3E73', lineHeight: 1.1 }}>{it.name}</span>
+                      <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: R ? 16 : 16, fontWeight: 760, color: '#3F6FB5' }}><span>{it.code}</span><b style={{ fontSize: R ? 22 : 22, color: '#1F3E73' }}>×{it.facings}</b></span>
+                      {ring(bp.p)}
+                      {label(bp.r, { left: 0, top: rowH - 16 })}
+                    </div>
+                  );
+                })}
+              </React.Fragment>
+            );
+          })}
+        </div>
+        {/* the real shelf */}
+        {both ? (
+          <div style={{ position: 'absolute', left: A.x, top: A.y, width: A.w, height: A.h, borderRadius: 12, background: 'linear-gradient(180deg, #24211D, #34302A)', boxShadow: '0 40px 70px -36px rgba(0,0,0,0.9)' }}>
+            {sh.shelves.map((_, si) => <div key={si} style={{ position: 'absolute', left: 10, right: 10, top: 20 + (si + 1) * aRowH - 14, height: 14, borderRadius: 3, background: 'linear-gradient(180deg, #C9CCD2, #8E9198)' }} />)}
+            <div style={{ position: 'absolute', left: 18, top: 8, fontSize: R ? 18 : 18, fontWeight: 800, letterSpacing: '0.16em', color: '#8E8A80' }}>ASLI SHELF</div>
+          </div>
+        ) : null}
+        {both ? (
+          <>
+            {scene.fill && !scene.actual
+              ? shelfRow(planRows, 1, false, true)
+              : shelfRow(actRows, 1 - fixP, frame >= chkF && frame < fixF + 6, false)}
+            {scene.fix ? shelfRow(planRows, fixP, false, false) : null}
+          </>
+        ) : null}
+      </div>
+      {/* flags under the title */}
+      <div style={{ position: 'absolute', ...(R ? { left: 40, right: 40, top: 1590 } : { left: 0, right: 0, top: 862 }), display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', zIndex: 6 }}>
+        {flags.slice(-3).map((f, k) => { const p = pop(f.f); return <span key={k} style={{ background: f.tone === 'red' ? RED : f.tone === 'amber' ? '#F2B84B' : C.lime, color: f.tone === 'red' ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: 20, padding: '6px 16px', fontSize: R ? 24 : 24, fontWeight: 860, opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(1, p)})`, whiteSpace: 'nowrap' }}>{f.text}</span>; })}
+      </div>
+    </AbsoluteFill>
+  );
+};

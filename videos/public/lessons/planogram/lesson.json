@@ -1,0 +1,2385 @@
+{
+  "slug": "planogram",
+  "title": "Reading and Following a Planogram",
+  "titleHi": "Planogram padhna aur follow karna",
+  "course": "Merchandising",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Ek beauty store mein nayi sunscreen launch hui. Head office ne planogram bheja, par shelf yaad se set hui. Sunscreen sabse neeche chali gayi, aur hafte bhar mein mushkil se biki.",
+      "say": "एक ब्यूटी स्टोर में नई सनस्क्रीन लॉन्च हुई। हेड ऑफ़िस ने प्लैनोग्राम भेजा, पर शेल्फ़ याद से सेट हुई। सनस्क्रीन सबसे नीचे चली गई, और हफ़्ते भर में मुश्किल से बिकी।",
+      "start": 0.093,
+      "end": 10.897,
+      "marks": [
+        [
+          0.133,
+          0.2,
+          2
+        ],
+        [
+          0.24,
+          0.48,
+          6
+        ],
+        [
+          0.56,
+          0.8,
+          5
+        ],
+        [
+          0.88,
+          1.04,
+          3
+        ],
+        [
+          1.08,
+          1.28,
+          2
+        ],
+        [
+          1.32,
+          1.68,
+          9
+        ],
+        [
+          1.76,
+          2,
+          5
+        ],
+        [
+          2.027,
+          2.64,
+          3
+        ],
+        [
+          2.72,
+          2.84,
+          3
+        ],
+        [
+          2.88,
+          3.12,
+          5
+        ],
+        [
+          3.173,
+          3.28,
+          2
+        ],
+        [
+          3.3,
+          3.76,
+          11
+        ],
+        [
+          3.8,
+          4.48,
+          4
+        ],
+        [
+          4.52,
+          4.72,
+          2
+        ],
+        [
+          4.76,
+          5.147,
+          6
+        ],
+        [
+          5.2,
+          5.4,
+          3
+        ],
+        [
+          5.44,
+          5.56,
+          2
+        ],
+        [
+          5.6,
+          5.76,
+          3
+        ],
+        [
+          5.8,
+          6.4,
+          3
+        ],
+        [
+          6.48,
+          6.96,
+          9
+        ],
+        [
+          7.04,
+          7.44,
+          4
+        ],
+        [
+          7.48,
+          7.68,
+          4
+        ],
+        [
+          7.76,
+          7.96,
+          3
+        ],
+        [
+          8,
+          8.4,
+          2
+        ],
+        [
+          8.44,
+          8.56,
+          2
+        ],
+        [
+          8.64,
+          8.92,
+          6
+        ],
+        [
+          8.96,
+          9.12,
+          2
+        ],
+        [
+          9.16,
+          9.36,
+          3
+        ],
+        [
+          9.44,
+          9.72,
+          7
+        ],
+        [
+          9.76,
+          9.867,
+          2
+        ],
+        [
+          9.893,
+          10.96,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "l2",
+      "tag": "confident",
+      "text": "Planogram yaani shelf ka layout plan: kaunsa product, kis shelf par, kis jagah, aur kitni facings. Isse har store mein display ek jaisa aur sahi rehta hai.",
+      "say": "प्लैनोग्राम यानी शेल्फ़ का लेआउट प्लान: कौनसा प्रोडक्ट, किस शेल्फ़ पर, किस जगह, और कितनी फ़ेसिंग्स। इससे हर स्टोर में डिस्प्ले एक जैसा और सही रहता है।",
+      "start": 10.987,
+      "end": 20.903,
+      "marks": [
+        [
+          11.027,
+          11.52,
+          11
+        ],
+        [
+          11.6,
+          11.84,
+          4
+        ],
+        [
+          11.92,
+          12.213,
+          6
+        ],
+        [
+          12.24,
+          12.32,
+          2
+        ],
+        [
+          12.48,
+          12.8,
+          5
+        ],
+        [
+          12.82,
+          13.44,
+          5
+        ],
+        [
+          13.48,
+          13.76,
+          5
+        ],
+        [
+          13.84,
+          14.4,
+          8
+        ],
+        [
+          14.44,
+          14.6,
+          3
+        ],
+        [
+          14.64,
+          14.933,
+          6
+        ],
+        [
+          14.96,
+          15.36,
+          2
+        ],
+        [
+          15.4,
+          15.56,
+          3
+        ],
+        [
+          15.6,
+          16.08,
+          3
+        ],
+        [
+          16.12,
+          16.24,
+          2
+        ],
+        [
+          16.32,
+          16.56,
+          5
+        ],
+        [
+          16.64,
+          17.36,
+          9
+        ],
+        [
+          17.4,
+          17.76,
+          4
+        ],
+        [
+          17.8,
+          17.92,
+          2
+        ],
+        [
+          18,
+          18.2,
+          5
+        ],
+        [
+          18.24,
+          18.4,
+          3
+        ],
+        [
+          18.427,
+          18.88,
+          8
+        ],
+        [
+          18.92,
+          19.04,
+          2
+        ],
+        [
+          19.12,
+          19.6,
+          4
+        ],
+        [
+          19.64,
+          19.76,
+          2
+        ],
+        [
+          19.84,
+          20,
+          3
+        ],
+        [
+          20.08,
+          20.347,
+          4
+        ],
+        [
+          20.373,
+          20.96,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l3",
+      "tag": "calm",
+      "text": "Planogram padhna aasaan hai. Upar bay ka number, version aur date. Phir shelf ka number, aur har box mein product ka naam, code aur facings.",
+      "say": "प्लैनोग्राम पढ़ना आसान है। ऊपर बे का नंबर, वर्ज़न और डेट। फिर शेल्फ़ का नंबर, और हर बॉक्स में प्रोडक्ट का नाम, कोड और फ़ेसिंग्स।",
+      "start": 20.993,
+      "end": 30.183,
+      "marks": [
+        [
+          21.033,
+          21.44,
+          11
+        ],
+        [
+          21.52,
+          21.76,
+          5
+        ],
+        [
+          21.84,
+          22.16,
+          4
+        ],
+        [
+          22.24,
+          22.72,
+          2
+        ],
+        [
+          22.8,
+          23.04,
+          3
+        ],
+        [
+          23.12,
+          23.28,
+          2
+        ],
+        [
+          23.32,
+          23.4,
+          2
+        ],
+        [
+          23.44,
+          24,
+          4
+        ],
+        [
+          24.08,
+          24.56,
+          6
+        ],
+        [
+          24.6,
+          24.68,
+          2
+        ],
+        [
+          24.72,
+          25.44,
+          3
+        ],
+        [
+          25.467,
+          25.6,
+          3
+        ],
+        [
+          25.68,
+          25.96,
+          6
+        ],
+        [
+          25.98,
+          26.04,
+          2
+        ],
+        [
+          26.08,
+          26.56,
+          4
+        ],
+        [
+          26.6,
+          26.8,
+          2
+        ],
+        [
+          26.84,
+          26.96,
+          2
+        ],
+        [
+          27.04,
+          27.28,
+          5
+        ],
+        [
+          27.36,
+          27.52,
+          3
+        ],
+        [
+          27.547,
+          27.84,
+          8
+        ],
+        [
+          27.88,
+          28,
+          2
+        ],
+        [
+          28.08,
+          28.64,
+          3
+        ],
+        [
+          28.68,
+          29.04,
+          3
+        ],
+        [
+          29.12,
+          29.2,
+          2
+        ],
+        [
+          29.28,
+          30.24,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Facing matlab saamne se dikhne wala ek piece. Planogram par teen likha hai, to teen piece aage, ek line mein.",
+      "say": "फ़ेसिंग मतलब सामने से दिखने वाला एक पीस। प्लैनोग्राम पर तीन लिखा है, तो तीन पीस आगे, एक लाइन में।",
+      "start": 30.273,
+      "end": 37.07,
+      "marks": [
+        [
+          30.313,
+          30.6,
+          7
+        ],
+        [
+          30.64,
+          30.96,
+          4
+        ],
+        [
+          31.12,
+          31.44,
+          5
+        ],
+        [
+          31.52,
+          31.6,
+          2
+        ],
+        [
+          31.627,
+          31.88,
+          5
+        ],
+        [
+          31.92,
+          32.12,
+          4
+        ],
+        [
+          32.16,
+          32.32,
+          2
+        ],
+        [
+          32.36,
+          33.04,
+          3
+        ],
+        [
+          33.06,
+          33.52,
+          11
+        ],
+        [
+          33.56,
+          33.76,
+          2
+        ],
+        [
+          33.8,
+          34,
+          3
+        ],
+        [
+          34.027,
+          34.24,
+          4
+        ],
+        [
+          34.28,
+          34.56,
+          2
+        ],
+        [
+          34.6,
+          34.8,
+          2
+        ],
+        [
+          34.84,
+          34.96,
+          3
+        ],
+        [
+          35.04,
+          35.36,
+          3
+        ],
+        [
+          35.44,
+          35.92,
+          3
+        ],
+        [
+          35.96,
+          36.08,
+          2
+        ],
+        [
+          36.16,
+          36.32,
+          4
+        ],
+        [
+          36.4,
+          37.12,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Set karne ka tareeka: pehle purana stock side mein kijiye. Phir upar wali shelf se shuru kar ke, left se right, har product planogram wali jagah par.",
+      "say": "सेट करने का तरीका: पहले पुराना स्टॉक साइड में कीजिए। फिर ऊपर वाली शेल्फ़ से शुरू कर के, लेफ़्ट से राइट, हर प्रोडक्ट प्लैनोग्राम वाली जगह पर।",
+      "start": 37.16,
+      "end": 46.11,
+      "marks": [
+        [
+          37.2,
+          37.36,
+          3
+        ],
+        [
+          37.44,
+          37.64,
+          4
+        ],
+        [
+          37.68,
+          37.76,
+          2
+        ],
+        [
+          37.84,
+          38.64,
+          5
+        ],
+        [
+          38.68,
+          38.96,
+          4
+        ],
+        [
+          39.04,
+          39.36,
+          6
+        ],
+        [
+          39.44,
+          39.68,
+          5
+        ],
+        [
+          39.76,
+          39.96,
+          4
+        ],
+        [
+          40,
+          40.12,
+          3
+        ],
+        [
+          40.16,
+          40.8,
+          5
+        ],
+        [
+          40.84,
+          41.04,
+          3
+        ],
+        [
+          41.12,
+          41.32,
+          3
+        ],
+        [
+          41.36,
+          41.52,
+          4
+        ],
+        [
+          41.6,
+          41.824,
+          6
+        ],
+        [
+          41.84,
+          41.96,
+          2
+        ],
+        [
+          42,
+          42.213,
+          4
+        ],
+        [
+          42.24,
+          42.36,
+          2
+        ],
+        [
+          42.4,
+          42.88,
+          2
+        ],
+        [
+          42.92,
+          43.12,
+          6
+        ],
+        [
+          43.2,
+          43.32,
+          2
+        ],
+        [
+          43.36,
+          43.92,
+          4
+        ],
+        [
+          43.96,
+          44.08,
+          2
+        ],
+        [
+          44.16,
+          44.56,
+          8
+        ],
+        [
+          44.64,
+          45.12,
+          11
+        ],
+        [
+          45.2,
+          45.32,
+          4
+        ],
+        [
+          45.36,
+          45.6,
+          3
+        ],
+        [
+          45.68,
+          46.16,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Har product ke neeche sahi price tag lagaiye, aur facings gin kar planogram se milaiye.",
+      "say": "हर प्रोडक्ट के नीचे सही प्राइस टैग लगाइए, और फ़ेसिंग्स गिन कर प्लैनोग्राम से मिलाइए।",
+      "start": 46.2,
+      "end": 51.302,
+      "marks": [
+        [
+          46.24,
+          46.36,
+          2
+        ],
+        [
+          46.4,
+          46.72,
+          8
+        ],
+        [
+          46.8,
+          46.88,
+          2
+        ],
+        [
+          46.92,
+          47.2,
+          4
+        ],
+        [
+          47.36,
+          47.52,
+          3
+        ],
+        [
+          47.68,
+          47.92,
+          6
+        ],
+        [
+          47.96,
+          48.08,
+          3
+        ],
+        [
+          48.16,
+          48.8,
+          5
+        ],
+        [
+          48.84,
+          48.96,
+          2
+        ],
+        [
+          49.04,
+          49.4,
+          9
+        ],
+        [
+          49.44,
+          49.6,
+          3
+        ],
+        [
+          49.68,
+          49.84,
+          2
+        ],
+        [
+          49.92,
+          50.36,
+          11
+        ],
+        [
+          50.4,
+          50.507,
+          2
+        ],
+        [
+          50.533,
+          51.36,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "l7",
+      "tag": "serious",
+      "text": "Set hone ke baad poori bay planogram se milaiye. Galat jagah, galat facings, ya koi product missing ho, to usi waqt theek kijiye.",
+      "say": "सेट होने के बाद पूरी बे प्लैनोग्राम से मिलाइए। ग़लत जगह, ग़लत फ़ेसिंग्स, या कोई प्रोडक्ट मिसिंग हो, तो उसी वक़्त ठीक कीजिए।",
+      "start": 51.392,
+      "end": 59.63,
+      "marks": [
+        [
+          51.432,
+          51.6,
+          3
+        ],
+        [
+          51.627,
+          51.8,
+          4
+        ],
+        [
+          51.84,
+          51.96,
+          2
+        ],
+        [
+          52,
+          52.32,
+          3
+        ],
+        [
+          52.4,
+          52.64,
+          4
+        ],
+        [
+          52.72,
+          52.96,
+          2
+        ],
+        [
+          53.04,
+          53.48,
+          11
+        ],
+        [
+          53.52,
+          53.627,
+          2
+        ],
+        [
+          53.653,
+          54.4,
+          6
+        ],
+        [
+          54.44,
+          54.68,
+          4
+        ],
+        [
+          54.72,
+          55.28,
+          3
+        ],
+        [
+          55.36,
+          55.6,
+          4
+        ],
+        [
+          55.64,
+          56.24,
+          9
+        ],
+        [
+          56.28,
+          56.4,
+          2
+        ],
+        [
+          56.48,
+          56.64,
+          3
+        ],
+        [
+          56.72,
+          57.04,
+          8
+        ],
+        [
+          57.12,
+          57.44,
+          6
+        ],
+        [
+          57.48,
+          57.76,
+          2
+        ],
+        [
+          57.84,
+          58,
+          2
+        ],
+        [
+          58.08,
+          58.32,
+          3
+        ],
+        [
+          58.48,
+          58.72,
+          5
+        ],
+        [
+          58.8,
+          58.96,
+          3
+        ],
+        [
+          59,
+          59.68,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "l8",
+      "tag": "serious",
+      "text": "Planogram apne mann se mat badaliye. Jagah kam pade ya stock na ho, to manager ko bataiye, aur khaali jagah doosre product se mat bhariye.",
+      "say": "प्लैनोग्राम अपने मन से मत बदलिए। जगह कम पड़े या स्टॉक न हो, तो मैनेजर को बताइए, और ख़ाली जगह दूसरे प्रोडक्ट से मत भरिए।",
+      "start": 59.72,
+      "end": 67.95,
+      "marks": [
+        [
+          59.76,
+          60.32,
+          11
+        ],
+        [
+          60.4,
+          60.64,
+          4
+        ],
+        [
+          60.8,
+          60.88,
+          2
+        ],
+        [
+          60.96,
+          61.08,
+          2
+        ],
+        [
+          61.12,
+          61.24,
+          2
+        ],
+        [
+          61.28,
+          62,
+          5
+        ],
+        [
+          62.08,
+          62.4,
+          3
+        ],
+        [
+          62.44,
+          62.56,
+          2
+        ],
+        [
+          62.64,
+          62.88,
+          4
+        ],
+        [
+          62.96,
+          63.12,
+          2
+        ],
+        [
+          63.16,
+          63.44,
+          5
+        ],
+        [
+          63.52,
+          63.6,
+          1
+        ],
+        [
+          63.64,
+          63.92,
+          2
+        ],
+        [
+          63.96,
+          64.08,
+          2
+        ],
+        [
+          64.12,
+          64.44,
+          6
+        ],
+        [
+          64.48,
+          64.56,
+          2
+        ],
+        [
+          64.64,
+          65.2,
+          5
+        ],
+        [
+          65.24,
+          65.44,
+          2
+        ],
+        [
+          65.48,
+          65.72,
+          5
+        ],
+        [
+          65.76,
+          66.16,
+          3
+        ],
+        [
+          66.2,
+          66.52,
+          5
+        ],
+        [
+          66.56,
+          66.88,
+          8
+        ],
+        [
+          66.92,
+          67.04,
+          2
+        ],
+        [
+          67.12,
+          67.2,
+          2
+        ],
+        [
+          67.28,
+          68,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "l9",
+      "tag": "calm",
+      "text": "Aakhir mein shelf ki photo lijiye, aur manager ya head office ko bhejiye, taaki sabko pata rahe ki set ho gaya.",
+      "say": "आख़िर में शेल्फ़ की फ़ोटो लीजिए, और मैनेजर या हेड ऑफ़िस को भेजिए, ताकि सबको पता रहे कि सेट हो गया।",
+      "start": 68.04,
+      "end": 74.257,
+      "marks": [
+        [
+          68.08,
+          68.36,
+          5
+        ],
+        [
+          68.4,
+          68.56,
+          3
+        ],
+        [
+          68.6,
+          68.853,
+          6
+        ],
+        [
+          68.88,
+          68.96,
+          2
+        ],
+        [
+          69.04,
+          69.28,
+          5
+        ],
+        [
+          69.32,
+          69.84,
+          5
+        ],
+        [
+          69.92,
+          70,
+          2
+        ],
+        [
+          70.08,
+          70.48,
+          6
+        ],
+        [
+          70.52,
+          70.64,
+          2
+        ],
+        [
+          70.72,
+          70.8,
+          3
+        ],
+        [
+          70.88,
+          71.08,
+          5
+        ],
+        [
+          71.12,
+          71.2,
+          2
+        ],
+        [
+          71.24,
+          71.76,
+          5
+        ],
+        [
+          71.8,
+          72.08,
+          4
+        ],
+        [
+          72.16,
+          72.48,
+          4
+        ],
+        [
+          72.52,
+          72.72,
+          3
+        ],
+        [
+          72.76,
+          72.96,
+          3
+        ],
+        [
+          73.12,
+          73.28,
+          2
+        ],
+        [
+          73.32,
+          73.52,
+          3
+        ],
+        [
+          73.56,
+          73.64,
+          2
+        ],
+        [
+          73.68,
+          74.32,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l10",
+      "tag": "warmly",
+      "text": "Priya ne planogram se dobara set kiya: sunscreen beech wali shelf par, teen facings, sahi tag ke saath. Agle hafte, woh bay ka sabse zyada bikne wala product bana.",
+      "say": "प्रिया ने प्लैनोग्राम से दोबारा सेट किया: सनस्क्रीन बीच वाली शेल्फ़ पर, तीन फ़ेसिंग्स, सही टैग के साथ। अगले हफ़्ते, वो बे का सबसे ज़्यादा बिकने वाला प्रोडक्ट बना।",
+      "start": 74.347,
+      "end": 84.35,
+      "marks": [
+        [
+          74.387,
+          74.56,
+          6
+        ],
+        [
+          74.6,
+          74.72,
+          2
+        ],
+        [
+          74.76,
+          75.2,
+          11
+        ],
+        [
+          75.28,
+          75.44,
+          2
+        ],
+        [
+          75.52,
+          75.84,
+          6
+        ],
+        [
+          75.88,
+          76.08,
+          3
+        ],
+        [
+          76.12,
+          76.64,
+          4
+        ],
+        [
+          76.72,
+          77.12,
+          9
+        ],
+        [
+          77.28,
+          77.48,
+          3
+        ],
+        [
+          77.52,
+          77.68,
+          4
+        ],
+        [
+          77.76,
+          77.973,
+          6
+        ],
+        [
+          78,
+          78.4,
+          2
+        ],
+        [
+          78.44,
+          78.56,
+          3
+        ],
+        [
+          78.64,
+          79.36,
+          9
+        ],
+        [
+          79.4,
+          79.6,
+          3
+        ],
+        [
+          79.68,
+          79.84,
+          3
+        ],
+        [
+          79.92,
+          80,
+          2
+        ],
+        [
+          80.04,
+          80.64,
+          3
+        ],
+        [
+          80.68,
+          80.88,
+          4
+        ],
+        [
+          80.92,
+          81.44,
+          6
+        ],
+        [
+          81.48,
+          81.6,
+          2
+        ],
+        [
+          81.68,
+          81.84,
+          2
+        ],
+        [
+          81.88,
+          82.08,
+          2
+        ],
+        [
+          82.16,
+          82.64,
+          4
+        ],
+        [
+          82.68,
+          82.96,
+          7
+        ],
+        [
+          83,
+          83.24,
+          5
+        ],
+        [
+          83.28,
+          83.4,
+          4
+        ],
+        [
+          83.44,
+          83.68,
+          8
+        ],
+        [
+          83.76,
+          84.4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Yaad rakhiye: planogram padhiye, upar se, left se right set kijiye, facings aur tag milaiye, galti usi waqt theek kijiye, mann se badlaav nahi, aur photo bhejiye.",
+      "say": "याद रखिए: प्लैनोग्राम पढ़िए, ऊपर से, लेफ़्ट से राइट सेट कीजिए, फ़ेसिंग्स और टैग मिलाइए, ग़लती उसी वक़्त ठीक कीजिए, मन से बदलाव नहीं, और फ़ोटो भेजिए।",
+      "start": 84.44,
+      "end": 95.25,
+      "marks": [
+        [
+          84.48,
+          84.68,
+          3
+        ],
+        [
+          84.72,
+          85.36,
+          4
+        ],
+        [
+          85.38,
+          85.84,
+          11
+        ],
+        [
+          85.92,
+          86.56,
+          5
+        ],
+        [
+          86.64,
+          86.84,
+          3
+        ],
+        [
+          86.88,
+          87.36,
+          2
+        ],
+        [
+          87.4,
+          87.6,
+          6
+        ],
+        [
+          87.68,
+          87.8,
+          2
+        ],
+        [
+          87.84,
+          88.08,
+          4
+        ],
+        [
+          88.16,
+          88.32,
+          3
+        ],
+        [
+          88.4,
+          89.04,
+          5
+        ],
+        [
+          89.12,
+          89.6,
+          9
+        ],
+        [
+          89.64,
+          89.76,
+          2
+        ],
+        [
+          89.84,
+          90,
+          3
+        ],
+        [
+          90.08,
+          90.72,
+          6
+        ],
+        [
+          90.76,
+          91.16,
+          5
+        ],
+        [
+          91.28,
+          91.52,
+          3
+        ],
+        [
+          91.6,
+          91.84,
+          5
+        ],
+        [
+          91.92,
+          92.08,
+          3
+        ],
+        [
+          92.16,
+          92.8,
+          5
+        ],
+        [
+          92.88,
+          93.04,
+          2
+        ],
+        [
+          93.12,
+          93.2,
+          2
+        ],
+        [
+          93.24,
+          93.52,
+          5
+        ],
+        [
+          93.6,
+          94,
+          4
+        ],
+        [
+          94.08,
+          94.24,
+          2
+        ],
+        [
+          94.32,
+          94.56,
+          5
+        ],
+        [
+          94.64,
+          95.2,
+          5
+        ]
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "stamp": {
+        "text": "Beauty store · skin care bay",
+        "delay": 0.2
+      },
+      "visual": {
+        "set": "beauty",
+        "cast": {
+          "associate": "priya",
+          "customer": "kavita",
+          "manager": "vikram"
+        },
+        "zoom": 1.05,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 1250,
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "left",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 2300,
+              "snap": true,
+              "visible": false
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1350,
+        "focusY": 540
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Naya planogram aaya",
+            "icon": "chart",
+            "tone": "amber",
+            "at": "l1",
+            "w": "प्लैनोग्राम",
+            "delay": 3.21
+          },
+          {
+            "text": "Shelf yaad se set hui",
+            "icon": "cross",
+            "tone": "red",
+            "at": "l1",
+            "w": "याद",
+            "delay": 5.11
+          },
+          {
+            "text": "Sunscreen: sabse neeche",
+            "icon": "cross",
+            "tone": "red",
+            "at": "l1",
+            "w": "नीचे",
+            "delay": 7.39
+          }
+        ]
+      }
+    },
+    {
+      "type": "docplano",
+      "from": "l2",
+      "title": "Planogram = shelf ka layout plan",
+      "view": "sheet",
+      "sheet": {
+        "bay": "BAY 3 · SKIN CARE",
+        "version": "Version 4",
+        "date": "Valid from 3 Nov",
+        "shelves": [
+          {
+            "num": "1",
+            "items": [
+              {
+                "name": "Face wash 100 ml",
+                "code": "FW-100",
+                "facings": 3,
+                "color": "#9DB4CF"
+              },
+              {
+                "name": "Toner 200 ml",
+                "code": "TN-200",
+                "facings": 2,
+                "color": "#CFE3D8"
+              },
+              {
+                "name": "Micellar water",
+                "code": "MW-400",
+                "facings": 2,
+                "color": "#BFD6EE"
+              }
+            ]
+          },
+          {
+            "num": "2",
+            "items": [
+              {
+                "name": "Sunscreen SPF 50",
+                "code": "SS-050",
+                "facings": 3,
+                "color": "#F2B84B"
+              },
+              {
+                "name": "Serum 30 ml",
+                "code": "SR-030",
+                "facings": 2,
+                "color": "#E7C9B5"
+              },
+              {
+                "name": "Moisturiser 50 ml",
+                "code": "MO-050",
+                "facings": 2,
+                "color": "#E9E4DA"
+              }
+            ]
+          },
+          {
+            "num": "3",
+            "items": [
+              {
+                "name": "Body lotion 400 ml",
+                "code": "BL-400",
+                "facings": 3,
+                "color": "#D9CBB4"
+              },
+              {
+                "name": "Hand cream",
+                "code": "HC-075",
+                "facings": 2,
+                "color": "#C9D8CF"
+              },
+              {
+                "name": "Lip balm",
+                "code": "LB-010",
+                "facings": 2,
+                "color": "#E08A97"
+              }
+            ]
+          }
+        ]
+      },
+      "reads": [
+        {
+          "target": "shelfnum",
+          "shelf": 1,
+          "text": "Kis shelf par",
+          "at": "l2",
+          "w": "शेल्फ़",
+          "n": 2,
+          "delay": 3.65
+        },
+        {
+          "target": "block",
+          "shelf": 1,
+          "item": 1,
+          "text": "Kaunsa product, kis jagah",
+          "at": "l2",
+          "w": "जगह",
+          "delay": 4.61
+        },
+        {
+          "target": "block",
+          "shelf": 1,
+          "item": 0,
+          "text": "Kitni facings",
+          "at": "l2",
+          "w": "फ़ेसिंग्स",
+          "delay": 5.65
+        }
+      ],
+      "flags": [
+        {
+          "text": "Har store mein ek jaisa display",
+          "tone": "lime",
+          "at": "l2",
+          "w": "जैसा",
+          "delay": 8.13
+        }
+      ]
+    },
+    {
+      "type": "docplano",
+      "from": "l3",
+      "title": "Planogram kaise padhein",
+      "view": "sheet",
+      "sheet": {
+        "bay": "BAY 3 · SKIN CARE",
+        "version": "Version 4",
+        "date": "Valid from 3 Nov",
+        "shelves": [
+          {
+            "num": "1",
+            "items": [
+              {
+                "name": "Face wash 100 ml",
+                "code": "FW-100",
+                "facings": 3,
+                "color": "#9DB4CF"
+              },
+              {
+                "name": "Toner 200 ml",
+                "code": "TN-200",
+                "facings": 2,
+                "color": "#CFE3D8"
+              },
+              {
+                "name": "Micellar water",
+                "code": "MW-400",
+                "facings": 2,
+                "color": "#BFD6EE"
+              }
+            ]
+          },
+          {
+            "num": "2",
+            "items": [
+              {
+                "name": "Sunscreen SPF 50",
+                "code": "SS-050",
+                "facings": 3,
+                "color": "#F2B84B"
+              },
+              {
+                "name": "Serum 30 ml",
+                "code": "SR-030",
+                "facings": 2,
+                "color": "#E7C9B5"
+              },
+              {
+                "name": "Moisturiser 50 ml",
+                "code": "MO-050",
+                "facings": 2,
+                "color": "#E9E4DA"
+              }
+            ]
+          },
+          {
+            "num": "3",
+            "items": [
+              {
+                "name": "Body lotion 400 ml",
+                "code": "BL-400",
+                "facings": 3,
+                "color": "#D9CBB4"
+              },
+              {
+                "name": "Hand cream",
+                "code": "HC-075",
+                "facings": 2,
+                "color": "#C9D8CF"
+              },
+              {
+                "name": "Lip balm",
+                "code": "LB-010",
+                "facings": 2,
+                "color": "#E08A97"
+              }
+            ]
+          }
+        ]
+      },
+      "reads": [
+        {
+          "target": "header",
+          "text": "Bay · version · date",
+          "at": "l3",
+          "w": "बे",
+          "delay": 2.13
+        },
+        {
+          "target": "shelfnum",
+          "shelf": 0,
+          "text": "Shelf number",
+          "at": "l3",
+          "w": "शेल्फ़",
+          "delay": 4.69
+        },
+        {
+          "target": "block",
+          "shelf": 0,
+          "item": 0,
+          "text": "Naam · code · ×facings",
+          "at": "l3",
+          "w": "बॉक्स",
+          "delay": 6.05
+        }
+      ]
+    },
+    {
+      "type": "docface",
+      "from": "l4",
+      "title": "Facings · Sunscreen ×3",
+      "rows": [
+        {
+          "skus": [
+            {
+              "name": "Sunscreen SPF 50",
+              "color": "#F2B84B",
+              "kind": "bottle",
+              "qty": 3,
+              "price": "₹449",
+              "count": {
+                "text": "×3 = teen piece aage",
+                "at": "l4",
+                "w": "तीन",
+                "delay": 3.53
+              }
+            },
+            {
+              "name": "Serum",
+              "color": "#E7C9B5",
+              "kind": "jar",
+              "qty": 2,
+              "price": "₹699"
+            },
+            {
+              "name": "Moisturiser",
+              "color": "#E9E4DA",
+              "kind": "jar",
+              "qty": 2,
+              "price": "₹399"
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "text": "1 facing = saamne ek piece",
+          "tone": "lime",
+          "at": "l4",
+          "w": "सामने",
+          "delay": 0.85
+        },
+        {
+          "text": "Ek line mein",
+          "tone": "lime",
+          "at": "l4",
+          "w": "लाइन",
+          "delay": 5.89
+        }
+      ]
+    },
+    {
+      "type": "docplano",
+      "from": "l5",
+      "title": "Set karna · upar se, left se right",
+      "sheet": {
+        "bay": "BAY 3 · SKIN CARE",
+        "version": "Version 4",
+        "date": "Valid from 3 Nov",
+        "shelves": [
+          {
+            "num": "1",
+            "items": [
+              {
+                "name": "Face wash 100 ml",
+                "code": "FW-100",
+                "facings": 3,
+                "color": "#9DB4CF"
+              },
+              {
+                "name": "Toner 200 ml",
+                "code": "TN-200",
+                "facings": 2,
+                "color": "#CFE3D8"
+              },
+              {
+                "name": "Micellar water",
+                "code": "MW-400",
+                "facings": 2,
+                "color": "#BFD6EE"
+              }
+            ]
+          },
+          {
+            "num": "2",
+            "items": [
+              {
+                "name": "Sunscreen SPF 50",
+                "code": "SS-050",
+                "facings": 3,
+                "color": "#F2B84B"
+              },
+              {
+                "name": "Serum 30 ml",
+                "code": "SR-030",
+                "facings": 2,
+                "color": "#E7C9B5"
+              },
+              {
+                "name": "Moisturiser 50 ml",
+                "code": "MO-050",
+                "facings": 2,
+                "color": "#E9E4DA"
+              }
+            ]
+          },
+          {
+            "num": "3",
+            "items": [
+              {
+                "name": "Body lotion 400 ml",
+                "code": "BL-400",
+                "facings": 3,
+                "color": "#D9CBB4"
+              },
+              {
+                "name": "Hand cream",
+                "code": "HC-075",
+                "facings": 2,
+                "color": "#C9D8CF"
+              },
+              {
+                "name": "Lip balm",
+                "code": "LB-010",
+                "facings": 2,
+                "color": "#E08A97"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": {
+        "at": "l5",
+        "w": "शुरू",
+        "step": 0.4,
+        "delay": 4.84
+      },
+      "flags": [
+        {
+          "text": "Purana stock side mein",
+          "tone": "amber",
+          "at": "l5",
+          "w": "पुराना",
+          "delay": 1.88
+        },
+        {
+          "text": "Har product ke neeche sahi tag",
+          "tone": "lime",
+          "at": "l6",
+          "w": "टैग",
+          "delay": 1.76
+        },
+        {
+          "text": "Facings gin kar milaiye",
+          "tone": "lime",
+          "at": "l6",
+          "w": "गिन",
+          "delay": 3.24
+        }
+      ]
+    },
+    {
+      "type": "docplano",
+      "from": "l7",
+      "title": "Milaiye aur theek kijiye",
+      "sheet": {
+        "bay": "BAY 3 · SKIN CARE",
+        "version": "Version 4",
+        "date": "Valid from 3 Nov",
+        "shelves": [
+          {
+            "num": "1",
+            "items": [
+              {
+                "name": "Face wash 100 ml",
+                "code": "FW-100",
+                "facings": 3,
+                "color": "#9DB4CF"
+              },
+              {
+                "name": "Toner 200 ml",
+                "code": "TN-200",
+                "facings": 2,
+                "color": "#CFE3D8"
+              },
+              {
+                "name": "Micellar water",
+                "code": "MW-400",
+                "facings": 2,
+                "color": "#BFD6EE"
+              }
+            ]
+          },
+          {
+            "num": "2",
+            "items": [
+              {
+                "name": "Sunscreen SPF 50",
+                "code": "SS-050",
+                "facings": 3,
+                "color": "#F2B84B"
+              },
+              {
+                "name": "Serum 30 ml",
+                "code": "SR-030",
+                "facings": 2,
+                "color": "#E7C9B5"
+              },
+              {
+                "name": "Moisturiser 50 ml",
+                "code": "MO-050",
+                "facings": 2,
+                "color": "#E9E4DA"
+              }
+            ]
+          },
+          {
+            "num": "3",
+            "items": [
+              {
+                "name": "Body lotion 400 ml",
+                "code": "BL-400",
+                "facings": 3,
+                "color": "#D9CBB4"
+              },
+              {
+                "name": "Hand cream",
+                "code": "HC-075",
+                "facings": 2,
+                "color": "#C9D8CF"
+              },
+              {
+                "name": "Lip balm",
+                "code": "LB-010",
+                "facings": 2,
+                "color": "#E08A97"
+              }
+            ]
+          }
+        ]
+      },
+      "actual": [
+        {
+          "items": [
+            {
+              "name": "Face wash",
+              "facings": 3,
+              "color": "#9DB4CF",
+              "mark": "ok"
+            },
+            {
+              "name": "Moisturiser",
+              "facings": 2,
+              "color": "#E9E4DA",
+              "mark": "swap"
+            },
+            {
+              "name": "Micellar water",
+              "facings": 2,
+              "color": "#BFD6EE",
+              "mark": "ok"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "name": "Body lotion",
+              "facings": 3,
+              "color": "#D9CBB4",
+              "mark": "swap"
+            },
+            {
+              "name": "Serum",
+              "facings": 2,
+              "color": "#E7C9B5",
+              "mark": "ok"
+            },
+            {
+              "name": "Toner",
+              "facings": 2,
+              "color": "#CFE3D8",
+              "mark": "swap"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "name": "Sunscreen",
+              "facings": 1,
+              "color": "#F2B84B",
+              "mark": "facings"
+            },
+            {
+              "name": "Hand cream",
+              "facings": 2,
+              "color": "#C9D8CF",
+              "mark": "ok"
+            },
+            {
+              "name": "Lip balm",
+              "facings": 2,
+              "color": "#E08A97",
+              "mark": "missing"
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "at": "l7",
+        "w": "मिलाइए",
+        "delay": 2.26
+      },
+      "fix": {
+        "at": "l7",
+        "w": "ठीक",
+        "delay": 7.41
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l8",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "beauty",
+        "cast": {
+          "associate": "priya",
+          "customer": "kavita",
+          "manager": "vikram"
+        },
+        "zoom": 1,
+        "focusY": 460,
+        "beats": [
+          {
+            "camera": 1250,
+            "associate": {
+              "x": 1150,
+              "snap": true,
+              "look": "right",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1560,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l8",
+            "w": "मैनेजर",
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, lip balm ka stock nahi hai. Jagah khaali rakhi hai."
+            },
+            "associate": {
+              "mouth": "talk"
+            },
+            "delay": 4.4
+          },
+          {
+            "at": "l8",
+            "w": "ख़ाली",
+            "bubble": null,
+            "manager": {
+              "mouth": "smile"
+            },
+            "delay": 5.76
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1350,
+        "focusY": 500
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Planogram mann se nahi badalna",
+            "icon": "lock",
+            "tone": "red",
+            "at": "l8",
+            "w": "मन",
+            "delay": 1.08
+          },
+          {
+            "text": "Khaali jagah: doosra product nahi",
+            "icon": "cross",
+            "tone": "red",
+            "at": "l8",
+            "w": "दूसरे",
+            "delay": 6.48
+          }
+        ]
+      }
+    },
+    {
+      "type": "docphone",
+      "from": "l9",
+      "mode": "message",
+      "title": "Area manager",
+      "sub": "Bay 3 · skin care",
+      "lines": [
+        {
+          "text": "Bay 3 planogram v4 set ✓",
+          "from": "me",
+          "photo": true,
+          "at": "l9",
+          "w": "फ़ोटो",
+          "delay": 1
+        },
+        {
+          "text": "Lip balm out of stock, request bheji",
+          "from": "me",
+          "at": "l9",
+          "w": "भेजिए",
+          "delay": 3.2
+        },
+        {
+          "text": "Dekh liya, sahi hai. Thanks Priya.",
+          "from": "them",
+          "at": "l9",
+          "w": "सेट",
+          "delay": 5.28
+        }
+      ]
+    },
+    {
+      "type": "docplano",
+      "from": "l10",
+      "title": "Priya ki bay · agla hafta",
+      "sheet": {
+        "bay": "BAY 3 · SKIN CARE",
+        "version": "Version 4",
+        "date": "Valid from 3 Nov",
+        "shelves": [
+          {
+            "num": "1",
+            "items": [
+              {
+                "name": "Face wash 100 ml",
+                "code": "FW-100",
+                "facings": 3,
+                "color": "#9DB4CF"
+              },
+              {
+                "name": "Toner 200 ml",
+                "code": "TN-200",
+                "facings": 2,
+                "color": "#CFE3D8"
+              },
+              {
+                "name": "Micellar water",
+                "code": "MW-400",
+                "facings": 2,
+                "color": "#BFD6EE"
+              }
+            ]
+          },
+          {
+            "num": "2",
+            "items": [
+              {
+                "name": "Sunscreen SPF 50",
+                "code": "SS-050",
+                "facings": 3,
+                "color": "#F2B84B"
+              },
+              {
+                "name": "Serum 30 ml",
+                "code": "SR-030",
+                "facings": 2,
+                "color": "#E7C9B5"
+              },
+              {
+                "name": "Moisturiser 50 ml",
+                "code": "MO-050",
+                "facings": 2,
+                "color": "#E9E4DA"
+              }
+            ]
+          },
+          {
+            "num": "3",
+            "items": [
+              {
+                "name": "Body lotion 400 ml",
+                "code": "BL-400",
+                "facings": 3,
+                "color": "#D9CBB4"
+              },
+              {
+                "name": "Hand cream",
+                "code": "HC-075",
+                "facings": 2,
+                "color": "#C9D8CF"
+              },
+              {
+                "name": "Lip balm",
+                "code": "LB-010",
+                "facings": 2,
+                "color": "#E08A97"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "at": "l10",
+        "w": "तीन",
+        "delay": 4.09
+      },
+      "flags": [
+        {
+          "text": "Sunscreen: beech wali shelf, 3 facings",
+          "tone": "lime",
+          "at": "l10",
+          "w": "बीच",
+          "delay": 2.93
+        },
+        {
+          "text": "Bay ka top seller",
+          "tone": "lime",
+          "at": "l10",
+          "w": "बिकने",
+          "delay": 8.65
+        }
+      ]
+    },
+    {
+      "type": "docboard",
+      "from": "l11",
+      "title": "Planogram · yaad rakhiye",
+      "sub": "Bay set karte waqt",
+      "rows": [
+        {
+          "k": "1",
+          "v": "Padhiye: bay, version, date",
+          "at": "l11",
+          "w": "पढ़िए",
+          "delay": 1.48
+        },
+        {
+          "k": "2",
+          "v": "Upar se, left se right",
+          "at": "l11",
+          "w": "लेफ़्ट",
+          "color": "blue",
+          "delay": 2.96
+        },
+        {
+          "k": "3",
+          "v": "Facings aur tag milaiye",
+          "at": "l11",
+          "w": "टैग",
+          "delay": 5.4
+        },
+        {
+          "k": "4",
+          "v": "Galti usi waqt theek",
+          "at": "l11",
+          "w": "ग़लती",
+          "color": "green",
+          "delay": 6.32
+        },
+        {
+          "k": "5",
+          "v": "Mann se badlaav nahi · photo",
+          "at": "l11",
+          "w": "बदलाव",
+          "color": "red",
+          "ring": {
+            "at": "l11",
+            "w": "फ़ोटो",
+            "delay": 9.88
+          },
+          "delay": 8.8
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

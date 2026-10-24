@@ -1,0 +1,194 @@
+{
+  "title": "Reading and Following a Planogram",
+  "subtitle": "Planogram head office ka shelf plan hai. Ise padhna aur bilkul waise set karna aata ho, to display har store mein sahi aur ek jaisa rehta hai.",
+  "learn": [
+    "Planogram ke hisse padhna",
+    "Bay set karne ka tareeka",
+    "Check, fix, aur report"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Planogram",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Shelf yaad se set hui"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Ek beauty store mein nayi sunscreen launch hui. Planogram mein woh beech wali shelf par, teen facings ke saath thi. Par bay yaad se set hui, sunscreen sabse neeche chali gayi, aur hafte bhar mushkil se biki."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Planogram",
+              "Shelf ka layout plan: kaunsa product, kis shelf, kis jagah, kitni facings."
+            ],
+            [
+              "Bay",
+              "Ek fixture ya shelf unit, jaise Bay 3 · Skin care."
+            ],
+            [
+              "Facing",
+              "Saamne se dikhne wala ek piece. ×3 = teen piece aage, ek line mein."
+            ],
+            [
+              "Version / date",
+              "Kaunsa planogram chal raha hai, aur kab se. Hamesha latest wala."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Planogram jaisa hai, waisa hi set.",
+          "hl": "waisa hi",
+          "sub": "Badlaav sirf manager ki approval se"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Cheat sheet",
+          "title": "Planogram kaise padhein"
+        },
+        {
+          "t": "table",
+          "title": "Sheet ke hisse",
+          "head": [
+            "Kahan",
+            "Kya likha hota hai",
+            "Aap kya karein"
+          ],
+          "rows": [
+            [
+              "Upar (header)",
+              "Bay number, version, date",
+              "Check: sahi bay, latest version"
+            ],
+            [
+              "Left side",
+              "Shelf number",
+              "Usi shelf par woh row"
+            ],
+            [
+              "Har box",
+              "Product naam, code",
+              "Sahi product, sahi jagah"
+            ],
+            [
+              "Box mein ×",
+              "Facings",
+              "Utne piece aage, ek line mein"
+            ],
+            [
+              "Box ke neeche",
+              "Price tag ki jagah",
+              "Tag usi product ke neeche"
+            ]
+          ]
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Padhiye",
+              "d": "Bay, version, date milaiye. Purana planogram mat use kijiye."
+            },
+            {
+              "t": "Jagah khaali kijiye",
+              "d": "Purana stock side mein, shelf saaf."
+            },
+            {
+              "t": "Upar se, left se right",
+              "d": "Har product planogram wali jagah par, sahi facings."
+            },
+            {
+              "t": "Tag aur facings",
+              "d": "Har product ke neeche sahi tag; facings gin kar milaiye."
+            },
+            {
+              "t": "Check aur photo",
+              "d": "Poori bay planogram se milaiye, galti theek, phir photo bhejiye."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Bay check sheet"
+        },
+        {
+          "t": "worksheet",
+          "title": "Bay ____  Planogram version ____  Date ____",
+          "text": "Har shelf ke liye bhariye. ✓ ya ✕.",
+          "head": [
+            "Shelf",
+            "Sahi product",
+            "Sahi jagah",
+            "Facings",
+            "Tag",
+            "Note"
+          ],
+          "rows": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Planogram ka product stock mein nahi",
+              "do": "Jagah khaali chhodiye, manager ko bataiye. Doosra product mat bhariye."
+            },
+            {
+              "if": "Jagah kam pad rahi hai",
+              "do": "Apne se facings mat badaliye; manager se poochhiye."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Box mein ×3 ka matlab?"
+            },
+            {
+              "q": "Set karna kahan se shuru karte hain?"
+            },
+            {
+              "q": "Product out of stock ho to?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Teen facings: teen piece aage, ek line mein.",
+            "Upar wali shelf se, left se right.",
+            "Jagah khaali, manager ko bataiye."
+          ]
+        }
+      ]
+    }
+  ]
+}

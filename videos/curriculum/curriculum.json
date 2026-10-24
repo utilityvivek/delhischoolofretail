@@ -697,8 +697,9 @@
           "slug": "planogram-padhna-aur-follow-karna",
           "pdf": "Cheat sheet: reading a planogram",
           "review": false,
-          "status": "todo",
-          "titleHi": "Planogram padhna aur follow karna"
+          "status": "done",
+          "titleHi": "Planogram padhna aur follow karna",
+          "lessonSlug": "planogram"
         },
         {
           "n": 3,
