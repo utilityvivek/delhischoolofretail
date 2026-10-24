@@ -1,0 +1,162 @@
+{
+  "title": "Keeping the Backroom Organised",
+  "subtitle": "Har cheez ki pakki jagah, aur koi bhi use ek minute mein dhoondh sake. Zones, rack code, size order, safe aisle aur roz ka reset.",
+  "learn": [
+    "Bikhra backroom sale kaise khota hai",
+    "Zones aur rack-shelf code ka system",
+    "Roz ka 10 minute reset"
+  ],
+  "readTime": "5 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Backroom ko organise rakhna",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Joota store mein tha, bas mila nahi"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Customer ko white sneaker chahiye tha, size 8. Priya backroom gayi: carton zameen par, dabbe idhar udhar, sizes mile hue. Das minute baad bhi joota nahi mila, aur customer chali gayi. Maal store mein tha; sale bikhre backroom ki wajah se gayi."
+        },
+        {
+          "t": "rule",
+          "text": "Har cheez ki ek pakki jagah, aur koi bhi use ek minute mein dhoondh sake.",
+          "hl": "ek minute mein",
+          "sub": "Yahi organised backroom ka matlab hai"
+        },
+        {
+          "t": "cards",
+          "cols": 3,
+          "items": [
+            {
+              "icon": "cart",
+              "t": "Receiving",
+              "d": "Naya maal yahan utarta hai, GRN tak."
+            },
+            {
+              "icon": "cross",
+              "t": "Damage / Return",
+              "d": "Bilkul alag, tag ke saath. Floor par nahi."
+            },
+            {
+              "icon": "check",
+              "t": "Floor ke liye ready",
+              "d": "Darwaaze ke paas, turant bahar le jaane ke liye."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "System",
+          "title": "Rack ka letter, shelf ka number"
+        },
+        {
+          "t": "table",
+          "title": "Location code (udaaharan)",
+          "head": [
+            "Code",
+            "Kya rakha hai"
+          ],
+          "rows": [
+            [
+              "A-1",
+              "Men formal · UK 6–10"
+            ],
+            [
+              "A-2",
+              "Men sneakers · UK 6–10"
+            ],
+            [
+              "B-1",
+              "Women flats · UK 3–7"
+            ],
+            [
+              "C-3",
+              "Kids school shoes"
+            ],
+            [
+              "D-1",
+              "Sports · running"
+            ]
+          ]
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Size ke order mein",
+              "d": "Chhote se bade, baayein se daayein. Ek nazar mein kami dikh jaati hai."
+            },
+            {
+              "t": "Label bahar",
+              "d": "Har dabbe ka size label bahar ki taraf, taaki bina nikaale padha ja sake."
+            },
+            {
+              "t": "Bhaari neeche, halka upar",
+              "d": "Best-seller aankh aur haath ki uunchaai par. Upar ke liye stool, rack par chadhna nahi."
+            },
+            {
+              "t": "Aisle aur fire exit khaali",
+              "d": "Floor par carton nahi: gir kar chot, aur emergency mein raasta band."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Roz",
+          "title": "Maal ka aana-jaana aur reset"
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Naya maal aaya",
+              "do": "GRN ke baad usi din apni location par. Receiving zone mein raat bhar kuch nahi."
+            },
+            {
+              "if": "Trial ke baad joota lauta",
+              "do": "Usi dabbe mein, usi location par. Size label dekh kar.",
+              "say": "Size 7 ka joota, size 7 ke dabbe mein."
+            },
+            {
+              "if": "Kisi dabbe mein galat size mila",
+              "do": "Turant sahi dabbe mein; dono location check kijiye, kyunki do size kharab hote hain."
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Shift-end 10 minute reset (print kijiye)",
+          "cols": 2,
+          "items": [
+            "Floor par koi carton nahi",
+            "Aisle aur fire exit khaali",
+            "Lauta maal apni location par",
+            "Dabbe size order mein",
+            "Label bahar ki taraf",
+            "Khaali carton bahar",
+            "Receiving zone khaali",
+            "Damage zone mein tag",
+            "Galat dabbe check kiye",
+            "Sign: ________"
+          ]
+        }
+      ]
+    }
+  ]
+}

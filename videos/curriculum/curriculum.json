@@ -597,8 +597,9 @@
           "slug": "backroom-ko-organise-rakhna",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Backroom ko organise rakhna"
+          "status": "done",
+          "titleHi": "Backroom ko organise rakhna",
+          "lessonSlug": "backroom-organise"
         },
         {
           "n": 4,

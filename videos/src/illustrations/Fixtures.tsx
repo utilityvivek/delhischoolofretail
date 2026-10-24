@@ -1902,8 +1902,9 @@ export const ShopFront: React.FC<{ x: number; width: number; shutter: number; li
 // floor (`cartons`, taped, one can be `torn`), a receiving table with a
 // clipboard and, with `open`, a cut-open carton of folded garments, and steel
 // racks of stock along the right wall.
-export const Backroom: React.FC<{ x: number; width: number; cartons: number; open: boolean; torn: boolean; layer: 'back' | 'front'; kind?: 'apparel' | 'appliance' }> = ({ x, width, cartons, open, torn, layer, kind = 'apparel' }) => {
+export const Backroom: React.FC<{ x: number; width: number; cartons: number; open: boolean; torn: boolean; layer: 'back' | 'front'; kind?: 'apparel' | 'appliance' | 'footwear'; messy?: number; labels?: boolean }> = ({ x, width, cartons, open, torn, layer, kind = 'apparel', messy = 0, labels = false }) => {
   const app = kind === 'appliance';
+  const shoe = kind === 'footwear';
   const top = FLOOR - 620;
   const box = (bx: number, by: number, w: number, h: number, k: number, rip = false) => app ? (
     <g key={k}>
@@ -1975,7 +1976,24 @@ export const Backroom: React.FC<{ x: number; width: number; cartons: number; ope
       <rect x={x + 20} y={top} width={22} height={620 - 14} fill="#6C6F78" />
       <rect x={x + 498} y={top} width={22} height={620 - 14} fill="#6C6F78" />
       {/* steel racks with stock cartons */}
-      {[0, 1, 2, 3].map((s) => (
+      {shoe ? [0, 1, 2, 3].map((s) => (
+        <g key={s}>
+          <rect x={rackX} y={top + 30 + s * 150} width={560} height={12} fill={P.steel} />
+          {Array.from({ length: 9 }, (_, k) => {
+            const cols = ['#E4E1DA', '#E07B39', '#2F3A4A', '#F4F2EE', '#3F6FB5'];
+            const jit = messy ? Math.sin((k + 1) * (s + 2) * 2.7) : 0;
+            const bx = rackX + 14 + k * 60 + (k >= 4 ? 18 : 0);
+            const tilt = messy ? jit * 12 : 0;
+            const h = 52 + (messy && (k + s) % 3 === 0 ? 30 : 0);
+            return (
+              <g key={k} transform={`rotate(${tilt} ${bx + 26} ${top + 30 + s * 150})`}>
+                <rect x={bx} y={top + 30 + s * 150 - h} width={52} height={h} rx={3} fill={cols[messy ? (k * 3 + s) % 5 : (s + (k >= 4 ? 1 : 0)) % 5]} stroke="#9E9A90" strokeWidth={2} />
+                {!messy ? <rect x={bx + 10} y={top + 30 + s * 150 - 30} width={32} height={16} rx={2} fill="#FFFFFF" /> : null}
+              </g>
+            );
+          })}
+        </g>
+      )) : [0, 1, 2, 3].map((s) => (
         <g key={s}>
           <rect x={rackX} y={top + 30 + s * 150} width={560} height={12} fill={P.steel} />
           {Array.from({ length: 4 }, (_, k) => (
@@ -1985,6 +2003,32 @@ export const Backroom: React.FC<{ x: number; width: number; cartons: number; ope
       ))}
       <rect x={rackX - 6} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
       <rect x={rackX + 552} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
+      {labels ? (
+        <g>
+          {[['A', 'MEN', rackX + 20], ['B', 'WOMEN', rackX + 300]].map(([k, t, lx]) => (
+            <g key={k as string}>
+              <rect x={lx as number} y={top - 70} width={240} height={46} rx={8} fill={P.ink} />
+              <rect x={(lx as number) + 8} y={top - 62} width={34} height={30} rx={6} fill={P.lime} />
+              <text x={(lx as number) + 25} y={top - 39} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={860} fontSize={24} fill={P.ink}>{k}</text>
+              <text x={(lx as number) + 54} y={top - 39} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={22} fill="#FFFFFF">{t}</text>
+            </g>
+          ))}
+          {[1, 2, 3, 4].map((n) => (
+            <g key={n}>
+              <rect x={rackX - 46} y={top + 30 + (n - 1) * 150 - 34} width={34} height={30} rx={6} fill={P.lime} stroke={P.ink} strokeWidth={2} />
+              <text x={rackX - 29} y={top + 30 + (n - 1) * 150 - 12} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={860} fontSize={20} fill={P.ink}>{n}</text>
+            </g>
+          ))}
+        </g>
+      ) : null}
+      {messy ? (
+        <g opacity={messy}>
+          {[[720, 0, -14, '#C9A77C'], [880, 0, 9, '#E07B39'], [1010, 0, -6, '#C9A77C'], [790, -96, 18, '#2F3A4A'], [1180, 0, 22, '#E4E1DA'], [1320, 0, -10, '#3F6FB5']].map(([bx, dy, r, col], k) => (
+            <rect key={k} x={x + (bx as number)} y={FLOOR - 100 + (dy as number)} width={k % 2 ? 70 : 120} height={k % 2 ? 44 : 86} rx={4} fill={col as string} stroke="#8C8778" strokeWidth={3} transform={`rotate(${r} ${x + (bx as number) + 50} ${FLOOR - 60})`} />
+          ))}
+          <path d={`M${x + 1240} ${FLOOR - 18} q30 -30 60 -4 q20 -26 50 0`} fill="none" stroke="#F4F2EE" strokeWidth={10} strokeLinecap="round" />
+        </g>
+      ) : null}
       {/* floor stack of today's delivery (appliances sit on a pallet) */}
       {app ? (
         <g>

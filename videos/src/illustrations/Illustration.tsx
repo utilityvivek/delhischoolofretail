@@ -54,9 +54,11 @@ export type Visual = {
   lightsOff?: { at?: string; delay?: number }; // shopfront: the store lights go out
   padlock?: { at?: string; delay?: number }; // shopfront: the padlock snaps on the shutter
   cartons?: number; // backroom: delivered cartons stacked on the floor (default 9)
+  messy?: { at?: string; delay?: number; clean?: { at?: string; delay?: number } }; // backroom: boxes strewn across the floor and racks jumbled (from its cue; `clean` tidies it)
+  rackLabels?: boolean; // backroom: bay signs (A MEN, B WOMEN) and shelf numbers on the racks
   openBox?: { at?: string; delay?: number }; // backroom: a cut-open carton of garments appears on the receiving table
   torn?: boolean; // backroom: one carton in the stack is torn (appliance: its corner is crushed)
-  backroomKind?: 'apparel' | 'appliance'; // backroom: brown apparel cartons (default) or white appliance boxes on a pallet
+  backroomKind?: 'apparel' | 'appliance' | 'footwear'; // backroom: brown apparel cartons (default) or white appliance boxes on a pallet
 };
 
 // Free wall spots (left x) for the brand poster or banner in each set.
@@ -288,7 +290,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
           </>
         ) : visual.set === 'backroom' ? (
           <>
-            <Backroom layer="back" kind={visual.backroomKind ?? 'apparel'} x={0} width={2000} cartons={visual.cartons ?? 9} open={false} torn={!!visual.torn} />
+            <Backroom layer="back" kind={visual.backroomKind ?? 'apparel'} x={0} width={2000} cartons={visual.cartons ?? 9} open={false} torn={!!visual.torn} labels={!!visual.rackLabels} messy={visual.messy ? Math.min(frame >= cueF(visual.messy) ? 1 : 0, 1 - interpolate(frame - cueF(visual.messy.clean), [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })) : 0} />
             {custEl}
             {assocEl}
             <Backroom layer="front" kind={visual.backroomKind ?? 'apparel'} x={0} width={2000} cartons={0} open={!!visual.openBox && frame >= cueF(visual.openBox)} torn={false} />

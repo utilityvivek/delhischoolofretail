@@ -936,6 +936,28 @@ export type Scene = SceneBase &
     | {
         // the delivery challan in close-up: header and item lines, a handwritten remark written line by line,
         // two signatures drawn on cue and a red "received subject to remarks" stamp
+        // top-down plan of the backroom: zones fill in on cue (x/y/w/h as fractions of the plan), racks with codes,
+        // a rack `pick` opens its shelves with a callout, an `aisle` that can be `blocked` (cartons, red X) then `clear`, an exit sign
+        type: 'docplan';
+        title?: string;
+        zones: { label: string; sub?: string; x: number; y: number; w: number; h: number; tone: 'lime' | 'amber' | 'red' | 'blue' | 'grey'; at?: string; delay?: number }[];
+        racks?: { code: string; sub?: string; x: number; y: number; w: number; h: number; at?: string; delay?: number }[];
+        pick?: { rack: number; shelf: number; shelves: number; text: string; at?: string; delay?: number };
+        aisle?: { x: number; y: number; w: number; h: number; label?: string; at?: string; delay?: number; blocked?: { at?: string; delay?: number }; clear?: { text: string; at?: string; delay?: number } };
+        exit?: { x: number; y: number; at?: string; delay?: number };
+      }
+    | {
+        // one shelf front-on: boxes in a row with size labels; `flip` turns the labels to face out, `swap` trades two
+        // boxes into order, `flags` pin a pill over a box, the shelf edge carries a location tag
+        type: 'docshelf';
+        title?: string;
+        tag?: string;
+        boxes: { size: string; color?: string; blank?: boolean }[]; // blank: label turned inward until `flip`
+        flip?: { at?: string; delay?: number };
+        swap?: { a: number; b: number; at?: string; delay?: number };
+        flags?: { box: number; text: string; tone: 'red' | 'lime'; at?: string; delay?: number }[];
+      }
+    | {
         type: 'docchallan';
         vendor: string;
         number: string;
