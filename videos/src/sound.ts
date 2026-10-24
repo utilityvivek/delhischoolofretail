@@ -776,6 +776,15 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.28));
         break;
       }
+      case 'doczones': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.zones.forEach((z) => { if (z.on) add('whoosh-soft', d(z.on, 0), 0.2); });
+        (s.spot ?? []).forEach((x) => add('tick', d(x, 0) + 1, 0.24));
+        (s.items ?? []).forEach((it) => { if (it.on) add('tick', d(it.on, 0) + 2, 0.18); if (it.bad) add('click', d(it.bad, 0) + 2, 0.3); if (it.move) add('whoosh-soft', d(it.move, 0), 0.24); });
+        (s.people ?? []).forEach((p) => add('pop', d(p, 0) + 2, 0.24));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.28));
+        break;
+      }
       case 'docwindow': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         s.stores.forEach((st) => { if (st.fix) add('whoosh-soft', d(st.fix, 0), 0.26); });

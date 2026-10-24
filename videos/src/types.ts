@@ -959,6 +959,19 @@ export type Scene = SceneBase &
         exit?: { x: number; y: number; at?: string; delay?: number };
       }
     | {
+        // shelf height zones on one gondola, 0-7 ft: four `zones` top to bottom (stretch, eye, touch, stoop) whose
+        // labels fade in on `on`; `spot` lights one band and dims the rest (zone -1 clears); `items` stand on their
+        // zone's shelf (`qty` facings, `kind` box / bag / bottle / jar, `tag` pill, `on` to appear), `bad` rings one
+        // red with a label and `move` carries it to another zone; `people` add an adult or child with a dashed eye line
+        type: 'doczones';
+        title?: string;
+        zones: { name: string; sub?: string; tone?: 'lime' | 'amber' | 'red' | 'blue'; on?: { at?: string; delay?: number } }[];
+        spot?: { zone: number; at?: string; delay?: number }[];
+        items?: { name: string; color: string; zone: number; qty?: number; kind?: 'box' | 'bag' | 'bottle' | 'jar'; tag?: string; on?: { at?: string; delay?: number }; bad?: { text: string; at?: string; delay?: number }; move?: { zone: number; at?: string; delay?: number } }[];
+        people?: { kind: 'adult' | 'child'; label: string; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // a planogram sheet beside the real shelf. `sheet`: bay, version, date and shelves of blocks (name, code,
         // facings). `actual`: what is on the shelf now (else the sheet's layout); `fill` places the sheet's layout
         // item by item, top shelf first; `checks` marks each actual item (ok / swap / facings / missing); `fix` turns

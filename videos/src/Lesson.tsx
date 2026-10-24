@@ -68,7 +68,7 @@ import { MythFlip, NoteCheck, PosterRecap, SuspectFlow, WrongWays } from './scen
 import { VoidPos, VoidTime } from './scenes/Void';
 import { RefundRoute } from './scenes/Returns';
 import { AuditLog, BillBuild, CouponCheck, CouponRecap, ForkPath, SavingSay, Stakes } from './scenes/Offer';
-import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocTally, DocRoute, DocSwitch, DocKeys, DocMatch, DocChallan, DocPlan, DocShelf, DocFifo, DocFace, DocMrp, DocCount, DocTransfer, DocWindow, DocPlano, DocBoard, DocHours, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
+import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocTally, DocRoute, DocSwitch, DocKeys, DocMatch, DocChallan, DocPlan, DocShelf, DocFifo, DocFace, DocMrp, DocCount, DocTransfer, DocWindow, DocPlano, DocZones, DocBoard, DocHours, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -212,6 +212,7 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'doctransfer': return <DocTransfer scene={scene} />;
     case 'docwindow': return <DocWindow scene={scene} />;
     case 'docplano': return <DocPlano scene={scene} />;
+    case 'doczones': return <DocZones scene={scene} />;
     case 'docboard': return <DocBoard scene={scene} />;
     case 'dochours': return <DocHours scene={scene} />;
     case 'docphone': return <DocPhone scene={scene} />;

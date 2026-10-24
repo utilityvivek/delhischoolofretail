@@ -434,8 +434,9 @@ export const StepCard: React.FC<{ scene: Extract<Scene, { type: 'stepcard' }> }>
   // segment i joins node i to node i+1; it fills as node i+1 lights
   const seg = (i: number) => (chapter ? (i < a - 1 ? 1 : i === a - 1 ? interpolate(frame, [4, 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0) : interpolate(frame, [litF[i + 1] - 12, litF[i + 1]], [0, 1], clamp));
 
-  if (!chapter && (R || n > 5)) {
-    // reel reveal (and landscape with more than five steps): a vertical list
+  const longest = Math.max(...scene.steps.map((st) => st.length));
+  if (!chapter && (R || n > 5 || (n >= 4 && longest > 16))) {
+    // reel reveal (and landscape with more than five steps, or four or more long ones): a vertical list
     const z = R ? (n > 5 ? { node: 88, nf: 40, tf: 60, seg: 26, w: 820, mt: -100, kb: 34, gap: 28 } : { node: 112, nf: 50, tf: 80, seg: 54, w: 760, mt: -160, kb: 40, gap: 34 }) : { node: 62, nf: 28, tf: 50, seg: 18, w: 900, mt: -40, kb: 24, gap: 26 };
     return (
       <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
@@ -4231,6 +4232,134 @@ export const DocPlano: React.FC<{ scene: Extract<Scene, { type: 'docplano' }> }>
       {/* flags under the title */}
       <div style={{ position: 'absolute', ...(R ? { left: 40, right: 40, top: 1590 } : { left: 0, right: 0, top: 862 }), display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', zIndex: 6 }}>
         {flags.slice(-3).map((f, k) => { const p = pop(f.f); return <span key={k} style={{ background: f.tone === 'red' ? RED : f.tone === 'amber' ? '#F2B84B' : C.lime, color: f.tone === 'red' ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: 20, padding: '6px 16px', fontSize: R ? 24 : 24, fontWeight: 860, opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(1, p)})`, whiteSpace: 'nowrap' }}>{f.text}</span>; })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const DocZones: React.FC<{ scene: Extract<Scene, { type: 'doczones' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.03], clamp);
+  const pop = (f: number) => (frame >= f ? spring({ frame: frame - f, fps, config: SPRING.pop }) : 0);
+  const fade = (f: number, d = 12) => interpolate(frame - f, [0, d], [0, 1], clamp);
+  // the gondola, 0 to 7 ft; bands top to bottom: stretch 5.5-7, eye 4-5.5, touch 2.5-4, stoop 0-2.5
+  const G = R ? { x: 60, y: 330, w: 760, h: 1190 } : { x: 400, y: 200, w: 940, h: 640 };
+  const ft = G.h / 7;
+  const yOf = (f: number) => G.y + G.h - f * ft;
+  const bands = [[7, 5.5], [5.5, 4], [4, 2.5], [2.5, 0]];
+  const zones = scene.zones.map((z, i) => ({ ...z, f: z.on ? cue(z.on, Infinity) : -Infinity, top: yOf(bands[i][0]), bot: yOf(bands[i][1]) }));
+  const spots = (scene.spot ?? []).map((s) => ({ ...s, f: cue(s, Infinity) })).filter((s) => frame >= s.f);
+  const spot = spots.length ? spots[spots.length - 1] : null;
+  const spotZ = spot && spot.zone >= 0 ? spot.zone : -1;
+  const spotP = spot ? fade(spot.f, 10) : 0;
+  const items = scene.items ?? [];
+  const maxF = Math.max(8, ...[0, 1, 2, 3].map((zi) => items.filter((it) => it.zone === zi || it.move?.zone === zi).reduce((a, it) => a + (it.qty ?? 2), 0)));
+  const unit = (G.w - 40) / maxF;
+  // slot x per item: in its own zone (before a move) and in the target zone (after)
+  const xs: { a: number; b: number }[] = [];
+  const used = [0, 0, 0, 0];
+  items.forEach((it, k) => { xs[k] = { a: G.x + 20 + used[it.zone] * unit, b: 0 }; used[it.zone] += it.qty ?? 2; });
+  items.forEach((it, k) => { if (it.move) { xs[k].b = G.x + 20 + used[it.move.zone] * unit; used[it.move.zone] += it.qty ?? 2; } });
+  const tone = (t?: string) => (t === 'red' ? RED : t === 'amber' ? '#F2B84B' : C.lime);
+  const flags = (scene.flags ?? []).map((f) => ({ ...f, f: cue(f, Infinity) })).filter((f) => frame >= f.f);
+  const people = (scene.people ?? []).map((p) => ({ ...p, f: cue(p, Infinity) }));
+  const pX = R ? [880, 990] : [1480, 1640];
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, #4A463F 0%, #1A1815 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 150, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime, zIndex: 3 }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 50%' }}>
+        {/* gondola back and floor */}
+        <div style={{ position: 'absolute', left: G.x, top: G.y, width: G.w, height: G.h, borderRadius: 10, background: 'linear-gradient(180deg, #ECE8DF, #D9D3C6)', boxShadow: '0 40px 70px -36px rgba(0,0,0,0.9)' }} />
+        <div style={{ position: 'absolute', left: G.x - 40, width: G.w + 80 + (R ? 220 : 400), top: G.y + G.h, height: 6, background: '#8E8A80' }} />
+        {/* ft ruler */}
+        {!R ? Array.from({ length: 8 }, (_, f) => (
+          <React.Fragment key={f}>
+            <div style={{ position: 'absolute', left: G.x - 30, top: yOf(f) - 1, width: 18, height: 2, background: '#8E8A80' }} />
+            <div style={{ position: 'absolute', left: G.x - 78, top: yOf(f) - 13, width: 42, textAlign: 'right', fontSize: 18, fontWeight: 760, color: '#8E8A80' }}>{f} ft</div>
+          </React.Fragment>
+        )) : null}
+        {zones.map((z, i) => {
+          const o = z.name ? fade(z.f) : 0;
+          const lit = spotZ === i ? spotP : 0;
+          const dim = spotZ >= 0 && spotZ !== i ? spotP : 0;
+          const col = tone(z.tone);
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: 'absolute', left: G.x, top: z.top, width: G.w, height: z.bot - z.top, background: col, opacity: 0.1 * o + 0.12 * lit }} />
+              <div style={{ position: 'absolute', left: G.x + 8, width: G.w - 16, top: z.bot - 16, height: 14, borderRadius: 3, background: 'linear-gradient(180deg, #C9CCD2, #8E9198)', zIndex: 2 }} />
+              {/* zone label: left of the gondola (landscape), inside the band corner (reel) */}
+              <div style={{ position: 'absolute', zIndex: 4, ...(R ? { left: G.x + 14, top: z.top + 10 } : { left: 40, width: G.x - 110, top: (z.top + z.bot) / 2 - 40, textAlign: 'right' }), opacity: o * (1 - 0.6 * dim), transform: `scale(${0.8 + 0.2 * Math.min(1, o + lit)})`, transformOrigin: R ? 'left top' : 'right center' }}>
+                <div style={{ display: 'inline-block', background: lit > 0.5 ? col : '#15171C', color: lit > 0.5 ? C.ink : col, border: `3px solid ${col}`, borderRadius: 16, padding: R ? '2px 14px' : '4px 14px', fontSize: R ? 26 : 28, fontWeight: 900, whiteSpace: 'nowrap' }}>{z.name}</div>
+                {z.sub ? <div style={{ marginTop: 4, fontSize: R ? 20 : 20, fontWeight: 760, color: R ? '#4A463F' : '#CFC9BC', whiteSpace: 'nowrap' }}>{z.sub}</div> : null}
+              </div>
+              {lit > 0 && z.name ? <div style={{ position: 'absolute', left: G.x - 6, top: z.top - 2, width: G.w + 12, height: z.bot - z.top + 4, border: `5px solid ${col}`, borderRadius: 10, opacity: lit, zIndex: 3 }} /> : null}
+            </React.Fragment>
+          );
+        })}
+        {/* products */}
+        {items.map((it, k) => {
+          const f0 = it.on ? cue(it.on, Infinity) : -Infinity;
+          const ap = it.on ? interpolate(frame - f0, [0, 8], [0, 1], clamp) : 1;
+          const mf = it.move ? cue(it.move, Infinity) : Infinity;
+          const mp = interpolate(frame - mf, [0, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+          const zA = zones[it.zone];
+          const zB = it.move ? zones[it.move.zone] : zA;
+          const q = it.qty ?? 2;
+          const bandH = zA.bot - zA.top;
+          const h = Math.min(bandH - 34, (it.kind === 'bag' ? 1.05 : it.kind === 'jar' ? 0.75 : it.kind === 'bottle' ? 1 : 0.9) * (R ? 150 : 108));
+          const baseA = zA.bot - 16;
+          const baseB = zB.bot - 16;
+          const x = xs[k].a + (it.move ? (xs[k].b - xs[k].a) * mp : 0);
+          const lift = it.move ? Math.sin(mp * Math.PI) * 60 : 0;
+          const y = baseA + (baseB - baseA) * mp - h - lift - (1 - ap) * 30;
+          const bad = it.bad ? cue(it.bad, Infinity) : Infinity;
+          const bp = frame >= bad && frame < mf ? pop(bad) : 0;
+          const dimmed = spotZ >= 0 && spotZ !== (mp > 0.5 && it.move ? it.move.zone : it.zone) ? spotP : 0;
+          return (
+            <div key={k} style={{ position: 'absolute', left: x, top: y, width: q * unit, height: h, opacity: ap * (1 - 0.55 * dimmed), zIndex: 2 }}>
+              {Array.from({ length: q }, (_, j) => (
+                <div key={j} style={{ position: 'absolute', left: j * unit + 3, bottom: 0, width: unit - 6, height: h, borderRadius: it.kind === 'bag' ? '18px 18px 8px 8px' : it.kind === 'bottle' ? '22px 22px 6px 6px' : it.kind === 'jar' ? 12 : 6, background: it.color, border: '2px solid rgba(0,0,0,0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '100%', background: '#FFFDF5', fontSize: R ? 15 : 13, fontWeight: 840, color: C.ink, textAlign: 'center', lineHeight: 1.05, padding: '3px 1px' }}>{it.name}</div>
+                </div>
+              ))}
+              {it.tag ? <span style={{ position: 'absolute', left: '50%', top: -24, transform: `translateX(-50%) scale(${0.6 + 0.4 * Math.min(1, pop(it.on ? f0 + 6 : 0))})`, background: C.ink, color: C.lime, borderRadius: 12, padding: '1px 10px', fontSize: R ? 18 : 16, fontWeight: 860, whiteSpace: 'nowrap' }}>{it.tag}</span> : null}
+              {bp > 0 ? (
+                <>
+                  <span style={{ position: 'absolute', inset: -7, border: `5px solid ${RED}`, borderRadius: 10, opacity: Math.min(1, bp) }} />
+                  <span style={{ position: 'absolute', left: '50%', bottom: -40, transform: `translateX(-50%) scale(${0.6 + 0.4 * Math.min(1, bp)})`, background: RED, color: '#FFFFFF', border: `3px solid ${C.ink}`, borderRadius: 14, padding: '2px 12px', fontSize: R ? 20 : 18, fontWeight: 860, whiteSpace: 'nowrap', zIndex: 5 }}>✕ {it.bad?.text}</span>
+                </>
+              ) : null}
+            </div>
+          );
+        })}
+        {/* shoppers for scale, with a dashed eye line across the shelf */}
+        {people.map((p, k) => {
+          const o = fade(p.f, 14);
+          if (o <= 0) return null;
+          const tall = p.kind === 'child' ? 3.6 : 5.5;
+          const eye = p.kind === 'child' ? 3.1 : 5;
+          const cx = pX[k % 2];
+          const hr = (R ? 30 : 36) * (p.kind === 'child' ? 0.85 : 1);
+          const top = yOf(tall);
+          const ey = yOf(eye);
+          const col = p.kind === 'child' ? '#F2B84B' : '#9DB4CF';
+          const lineP = interpolate(frame - p.f - 8, [0, 16], [0, 1], clamp);
+          return (
+            <React.Fragment key={k}>
+              <div style={{ position: 'absolute', left: G.x, width: (cx - G.x - hr) * lineP, top: ey - 2, borderTop: `4px dashed ${col}`, opacity: o, zIndex: 3, transformOrigin: 'right' , marginLeft: (cx - G.x - hr) * (1 - lineP) }} />
+              <div style={{ position: 'absolute', left: cx - hr, top, width: hr * 2, height: hr * 2, borderRadius: hr, background: col, opacity: o }} />
+              <div style={{ position: 'absolute', left: cx - hr * 1.25, top: top + hr * 2 + 6, width: hr * 2.5, height: yOf(0) - top - hr * 2 - 6, borderRadius: `${hr}px ${hr}px 8px 8px`, background: col, opacity: o * 0.85 }} />
+              <div style={{ position: 'absolute', left: cx - hr * 0.5, top: ey - 4, width: 8, height: 8, borderRadius: 4, background: C.ink, opacity: o }} />
+              <span style={{ position: 'absolute', left: R ? cx + (k % 2 ? -60 : 0) : cx, top: yOf(0) + 14 + (R ? k * 30 : 0), transform: 'translateX(-50%)', fontSize: R ? 20 : 20, fontWeight: 820, color: col, whiteSpace: 'nowrap', opacity: o }}>{p.label}</span>
+            </React.Fragment>
+          );
+        })}
+      </div>
+      <div style={{ position: 'absolute', ...(R ? { left: 40, right: 40, top: 1590 } : { left: 0, right: 0, top: 880 }), display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', zIndex: 6 }}>
+        {flags.slice(-3).map((f, k) => { const p = pop(f.f); return <span key={k} style={{ background: tone(f.tone), color: f.tone === 'red' ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: 20, padding: '6px 16px', fontSize: 24, fontWeight: 860, opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * Math.min(1, p)})`, whiteSpace: 'nowrap' }}>{f.text}</span>; })}
       </div>
     </AbsoluteFill>
   );

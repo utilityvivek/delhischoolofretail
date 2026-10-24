@@ -705,10 +705,11 @@
           "n": 3,
           "title": "Eye Level Is Buy Level",
           "slug": "eye-level-buy-level",
-          "pdf": null,
+          "pdf": "Cheat sheet: shelf zones",
           "review": false,
-          "status": "todo",
-          "titleHi": "Eye level, buy level"
+          "status": "done",
+          "titleHi": "Eye level, buy level",
+          "lessonSlug": "eye-level"
         },
         {
           "n": 4,
