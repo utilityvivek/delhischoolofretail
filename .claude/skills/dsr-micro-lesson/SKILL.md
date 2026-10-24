@@ -224,7 +224,8 @@ and `docweek` (week planner recap), `doctally` (day-end closing sheet on a clipb
 figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws two signatures and `seal` stamps it), `docroute` (top-down store plan: the walk route draws stop by stop
 from the entrance, a status chip per stop (`ok` / `fixed` / `note`) and a clock with each stop's `time`), `docswitch` (the store's switch plate:
 one rocker per system, labelled on cue, flipped ON with a lit LED by `on`, then a status chip), `docboard` (huddle whiteboard: rows written in marker
-on cue, key in a marker colour, optional `ring` and `tick`; keep it to 5 rows), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
+on cue, key in a marker colour, optional `ring` and `tick`; keep it to 5 rows), `dochours` (back-office tablet: hourly footfall bars, then a lime
+`peak` band, an amber hatched `prep` window and a red `now` line on cue), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
 meter on reels, `meter.hideValue` hides its number when it would read as a real measurement). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown

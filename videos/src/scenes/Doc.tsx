@@ -2563,3 +2563,75 @@ export const DocBoard: React.FC<{ scene: Extract<Scene, { type: 'docboard' }> }>
     </AbsoluteFill>
   );
 };
+
+// ---------- device for "Preparing for Peak Hours"
+
+// A back-office tablet showing the hourly footfall report. Bars grow on the
+// `bars` cue, then the peak hours light lime with a label, the prep window
+// before them gets an amber hatched band, and a "now" line can drop in.
+export const DocHours: React.FC<{ scene: Extract<Scene, { type: 'dochours' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const W = R ? 980 : 1320;
+  const H = R ? 900 : 640;
+  const top = R ? 380 : 150;
+  const pad = { l: R ? 50 : 70, r: R ? 40 : 60, t: R ? 170 : 130, b: R ? 90 : 80 };
+  const n = scene.values.length;
+  const max = Math.max(...scene.values) * 1.12;
+  const cw = (W - pad.l - pad.r) / n;
+  const ch = H - pad.t - pad.b;
+  const barsF = cue(scene.bars, 10);
+  const peakF = scene.peak ? cue(scene.peak, Infinity) : Infinity;
+  const prepF = scene.prep ? cue(scene.prep, Infinity) : Infinity;
+  const nowF = scene.now ? cue(scene.now, Infinity) : Infinity;
+  const inPeak = (i: number) => !!scene.peak && i >= scene.peak.from && i <= scene.peak.to && frame >= peakF;
+  const band = (from: number, to: number, f: number, fill: string, label: string, color: string, stripes: boolean) => {
+    const p = interpolate(frame - f, [0, 12], [0, 1], clamp);
+    return (
+      <div style={{ position: 'absolute', left: pad.l + from * cw, top: pad.t - 50, width: (to - from + 1) * cw, height: ch + 50, opacity: p, background: stripes ? `repeating-linear-gradient(135deg, ${fill} 0 12px, transparent 12px 24px)` : fill, borderRadius: 10, border: `3px dashed ${color}` }}>
+        <span style={{ position: 'absolute', left: 0, right: 0, top: 8, textAlign: 'center', fontSize: R ? 26 : 24, fontWeight: 900, letterSpacing: '0.14em', color }}>{label.toUpperCase()}</span>
+      </div>
+    );
+  };
+  return (
+    <AbsoluteFill style={{ background: NIGHT, overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #2A2F38 0%, #0E0F12 80%)' }} />
+      <div style={{ position: 'absolute', left: width / 2 - W / 2 - 22, top: top - 22, width: W + 44, height: H + 44, borderRadius: 40, background: '#1A1C21', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.9), inset 0 0 0 2px #2E3139', transform: `scale(${push})`, transformOrigin: '50% 40%' }}>
+        <div style={{ position: 'absolute', left: 22, top: 22, width: W, height: H, borderRadius: 20, background: '#FAFAF7', overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', left: pad.l, right: pad.r, top: R ? 34 : 26, display: 'flex', flexDirection: R ? 'column' : 'row', alignItems: R ? 'flex-start' : 'baseline', justifyContent: 'space-between', gap: 6 }}>
+            <span style={{ fontSize: R ? 38 : 36, fontWeight: 840, color: C.ink, letterSpacing: '-0.02em' }}>{scene.title}</span>
+            {scene.sub ? <span style={{ fontSize: R ? 24 : 22, fontWeight: 650, color: C.muted }}>{scene.sub}</span> : null}
+          </div>
+          {scene.tag ? <span style={{ position: 'absolute', left: pad.l, top: R ? 124 : 74, fontSize: R ? 20 : 18, fontWeight: 800, letterSpacing: '0.14em', color: '#8A8C94' }}>{scene.tag.toUpperCase()}</span> : null}
+          {scene.prep ? band(scene.prep.from, scene.prep.to, prepF, 'rgba(242,184,75,0.22)', scene.prep.label, '#B07A10', true) : null}
+          {scene.peak ? band(scene.peak.from, scene.peak.to, peakF, 'rgba(197,248,42,0.28)', scene.peak.label, '#4E6B07', false) : null}
+          {scene.values.map((v, i) => {
+            const p = interpolate(frame - barsF - i * 3, [0, 18], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+            const h = (v / max) * ch * p;
+            const hot = inPeak(i);
+            return (
+              <div key={i}>
+                <div style={{ position: 'absolute', left: pad.l + i * cw + cw * 0.18, width: cw * 0.64, top: pad.t + ch - h, height: h, borderRadius: '8px 8px 0 0', background: hot ? C.ink : '#B9BDC6' }} />
+                {p > 0.9 ? <span style={{ position: 'absolute', left: pad.l + i * cw, width: cw, top: pad.t + ch - h - (R ? 34 : 30), textAlign: 'center', fontSize: R ? 20 : 20, fontWeight: 800, color: hot ? C.ink : '#8A8C94' }}>{v}</span> : null}
+                <span style={{ position: 'absolute', left: pad.l + i * cw, width: cw, top: pad.t + ch + 12, textAlign: 'center', fontSize: R ? 22 : 22, fontWeight: 760, color: C.inkSoft }}>{scene.hours[i]}</span>
+              </div>
+            );
+          })}
+          <div style={{ position: 'absolute', left: pad.l, right: pad.r, top: pad.t + ch, height: 3, background: C.ink }} />
+          {scene.now && frame >= nowF ? (() => {
+            const p = interpolate(frame - nowF, [0, 12], [0, 1], clamp);
+            const x = pad.l + (scene.now.index + 0.5) * cw;
+            return (
+              <div style={{ position: 'absolute', left: x - 2, top: pad.t - 10, width: 4, height: (ch + 10) * p, background: RED }}>
+                <span style={{ position: 'absolute', left: 10, top: R ? 70 : 50, whiteSpace: 'nowrap', background: RED, color: '#FFF', borderRadius: 999, padding: '4px 12px', fontSize: R ? 22 : 20, fontWeight: 840 }}>{scene.now.label}</span>
+              </div>
+            );
+          })() : null}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};

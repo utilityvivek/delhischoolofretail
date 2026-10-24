@@ -527,8 +527,9 @@
           "slug": "peak-hours-ki-taiyaari",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Peak hours ki taiyaari"
+          "status": "done",
+          "titleHi": "Peak hours ki taiyaari",
+          "lessonSlug": "peak-taiyaari"
         },
         {
           "n": 5,

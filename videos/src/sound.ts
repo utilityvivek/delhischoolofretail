@@ -732,6 +732,14 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('whoosh-soft', startF + 2, 0.22);
         s.pairs.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 50) + Math.round((x.delay ?? 0) * fps) + 2, 0.28));
         break;
+      case 'dochours': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('whoosh-soft', d(s.bars ?? {}, 10), 0.22);
+        if (s.peak) add('pop', d(s.peak, 0) + 2, 0.34);
+        if (s.prep) add('tick', d(s.prep, 0) + 2, 0.3);
+        if (s.now) add('click', d(s.now, 0) + 2, 0.3);
+        break;
+      }
       case 'docboard': {
         const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
         s.rows.forEach((r, j) => {

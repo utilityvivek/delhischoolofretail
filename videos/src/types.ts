@@ -950,6 +950,20 @@ export type Scene = SceneBase &
         }[];
       }
     | {
+        // back-office report on a tablet: hourly footfall bars grow, then the peak band and the prep window
+        // (bar index ranges, inclusive) light up on cue; an optional "now" line
+        type: 'dochours';
+        title: string;
+        sub?: string;
+        tag?: string;
+        hours: string[];
+        values: number[];
+        bars?: { at?: string; delay?: number };
+        peak?: { from: number; to: number; label: string; at?: string; delay?: number };
+        prep?: { from: number; to: number; label: string; at?: string; delay?: number };
+        now?: { index: number; label: string; at?: string; delay?: number };
+      }
+    | {
         // a POS receipt printing out line by line as the recap, with a total
         type: 'docreceipt';
         head: string;
