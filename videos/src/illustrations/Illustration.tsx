@@ -301,6 +301,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <CashDesk x={780} width={660} />
             {custEl}
+            {mgrEl}
             {visual.soundSay ? (() => {
               const f = at(visual.soundSay.at, 0) + Math.round((visual.soundSay.delay ?? 0) * fps);
               if (frame < f) return null;

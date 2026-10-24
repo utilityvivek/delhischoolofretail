@@ -2501,3 +2501,65 @@ export const DocSwitch: React.FC<{ scene: Extract<Scene, { type: 'docswitch' }> 
     </AbsoluteFill>
   );
 };
+
+// ---------- device for "The Opening Huddle"
+
+// The huddle whiteboard in close-up: an aluminium-framed board with a marker
+// tray. Each row is written left to right on its cue (key in a marker colour,
+// value in black); a row can get a hand-drawn ring and a tick afterwards.
+export const DocBoard: React.FC<{ scene: Extract<Scene, { type: 'docboard' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const W = R ? 960 : 1300;
+  const top = R ? 330 : 150;
+  const rowH = R ? 150 : 104;
+  const H = (R ? 170 : 130) + scene.rows.length * rowH + 40;
+  const INK = { blue: '#1F4FB5', red: '#C2362B', green: '#1E7A3C' } as const;
+  const hand = "'Bricolage Grotesque', sans-serif";
+  return (
+    <AbsoluteFill style={{ background: '#D9D4CB', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 35%, #ECE8E1 0%, #BDB6AA 100%)' }} />
+      <div style={{ position: 'absolute', left: width / 2 - W / 2, top, width: W, height: H, transform: `scale(${push})`, transformOrigin: '50% 30%' }}>
+        <div style={{ position: 'absolute', inset: 0, borderRadius: 14, background: 'linear-gradient(180deg, #C9CDD3, #9EA3AB)', boxShadow: '0 40px 70px -40px rgba(0,0,0,0.6)' }} />
+        <div style={{ position: 'absolute', inset: 14, borderRadius: 6, background: 'linear-gradient(170deg, #FFFFFF 0%, #F3F5F7 60%, #E9ECEF 100%)' }}>
+          <div style={{ position: 'absolute', left: R ? 40 : 56, top: R ? 34 : 26, right: R ? 40 : 56, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', borderBottom: `4px solid ${INK.blue}`, paddingBottom: 10 }}>
+            <span style={{ fontFamily: hand, fontStyle: 'italic', fontSize: R ? 50 : 50, fontWeight: 800, color: INK.blue, letterSpacing: '-0.01em' }}>{scene.title}</span>
+            {scene.sub ? <span style={{ fontFamily: hand, fontStyle: 'italic', fontSize: R ? 30 : 30, fontWeight: 700, color: '#5B606A' }}>{scene.sub}</span> : null}
+          </div>
+          {scene.rows.map((r, i) => {
+            const f = cue(r, 20 + i * 40);
+            const p = interpolate(frame - f, [0, 22], [0, 1], clamp);
+            const rf = r.ring ? cue(r.ring, Infinity) : Infinity;
+            const rp = interpolate(frame - rf, [0, 14], [0, 1], clamp);
+            const tf = r.tick ? cue(r.tick, Infinity) : Infinity;
+            const ts = frame >= tf ? spring({ frame: frame - tf, fps, config: SPRING.snappy }) : 0;
+            const y = (R ? 150 : 118) + i * rowH;
+            const col = INK[r.color ?? 'blue'];
+            return frame >= f ? (
+              <div key={i} style={{ position: 'absolute', left: R ? 40 : 56, right: R ? 40 : 56, top: y, height: rowH, display: 'flex', flexDirection: R ? 'column' : 'row', alignItems: R ? 'flex-start' : 'center', justifyContent: R ? 'center' : 'flex-start', gap: R ? 4 : 24, clipPath: `inset(-20px ${100 - p * 100}% -20px -20px)` }}>
+                <span style={{ fontFamily: hand, fontStyle: 'italic', fontSize: R ? 32 : 34, fontWeight: 800, color: col, minWidth: R ? 0 : 250 }}>{r.k}</span>
+                <span style={{ position: 'relative', fontFamily: hand, fontStyle: 'italic', fontSize: R ? 40 : 40, fontWeight: 760, color: '#1B1D22', letterSpacing: '-0.01em' }}>
+                  {r.v}
+                  {rp > 0 ? (
+                    <svg style={{ position: 'absolute', left: -18, top: -14, width: 'calc(100% + 36px)', height: 'calc(100% + 28px)', overflow: 'visible' }} viewBox="0 0 100 40" preserveAspectRatio="none">
+                      <path d="M4 22 C 6 6, 90 2, 96 18 C 100 34, 18 40, 6 28 C 2 22, 8 12, 22 9" fill="none" stroke={INK.red} strokeWidth={2.2} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - rp} vectorEffect="non-scaling-stroke" />
+                    </svg>
+                  ) : null}
+                </span>
+                {ts > 0 ? <span style={{ position: R ? 'absolute' : 'relative', right: R ? 0 : undefined, fontSize: R ? 50 : 46, fontWeight: 900, color: INK.green, transform: `scale(${0.5 + 0.5 * ts}) rotate(-8deg)`, marginLeft: R ? 0 : 'auto' }}>✓</span> : null}
+              </div>
+            ) : null;
+          })}
+        </div>
+        {/* marker tray with markers */}
+        <div style={{ position: 'absolute', left: 40, right: 40, bottom: -22, height: 22, borderRadius: '0 0 10px 10px', background: 'linear-gradient(180deg, #B4B8BF, #8C9098)' }} />
+        {[INK.blue, INK.red, INK.green].map((c, k) => (
+          <div key={k} style={{ position: 'absolute', left: 80 + k * 110, bottom: -14, width: 90, height: 16, borderRadius: 8, background: `linear-gradient(90deg, ${c} 0 26%, #F2F2F2 26% 100%)`, boxShadow: '0 2px 3px rgba(0,0,0,0.3)' }} />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};

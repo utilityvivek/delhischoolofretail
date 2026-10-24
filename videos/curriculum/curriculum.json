@@ -517,8 +517,9 @@
           "slug": "opening-huddle-din-ka-plan",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Opening huddle: din ka plan"
+          "status": "done",
+          "titleHi": "Opening huddle: din ka plan",
+          "lessonSlug": "opening-huddle"
         },
         {
           "n": 4,

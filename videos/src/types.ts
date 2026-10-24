@@ -934,6 +934,22 @@ export type Scene = SceneBase &
         foot?: { text: string; at?: string; delay?: number };
       }
     | {
+        // the huddle whiteboard: rows written in marker on cue (key in colour, value in black), an optional
+        // marker ring round a row and a tick after it
+        type: 'docboard';
+        title: string;
+        sub?: string;
+        rows: {
+          k: string;
+          v: string;
+          color?: 'blue' | 'red' | 'green';
+          at?: string;
+          delay?: number;
+          ring?: { at?: string; delay?: number };
+          tick?: { at?: string; delay?: number };
+        }[];
+      }
+    | {
         // a POS receipt printing out line by line as the recap, with a total
         type: 'docreceipt';
         head: string;

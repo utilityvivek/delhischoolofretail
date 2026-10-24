@@ -38,6 +38,12 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   scene types, vary the opener and the recap style, and build a new scene type
   when the topic deserves one.
 - Hinglish in a professional register; warm but business-like.
+- **Plain, urban word choice (owner rule).** Use the everyday English word a store team actually says
+  instead of formal or heavy Hindi: environment (not maahaul), percent (not pratishat), average (not
+  ausat), order / sequence (not kram), temperature (not taapmaan), problem (not samasya), customer
+  (not grahak), payment (not bhugtaan), safety (not suraksha), team, target, sale, focus, meeting,
+  time, break. Keep simple Hindi glue words (hai, kijiye, pehle, baad mein, sab, kaam). Before
+  voicing, reread every `text` line and swap any word a young mall associate would not use.
 - **Never mention the next topic (owner rule)** anywhere: no "agle lesson mein…",
   "next module", or teaser line at the end of a video, and nothing about the next
   lesson in the ebook. Each lesson stands alone and ends on its recap.
@@ -217,12 +223,14 @@ transcript, or `reminder`; a `side` card ticks points off), `docaxis` (trust sca
 and `docweek` (week planner recap), `doctally` (day-end closing sheet on a clipboard: per mode the POS figure and the counted
 figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws two signatures and `seal` stamps it), `docroute` (top-down store plan: the walk route draws stop by stop
 from the entrance, a status chip per stop (`ok` / `fixed` / `note`) and a clock with each stop's `time`), `docswitch` (the store's switch plate:
-one rocker per system, labelled on cue, flipped ON with a lit LED by `on`, then a status chip), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
+one rocker per system, labelled on cue, flipped ON with a lit LED by `on`, then a status chip), `docboard` (huddle whiteboard: rows written in marker
+on cue, key in a marker colour, optional `ring` and `tick`; keep it to 5 rows), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
 meter on reels, `meter.hideValue` hides its number when it would read as a real measurement). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
 in a blazer via `managerLook`). Any regular device (`drawer`, `calc` …) can sit in a doc lesson: it is shown as a paper insert on the
-stage. The `cashdesk`, `fashion` and `trialroom` sets draw a `manager` too; with a `tracker`, `flags` sit below it. Vary the devices from one doc lesson
+stage. The `cashdesk`, `fashion`, `trialroom` and `gadget` sets draw a `manager` too (and `cast.customer` can be a
+second associate, e.g. for a team huddle); with a `tracker`, `flags` sit below it. Vary the devices from one doc lesson
 to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 

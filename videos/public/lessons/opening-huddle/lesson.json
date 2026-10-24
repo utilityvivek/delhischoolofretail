@@ -1,0 +1,891 @@
+{
+  "slug": "opening-huddle",
+  "title": "The Opening Huddle: Plan for the Day",
+  "titleHi": "Opening huddle: din ka plan",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Saturday, subah 10:45. Mall mein ek electronics store. Store khulne mein pandrah minute baaki hain.",
+      "say": "सैटरडे, सुबह दस पैंतालीस। मॉल में एक इलेक्ट्रॉनिक्स स्टोर। स्टोर खुलने में पंद्रह मिनट बाकी हैं।",
+      "start": 0.104,
+      "end": 7.07
+    },
+    {
+      "id": "l2",
+      "tag": "warmly",
+      "text": "Store manager Vikram poori team ko billing counter ke paas bulaate hain. Sab khade hain, phone pocket mein.",
+      "say": "स्टोर मैनेजर विक्रम पूरी टीम को बिलिंग काउंटर के पास बुलाते हैं। सब खड़े हैं, फ़ोन पॉकेट में।",
+      "start": 7.16,
+      "end": 13.15
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Ise kehte hain opening huddle: store khulne se pehle, das minute ki standing meeting, taaki poori team ek hi plan ke saath din shuru kare.",
+      "say": "इसे कहते हैं ओपनिंग हडल: स्टोर खुलने से पहले, दस मिनट की स्टैंडिंग मीटिंग, ताकि पूरी टीम एक ही प्लान के साथ दिन शुरू करे।",
+      "start": 13.24,
+      "end": 21.31
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Huddle mein paanch points hote hain. Pehla: kal ka result.",
+      "say": "हडल में पाँच पॉइंट्स होते हैं। पहला: कल का रिज़ल्ट।",
+      "start": 21.4,
+      "end": 25.143
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Vikram board par likhte hain: kal ki sale, ek lakh bayaasi hazaar. Target do lakh tha, yaani target ka ninety-one percent.",
+      "say": "विक्रम बोर्ड पर लिखते हैं: कल की सेल, एक लाख बयासी हज़ार। टारगेट दो लाख था, यानी टारगेट का नाइंटी-वन परसेंट।",
+      "start": 25.233,
+      "end": 33.15
+    },
+    {
+      "id": "l6",
+      "tag": "warmly",
+      "text": "Aur ek achhi news bhi: Priya ne kal teen customers ko extended warranty samjhaayi, aur teeno ne li. Team taali bajaati hai.",
+      "say": "और एक अच्छी न्यूज़ भी: प्रिया ने कल तीन कस्टमर्स को एक्सटेंडेड वारंटी समझाई, और तीनों ने ली। टीम ताली बजाती है।",
+      "start": 33.24,
+      "end": 40.83
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Doosra: aaj ka target, do lakh das hazaar. Matlab har ghante lagbhag unnees hazaar ki sale.",
+      "say": "दूसरा: आज का टारगेट, दो लाख दस हज़ार। मतलब हर घंटे लगभग उन्नीस हज़ार की सेल।",
+      "start": 40.92,
+      "end": 47.15
+    },
+    {
+      "id": "l8",
+      "tag": "confident",
+      "text": "Teesra: aaj ka focus. Naye headphones ka launch, aur ek KPI: ATV, yaani average transaction value, ek bill ki average value.",
+      "say": "तीसरा: आज का फ़ोकस। नए हेडफ़ोन्स का लॉन्च, और एक केपीआई: एटीवी, यानी एवरेज ट्रांज़ैक्शन वैल्यू, एक बिल की एवरेज वैल्यू।",
+      "start": 47.24,
+      "end": 56.023
+    },
+    {
+      "id": "l9",
+      "tag": "calm",
+      "text": "Jaise kal: ek lakh bayaasi hazaar ki sale, sattar bills mein. Toh ATV hua, chhabbees sau rupaye.",
+      "say": "जैसे कल: एक लाख बयासी हज़ार की सेल, सत्तर बिल्स में। तो एटीवी हुआ, छब्बीस सौ रुपये।",
+      "start": 56.113,
+      "end": 61.943
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Chautha: kaun kahan. Priya mobiles par, Ritu audio section mein. Aur lunch break ka time bhi abhi fix.",
+      "say": "चौथा: कौन कहाँ। प्रिया मोबाइल्स पर, रितु ऑडियो सेक्शन में। और लंच ब्रेक का टाइम भी अभी फ़िक्स।",
+      "start": 62.033,
+      "end": 68.67
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Paanchva: ek service tip. Aaj ka tip: jo bhi customer aaye, use turant eye contact aur smile ke saath greet kijiye, chahe aap busy hon.",
+      "say": "पाँचवाँ: एक सर्विस टिप। आज का टिप: जो भी कस्टमर आए, उसे तुरंत आई कॉन्टैक्ट और स्माइल के साथ ग्रीट कीजिए, चाहे आप बिज़ी हों।",
+      "start": 68.76,
+      "end": 77.39
+    },
+    {
+      "id": "l12",
+      "tag": "serious",
+      "text": "Huddle chhota rakhiye. Lambi speech nahi, aur kisi ki galti par sabke saamne daant nahi. Woh baat baad mein, akele mein.",
+      "say": "हडल छोटा रखिए। लंबी स्पीच नहीं, और किसी की ग़लती पर सबके सामने डाँट नहीं। वो बात बाद में, अकेले में।",
+      "start": 77.48,
+      "end": 84.99
+    },
+    {
+      "id": "l13",
+      "tag": "calm",
+      "text": "Aakhir mein Vikram poochhte hain: koi question? Ritu poochhti hain: naye headphones ka demo piece kahan rakha hai?",
+      "say": "आख़िर में विक्रम पूछते हैं: कोई क्वेश्चन? रितु पूछती हैं: नए हेडफ़ोन्स का डेमो पीस कहाँ रखा है?",
+      "start": 85.08,
+      "end": 91.23
+    },
+    {
+      "id": "l14",
+      "tag": "warmly",
+      "text": "Das minute mein huddle khatam. Gyaarah baje store khulta hai, aur har associate ko pata hai: target kya hai, focus kya hai, aur unki jagah kahan hai.",
+      "say": "दस मिनट में हडल ख़त्म। ग्यारह बजे स्टोर खुलता है, और हर एसोसिएट को पता है: टारगेट क्या है, फ़ोकस क्या है, और उनकी जगह कहाँ है।",
+      "start": 91.32,
+      "end": 99.95
+    },
+    {
+      "id": "l15",
+      "tag": "confident",
+      "text": "Yaad rakhiye, opening huddle ke paanch points: kal ka result, aaj ka target, aaj ka focus, kaun kahan, aur ek tip. Khade hokar, das minute mein.",
+      "say": "याद रखिए, ओपनिंग हडल के पाँच पॉइंट्स: कल का रिज़ल्ट, आज का टारगेट, आज का फ़ोकस, कौन कहाँ, और एक टिप। खड़े होकर, दस मिनट में।",
+      "start": 100.04,
+      "end": 109.97
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "gadget",
+        "cast": {
+          "associate": "priya",
+          "customer": "ritu",
+          "manager": "vikram"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 520,
+              "snap": true,
+              "look": "left",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 360,
+              "snap": true,
+              "look": "right"
+            },
+            "manager": {
+              "x": 2000,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l1",
+            "w": "इलेक्ट्रॉनिक्स",
+            "manager": {
+              "x": 1000
+            },
+            "delay": 3.42
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 700,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Mall · electronics store · subah 10:45",
+        "delay": 0.2
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "gadget",
+        "cast": {
+          "associate": "priya",
+          "customer": "ritu",
+          "manager": "vikram"
+        },
+        "zoom": 1.2,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 520,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 360,
+              "snap": true,
+              "look": "right"
+            },
+            "manager": {
+              "x": 1000,
+              "snap": true,
+              "look": "left",
+              "mouth": "talk",
+              "arms": "wave"
+            }
+          },
+          {
+            "at": "l2",
+            "w": "बुलाते",
+            "bubble": {
+              "who": "manager",
+              "text": "Team, huddle time!"
+            },
+            "associate": {
+              "look": "right"
+            },
+            "delay": 3.04
+          },
+          {
+            "at": "l2",
+            "w": "सब",
+            "bubble": null,
+            "associate": {
+              "x": 620,
+              "look": "right"
+            },
+            "customer": {
+              "x": 760,
+              "look": "right"
+            },
+            "manager": {
+              "arms": "down",
+              "mouth": "smile"
+            },
+            "delay": 3.96
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 820,
+        "focusY": 560
+      },
+      "lowerThird": {
+        "name": "Vikram",
+        "role": "Store manager",
+        "side": "right",
+        "at": "l2",
+        "delay": 0.3
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l3",
+      "kicker": "Opening huddle",
+      "lines": [
+        {
+          "text": "Store khulne se pehle",
+          "at": "l3",
+          "w": "खुलने",
+          "delay": 2.36
+        },
+        {
+          "text": "10 minute, standing meeting",
+          "at": "l3",
+          "w": "स्टैंडिंग",
+          "delay": 4.08
+        },
+        {
+          "text": "Poori team, ek plan",
+          "at": "l3",
+          "w": "प्लान",
+          "delay": 6.54
+        }
+      ]
+    },
+    {
+      "type": "docboard",
+      "from": "l4",
+      "title": "Aaj ka huddle",
+      "sub": "Saturday · 10:45",
+      "rows": [
+        {
+          "k": "Kal",
+          "v": "₹1,82,000 / ₹2,00,000 · 91%",
+          "color": "blue",
+          "at": "l5",
+          "w": "सेल",
+          "ring": {
+            "at": "l5",
+            "w": "नाइंटी-वन",
+            "delay": 6.61
+          },
+          "delay": 2.05
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l6",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "gadget",
+        "cast": {
+          "associate": "priya",
+          "customer": "ritu",
+          "manager": "vikram"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 700,
+              "snap": true,
+              "look": "right"
+            },
+            "manager": {
+              "x": 980,
+              "snap": true,
+              "look": "left",
+              "mouth": "talk",
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l6",
+            "w": "प्रिया",
+            "bubble": {
+              "who": "manager",
+              "text": "Shabaash, Priya!"
+            },
+            "delay": 1.35
+          },
+          {
+            "at": "l6",
+            "w": "टीम",
+            "bubble": null,
+            "customer": {
+              "arms": "wave",
+              "mouth": "smile"
+            },
+            "manager": {
+              "arms": "wave",
+              "mouth": "smile"
+            },
+            "associate": {
+              "mouth": "smile"
+            },
+            "delay": 6.16
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 800,
+        "focusY": 560
+      },
+      "grade": "warm"
+    },
+    {
+      "type": "docboard",
+      "from": "l7",
+      "title": "Aaj ka huddle",
+      "sub": "Saturday · 10:45",
+      "rows": [
+        {
+          "k": "Kal",
+          "v": "₹1,82,000 / ₹2,00,000 · 91%",
+          "color": "blue",
+          "at": "l7",
+          "delay": 0
+        },
+        {
+          "k": "Shabaash",
+          "v": "Priya: 3 extended warranty",
+          "color": "green",
+          "at": "l7",
+          "delay": 0.05
+        },
+        {
+          "k": "Aaj target",
+          "v": "₹2,10,000 · ~₹19,000 / ghanta",
+          "color": "red",
+          "at": "l7",
+          "w": "दो",
+          "ring": {
+            "at": "l7",
+            "w": "उन्नीस",
+            "delay": 4.92
+          },
+          "delay": 1.88
+        },
+        {
+          "k": "Focus",
+          "v": "Naye headphones · ATV",
+          "color": "blue",
+          "at": "l8",
+          "w": "फ़ोकस",
+          "delay": 1.32
+        }
+      ]
+    },
+    {
+      "type": "calc",
+      "from": "l9",
+      "title": "ATV · kal",
+      "terms": [
+        {
+          "value": "₹1,82,000",
+          "label": "Kal ki sale",
+          "at": "l9",
+          "w": "एक",
+          "delay": 0.81
+        },
+        {
+          "value": "70",
+          "label": "Bills",
+          "at": "l9",
+          "w": "सत्तर",
+          "delay": 2.69
+        }
+      ],
+      "ops": [
+        "÷"
+      ],
+      "result": {
+        "value": "₹2,600",
+        "label": "ATV",
+        "at": "l9",
+        "w": "छब्बीस",
+        "delay": 4.85
+      },
+      "note": {
+        "text": "ATV = total sale ÷ bills",
+        "at": "l9",
+        "w": "छब्बीस",
+        "pad": 0.6,
+        "delay": 5.45
+      }
+    },
+    {
+      "type": "docboard",
+      "from": "l10",
+      "title": "Aaj ka huddle",
+      "sub": "Saturday · 10:45",
+      "rows": [
+        {
+          "k": "Kal",
+          "v": "₹1,82,000 / ₹2,00,000 · 91%",
+          "color": "blue",
+          "at": "l10",
+          "delay": 0
+        },
+        {
+          "k": "Shabaash",
+          "v": "Priya: 3 extended warranty",
+          "color": "green",
+          "at": "l10",
+          "delay": 0.05
+        },
+        {
+          "k": "Aaj target",
+          "v": "₹2,10,000 · ~₹19,000 / ghanta",
+          "color": "red",
+          "at": "l10",
+          "delay": 0.1
+        },
+        {
+          "k": "Focus",
+          "v": "Naye headphones · ATV",
+          "color": "blue",
+          "at": "l10",
+          "delay": 0.15
+        },
+        {
+          "k": "Kaun kahan",
+          "v": "Priya: mobiles · Ritu: audio · lunch fix",
+          "color": "blue",
+          "at": "l10",
+          "w": "प्रिया",
+          "ring": {
+            "at": "l10",
+            "w": "लंच",
+            "delay": 4.61
+          },
+          "delay": 1.77
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "gadget",
+        "cast": {
+          "associate": "priya",
+          "customer": "arjun",
+          "manager": "vikram"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "beats": [
+          {
+            "camera": 500,
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": -200,
+              "snap": true,
+              "look": "right"
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l11",
+            "w": "कस्टमर",
+            "customer": {
+              "x": 320,
+              "look": "right"
+            },
+            "delay": 3.16
+          },
+          {
+            "at": "l11",
+            "w": "तुरंत",
+            "associate": {
+              "look": "left",
+              "mouth": "smile",
+              "arms": "wave"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Hi! Ek minute, main aati hoon."
+            },
+            "delay": 4.36
+          },
+          {
+            "at": "l11",
+            "w": "$end",
+            "customer": {
+              "mouth": "smile"
+            },
+            "delay": 8.68
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 480,
+        "focusY": 560
+      },
+      "grade": "warm",
+      "tag": "Din mein · service tip"
+    },
+    {
+      "type": "docredact",
+      "from": "l12",
+      "kicker": "Huddle chhota rakhiye",
+      "rows": [
+        {
+          "bad": "Bees minute ki lambi speech",
+          "good": "10 minute, 5 points",
+          "at": "l12",
+          "w": "लंबी",
+          "fixAt": "l12",
+          "fixDelay": 2.16,
+          "delay": 1.48
+        },
+        {
+          "bad": "Sabke saamne galti par daant",
+          "good": "Feedback baad mein, akele mein",
+          "at": "l12",
+          "w": "ग़लती",
+          "fixAt": "l12",
+          "fixDelay": 5.92,
+          "delay": 3.18
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l13",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "gadget",
+        "cast": {
+          "associate": "priya",
+          "customer": "ritu",
+          "manager": "vikram"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 700,
+              "snap": true,
+              "look": "right"
+            },
+            "manager": {
+              "x": 980,
+              "snap": true,
+              "look": "left",
+              "mouth": "talk",
+              "arms": "open"
+            }
+          },
+          {
+            "at": "l13",
+            "w": "क्वेश्चन",
+            "bubble": {
+              "who": "manager",
+              "text": "Koi question?"
+            },
+            "delay": 1.91
+          },
+          {
+            "at": "l13",
+            "w": "रितु",
+            "bubble": {
+              "who": "customer",
+              "text": "Demo piece kahan rakha hai?"
+            },
+            "manager": {
+              "mouth": "neutral",
+              "arms": "down"
+            },
+            "customer": {
+              "arms": "explain"
+            },
+            "delay": 2.76
+          },
+          {
+            "at": "l13",
+            "w": "$end",
+            "customer": {
+              "arms": "down"
+            },
+            "delay": 6.12
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 800,
+        "focusY": 560
+      },
+      "lowerThird": {
+        "name": "Ritu",
+        "role": "Sales associate",
+        "side": "right",
+        "at": "l13",
+        "w": "रितु",
+        "delay": 2.76
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l14",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "gadget",
+        "cast": {
+          "associate": "priya",
+          "customer": "ritu",
+          "manager": "vikram"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": 700,
+              "snap": true,
+              "look": "right"
+            },
+            "manager": {
+              "x": 980,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l14",
+            "w": "ग्यारह",
+            "associate": {
+              "x": 1100,
+              "look": "right"
+            },
+            "customer": {
+              "x": 420,
+              "look": "left"
+            },
+            "manager": {
+              "x": 1300,
+              "look": "left"
+            },
+            "delay": 1.96
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.75,
+        "camera": 800,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "11:00 · Store khula",
+        "at": "l14",
+        "w": "ग्यारह",
+        "delay": 1.96
+      },
+      "notes": {
+        "title": "Har associate ko pata hai",
+        "items": [
+          {
+            "text": "Target",
+            "at": "l14",
+            "w": "टारगेट",
+            "delay": 5.11
+          },
+          {
+            "text": "Focus",
+            "at": "l14",
+            "w": "फ़ोकस",
+            "delay": 6.12
+          },
+          {
+            "text": "Apni jagah",
+            "at": "l14",
+            "w": "जगह",
+            "delay": 7.6
+          }
+        ]
+      }
+    },
+    {
+      "type": "docboard",
+      "from": "l15",
+      "title": "Opening huddle",
+      "sub": "5 points · 10 minute",
+      "rows": [
+        {
+          "k": "1",
+          "v": "Kal ka result",
+          "color": "blue",
+          "at": "l15",
+          "w": "रिज़ल्ट",
+          "tick": {
+            "at": "l15",
+            "w": "रिज़ल्ट",
+            "pad": 0.5,
+            "delay": 3.58
+          },
+          "delay": 3.08
+        },
+        {
+          "k": "2",
+          "v": "Aaj ka target",
+          "color": "red",
+          "at": "l15",
+          "w": "टारगेट",
+          "tick": {
+            "at": "l15",
+            "w": "टारगेट",
+            "pad": 0.5,
+            "delay": 4.7
+          },
+          "delay": 4.2
+        },
+        {
+          "k": "3",
+          "v": "Aaj ka focus",
+          "color": "blue",
+          "at": "l15",
+          "w": "फ़ोकस",
+          "tick": {
+            "at": "l15",
+            "w": "फ़ोकस",
+            "pad": 0.5,
+            "delay": 5.9
+          },
+          "delay": 5.4
+        },
+        {
+          "k": "4",
+          "v": "Kaun kahan",
+          "color": "blue",
+          "at": "l15",
+          "w": "कौन",
+          "tick": {
+            "at": "l15",
+            "w": "कौन",
+            "pad": 0.5,
+            "delay": 6.66
+          },
+          "delay": 6.16
+        },
+        {
+          "k": "5",
+          "v": "Ek service tip",
+          "color": "green",
+          "at": "l15",
+          "w": "टिप",
+          "tick": {
+            "at": "l15",
+            "w": "टिप",
+            "pad": 0.5,
+            "delay": 7.9
+          },
+          "delay": 7.4
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}
