@@ -767,6 +767,21 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.exit) add('pop', d(s.exit, 0) + 2, 0.26);
         break;
       }
+      case 'docface': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.pull) add('whoosh-soft', d(s.pull, 0), 0.26);
+        if (s.turn) add('whoosh-soft', d(s.turn, 0), 0.22);
+        if (s.goback) { add('whoosh-soft', d(s.goback, 0), 0.26); add('click', d(s.goback, 0) + 18, 0.3); }
+        if (s.damage) add('click', d(s.damage, 0) + 18, 0.3);
+        if (s.tags) add('tick', d(s.tags, 0) + 8, 0.26);
+        if (s.sweep) add('whoosh-soft', d(s.sweep, 0), 0.2);
+        s.rows.forEach((r) => r.skus.forEach((k) => {
+          if (k.count) add('pop', d(k.count, 0) + 2, 0.3);
+          if (k.cover) { add('whoosh-soft', d(k.cover, 0), 0.22); if (k.cover.strike) add('click', d(k.cover.strike, 0) + 2, 0.4); }
+        }));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.3));
+        break;
+      }
       case 'docshelf': {
         const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
         if (s.flip) add('whoosh-soft', d(s.flip, 0), 0.24);

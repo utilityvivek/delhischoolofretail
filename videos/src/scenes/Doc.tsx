@@ -436,7 +436,7 @@ export const StepCard: React.FC<{ scene: Extract<Scene, { type: 'stepcard' }> }>
 
   if (!chapter && (R || n > 5)) {
     // reel reveal (and landscape with more than five steps): a vertical list
-    const z = R ? { node: 112, nf: 50, tf: 80, seg: 54, w: 760, mt: -160, kb: 40, gap: 34 } : { node: 62, nf: 28, tf: 50, seg: 18, w: 900, mt: -40, kb: 24, gap: 26 };
+    const z = R ? (n > 5 ? { node: 88, nf: 40, tf: 60, seg: 26, w: 820, mt: -100, kb: 34, gap: 28 } : { node: 112, nf: 50, tf: 80, seg: 54, w: 760, mt: -160, kb: 40, gap: 34 }) : { node: 62, nf: 28, tf: 50, seg: 18, w: 900, mt: -40, kb: 24, gap: 26 };
     return (
       <AbsoluteFill style={{ background: NIGHT, alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, marginTop: z.mt, width: z.w }}>
@@ -3365,6 +3365,222 @@ export const DocFifo: React.FC<{ scene: Extract<Scene, { type: 'docfifo' }> }> =
         })}
       </div>
       {flagsEl(R ? 400 : 196)}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "Shelf facing"
+
+// A shelf bay seen front-on, as the customer sees it. Packs pushed to the
+// back sit smaller and darker until `pull` brings each one to the shelf edge
+// (top shelf first, left to right); `turned` packs show their plain side until
+// `turn`; on `goback` a stray item flies into the GO-BACK basket and damaged
+// packs into the DAMAGE tray, and the row closes up; `tags` straighten crooked
+// price tags under the right product; `count` numbers one product's facings;
+// `sweep` traces the working order row by row; `cover` slides a wrong product
+// into an empty slot until its `strike`.
+type FaceKind = 'bottle' | 'box' | 'jar';
+const FacePack: React.FC<{ kind: FaceKind; color: string; name: string; w: number; h: number; side?: boolean; damaged?: boolean; R: boolean }> = ({ kind, color, name, w, h, side, damaged, R }) => {
+  const bodyW = kind === 'bottle' ? w * 0.66 : kind === 'jar' ? w * 0.86 : w;
+  const capH = kind === 'bottle' ? h * 0.16 : kind === 'jar' ? h * 0.13 : 0;
+  const bodyH = h - capH;
+  const fs = Math.max(R ? 13 : 14, Math.round(bodyW * 0.17));
+  return (
+    <div style={{ position: 'relative', width: w, height: h }}>
+      {capH ? <div style={{ position: 'absolute', left: (w - (kind === 'bottle' ? w * 0.32 : w * 0.92)) / 2, top: 0, width: kind === 'bottle' ? w * 0.32 : w * 0.92, height: capH + 4, borderRadius: '8px 8px 2px 2px', background: '#464852' }} /> : null}
+      <div style={{ position: 'absolute', left: (w - bodyW) / 2, top: capH, width: bodyW, height: bodyH, borderRadius: kind === 'box' ? 6 : 14, background: side ? `linear-gradient(90deg, ${color}, rgba(0,0,0,0.25)), ${color}` : color, backgroundBlendMode: 'multiply', border: '3px solid rgba(0,0,0,0.22)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {side ? (
+          <div style={{ display: 'flex', gap: 3, height: bodyH * 0.26, alignItems: 'stretch', opacity: 0.55 }}>{[3, 1, 2, 1, 3, 1, 2].map((t, k) => <div key={k} style={{ width: t, background: '#15171C' }} />)}</div>
+        ) : (
+          <div style={{ width: '100%', background: '#FFFDF5', padding: '5px 3px', textAlign: 'center', fontSize: fs, lineHeight: 1.05, fontWeight: 840, color: C.ink }}>{name}</div>
+        )}
+        {damaged ? (
+          <svg style={{ position: 'absolute', inset: 0 }} width={bodyW} height={bodyH}><path d={`M${bodyW * 0.15} ${bodyH * 0.12} L${bodyW * 0.45} ${bodyH * 0.38} L${bodyW * 0.3} ${bodyH * 0.55} L${bodyW * 0.7} ${bodyH * 0.88}`} stroke={RED} strokeWidth={5} fill="none" strokeLinejoin="round" /></svg>
+        ) : null}
+      </div>
+    </div>
+  );
+};
+
+export const DocFace: React.FC<{ scene: Extract<Scene, { type: 'docface' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.03], clamp);
+  const nr = scene.rows.length;
+  const area = R ? { l: 40, r: 1040 } : { l: 110, r: 1500 };
+  const areaW = area.r - area.l;
+  const ug = R ? 5 : 8, sg = R ? 16 : 26;
+  const pullF = cue(scene.pull, Infinity), turnF = cue(scene.turn, Infinity), goF = cue(scene.goback, Infinity), tagF = cue(scene.tags, Infinity);
+  const FLY = 18;
+  const dmgF = scene.damage ? cue(scene.damage, Infinity) : goF + 8;
+  const bins = scene.goback || scene.bins || scene.damage;
+  const binF = scene.bins ? cue(scene.bins, Infinity) : Math.min(goF, dmgF) - 15;
+  const binPos = R ? [{ x: 300, y: 1500, label: 'GO-BACK' }, { x: 780, y: 1500, label: 'DAMAGE' }] : [{ x: 1700, y: 680, label: 'GO-BACK' }, { x: 1700, y: 850, label: 'DAMAGE' }];
+  // slot layout per row; removed slots (stray, damaged) collapse once they have flown
+  const maxSlots = Math.max(...scene.rows.map((r) => r.skus.reduce((a, s) => a + s.qty, 0) + (r.stray ? 1 : 0)));
+  const maxSkus = Math.max(...scene.rows.map((r) => r.skus.length + (r.stray ? 1 : 0)));
+  const uw = Math.min(R ? 124 : 140, Math.floor((areaW - (maxSkus - 1) * sg - (maxSlots - maxSkus) * ug) / maxSlots));
+  const UH = R ? 170 : 150;
+  const hOf = (k: FaceKind = 'box') => Math.min(UH, Math.round(uw * (k === 'bottle' ? 1.35 : k === 'jar' ? 1.05 : 1.0)));
+  const pitch = R ? 290 : 210;
+  const mid = R ? 870 : 540;
+  const baseOf = (r: number) => Math.round(mid + (r - (nr - 1) / 2) * pitch + UH / 2 - 10);
+  const goneF = goF + FLY;
+  const collapse = interpolate(frame - goneF, [0, 12], [1, 0], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const collapseD = interpolate(frame - dmgF - FLY, [0, 12], [1, 0], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  type Slot = { kind: 'unit' | 'stray'; sku: number; i: number; w: number; x: number; gapAfter: number };
+  const layout = scene.rows.map((row) => {
+    const slots: Slot[] = [];
+    row.skus.forEach((s, j) => {
+      for (let i = 0; i < s.qty; i++) {
+        const removed = s.damaged === i;
+        slots.push({ kind: 'unit', sku: j, i, w: removed ? uw * collapseD : uw, x: 0, gapAfter: i < s.qty - 1 ? ug : sg });
+      }
+      if (row.stray && row.stray.after === j) slots.push({ kind: 'stray', sku: j, i: 0, w: uw * collapse, x: 0, gapAfter: sg * Math.max(collapse, 0) });
+    });
+    const tot = slots.reduce((a, s, k) => a + s.w + (k < slots.length - 1 ? s.gapAfter : 0), 0);
+    let x = area.l + (areaW - tot) / 2;
+    slots.forEach((s) => { s.x = x; x += s.w + s.gapAfter; });
+    return slots;
+  });
+  const order = (r: number, k: number) => r * 12 + k * 2;
+  const pillStyle = (tone: 'red' | 'lime' | 'amber', p: number): React.CSSProperties => ({ background: tone === 'red' ? RED : tone === 'amber' ? '#F2B84B' : C.lime, color: tone === 'red' ? '#FFFFFF' : C.ink, border: `3px solid ${C.ink}`, borderRadius: R ? 999 : 22, padding: R ? '8px 20px' : '8px 20px', fontSize: R ? 26 : 26, fontWeight: 860, transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: R ? '50% 50%' : '100% 50%', opacity: Math.min(1, p * 1.5), maxWidth: R ? 900 : 330, textAlign: R ? 'center' : 'right', lineHeight: 1.2 });
+  const flagItems: { text: string; tone: 'red' | 'lime' | 'amber'; f: number }[] = [];
+  scene.rows.forEach((row) => row.skus.forEach((s) => { if (s.count) flagItems.push({ text: s.count.text, tone: 'lime', f: cue(s.count, Infinity) }); }));
+  (scene.flags ?? []).forEach((f) => flagItems.push({ text: f.text, tone: f.tone, f: cue(f, Infinity) }));
+  flagItems.sort((a, b) => a.f - b.f);
+  const countSkus = scene.rows.flatMap((row, r) => row.skus.map((s, j) => (s.count ? { r, j, f: cue(s.count, Infinity) } : null)).filter(Boolean)) as { r: number; j: number; f: number }[];
+  const focusOf = (r: number, j: number) => {
+    const c = countSkus.find((c) => frame >= c.f && frame < c.f + 4 * fps);
+    if (!c) return 1;
+    const k = interpolate(frame - c.f, [0, 8], [0, 1], clamp) * interpolate(frame - c.f, [4 * fps - 10, 4 * fps], [1, 0], clamp);
+    return c.r === r && c.j === j ? 1 : 1 - 0.65 * k;
+  };
+  const sweep = scene.sweep;
+  const swF = sweep ? cue(sweep, Infinity) : Infinity;
+  const swDur = Math.round((sweep?.dur ?? 3) * fps);
+  return (
+    <AbsoluteFill style={{ background: '#2B2925', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 45% 50%, #4A463F 0%, #1A1815 100%)' }} />
+      {scene.title ? <div style={{ position: 'absolute', left: R ? 0 : area.l, right: R ? 0 : width - area.r, top: R ? 250 : 160, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div> : null}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '45% 55%' }}>
+        {/* bay uprights */}
+        <div style={{ position: 'absolute', left: area.l - 34, top: baseOf(0) - UH - 40, width: 16, height: baseOf(nr - 1) - baseOf(0) + UH + 110, background: '#80838B' }} />
+        <div style={{ position: 'absolute', left: area.r + 18, top: baseOf(0) - UH - 40, width: 16, height: baseOf(nr - 1) - baseOf(0) + UH + 110, background: '#80838B' }} />
+        {scene.rows.map((row, r) => {
+          const base = baseOf(r);
+          const slots = layout[r];
+          return (
+            <React.Fragment key={r}>
+              <div style={{ position: 'absolute', left: area.l - 18, top: base - UH - 8, width: areaW + 36, height: UH + 8, background: 'linear-gradient(180deg, #1C1A17, #35312B)', borderRadius: 4 }} />
+              {slots.map((sl, k) => {
+                const s = row.skus[sl.sku];
+                const fo = focusOf(r, sl.sku);
+                if (sl.kind === 'stray') {
+                  const st = row.stray!;
+                  const h = hOf(st.kind);
+                  const fp = frame >= goF ? interpolate(frame - goF, [0, FLY], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 0;
+                  const b = binPos[0];
+                  const x = sl.x + (b.x - uw / 2 - sl.x) * fp, y = base - h + (b.y + 10 - h - (base - h)) * fp - Math.sin(fp * Math.PI) * 120;
+                  return (
+                    <div key={k} style={{ position: 'absolute', left: x, top: y, transform: `rotate(${6 - 6 * fp}deg) scale(${1 - 0.45 * fp})`, transformOrigin: '50% 100%', zIndex: fp > 0 ? 5 : 1 }}>
+                      <FacePack kind={st.kind ?? 'box'} color={st.color} name={st.name} w={uw} h={h} R={R} />
+                    </div>
+                  );
+                }
+                const h = hOf(s.kind);
+                const empty = (s.empty ?? []).includes(sl.i);
+                if (empty) {
+                  const cv = s.cover;
+                  if (!cv) return null;
+                  const cF = cue(cv, Infinity), sF = cv.strike ? cue(cv.strike, Infinity) : Infinity;
+                  if (frame < cF) return null;
+                  const inP = interpolate(frame - cF - k * 2, [0, 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+                  const outP = interpolate(frame - sF - 24, [0, 12], [0, 1], clamp);
+                  const xp = frame >= sF ? interpolate(frame - sF, [0, 10], [0, 1], clamp) : 0;
+                  return (
+                    <div key={k} style={{ position: 'absolute', left: sl.x, top: base - h - 60 * (1 - inP) - 80 * outP, opacity: inP * (1 - outP) }}>
+                      <FacePack kind={s.kind ?? 'box'} color={cv.color} name={cv.name} w={uw} h={h} R={R} />
+                      {xp > 0 ? <svg style={{ position: 'absolute', left: -8, top: -8 }} width={uw + 16} height={h + 16}><path d={`M8 8 L${uw + 8} ${h + 8} M${uw + 8} 8 L8 ${h + 8}`} stroke={RED} strokeWidth={8} strokeLinecap="round" strokeDasharray={600} strokeDashoffset={600 * (1 - xp)} /></svg> : null}
+                    </div>
+                  );
+                }
+                const isBack = (s.back ?? []).includes(sl.i);
+                const pp = isBack ? interpolate(frame - pullF - order(r, k), [0, 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
+                const isTurned = (s.turned ?? []).includes(sl.i);
+                const tp = isTurned ? interpolate(frame - turnF - order(r, k), [0, 10], [0, 1], clamp) : 1;
+                const side = isTurned && tp < 0.5;
+                const sx = isTurned ? Math.max(0.08, Math.abs(Math.cos(tp * Math.PI))) : 1;
+                const dmg = s.damaged === sl.i;
+                const fp = dmg && frame >= dmgF ? interpolate(frame - dmgF, [0, FLY], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 0;
+                const b = binPos[1];
+                const sc = (0.78 + 0.22 * pp) * (1 - 0.45 * fp);
+                const x = sl.x + (b.x - uw / 2 - sl.x) * fp, y = base - h - (1 - pp) * 22 + (b.y + 10 - h - (base - h - (1 - pp) * 22)) * fp - Math.sin(fp * Math.PI) * 120;
+                const cnt = s.count ? cue(s.count, Infinity) : Infinity;
+                const ci = frame >= cnt ? spring({ frame: frame - cnt - sl.i * 8, fps, config: SPRING.pop }) : 0;
+                return (
+                  <div key={k} style={{ position: 'absolute', left: x, top: y, transform: `scale(${sc}) scaleX(${sx})`, transformOrigin: '50% 100%', filter: `brightness(${0.45 + 0.55 * pp})`, opacity: fo, zIndex: fp > 0 ? 5 : 1 }}>
+                    <FacePack kind={s.kind ?? 'box'} color={s.color} name={s.name} w={uw} h={h} side={side} damaged={dmg} R={R} />
+                    {ci > 0 ? <div style={{ position: 'absolute', left: uw / 2 - 24, top: -30, width: 48, height: 48, borderRadius: 24, background: C.lime, border: `3px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 900, color: C.ink, transform: `scale(${ci})` }}>{sl.i + 1}</div> : null}
+                  </div>
+                );
+              })}
+              {/* the shelf edge */}
+              <div style={{ position: 'absolute', left: area.l - 30, top: base, width: areaW + 60, height: 18, background: 'linear-gradient(180deg, #C9CCD2, #8E9198)', borderRadius: 3 }} />
+              {row.skus.map((s, j) => {
+                if (!s.price) return null;
+                const mine = slots.filter((sl) => sl.kind === 'unit' && sl.sku === j);
+                const x0 = mine[0].x, x1 = mine[mine.length - 1].x + uw;
+                const tw = Math.min(x1 - x0, R ? 120 : 150);
+                const fix = s.crooked ? interpolate(frame - tagF - j * 4, [0, 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
+                const off = s.crooked ? (1 - fix) * Math.min((x1 - x0) * 0.35, uw * 0.9) : 0;
+                const ring = s.crooked && frame >= tagF ? interpolate(frame - tagF - j * 4, [8, 16, 40, 50], [0, 1, 1, 0], clamp) : 0;
+                return (
+                  <div key={j} style={{ position: 'absolute', left: (x0 + x1) / 2 - tw / 2 + off, top: base + 22, width: tw, transform: `rotate(${(1 - fix) * -10}deg)`, background: '#FFFFFF', borderRadius: 5, borderLeft: `10px solid ${C.lime}`, padding: '4px 6px', fontSize: R ? 20 : 22, fontWeight: 860, color: C.ink, textAlign: 'center', opacity: focusOf(r, j), zIndex: 4, boxShadow: ring > 0 ? `0 0 0 ${5 * ring}px ${C.lime}` : '0 8px 14px -8px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>{s.price}</div>
+                );
+              })}
+            </React.Fragment>
+          );
+        })}
+        {/* working order: row by row, left to right */}
+        {frame >= swF ? scene.rows.map((_, r) => {
+          const seg = swDur / nr;
+          const p = interpolate(frame - swF - r * seg, [0, seg * 0.85], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+          const fade = interpolate(frame - swF - swDur, [fps * 1.2, fps * 1.8], [1, 0], clamp);
+          if (p <= 0) return null;
+          const y = baseOf(r) - UH * 0.5;
+          const x0 = area.l + 10, x1 = area.r - 10;
+          return (
+            <React.Fragment key={`sw${r}`}>
+              <div style={{ position: 'absolute', left: area.l - 92, top: y - 26, width: 52, height: 52, borderRadius: 26, background: C.lime, border: `3px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 900, color: C.ink, opacity: fade, zIndex: 6 }}>{r + 1}</div>
+              <svg style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: fade, zIndex: 6 }} width={1} height={1}>
+                <line x1={x0} y1={y} x2={x0 + (x1 - x0) * p} y2={y} stroke={C.lime} strokeWidth={8} strokeLinecap="round" />
+                <path d={`M${x0 + (x1 - x0) * p - 22} ${y - 18} L${x0 + (x1 - x0) * p + 4} ${y} L${x0 + (x1 - x0) * p - 22} ${y + 18}`} stroke={C.lime} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </React.Fragment>
+          );
+        }) : null}
+        {/* go-back basket and damage tray */}
+        {bins && frame >= binF ? binPos.map((b, k) => {
+          const p = spring({ frame: frame - binF - k * 4, fps, config: SPRING.pop });
+          return (
+            <div key={k} style={{ position: 'absolute', left: b.x - (R ? 140 : 120), top: b.y - 40, width: R ? 280 : 240, transform: `scale(${0.7 + 0.3 * p})`, opacity: Math.min(1, p * 1.5), zIndex: 7, pointerEvents: 'none' }}>
+              <div style={{ height: 96, borderRadius: '6px 6px 18px 18px', background: k === 0 ? 'rgba(197,248,42,0.92)' : 'rgba(224,90,80,0.92)', border: `4px solid ${C.ink}`, backgroundImage: 'repeating-linear-gradient(90deg, transparent 0 26px, rgba(21,23,28,0.25) 26px 30px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 10 }}>
+                <span style={{ background: C.ink, color: k === 0 ? C.lime : '#FFFFFF', borderRadius: 6, padding: '4px 12px', fontSize: R ? 24 : 22, fontWeight: 880, letterSpacing: '0.12em' }}>{b.label}</span>
+              </div>
+            </div>
+          );
+        }) : null}
+      </div>
+      {/* pills: facings count and flags */}
+      <div style={{ position: 'absolute', ...(R ? { left: 40, right: 40, top: 310, alignItems: 'center' } : { right: 60, width: 360, top: 200, alignItems: 'flex-end' }), display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {flagItems.filter((f) => frame >= f.f).slice(R ? -2 : -5).map((f, k) => {
+          const p = spring({ frame: frame - f.f, fps, config: SPRING.pop });
+          return <span key={k} style={pillStyle(f.tone, p)}>{f.text}</span>;
+        })}
+      </div>
     </AbsoluteFill>
   );
 };

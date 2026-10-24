@@ -637,8 +637,9 @@
           "slug": "shelf-facing-products-ko-aage-lao",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Shelf facing: products ko aage lao"
+          "status": "done",
+          "titleHi": "Shelf facing: products ko aage lao",
+          "lessonSlug": "shelf-facing"
         },
         {
           "n": 8,

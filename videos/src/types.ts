@@ -959,6 +959,40 @@ export type Scene = SceneBase &
         exit?: { x: number; y: number; at?: string; delay?: number };
       }
     | {
+        // a shelf bay front-on for facing: products pushed `back` sit small and dark until `pull` brings them to the
+        // edge (top shelf first, left to right), `turned` labels face out on `turn`, a `stray` item and `damaged`
+        // units fly to the go-back / damage bins on `goback`, crooked price tags straighten on `tags`, `count`
+        // numbers a product's facings, `sweep` traces the working order, and `cover` fills an empty slot with the
+        // wrong product until its `strike`
+        type: 'docface';
+        title?: string;
+        rows: {
+          skus: {
+            name: string;
+            color: string;
+            kind?: 'bottle' | 'box' | 'jar';
+            qty: number;
+            back?: number[];
+            turned?: number[];
+            empty?: number[];
+            damaged?: number;
+            price?: string;
+            crooked?: boolean;
+            count?: { text: string; at?: string; delay?: number };
+            cover?: { name: string; color: string; at?: string; delay?: number; strike?: { at?: string; delay?: number } };
+          }[];
+          stray?: { after: number; name: string; color: string; kind?: 'bottle' | 'box' | 'jar' };
+        }[];
+        pull?: { at?: string; delay?: number };
+        turn?: { at?: string; delay?: number };
+        goback?: { at?: string; delay?: number };
+        damage?: { at?: string; delay?: number }; // damaged packs leave on their own cue (default: just after goback)
+        tags?: { at?: string; delay?: number };
+        sweep?: { at?: string; delay?: number; dur?: number };
+        bins?: { at?: string; delay?: number };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // one shelf front-on: boxes in a row with size labels; `flip` turns the labels to face out, `swap` trades two
         // boxes into order, `flags` pin a pill over a box, the shelf edge carries a location tag
         type: 'docshelf';
