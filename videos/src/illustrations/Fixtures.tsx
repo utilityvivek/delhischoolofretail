@@ -1826,3 +1826,73 @@ export const SaleCounter: React.FC<{ x: number; width?: number; screen?: SaleScr
     </g>
   );
 };
+
+// A shop seen from the mall corridor at night: dark fascia, the glass front
+// (lit inside until `lights` drops to 0), a rolling shutter that comes down
+// to `shutter` (0 up, 1 shut) with slats and a bottom bar, and a padlock that
+// snaps on at the foot of the shutter with `padlock` (0..1).
+export const ShopFront: React.FC<{ x: number; width: number; shutter: number; lights: number; padlock: number }> = ({ x, width, shutter, lights, padlock }) => {
+  const top = FLOOR - 640;
+  const gx = x + 34, gw = width - 68;
+  const y0 = top + 128;
+  const H = FLOOR - 14 - y0;
+  const sy = y0 + H * shutter;
+  const slats = Math.max(0, Math.floor((sy - y0) / 22));
+  const lit = P.wood;
+  return (
+    <g>
+      {/* corridor ceiling lights pooling on the floor */}
+      {[x - 160, x + width / 2, x + width + 160].map((cx, i) => (
+        <ellipse key={i} cx={cx} cy={FLOOR + 90} rx={220} ry={46} fill="#FFFFFF" opacity={0.05 + 0.05 * lights} />
+      ))}
+      {/* pillars and fascia */}
+      <rect x={x} y={top} width={34} height={640 - 14} fill="#2A2D34" />
+      <rect x={x + width - 34} y={top} width={34} height={640 - 14} fill="#2A2D34" />
+      <rect x={x} y={top} width={width} height={92} rx={6} fill={P.ink} />
+      <rect x={x + 40} y={top + 34} width={24} height={24} rx={6} fill={lights > 0.5 ? P.lime : '#4A4D55'} />
+      <rect x={x + 80} y={top + 38} width={220} height={16} rx={8} fill={lights > 0.5 ? '#5A5D66' : '#33363D'} />
+      {/* glass front: lit interior fades to dark */}
+      <rect x={gx} y={top + 92} width={gw} height={640 - 14 - 92} fill="#1B1D23" />
+      <g opacity={lights}>
+        <rect x={gx} y={top + 92} width={gw} height={640 - 14 - 92} fill="#F4EEDF" />
+        <rect x={gx} y={FLOOR - 120} width={gw} height={106} fill="#E6DCC8" />
+      </g>
+      {/* racks inside, readable lit or dark */}
+      {Array.from({ length: Math.floor(gw / 70) }, (_, i) => {
+        const cx = gx + 50 + i * 70;
+        const col = [P.denim[1], P.garment[0], P.garment[4], P.denim[3], P.garment[1], P.garment[5]][i % 6];
+        return (
+          <path key={i} d={`M${cx - 26} ${top + 250} L${cx} ${top + 232} L${cx + 26} ${top + 250} L${cx + 22} ${top + 440} L${cx - 22} ${top + 440} Z`}
+            fill={col} opacity={0.25 + 0.65 * lights} />
+        );
+      })}
+      <line x1={gx} y1={top + 226} x2={gx + gw} y2={top + 226} stroke={P.steel} strokeWidth={6} opacity={0.3 + 0.6 * lights} />
+      <line x1={x + width / 2} y1={top + 92} x2={x + width / 2} y2={FLOOR - 14} stroke="#2A2D34" strokeWidth={8} />
+      {/* shutter box */}
+      <rect x={gx - 8} y={top + 92} width={gw + 16} height={36} rx={6} fill="#6C6F78" />
+      <rect x={gx - 8} y={top + 122} width={gw + 16} height={6} fill="#4E5159" />
+      {/* the shutter itself */}
+      {sy > y0 + 2 ? (
+        <g>
+          <rect x={gx} y={y0} width={gw} height={sy - y0} fill="#A4A7AE" />
+          {Array.from({ length: slats }, (_, i) => (
+            <line key={i} x1={gx} y1={y0 + 11 + i * 22} x2={gx + gw} y2={y0 + 11 + i * 22} stroke="#878A92" strokeWidth={3} />
+          ))}
+          <rect x={gx} y={sy - 20} width={gw} height={20} fill="#5C5F67" />
+          <rect x={gx + gw * 0.3 - 30} y={sy - 14} width={60} height={8} rx={4} fill="#2E3036" />
+          <rect x={gx + gw * 0.7 - 30} y={sy - 14} width={60} height={8} rx={4} fill="#2E3036" />
+        </g>
+      ) : null}
+      {/* shutter guide rails */}
+      <rect x={gx - 8} y={y0} width={10} height={H} fill="#5C5F67" />
+      <rect x={gx + gw - 2} y={y0} width={10} height={H} fill="#5C5F67" />
+      {padlock > 0 ? (
+        <g transform={`translate(${x + width / 2} ${FLOOR - 30}) scale(${0.6 + 0.4 * padlock})`} opacity={Math.min(1, padlock * 1.6)}>
+          <path d="M-16 -22 V-36 a16 16 0 0 1 32 0 V-22" fill="none" stroke="#C9CBD1" strokeWidth={8} />
+          <rect x={-26} y={-24} width={52} height={42} rx={8} fill={P.ink} />
+          <circle cx={0} cy={-6} r={6} fill={P.lime} />
+        </g>
+      ) : null}
+    </g>
+  );
+};

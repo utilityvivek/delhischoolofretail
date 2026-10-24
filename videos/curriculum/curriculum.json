@@ -557,8 +557,9 @@
           "slug": "band-karte-waqt-cash-keys-aur-security",
           "pdf": null,
           "review": true,
-          "status": "todo",
-          "titleHi": "Band karte waqt: cash, keys aur security"
+          "status": "done",
+          "titleHi": "Band karte waqt: cash, keys aur security",
+          "lessonSlug": "closing-security"
         }
       ],
       "titleHi": "Store khulna, store band hona"

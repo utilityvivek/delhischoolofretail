@@ -749,6 +749,17 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         });
         break;
       }
+      case 'dockeys': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.safe?.bag) add('whoosh', d(s.safe.bag, 0), 0.3);
+        if (s.safe?.shut) { add('click', d(s.safe.shut, 0) + 14, 0.6); add('tick', d(s.safe.shut, 0) + 34, 0.4); }
+        if (s.safe?.drawer) add('pop', d(s.safe.drawer, 0) + 2, 0.28);
+        (s.keys ?? []).forEach((k, j) => { add('tick', d(k, 10 + j * 12) + 2, 0.3); if (k.out) add('click', d(k.out, 0), 0.4); });
+        if (s.holders) add('pop', d(s.holders, 0) + 2, 0.28);
+        (s.register?.rows ?? []).forEach((r) => r.cells.forEach((c) => add('tick', d(c, 0) + 1, 0.18)));
+        (s.never ?? []).forEach((nv) => add('pop', d(nv, 0) + 2, 0.32));
+        break;
+      }
       case 'docswitch': {
         const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
         s.switches.forEach((sw, j) => {

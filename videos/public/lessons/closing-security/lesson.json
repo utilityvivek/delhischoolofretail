@@ -1,0 +1,2050 @@
+{
+  "slug": "closing-security",
+  "title": "At Closing: Cash, Keys and Security",
+  "titleHi": "Band karte waqt: cash, keys aur security",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Raat das baje. Aakhri customer ja chuka hai, aur ab store band karna hai.",
+      "say": "रात दस बजे। आख़िरी कस्टमर जा चुका है, और अब स्टोर बंद करना है।",
+      "start": 0.2,
+      "end": 5.17,
+      "marks": [
+        [
+          0.24,
+          0.48,
+          3
+        ],
+        [
+          0.64,
+          0.8,
+          2
+        ],
+        [
+          0.88,
+          1.76,
+          3
+        ],
+        [
+          1.84,
+          2.16,
+          6
+        ],
+        [
+          2.2,
+          2.56,
+          6
+        ],
+        [
+          2.6,
+          2.72,
+          2
+        ],
+        [
+          2.8,
+          2.96,
+          4
+        ],
+        [
+          3.04,
+          3.52,
+          2
+        ],
+        [
+          3.56,
+          3.68,
+          2
+        ],
+        [
+          3.72,
+          3.92,
+          2
+        ],
+        [
+          4.16,
+          4.4,
+          5
+        ],
+        [
+          4.48,
+          4.64,
+          3
+        ],
+        [
+          4.68,
+          4.92,
+          4
+        ],
+        [
+          4.96,
+          5.12,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Din ka sabse risky time yahi hai: counter par poore din ka cash hai, team thaki hui hai, aur sab ko ghar jaane ki jaldi hai.",
+      "say": "दिन का सबसे रिस्की टाइम यही है: काउंटर पर पूरे दिन का कैश है, टीम थकी हुई है, और सब को घर जाने की जल्दी है।",
+      "start": 5.704,
+      "end": 13.39,
+      "marks": [
+        [
+          5.744,
+          5.88,
+          3
+        ],
+        [
+          5.92,
+          6.16,
+          2
+        ],
+        [
+          6.24,
+          6.52,
+          4
+        ],
+        [
+          6.56,
+          6.8,
+          6
+        ],
+        [
+          6.88,
+          7.08,
+          4
+        ],
+        [
+          7.12,
+          7.36,
+          3
+        ],
+        [
+          7.4,
+          8,
+          2
+        ],
+        [
+          8.08,
+          8.4,
+          6
+        ],
+        [
+          8.44,
+          8.64,
+          2
+        ],
+        [
+          8.68,
+          8.88,
+          4
+        ],
+        [
+          8.96,
+          9.04,
+          3
+        ],
+        [
+          9.12,
+          9.2,
+          2
+        ],
+        [
+          9.28,
+          9.52,
+          3
+        ],
+        [
+          9.56,
+          10,
+          2
+        ],
+        [
+          10.04,
+          10.24,
+          3
+        ],
+        [
+          10.32,
+          10.56,
+          3
+        ],
+        [
+          10.64,
+          10.8,
+          3
+        ],
+        [
+          10.84,
+          11.28,
+          2
+        ],
+        [
+          11.32,
+          11.52,
+          2
+        ],
+        [
+          11.6,
+          11.76,
+          2
+        ],
+        [
+          11.84,
+          11.92,
+          2
+        ],
+        [
+          12,
+          12.12,
+          2
+        ],
+        [
+          12.16,
+          12.4,
+          4
+        ],
+        [
+          12.44,
+          12.52,
+          2
+        ],
+        [
+          12.56,
+          12.8,
+          5
+        ],
+        [
+          12.88,
+          13.44,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Isliye closing ki security teen hisson mein hai: cash, keys, aur aakhri lock-up.",
+      "say": "इसलिए क्लोज़िंग की सिक्योरिटी तीन हिस्सों में है: कैश, कीज़, और आख़िरी लॉक-अप।",
+      "start": 13.48,
+      "end": 19.15,
+      "marks": [
+        [
+          13.52,
+          13.92,
+          5
+        ],
+        [
+          13.94,
+          14.28,
+          9
+        ],
+        [
+          14.32,
+          14.4,
+          2
+        ],
+        [
+          14.44,
+          15.04,
+          10
+        ],
+        [
+          15.08,
+          15.28,
+          3
+        ],
+        [
+          15.307,
+          15.56,
+          7
+        ],
+        [
+          15.6,
+          15.68,
+          3
+        ],
+        [
+          15.72,
+          16.24,
+          2
+        ],
+        [
+          16.32,
+          17.04,
+          3
+        ],
+        [
+          17.12,
+          17.76,
+          4
+        ],
+        [
+          17.84,
+          18,
+          2
+        ],
+        [
+          18.08,
+          18.36,
+          6
+        ],
+        [
+          18.4,
+          19.2,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Pehla, cash. Ginti hamesha do log saath karte hain, shutter neeche hone ke baad, aur entrance se door.",
+      "say": "पहला, कैश। गिनती हमेशा दो लोग साथ करते हैं, शटर नीचे होने के बाद, और एंट्रेंस से दूर।",
+      "start": 19.24,
+      "end": 26.03,
+      "marks": [
+        [
+          19.28,
+          19.92,
+          4
+        ],
+        [
+          20,
+          20.8,
+          3
+        ],
+        [
+          20.88,
+          21.16,
+          5
+        ],
+        [
+          21.2,
+          21.68,
+          5
+        ],
+        [
+          21.76,
+          21.84,
+          2
+        ],
+        [
+          21.92,
+          22.08,
+          3
+        ],
+        [
+          22.16,
+          22.32,
+          3
+        ],
+        [
+          22.4,
+          22.64,
+          4
+        ],
+        [
+          22.68,
+          23.04,
+          3
+        ],
+        [
+          23.12,
+          23.36,
+          3
+        ],
+        [
+          23.44,
+          23.68,
+          4
+        ],
+        [
+          23.707,
+          23.88,
+          4
+        ],
+        [
+          23.92,
+          24,
+          2
+        ],
+        [
+          24.04,
+          24.48,
+          3
+        ],
+        [
+          24.52,
+          24.72,
+          2
+        ],
+        [
+          24.76,
+          25.12,
+          8
+        ],
+        [
+          25.16,
+          25.36,
+          2
+        ],
+        [
+          25.4,
+          26.08,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Gina hua cash store ke process se safe mein jaata hai, aur drawer mein raat bhar cash nahi chhoda jaata.",
+      "say": "गिना हुआ कैश स्टोर के प्रोसेस से सेफ़ में जाता है, और ड्रॉअर में रात भर कैश नहीं छोड़ा जाता।",
+      "start": 26.12,
+      "end": 32.11,
+      "marks": [
+        [
+          26.16,
+          26.4,
+          4
+        ],
+        [
+          26.44,
+          26.64,
+          3
+        ],
+        [
+          26.72,
+          26.96,
+          3
+        ],
+        [
+          27.12,
+          27.44,
+          5
+        ],
+        [
+          27.48,
+          27.6,
+          2
+        ],
+        [
+          27.627,
+          28,
+          7
+        ],
+        [
+          28.04,
+          28.24,
+          2
+        ],
+        [
+          28.28,
+          28.52,
+          4
+        ],
+        [
+          28.54,
+          28.613,
+          3
+        ],
+        [
+          28.64,
+          28.88,
+          4
+        ],
+        [
+          28.92,
+          29.28,
+          2
+        ],
+        [
+          29.32,
+          29.44,
+          2
+        ],
+        [
+          29.52,
+          29.76,
+          6
+        ],
+        [
+          29.84,
+          30.08,
+          3
+        ],
+        [
+          30.16,
+          30.4,
+          3
+        ],
+        [
+          30.48,
+          30.72,
+          2
+        ],
+        [
+          30.76,
+          31.04,
+          3
+        ],
+        [
+          31.08,
+          31.24,
+          4
+        ],
+        [
+          31.28,
+          31.48,
+          5
+        ],
+        [
+          31.52,
+          32.16,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Doosra, keys. Store ki keys sirf unhi ke paas, jinhe manager ne zimmedari di hai. Aur har baar register mein naam, time aur sign.",
+      "say": "दूसरा, कीज़। स्टोर की कीज़ सिर्फ़ उन्हीं के पास, जिन्हें मैनेजर ने ज़िम्मेदारी दी है। और हर बार रजिस्टर में नाम, टाइम और साइन।",
+      "start": 32.2,
+      "end": 41.23,
+      "marks": [
+        [
+          32.24,
+          32.96,
+          5
+        ],
+        [
+          33,
+          33.76,
+          4
+        ],
+        [
+          33.8,
+          34.08,
+          5
+        ],
+        [
+          34.12,
+          34.24,
+          2
+        ],
+        [
+          34.28,
+          34.64,
+          4
+        ],
+        [
+          34.68,
+          34.96,
+          6
+        ],
+        [
+          35,
+          35.253,
+          6
+        ],
+        [
+          35.28,
+          35.36,
+          2
+        ],
+        [
+          35.44,
+          35.84,
+          3
+        ],
+        [
+          35.88,
+          36.08,
+          7
+        ],
+        [
+          36.16,
+          36.48,
+          6
+        ],
+        [
+          36.56,
+          36.72,
+          2
+        ],
+        [
+          36.74,
+          37.2,
+          11
+        ],
+        [
+          37.28,
+          37.36,
+          2
+        ],
+        [
+          37.4,
+          37.84,
+          2
+        ],
+        [
+          37.92,
+          38.08,
+          2
+        ],
+        [
+          38.16,
+          38.24,
+          2
+        ],
+        [
+          38.32,
+          38.56,
+          3
+        ],
+        [
+          38.6,
+          38.96,
+          7
+        ],
+        [
+          39.04,
+          39.2,
+          3
+        ],
+        [
+          39.24,
+          39.84,
+          3
+        ],
+        [
+          39.88,
+          40.32,
+          4
+        ],
+        [
+          40.4,
+          40.56,
+          2
+        ],
+        [
+          40.64,
+          41.28,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "l7",
+      "tag": "serious",
+      "text": "Keys kabhi counter ke neeche ya drawer mein mat chhodiye. Aur alarm ka code kisi ke saath share nahi.",
+      "say": "कीज़ कभी काउंटर के नीचे या ड्रॉअर में मत छोड़िए। और अलार्म का कोड किसी के साथ शेयर नहीं।",
+      "start": 41.32,
+      "end": 47.39,
+      "marks": [
+        [
+          41.36,
+          41.653,
+          4
+        ],
+        [
+          41.68,
+          42,
+          3
+        ],
+        [
+          42.027,
+          42.36,
+          6
+        ],
+        [
+          42.4,
+          42.56,
+          2
+        ],
+        [
+          42.64,
+          42.96,
+          4
+        ],
+        [
+          43.12,
+          43.2,
+          2
+        ],
+        [
+          43.36,
+          43.6,
+          6
+        ],
+        [
+          43.64,
+          43.76,
+          3
+        ],
+        [
+          43.84,
+          44,
+          2
+        ],
+        [
+          44.04,
+          44.72,
+          6
+        ],
+        [
+          44.76,
+          44.88,
+          2
+        ],
+        [
+          44.96,
+          45.2,
+          6
+        ],
+        [
+          45.28,
+          45.44,
+          2
+        ],
+        [
+          45.493,
+          45.68,
+          3
+        ],
+        [
+          45.92,
+          46.16,
+          4
+        ],
+        [
+          46.2,
+          46.28,
+          2
+        ],
+        [
+          46.32,
+          46.56,
+          3
+        ],
+        [
+          46.64,
+          46.8,
+          4
+        ],
+        [
+          46.88,
+          47.44,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Teesra, lock-up. Pehle do log milkar aakhri round lete hain: trial rooms, washroom, stockroom. Koi andar to nahi reh gaya?",
+      "say": "तीसरा, लॉक-अप। पहले दो लोग मिलकर आख़िरी राउंड लेते हैं: ट्रायल रूम्स, वॉशरूम, स्टॉकरूम। कोई अंदर तो नहीं रह गया?",
+      "start": 47.48,
+      "end": 56.11,
+      "marks": [
+        [
+          47.52,
+          48.24,
+          5
+        ],
+        [
+          48.32,
+          49.12,
+          6
+        ],
+        [
+          49.16,
+          49.52,
+          4
+        ],
+        [
+          49.56,
+          49.68,
+          2
+        ],
+        [
+          49.76,
+          49.92,
+          3
+        ],
+        [
+          49.96,
+          50.4,
+          5
+        ],
+        [
+          50.44,
+          50.76,
+          6
+        ],
+        [
+          50.8,
+          50.96,
+          5
+        ],
+        [
+          51.04,
+          51.24,
+          4
+        ],
+        [
+          51.28,
+          51.76,
+          3
+        ],
+        [
+          51.787,
+          52.04,
+          6
+        ],
+        [
+          52.08,
+          52.64,
+          5
+        ],
+        [
+          52.68,
+          53.44,
+          6
+        ],
+        [
+          53.52,
+          54.4,
+          8
+        ],
+        [
+          54.44,
+          54.8,
+          3
+        ],
+        [
+          55.04,
+          55.28,
+          4
+        ],
+        [
+          55.32,
+          55.4,
+          2
+        ],
+        [
+          55.44,
+          55.52,
+          4
+        ],
+        [
+          55.56,
+          55.64,
+          2
+        ],
+        [
+          55.68,
+          56.16,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "l9",
+      "tag": "confident",
+      "text": "Phir check kijiye ki CCTV recording on hai, lights band kijiye, aur nikalte waqt alarm on.",
+      "say": "फिर चेक कीजिए कि सीसीटीवी रिकॉर्डिंग ऑन है, लाइट्स बंद कीजिए, और निकलते वक़्त अलार्म ऑन।",
+      "start": 56.2,
+      "end": 62.11,
+      "marks": [
+        [
+          56.24,
+          56.4,
+          3
+        ],
+        [
+          56.48,
+          56.64,
+          3
+        ],
+        [
+          56.68,
+          57.04,
+          5
+        ],
+        [
+          57.08,
+          57.2,
+          2
+        ],
+        [
+          57.28,
+          57.76,
+          8
+        ],
+        [
+          57.787,
+          58.16,
+          10
+        ],
+        [
+          58.32,
+          58.48,
+          2
+        ],
+        [
+          58.56,
+          59.04,
+          2
+        ],
+        [
+          59.08,
+          59.36,
+          6
+        ],
+        [
+          59.4,
+          59.52,
+          3
+        ],
+        [
+          59.6,
+          60.16,
+          5
+        ],
+        [
+          60.2,
+          60.32,
+          2
+        ],
+        [
+          60.4,
+          60.76,
+          6
+        ],
+        [
+          60.8,
+          61.2,
+          5
+        ],
+        [
+          61.28,
+          61.6,
+          6
+        ],
+        [
+          61.64,
+          62.16,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "l10",
+      "tag": "serious",
+      "text": "Aakhir mein shutter lock, aur dono saath nikalte hain. Raat ko koi bhi akele lock karke nahi jaata.",
+      "say": "आख़िर में शटर लॉक, और दोनों साथ निकलते हैं। रात को कोई भी अकेले लॉक करके नहीं जाता।",
+      "start": 62.2,
+      "end": 68.43,
+      "marks": [
+        [
+          62.24,
+          62.52,
+          5
+        ],
+        [
+          62.56,
+          62.72,
+          3
+        ],
+        [
+          62.8,
+          63.04,
+          3
+        ],
+        [
+          63.12,
+          63.6,
+          3
+        ],
+        [
+          63.68,
+          63.84,
+          2
+        ],
+        [
+          63.92,
+          64.24,
+          5
+        ],
+        [
+          64.4,
+          64.56,
+          3
+        ],
+        [
+          64.64,
+          65,
+          6
+        ],
+        [
+          65.04,
+          65.52,
+          3
+        ],
+        [
+          65.6,
+          65.84,
+          3
+        ],
+        [
+          65.92,
+          66,
+          2
+        ],
+        [
+          66.24,
+          66.4,
+          3
+        ],
+        [
+          66.48,
+          66.72,
+          2
+        ],
+        [
+          66.8,
+          67.16,
+          5
+        ],
+        [
+          67.2,
+          67.36,
+          3
+        ],
+        [
+          67.44,
+          67.68,
+          4
+        ],
+        [
+          67.72,
+          67.88,
+          4
+        ],
+        [
+          67.92,
+          68.48,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "l11",
+      "tag": "serious",
+      "text": "Aur lock ke baad shutter kisi ke kehne par dobara nahi khulta, chahe koi kahe, main staff hoon, phone andar reh gaya. Seedha manager ko call kijiye; kholna hai ya nahi, manager decide karenge.",
+      "say": "और लॉक के बाद शटर किसी के कहने पर दोबारा नहीं खुलता, चाहे कोई कहे, मैं स्टाफ़ हूँ, फ़ोन अंदर रह गया। सीधा मैनेजर को कॉल कीजिए; खोलना है या नहीं, मैनेजर डिसाइड करेंगे।",
+      "start": 68.52,
+      "end": 80.11,
+      "marks": [
+        [
+          68.56,
+          68.72,
+          2
+        ],
+        [
+          68.8,
+          69.04,
+          3
+        ],
+        [
+          69.08,
+          69.16,
+          2
+        ],
+        [
+          69.2,
+          69.6,
+          3
+        ],
+        [
+          69.68,
+          70.08,
+          3
+        ],
+        [
+          70.12,
+          70.36,
+          4
+        ],
+        [
+          70.4,
+          70.52,
+          2
+        ],
+        [
+          70.56,
+          70.8,
+          4
+        ],
+        [
+          70.88,
+          71.04,
+          2
+        ],
+        [
+          71.08,
+          71.44,
+          6
+        ],
+        [
+          71.52,
+          71.72,
+          4
+        ],
+        [
+          71.76,
+          72.4,
+          5
+        ],
+        [
+          72.44,
+          72.72,
+          4
+        ],
+        [
+          72.76,
+          72.96,
+          3
+        ],
+        [
+          73,
+          73.44,
+          3
+        ],
+        [
+          73.48,
+          73.6,
+          3
+        ],
+        [
+          73.64,
+          74,
+          6
+        ],
+        [
+          74.04,
+          74.4,
+          3
+        ],
+        [
+          74.44,
+          74.64,
+          4
+        ],
+        [
+          74.667,
+          74.88,
+          4
+        ],
+        [
+          74.92,
+          75.04,
+          2
+        ],
+        [
+          75.08,
+          75.68,
+          3
+        ],
+        [
+          75.76,
+          76.08,
+          4
+        ],
+        [
+          76.16,
+          76.52,
+          6
+        ],
+        [
+          76.56,
+          76.64,
+          2
+        ],
+        [
+          76.68,
+          76.8,
+          3
+        ],
+        [
+          76.88,
+          77.52,
+          5
+        ],
+        [
+          77.56,
+          77.92,
+          5
+        ],
+        [
+          77.96,
+          78.053,
+          2
+        ],
+        [
+          78.08,
+          78.16,
+          2
+        ],
+        [
+          78.2,
+          78.72,
+          4
+        ],
+        [
+          78.8,
+          79.12,
+          6
+        ],
+        [
+          79.16,
+          79.44,
+          6
+        ],
+        [
+          79.48,
+          80.16,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: cash do log ginein aur safe mein, keys register ke saath, aakhri round, CCTV aur alarm, aur saath nikalna.",
+      "say": "याद रखिए: कैश दो लोग गिनें और सेफ़ में, कीज़ रजिस्टर के साथ, आख़िरी राउंड, सीसीटीवी और अलार्म, और साथ निकलना।",
+      "start": 80.2,
+      "end": 89.09,
+      "marks": [
+        [
+          80.24,
+          80.4,
+          3
+        ],
+        [
+          80.48,
+          81.12,
+          4
+        ],
+        [
+          81.2,
+          81.6,
+          3
+        ],
+        [
+          81.68,
+          81.8,
+          2
+        ],
+        [
+          81.84,
+          82,
+          3
+        ],
+        [
+          82.08,
+          82.48,
+          5
+        ],
+        [
+          82.52,
+          82.64,
+          2
+        ],
+        [
+          82.72,
+          83.013,
+          4
+        ],
+        [
+          83.04,
+          83.52,
+          3
+        ],
+        [
+          83.56,
+          84,
+          4
+        ],
+        [
+          84.08,
+          84.4,
+          7
+        ],
+        [
+          84.48,
+          84.56,
+          2
+        ],
+        [
+          84.64,
+          85.2,
+          3
+        ],
+        [
+          85.28,
+          85.6,
+          6
+        ],
+        [
+          85.68,
+          86.24,
+          5
+        ],
+        [
+          86.32,
+          86.96,
+          8
+        ],
+        [
+          87,
+          87.12,
+          2
+        ],
+        [
+          87.16,
+          87.76,
+          6
+        ],
+        [
+          87.84,
+          88,
+          2
+        ],
+        [
+          88.08,
+          88.32,
+          3
+        ],
+        [
+          88.4,
+          89.04,
+          6
+        ]
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "shopfront",
+        "cast": {
+          "associate": "rohit",
+          "customer": "sneha"
+        },
+        "zoom": 0.8,
+        "focusY": 430,
+        "shutter": [
+          {
+            "v": 0
+          }
+        ],
+        "beats": [
+          {
+            "camera": 900,
+            "associate": {
+              "x": 980,
+              "snap": true,
+              "look": "left",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 760,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            }
+          },
+          {
+            "at": "l1",
+            "w": "कस्टमर",
+            "customer": {
+              "x": -300
+            },
+            "associate": {
+              "arms": "wave",
+              "mouth": "smile"
+            },
+            "delay": 2
+          },
+          {
+            "at": "l1",
+            "w": "अब",
+            "associate": {
+              "arms": "clasp",
+              "look": "forward",
+              "mouth": "neutral"
+            },
+            "delay": 3.52
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 900,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Mall · raat 10:00",
+        "delay": 0.2
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.04
+      ],
+      "visual": {
+        "set": "cashdesk",
+        "cast": {
+          "associate": "neha",
+          "customer": "rohit"
+        },
+        "clock": "10:02",
+        "zoom": 1.2,
+        "focusY": 525,
+        "alerts": {
+          "at": "l2",
+          "items": [
+            {
+              "spot": "drawer",
+              "text": "Poore din ka cash",
+              "delay": 3.58
+            }
+          ]
+        },
+        "beats": [
+          {
+            "camera": 1180,
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "forward",
+              "arms": "down"
+            },
+            "customer": {
+              "x": 1460,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l2",
+            "w": "थकी",
+            "customer": {
+              "look": "forward"
+            },
+            "delay": 4.62
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1180,
+        "focusY": 560
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Team thaki hui",
+            "icon": "user",
+            "tone": "amber",
+            "at": "l2",
+            "w": "थकी",
+            "delay": 4.62
+          },
+          {
+            "text": "Ghar ki jaldi",
+            "icon": "clock",
+            "tone": "amber",
+            "at": "l2",
+            "w": "जल्दी",
+            "delay": 6.86
+          }
+        ]
+      }
+    },
+    {
+      "type": "doctrio",
+      "from": "l3",
+      "kicker": "Closing security",
+      "items": [
+        {
+          "icon": "rupee",
+          "label": "Cash",
+          "sub": "Do log, phir safe",
+          "at": "l3",
+          "w": "कैश",
+          "delay": 2.84
+        },
+        {
+          "icon": "key",
+          "label": "Keys",
+          "sub": "Register ke saath",
+          "at": "l3",
+          "w": "कीज़",
+          "delay": 3.64
+        },
+        {
+          "icon": "lock",
+          "label": "Lock-up",
+          "sub": "Round, alarm, saath nikalna",
+          "at": "l3",
+          "w": "लॉक-अप",
+          "delay": 4.92
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l4",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "cashdesk",
+        "cast": {
+          "associate": "neha",
+          "customer": "rohit"
+        },
+        "clock": "10:10",
+        "zoom": 1.2,
+        "focusY": 525,
+        "beats": [
+          {
+            "camera": 1200,
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "down",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 1420,
+              "snap": true,
+              "look": "left",
+              "arms": "clasp"
+            }
+          },
+          {
+            "at": "l4",
+            "w": "दो",
+            "associate": {
+              "look": "right",
+              "mouth": "talk"
+            },
+            "customer": {
+              "look": "left"
+            },
+            "delay": 2.52
+          },
+          {
+            "at": "l4",
+            "w": "दूर",
+            "associate": {
+              "look": "down",
+              "mouth": "neutral",
+              "arms": "bill"
+            },
+            "delay": 6.16
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1200,
+        "focusY": 560
+      },
+      "lowerThird": {
+        "name": "Neha",
+        "role": "Cashier",
+        "side": "left",
+        "at": "l4",
+        "delay": 0.3
+      },
+      "tracker": {
+        "labels": [
+          "Do log saath",
+          "Shutter neeche",
+          "Entrance se door"
+        ],
+        "active": 0,
+        "steps": [
+          {
+            "at": "l4",
+            "w": "दो",
+            "delay": 2.52
+          },
+          {
+            "at": "l4",
+            "w": "शटर",
+            "delay": 3.88
+          },
+          {
+            "at": "l4",
+            "w": "दूर",
+            "delay": 6.16
+          }
+        ]
+      }
+    },
+    {
+      "type": "dockeys",
+      "from": "l5",
+      "title": "Back office · 10:15",
+      "safe": {
+        "bag": {
+          "at": "l5",
+          "w": "सेफ़",
+          "pad": -0.2,
+          "delay": 1.96
+        },
+        "shut": {
+          "at": "l5",
+          "w": "जाता",
+          "pad": 0.3,
+          "delay": 2.82
+        },
+        "drawer": {
+          "text": "Drawer: cash nahi",
+          "at": "l5",
+          "w": "ड्रॉअर",
+          "delay": 3.4
+        }
+      }
+    },
+    {
+      "type": "dockeys",
+      "from": "l6",
+      "title": "Key cabinet",
+      "keys": [
+        {
+          "label": "Shutter",
+          "at": "l6",
+          "w": "कीज़",
+          "delay": 0.8
+        },
+        {
+          "label": "Back door",
+          "at": "l6",
+          "w": "कीज़",
+          "pad": 0.25,
+          "delay": 1.05
+        },
+        {
+          "label": "Stockroom",
+          "at": "l6",
+          "w": "कीज़",
+          "pad": 0.5,
+          "delay": 1.3
+        },
+        {
+          "label": "Safe",
+          "at": "l6",
+          "w": "कीज़",
+          "pad": 0.75,
+          "delay": 1.55
+        }
+      ],
+      "holders": {
+        "text": "Keyholders: Priya (Manager), Rohit",
+        "at": "l6",
+        "w": "ज़िम्मेदारी",
+        "delay": 4.54
+      },
+      "register": {
+        "rows": [
+          {
+            "cells": [
+              {
+                "text": "Shutter",
+                "at": "l6",
+                "w": "रजिस्टर",
+                "delay": 6.4
+              },
+              {
+                "text": "Rohit",
+                "at": "l6",
+                "w": "नाम",
+                "delay": 7.04
+              },
+              {
+                "text": "10:24",
+                "at": "l6",
+                "w": "टाइम",
+                "delay": 7.68
+              },
+              {
+                "text": "~",
+                "at": "l6",
+                "w": "साइन",
+                "delay": 8.44
+              }
+            ]
+          }
+        ]
+      },
+      "never": [
+        {
+          "text": "Counter ke neeche",
+          "at": "l7",
+          "w": "नीचे",
+          "delay": 1.32
+        },
+        {
+          "text": "Drawer mein",
+          "at": "l7",
+          "w": "ड्रॉअर",
+          "delay": 2.04
+        },
+        {
+          "text": "Alarm code share",
+          "at": "l7",
+          "w": "शेयर",
+          "delay": 5.32
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l8",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "neha",
+          "customer": "rohit"
+        },
+        "zoom": 1.1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 1300,
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": 1800,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l8",
+            "w": "राउंड",
+            "associate": {
+              "x": 900
+            },
+            "customer": {
+              "x": 1060
+            },
+            "delay": 3.32
+          },
+          {
+            "at": "l8",
+            "w": "कोई",
+            "associate": {
+              "look": "left",
+              "mouth": "talk"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Koi hai? Store band ho raha hai."
+            },
+            "delay": 6.96
+          },
+          {
+            "at": "l8",
+            "w": "$end",
+            "pad": 0.6,
+            "bubble": null,
+            "associate": {
+              "mouth": "neutral"
+            },
+            "delay": 9.28
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1000,
+        "focusY": 520
+      },
+      "tracker": {
+        "labels": [
+          "Trial rooms",
+          "Washroom",
+          "Stockroom"
+        ],
+        "active": 0,
+        "steps": [
+          {
+            "at": "l8",
+            "w": "ट्रायल",
+            "delay": 4.31
+          },
+          {
+            "at": "l8",
+            "w": "वॉशरूम",
+            "delay": 5.2
+          },
+          {
+            "at": "l8",
+            "w": "स्टॉकरूम",
+            "delay": 6.04
+          }
+        ]
+      }
+    },
+    {
+      "type": "docswitch",
+      "from": "l9",
+      "title": "Lock-up panel",
+      "switches": [
+        {
+          "label": "CCTV",
+          "icon": "eye",
+          "at": "l9",
+          "w": "सीसीटीवी",
+          "on": {
+            "at": "l9",
+            "w": "रिकॉर्डिंग",
+            "delay": 1.59
+          },
+          "status": {
+            "kind": "ok",
+            "text": "Recording",
+            "at": "l9",
+            "w": "ऑन",
+            "delay": 2.12
+          },
+          "delay": 1.08
+        },
+        {
+          "label": "Lights",
+          "icon": "bolt",
+          "at": "l9",
+          "w": "लाइट्स",
+          "status": {
+            "kind": "ok",
+            "text": "Band",
+            "at": "l9",
+            "w": "बंद",
+            "delay": 3.2
+          },
+          "delay": 2.88
+        },
+        {
+          "label": "Alarm",
+          "icon": "volume",
+          "at": "l9",
+          "w": "अलार्म",
+          "on": {
+            "at": "l9",
+            "w": "ऑन",
+            "n": 2,
+            "delay": 5.44
+          },
+          "status": {
+            "kind": "ok",
+            "text": "Exit par set",
+            "at": "l9",
+            "w": "ऑन",
+            "pad": 0.4,
+            "n": 2,
+            "delay": 5.84
+          },
+          "delay": 5.08
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "shopfront",
+        "cast": {
+          "associate": "neha",
+          "customer": "rohit"
+        },
+        "zoom": 0.8,
+        "focusY": 430,
+        "shutter": [
+          {
+            "v": 0.55
+          },
+          {
+            "v": 1,
+            "delay": 0.1
+          }
+        ],
+        "lightsOff": {
+          "at": "l10",
+          "delay": 0.0
+        },
+        "padlock": {
+          "at": "l10",
+          "w": "लॉक",
+          "delay": 1.62,
+          "pad": 0.7
+        },
+        "beats": [
+          {
+            "camera": 900,
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "arms": "down"
+            },
+            "customer": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "arms": "down"
+            }
+          },
+          {
+            "at": "l10",
+            "w": "साथ",
+            "associate": {
+              "x": -250,
+              "look": "left"
+            },
+            "customer": {
+              "x": -80,
+              "look": "left"
+            },
+            "delay": 2.2
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 900,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Raat 10:40 · lock-up",
+        "delay": 0.2
+      }
+    },
+    {
+      "type": "docphone",
+      "from": "l11",
+      "mode": "call",
+      "title": "Priya · Store manager",
+      "sub": "Outgoing call · raat 10:52",
+      "lines": [
+        {
+          "text": "Ma'am, ek staff keh raha hai phone andar reh gaya. Shutter kholun?",
+          "from": "me",
+          "at": "l11",
+          "w": "स्टाफ़",
+          "delay": 5.12
+        },
+        {
+          "text": "Nahi, shutter nahi khulega. Phone kal subah milega.",
+          "from": "them",
+          "at": "l11",
+          "w": "खोलना",
+          "pad": 0.3,
+          "delay": 9.04
+        }
+      ]
+    },
+    {
+      "type": "stepcard",
+      "from": "l12",
+      "kicker": "Closing security",
+      "steps": [
+        "Cash do log",
+        "Keys register",
+        "Aakhri round",
+        "CCTV + alarm",
+        "Saath nikalna"
+      ],
+      "reveal": [
+        {
+          "at": "l12",
+          "w": "कैश",
+          "delay": 1
+        },
+        {
+          "at": "l12",
+          "w": "कीज़",
+          "delay": 3.36
+        },
+        {
+          "at": "l12",
+          "w": "राउंड",
+          "delay": 5.48
+        },
+        {
+          "at": "l12",
+          "w": "सीसीटीवी",
+          "delay": 6.12
+        },
+        {
+          "at": "l12",
+          "w": "निकलना",
+          "delay": 8.2
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

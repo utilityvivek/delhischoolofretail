@@ -247,15 +247,18 @@ const Callouts: React.FC<{ callouts: NonNullable<Extract<Scene, { type: 'docshot
 };
 
 // A small step rail in the corner of the shot: done steps ticked, the current one lit.
-const Tracker: React.FC<{ tracker: { labels: string[]; active: number }; top: number; right: number }> = ({ tracker, top, right }) => {
-  const { frame } = useScene();
+const Tracker: React.FC<{ tracker: { labels: string[]; active: number; steps?: { at?: string; delay?: number }[] }; top: number; right: number }> = ({ tracker, top, right }) => {
+  const { frame, fps, at } = useScene();
   const R = useLayout().isReel;
   const o = interpolate(frame, [4, 14], [0, 1], clamp);
   const d = R ? 34 : 28;
+  // with step cues, the step the voice has reached is current and the ones before it are done
+  const cue = cueOf(at, fps);
+  const active = tracker.steps ? tracker.steps.filter((st) => frame >= cue(st, Infinity)).length - 1 : tracker.active;
   return (
     <div style={{ position: 'absolute', top, ...(R ? { left: '50%', transform: 'translateX(-50%)' } : { right }), opacity: o, display: 'flex', alignItems: 'center', gap: R ? 12 : 10, background: 'rgba(14,15,18,0.72)', borderRadius: 999, padding: R ? '10px 20px' : '8px 18px', fontFamily: FONT, whiteSpace: 'nowrap' }}>
       {tracker.labels.map((l, i) => {
-        const done = i < tracker.active, cur = i === tracker.active;
+        const done = i < active, cur = i === active;
         return (
           <React.Fragment key={i}>
             {i ? <div style={{ width: R ? 22 : 20, height: 3, borderRadius: 2, background: done || cur ? C.lime : 'rgba(255,255,255,0.25)' }} /> : null}
@@ -2656,6 +2659,185 @@ export const DocHours: React.FC<{ scene: Extract<Scene, { type: 'dochours' }> }>
             );
           })() : null}
         </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- device for "At Closing: Cash, Keys and Security"
+
+// The back office in close-up. With `safe`: the open safe, the day's cash bag
+// drops in, the door swings shut with the dial spinning, and an empty till
+// drawer beside it. With `keys`: the wall key cabinet (keys hang on their hooks
+// on cue, `out` lifts one away) next to the key register, written cell by cell
+// ("~" draws a signature), and red "never" pills under it.
+export const DocKeys: React.FC<{ scene: Extract<Scene, { type: 'dockeys' }> }> = ({ scene }) => {
+  const { frame, fps, at, duration } = useScene();
+  const { width } = useVideoConfig();
+  const R = useLayout().isReel;
+  const cue = cueOf(at, fps);
+  const push = interpolate(frame, [0, duration], [1, 1.04], clamp);
+  const pop = (f: number) => (frame >= f ? spring({ frame: frame - f, fps, config: SPRING.pop }) : 0);
+  const BRASS = '#D4B062';
+  const keyShape = (s: number) => (
+    <svg width={44 * s} height={110 * s} viewBox="0 0 44 110" style={{ display: 'block', overflow: 'visible' }}>
+      <circle cx={22} cy={20} r={15} fill="none" stroke={BRASS} strokeWidth={8} />
+      <rect x={17} y={34} width={10} height={70} rx={3} fill={BRASS} />
+      <rect x={27} y={78} width={10} height={7} rx={2} fill={BRASS} />
+      <rect x={27} y={92} width={14} height={7} rx={2} fill={BRASS} />
+    </svg>
+  );
+  const kicker = scene.title ? (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: R ? 250 : 168, textAlign: 'center', fontSize: R ? 28 : 24, fontWeight: 800, letterSpacing: '0.2em', color: C.lime }}>{scene.title.toUpperCase()}</div>
+  ) : null;
+
+  // ---- safe layout
+  let safeEl: React.ReactNode = null;
+  if (scene.safe) {
+    const sw = R ? 600 : 520, sh = R ? 700 : 600;
+    const sx = R ? width / 2 - sw / 2 : width / 2 - 560, sTop = R ? 360 : 236;
+    const bagF = cue(scene.safe.bag, Infinity), shutF = cue(scene.safe.shut, Infinity), drF = cue(scene.safe.drawer, Infinity);
+    const bag = frame >= bagF ? spring({ frame: frame - bagF, fps, config: { damping: 13, stiffness: 120, mass: 0.8 } }) : 0;
+    const shut = frame >= shutF ? spring({ frame: frame - shutF, fps, config: { damping: 18, stiffness: 90, mass: 1 } }) : 0;
+    const dial = frame >= shutF ? interpolate(frame - shutF, [8, 40], [0, 300], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
+    const lockP = pop(shutF + 34);
+    const dp = pop(drF);
+    const dx = R ? width / 2 - 300 : width / 2 + 120, dTop = R ? 1130 : 366, dw = R ? 600 : 520;
+    safeEl = (
+      <>
+        <div style={{ position: 'absolute', left: sx, top: sTop, width: sw, height: sh, perspective: 1400 }}>
+          {/* body */}
+          <div style={{ position: 'absolute', inset: 0, borderRadius: 22, background: 'linear-gradient(160deg, #6A6E78 0%, #474B54 60%, #383B43 100%)', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.9), inset 0 2px 0 rgba(255,255,255,0.25)' }} />
+          {/* interior */}
+          <div style={{ position: 'absolute', left: 34, right: 34, top: 34, bottom: 34, borderRadius: 12, background: 'linear-gradient(180deg, #17191E, #24272E)', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', left: 0, right: 0, top: '58%', height: 10, background: '#555963' }} />
+            {bag > 0.01 ? (
+              <div style={{ position: 'absolute', left: '50%', top: '58%', width: R ? 230 : 200, height: R ? 200 : 176, marginLeft: R ? -115 : -100, marginTop: R ? -200 : -176, transform: `translateY(${(1 - bag) * -420}px)`, borderRadius: '30px 30px 22px 22px', background: 'linear-gradient(180deg, #A07A55, #7E5D3F)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, boxShadow: 'inset 0 -10px 0 rgba(0,0,0,0.15)' }}>
+                <div style={{ position: 'absolute', top: -14, width: 70, height: 24, borderRadius: 12, background: '#6B4E34' }} />
+                <span style={{ fontSize: R ? 64 : 56, fontWeight: 860, color: '#F4E6CF', lineHeight: 1 }}>₹</span>
+                <span style={{ fontSize: R ? 24 : 21, fontWeight: 800, color: '#F4E6CF', letterSpacing: '0.06em' }}>DAY CASH</span>
+              </div>
+            ) : null}
+          </div>
+          {/* door: hinged on the left, swings shut */}
+          <div style={{ position: 'absolute', left: 20, top: 20, width: sw - 40, height: sh - 40, transformOrigin: 'left center', transform: `rotateY(${interpolate(shut, [0, 1], [-104, 0])}deg)`, borderRadius: 16, background: 'linear-gradient(150deg, #7C808A 0%, #575B64 70%, #4A4E57 100%)', boxShadow: 'inset 0 0 0 4px #3C3F47', backfaceVisibility: 'visible' }}>
+            <div style={{ position: 'absolute', left: '50%', top: '40%', width: R ? 170 : 150, height: R ? 170 : 150, marginLeft: R ? -85 : -75, marginTop: R ? -85 : -75, borderRadius: '50%', background: 'radial-gradient(circle at 40% 35%, #D9DBE0, #8C9099)', boxShadow: '0 6px 12px rgba(0,0,0,0.4)', transform: `rotate(${dial}deg)` }}>
+              {Array.from({ length: 12 }, (_, i) => (
+                <div key={i} style={{ position: 'absolute', left: '50%', top: 8, width: 3, height: 14, marginLeft: -1.5, background: '#3A3D45', transformOrigin: `50% ${(R ? 85 : 75) - 8}px`, transform: `rotate(${i * 30}deg)` }} />
+              ))}
+              <div style={{ position: 'absolute', left: '50%', top: '50%', width: 40, height: 40, margin: -20, borderRadius: '50%', background: '#3A3D45' }} />
+            </div>
+            <div style={{ position: 'absolute', left: '50%', top: '72%', width: R ? 120 : 104, height: 16, marginLeft: R ? -60 : -52, borderRadius: 8, background: '#C9CBD1', boxShadow: '0 4px 8px rgba(0,0,0,0.4)' }} />
+          </div>
+          {lockP > 0 ? (
+            <div style={{ position: 'absolute', left: '50%', bottom: -34, transform: `translateX(-50%) scale(${0.6 + 0.4 * lockP})`, display: 'flex', alignItems: 'center', gap: 10, background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '8px 22px', fontSize: R ? 30 : 26, fontWeight: 860, whiteSpace: 'nowrap' }}>
+              <Icon name="lock" size={R ? 28 : 24} color={C.ink} /> Safe locked
+            </div>
+          ) : null}
+        </div>
+        {scene.safe.drawer && dp > 0 ? (
+          <div style={{ position: 'absolute', left: dx, top: dTop, width: dw, opacity: Math.min(1, dp * 1.5), transform: `translateY(${(1 - dp) * 30}px)` }}>
+            <div style={{ fontSize: R ? 26 : 22, fontWeight: 800, letterSpacing: '0.16em', color: '#C9CBD1', marginBottom: 12 }}>TILL DRAWER</div>
+            <div style={{ height: R ? 220 : 200, borderRadius: 14, background: 'linear-gradient(180deg, #2F3238, #24262C)', border: '6px solid #5C5F67', display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10, padding: 14, boxSizing: 'border-box' }}>
+              {Array.from({ length: 5 }, (_, i) => <div key={i} style={{ borderRadius: 8, background: '#1A1C21', boxShadow: 'inset 0 6px 10px rgba(0,0,0,0.6)' }} />)}
+            </div>
+            <div style={{ marginTop: 18, display: 'inline-flex', alignItems: 'center', gap: 10, background: C.lime, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 999, padding: '8px 22px', fontSize: R ? 30 : 26, fontWeight: 860 }}>✓ {scene.safe.drawer.text}</div>
+          </div>
+        ) : null}
+      </>
+    );
+  }
+
+  // ---- key cabinet + register layout
+  let keysEl: React.ReactNode = null;
+  if (scene.keys) {
+    const cw = R ? 760 : 560, ch = R ? 520 : 560;
+    const cx = R ? width / 2 - cw / 2 : width / 2 - 770, cTop = R ? 360 : 250;
+    const rw = R ? 960 : 900, rx = R ? width / 2 - rw / 2 : width / 2 - 130, rTop = R ? 980 : 250;
+    const n = scene.keys.length, cols = 2, rows = Math.ceil(n / cols);
+    const hp = scene.holders ? pop(cue(scene.holders, Infinity)) : 0;
+    const colW = [0.28, 0.28, 0.2, 0.24];
+    const rowH = R ? 84 : 78;
+    keysEl = (
+      <>
+        <div style={{ position: 'absolute', left: cx, top: cTop, width: cw, height: ch, borderRadius: 18, background: 'linear-gradient(160deg, #D9D7D2, #B4B0A8)', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.9)', padding: 26, boxSizing: 'border-box' }}>
+          <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 10, background: '#3A3D45', backgroundImage: 'radial-gradient(#4C5059 2px, transparent 2.5px)', backgroundSize: '22px 22px', display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}>
+            {scene.keys.map((k, i) => {
+              const kf = cue(k, 10 + i * 12);
+              const outF = k.out ? cue(k.out, Infinity) : Infinity;
+              const kin = pop(kf);
+              const out = frame >= outF ? spring({ frame: frame - outF, fps, config: SPRING.soft }) : 0;
+              const tagP = interpolate(frame - kf, [0, 8], [0, 1], clamp);
+              return (
+                <div key={i} style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 22 }}>
+                  <div style={{ width: 22, height: 22, borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, #F2F1EE, #8E8A83)', zIndex: 2 }} />
+                  <div style={{ marginTop: -18, opacity: kin * (1 - out), transform: `translateY(${(1 - kin) * -26 - out * 60}px) rotate(${(1 - kin) * 8}deg)`, transformOrigin: '50% 0' }}>{keyShape(R ? 0.95 : 1)}</div>
+                  <div style={{ position: 'absolute', bottom: R ? 14 : 18, display: 'flex', alignItems: 'center', gap: 8, opacity: tagP, background: '#FFFFFF', borderRadius: 8, padding: '4px 12px', fontSize: R ? 26 : 22, fontWeight: 820, color: C.ink, whiteSpace: 'nowrap' }}>
+                    {k.label}
+                    {out > 0.5 ? <span style={{ fontSize: R ? 20 : 17, fontWeight: 800, background: C.ink, color: C.lime, borderRadius: 6, padding: '2px 8px' }}>BAHAR</span> : null}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {scene.holders && hp > 0 ? (
+            <div style={{ position: 'absolute', left: '50%', top: -30, transform: `translateX(-50%) scale(${0.6 + 0.4 * hp})`, display: 'flex', alignItems: 'center', gap: 10, background: C.ink, color: '#FFFFFF', border: `3px solid ${C.lime}`, borderRadius: 999, padding: '8px 22px 8px 12px', fontSize: R ? 28 : 24, fontWeight: 820, whiteSpace: 'nowrap' }}>
+              <span style={{ width: R ? 38 : 34, height: R ? 38 : 34, borderRadius: '50%', background: C.lime, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="key" size={R ? 24 : 20} color={C.ink} /></span>
+              {scene.holders.text}
+            </div>
+          ) : null}
+        </div>
+        {scene.register ? (
+          <div style={{ position: 'absolute', left: rx, top: rTop, width: rw, borderRadius: 10, background: '#FBFAF6', boxShadow: '0 50px 80px -40px rgba(0,0,0,0.9)', overflow: 'hidden', transform: `rotate(${R ? 0 : 0.6}deg) scale(${push})` }}>
+            <div style={{ background: C.ink, color: C.lime, padding: R ? '18px 28px' : '16px 26px', fontSize: R ? 28 : 24, fontWeight: 840, letterSpacing: '0.16em' }}>KEY REGISTER</div>
+            <div style={{ display: 'flex', padding: '0 20px', borderBottom: '3px solid #15171C' }}>
+              {['Key', 'Naam', 'Time', 'Sign'].map((h, j) => (
+                <div key={j} style={{ width: `${colW[j] * 100}%`, padding: '12px 8px', fontSize: R ? 24 : 21, fontWeight: 800, color: '#6A6C75', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{h}</div>
+              ))}
+            </div>
+            {[...scene.register.rows, ...Array.from({ length: Math.max(0, 3 - scene.register.rows.length) }, () => ({ cells: [] as { text: string; at?: string; delay?: number }[] }))].map((row, r) => (
+              <div key={r} style={{ display: 'flex', alignItems: 'center', height: rowH, padding: '0 20px', borderBottom: '2px solid #D8D6CF' }}>
+                {[0, 1, 2, 3].map((j) => {
+                  const c = row.cells[j];
+                  const f = c ? cue(c, Infinity) : Infinity;
+                  const p = interpolate(frame - f, [0, 12], [0, 1], clamp);
+                  const sig = c?.text === '~';
+                  return (
+                    <div key={j} style={{ width: `${colW[j] * 100}%`, padding: '0 8px', fontSize: R ? 32 : 29, fontWeight: 700, color: '#1F3A8A', fontStyle: 'italic', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                      {c && p > 0 ? (sig ? (
+                        <svg width={150} height={50} viewBox="0 0 150 50"><path d="M6 34 C 20 6, 30 6, 34 30 S 52 44, 60 20 S 80 6, 86 30 S 110 40, 144 16" fill="none" stroke="#1F3A8A" strokeWidth={4} strokeLinecap="round" strokeDasharray={260} strokeDashoffset={260 * (1 - p)} /></svg>
+                      ) : c.text.slice(0, Math.ceil(c.text.length * p))) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {scene.never ? (
+          <div style={{ position: 'absolute', left: R ? width / 2 - rw / 2 : rx, top: R ? rTop + 120 + 3 * rowH + 90 + 60 : rTop + 120 + 3 * rowH + 110, width: rw, display: 'flex', flexWrap: 'wrap', gap: R ? 16 : 14 }}>
+            {scene.never.map((nv, i) => {
+              const p = pop(cue(nv, Infinity));
+              return p > 0 ? (
+                <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#FFFFFF', color: C.ink, border: `3px solid ${RED}`, borderRadius: 999, padding: '8px 22px 8px 10px', fontSize: R ? 30 : 26, fontWeight: 820, transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: 'left center' }}>
+                  <span style={{ width: R ? 36 : 32, height: R ? 36 : 32, borderRadius: '50%', background: RED, color: '#FFFFFF', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: R ? 22 : 19, fontWeight: 900 }}>✕</span>
+                  {nv.text}
+                </span>
+              ) : null;
+            })}
+          </div>
+        ) : null}
+      </>
+    );
+  }
+
+  return (
+    <AbsoluteFill style={{ background: '#22252B', overflow: 'hidden', fontFamily: FONT }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #3D414A 0%, #16181C 100%)' }} />
+      {kicker}
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 45%' }}>
+        {safeEl}
+        {keysEl}
       </div>
     </AbsoluteFill>
   );

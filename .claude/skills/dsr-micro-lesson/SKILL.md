@@ -44,6 +44,10 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   ≤28 reel, chunked through the line) with the word being spoken highlighted in lime. The highlight follows
   the voice through `marks` (per-word `[start, end, letters]`), which `npm run align` writes on every line,
   so always re-run align after a new take; without marks it falls back to a linear sweep.
+- **Every visual matches the voice (owner rule).** Each line gets a picture of exactly what is said, timed to the
+  word: if the voice says "shutter lock", the shutter comes down and the padlock snaps on; if it lists steps, they
+  light one by one. When no device can show a line faithfully, build one (or rewrite the line) rather than reuse a
+  loosely related scene.
 - **Anchor every cue.** A flag, status or insert with a `delay` but no `at` is timed from the scene's fallback
   (a route status never shows), so keep `at` on it when you hand-tune a delay. Check the last cue of a scene lands
   before the scene cuts, and that a speech bubble is not clipped at the top on a close zoom (≤1.1 with a bubble).
@@ -206,7 +210,7 @@ plain subtitles. Keep it to the logo intro/outro and the © line. Also: `stepcar
 numbered rail: `reveal` cues light each step, `active` makes it a chapter card for that step),
 `docinsert` (macro close-up on a counter: `compare` bill vs shelf tag with ringed prices and a
 difference badge, or `swap` old tag off / corrected tag on / team note), and on `docshot` a
-`tracker` (small step rail) and `freeze` (the shot stops and greys; `callouts` ring points given as
+`tracker` (small step rail; `steps` gives one cue per label so it lights as the voice names each step) and `freeze` (the shot stops and greys; `callouts` ring points given as
 frame fractions, `rx`/`ry`/`rside` for the reel), `levels` on `docshot` (live voice waveforms per
 person, loudness from `env` keyframes), `docredact` (bad line typed, redacted, better line under it),
 `docsplit` (same moment two ways, Galat/Sahi halves with focus cues; stacked on reels) and `doctrio`
@@ -234,7 +238,7 @@ figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws t
 from the entrance, a status chip per stop (`ok` / `fixed` / `note`) and a clock with each stop's `time`), `docswitch` (the store's switch plate:
 one rocker per system, labelled on cue, flipped ON with a lit LED by `on`, then a status chip), `docboard` (huddle whiteboard: rows written in marker
 on cue, key in a marker colour, optional `ring` and `tick`; keep it to 5 rows), `dochours` (back-office tablet: hourly footfall bars, then a lime
-`peak` band, an amber hatched `prep` window and a red `now` line on cue), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
+`peak` band, an amber hatched `prep` window and a red `now` line on cue), `dockeys` (back office: `safe` = cash bag drops in, door swings shut with the dial spinning, an empty till drawer chip; `keys` = wall key cabinet, keys hang on cue and `out` lifts one away, `holders` chip, a `register` written cell by cell with `~` for a signature, red `never` pills), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
 meter on reels, `meter.hideValue` hides its number when it would read as a real measurement). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
@@ -279,7 +283,7 @@ bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `q
 sale day: SEASON SALE sign, tee table with an offer standee (`offer: {text, sub}`), SALE rack, BILLING counter with a
 customer display (`screen` states: `lines`, `total`, `save` pill) and folded tees (`items` states: `{n}`); cashier at
 1540, customer at 1130; `zoom: 1.2, focusY: 525`, `reel: {zoom: 1.15, camera: 1330}`; the customer can hold a phone
-with a coupon, `arms: "coupon"`), `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
+with a coupon, `arms: "coupon"`), `shopfront` (a shop seen from the mall corridor at night: lit glass front, rolling shutter; `shutter` is a list of states (0 up, 1 shut; the first is the start, later ones ease over 1.6 s), `lightsOff` and `padlock` cues; actors stand outside, ~700–1100; use `zoom: 0.8, focusY: 430`, reel `zoom: 0.8, camera: 900`), `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
 tray, a customer pole display and the POS monitor; `tray` lists what lies in the tray state by state, `pole`
 sets the display text state by state; cashier at 1160, customer at ~600; use `zoom: 1.2, focusY: 525`,
 `reel: {zoom: 1.15, camera: 900}`), `gadget` (electronics

@@ -1,0 +1,162 @@
+{
+  "title": "At Closing: Cash, Keys and Security",
+  "subtitle": "Band karte waqt ke aakhri minute sabse risky hote hain. Cash, keys aur lock-up ka simple, roz ka tareeka.",
+  "learn": [
+    "Closing ka time risky kyon hai",
+    "Cash aur keys ko safe kaise rakhein",
+    "Lock-up ka sahi kram aur saath nikalna"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · At Closing: Cash, Keys and Security",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Din ka sabse risky time"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Raat das baje. Counter par poore din ka cash hai, team thaki hui hai, aur sab ko ghar jaane ki jaldi hai. Aisi jaldi mein hi galtiyan hoti hain: drawer mein cash reh jaata hai, key counter par chhoot jaati hai, ya koi akela lock karke nikal jaata hai."
+        },
+        {
+          "t": "rule",
+          "text": "Closing ki security teen hisson mein: cash, keys, aur aakhri lock-up.",
+          "hl": "cash, keys,",
+          "sub": "Har raat, har baar, ek hi kram"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Cash: do log, phir safe",
+              "d": "Ginti do log saath karte hain, shutter neeche hone ke baad, entrance se door. Gina hua cash store ke process se safe mein; drawer mein raat bhar cash nahi."
+            },
+            {
+              "t": "Keys: register ke saath",
+              "d": "Keys sirf un logon ke paas jinhe manager ne zimmedari di hai. Har baar register mein key, naam, time aur sign."
+            },
+            {
+              "t": "Lock-up: round, CCTV, alarm, saath",
+              "d": "Do log aakhri round lete hain, CCTV recording check, lights band, nikalte waqt alarm on, aur dono saath nikalte hain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Keys",
+          "title": "Key register kaise bharein"
+        },
+        {
+          "t": "table",
+          "title": "Key register (udaaharan)",
+          "head": [
+            "Key",
+            "Naam",
+            "Time",
+            "Sign"
+          ],
+          "rows": [
+            [
+              "Shutter",
+              "Rohit",
+              "10:24",
+              "________"
+            ],
+            [
+              "Safe",
+              "Priya (Manager)",
+              "10:15",
+              "________"
+            ],
+            [
+              "Stockroom",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Kabhi nahi",
+          "left": [
+            "Key counter ke neeche ya drawer mein",
+            "Alarm code kisi ke saath share",
+            "Akele cash ginna",
+            "Akele lock karke nikalna"
+          ],
+          "rightTitle": "Hamesha",
+          "right": [
+            "Key aapke paas ya key cabinet mein",
+            "Register mein har entry",
+            "Do log saath ginti",
+            "Dono saath nikalte hain"
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Alarm sabse aakhir mein",
+          "text": "Pehle CCTV recording check kijiye aur lights band kijiye. Alarm nikalte waqt on kijiye, taaki andar ghoomte hue alarm na baje."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Agar aisa ho",
+          "title": "Mushkil pal, seedha jawab"
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Lock ke baad koi kahe: main staff hoon, phone andar reh gaya",
+              "do": "Shutter khud mat kholiye. Manager ko call kijiye; kholna hai ya nahi, manager decide karenge.",
+              "say": "Main manager se baat karta hoon, woh bataayenge."
+            },
+            {
+              "if": "Aakhri round mein koi andar mil jaaye",
+              "do": "Akele mat uljhiye. Saathi ko saath rakhiye aur turant manager ko bataaiye.",
+              "say": "Sir, store band ho gaya hai, main aapko bahar tak le chalta hoon."
+            },
+            {
+              "if": "Key register mein ek key ki entry nahi mil rahi",
+              "do": "Usi waqt manager ko bataaiye. Subah tak intezaar mat kijiye.",
+              "say": "Ma'am, stockroom key ki entry register mein nahi hai."
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Closing security checklist (print kijiye)",
+          "cols": 2,
+          "items": [
+            "Cash do log ne gina",
+            "Cash safe mein, drawer khaali",
+            "Keys register mein entry",
+            "Koi key bahar nahi chhooti",
+            "Aakhri round: trial rooms, washroom, stockroom",
+            "CCTV recording on",
+            "Lights band",
+            "Alarm on (nikalte waqt)",
+            "Shutter lock",
+            "Dono saath nikle"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -687,7 +687,7 @@ export type Scene = SceneBase &
         talk?: { rows: { who: string; color: 'coral' | 'lime'; segments: [number, number][] }[]; at?: string; seconds: number };
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
-        tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
+        tracker?: { labels: string[]; active: number; steps?: { at?: string; delay?: number }[] }; // small step rail; active = index, labels.length = all done; steps: cue per label (lit as the voice reaches it)
         rewind?: { at?: string; delay?: number }; // from this cue the shot plays backwards at 3x under a VHS rewind look
         // a hanging tag with the promise made in this shot
         promise?: { label?: string; text: string; at?: string; delay?: number };
@@ -921,6 +921,18 @@ export type Scene = SceneBase &
     | {
         // the store's switch plate: one rocker per system, labelled on cue, flipped on with a lit LED on its
         // own cue, then an optional status chip (ok / fixed / note) under it
+        // the back office in close-up: the safe (cash bag goes in, door shuts, drawer left empty) and/or the key
+        // cabinet (keys hang on cue, `out` lifts one off its hook) beside the key register (cells written on cue,
+        // "~" draws a signature), with red "never" pills
+        type: 'dockeys';
+        title?: string;
+        safe?: { bag?: { at?: string; delay?: number }; shut?: { at?: string; delay?: number }; drawer?: { text: string; at?: string; delay?: number } };
+        keys?: { label: string; at?: string; delay?: number; out?: { at?: string; delay?: number } }[];
+        holders?: { text: string; at?: string; delay?: number };
+        register?: { rows: { cells: { text: string; at?: string; delay?: number }[] }[] };
+        never?: { text: string; at?: string; delay?: number }[];
+      }
+    | {
         type: 'docswitch';
         title?: string;
         switches: {
