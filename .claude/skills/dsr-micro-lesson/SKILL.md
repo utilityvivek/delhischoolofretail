@@ -38,6 +38,8 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   scene types, vary the opener and the recap style, and build a new scene type
   when the topic deserves one.
 - Hinglish in a professional register; warm but business-like.
+- **Captions sit just above the © line (owner rule).** Doc subtitles are anchored at the bottom of the frame,
+  directly above "© Delhi School of Retail" (landscape and reel); keep shot overlays (notes, bubbles, flags) clear of that strip.
 - **Plain, urban word choice (owner rule).** Use the everyday English word a store team actually says
   instead of formal or heavy Hindi: environment (not maahaul), percent (not pratishat), average (not
   ausat), order / sequence (not kram), temperature (not taapmaan), problem (not samasya), customer

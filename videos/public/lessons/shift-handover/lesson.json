@@ -1,0 +1,685 @@
+{
+  "slug": "shift-handover",
+  "title": "Shift Handover: Miss Nothing",
+  "titleHi": "Shift handover: kuch chhoote nahi",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Wednesday, dopahar teen baje. Mall mein ek eyewear store. Morning shift ki Ritu ja rahi hain, aur evening shift ke Rohit aa rahe hain.",
+      "say": "वेडनेसडे, दोपहर तीन बजे। मॉल में एक आईवियर स्टोर। मॉर्निंग शिफ़्ट की रितु जा रही हैं, और ईवनिंग शिफ़्ट के रोहित आ रहे हैं।",
+      "start": 0.04,
+      "end": 8.317
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Pichhle hafte bhi yahi time tha. Handover bas ek line ka hua: 'Sab theek hai, bye.'",
+      "say": "पिछले हफ़्ते भी यही टाइम था। हैंडओवर बस एक लाइन का हुआ: 'सब ठीक है, बाय।'",
+      "start": 8.824,
+      "end": 14.75
+    },
+    {
+      "id": "l3",
+      "tag": "serious",
+      "text": "Shaam chhe baje Sharma ji apna chashma lene aaye. Morning mein unhe chhe baje ka time diya gaya tha, par evening team ko kuch pata hi nahi tha.",
+      "say": "शाम छह बजे शर्मा जी अपना चश्मा लेने आए। मॉर्निंग में उन्हें छह बजे का टाइम दिया गया था, पर ईवनिंग टीम को कुछ पता ही नहीं था।",
+      "start": 14.84,
+      "end": 22.51
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Isliye shift handover zaroori hai: jaane wala associate, aane wale ko woh sab batata hai, jo agli shift ko pata hona chahiye. Likh kar, aur face to face.",
+      "say": "इसलिए शिफ़्ट हैंडओवर ज़रूरी है: जाने वाला एसोसिएट, आने वाले को वो सब बताता है, जो अगली शिफ़्ट को पता होना चाहिए। लिख कर, और फ़ेस टू फ़ेस।",
+      "start": 22.6,
+      "end": 32.157
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Handover note mein paanch cheezein. Pehli: sale. Aaj ka target, ab tak ki sale, aur kitna baaki.",
+      "say": "हैंडओवर नोट में पाँच चीज़ें। पहली: सेल। आज का टारगेट, अब तक की सेल, और कितना बाकी।",
+      "start": 32.589,
+      "end": 39.31
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Doosri: customer promises. Kaun aane wala hai, kisko call karna hai, aur kiska order ready hai.",
+      "say": "दूसरी: कस्टमर प्रॉमिसेज़। कौन आने वाला है, किसको कॉल करना है, और किसका ऑर्डर रेडी है।",
+      "start": 39.4,
+      "end": 45.71
+    },
+    {
+      "id": "l7",
+      "tag": "calm",
+      "text": "Teesri: stock. Kaunsa product khatam hai, aur kya aane wala hai.",
+      "say": "तीसरी: स्टॉक। कौनसा प्रोडक्ट ख़त्म है, और क्या आने वाला है।",
+      "start": 45.8,
+      "end": 50.335
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Chauthi: problems. Jaise card machine ka network weak hai, aur kisko report hua.",
+      "say": "चौथी: प्रॉब्लम्स। जैसे कार्ड मशीन का नेटवर्क वीक है, और किसको रिपोर्ट हुआ।",
+      "start": 50.425,
+      "end": 55.47
+    },
+    {
+      "id": "l9",
+      "tag": "calm",
+      "text": "Paanchvi: pending kaam. Jo shuru hua, par poora nahi hua.",
+      "say": "पाँचवीं: पेंडिंग काम। जो शुरू हुआ, पर पूरा नहीं हुआ।",
+      "start": 55.56,
+      "end": 59.55
+    },
+    {
+      "id": "l10",
+      "tag": "confident",
+      "text": "Phir dono saath mein floor ka ek chhota round lete hain. Rohit sawaal poochhte hain, aur note par dono sign karte hain.",
+      "say": "फिर दोनों साथ में फ़्लोर का एक छोटा राउंड लेते हैं। रोहित सवाल पूछते हैं, और नोट पर दोनों साइन करते हैं।",
+      "start": 59.64,
+      "end": 66.27
+    },
+    {
+      "id": "l11",
+      "tag": "serious",
+      "text": "Aur kabhi nahi: jaldi mein sirf 'sab theek hai' bolkar nikal jaana. Ya sab kuch yaad ke bharose chhodna.",
+      "say": "और कभी नहीं: जल्दी में सिर्फ़ 'सब ठीक है' बोलकर निकल जाना। या सब कुछ याद के भरोसे छोड़ना।",
+      "start": 66.36,
+      "end": 72.75
+    },
+    {
+      "id": "l12",
+      "tag": "warmly",
+      "text": "Shaam chhe baje Sharma ji aate hain. Rohit ko note se pata hai, aur chashma ready hai.",
+      "say": "शाम छह बजे शर्मा जी आते हैं। रोहित को नोट से पता है, और चश्मा रेडी है।",
+      "start": 72.84,
+      "end": 77.79
+    },
+    {
+      "id": "l13",
+      "tag": "confident",
+      "text": "Yaad rakhiye: handover mein sale, customer promises, stock, problems aur pending kaam. Likh kar, saath mein round lekar, aur dono ke sign ke saath.",
+      "say": "याद रखिए: हैंडओवर में सेल, कस्टमर प्रॉमिसेज़, स्टॉक, प्रॉब्लम्स और पेंडिंग काम। लिख कर, साथ में राउंड लेकर, और दोनों के साइन के साथ।",
+      "start": 77.88,
+      "end": 88.13
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "ritu",
+          "customer": "rohit"
+        },
+        "zoom": 0.9,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 1300,
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 300,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l1",
+            "w": "रितु",
+            "associate": {
+              "look": "left",
+              "mouth": "smile"
+            },
+            "delay": 5.24
+          },
+          {
+            "at": "l1",
+            "w": "ईवनिंग",
+            "customer": {
+              "x": 1440,
+              "look": "right",
+              "arms": "wave",
+              "mouth": "smile"
+            },
+            "delay": 6.56
+          },
+          {
+            "at": "l1",
+            "w": "$end",
+            "customer": {
+              "arms": "down"
+            },
+            "delay": 8.23
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1600,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Mall · eyewear store · Wednesday 3:00 pm",
+        "delay": 0.2
+      },
+      "lowerThird": {
+        "name": "Ritu",
+        "role": "Morning shift",
+        "side": "right",
+        "at": "l1",
+        "w": "रितु",
+        "delay": 5.24
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "ritu",
+          "customer": "rohit"
+        },
+        "zoom": 1.3,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1500,
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l2",
+            "w": "हैंडओवर",
+            "associate": {
+              "mouth": "talk",
+              "arms": "wave"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Sab theek hai, bye!"
+            },
+            "delay": 2.18
+          },
+          {
+            "at": "l2",
+            "w": "$end",
+            "pad": -0.4,
+            "bubble": null,
+            "associate": {
+              "x": 2600,
+              "look": "right",
+              "arms": "bag",
+              "mouth": "neutral"
+            },
+            "customer": {
+              "look": "right",
+              "arms": "open"
+            },
+            "delay": 5.58
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1600,
+        "focusY": 560
+      },
+      "grade": "mono",
+      "tag": "Pichhla hafta"
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "rohit",
+          "customer": "sharmaji"
+        },
+        "zoom": 1.2,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1500,
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "down"
+            },
+            "customer": {
+              "x": 300,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l3",
+            "w": "शर्मा",
+            "customer": {
+              "x": 1440,
+              "look": "right"
+            },
+            "delay": 1
+          },
+          {
+            "at": "l3",
+            "w": "मॉर्निंग",
+            "customer": {
+              "mouth": "talk",
+              "arms": "explain"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Mera chashma? Chhe baje bola tha."
+            },
+            "delay": 3
+          },
+          {
+            "at": "l3",
+            "w": "ईवनिंग",
+            "bubble": {
+              "who": "associate",
+              "text": "Sir, pata nahi tha…"
+            },
+            "associate": {
+              "look": "left",
+              "arms": "open"
+            },
+            "customer": {
+              "arms": "down",
+              "mouth": "neutral"
+            },
+            "delay": 5.68
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1600,
+        "focusY": 560
+      },
+      "grade": "mono",
+      "tag": "Pichhla hafta · 6:00 pm"
+    },
+    {
+      "type": "doccard",
+      "from": "l4",
+      "kicker": "Shift handover",
+      "lines": [
+        {
+          "text": "Jaane wala → aane wala",
+          "at": "l4",
+          "w": "जाने",
+          "delay": 2.4
+        },
+        {
+          "text": "Jo agli shift ko pata hona chahiye",
+          "at": "l4",
+          "w": "अगली",
+          "delay": 5.92
+        },
+        {
+          "text": "Likh kar + face to face",
+          "at": "l4",
+          "w": "लिख",
+          "delay": 7.88
+        }
+      ]
+    },
+    {
+      "type": "dochandover",
+      "from": "l5",
+      "who": {
+        "from": "Ritu",
+        "to": "Rohit"
+      },
+      "rows": [
+        {
+          "label": "Sale",
+          "text": "₹68,000 / ₹1,20,000",
+          "at": "l5",
+          "w": "टारगेट",
+          "delay": 3.81
+        },
+        {
+          "label": "Promises",
+          "text": "Sharma ji: chashma 6 baje",
+          "at": "l6",
+          "w": "कौन",
+          "delay": 2.28
+        },
+        {
+          "label": "Stock",
+          "text": "Blue-cut lens kam, kal aayega",
+          "at": "l7",
+          "w": "कौनसा",
+          "delay": 1.64
+        },
+        {
+          "label": "Problems",
+          "text": "Card machine slow, IT ko bataya",
+          "at": "l8",
+          "w": "कार्ड",
+          "delay": 2.05
+        },
+        {
+          "label": "Pending",
+          "text": "Frame wall display aadha",
+          "at": "l9",
+          "w": "जो",
+          "delay": 1.76
+        }
+      ],
+      "pass": {
+        "at": "l9",
+        "w": "$end",
+        "pad": 0.2,
+        "delay": 4.24
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "ritu",
+          "customer": "rohit"
+        },
+        "zoom": 1,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 1500,
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l10",
+            "w": "राउंड",
+            "associate": {
+              "x": 1300,
+              "look": "left",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1050,
+              "look": "right"
+            },
+            "delay": 2.12
+          },
+          {
+            "at": "l10",
+            "w": "सवाल",
+            "customer": {
+              "mouth": "talk"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Sharma ji ka order kahan hai?"
+            },
+            "associate": {
+              "mouth": "neutral"
+            },
+            "delay": 3.44
+          },
+          {
+            "at": "l10",
+            "w": "साइन",
+            "bubble": {
+              "who": "associate",
+              "text": "Pickup shelf, box 3."
+            },
+            "customer": {
+              "mouth": "smile"
+            },
+            "delay": 5.64
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.75,
+        "camera": 1300,
+        "focusY": 560
+      },
+      "lowerThird": {
+        "name": "Rohit",
+        "role": "Evening shift",
+        "side": "right",
+        "at": "l10",
+        "delay": 0.4
+      },
+      "notes": {
+        "title": "Handover",
+        "items": [
+          {
+            "text": "Saath mein round",
+            "at": "l10",
+            "w": "राउंड",
+            "delay": 2.12
+          },
+          {
+            "text": "Sawaal",
+            "at": "l10",
+            "w": "सवाल",
+            "delay": 3.44
+          },
+          {
+            "text": "Dono ke sign",
+            "at": "l10",
+            "w": "साइन",
+            "delay": 5.64
+          }
+        ]
+      }
+    },
+    {
+      "type": "docredact",
+      "from": "l11",
+      "kicker": "Kabhi nahi",
+      "rows": [
+        {
+          "bad": "'Sab theek hai, bye'",
+          "good": "Likha hua note, 5 points",
+          "at": "l11",
+          "w": "सिर्फ़",
+          "fixAt": "l11",
+          "fixDelay": 3.64,
+          "delay": 1.88
+        },
+        {
+          "bad": "Sab kuch yaad ke bharose",
+          "good": "Note par dono ke sign",
+          "at": "l11",
+          "w": "याद",
+          "fixAt": "l11",
+          "fixDelay": 5.72,
+          "delay": 4.92
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "eyewear",
+        "cast": {
+          "associate": "rohit",
+          "customer": "sharmaji"
+        },
+        "zoom": 1.2,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1500,
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "arms": "box",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 300,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "शर्मा",
+            "customer": {
+              "x": 1440,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "delay": 0.92
+          },
+          {
+            "at": "l12",
+            "w": "नोट",
+            "associate": {
+              "mouth": "talk"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Sharma ji, aapka chashma ready hai."
+            },
+            "delay": 2.52
+          },
+          {
+            "at": "l12",
+            "w": "$end",
+            "customer": {
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "delay": 5
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1600,
+        "focusY": 560
+      },
+      "grade": "warm",
+      "tag": "6:00 pm"
+    },
+    {
+      "type": "docreceipt",
+      "from": "l13",
+      "head": "SHIFT HANDOVER",
+      "items": [
+        {
+          "text": "Sale",
+          "at": "l13",
+          "w": "सेल",
+          "delay": 1.8
+        },
+        {
+          "text": "Customer promises",
+          "at": "l13",
+          "w": "कस्टमर",
+          "delay": 2.4
+        },
+        {
+          "text": "Stock",
+          "at": "l13",
+          "w": "स्टॉक",
+          "delay": 3.6
+        },
+        {
+          "text": "Problems",
+          "at": "l13",
+          "w": "प्रॉब्लम्स",
+          "delay": 4.31
+        },
+        {
+          "text": "Pending kaam",
+          "at": "l13",
+          "w": "पेंडिंग",
+          "delay": 5.24
+        }
+      ],
+      "total": {
+        "label": "Sign",
+        "value": "Ritu · Rohit",
+        "at": "l13",
+        "w": "साइन",
+        "delay": 9.16
+      },
+      "foot": "Likh kar · saath mein round"
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

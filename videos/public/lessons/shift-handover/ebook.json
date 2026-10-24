@@ -1,0 +1,147 @@
+{
+  "title": "Shift Handover: Miss Nothing",
+  "subtitle": "Jaane wala associate aane wale ko sab batata hai: likh kar, face to face, saath mein round lekar, aur dono ke sign ke saath.",
+  "learn": [
+    "Shift handover kya hai aur kyon zaroori hai",
+    "Handover note ke paanch points",
+    "Sahi handover kaise karein, aur kya kabhi nahi"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Shift Handover",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Ek line ka handover"
+        },
+        {
+          "t": "casefile",
+          "head": "Pichhla hafta",
+          "ref": "Eyewear store · Wednesday",
+          "stamp": "Udaaharan",
+          "facts": [
+            [
+              "Handover",
+              "'Sab theek hai, bye'"
+            ],
+            [
+              "Promise",
+              "Sharma ji: chashma 6 baje"
+            ],
+            [
+              "Evening team",
+              "Kuch pata nahi"
+            ],
+            [
+              "Result",
+              "Customer naraaz"
+            ]
+          ],
+          "text": "Morning mein Sharma ji ko 6 baje ka time diya gaya tha. Handover mein yeh baat aayi hi nahi. Shaam ko jab woh aaye, evening team ko na order ka pata tha, na promise ka."
+        },
+        {
+          "t": "p",
+          "text": "Shift handover ka matlab hai: jaane wala associate, aane wale ko woh sab batata hai jo agli shift ko pata hona chahiye. Ek achha handover likha hua hota hai, face to face hota hai, aur dono log us par sign karte hain. Isse koi customer promise, problem ya kaam beech mein nahi chhootta."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Paanch points",
+          "title": "Handover note mein kya likhein"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Sale",
+              "d": "Aaj ka target, ab tak ki sale, aur kitna baaki.",
+              "ex": "₹68,000 / ₹1,20,000 · baaki ₹52,000"
+            },
+            {
+              "t": "Customer promises",
+              "d": "Kaun aane wala hai, kisko call karna hai, kiska order ready hai.",
+              "ex": "Sharma ji: chashma 6 baje, pickup shelf box 3"
+            },
+            {
+              "t": "Stock",
+              "d": "Kya khatam hai, aur kya aane wala hai.",
+              "ex": "Blue-cut lens kam, kal delivery"
+            },
+            {
+              "t": "Problems",
+              "d": "Kya kharab ya slow hai, aur kisko report hua.",
+              "ex": "Card machine ka network weak, IT ko bataya"
+            },
+            {
+              "t": "Pending kaam",
+              "d": "Jo shuru hua par poora nahi hua.",
+              "ex": "Frame wall ka naya display aadha"
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Saath mein round",
+          "text": "Note dene ke baad dono 5 minute ka floor round lijiye. Aane wala associate apni aankhon se dekhe, sawaal poochhe, aur phir dono sign karein."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Sahi tareeka",
+          "title": "Kya karein, kya kabhi nahi"
+        },
+        {
+          "t": "verdicts",
+          "items": [
+            {
+              "ok": false,
+              "text": "Sab theek hai, bye!",
+              "why": "Ek line mein kuch nahi pahunchta."
+            },
+            {
+              "ok": true,
+              "text": "Yeh rahe paanch points, chaliye ek round le lein.",
+              "why": "Likha hua, face to face."
+            },
+            {
+              "ok": false,
+              "text": "Yaad rakhna, Sharma ji aayenge.",
+              "why": "Yaad ke bharose cheezein chhoot jaati hain."
+            },
+            {
+              "ok": true,
+              "text": "Sharma ji ka order box 3 mein hai, 6 baje.",
+              "why": "Kya, kahan aur kab, sab saaf."
+            }
+          ]
+        },
+        {
+          "t": "handslip",
+          "title": "Shift handover note (print kijiye)",
+          "cut": "Kaatiye, counter par rakhiye",
+          "rows": [
+            "Sale: target / ab tak / baaki",
+            "Customer promises",
+            "Stock: khatam / aane wala",
+            "Problems: kya, kisko report",
+            "Pending kaam"
+          ],
+          "foot": "Saath mein round · dono ke sign: ________ / ________"
+        }
+      ]
+    }
+  ]
+}

@@ -975,8 +975,9 @@ export const DocSubtitles: React.FC<{ lines: Line[] }> = ({ lines }) => {
   const dur = Math.max(0.01, line.end - line.start);
   const idx = Math.min(parts.length - 1, Math.floor(((t - line.start) / dur) * parts.length));
   const bar = barH(width, height);
+  // owner rule: the caption sits at the bottom, just above the © line (bottom 26 landscape / 64 reel)
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: bar ? bar + 34 : height - L.captionsY - 120, display: 'flex', justifyContent: 'center', padding: '0 80px' }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: L.isReel ? 132 : 66, display: 'flex', justifyContent: 'center', padding: '0 80px' }}>
       <div style={{ maxWidth: L.isReel ? 920 : 1400, textAlign: 'center', fontFamily: FONT, fontSize: L.isReel ? 46 : 42, fontWeight: 620, lineHeight: 1.3, color: C.surface, background: 'rgba(0,0,0,0.55)', padding: '8px 22px', borderRadius: 8, textShadow: '0 2px 6px rgba(0,0,0,0.5)' }}>
         {parts[Math.max(0, idx)]}
       </div>

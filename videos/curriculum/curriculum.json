@@ -537,8 +537,9 @@
           "slug": "shift-handover-kuch-chhoote-nahi",
           "pdf": "Template: shift handover note",
           "review": false,
-          "status": "todo",
-          "titleHi": "Shift handover: kuch chhoote nahi"
+          "status": "done",
+          "titleHi": "Shift handover: kuch chhoote nahi",
+          "lessonSlug": "shift-handover"
         },
         {
           "n": 6,
