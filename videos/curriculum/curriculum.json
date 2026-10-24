@@ -719,7 +719,8 @@
           "review": false,
           "status": "done",
           "titleHi": "Folding aur hanging standards",
-          "lessonSlug": "folding-hanging"
+          "lessonSlug": "folding-hanging-doc",
+          "voxSlug": "folding-hanging"
         },
         {
           "n": 5,

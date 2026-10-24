@@ -962,6 +962,7 @@ export type Scene = SceneBase &
         // Vox mode: a store shot as a taped print on paper, with hand-drawn circles, arrows and torn-paper notes
         // (`notes` x / y = the point to circle, tx / ty = the label, all fractions of the print; `reel` overrides)
         type: 'voxphoto';
+        plain?: boolean; // house style instead of the Vox paper look
         visual: Visual;
         reel?: { zoom?: number; camera?: number; focusY?: number };
         head?: string;
@@ -974,6 +975,7 @@ export type Scene = SceneBase &
     | {
         // Vox mode: a big serif statement line by line, `hl` highlighted, then torn paper `chips`
         type: 'voxtitle';
+        plain?: boolean; // house style instead of the Vox paper look
         kicker?: string;
         lines: { text: string; hl?: string; at?: string; delay?: number }[];
         chips?: { text: string; at?: string; delay?: number }[];
@@ -982,6 +984,7 @@ export type Scene = SceneBase &
         // Vox mode: a T-shirt folded on a board; `steps` light in order and drive the stages:
         // lay face down, board on, sides in, bottom up, flip, logo circled
         type: 'voxfold';
+        plain?: boolean; // house style instead of the Vox paper look
         kicker?: string;
         head: string;
         hl?: string;
@@ -992,6 +995,7 @@ export type Scene = SceneBase &
         // Vox mode: a folded stack on a table, messy (shuffled, crooked, `extra` pieces over the limit) until `fix`;
         // `notes` add the fold-edge arrow, size tags, the max-height line or the alignment line with a hand label
         type: 'voxstack';
+        plain?: boolean; // house style instead of the Vox paper look
         kicker?: string;
         head: string;
         hl?: string;
@@ -1006,6 +1010,7 @@ export type Scene = SceneBase &
         // pop size dividers, `spacing` opens a crowded rail; `zoom` circles one item in close-up whose `fixes` close the
         // buttons, straighten the collar and tuck the tag; `notes` point at an item from above (or below with `low`)
         type: 'voxrail';
+        plain?: boolean; // house style instead of the Vox paper look
         kicker?: string;
         head: string;
         hl?: string;
@@ -1021,6 +1026,7 @@ export type Scene = SceneBase &
     | {
         // Vox mode: a face-out arm: the full `look` in front on cue, then the same product behind in `sizes` order
         type: 'voxfaceout';
+        plain?: boolean; // house style instead of the Vox paper look
         kicker?: string;
         head: string;
         hl?: string;
@@ -1034,6 +1040,7 @@ export type Scene = SceneBase &
     | {
         // Vox mode: torn "Agar…" cards, each with an arrow to a sticky note of what to do (`then`)
         type: 'voxifthen';
+        plain?: boolean; // house style instead of the Vox paper look
         kicker?: string;
         head: string;
         hl?: string;
@@ -1042,6 +1049,7 @@ export type Scene = SceneBase &
     | {
         // Vox mode: recap on a ruled notebook page, each row highlighted and ticked on cue
         type: 'voxlist';
+        plain?: boolean; // house style instead of the Vox paper look
         head: string;
         rows: { text: string; at?: string; delay?: number }[];
       }

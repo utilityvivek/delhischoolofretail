@@ -14,6 +14,14 @@ export const SERIF = 'DM Serif Display';
 export const HAND = 'Caveat';
 type Cue = { at?: string; delay?: number };
 
+// `plain: true` on a vox scene draws it in the house style instead: clean light paper, no grain or vignette,
+// Bricolage instead of the serif and the handwriting, lime highlighter
+export const VoxLook = React.createContext(false);
+const PLAIN_VARS = { '--vox-serif': FONT, '--vox-sw': 800, '--vox-hand': FONT, '--vox-hw': 800, '--vox-hs': 0.8 } as React.CSSProperties;
+const VOX_VARS = { '--vox-serif': 'DM Serif Display', '--vox-sw': 400, '--vox-hand': 'Caveat', '--vox-hw': 700, '--vox-hs': 1 } as React.CSSProperties;
+const HANDF = { fontFamily: 'var(--vox-hand)', fontWeight: 'var(--vox-hw)' as unknown as number };
+const hs = (n: number) => `calc(${n}px * var(--vox-hs))`;
+
 const useVox = () => {
   const s = useScene();
   const { fps } = s;
@@ -41,9 +49,11 @@ export const torn = (seed: string, jag = 1.6, n = 14) => {
 // paper, fibres, grain and vignette
 export const VoxPaper: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const { frame } = useScene();
+  const plain = React.useContext(VoxLook);
   const seed = Math.floor(frame / 2) % 7;
+  if (plain) return <AbsoluteFill style={{ background: '#F6F6F2', overflow: 'hidden', fontFamily: FONT, ...PLAIN_VARS }}>{children}</AbsoluteFill>;
   return (
-    <AbsoluteFill style={{ background: V.paper, overflow: 'hidden', fontFamily: FONT }}>
+    <AbsoluteFill style={{ background: V.paper, overflow: 'hidden', fontFamily: FONT, ...VOX_VARS }}>
       <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.5, mixBlendMode: 'multiply' }}>
         <filter id="vfib"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves={3} seed={3} /><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.35  0 0 0 0.28 0" /></filter>
         <rect width="100%" height="100%" filter="url(#vfib)" />
@@ -59,9 +69,12 @@ export const VoxPaper: React.FC<{ children?: React.ReactNode }> = ({ children })
 };
 
 // highlighter behind text: p = 0..1 sweep
-export const Hl: React.FC<{ p: number; color?: string; children: React.ReactNode }> = ({ p, color = V.hl, children }) => (
-  <span style={{ backgroundImage: `linear-gradient(${color}, ${color})`, backgroundRepeat: 'no-repeat', backgroundSize: `${p * 100}% 0.58em`, backgroundPosition: '0 82%', padding: '0 0.08em', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>{children}</span>
+export const Hl: React.FC<{ p: number; color?: string; children: React.ReactNode }> = ({ p, color, children }) => (
+  <HlSpan p={p} color={color}>{children}</HlSpan>
 );
+const HlSpan: React.FC<{ p: number; color?: string; children: React.ReactNode }> = ({ p, color: c0, children }) => { const color = c0 ?? (React.useContext(VoxLook) ? '#C9F73A' : V.hl); return (
+  <span style={{ backgroundImage: `linear-gradient(${color}, ${color})`, backgroundRepeat: 'no-repeat', backgroundSize: `${p * 100}% 0.58em`, backgroundPosition: '0 82%', padding: '0 0.08em', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>{children}</span>
+); };
 
 export const Tape: React.FC<{ x: number; y: number; w?: number; rot?: number }> = ({ x, y, w = 110, rot = -8 }) => (
   <div style={{ position: 'absolute', left: x - w / 2, top: y - 16, width: w, height: 32, background: 'rgba(236,226,196,0.78)', boxShadow: '0 1px 3px rgba(0,0,0,0.18)', transform: `rotate(${rot}deg)`, clipPath: torn(`t${x}${y}`, 8, 6), zIndex: 6 }} />
@@ -111,7 +124,7 @@ export const VoxHead: React.FC<{ kicker?: string; text: string; hl?: string; f: 
   return (
     <div style={{ position: 'absolute', left: R ? 50 : 120, right: R ? 50 : 120, top: R ? 272 : 166, zIndex: 8, opacity: a, transform: `translateY(${(1 - a) * 10}px)` }}>
       {kicker ? <div style={{ fontSize: R ? 24 : 20, fontWeight: 800, letterSpacing: '0.22em', color: V.red, textTransform: 'uppercase', marginBottom: 4 }}>{kicker}</div> : null}
-      <div style={{ fontFamily: SERIF, fontSize: R ? 58 : 52, lineHeight: 1.05, color: V.ink }}>
+      <div style={{ fontFamily: 'var(--vox-serif)', fontWeight: 'var(--vox-sw)' as unknown as number, fontSize: R ? 58 : 52, lineHeight: 1.05, color: V.ink }}>
         {i >= 0 ? <>{text.slice(0, i)}<Hl p={frame >= f ? hp : 0}>{hl}</Hl>{text.slice(i + (hl?.length ?? 0))}</> : text}
       </div>
     </div>
@@ -119,7 +132,7 @@ export const VoxHead: React.FC<{ kicker?: string; text: string; hl?: string; f: 
 };
 
 const HandNote: React.FC<{ x: number; y: number; text: string; p: number; color?: string; size?: number; rot?: number; align?: 'left' | 'center' | 'right' }> = ({ x, y, text, p, color = V.ink, size = 46, rot = -3, align = 'center' }) => (
-  <div style={{ position: 'absolute', left: x, top: y, transform: `translate(${align === 'center' ? '-50%' : align === 'right' ? '-100%' : '0'}, -50%) rotate(${rot}deg)`, fontFamily: HAND, fontWeight: 700, fontSize: size, color, whiteSpace: 'nowrap', opacity: Math.min(1, p * 2), zIndex: 9, lineHeight: 1 }}>{text}</div>
+  <div style={{ position: 'absolute', left: x, top: y, transform: `translate(${align === 'center' ? '-50%' : align === 'right' ? '-100%' : '0'}, -50%) rotate(${rot}deg)`, ...HANDF, fontSize: hs(size), color, whiteSpace: 'nowrap', opacity: Math.min(1, p * 2), zIndex: 9, lineHeight: 1 }}>{text}</div>
 );
 
 type Note = Cue & { x: number; y: number; r?: number; tx: number; ty: number; text: string; tone?: 'red' | 'ink' | 'green'; reel?: { x: number; y: number; tx: number; ty: number } };
@@ -152,7 +165,7 @@ const Notes: React.FC<{ notes: Note[]; ox: number; oy: number; w: number; h: num
         const col = n.tone === 'green' ? V.green : n.tone === 'ink' ? V.ink : V.red;
         return frame >= f ? (
           <div key={k} style={{ position: 'absolute', left: ox + g.tx * w, top: oy + g.ty * h, transform: 'translate(-50%, -50%)', zIndex: 10 }}>
-            <div style={{ background: V.card, padding: '4px 16px 8px', clipPath: torn(`n${k}${n.text}`, 5, 8), fontFamily: HAND, fontWeight: 700, fontSize: R ? 46 : 44, color: col, whiteSpace: 'nowrap', opacity: ease(f + 4, 8), boxShadow: '0 3px 6px rgba(0,0,0,0.2)' }}>{n.text}</div>
+            <div style={{ background: V.card, padding: '4px 16px 8px', clipPath: torn(`n${k}${n.text}`, 5, 8), ...HANDF, fontSize: hs(R ? 46 : 44), color: col, whiteSpace: 'nowrap', opacity: ease(f + 4, 8), boxShadow: '0 3px 6px rgba(0,0,0,0.2)' }}>{n.text}</div>
           </div>
         ) : null;
       })}
@@ -192,7 +205,7 @@ export const VoxTitle: React.FC<{ scene: Extract<Scene, { type: 'voxtitle' }> }>
   return (
     <VoxPaper>
       {scene.kicker ? <div style={{ position: 'absolute', left: 0, right: 0, top: top - (R ? 70 : 60), textAlign: 'center', fontSize: R ? 26 : 22, fontWeight: 800, letterSpacing: '0.24em', color: V.red, opacity: ease(0, 10) }}>{scene.kicker.toUpperCase()}</div> : null}
-      <div style={{ position: 'absolute', left: R ? 50 : 140, right: R ? 50 : 140, top, textAlign: 'center', fontFamily: SERIF, fontSize: R ? 84 : 92, lineHeight: 1.08, color: V.ink, zIndex: 5 }}>
+      <div style={{ position: 'absolute', left: R ? 50 : 140, right: R ? 50 : 140, top, textAlign: 'center', fontFamily: 'var(--vox-serif)', fontWeight: 'var(--vox-sw)' as unknown as number, fontSize: R ? 84 : 92, lineHeight: 1.08, color: V.ink, zIndex: 5 }}>
         {scene.lines.map((l, k) => {
           const f = cue(l, k * 8);
           const a = ease(f, 10);
@@ -282,7 +295,7 @@ export const VoxFold: React.FC<{ scene: Extract<Scene, { type: 'voxfold' }> }> =
           const cur = on && (k === fs.length - 1 || frame < fs[k + 1]);
           return (
             <div key={k} style={{ display: 'flex', alignItems: 'baseline', gap: 18, marginBottom: R ? 10 : 16, opacity: on ? 1 : 0.28, fontSize: R ? 42 : 44, fontWeight: 760, color: V.ink, ...(R && k % 2 ? { marginLeft: 0 } : {}) }}>
-              <span style={{ fontFamily: HAND, fontWeight: 700, fontSize: R ? 54 : 56, color: V.red, width: 36 }}>{k + 1}</span>
+              <span style={{ ...HANDF, fontSize: hs(R ? 54 : 56), color: V.red, width: 36 }}>{k + 1}</span>
               <span><Hl p={cur ? ease(fs[k], 12) : 0}>{s.label}</Hl></span>
             </div>
           );
@@ -501,7 +514,7 @@ export const VoxRail: React.FC<{ scene: Extract<Scene, { type: 'voxrail' }> }> =
         const pos = R ? { left: 120 + k * 0, top: Z.cy + Z.r + 40 + k * 58 } : { left: Z.cx - Z.r, top: Z.cy + Z.r + 30 + k * 54 };
         return (
           <div key={k} style={{ position: 'absolute', ...pos, ...(R ? { left: Z.cx - 220 } : {}), display: 'flex', gap: 12, alignItems: 'center', fontSize: R ? 40 : 36, fontWeight: 800, color: V.ink, zIndex: 6, opacity: ease(f, 8) }}>
-            <span style={{ fontFamily: HAND, fontSize: R ? 52 : 48, color: V.green }}>✓</span><Hl p={ease(f + 4, 10)}>{fx.label}</Hl>
+            <span style={{ ...HANDF, fontSize: hs(R ? 52 : 48), color: V.green }}>✓</span><Hl p={ease(f + 4, 10)}>{fx.label}</Hl>
           </div>
         );
       }) : null}
@@ -569,7 +582,7 @@ export const VoxIfThen: React.FC<{ scene: Extract<Scene, { type: 'voxifthen' }> 
         return (
           <React.Fragment key={k}>
             <Card x={R ? 60 : 150} y={y} w={R ? 620 : 640} rot={k % 2 ? 1.5 : -1.5} seed={`if${k}${r.text}`} p={pop(f)}>
-              <div style={{ fontFamily: HAND, fontSize: R ? 40 : 36, color: V.red, lineHeight: 1 }}>Agar…</div>
+              <div style={{ ...HANDF, fontSize: hs(R ? 40 : 36), color: V.red, lineHeight: 1 }}>Agar…</div>
               <div style={{ fontSize: R ? 40 : 38, fontWeight: 800, color: V.ink, lineHeight: 1.12 }}>{r.text}</div>
             </Card>
             <svg width={1920} height={1920} style={{ position: 'absolute', left: 0, top: 0, zIndex: 5, overflow: 'visible', pointerEvents: 'none' }}>
@@ -593,13 +606,13 @@ export const VoxList: React.FC<{ scene: Extract<Scene, { type: 'voxlist' }> }> =
     <VoxPaper>
       <div style={{ position: 'absolute', left: P.x, top: P.y, width: P.w, height: P.h, transform: 'rotate(-0.8deg)', background: `repeating-linear-gradient(180deg, transparent 0 ${P.row - 3}px, rgba(47,98,200,0.22) ${P.row - 3}px ${P.row}px), #FCFAF4`, backgroundPosition: `0 ${R ? 150 : 108}px`, boxShadow: '0 24px 40px -16px rgba(50,35,10,0.5)', clipPath: torn('page', 0.8, 20), zIndex: 3 }}>
         <div style={{ position: 'absolute', left: R ? 110 : 120, top: 0, bottom: 0, width: 3, background: 'rgba(228,71,47,0.45)' }} />
-        <div style={{ position: 'absolute', left: R ? 140 : 150, top: R ? 40 : 26, fontFamily: SERIF, fontSize: R ? 62 : 54, color: V.ink }}>{scene.head}</div>
+        <div style={{ position: 'absolute', left: R ? 140 : 150, top: R ? 40 : 26, fontFamily: 'var(--vox-serif)', fontWeight: 'var(--vox-sw)' as unknown as number, fontSize: R ? 62 : 54, color: V.ink }}>{scene.head}</div>
         {scene.rows.map((r, k) => {
           const f = cue(r, 10 + k * 20);
           const on = frame >= f;
           return (
             <div key={k} style={{ position: 'absolute', left: R ? 140 : 150, right: 40, top: (R ? 150 : 108) + k * P.row + P.row * 0.18, height: P.row * 0.8, display: 'flex', alignItems: 'center', fontSize: R ? 44 : 40, fontWeight: 780, color: V.ink, opacity: on ? 1 : 0.18 }}>
-              <span style={{ position: 'absolute', left: R ? -100 : -110, fontFamily: HAND, fontSize: R ? 70 : 62, color: V.green, opacity: on ? ease(f + 6, 6) : 0 }}>✓</span>
+              <span style={{ position: 'absolute', left: R ? -100 : -110, ...HANDF, fontSize: hs(R ? 70 : 62), color: V.green, opacity: on ? ease(f + 6, 6) : 0 }}>✓</span>
               <Hl p={on ? ease(f, 14) : 0}>{r.text}</Hl>
             </div>
           );

@@ -326,6 +326,9 @@ collar, tuck the tag; `notes` point at an item, `low` from below, `lx` landscape
 (face-out arm: full `look` in front, `sizes` behind on `backs`), `voxifthen` ("Agar…" cards → sticky note
 of what to do), `voxlist` (recap on a ruled notebook page, rows highlighted and ticked). Paper ticks and
 whooshes come from `sound.ts` automatically for every cue. First lesson in this style: `folding-hanging`.
+Any vox device takes `plain: true` to draw in the house style instead (clean light paper, Bricolage, lime
+highlighter, no grain), so the fold, stack, rail and face-out animations work in a normal doc lesson too:
+`folding-hanging-doc` is the same lesson and audio in the usual style (the curriculum points to it).
 The moving grain makes Vox renders ~100 MB; after `render`, re-encode both MP4s with
 `ffmpeg -i in.mp4 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4`
 (~7–8 MB, audio untouched), then run the audio check.
