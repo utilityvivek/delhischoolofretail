@@ -1054,6 +1054,28 @@ export type Scene = SceneBase &
         rows: { text: string; at?: string; delay?: number }[];
       }
     | {
+        // offer signage on a detailed personal-care bay (shelf 0 shampoo, 1 soap, 2 face wash; slot 0..1 along the
+        // shelf): `signs` are `talker` cards at the shelf edge, `wobbler` discs or the `header` board; a `problem`
+        // (far / cover / expired / handwritten / torn / extra) is ringed on `mark` and resolved on `fix` (move to
+        // `fixTo`, `fixText` / `fixSub` reprint, or `remove`); `pos` compares sign and billing price, `match` fixes it
+        type: 'docsigns';
+        title?: string;
+        bay?: string;
+        signs?: { kind: 'talker' | 'wobbler' | 'header'; text: string; sub?: string; color?: string; shelf?: number; slot?: number; problem?: 'far' | 'cover' | 'expired' | 'handwritten' | 'torn' | 'extra'; on?: { at?: string; delay?: number }; mark?: { at?: string; delay?: number }; fix?: { at?: string; delay?: number }; fixTo?: { shelf: number; slot: number }; fixText?: string; fixSub?: string; remove?: boolean }[];
+        pos?: { item: string; sign: string; bill: string; at?: string; delay?: number; match?: { at?: string; delay?: number } };
+        spot?: { at?: string; delay?: number };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // the recap whiteboard (owner rule: every lesson's recap uses it): marker title + optional red `sub`, rows
+        // written left to right on cue with a marker riding the line, a hand-drawn box ticked green; `star` circles a
+        // row in red; `color` red / blue for a row's ink; 7+ rows go in two columns on landscape
+        type: 'docrecap';
+        title: string;
+        sub?: string;
+        rows: { text: string; color?: 'red' | 'blue'; star?: boolean; at?: string; delay?: number }[];
+      }
+    | {
         // a styling studio with one large mannequin: `look` colours per part (bottom churidar, top kurta with `trim`,
         // layer dupatta, shoes juttis, bag potli); parts in `has` are on from the start, `wear` drops parts in on cue;
         // `issues` (creases / baggy / tag) are fixed by `fixes` (creases = steamer sweep); `clip` shows the back-clip

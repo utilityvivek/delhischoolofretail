@@ -791,6 +791,19 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         walk(s, '');
         break;
       }
+      case 'docsigns': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        (s.signs ?? []).forEach((g) => { if (g.on) add('pop', d(g.on) + 2, 0.22); if (g.mark) add('click', d(g.mark) + 2, 0.28); if (g.fix) add('whoosh-soft', d(g.fix), 0.24); });
+        if (s.pos) { add('tick', d(s.pos) + 2, 0.26); if (s.pos.match) add('chime', d(s.pos.match) + 4, 0.26); }
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f) + 2, 0.28));
+        break;
+      }
+      case 'docrecap': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d({}) + 4, 0.18);
+        s.rows.forEach((r) => { add('tick', d(r) + 1, 0.18); add('pop', d(r) + 24, 0.22); });
+        break;
+      }
       case 'docmannequin': {
         const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
         (s.wear ?? []).forEach((w) => add('whoosh-soft', d(w), 0.22));
