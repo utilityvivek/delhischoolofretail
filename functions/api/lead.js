@@ -1,6 +1,6 @@
 // POST /api/lead
 // Saves a message from one of the site's forms (contact, campus hiring,
-// sponsorship, data-protection requests, practice-lab waitlist, paid course
+// team training, data-protection requests, practice-lab waitlist, paid course
 // interest) to the `leads` collection. Nobody can read that collection from
 // the browser; the team reads it in the Firebase console.
 //
@@ -13,7 +13,6 @@ import { firestore, adminConfigured, inTransaction } from '../_lib/firestore.js'
 const TYPES = {
   contact: ['topic'],
   hiring: ['roles', 'cities', 'hires', 'timeline'],
-  sponsor: ['sponsorType', 'courses', 'seats'],
   'data-request': ['requestType'],
   waitlist: ['tool'],
   'course-interest': ['courseId', 'courseTitle']
@@ -21,7 +20,7 @@ const TYPES = {
 // These need a message from the person
 const NEEDS_MESSAGE = new Set(['contact', 'data-request']);
 // These need the organisation's name
-const NEEDS_COMPANY = new Set(['hiring', 'sponsor']);
+const NEEDS_COMPANY = new Set(['hiring']);
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;

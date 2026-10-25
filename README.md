@@ -4,7 +4,7 @@ Learning for India's retail workforce, on two addresses served by **one Cloudfla
 
 | Address | What lives there |
 |---|---|
-| **delhischoolofretail.com** (the website) | Home, about, contact, campus hiring, sponsor a course, policies, certificate and resume verification. No sign-in and no Firebase library: it reads public course and certificate data directly. |
+| **delhischoolofretail.com** (the website) | Home, about, contact, campus hiring, blog, policies, certificate and resume verification. No sign-in and no Firebase library: it reads public course and certificate data directly. |
 | **app.delhischoolofretail.com** (the app) | Sign-in, courses and lessons, learner home, My learning, leaderboard, resume builder, practice lab, instructor portal. The installable app (PWA) lives here. |
 
 - **Which page lives where:** `js/sites.js` (one list, used by the browser and the server).
@@ -25,15 +25,16 @@ The split is **off** until step 4, so the live site keeps working on one address
 
 ```
 delhischoolofretail/
-├── index.html, about.html, contact.html, hire.html, sponsor.html     # website
+├── index.html, about.html, contact.html, hire.html, blog.html, blog/  # website
 ├── terms.html, privacy.html, refund.html, shipping.html, data-protection.html
 ├── verify.html, resume-view.html, 404.html                           # website (public checks)
 ├── learn.html, login.html, instructor-login.html, courses.html, course.html,
 ├── dashboard.html, leaderboard.html, resume.html, practice.html, instructor.html, offline.html   # app
-├── assets/  (style.css, icons/, screens/)
-├── js/      (sites.js, util.js, firebase.js, public-db.js, game.js, forms.js, business.js, ...)
-├── functions/  (_middleware.js router, api/ server code)
-├── _headers, _routes.json, manifest.webmanifest, sw.js
+├── assets/  (style.css, blog.css, icons/, screens/, blog/ covers, og/ share image)
+├── js/      (sites.js, util.js, theme.js, firebase.js, public-db.js, game.js, forms.js, business.js, blog-posts.js, ...)
+├── functions/  (_middleware.js router, api/ server code, sitemap.xml.js, ads.txt.js)
+├── _headers, _redirects, _routes.json, manifest.webmanifest, sw.js, robots.txt, favicon.ico
+├── .claude/  (Claude Code skills; never served by the website)
 ├── firestore.rules
 └── README.md
 ```
@@ -192,13 +193,32 @@ To refresh the screenshots or icons after a redesign, regenerate the PNGs at the
 `terms.html`, `privacy.html` (written for the DPDP Act, 2023), `refund.html` (cancellation and refunds), `shipping.html` (digital delivery), `data-protection.html` (data rights and requests, Grievance Officer), plus `about.html` and `contact.html`. They link to each other at the top. **Have a lawyer review them** before you rely on them: refund windows, the 12-month access period, the 18+ age limit and New Delhi courts are defaults to confirm.
 
 ### Forms → `leads` collection
-Contact, campus hiring (`hire.html`), sponsorship (`sponsor.html`), data requests, practice-lab waitlist and "tell me when I can buy" all post to `/api/lead` (`functions/api/lead.js`), which saves them to the `leads` collection with `status: "new"`. Read them in Firebase console → Firestore → `leads`. Browsers can't read or write that collection. The endpoint checks fields, requires the consent box, ignores bots (hidden `website` field), only accepts posts from this site, and allows 5 messages per visitor every 10 minutes (the IP is stored only as a hash in `rate/`). It needs `FIREBASE_SERVICE_ACCOUNT`; without it, forms open the visitor's email app instead.
+Contact (including "Pay for my team's courses"), campus hiring (`hire.html`), data requests, practice-lab waitlist and "tell me when I can buy" all post to `/api/lead` (`functions/api/lead.js`), which saves them to the `leads` collection with `status: "new"`. Read them in Firebase console → Firestore → `leads`. Browsers can't read or write that collection. The endpoint checks fields, requires the consent box, ignores bots (hidden `website` field), only accepts posts from this site, and allows 5 messages per visitor every 10 minutes (the IP is stored only as a hash in `rate/`). It needs `FIREBASE_SERVICE_ACCOUNT`; without it, forms open the visitor's email app instead.
 
 ### Paid courses
-Instructors set **Price (₹)** on a course (0 = free). Paid courses show the price on cards and the course page; "Buy" opens a sheet that, until Razorpay is live, offers "Tell me when I can buy" and "Ask my employer to sponsor it". Firestore rules stop browsers enrolling in a course with a price, and the progress server refuses lessons in a paid course unless the enrollment has `paidAt` or `sponsorId` (set only by the server, after payment or sponsorship). **Before charging for a course**, lesson videos must be locked (Bunny token authentication with short-lived signed links); today a paid course's video links are still readable from the public course data.
+Instructors set **Price (₹)** on a course (0 = free). Paid courses show the price on cards and the course page; "Buy" opens a sheet that, until Razorpay is live, offers "Tell me when I can buy" and "Ask my employer to pay for it", which hands the learner a ready-made message for their manager (the phone's share sheet, or copied to the clipboard) with the course link and the "Pay for my team's courses" contact form. An employer who pays gets the seat unlocked by us (the enrollment's `sponsorId`). Firestore rules stop browsers enrolling in a course with a price, and the progress server refuses lessons in a paid course unless the enrollment has `paidAt` or `sponsorId` (set only by the server, after payment or sponsorship). **Before charging for a course**, lesson videos must be locked (Bunny token authentication with short-lived signed links); today a paid course's video links are still readable from the public course data.
 
 ### Practice lab (`practice.html`)
-The page for the POS, stockroom, CRM and work-email practice tools: the flow, who can use what (first task free; full lab with a paid plan or sponsored seat), and an early-access list. The tools themselves aren't built yet.
+The page for the POS, stockroom, CRM and work-email practice tools: the flow, who can use what (first task free; full lab with a paid plan or a seat paid for by your employer), and an early-access list. The tools themselves aren't built yet.
+
+## Menu, dark mode and motion
+
+- **Menu:** desktop shows the links with the current page in a soft pill, a moon/sun button, and (signed in) a profile menu with Light / Dark / Auto. Phones get a full-screen menu (☰) with the same choice, Sign in next to ☰ for visitors, and a bottom tab bar when signed in. All drawn by `applyAuthToNav` in `js/util.js`.
+- **Dark mode:** `js/theme.js` runs in every page's `<head>` before anything is drawn, so there's no flash. It follows the phone or computer until someone picks Light or Dark, and remembers that choice on the device (`dsr-theme` in localStorage; Auto clears it). Colours are the variables at the top of `assets/style.css`; dark values are under `:root[data-theme="dark"]`. Panels drawn in ink or lime (footer, toasts, badges, lime buttons) keep their light-theme colours in dark mode through one rule per stylesheet: add a new panel's selector to that rule if it should stay as it is.
+- **Motion:** menus fade and slide, taps give a small press, the buy sheet rises (from the bottom on phones). Everything is switched off for people who turn on "reduce motion" on their device.
+
+## Blog
+
+`blog.html` lists the posts; each post is a plain HTML file in `blog/` (address `/blog/<name>`), with its cover in `assets/blog/<name>.png` (1200×630, also the share image). Posts carry their own title, description, canonical link, share tags and article data for Google. `js/blog-posts.js` lists them for the sitemap, and `blog/feed.xml` is an RSS feed.
+
+To add a post: copy an existing post, change the text, title, description, dates and cover, then add a card to `blog.html`, a line to `js/blog-posts.js` and an item to `blog/feed.xml`. (Or ask Claude to generate it the same way the first ten were.)
+
+## SEO, AdSense and the favicon
+
+- `/sitemap.xml` (`functions/sitemap.xml.js`) lists the website pages, blog posts, Courses, Practice lab and every live course, and is linked from `robots.txt`. Submit it in Google Search Console (verify the domain there through Cloudflare DNS).
+- Website pages have a canonical link and share tags (`og:`/Twitter, image `assets/og/default.png`); the home page describes the organisation for Google. Personal pages (learner home, dashboard, resume, sign-in, instructor) are marked `noindex`.
+- Favicon: `favicon.ico` (16/32/48 px) plus the SVG logo.
+- **AdSense, once approved:** in Cloudflare Pages → Settings → Variables, add `ADSENSE_CLIENT` = your publisher ID (`ca-pub-…`) and redeploy. Then the ownership tag appears on every website page, Auto ads load on the blog only (never in the app or courses), and `/ads.txt` is served automatically. The blog pages have their own, looser security policy in `_headers` so Google's ad scripts can load. The privacy policy already explains ad cookies. If visitors from Europe or the UK matter, turn on Google's consent message in AdSense → Privacy & messaging.
 
 ## First-time Firebase setup
 

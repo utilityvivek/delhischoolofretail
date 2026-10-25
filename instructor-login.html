@@ -4,15 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Instructor sign in — Delhi School of Retail</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#F6F6F2" />
+<script src="/js/theme.js"></script>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -150,6 +153,8 @@
 .google-btn { height: 56px; padding: 0 24px !important; background: var(--ink) !important; color: var(--surface) !important; border: 0 !important; border-radius: 14px !important; }
 .google-btn:hover { background: #2A2D35 !important; }
 .google-icon-bg { background: var(--surface) !important; border-radius: 8px !important; }
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(.auth-side, .auth-side .points .tick) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>
@@ -218,7 +223,7 @@
     signOut,
     doc, getDoc, setDoc, serverTimestamp
   } from './js/firebase.js?v=20261016-a';
-  import { toast, signInWithGoogle, ensureUserDoc, rememberSignIn } from './js/util.js?v=20261025-a';
+  import { toast, signInWithGoogle, ensureUserDoc, rememberSignIn } from './js/util.js?v=20261025-b';
 
   const deps = {
     auth, db, googleProvider,

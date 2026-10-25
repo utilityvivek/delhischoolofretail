@@ -4,15 +4,26 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Course — Delhi School of Retail</title>
+<meta name="description" content="A short video course for retail store teams, in Hinglish, with quizzes and a certificate employers can verify." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Delhi School of Retail" />
+<meta property="og:title" content="Course — Delhi School of Retail" />
+<meta property="og:description" content="A short video course for retail store teams, in Hinglish, with quizzes and a certificate employers can verify." />
+<meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#F6F6F2" />
+<script src="/js/theme.js"></script>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -931,6 +942,8 @@ body:has(.action-bar) .tabbar { display: none; }
 .cm-foot { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border-strong); display: flex; justify-content: space-between; align-items: flex-end; font-size: 8px; font-family: ui-monospace, monospace; }
 .cm-qr { width: 22px; height: 22px; background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 6px 6px; border-radius: 2px; }
 .cm-band { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); }
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(.about-card .instructor-avatar, .pdf-fake-fullscreen, .lesson-item.done .lesson-marker, .action-bar .btn-mark, .action-bar .btn-mark.done, .quiz-status-icon, .quiz-opt.correct .quiz-opt-marker, .quiz-feedback.correct .quiz-feedback-icon, .sb-score, .completion-card, .completion-eyebrow .dot, .completion-preview, .cert-mini-line, .cert-mini-name-bg, .cm-logo span, .cm-badge, .cm-band) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>
@@ -967,12 +980,12 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261025-a';
+  import { paintNavEarly } from './js/util.js?v=20261025-b';
   paintNavEarly({ currentPage: 'course' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261025-a';
+  import { setupNav } from './js/util.js?v=20261025-b';
   setupNav();
 </script>
 <script type="module">
@@ -982,7 +995,7 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261025-a';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261025-b';
 import { sendLead } from './js/forms.js?v=20261021-a';
 import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 
@@ -2266,7 +2279,7 @@ async function legacyMarkLessonDone(lessonId, answers) {
 /**
  * Paid course: what it costs and what's included. Online payment (Razorpay)
  * plugs in here; until it's live, learners can ask to be told when it opens
- * or ask their employer to sponsor the course.
+ * or send their employer a ready-made request to pay for it.
  */
 function openBuySheet(price) {
   let dlg = document.getElementById('buy-sheet');
@@ -2290,12 +2303,24 @@ function openBuySheet(price) {
       <p class="buy-note"><strong>Online payment opens soon.</strong> Tap below and we'll email you as soon as you can buy this course.</p>
       <div class="buy-actions">
         <button class="btn btn-dark btn-lg" type="button" id="buy-notify">Tell me when I can buy</button>
-        <a class="btn btn-ghost btn-lg" href="sponsor.html">Ask my employer to sponsor it</a>
+        <button class="btn btn-ghost btn-lg" type="button" id="buy-ask">Ask my employer to pay for it</button>
       </div>
       <p class="buy-fine">By buying you agree to our <a href="terms.html">terms</a> and <a href="refund.html">refund policy</a>. Access starts as soon as payment is confirmed (<a href="shipping.html">delivery policy</a>).</p>
     </div>`;
   dlg.querySelector('.buy-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  // Hands the learner a message for their manager; the phone's share sheet (WhatsApp, email…) or the clipboard
+  dlg.querySelector('#buy-ask').addEventListener('click', async () => {
+    const text = `Hi, I'd like to do the course "${course.title}" on Delhi School of Retail (${formatInr(price)}, with a certificate you can verify). Could the company pay for it? To pay for me or the team, write to partners@delhischoolofretail.com or use ${new URL(href('contact.html?topic=team'), location.href).href}`;
+    const url = `${location.origin}${location.pathname}?id=${encodeURIComponent(courseId)}`;
+    try {
+      if (navigator.share) return await navigator.share({ title: course.title, text, url });
+    } catch (e) { if (e.name === 'AbortError') return; }
+    try {
+      await navigator.clipboard.writeText(`${text}\n\n${url}`);
+      toast('Message copied. Paste it to your manager on WhatsApp or email', 'success');
+    } catch { location.href = `mailto:?subject=${encodeURIComponent(`Course request: ${course.title}`)}&body=${encodeURIComponent(`${text}\n\n${url}`)}`; }
+  });
   dlg.querySelector('#buy-notify').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     btn.disabled = true;

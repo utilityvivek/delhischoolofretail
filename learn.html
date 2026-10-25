@@ -8,15 +8,17 @@
 <meta name="robots" content="noindex" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#F6F6F2" />
+<script src="/js/theme.js"></script>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 <style>
 .lh { max-width: var(--max-w); margin: 0 auto; padding: 24px 28px 40px; }
 .lh-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
@@ -76,6 +78,8 @@
   .lh-sec { padding-top: 32px; }
 }
 @media (max-width: 560px) { .lh-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(.lh-chip.lime, .resume-thumb, .resume-play, .today) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>
@@ -107,12 +111,12 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261025-a';
+  import { paintNavEarly } from './js/util.js?v=20261025-b';
   paintNavEarly({ currentPage: 'home' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, collection, getDocs, query, where, orderBy } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, coursePrice } from './js/util.js?v=20261025-a';
+  import { setupNav, applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, coursePrice } from './js/util.js?v=20261025-b';
   import { loadGame, levelFor } from './js/game.js?v=20261021-a';
   import { istDay } from './js/game-rules.js?v=20261016-a';
 

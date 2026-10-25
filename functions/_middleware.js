@@ -13,6 +13,10 @@
 // - Personal app pages are kept out of search results.
 // Any other address (preview links) serves everything, unchanged.
 //
+// Google AdSense switches on with the Cloudflare variable ADSENSE_CLIENT
+// (ca-pub-…): the ownership tag goes on every website page and ads on the
+// blog only, never in the app. /ads.txt is functions/ads.txt.js.
+//
 // The split is OFF until the Cloudflare variable APP_HOST is set (to
 // app.delhischoolofretail.com). Until then the whole site stays on one
 // address, exactly as before, so nothing breaks while the app address is
@@ -46,7 +50,7 @@ export async function onRequest({ request, env, next }) {
   if (url.pathname.startsWith('/.claude/')) return new Response('Not found', { status: 404 });
   const hosts = hostsFrom(env, url);
   const here = hosts && hostSide(url.hostname, hosts);
-  if (!here || url.pathname.startsWith('/api/')) return next();
+  if (!here || url.pathname.startsWith('/api/')) return withAds(await next(), env, pageKey(url.pathname));
 
   const { main, app } = hosts;
   const port = url.port ? `:${url.port}` : '';
@@ -74,7 +78,21 @@ export async function onRequest({ request, env, next }) {
   }
 
   const res = await next();
-  return key ? fixLinks(res, url.hostname, hosts, key) : res;
+  return key ? withAds(fixLinks(res, url.hostname, hosts, key), env, key) : res;
+}
+
+class AdsHead {
+  constructor(client, blog) { this.client = client; this.blog = blog; }
+  element(el) {
+    el.append(`<meta name="google-adsense-account" content="${this.client}">`, { html: true });
+    if (this.blog) el.append(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${this.client}" crossorigin="anonymous"></script>`, { html: true });
+  }
+}
+function withAds(res, env, key) {
+  const client = env.ADSENSE_CLIENT;
+  if (!client || !/^ca-pub-\d{10,20}$/.test(client) || !key || sideOf(key) !== 'site') return res;
+  if (!(res.headers.get('Content-Type') || '').includes('text/html')) return res;
+  return new HTMLRewriter().on('head', new AdsHead(client, key === 'blog' || key.startsWith('blog/'))).transform(res);
 }
 
 function fixLinks(res, host, hosts, key) {

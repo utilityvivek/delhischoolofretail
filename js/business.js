@@ -15,7 +15,7 @@ export const BUSINESS = {
   grievanceOfficer: '',   // name of the Grievance Officer (privacy and consumer complaints)
   emails: {
     hello: 'hello@delhischoolofretail.com',       // learners, payments, refunds
-    partners: 'partners@delhischoolofretail.com', // campus hiring, sponsorship
+    partners: 'partners@delhischoolofretail.com', // campus hiring, team training
     privacy: 'privacy@delhischoolofretail.com',   // data requests, grievances
     teach: 'teach@delhischoolofretail.com'        // instructors
   }

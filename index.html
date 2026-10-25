@@ -5,12 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Delhi School of Retail — Free retail training for store teams</title>
 <meta name="description" content="Short Hinglish video lessons for store associates, cashiers and managers. Free, on your phone, with a certificate." />
+<link rel="canonical" href="https://delhischoolofretail.com/" />
+<meta property="og:url" content="https://delhischoolofretail.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Delhi School of Retail" />
+<meta property="og:title" content="Delhi School of Retail — Free retail training for store teams" />
+<meta property="og:description" content="Short Hinglish video lessons for store associates, cashiers and managers. Free, on your phone, with a certificate." />
+<meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"EducationalOrganization","@id":"https://delhischoolofretail.com/#org","name":"Delhi School of Retail","url":"https://delhischoolofretail.com/","logo":"https://delhischoolofretail.com/assets/icons/icon-512.png","description":"Short Hinglish video courses for India's retail store teams: customer service, billing, stock, visual merchandising and store management, with certificates employers can verify.","email":"hello@delhischoolofretail.com","areaServed":"IN"},
+ {"@type":"WebSite","@id":"https://delhischoolofretail.com/#site","url":"https://delhischoolofretail.com/","name":"Delhi School of Retail","inLanguage":"en-IN","publisher":{"@id":"https://delhischoolofretail.com/#org"}}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <meta name="theme-color" content="#F6F6F2" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 <style>
 /* ============================== HERO (signed out) */
 .hero {
@@ -176,6 +194,8 @@
   .hire-form .btn { padding: 0 16px; }
 }
 
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(.trust i, .demo-phone, .demo-video, .demo-label, .demo-list .done em, .demo-list .now em, .demo-btn, .demo-xp, .side-learn, .side-hire, .tick, .hire-eg .tick) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>
@@ -320,7 +340,7 @@
 <script type="module">
   // Public website: no sign-in here. Courses are read straight from the
   // public course list, without the Firebase library.
-  import { paintNavEarly, setupNav, escapeHtml, courseCardHtml, categoriesFrom, fixLinks } from './js/util.js?v=20261025-a';
+  import { paintNavEarly, setupNav, escapeHtml, courseCardHtml, categoriesFrom, fixLinks } from './js/util.js?v=20261025-b';
   import { listCourses } from './js/public-db.js?v=20261021-a';
   paintNavEarly({ currentPage: 'landing', footer: 'full' });
   setupNav();

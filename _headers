@@ -8,6 +8,15 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.googleapis.com https://apis.google.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://*.firebaseapp.com https://accounts.google.com https://iframe.mediadelivery.net https://docs.google.com https://*.b-cdn.net; connect-src 'self' https://cloudflareinsights.com https://video.bunnycdn.com https://www.gstatic.com https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self' https://delhischoolofretail.com https://app.delhischoolofretail.com mailto:
 
+# Blog: Google AdSense loads scripts and ad frames from many Google addresses
+# (some per country, like google.co.in), so these pages allow any https source.
+/blog
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://delhischoolofretail.com https://app.delhischoolofretail.com mailto:
+/blog/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://delhischoolofretail.com https://app.delhischoolofretail.com mailto:
+
 # Always revalidate CSS and JS so every deploy shows up immediately
 # (HTML already gets this by default on Pages).
 /assets/*

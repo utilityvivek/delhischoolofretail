@@ -78,6 +78,7 @@ export function escapeHtml(str = '') {
     .replaceAll("'", '&#039;');
 }
 
+let menuKeysBound = false;
 export function setupNav() {
   const toggle = document.querySelector('.nav-toggle');
   const menu = document.querySelector('.mobile-menu');
@@ -88,13 +89,18 @@ export function setupNav() {
     menu.classList.add('open');
     toggle?.classList.add('open');
     document.body.style.overflow = 'hidden';
+    menu.querySelector('.mobile-close')?.focus();
   };
   const close = () => {
-    if (!menu) return;
+    if (!menu || !menu.classList.contains('open')) return;
     menu.classList.remove('open');
     toggle?.classList.remove('open');
     document.body.style.overflow = '';
   };
+  if (!menuKeysBound) {
+    menuKeysBound = true;
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.mobile-menu.open .mobile-close')?.click(); });
+  }
 
   // Elements are re-rendered by applyAuthToNav, so guard against double binding.
   if (toggle && !toggle.dataset.bound) {
@@ -164,10 +170,30 @@ const ICONS = {
   book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 3 2 3 4"/>',
-  chevron: '<path d="M6 9l6 6 6-6"/>'
+  chevron: '<path d="M6 9l6 6 6-6"/>',
+  next: '<path d="M9 6l6 6-6 6"/>',
+  cert: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l2-4h4l2 4"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',
+  out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 const icon = (name, size = 20) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+// js/theme.js does the switching for anything with data-theme-toggle
+const themeToggle = () =>
+  `<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="${document.documentElement.dataset.theme === 'dark'}" aria-label="Dark mode">${icon('moon', 20).replace('<svg', '<svg class="i-moon"')}${icon('sun', 20).replace('<svg', '<svg class="i-sun"')}</button>`;
+
+// Light / Dark / Auto (follows the device); js/theme.js handles the clicks
+function themeSeg() {
+  let choice = 'auto';
+  try { choice = localStorage.getItem('dsr-theme') || 'auto'; } catch {}
+  return `<div class="theme-seg" role="group" aria-label="Appearance">${[['light', 'sun', 'Light'], ['dark', 'moon', 'Dark'], ['auto', '', 'Auto']]
+    .map(([v, i, l]) => `<button type="button" data-theme-set="${v}" aria-pressed="${choice === v}">${i ? icon(i, 15) : ''}${l}</button>`).join('')}</div>`;
+}
 
 function avatarHtml(user, cls) {
   const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'You');
@@ -290,7 +316,8 @@ export function applyAuthToNav(user, options = {}) {
          <li><a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a></li>`
       : `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
          <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
-         <li><a href="hire.html"${cur(['hire', 'sponsor'])}>For companies</a></li>
+         <li><a href="blog.html"${cur('blog')}>Blog</a></li>
+         <li><a href="hire.html"${cur('hire')}>For companies</a></li>
          <li><a href="verify.html"${cur('verify')}>Verify a certificate</a></li>`;
   }
 
@@ -298,7 +325,7 @@ export function applyAuthToNav(user, options = {}) {
   const navCta = document.querySelector('.nav-cta');
   if (navCta) {
     const days = activeStreak(streak, game);
-    navCta.innerHTML = user
+    navCta.innerHTML = themeToggle() + (user
       ? `${!isInstructor && game?.xp ? `<a href="leaderboard.html" class="xp-chip" title="Your XP. See the leaderboard">${Math.round(game.xp)} XP</a>` : ''}${days ? `<span class="streak-chip" title="Day streak">${icon('flame', 16)} ${days} day${days === 1 ? '' : 's'}</span>` : ''}
          <div class="profile-wrap">
            <button class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open profile menu">
@@ -311,14 +338,14 @@ export function applyAuthToNav(user, options = {}) {
                <strong>${escapeHtml(displayName)}</strong>
                <span>${escapeHtml(user.email || '')} · ${isInstructor ? 'Instructor' : 'Learner'}</span>
              </div>
-             <a href="${homeHref}" role="menuitem">Home</a>
-             ${isInstructor ? '<a href="instructor.html?profile=1" role="menuitem">Instructor profile</a>' : '<a href="dashboard.html" role="menuitem">My learning</a>'}
-             ${isInstructor ? '' : `<a href="dashboard.html?tab=completed" role="menuitem">My certificates</a>
-             <a href="resume.html" role="menuitem">My resume</a>
-             <a href="dashboard.html#profile" role="menuitem">Profile &amp; settings</a>`}
-             <a href="contact.html" role="menuitem">Help and contact</a>
-             <button id="nav-signout-btn" class="profile-signout" role="menuitem">Sign out</button>
-             <div class="profile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="shipping.html">Shipping</a><a href="data-protection.html">Your data</a></div>
+             ${isInstructor ? `<a href="instructor.html" role="menuitem">${icon('home', 18)}Home</a>
+             <a href="instructor.html?profile=1" role="menuitem">${icon('user', 18)}Instructor profile</a>` : `<a href="dashboard.html" role="menuitem">${icon('book', 18)}My learning</a>
+             <a href="dashboard.html?tab=completed" role="menuitem">${icon('cert', 18)}My certificates</a>
+             <a href="resume.html" role="menuitem">${icon('pen', 18)}My resume</a>
+             <a href="dashboard.html#profile" role="menuitem">${icon('user', 18)}Profile &amp; settings</a>`}
+             <a href="contact.html" role="menuitem">${icon('help', 18)}Help and contact</a>
+             <div class="profile-theme"><span>Appearance</span>${themeSeg()}</div>
+             <button id="nav-signout-btn" class="profile-signout" role="menuitem">${icon('out', 18)}Sign out</button>
            </div>
          </div>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
@@ -327,7 +354,7 @@ export function applyAuthToNav(user, options = {}) {
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
       : `<a href="login.html" class="btn btn-ghost nav-signin">Sign in</a>
          <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
-         <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`;
+         <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`);
 
     if (user && onSignOut) {
       document.getElementById('nav-signout-btn')?.addEventListener('click', onSignOut);
@@ -346,18 +373,13 @@ export function applyAuthToNav(user, options = {}) {
         </div>
       </a>` : '';
 
-    const linksHtml = `<div class="mobile-links">
-      <a href="${homeHref}"${cur(!user ? 'landing' : isInstructor ? 'instructor' : 'home')}>Home</a>
-      <a href="courses.html"${cur('courses')}>${isInstructor ? 'Course catalogue' : 'Courses'}</a>
-      ${user
-        ? `${isInstructor ? '' : `<a href="dashboard.html"${cur('dashboard')}>My learning</a>
-           <a href="dashboard.html?tab=completed">My certificates</a>
-           <a href="resume.html"${cur('resume')}>My resume</a>
-           <a href="practice.html"${cur('practice')}>Practice lab</a>
-           <a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a>`}`
-        : `<a href="practice.html"${cur('practice')}>Practice lab</a>
-           <a href="index.html#how">How it works</a>`}
-    </div>`;
+    const row = (h, page, label) => `<a href="${h}"${page ? cur(page) : ''}>${label}${icon('next', 18)}</a>`;
+    const linksHtml = `<div class="mobile-links">${user
+      ? row(homeHref, isInstructor ? 'instructor' : 'home', 'Home') + row('courses.html', 'courses', isInstructor ? 'Course catalogue' : 'Courses') + (isInstructor ? '' :
+        row('dashboard.html', 'dashboard', 'My learning') + row('dashboard.html?tab=completed', '', 'My certificates') + row('resume.html', 'resume', 'My resume') +
+        row('practice.html', 'practice', 'Practice lab') + row('leaderboard.html', 'leaderboard', 'Leaderboard'))
+      : row('courses.html', 'courses', 'Courses') + row('practice.html', 'practice', 'Practice lab') + row('blog.html', 'blog', 'Blog') +
+        row('hire.html', 'hire', 'For companies') + row('verify.html', 'verify', 'Verify a certificate')}</div>`;
 
     const secondaryHtml = user
       ? `<div class="mobile-secondary">
@@ -365,9 +387,6 @@ export function applyAuthToNav(user, options = {}) {
           <a href="contact.html"${cur('contact')}>Help and contact</a>
         </div>`
       : `<div class="mobile-secondary">
-          <a href="hire.html"${cur('hire')}>Campus hiring</a>
-          <a href="sponsor.html"${cur('sponsor')}>Sponsor a course</a>
-          <a href="verify.html"${cur('verify')}>Verify a certificate</a>
           <a href="about.html"${cur('about')}>About</a>
           <a href="contact.html"${cur('contact')}>Contact</a>
         </div>`;
@@ -381,10 +400,14 @@ export function applyAuthToNav(user, options = {}) {
          <a href="login.html" class="btn btn-ghost-light">Sign in</a>`;
 
     menu.innerHTML = `
-      <button class="mobile-close" aria-label="Close menu">✕</button>
+      <div class="mobile-head">
+        <a href="${homeHref}" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Delhi School of Retail</span></a>
+        <button class="mobile-close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
       ${identityHtml}
       ${linksHtml}
       ${secondaryHtml}
+      ${themeSeg()}
       <div class="mobile-actions">${actionsHtml}</div>
       ${legalHtml}
     `;
@@ -410,7 +433,7 @@ export function applyAuthToNav(user, options = {}) {
       ${tab('courses.html', 'search', 'Courses', currentPage === 'courses')}
       ${isInstructor
         ? tab('contact.html?topic=instructor', 'book', 'Help', currentPage === 'contact')
-        : tab('dashboard.html', 'book', 'My learning', currentPage === 'dashboard')}
+        : tab('dashboard.html', 'book', 'My learning', currentPage === 'dashboard') + tab('practice.html', 'flask', 'Practice', currentPage === 'practice')}
       <button class="tab-item" data-open-menu><span class="tab-icon">${icon('user')}</span>Profile</button>`;
     document.body.classList.add('has-tabbar');
   } else {
@@ -457,7 +480,6 @@ function renderFooter(signedIn, { full = false, homeHref = 'index.html', isInstr
            ${signedIn ? `<li><a href="${homeHref}">My home</a></li>` : '<li><a href="login.html">Sign in</a></li>'}</ul></div>
          <div><h3>For companies</h3><ul>
            <li><a href="hire.html">Campus hiring</a></li>
-           <li><a href="sponsor.html">Sponsor a course</a></li>
            <li><a href="verify.html">Verify a candidate</a></li></ul></div>
          <div><h3>Teach</h3><ul>
            <li><a href="instructor-login.html">Instructor sign in</a></li>

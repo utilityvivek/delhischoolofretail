@@ -11,7 +11,7 @@ export const MAIN_HOST = 'delhischoolofretail.com';
 export const APP_HOST = 'app.delhischoolofretail.com';
 
 export const SITE_PAGES = [
-  'index', 'about', 'contact', 'hire', 'sponsor',
+  'index', 'about', 'contact', 'hire', 'blog',
   'terms', 'privacy', 'refund', 'shipping', 'data-protection',
   'verify', 'resume-view', '404'
 ];
@@ -22,10 +22,11 @@ export const APP_PAGES = [
 // App pages that are personal or sign-in only: kept out of search results
 export const PRIVATE_APP_PAGES = ['learn', 'login', 'instructor-login', 'dashboard', 'leaderboard', 'resume', 'instructor', 'offline'];
 
-/** "/about.html", "/about", "/about/" -> "about"; "/" -> "index"; assets and unknown paths -> null. */
+/** "/about.html", "/about", "/about/" -> "about"; "/" -> "index"; "/blog/a-post" -> "blog/a-post"; assets and unknown paths -> null. */
 export function pageKey(pathname) {
   const p = String(pathname || '/').replace(/^\/+/, '').replace(/\/+$/, '').replace(/\.html$/i, '');
   const key = p === '' ? 'index' : p;
+  if (/^blog\/[a-z0-9-]+$/.test(key)) return key; // blog posts live on the website
   if (key.includes('/')) return null;
   return SITE_PAGES.includes(key) || APP_PAGES.includes(key) ? key : null;
 }
@@ -33,7 +34,7 @@ export function pageKey(pathname) {
 /** 'site' | 'app' | null */
 export function sideOf(key) {
   if (APP_PAGES.includes(key)) return 'app';
-  if (SITE_PAGES.includes(key)) return 'site';
+  if (SITE_PAGES.includes(key) || String(key).startsWith('blog/')) return 'site';
   return null;
 }
 

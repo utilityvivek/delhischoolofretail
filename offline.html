@@ -6,6 +6,8 @@
 <title>You're offline — Delhi School of Retail</title>
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#F6F6F2" />
+<script src="/js/theme.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <style>
   /* Self-contained so it shows even when nothing else is saved on the phone */
@@ -19,7 +21,9 @@
   .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
   a, button { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }
   button { background: var(--ink); color: #fff; border: 0; }
-  a { border: 1px solid var(--border); color: var(--ink); background: #fff; }
+  a { border: 1px solid var(--border); color: var(--ink); background: var(--surface); }
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(button) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>

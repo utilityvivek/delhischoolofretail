@@ -4,13 +4,25 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Contact us — Delhi School of Retail</title>
-<meta name="description" content="Contact Delhi School of Retail: learners, payments and refunds, campus hiring, course sponsorship, instructors, and privacy requests." />
+<meta name="description" content="Contact Delhi School of Retail: learners, payments and refunds, campus hiring, team training, instructors, and privacy requests." />
+<link rel="canonical" href="https://delhischoolofretail.com/contact" />
+<meta property="og:url" content="https://delhischoolofretail.com/contact" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Delhi School of Retail" />
+<meta property="og:title" content="Contact us — Delhi School of Retail" />
+<meta property="og:description" content="Contact Delhi School of Retail: learners, payments and refunds, campus hiring, team training, instructors, and privacy requests." />
+<meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <meta name="theme-color" content="#F6F6F2" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 </head>
 <body>
 
@@ -39,7 +51,7 @@
   <main class="legal-wrap">
     <span class="eyebrow">Contact us</span>
     <h1>Talk to us</h1>
-    <p class="lede">Questions about a course, a payment, hiring or sponsorship? Send us a message and we’ll reply within 1 working day.</p>
+    <p class="lede">Questions about a course, a payment, hiring or training your team? Send us a message and we’ll reply within 1 working day.</p>
 
     <div class="biz-card">
       <div data-biz-if="legalName"><div class="label">Operated by</div><div class="value" data-biz="legalName"></div></div>
@@ -52,14 +64,14 @@
 
     <div class="contact-info-grid" style="margin-top:0">
       <div class="contact-info-item"><div class="label">Learners, payments and refunds</div><div class="value"><a data-biz="emails.hello" href="mailto:hello@delhischoolofretail.com">hello@delhischoolofretail.com</a></div></div>
-      <div class="contact-info-item"><div class="label">Campus hiring and sponsorship</div><div class="value"><a data-biz="emails.partners" href="mailto:partners@delhischoolofretail.com">partners@delhischoolofretail.com</a></div></div>
+      <div class="contact-info-item"><div class="label">Campus hiring and team training</div><div class="value"><a data-biz="emails.partners" href="mailto:partners@delhischoolofretail.com">partners@delhischoolofretail.com</a></div></div>
       <div class="contact-info-item"><div class="label">Privacy and grievances</div><div class="value"><a data-biz="emails.privacy" href="mailto:privacy@delhischoolofretail.com">privacy@delhischoolofretail.com</a></div></div>
       <div class="contact-info-item"><div class="label">Instructors</div><div class="value"><a data-biz="emails.teach" href="mailto:teach@delhischoolofretail.com">teach@delhischoolofretail.com</a></div></div>
     </div>
 
     <div class="contact-card" id="message">
       <h3>Send us a message</h3>
-      <p class="sub">Hiring or sponsoring? The <a href="hire.html">campus hiring</a> and <a href="sponsor.html">sponsor</a> pages have forms made for that.</p>
+      <p class="sub">Hiring? The <a href="hire.html">campus hiring</a> page has a form made for that.</p>
       <form id="contact-form" class="mk-form" novalidate data-done="contact-done">
         <div class="row2">
           <div class="field"><label for="c-name">Your name</label><input class="input" id="c-name" name="name" required maxlength="80" autocomplete="name" /></div>
@@ -71,7 +83,7 @@
 <option value="Payment or refund" data-key="refund">Payment or refund</option>
 <option value="Problem with a course or my account" data-key="access">Problem with a course or my account</option>
 <option value="Campus hiring" data-key="hiring">Campus hiring</option>
-<option value="Sponsor a course" data-key="sponsor">Sponsor a course</option>
+<option value="Pay for my team’s courses" data-key="team">Pay for my team’s courses</option>
 <option value="Become an instructor" data-key="instructor">Become an instructor</option>
 <option value="Something else" data-key="other">Something else</option></select></div>
         </div>
@@ -104,10 +116,10 @@
 
 <script type="module">
   // Public website: no sign-in here, so the menu is drawn straight away
-  import { paintNavEarly, setupNav } from './js/util.js?v=20261025-a';
+  import { paintNavEarly, setupNav } from './js/util.js?v=20261025-b';
   import { fillBusiness } from './js/business.js?v=20261016-a';
   import { wireLeadForm } from './js/forms.js?v=20261021-a';
-  import { getQueryParam } from './js/util.js?v=20261025-a';
+  import { getQueryParam } from './js/util.js?v=20261025-b';
   paintNavEarly({ currentPage: 'contact' });
   setupNav();
   fillBusiness();

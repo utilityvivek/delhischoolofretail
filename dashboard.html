@@ -4,15 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Dashboard — Delhi School of Retail</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#F6F6F2" />
+<script src="/js/theme.js"></script>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -271,6 +274,8 @@
 @media (max-width: 700px) { .resume-cta { margin: 16px 20px 0; } .resume-cta .btn { width: 100%; justify-content: center; } }
 @media (max-width: 860px) { .game-panel { grid-template-columns: 1fr 1fr; } .gp-level { grid-column: 1 / -1; } }
 @media (max-width: 700px) { .game-panel, .badge-shelf { padding-left: 20px; padding-right: 20px; } .badge-shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(.enroll-thumb, .enroll-thumb.dark, .profile-toggle .avatar, .welcome-card, .gp-level) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>
@@ -307,12 +312,12 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261025-a';
+  import { paintNavEarly } from './js/util.js?v=20261025-b';
   paintNavEarly({ currentPage: 'dashboard' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261025-a';
+  import { setupNav } from './js/util.js?v=20261025-b';
   setupNav();
 </script>
 <script type="module">
@@ -321,7 +326,7 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, courseCardHtml, activeStreak, freezesAvailable, weekKey } from './js/util.js?v=20261025-a';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, courseCardHtml, activeStreak, freezesAvailable, weekKey } from './js/util.js?v=20261025-b';
 import { loadGame, levelFor, BADGES, badgeHtml, nextBadgeHint, syncLeaderboard } from './js/game.js?v=20261021-a';
 
 setupNav();

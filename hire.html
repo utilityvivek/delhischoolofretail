@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Campus hiring — Delhi School of Retail</title>
 <meta name="description" content="Hire store associates, cashiers, supervisors and visual merchandisers trained by Delhi School of Retail, with certificates you can verify." />
+<link rel="canonical" href="https://delhischoolofretail.com/hire" />
+<meta property="og:url" content="https://delhischoolofretail.com/hire" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Delhi School of Retail" />
+<meta property="og:title" content="Campus hiring — Delhi School of Retail" />
+<meta property="og:description" content="Hire store associates, cashiers, supervisors and visual merchandisers trained by Delhi School of Retail, with certificates you can verify." />
+<meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <meta name="theme-color" content="#F6F6F2" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 <style>
 .cand { display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-lift); }
 .cand-top { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; }
@@ -26,6 +38,8 @@
 .cand-certs span { font-size: 12px; font-weight: 650; color: #2F7A12; }
 .cand-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-strong); padding-top: 12px; font-size: 13px; color: var(--muted); }
 .cand-foot code { font-family: ui-monospace, monospace; font-size: 13px; color: var(--ink); }
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(.cand-av) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>
@@ -53,7 +67,7 @@
   </div>
 
   <main class="mk">
-    <nav class="mk-subnav" aria-label="For companies"><a href="hire.html" class="is-current" aria-current="page">Campus hiring</a><a href="sponsor.html">Sponsor a course</a><a href="verify.html">Verify a candidate</a></nav>
+    <nav class="mk-subnav" aria-label="For companies"><a href="hire.html" class="is-current" aria-current="page">Campus hiring</a><a href="verify.html">Verify a candidate</a></nav>
     <section class="mk-hero" aria-labelledby="hire-title">
       <div>
         <span class="eyebrow">Campus hiring</span>
@@ -164,7 +178,7 @@
         <details><summary>Is there a fee for employers?</summary><p>Talking to us is free. We’ll share our terms when we understand what you need. Candidates never pay anything.</p></details>
         <details><summary>How do you choose who to introduce?</summary><p>We look at the courses learners have finished, their quiz results, how consistently they learn, and where they live. We only share someone’s details after they agree to be introduced to you.</p></details>
         <details><summary>Can we hire freshers?</summary><p>Yes. Many of our learners are new to retail and are training to get their first job. Others already work in stores and want to move up.</p></details>
-        <details><summary>Can you train the people we hire?</summary><p>Yes. We can make a short course on your products and SOPs for new joiners, or you can <a href="sponsor.html">sponsor existing courses</a> for your team.</p></details>
+        <details><summary>Can you train the people we hire?</summary><p>Yes. We can make a short course on your products and SOPs for new joiners, or you can <a href="contact.html?topic=team">pay for existing courses</a> for your team.</p></details>
         <details><summary>How do I check a candidate’s certificate?</summary><p>Ask for their certificate or Resume ID and enter it on our <a href="verify.html">verify page</a>. You’ll see the name, the course and the date straight away.</p></details>
       </div>
     </section>
@@ -177,7 +191,7 @@
 
 <script type="module">
   // Public website: no sign-in here, so the menu is drawn straight away
-  import { paintNavEarly, setupNav } from './js/util.js?v=20261025-a';
+  import { paintNavEarly, setupNav } from './js/util.js?v=20261025-b';
   import { fillBusiness } from './js/business.js?v=20261016-a';
   import { wireLeadForm } from './js/forms.js?v=20261021-a';
   paintNavEarly({ currentPage: 'hire' });

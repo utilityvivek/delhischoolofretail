@@ -5,10 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Verify a certificate — Delhi School of Retail</title>
 <meta name="description" content="Verify a Delhi School of Retail certificate by its 9-character ID." />
+<link rel="canonical" href="https://delhischoolofretail.com/verify" />
+<meta property="og:url" content="https://delhischoolofretail.com/verify" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Delhi School of Retail" />
+<meta property="og:title" content="Verify a certificate — Delhi School of Retail" />
+<meta property="og:description" content="Verify a Delhi School of Retail certificate by its 9-character ID." />
+<meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
 <meta name="theme-color" content="#F6F6F2" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -157,6 +169,8 @@
   font-family: var(--font-mono);
   
 }
+/* Dark theme: ink and lime panels keep their light-theme colours */
+:root[data-theme="dark"] :is(.result-card.valid .result-icon) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
 <body>
@@ -218,12 +232,12 @@
 
 <script type="module">
   // Public website: no sign-in here, so the menu is drawn straight away
-  import { paintNavEarly } from './js/util.js?v=20261025-a';
+  import { paintNavEarly } from './js/util.js?v=20261025-b';
   paintNavEarly({ currentPage: 'verify' });
 </script>
 <script type="module">
   import { getPublicDoc } from './js/public-db.js?v=20261021-a';
-  import { setupNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261025-a';
+  import { setupNav, escapeHtml, toast, formatCertId, normalizeCertId, getQueryParam } from './js/util.js?v=20261025-b';
 
   setupNav();
 
