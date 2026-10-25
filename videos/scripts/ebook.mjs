@@ -20,6 +20,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import QRCode from 'qrcode';
 import { ROOT, lessonDir, readLesson } from './lib/lesson.mjs';
+import { cover as coverX, closing as closingX, ENDS_CSS } from './lib/ebook-ends.mjs';
+import { existsSync } from 'node:fs';
 
 const [slug, style = 'editorial'] = process.argv.slice(2);
 if (!slug || !['editorial', 'tag', 'workbook'].includes(style)) {
@@ -43,7 +45,21 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const mark = (s, h) => (h ? esc(s).replace(esc(h), `<em>${esc(h)}</em>`) : esc(s));
 const file = (p) => pathToFileURL(join(ROOT, p)).href;
 const course = lesson.course ?? 'Customer service';
-const N = 5;
+// where this lesson sits in the curriculum (for the cover's course tag and progress)
+const META = (() => {
+  try {
+    const cur = JSON.parse(readFileSync(join(ROOT, 'curriculum/curriculum.json'), 'utf8'));
+    for (const [ci, c] of cur.courses.entries()) {
+      const t = c.topics.find((x) => x.lessonSlug === slug || x.voxSlug === slug);
+      if (t) return { courseNo: ci + 1, courseTitle: c.title, topicNo: t.n, topicCount: c.topics.length };
+    }
+  } catch {}
+  return null;
+})();
+const COVER = process.env.EBOOK_COVER ?? e.coverStyle ?? 'course'; // owner's choice: course card cover
+const CLOSING = process.env.EBOOK_CLOSING ?? e.closingStyle ?? 'ladder'; // owner's choice: get-certified career ladder
+const HERO = (() => { const h = process.env.EBOOK_HERO ?? join(lessonDir(slug), 'cover.png'); return existsSync(h) ? pathToFileURL(h).href : null; })();
+const N = CLOSING === 'thanks' ? 5 : 6; // legacy books get the closing page as page 6
 // section labels; an ebook can override any of them with "labels" (e.g. a more formal register)
 const LB = { s1: 'Shuruaat', why: 'Kyun zaroori hai?', terms: 'Kuch shabd, aasaan bhasha mein', s2: 'Kya karein', s2t: 'Teen kadam, har baar', say: 'Aise bolo', tip: 'Dhyaan rakho:',
   s3: 'Example', s3t: 'Ek hi customer, do tarike', bad: 'Pehli baar', good: 'Doosri baar', s4: 'Ready lines', s4t: 'Floor pe bolne ke liye 8 lines',
@@ -551,7 +567,8 @@ async function blocksBook() {
   </div>
   <div class="cover-foot"><span>Building India's retail professionals.</span><span>© Delhi School of Retail</span></div>
 </section>`;
-  return coverB + pagesB + thanks;
+  const ctx = { e, esc, logo: file('public/brand/logo.png'), meta: META, hero: HERO, course, qr, site: SITE };
+  return (COVER === 'classic' ? coverB : coverX(COVER, ctx)) + pagesB + (CLOSING === 'thanks' ? thanks : closingX(CLOSING, ctx));
 }
 
 const BLOCKS_CSS = `
@@ -1415,11 +1432,16 @@ const BLOCKS_CSS = `
 `;
 
 const html = e.pages
-  ? `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME.editorial}${BLOCKS_CSS}</style></head><body>${await blocksBook()}</body></html>`
-  : `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME[style]}</style></head><body>${cover()}${p2()}${p3()}${p4()}${p5()}</body></html>`;
+  ? `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME.editorial}${BLOCKS_CSS}${ENDS_CSS}</style></head><body>${await blocksBook()}</body></html>`
+  : await (async () => {
+    // legacy books: the chosen cover and the closing page too
+    const qr = await QRCode.toString(SITE, { type: 'svg', margin: 0, color: { dark: '#15171C', light: '#FFFFFF' } });
+    const ctx = { e, esc, logo: file('public/brand/logo.png'), meta: META, hero: HERO, course, qr, site: SITE };
+    return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME[style]}${ENDS_CSS}</style></head><body>${COVER === 'classic' ? cover() : coverX(COVER, ctx)}${p2()}${p3()}${p4()}${p5()}${CLOSING === 'thanks' ? '' : closingX(CLOSING, ctx)}</body></html>`;
+  })();
 
 mkdirSync(join(ROOT, 'out'), { recursive: true });
-const base = join(ROOT, 'out', `${slug}-ebook-${style}`);
+const base = join(ROOT, 'out', process.env.EBOOK_OUT ?? `${slug}-ebook-${style}`);
 writeFileSync(`${base}.html`, html);
 const common = ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', '--hide-scrollbars', '--virtual-time-budget=3000'];
 execFileSync(chrome, [...common, `--print-to-pdf=${base}.pdf`, '--no-pdf-header-footer', pathToFileURL(`${base}.html`).href], { stdio: 'ignore' });
