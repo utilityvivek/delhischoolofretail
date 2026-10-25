@@ -158,11 +158,11 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 
 | Who | Home | Logo, "Home" link and app start go to |
 |---|---|---|
-| Visitor (signed out) | `index.html` on the website | `index.html` |
+| Visitor (signed out) | `index.html` on the website; `courses.html` at `app.delhischoolofretail.com/` | `index.html` |
 | Learner | `learn.html`: next lesson, streak, level, shortcuts, next courses | `learn.html` |
 | Instructor | `instructor.html`: numbers, getting-started checklist, courses with Live/Draft status | `instructor.html` |
 
-`index.html` (the website) looks the same for everyone and has no sign-in. On the app, `login.html` sends learners to `learn.html` and instructors to `instructor.html` after sign-in (or back to the page they came from); `app.delhischoolofretail.com/` opens `learn.html`, which sends signed-out visitors to sign in and instructors to their portal.
+`index.html` (the website) looks the same for everyone and has no sign-in. On the app, `login.html` sends learners to `learn.html` and instructors to `instructor.html` after sign-in (or back to the page they came from); `app.delhischoolofretail.com/` opens the Courses page (with Sign in and Join free in the menu) for new visitors, `learn.html` for learners and `instructor.html` for instructors. It tells them apart by the `dsr_app` cookie set at sign-in; each page still checks sign-in itself.
 
 The website always shows the full footer; app pages show a slim footer to signed-in people. To avoid the menu switching a moment after each page loads, pages draw it from a small note in the browser (`dsr-nav` in localStorage: name, email, photo, role, streak and XP) that's saved when someone signs in and cleared when they sign out. The menu stays hidden until it's drawn, and is corrected if sign-in turns out to have changed.
 

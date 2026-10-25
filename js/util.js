@@ -325,7 +325,7 @@ export function applyAuthToNav(user, options = {}) {
       : appCookieRole() && SIDE === 'site'
       ? `<a href="${appCookieRole() === 'instructor' ? 'instructor.html' : 'learn.html'}" class="btn btn-dark">${appCookieRole() === 'instructor' ? 'Open the instructor portal' : 'Open my learning'}</a>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
-      : `<a href="login.html" class="btn btn-ghost">Sign in</a>
+      : `<a href="login.html" class="btn btn-ghost nav-signin">Sign in</a>
          <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`;
 

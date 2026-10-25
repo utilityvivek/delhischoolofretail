@@ -6,7 +6,8 @@
 //
 // - A page asked for on the wrong address is sent to the right one, so old
 //   links and bookmarks keep working.
-// - app.delhischoolofretail.com/ opens the learner home.
+// - app.delhischoolofretail.com/ opens the course catalogue for new visitors,
+//   and My learning or the instructor portal for people signed in.
 // - Links in pages that point to the other address are rewritten to full
 //   addresses, so visitors go straight there without a redirect.
 // - Personal app pages are kept out of search results.
@@ -57,9 +58,13 @@ export async function onRequest({ request, env, next }) {
 
   const key = pageKey(url.pathname);
   if (key && request.method === 'GET') {
-    // The app's front door is the learner home
+    // The app's front door: new visitors see all courses (with Sign in in the
+    // menu); signed-in people get their own home. The cookie is only a hint,
+    // each page still checks sign-in itself.
     if (here === 'app' && url.pathname === '/') {
-      return fixLinks(await env.ASSETS.fetch(new Request(new URL('/learn', url), request)), url.hostname, hosts, 'learn');
+      const role = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)dsr_app=(learner|instructor)/)?.[1];
+      const home = role === 'instructor' ? 'instructor' : role ? 'learn' : 'courses';
+      return fixLinks(await env.ASSETS.fetch(new Request(new URL('/' + home, url), request)), url.hostname, hosts, home);
     }
     const side = sideOf(key);
     if (side !== here) {

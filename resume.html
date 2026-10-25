@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261021-a" />
+<link rel="stylesheet" href="assets/style.css?v=20261025-a" />
 <link rel="stylesheet" href="assets/resume.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,12 +125,12 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { paintNavEarly } from './js/util.js?v=20261021-a';
+  import { paintNavEarly } from './js/util.js?v=20261025-a';
   paintNavEarly({ currentPage: 'resume' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, query, where, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261021-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261025-a';
   import { levelFor } from './js/game.js?v=20261021-a';
   import { renderResume, TEMPLATES, qrSvg, loadQrLibrary, verifyUrl, paginate } from './js/resume.js?v=20261021-a';
 

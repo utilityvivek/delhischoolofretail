@@ -144,10 +144,15 @@ input, textarea, select { font: inherit; color: inherit; }
 @media (max-width: 880px) {
   .nav-links { display: none !important; }
   .nav-cta .btn { display: none; }
+  /* Signed-out visitors keep Sign in next to the menu button on phones */
+  .nav-cta .nav-signin { display: inline-flex; height: 38px; padding: 0 10px; font-size: 14px; }
   .nav-toggle { display: flex; }
   .nav { height: 64px; padding: 0 16px 0 20px; }
   .brand { font-size: 17px; }
 }
+/* Keep the name on one line next to Sign in; the smallest phones find Sign in in the menu */
+@media (max-width: 380px) { .brand { font-size: 15px; } }
+@media (max-width: 340px) { .nav-cta .nav-signin { display: none; } }
 
 /* ------------------------------------------------ mobile menu (full-screen sheet) */
 .mobile-menu {
