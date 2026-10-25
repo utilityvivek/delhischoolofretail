@@ -791,6 +791,17 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         walk(s, '');
         break;
       }
+      case 'docmannequin': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        (s.wear ?? []).forEach((w) => add('whoosh-soft', d(w), 0.22));
+        (s.fixes ?? []).forEach((f) => add(f.issue === 'creases' ? 'whoosh-soft' : 'pop', d(f) + 2, 0.26));
+        if (s.clip) add('pop', d(s.clip) + 2, 0.26);
+        if (s.handle) add('click', d(s.handle) + 2, 0.3);
+        (s.cards ?? []).forEach((c) => { if (c.at) add('tick', d(c) + 1, 0.2); if (c.stockOn) add(c.stock === 'none' ? 'click' : 'tick', d(c.stockOn) + 1, 0.24); });
+        (s.checks ?? []).forEach((c) => add('tick', d(c) + 1, 0.24));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f) + 2, 0.28));
+        break;
+      }
       case 'docstorefront': {
         const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
         for (const k of ['fix', 'clear', 'wipe'] as const) if (s[k]) add('whoosh-soft', d(s[k]), 0.28);

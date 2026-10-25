@@ -746,10 +746,11 @@
           "n": 7,
           "title": "Mannequin Styling Basics",
           "slug": "mannequin-styling-basics",
-          "pdf": null,
+          "pdf": "Cheat sheet: mannequin styling",
           "review": false,
-          "status": "todo",
-          "titleHi": "Mannequin styling basics"
+          "status": "done",
+          "titleHi": "Mannequin styling basics",
+          "lessonSlug": "mannequin-styling"
         },
         {
           "n": 8,

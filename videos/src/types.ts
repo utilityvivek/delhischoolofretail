@@ -1054,6 +1054,27 @@ export type Scene = SceneBase &
         rows: { text: string; at?: string; delay?: number }[];
       }
     | {
+        // a styling studio with one large mannequin: `look` colours per part (bottom churidar, top kurta with `trim`,
+        // layer dupatta, shoes juttis, bag potli); parts in `has` are on from the start, `wear` drops parts in on cue;
+        // `issues` (creases / baggy / tag) are fixed by `fixes` (creases = steamer sweep); `clip` shows the back-clip
+        // close-up; `handle` rings where to hold (body, stand) and crosses head and arms; a side card lists `cards`
+        // (look pieces with `stock`: sizes or "none", shown on `stockOn`) or `checks` that tick on cue
+        type: 'docmannequin';
+        title?: string;
+        look: { top?: string; trim?: string; bottom?: string; layer?: string; shoes?: string; bag?: string };
+        has?: ('bottom' | 'top' | 'layer' | 'shoes' | 'bag')[];
+        wear?: { part: 'bottom' | 'top' | 'layer' | 'shoes' | 'bag'; at?: string; delay?: number }[];
+        issues?: ('creases' | 'baggy' | 'tag')[];
+        fixes?: { issue: 'creases' | 'baggy' | 'tag'; at?: string; delay?: number }[];
+        clip?: { at?: string; delay?: number };
+        clipLabel?: string;
+        handle?: { at?: string; delay?: number };
+        cardTitle?: string;
+        cards?: { label: string; part?: 'bottom' | 'top' | 'layer' | 'shoes' | 'bag'; color?: string; stock?: string; stockOn?: { at?: string; delay?: number }; at?: string; delay?: number }[];
+        checks?: { text: string; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // a detailed mall storefront: lit fascia, a window (`messy` until `fix`, else a three-mannequin festive set
         // with one offer card) and an entrance doorway (`blocked` with cartons until `clear`). Overlays on cue:
         // `triangle`, `focal`, `eyeline`, `wipe` (glass clean), `lights`; inside the door the empty `zone` and a

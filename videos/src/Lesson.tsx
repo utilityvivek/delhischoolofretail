@@ -70,6 +70,7 @@ import { RefundRoute } from './scenes/Returns';
 import { AuditLog, BillBuild, CouponCheck, CouponRecap, ForkPath, SavingSay, Stakes } from './scenes/Offer';
 import { DocColour } from './scenes/Colour';
 import { DocStorefront } from './scenes/Storefront';
+import { DocMannequin } from './scenes/MannequinStudio';
 import { VoxLook, VoxPhoto, VoxTitle, VoxFold, VoxStack, VoxRail, VoxFaceout, VoxIfThen, VoxList } from './scenes/Vox';
 import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocTally, DocRoute, DocSwitch, DocKeys, DocMatch, DocChallan, DocPlan, DocShelf, DocFifo, DocFace, DocMrp, DocCount, DocTransfer, DocWindow, DocPlano, DocZones, DocBoard, DocHours, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
@@ -218,6 +219,7 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'doczones': return <DocZones scene={scene} />;
     case 'doccolour': return <DocColour scene={scene} />;
     case 'docstorefront': return <DocStorefront scene={scene} />;
+    case 'docmannequin': return <DocMannequin scene={scene} />;
     case 'voxphoto': return <VoxLook.Provider value={!!scene.plain}><VoxPhoto scene={scene} /></VoxLook.Provider>;
     case 'voxtitle': return <VoxLook.Provider value={!!scene.plain}><VoxTitle scene={scene} /></VoxLook.Provider>;
     case 'voxfold': return <VoxLook.Provider value={!!scene.plain}><VoxFold scene={scene} /></VoxLook.Provider>;
