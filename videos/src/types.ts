@@ -1054,6 +1054,35 @@ export type Scene = SceneBase &
         rows: { text: string; at?: string; delay?: number }[];
       }
     | {
+        // a detailed mall storefront: lit fascia, a window (`messy` until `fix`, else a three-mannequin festive set
+        // with one offer card) and an entrance doorway (`blocked` with cartons until `clear`). Overlays on cue:
+        // `triangle`, `focal`, `eyeline`, `wipe` (glass clean), `lights`; inside the door the empty `zone` and a
+        // display `table`; `walkers` shoppers pass and after `stop` two pause at the window and one walks in;
+        // `focus` / `camera` frame 'all', 'window' or 'door'; `callouts` pin labels (x / y, tx / ty fractions)
+        type: 'docstorefront';
+        title?: string;
+        store?: string;
+        window?: 'messy' | 'neat';
+        door?: 'blocked' | 'clear';
+        theme?: { main: string; second: string; third: string; name: string };
+        offerDate?: string;
+        fix?: { at?: string; delay?: number };
+        clear?: { at?: string; delay?: number };
+        lights?: { at?: string; delay?: number };
+        wipe?: { at?: string; delay?: number };
+        triangle?: { at?: string; delay?: number };
+        focal?: { at?: string; delay?: number };
+        eyeline?: { at?: string; delay?: number };
+        zone?: { at?: string; delay?: number };
+        table?: { at?: string; delay?: number };
+        walkers?: number;
+        stop?: { at?: string; delay?: number };
+        focus?: 'all' | 'window' | 'door';
+        camera?: { target: 'all' | 'window' | 'door'; at?: string; delay?: number }[];
+        callouts?: { x: number; y: number; tx?: number; ty?: number; text: string; tone: 'lime' | 'red'; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
         // a colour-blocked apparel wall: shelves of folded polo stacks over a rail of side-hung polos, one column per
         // colour (`cols`, left to right; `group` marks neutrals kept apart from the light-to-dark run; `pattern: check`
         // for prints). `mixed` starts jumbled and `sort` sends every piece to its column; `blocks` tints the columns

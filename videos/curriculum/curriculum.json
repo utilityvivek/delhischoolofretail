@@ -736,10 +736,11 @@
           "n": 6,
           "title": "Entrance and Window Displays",
           "slug": "entrance-aur-window-display",
-          "pdf": null,
+          "pdf": "Cheat sheet: window and entrance",
           "review": false,
-          "status": "todo",
-          "titleHi": "Entrance aur window display"
+          "status": "done",
+          "titleHi": "Entrance aur window display",
+          "lessonSlug": "window-entrance"
         },
         {
           "n": 7,

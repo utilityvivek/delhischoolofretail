@@ -1,0 +1,197 @@
+{
+  "title": "Entrance and Window Displays",
+  "subtitle": "Window aur entrance store ka pehla salesperson hai. Kuch hi second mein customer tay karta hai ki andar aana hai ya nahi.",
+  "learn": [
+    "Achhi window ke rules",
+    "Entrance kaise rakhein",
+    "Roz ka check aur badlaav"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Window & entrance",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Bhari window, band entrance"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Vikram ke store ki window mein dher saare kapde, purane sale poster aur ek band bulb tha. Entrance par carton pade the, aur log ruke bina aage nikal gaye. Festive theme ki saaf window aur khaali entrance ke baad, agle weekend zyada log ruke aur andar aaye."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Theme",
+              "Window ki kahani: ek season, ek mood, ek rang-palette."
+            ],
+            [
+              "Focal point",
+              "Sabse khaas product, jo sabse pehle nazar mein aaye."
+            ],
+            [
+              "Teen ka group",
+              "Alag oonchai par teen mannequin ya product, trikon jaisa."
+            ],
+            [
+              "Entrance zone",
+              "Andar ke pehle kuch kadam, jahan customer ruk kar dekhta hai: khaali rakhein."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Kam product, zyada asar.",
+          "hl": "zyada asar",
+          "sub": "Ek theme, ek focal point"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Cheat sheet",
+          "title": "Window aur entrance set karna"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Theme chuniye",
+              "d": "VM guide ke hisaab se ek theme; har cheez usi ki."
+            },
+            {
+              "t": "Focal point",
+              "d": "Sabse khaas product aankhon ki oonchai par, us par light."
+            },
+            {
+              "t": "Teen ka group",
+              "d": "Alag oonchai, trikon ki tarah; kam product."
+            },
+            {
+              "t": "Ek offer poster",
+              "d": "Saaf, seedha, sahi tareekh ke saath."
+            },
+            {
+              "t": "Entrance khaali",
+              "d": "Pehle kuch kadam khaali; thoda andar nayi arrival ka table."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Sahi aur galat",
+          "head": [
+            "Jagah",
+            "Sahi",
+            "Galat"
+          ],
+          "rows": [
+            [
+              "Window",
+              "Ek theme, 3 ka group",
+              "Dher saare kapde"
+            ],
+            [
+              "Poster",
+              "Ek, sahi tareekh",
+              "Purane sale poster"
+            ],
+            [
+              "Light",
+              "Saari chalu, focal par",
+              "Bulb band"
+            ],
+            [
+              "Entrance",
+              "Pehle kadam khaali",
+              "Carton, trolley, rack"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "text": "Window ka product stock mein hona chahiye. Khatam ho, to turant manager ko bataiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Roz ka window check",
+          "rows": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ]
+        },
+        {
+          "t": "worksheet",
+          "title": "Store ____  Date ____",
+          "text": "Store khulne se pehle ✓ ya ✕.",
+          "head": [
+            "Din",
+            "Glass saaf",
+            "Lights",
+            "Kapde seedhe",
+            "Product stock",
+            "Entrance khaali"
+          ],
+          "rows": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Sale khatam ho gayi",
+              "do": "Purana poster usi din hataiye."
+            },
+            {
+              "if": "Window ka product stock mein nahi",
+              "do": "Manager ko bataiye; window badalne ka faisla VM guide se."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            "Khaas product, aankhon ki oonchai par, light ke saath.",
+            "Carton, trolley ya rack.",
+            "VM guide se; aam taur par har mahine / season."
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Sabse khaas product, aankhon ki oonchai par, light ke saath.",
+            "Carton, trolley ya rack.",
+            "VM guide ke hisaab se; aam taur par har mahine ya season."
+          ]
+        }
+      ]
+    }
+  ]
+}

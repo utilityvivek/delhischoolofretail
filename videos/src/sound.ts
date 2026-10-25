@@ -791,6 +791,15 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         walk(s, '');
         break;
       }
+      case 'docstorefront': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        for (const k of ['fix', 'clear', 'wipe'] as const) if (s[k]) add('whoosh-soft', d(s[k]), 0.28);
+        for (const k of ['triangle', 'focal', 'eyeline', 'zone', 'table', 'lights'] as const) if (s[k]) add('pop', d(s[k]) + 2, 0.24);
+        (s.camera ?? []).forEach((c) => add('whoosh-soft', d(c), 0.18));
+        (s.callouts ?? []).forEach((c) => add(c.tone === 'red' ? 'click' : 'pop', d(c) + 2, 0.26));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f) + 2, 0.28));
+        break;
+      }
       case 'doccolour': {
         const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
         if (s.sort) add('whoosh-soft', d(s.sort), 0.3);
