@@ -31,7 +31,7 @@ delhischoolofretail/
 ├── learn.html, login.html, instructor-login.html, courses.html, course.html,
 ├── dashboard.html, leaderboard.html, resume.html, practice.html, instructor.html, offline.html   # app
 ├── assets/  (style.css, blog.css, icons/, screens/, blog/ covers, og/ share image)
-├── js/      (sites.js, util.js, theme.js, firebase.js, public-db.js, game.js, forms.js, business.js, blog-posts.js, ...)
+├── js/      (sites.js, util.js, theme.js, pdf-reader.js, vendor/pdfjs/, firebase.js, public-db.js, game.js, forms.js, business.js, blog-posts.js, ...)
 ├── functions/  (_middleware.js router, api/ server code, sitemap.xml.js, ads.txt.js)
 ├── _headers, _redirects, _routes.json, manifest.webmanifest, sw.js, robots.txt, favicon.ico
 ├── .claude/  (Claude Code skills; never served by the website)
@@ -265,12 +265,17 @@ Paste **either** format — the player auto-converts:
 - **Share/play URL:** `https://player.mediadelivery.net/play/<library>/<video>`
 - **Iframe embed URL:** `https://iframe.mediadelivery.net/embed/<library>/<video>`
 
-### PDF lessons → this repo
+### PDF lessons
 
-Put the file in `pdfs/`, push, and use its URL (Cloudflare Pages limit: 25 MB per file):
+Learners read PDFs as swipe cards inside the lesson: one page per screen, progress bars on top, tap / swipe / arrow keys to turn, page pictures down the side on wide screens, and a "Handout done!" screen that marks the lesson done (+XP) and opens the next lesson. Pages are drawn by PDF.js (`js/vendor/pdfjs`, Apache-2.0) in `js/pdf-reader.js`, so there's no download button and no outside viewer. If a PDF can't be opened in the page, an "Open the PDF" link is shown instead.
+
+Where the PDF can live:
+- **Uploaded by instructors (Bunny Storage):** works once Bunny sends CORS headers. In Bunny → your Pull Zone → Headers, turn on **Add CORS headers** and make sure `pdf` is in the extension list. Without it, learners get the "Open the PDF" link.
+- **This repo:** put the file in `pdfs/`, push, and use its URL (Cloudflare Pages limit: 25 MB per file). Works on both addresses with no setup.
 ```
 https://delhischoolofretail.com/pdfs/your-document.pdf
 ```
+A PDF on any other host must send CORS headers and be added to `connect-src` in `_headers`.
 
 ### Course hero image → this repo
 

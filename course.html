@@ -260,13 +260,6 @@
   border: 0;
   display: block;
 }
-.player-pdf {
-  width: 100%;
-  height: 70vh;
-  border: 0;
-  background: var(--bg);
-  display: block;
-}
 .pdf-wrap {
   position: relative;
   background: var(--bg);
@@ -289,8 +282,7 @@
 .pdf-fullscreen-btn:active { transform: scale(0.95); }
 
 /* Native fullscreen mode */
-.pdf-wrap:fullscreen { background: var(--ink); padding: 0; }
-.pdf-wrap:fullscreen .player-pdf { height: 100vh; }
+.pdf-wrap:fullscreen { background: var(--sunken); padding: 0; }
 .pdf-wrap:fullscreen .pdf-fullscreen-btn { top: 18px; right: 18px; }
 
 /* Fake fullscreen for iOS Safari (no native iframe fullscreen there) */
@@ -300,7 +292,6 @@
   z-index: 9000 !important;
   background: var(--ink) !important;
 }
-.pdf-fake-fullscreen .player-pdf { height: 100vh !important; }
 .pdf-fake-fullscreen .pdf-fullscreen-btn { top: 18px; right: 18px; }
 body.no-scroll { overflow: hidden; }
 
@@ -317,9 +308,72 @@ body.no-scroll { overflow: hidden; }
   color: var(--muted);
 }
 @media (max-width: 600px) {
-  .player-pdf { height: 60vh; }
   .pdf-fallback { padding: 12px 18px; }
   .pdf-fallback-text { font-size: 12px; }
+}
+
+/* PDF lessons: swipe cards (js/pdf-reader.js). Light on wide screens, dark story style on phones */
+.pdfr { display: flex; flex-direction: column; background: var(--sunken); outline: 0; }
+.pdfr-head { padding: 14px 16px 4px; }
+.pdfr-bars { display: flex; gap: 4px; max-width: 560px; margin: 0 auto; }
+.pdfr-bars > i, .pdfr-bars > b { flex: 1; height: 4px; border-radius: 4px; background: var(--border-strong); transition: background-color .25s; overflow: hidden; }
+.pdfr-bars > i.on { background: var(--accent); }
+.pdfr-bars > b > i { display: block; width: 0; height: 100%; background: var(--accent); transition: width .25s; }
+.pdfr-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 560px; margin: 10px auto 0; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+.pdfr-count { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdfr-hint { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.pdfr-body { display: grid; grid-template-columns: 92px 52px minmax(0, 1fr) 52px; align-items: center; gap: 10px; padding: 8px 16px 18px; }
+.pdfr-thumbs { position: relative; height: 68vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 4px 2px 2px; }
+.pdfr-thumbs button { position: relative; flex-shrink: 0; padding: 0; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); opacity: .65; transition: opacity .15s, box-shadow .15s; }
+.pdfr-thumbs button:hover { opacity: .9; }
+.pdfr-thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--ink); }
+.pdfr-thumbs canvas { display: block; width: 100%; height: auto; border-radius: 6px; }
+.pdfr-thumbs span { position: absolute; left: 4px; top: 4px; font-size: 11px; font-weight: 700; line-height: 1.5; padding: 0 6px; border-radius: 6px; background: rgba(21,23,28,.75); color: #fff; }
+.pdfr-arrow { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); transition: transform .12s, opacity .15s; }
+.pdfr-arrow.next { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.pdfr-arrow:disabled { opacity: .3; cursor: default; }
+.pdfr-arrow:active:not(:disabled) { transform: scale(.94); }
+.pdfr-stage { position: relative; height: 68vh; display: grid; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.pdfr-page { display: block; border-radius: 6px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 16px 36px -18px rgba(0,0,0,.45); }
+.pdfr-page.in-next { animation: pdfr-next .28s cubic-bezier(.2,.8,.2,1); }
+.pdfr-page.in-prev { animation: pdfr-prev .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes pdfr-next { from { opacity: 0; transform: translateX(28px); } }
+@keyframes pdfr-prev { from { opacity: 0; transform: translateX(-28px); } }
+.pdfr-spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--border-strong); border-top-color: var(--ink); animation: pdfr-spin .8s linear infinite; }
+@keyframes pdfr-spin { to { transform: rotate(360deg); } }
+.pdfr-foot { display: none; }
+.pdfr-done { width: min(360px, 100%); padding: 20px; display: grid; justify-items: center; gap: 8px; text-align: center; cursor: default; animation: pdfr-next .3s cubic-bezier(.2,.8,.2,1); }
+.pdfr-tick { width: 84px; height: 84px; margin-bottom: 8px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #15171C; }
+.pdfr-done b { font-size: 26px; letter-spacing: -.02em; color: var(--ink); }
+.pdfr-done p { color: var(--muted); }
+.pdfr-xp { padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.pdfr-done-actions { width: 100%; display: grid; gap: 10px; margin-top: 12px; }
+.pdfr-done .btn { width: 100%; justify-content: center; }
+.pdfr-again { background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); }
+.pdf-wrap:fullscreen .pdfr, .pdf-fake-fullscreen .pdfr { height: 100%; }
+.pdf-wrap:fullscreen :is(.pdfr-stage, .pdfr-thumbs), .pdf-fake-fullscreen :is(.pdfr-stage, .pdfr-thumbs) { height: calc(100vh - 110px); }
+@media (max-width: 900px) {
+  .pdfr { background: #15171C; color: #fff; }
+  .pdfr-bars > i, .pdfr-bars > b { background: rgba(255,255,255,.22); }
+  .pdfr-row { color: #fff; padding-right: 48px; }
+  .pdfr-hint, .pdfr-thumbs, .pdfr-arrow { display: none; }
+  .pdfr-body { grid-template-columns: minmax(0, 1fr); padding: 6px 8px 10px; }
+  .pdfr-stage { height: min(calc((100vw - 16px) * 1.42), 66vh); }
+  .pdfr-spin { border-color: rgba(255,255,255,.2); border-top-color: #fff; }
+  .pdfr-foot { display: flex; gap: 10px; padding: 0 12px 14px; }
+  .pdfr-btn { height: 50px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 650; font-size: 16px; transition: transform .12s, opacity .15s; }
+  .pdfr-btn.back { width: 64px; background: rgba(255,255,255,.12); color: #fff; }
+  .pdfr-btn.go { flex: 1; background: var(--accent); color: #15171C; }
+  .pdfr-btn:disabled { opacity: .35; }
+  .pdfr-btn:active:not(:disabled) { transform: scale(.97); }
+  .pdfr-done b { color: #fff; }
+  .pdfr-done p { color: rgba(255,255,255,.65); }
+  .pdfr-xp { background: rgba(197,248,42,.15); color: var(--accent); }
+  .pdfr-again { background: rgba(255,255,255,.12); color: #fff; border: 0; }
+  .pdf-wrap .pdf-fullscreen-btn { top: 26px; right: 10px; width: 34px; height: 34px; background: rgba(255,255,255,.14); }
+  .pdf-wrap:fullscreen .pdf-fullscreen-btn, .pdf-fake-fullscreen .pdf-fullscreen-btn { top: 26px; right: 10px; }
+  .pdf-wrap:fullscreen, .pdf-fake-fullscreen { background: #15171C !important; }
+  .pdf-wrap:fullscreen .pdfr-stage, .pdf-fake-fullscreen .pdfr-stage { height: calc(100vh - 150px); }
 }
 
 .player-meta {
@@ -1169,6 +1223,23 @@ function render() {
     });
   }
 
+  // PDF lesson: swipe cards; the last card marks the lesson done and moves on
+  const pdfEl = document.getElementById('pdf-reader');
+  if (pdfEl) {
+    const lesson = course.lessons[activeLessonIdx];
+    const done = completedLessons().has(lesson.id);
+    const next = course.lessons[activeLessonIdx + 1];
+    // PDFs kept in this repo are on both of our addresses: read them from this one
+    let src = lesson.bunnyUrl;
+    try { const u = new URL(src, location.href); if (/(^|\.)delhischoolofretail\.com$/.test(u.hostname)) src = u.pathname + u.search; } catch {}
+    import('./js/pdf-reader.js?v=20261026-a').then(m => m.mountPdfReader(pdfEl, {
+      url: src, title: lesson.title || 'PDF', done, xp: XP.lesson,
+      doneLabel: done ? 'Next lesson' : !next ? 'Done · finish the course' : next.type === 'quiz' ? 'Done · start the quick check' : 'Done · next lesson',
+      onDone: done ? (next ? goToNextLesson : null) : markCurrentLessonDone,
+      fallback: () => pdfFallbackHtml(lesson.bunnyUrl)
+    })).catch(err => { console.warn(err); pdfEl.innerHTML = pdfFallbackHtml(lesson.bunnyUrl); });
+  }
+
   // Drawer toggle (mobile)
   document.getElementById('drawer-toggle')?.addEventListener('click', () => {
     const t = document.getElementById('drawer-toggle');
@@ -1471,30 +1542,19 @@ function renderLessonItem(lesson, idx) {
 }
 
 /* ============================================================
-   renderPdfPlayer — robust PDF rendering across devices.
-
-   Strategy:
-   - On desktop: use the native browser iframe (Chrome/Firefox/Safari
-     all render PDFs natively in iframes reliably).
-   - On mobile: use Google Docs Viewer as the iframe src. iOS Safari
-     and Android Chrome both have flaky native iframe PDF support;
-     gview.google.com renders the PDF as HTML and works everywhere.
-   - In both cases, show a "Open PDF in new tab" button below as a
-     fallback if the embed fails or the user prefers full-screen.
+   renderPdfPlayer — the frame for a PDF lesson. js/pdf-reader.js
+   draws the pages inside it as swipe cards (PDF.js), the same on
+   every phone and computer, with no download or outside viewer.
    ============================================================ */
 function renderPdfPlayer(lesson) {
   const url = lesson.bunnyUrl || '';
   if (!url) {
     return `<div class="empty-state-card"><h3>No PDF set</h3><p>The instructor hasn't added a PDF for this lesson yet.</p></div>`;
   }
-  const isMobile = window.matchMedia('(max-width: 980px)').matches
-    || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  const viewerSrc = isMobile
-    ? `https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`
-    : url;
+  // Pages are drawn by js/pdf-reader.js once the lesson is on screen (see render)
   return `
     <div class="pdf-wrap" id="pdf-wrap">
-      <iframe class="player-pdf" id="pdf-iframe" src="${escapeHtml(viewerSrc)}" title="${escapeHtml(lesson.title || 'PDF')}" loading="lazy"></iframe>
+      <div id="pdf-reader"><div class="pdfr"><div class="pdfr-body"><div class="pdfr-stage" style="grid-column:1/-1"><div class="pdfr-spin"></div></div></div></div></div>
       <button class="pdf-fullscreen-btn" id="pdf-fullscreen-btn" aria-label="Toggle fullscreen" title="Toggle fullscreen">
         <svg id="pdf-fs-enter" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 3 21 3 21 9"/>
@@ -1510,13 +1570,16 @@ function renderPdfPlayer(lesson) {
         </svg>
       </button>
     </div>
-    <div class="pdf-fallback">
-      <span class="pdf-fallback-text">Trouble seeing the PDF?</span>
-      <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="btn btn-light btn-sm">
-        Open in new tab <span class="arrow">↗</span>
-      </a>
-    </div>
   `;
+}
+
+/** Shown instead of the reader if the PDF can't be opened in the page. */
+function pdfFallbackHtml(url) {
+  document.getElementById('pdf-fullscreen-btn')?.remove();
+  return `<div class="pdf-fallback">
+      <span class="pdf-fallback-text">This PDF can't be shown here.</span>
+      <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="btn btn-light btn-sm">Open the PDF <span class="arrow">↗</span></a>
+    </div>`;
 }
 
 function normalizeBunnyUrl(url) {
