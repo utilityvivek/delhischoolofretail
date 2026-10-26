@@ -209,9 +209,11 @@ The page for the POS, stockroom, CRM and work-email practice tools: the flow, wh
 
 ## Blog
 
-`blog.html` lists the posts; each post is a plain HTML file in `blog/` (address `/blog/<name>`), with its cover in `assets/blog/<name>.png` (1200×630, also the share image). Posts carry their own title, description, canonical link, share tags and article data for Google. `js/blog-posts.js` lists them for the sitemap, and `blog/feed.xml` is an RSS feed.
+`blog.html` lists the posts, newest first, with topic buttons to filter them. Each post is a plain HTML file in `blog/` (address `/blog/<name>`), with its own illustration in `assets/blog/<name>.png` (1200×630, also the share image). Posts carry their own title, description, canonical link, share tags, dates, article data for Google and a **Sources** list at the end. `js/blog-posts.js` lists them for the sitemap (with dates), and `blog/feed.xml` is an RSS feed.
 
-To add a post: copy an existing post, change the text, title, description, dates and cover, then add a card to `blog.html`, a line to `js/blog-posts.js` and an item to `blog/feed.xml`. (Or ask Claude to generate it the same way the first ten were.)
+Some posts are in Hindi: their page says `lang="hi"`, they show in the **हिंदी** topic, and the Hindi font (Noto Sans Devanagari, in `assets/fonts/`, open font licence) is self-hosted and only downloads on pages with Hindi text.
+
+To add a post: copy an existing post, change the text, title, description, dates, sources and cover, then add a card to `blog.html` (keep its `data-cat` topic), a line to `js/blog-posts.js` and an item to `blog/feed.xml`. Link to two or three related posts and get two older posts to link back. (Or ask Claude to generate it the same way the first forty were.)
 
 ## SEO, AdSense and the favicon
 
