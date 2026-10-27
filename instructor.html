@@ -466,7 +466,7 @@ import {
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261016-a';
 import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261025-b';
-import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261027-b';
+import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261021-a';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;
 // mount them whenever the editor re-renders.
@@ -1255,7 +1255,7 @@ function renderLessonForm(type) {
   }
   const hint = type === 'pdf'
     ? 'PDF files up to 50 MB.'
-    : 'MP4 (H.264), up to 90 MB. 720p is plenty for phones. The length fills in automatically.';
+    : 'MP4 or MOV, up to 4 GB. The length fills in automatically.';
   return `
     <div class="field">
       <label>Lesson title</label>

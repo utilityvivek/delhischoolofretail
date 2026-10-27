@@ -1,8 +1,7 @@
 // Direct uploads for instructors.
-//  - Images, PDFs and videos go through /api/upload/file into the R2 bucket.
-//  - Until R2 is set up on the server, images and PDFs go to Bunny Storage the
-//    same way, and videos go straight from the browser to Bunny Stream over
-//    TUS, using a short-lived signature from /api/upload/video.
+//  - Videos go straight from the browser to Bunny Stream over TUS, using a
+//    short-lived signature from /api/upload/video (keys stay on the server).
+//  - Images and PDFs go through /api/upload/file into Bunny Storage.
 // Usage in markup:
 //   <input id="x"> <div data-upload="video|pdf|image" data-target="x"
 //        data-title-from="lf-title" data-duration-target="lf-duration"></div>
@@ -44,56 +43,7 @@ function xhr(method, url, { headers = {}, body, onProgress } = {}) {
 
 const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 
-const R2_VIDEO_MB = 90;
-const CODEC_NAMES = { hvc1: 'HEVC (H.265)', hev1: 'HEVC (H.265)', dvh1: 'Dolby Vision', dvhe: 'Dolby Vision', av01: 'AV1', vp09: 'VP9', mp4v: 'MPEG-4' };
-
-/** The format codes of an MP4's video tracks (e.g. 'avc1' for H.264, 'hvc1' for HEVC), read from its header. */
-export async function mp4VideoCodecs(file) {
-  const read = async (pos, len) => new DataView(await file.slice(pos, pos + len).arrayBuffer());
-  const tag = (dv, at) => String.fromCharCode(dv.getUint8(at), dv.getUint8(at + 1), dv.getUint8(at + 2), dv.getUint8(at + 3));
-  const box = (dv, at, end) => {
-    let size = dv.getUint32(at), head = 8;
-    if (size === 1) { size = Number(dv.getBigUint64(at + 8)); head = 16; } else if (size === 0) size = end - at;
-    return { type: tag(dv, at + 4), size, head };
-  };
-  // The header ('moov') can be at the start or the end; skip the media data without reading it
-  let pos = 0, moov = null;
-  while (pos + 16 <= file.size) {
-    const b = box(await read(pos, 16), 0, file.size - pos);
-    if (b.size < b.head) break;
-    if (b.type === 'moov') { moov = await read(pos, b.size); break; }
-    pos += b.size;
-  }
-  if (!moov) return [];
-  const codes = [];
-  let handler = '';
-  const walk = (start, end, parent) => {
-    for (let at = start; at + 8 <= end;) {
-      const b = box(moov, at, end);
-      if (b.size < b.head || at + b.size > end) break;
-      if (b.type === 'trak') handler = '';
-      if (b.type === 'hdlr' && parent === 'mdia') handler = tag(moov, at + b.head + 8);
-      if (b.type === 'stsd' && handler === 'vide') codes.push(tag(moov, at + b.head + 12));
-      if (['moov', 'trak', 'mdia', 'minf', 'stbl'].includes(b.type)) walk(at + b.head, at + b.size, b.type);
-      at += b.size;
-    }
-  };
-  walk(0, moov.byteLength);
-  return codes;
-}
-
-/** Throws if the video won't play on every phone: R2 serves the file as it is, so it must be MP4 with H.264. */
-async function checkPlayableVideo(file) {
-  if (file.size > R2_VIDEO_MB * 1024 * 1024) throw new Error(`Videos can be up to ${R2_VIDEO_MB} MB. Export a smaller file (720p is plenty for phones).`);
-  if (file.type !== 'video/mp4' && !/\.mp4$/i.test(file.name)) throw new Error('Upload the video as an MP4 file (H.264).');
-  const codecs = await mp4VideoCodecs(file).catch(() => []);
-  if (codecs.length && !codecs.some(c => c === 'avc1' || c === 'avc3')) {
-    const name = CODEC_NAMES[codecs[0]] || codecs[0];
-    throw new Error(`This video is saved as ${name}, which many phones can't play. Export it as MP4 with H.264 and upload again.`);
-  }
-}
-
-/** Upload a video to R2, or to Bunny Stream until R2 is set up. Returns { url, key } (key proves ownership of Bunny videos for deletes). */
+/** Upload a video to Bunny Stream. Returns { url, key } (key proves ownership for deletes). */
 export async function uploadVideo(file, title, onProgress) {
   const res = await fetch('/api/upload/video', {
     method: 'POST',
@@ -101,13 +51,7 @@ export async function uploadVideo(file, title, onProgress) {
     body: JSON.stringify({ title })
   });
   if (!res.ok) throw await apiError(res);
-  const ticket = await res.json();
-  if (ticket.r2) {
-    await checkPlayableVideo(file);
-    const mp4 = file.type === 'video/mp4' ? file : new File([file], file.name, { type: 'video/mp4' });
-    return { url: await uploadFile(mp4, 'video', onProgress), key: '' };
-  }
-  const { libraryId, videoId, expires, signature, embedUrl, deleteKey } = ticket;
+  const { libraryId, videoId, expires, signature, embedUrl, deleteKey } = await res.json();
 
   const authHeaders = {
     AuthorizationSignature: signature,
@@ -154,7 +98,7 @@ export async function uploadVideo(file, title, onProgress) {
   return { url: embedUrl, key: deleteKey || '' };
 }
 
-/** Upload an image, PDF or video (R2) through the server. Returns its public URL. */
+/** Upload an image or PDF to Bunny Storage. Returns its public URL. */
 export async function uploadFile(file, kind, onProgress) {
   const r = await xhr('POST', `/api/upload/file?kind=${kind}&name=${encodeURIComponent(file.name)}`, {
     headers: { 'Content-Type': file.type, Authorization: `Bearer ${await idToken()}` },
@@ -180,7 +124,7 @@ function videoMinutes(file) {
   });
 }
 
-/** Delete an uploaded video or file from R2 or Bunny. Throws on failure. */
+/** Delete an uploaded video or file from Bunny. Throws on failure. */
 export async function deleteMedia(url, key = '') {
   if (!url) return;
   const res = await fetch('/api/upload/delete', {
@@ -276,7 +220,7 @@ export function mountUploaders(root = document) {
              ${thumb}
              <div class="uploader-meta">
                <strong></strong>
-               <a href="${url.startsWith('r2:') ? '#' : url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" class="uploader-preview">Preview</a>
+               <a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Preview</a>
              </div>
              <div class="uploader-actions">
                ${picker('Replace', 'btn-light')}
@@ -293,28 +237,6 @@ export function mountUploaders(root = document) {
       slot.querySelector('.uploader-status').textContent = statusText;
       slot.querySelector('input[type=file]').addEventListener('change', onPick);
       slot.querySelector('.uploader-delete')?.addEventListener('click', onDelete);
-      if (url.startsWith('r2:')) slot.querySelector('.uploader-preview')?.addEventListener('click', onPreview);
-    }
-
-    // Private R2 videos have no public link: play them here with a short-lived one
-    async function onPreview(e) {
-      e.preventDefault();
-      if (slot.querySelector('.uploader-video')) return;
-      try {
-        const res = await fetch('/api/media/video-url', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await idToken()}` },
-          body: JSON.stringify({ key: target.value.slice(3) })
-        });
-        if (!res.ok) throw await apiError(res);
-        const v = Object.assign(document.createElement('video'), { className: 'uploader-video', controls: true, playsInline: true, src: (await res.json()).url });
-        v.setAttribute('controlslist', 'nodownload');
-        v.style.cssText = 'width:100%;max-height:320px;margin-top:10px;border-radius:10px;background:#000';
-        v.addEventListener('contextmenu', (ev) => ev.preventDefault());
-        slot.querySelector('.uploader-file').after(v);
-      } catch (err) {
-        toast(err.message, 'error');
-      }
     }
 
     async function onDelete() {
@@ -379,7 +301,7 @@ export function mountUploaders(root = document) {
         await retire(previous.url, previous.key).catch(err => console.warn('[upload] old file kept', err.message));
         busy = false;
         setValue(done.url, done.key);
-        draw(done.url.includes('mediadelivery.net') ? 'Uploaded. Bunny is processing the video; it will play in a few minutes.' : '');
+        draw(kind === 'video' ? 'Uploaded. Bunny is processing the video; it will play in a few minutes.' : '');
         toast('Upload complete', 'success');
       } catch (err) {
         console.error('[upload]', err);
