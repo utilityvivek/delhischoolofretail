@@ -276,7 +276,7 @@ export function mountUploaders(root = document) {
              ${thumb}
              <div class="uploader-meta">
                <strong></strong>
-               <a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Preview</a>
+               <a href="${url.startsWith('r2:') ? '#' : url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" class="uploader-preview">Preview</a>
              </div>
              <div class="uploader-actions">
                ${picker('Replace', 'btn-light')}
@@ -293,6 +293,28 @@ export function mountUploaders(root = document) {
       slot.querySelector('.uploader-status').textContent = statusText;
       slot.querySelector('input[type=file]').addEventListener('change', onPick);
       slot.querySelector('.uploader-delete')?.addEventListener('click', onDelete);
+      if (url.startsWith('r2:')) slot.querySelector('.uploader-preview')?.addEventListener('click', onPreview);
+    }
+
+    // Private R2 videos have no public link: play them here with a short-lived one
+    async function onPreview(e) {
+      e.preventDefault();
+      if (slot.querySelector('.uploader-video')) return;
+      try {
+        const res = await fetch('/api/media/video-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await idToken()}` },
+          body: JSON.stringify({ key: target.value.slice(3) })
+        });
+        if (!res.ok) throw await apiError(res);
+        const v = Object.assign(document.createElement('video'), { className: 'uploader-video', controls: true, playsInline: true, src: (await res.json()).url });
+        v.setAttribute('controlslist', 'nodownload');
+        v.style.cssText = 'width:100%;max-height:320px;margin-top:10px;border-radius:10px;background:#000';
+        v.addEventListener('contextmenu', (ev) => ev.preventDefault());
+        slot.querySelector('.uploader-file').after(v);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
     }
 
     async function onDelete() {

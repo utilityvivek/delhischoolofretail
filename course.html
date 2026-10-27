@@ -1246,6 +1246,9 @@ function render() {
     })).catch(err => { console.warn(err); pdfEl.innerHTML = pdfFallbackHtml(lesson.bunnyUrl); });
   }
 
+  const videoEl = document.getElementById('lesson-video');
+  if (videoEl) mountPrivateVideo(videoEl, course.lessons[activeLessonIdx].id);
+
   // Drawer toggle (mobile)
   document.getElementById('drawer-toggle')?.addEventListener('click', () => {
     const t = document.getElementById('drawer-toggle');
@@ -1433,9 +1436,9 @@ function renderPlayerView() {
     playerBody = renderPdfPlayer(lesson);
   } else if (lesson.type === 'quiz') {
     playerBody = renderQuiz(lesson, done);
-  } else if (/\.mp4$/i.test((lesson.bunnyUrl || '').split('?')[0])) {
-    // MP4 on R2: the browser's own player streams it (seeking loads only the part needed)
-    playerBody = `<video class="player-frame" src="${escapeHtml(lesson.bunnyUrl)}" controls playsinline preload="metadata" controlslist="nodownload" title="${escapeHtml(lesson.title)}"></video>`;
+  } else if ((lesson.bunnyUrl || '').startsWith('r2:')) {
+    // Private R2 video: the link is fetched after render (see mountPrivateVideo)
+    playerBody = `<video class="player-frame" id="lesson-video" controls playsinline preload="metadata" controlslist="nodownload" title="${escapeHtml(lesson.title)}"></video>`;
   } else {
     const embedUrl = normalizeBunnyUrl(lesson.bunnyUrl || '');
     playerBody = `<iframe class="player-frame" src="${escapeHtml(embedUrl)}" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="${escapeHtml(lesson.title)}"></iframe>`;
@@ -1589,6 +1592,41 @@ function pdfFallbackHtml(url) {
       <span class="pdf-fallback-text">This PDF can't be shown here.</span>
       <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="btn btn-light btn-sm">Open the PDF <span class="arrow">↗</span></a>
     </div>`;
+}
+
+/* ============================================================
+   mountPrivateVideo — R2 videos have no public link. The server
+   checks the learner is enrolled and returns a link that works
+   for an hour, only inside this player; when it runs out mid-
+   lesson, a new one is fetched and the video carries on.
+   ============================================================ */
+async function mountPrivateVideo(video, lessonId) {
+  video.addEventListener('contextmenu', (e) => e.preventDefault());  // no "Save video as…"
+  let fetchedAt = 0, playing = false;
+  video.addEventListener('playing', () => { playing = true; });
+  video.addEventListener('pause', () => { playing = false; });
+  const load = async (resumeAt = 0, resume = false) => {
+    fetchedAt = Date.now();
+    try {
+      if (!auth.currentUser) throw new Error('Sign in again to watch this video.');
+      const res = await fetch('/api/media/video-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser.getIdToken()}` },
+        body: JSON.stringify({ courseId, lessonId })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Couldn't load the video (${res.status})`);
+      if (!video.isConnected) return;
+      video.src = data.url;
+      if (resumeAt) video.addEventListener('loadedmetadata', () => { video.currentTime = resumeAt; if (resume) video.play().catch(() => {}); }, { once: true });
+    } catch (err) {
+      if (video.isConnected) video.outerHTML = `<div class="player-frame" style="display:grid;place-content:center;gap:6px;text-align:center;padding:24px;color:#fff"><strong>Video unavailable</strong><span style="opacity:.75">${escapeHtml(err.message)}</span></div>`;
+    }
+  };
+  // An expired link shows up as a playback error (followed by a pause): get a
+  // fresh one and pick up where it stopped
+  video.addEventListener('error', () => { if (Date.now() - fetchedAt > 15000) load(video.currentTime, playing); });
+  load();
 }
 
 function normalizeBunnyUrl(url) {

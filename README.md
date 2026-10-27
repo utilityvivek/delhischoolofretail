@@ -90,10 +90,24 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ## Instructor uploads (Cloudflare R2)
 
-Instructors can upload videos, PDFs and course images straight from the course editor. Everything goes into one **Cloudflare R2** bucket, bound to the Pages project as `MEDIA` and served from its custom domain (`MEDIA_HOST`, e.g. `media.delhischoolofretail.com`). R2 has no bandwidth charges; the free tier covers 10 GB of storage a month.
+Instructors can upload videos, PDFs and course images straight from the course editor. Everything goes into **Cloudflare R2**, which has no bandwidth charges (the free tier covers 10 GB of storage a month):
 
-- **All uploads** go through `/api/upload/file`, which streams the file straight into R2 under `course-images/`, `pdfs/` or `videos/` + the instructor's uid. Limits: image 10 MB (JPG, PNG, WebP), PDF 50 MB, video 90 MB (Cloudflare caps a request at 100 MB).
-- **Videos must be MP4 with H.264**, because R2 serves the file as it is, with no conversion. Before uploading, the editor reads the video's header (`mp4VideoCodecs` in `js/upload.js`) and refuses `.mov`, HEVC (H.265), AV1 and VP9 with a message telling the instructor to export as MP4 (H.264). Learners watch in the browser's own `<video>` player, which streams in byte ranges, so seeking doesn't download the whole file.
+- **Images and PDFs** go into a public bucket bound as `MEDIA`, served from its custom domain (`MEDIA_HOST`, e.g. `media.delhischoolofretail.com`).
+- **Videos** go into a **private** bucket bound as `VIDEOS`, with no public address. The lesson stores `r2:videos/<uid>/<file>.mp4`, not a link.
+
+Uploads go through `/api/upload/file`, which streams the file straight into R2 under `course-images/`, `pdfs/` or `videos/` + the instructor's uid. Limits: image 10 MB (JPG, PNG, WebP), PDF 50 MB, video 90 MB (Cloudflare caps a request at 100 MB).
+
+**Videos must be MP4 with H.264**, because R2 serves the file as it is, with no conversion. Before uploading, the editor reads the video's header (`mp4VideoCodecs` in `js/upload.js`) and refuses `.mov`, HEVC (H.265), AV1 and VP9 with a message telling the instructor to export as MP4 (H.264).
+
+**How a learner watches a video, without a link they can keep or share:**
+
+1. The lesson page asks `/api/media/video-url` for a link. The server checks the learner is enrolled in the course (or is its instructor), reading Firestore with the learner's own sign-in, and returns `/api/media/video?k=…&e=…&s=…`, signed with `MEDIA_SIGNING_KEY` and valid for **one hour**.
+2. `/api/media/video` streams the file from the private bucket in byte ranges (seeking loads only the part needed). It refuses links that are expired or altered, a link opened in a browser tab (`Sec-Fetch-Mode: navigate`), and players on other websites (`Sec-Fetch-Site: cross-site`).
+3. The player has no download button and no right-click menu. If the link runs out mid-lesson, the page fetches a new one and carries on from the same second.
+
+This stops casual saving and sharing. Nothing in a browser can stop screen recording, and a determined person with download tools can still save a video during the hour a link works.
+
+Every video request runs through a Pages Function: the free plan allows 100,000 a day, and one viewing typically takes 3 to 10 requests.
 - **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
 - Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
 - No storage keys anywhere: the `MEDIA` binding gives the server direct access to the bucket.
@@ -101,14 +115,16 @@ Instructors can upload videos, PDFs and course images straight from the course e
 
 **Setup (once):**
 
-1. Cloudflare dashboard → **R2 Object Storage** → **Create bucket**, e.g. `dsr-media` (location: Automatic).
-2. The bucket → **Settings → Custom Domains → Add**: `media.delhischoolofretail.com`. Cloudflare adds the DNS record; wait until it shows *Active*. Don't use the `r2.dev` link: it is rate-limited and meant for testing. (Any `*.delhischoolofretail.com` name works: the site's `_headers` allow videos and PDFs from those.)
-3. The bucket → **Settings → CORS policy → Add**, paste this and save (the PDF reader fetches PDFs from the page, which needs it; images and videos don't):
+1. Cloudflare dashboard → **R2 Object Storage** → **Create bucket** twice: `dsr-media` (images and PDFs) and `dsr-videos` (videos; give it **no** custom domain and leave public access off).
+2. `dsr-media` → **Settings → Custom Domains → Add**: `media.delhischoolofretail.com`. Cloudflare adds the DNS record; wait until it shows *Active*. Don't use the `r2.dev` link: it is rate-limited and meant for testing. (Any `*.delhischoolofretail.com` name works: the site's `_headers` allow PDFs from those.)
+3. `dsr-media` → **Settings → CORS policy → Add**, paste this and save (the PDF reader fetches PDFs from the page, which needs it; images don't):
    ```json
    [{"AllowedOrigins":["*"],"AllowedMethods":["GET","HEAD"],"AllowedHeaders":["Range"],"ExposeHeaders":["Content-Length","Content-Range","Accept-Ranges"],"MaxAgeSeconds":86400}]
    ```
-4. Workers & Pages → your Pages project → **Settings → Bindings → Add → R2 bucket**: variable name `MEDIA`, bucket `dsr-media`.
-5. Same project → **Settings → Variables and Secrets → Add**: `MEDIA_HOST` = `media.delhischoolofretail.com` (plain text).
+4. Workers & Pages → your Pages project → **Settings → Bindings → Add → R2 bucket**, twice: `MEDIA` → `dsr-media`, and `VIDEOS` → `dsr-videos`.
+5. Same project → **Settings → Variables and Secrets → Add**:
+   - `MEDIA_HOST` = `media.delhischoolofretail.com` (plain text)
+   - `MEDIA_SIGNING_KEY` = a long random string, at least 32 characters (type **Secret**). Generate it with a password manager; never put it in code or chat. Changing it later just makes current video links stop working; players fetch new ones.
 6. Do steps 4–5 for both *Production* and *Preview*, then redeploy (Deployments → latest → Retry deployment).
 
 The PDF reader adds `?cors=1` to PDFs on other hosts. Cloudflare's cache keeps one copy per URL whatever site asked for it, so a copy cached when someone opened the plain link directly (no CORS headers) would otherwise be handed to the reader and blocked.
@@ -277,7 +293,7 @@ The Firestore rules prevent users from promoting themselves — role changes onl
 
 ### Video lessons
 
-- **MP4 on R2** (what the course editor uploads): any URL ending in `.mp4` plays in the browser's own `<video>` player, e.g. `https://media.delhischoolofretail.com/videos/<uid>/<file>.mp4`. Lessons are marked done with the "Mark as done" button, as before.
+- **Private R2 video** (what the course editor uploads): stored as `r2:videos/<uid>/<file>.mp4` and played in the browser's own `<video>` player through short-lived links (see *Instructor uploads*). Lessons are marked done with the "Mark as done" button, as before.
 - **Bunny Stream** (older lessons): either format plays in Bunny's player:
   - **Share/play URL:** `https://player.mediadelivery.net/play/<library>/<video>`
   - **Iframe embed URL:** `https://iframe.mediadelivery.net/embed/<library>/<video>`
