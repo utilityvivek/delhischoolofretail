@@ -37,7 +37,7 @@ const Headline: React.FC<{ title: string; hl?: string; size: number; color: stri
   const i = hl ? title.indexOf(hl) : -1;
   const parts = i < 0 ? [title, '', ''] : [title.slice(0, i), hl!, title.slice(i + hl!.length)];
   return (
-    <div style={{ fontFamily: FONT, fontWeight: 780, fontSize: size, lineHeight: 1.02, letterSpacing: '-0.045em', color, fontVariationSettings: '"opsz" 96' }}>
+    <div style={{ fontFamily: FONT, fontWeight: 780, fontSize: size, lineHeight: 1.02, letterSpacing: '-0.045em', color, fontVariationSettings: '"opsz" 96', textWrap: 'balance' }}>
       {parts[0]}
       {parts[1] ? (mark === 'text'
         ? <span style={{ color: hlColor }}>{parts[1]}</span>

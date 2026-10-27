@@ -1,22 +1,21 @@
 {
-  "note": "Square marketing posts. English headline + one Hinglish line, CTA 'Start learning' + site QR. No course cost (owner rule). Render: npm run posts -- <ink|paper|tag> [n]",
+  "note": "50 square marketing posts, Ink and Paper alternating. English headline + one Hinglish line, CTA 'Start learning' + site QR. No course cost (owner rule). Render: npm run posts -- all | <ink|paper|tag> [n]",
   "posts": [
     {
       "kicker": "Retail careers",
       "title": "Retail is a career. Train like it.",
       "hl": "Train like it.",
       "line": "Floor se leadership tak, har kadam ki taiyaari yahan.",
+      "variant": "ink",
       "visual": {
         "set": "store",
-        "zoom": 1.45,
-        "focusY": 470,
+        "zoom": 1.5,
         "cast": {
           "associate": "ritu",
           "customer": "kavita"
         },
         "beats": [
           {
-            "camera": 900,
             "associate": {
               "x": 780,
               "snap": true,
@@ -25,12 +24,13 @@
               "arms": "clasp"
             },
             "customer": {
-              "x": 1050,
+              "x": 1110,
               "snap": true,
               "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
-            }
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 945
           },
           {
             "delay": 0.2,
@@ -40,6 +40,7 @@
             }
           }
         ],
+        "focusY": 470,
         "label": "Retail careers"
       }
     },
@@ -48,20 +49,19 @@
       "title": "First retail job? Walk in ready.",
       "hl": "Walk in ready.",
       "line": "Customer, counter aur stock: pehle din se confident.",
+      "variant": "paper",
       "visual": {
         "set": "fashion",
-        "zoom": 1.1,
-        "focusY": 480,
+        "zoom": 1.5,
         "cast": {
           "associate": "rohit"
         },
         "beats": [
           {
-            "camera": 1300,
             "associate": {
-              "x": 1300,
+              "x": 1650,
               "snap": true,
-              "look": "left",
+              "look": "right",
               "mouth": "smile",
               "arms": "wave"
             },
@@ -69,168 +69,12 @@
               "x": -600,
               "snap": true,
               "visible": false
-            }
+            },
+            "camera": 1650
           }
         ],
+        "focusY": 480,
         "label": "For freshers"
-      }
-    },
-    {
-      "kicker": "Billing",
-      "title": "Every bill right. Every time.",
-      "hl": "Every time.",
-      "line": "Cash, card, UPI, offers aur voids: counter pe champion baniye.",
-      "visual": {
-        "set": "cashdesk",
-        "zoom": 1.2,
-        "focusY": 525,
-        "clock": "18:44",
-        "cast": {
-          "associate": "priya",
-          "customer": "meera"
-        },
-        "beats": [
-          {
-            "camera": 860,
-            "associate": {
-              "x": 1060,
-              "snap": true,
-              "look": "left",
-              "mouth": "smile",
-              "arms": "bill"
-            },
-            "customer": {
-              "x": 610,
-              "snap": true,
-              "look": "right",
-              "mouth": "smile",
-              "arms": "down"
-            }
-          },
-          {
-            "delay": 0.2,
-            "bubble": {
-              "who": "associate",
-              "text": "Ma'am, total ₹3,498."
-            }
-          }
-        ],
-        "label": "Billing"
-      }
-    },
-    {
-      "kicker": "Selling",
-      "title": "Sell without the pressure.",
-      "hl": "without the pressure.",
-      "line": "Customer ki zaroorat samjhiye, aur bharosa jeetiye.",
-      "visual": {
-        "set": "beauty",
-        "zoom": 1.05,
-        "focusY": 470,
-        "cast": {
-          "associate": "neha",
-          "customer": "sneha"
-        },
-        "beats": [
-          {
-            "camera": 1150,
-            "associate": {
-              "x": 1350,
-              "snap": true,
-              "look": "left",
-              "mouth": "smile",
-              "arms": "explain"
-            },
-            "customer": {
-              "x": 950,
-              "snap": true,
-              "look": "right",
-              "mouth": "smile",
-              "arms": "bag"
-            }
-          },
-          {
-            "delay": 0.2,
-            "bubble": {
-              "who": "associate",
-              "text": "Kis occasion ke liye dekh rahi hain?"
-            }
-          }
-        ],
-        "label": "Selling"
-      }
-    },
-    {
-      "kicker": "Customer service",
-      "title": "Angry customer? Stay calm, solve it.",
-      "hl": "Stay calm,",
-      "line": "Shaanti se suniye, saaf baat kijiye, sahi hal dijiye.",
-      "visual": {
-        "set": "helpdesk",
-        "zoom": 0.92,
-        "cast": {
-          "associate": "vikram",
-          "customer": "nikhil"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 760,
-              "snap": true,
-              "look": "right",
-              "mouth": "neutral",
-              "arms": "clasp"
-            },
-            "customer": {
-              "x": 1250,
-              "snap": true,
-              "look": "left",
-              "arms": "fold",
-              "mouth": "neutral"
-            }
-          },
-          {
-            "delay": 0.2,
-            "bubble": {
-              "who": "associate",
-              "text": "Main samajh raha hoon. Abhi dekhta hoon."
-            }
-          }
-        ],
-        "label": "Customer service"
-      }
-    },
-    {
-      "kicker": "Retail KPIs",
-      "title": "Know your numbers. Hit your target.",
-      "hl": "Know your numbers.",
-      "line": "Footfall, conversion, ABV aur UPT: aasaan bhasha mein.",
-      "visual": {
-        "set": "grocery",
-        "zoom": 0.85,
-        "cast": {
-          "associate": "harpreet",
-          "customer": "anjali"
-        },
-        "beats": [
-          {
-            "associate": {
-              "x": 820,
-              "snap": true,
-              "look": "left",
-              "mouth": "smile",
-              "arms": "explain"
-            },
-            "customer": {
-              "x": 400,
-              "snap": true,
-              "look": "right",
-              "arms": "bill",
-              "mouth": "smile"
-            }
-          }
-        ],
-        "label": "Retail KPIs"
       }
     },
     {
@@ -238,9 +82,10 @@
       "title": "Learn on your phone, in your break.",
       "hl": "on your phone,",
       "line": "1 se 3 minute ke video lessons, saath mein mini ebook.",
+      "variant": "ink",
       "visual": {
         "set": "electronics",
-        "zoom": 1,
+        "zoom": 1.5,
         "cast": {
           "associate": "ritu"
         },
@@ -257,9 +102,11 @@
               "x": -600,
               "snap": true,
               "visible": false
-            }
+            },
+            "camera": 900
           }
         ],
+        "focusY": 480,
         "label": "Short lessons"
       }
     },
@@ -268,9 +115,10 @@
       "title": "A certificate employers can verify.",
       "hl": "employers can verify.",
       "line": "Har certificate ki apni ID. WhatsApp ya LinkedIn pe share kijiye.",
+      "variant": "paper",
       "visual": {
         "set": "ethnic",
-        "zoom": 0.85,
+        "zoom": 1.5,
         "cast": {
           "associate": "neha",
           "customer": "arjun"
@@ -285,14 +133,16 @@
               "arms": "clasp"
             },
             "customer": {
-              "x": 1560,
+              "x": 1540,
               "snap": true,
               "look": "left",
               "mouth": "smile",
               "arms": "bag"
-            }
+            },
+            "camera": 1375
           }
         ],
+        "focusY": 480,
         "label": "Certificate"
       }
     },
@@ -301,10 +151,11 @@
       "title": "Real store moments. In Hinglish.",
       "hl": "In Hinglish.",
       "line": "Brand stores, malls aur supermarkets ki asli situations.",
+      "variant": "ink",
       "visual": {
         "set": "supermarket",
+        "zoom": 1.5,
         "wall": "#F3F1EA",
-        "zoom": 1,
         "cast": {
           "associate": "rohit",
           "customer": "sharmaji"
@@ -319,14 +170,16 @@
               "arms": "open"
             },
             "customer": {
-              "x": 1200,
+              "x": 1230,
               "snap": true,
               "look": "left",
-              "arms": "down",
-              "mouth": "smile"
-            }
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "camera": 1065
           }
         ],
+        "focusY": 480,
         "label": "Made for India"
       }
     },
@@ -335,9 +188,10 @@
       "title": "Your skills get you noticed.",
       "hl": "get you noticed.",
       "line": "Service, billing aur numbers: ek-ek skill se aage badhiye.",
+      "variant": "paper",
       "visual": {
         "set": "checkout",
-        "zoom": 0.85,
+        "zoom": 1.5,
         "laneOpen": true,
         "cast": {
           "associate": "vikram",
@@ -345,23 +199,1674 @@
         },
         "beats": [
           {
-            "camera": 1250,
             "associate": {
               "x": 560,
               "snap": true,
               "look": "right",
-              "mouth": "smile"
+              "mouth": "smile",
+              "arms": "clasp"
             },
             "customer": {
-              "x": 1040,
+              "x": 890,
               "snap": true,
               "look": "left",
-              "arms": "bag",
-              "mouth": "smile"
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 725
+          }
+        ],
+        "focusY": 480,
+        "label": "Grow with skills"
+      }
+    },
+    {
+      "kicker": "For store managers",
+      "title": "Train your team, one lesson a day.",
+      "hl": "one lesson a day.",
+      "line": "Morning huddle mein ek short lesson, poori team ek page pe.",
+      "variant": "ink",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1160
+          }
+        ],
+        "focusY": 525,
+        "label": "For store managers"
+      }
+    },
+    {
+      "kicker": "Leading a shift",
+      "title": "Ready for more responsibility?",
+      "hl": "more responsibility?",
+      "line": "Numbers, escalation aur team ke saath kaam: step by step.",
+      "variant": "paper",
+      "visual": {
+        "set": "footwear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 760
+          }
+        ],
+        "focusY": 470,
+        "label": "Leading a shift"
+      }
+    },
+    {
+      "kicker": "Welcome",
+      "title": "The first 10 seconds decide the visit.",
+      "hl": "first 10 seconds",
+      "line": "Muskurahat, eye contact aur ek warm welcome.",
+      "variant": "ink",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "wave"
+            },
+            "customer": {
+              "x": 680,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 845
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Welcome, ma'am!"
             }
           }
         ],
-        "label": "Grow with skills"
+        "focusY": 480,
+        "label": "Welcome"
+      }
+    },
+    {
+      "kicker": "Approach",
+      "title": "Approach or give space? Read the signs.",
+      "hl": "Read the signs.",
+      "line": "Customer ki body language batati hai kab madad chahiye.",
+      "variant": "paper",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1980,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "down"
+            },
+            "camera": 1815
+          }
+        ],
+        "focusY": 480,
+        "label": "Approach"
+      }
+    },
+    {
+      "kicker": "Questions",
+      "title": "Ask open questions. Get real answers.",
+      "hl": "Get real answers.",
+      "line": "Ek khula sawaal, 'haan ya na' se zyada batata hai.",
+      "variant": "ink",
+      "visual": {
+        "set": "ethnic",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Kis occasion ke liye dekh rahi hain?"
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Questions"
+      }
+    },
+    {
+      "kicker": "Listening",
+      "title": "Listening is a sales skill.",
+      "hl": "sales skill.",
+      "line": "Poori baat suniye, phir sahi product dikhaiye.",
+      "variant": "paper",
+      "visual": {
+        "set": "appliances",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1170,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 840,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1005
+          }
+        ],
+        "focusY": 480,
+        "label": "Listening"
+      }
+    },
+    {
+      "kicker": "Fitting room",
+      "title": "Fitting room service sells.",
+      "hl": "sells.",
+      "line": "Sahi size laaiye, feedback suniye, intezaar mat karwaaiye.",
+      "variant": "ink",
+      "visual": {
+        "set": "trialroom",
+        "zoom": 1.5,
+        "trialOpen": 0,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 600,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 930,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 765
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Main doosra size le aati hoon."
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Fitting room"
+      }
+    },
+    {
+      "kicker": "Out of stock",
+      "title": "Out of stock? Don't just say no.",
+      "hl": "Don't just say no.",
+      "line": "Similar option dikhaiye, ya store policy se order ka vikalp.",
+      "variant": "paper",
+      "visual": {
+        "set": "footwear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 430,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 595
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Yeh size abhi nahi hai, par yeh dekhiye."
+            }
+          }
+        ],
+        "focusY": 470,
+        "label": "Out of stock"
+      }
+    },
+    {
+      "kicker": "Goodbye",
+      "title": "The last impression stays longest.",
+      "hl": "last impression",
+      "line": "Thank you, bag, aur ek sachchi muskurahat ke saath vida.",
+      "variant": "ink",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Thank you, phir aaiyega!"
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Goodbye"
+      }
+    },
+    {
+      "kicker": "Body language",
+      "title": "Your tone sells before your words.",
+      "hl": "Your tone",
+      "line": "Khula posture, shaant awaaz, aur customer pe poora dhyaan.",
+      "variant": "paper",
+      "visual": {
+        "set": "optical",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "focusY": 480,
+        "label": "Body language"
+      }
+    },
+    {
+      "kicker": "Selling",
+      "title": "Sell benefits, not features.",
+      "hl": "benefits,",
+      "line": "Feature ka matlab customer ki zindagi mein samjhaaiye.",
+      "variant": "ink",
+      "visual": {
+        "set": "appliances",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1170,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 840,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1005
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Isse aapka roz ka kaam aasaan hoga."
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Selling"
+      }
+    },
+    {
+      "kicker": "Add-ons",
+      "title": "Suggest add-ons that actually help.",
+      "hl": "actually help.",
+      "line": "Kurta ke saath dupatta: ek sahi sujhaav, zabardasti nahi.",
+      "variant": "paper",
+      "visual": {
+        "set": "ethnic",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          }
+        ],
+        "focusY": 480,
+        "label": "Add-ons"
+      }
+    },
+    {
+      "kicker": "Upselling",
+      "title": "Upsell without pushing.",
+      "hl": "without pushing.",
+      "line": "Good, better, best dikhaiye, aur faisla customer ka.",
+      "variant": "ink",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 680,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 845
+          }
+        ],
+        "focusY": 480,
+        "label": "Upselling"
+      }
+    },
+    {
+      "kicker": "Price objection",
+      "title": "\"It's too expensive.\" Now what?",
+      "hl": "Now what?",
+      "line": "Value samjhaaiye, budget poochhiye, sahi vikalp dikhaiye.",
+      "variant": "paper",
+      "visual": {
+        "set": "gadget",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 995
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "customer",
+              "text": "Yeh kaafi mehenga hai."
+            }
+          }
+        ],
+        "focusY": 420,
+        "label": "Price objection"
+      }
+    },
+    {
+      "kicker": "Comparing",
+      "title": "Comparing two models? Help them decide.",
+      "hl": "Help them decide.",
+      "line": "Pehle jo same hai, phir jo alag hai, aur customer ki priority.",
+      "variant": "ink",
+      "visual": {
+        "set": "appliances",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1170,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 840,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1005
+          }
+        ],
+        "focusY": 480,
+        "label": "Comparing"
+      }
+    },
+    {
+      "kicker": "Soft closing",
+      "title": "Close the sale, softly.",
+      "hl": "softly.",
+      "line": "\"Kya main ise billing ke liye rakh doon?\" Bina pressure ke.",
+      "variant": "paper",
+      "visual": {
+        "set": "optical",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Kya main ise billing ke liye rakh doon?"
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Soft closing"
+      }
+    },
+    {
+      "kicker": "Loyalty",
+      "title": "Turn one visit into many.",
+      "hl": "many.",
+      "line": "Loyalty sign-up sirf customer ki marzi aur consent se.",
+      "variant": "ink",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "focusY": 480,
+        "label": "Loyalty"
+      }
+    },
+    {
+      "kicker": "Complaints",
+      "title": "Complaint? Listen first.",
+      "hl": "Listen first.",
+      "line": "Beech mein mat kaatiye, defensive mat hoiye.",
+      "variant": "paper",
+      "visual": {
+        "set": "helpdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1090,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "camera": 925
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Main samajh raha hoon. Bataaiye."
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Complaints"
+      }
+    },
+    {
+      "kicker": "Angry customer",
+      "title": "Angry customer? Stay calm, solve it.",
+      "hl": "Stay calm,",
+      "line": "Shaanti se suniye, saaf baat kijiye, sahi hal dijiye.",
+      "variant": "ink",
+      "visual": {
+        "set": "whitegoods",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "camera": 1165
+          }
+        ],
+        "focusY": 480,
+        "label": "Angry customer"
+      }
+    },
+    {
+      "kicker": "Saying sorry",
+      "title": "Say sorry the right way.",
+      "hl": "the right way.",
+      "line": "Galti maaniye, hal bataaiye, aur waada nibhaaiye.",
+      "variant": "paper",
+      "visual": {
+        "set": "helpdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1090,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 925
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Maafi chahti hoon, main abhi theek karti hoon."
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Saying sorry"
+      }
+    },
+    {
+      "kicker": "Store policy",
+      "title": "Explain policy without sounding rude.",
+      "hl": "without sounding rude.",
+      "line": "\"Nahi ho sakta\" ki jagah: kya ho sakta hai, woh bataaiye.",
+      "variant": "ink",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1980,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1815
+          }
+        ],
+        "focusY": 480,
+        "label": "Store policy"
+      }
+    },
+    {
+      "kicker": "Escalation",
+      "title": "Know when to call the manager.",
+      "hl": "call the manager.",
+      "line": "Kab khud sambhaalein, kab escalate karein: saaf signs.",
+      "variant": "paper",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "camera": 1605
+          }
+        ],
+        "focusY": 480,
+        "label": "Escalation"
+      }
+    },
+    {
+      "kicker": "Follow-up",
+      "title": "A kept promise wins customers back.",
+      "hl": "kept promise",
+      "line": "Call back ka waada kiya? Time pe kijiye.",
+      "variant": "ink",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "phone"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1770
+          }
+        ],
+        "focusY": 480,
+        "label": "Follow-up"
+      }
+    },
+    {
+      "kicker": "Billing",
+      "title": "Every bill right. Every time.",
+      "hl": "Every time.",
+      "line": "Cash, card, UPI, offers aur voids: counter pe champion baniye.",
+      "variant": "paper",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 730,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "camera": 895
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, total ₹3,498."
+            }
+          }
+        ],
+        "focusY": 525,
+        "label": "Billing"
+      }
+    },
+    {
+      "kicker": "UPI payments",
+      "title": "UPI: confirm before you bill.",
+      "hl": "confirm before you bill.",
+      "line": "Customer ka screen nahi, store ka device payment confirm kare.",
+      "variant": "ink",
+      "visual": {
+        "set": "gadget",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "show"
+            },
+            "camera": 995
+          }
+        ],
+        "focusY": 420,
+        "label": "UPI payments"
+      }
+    },
+    {
+      "kicker": "Cash handling",
+      "title": "Count the change back. Out loud.",
+      "hl": "Out loud.",
+      "line": "Note counter pe, change gin ke, phir drawer band.",
+      "variant": "paper",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 995
+          }
+        ],
+        "focusY": 525,
+        "label": "Cash handling"
+      }
+    },
+    {
+      "kicker": "Note check",
+      "title": "Note looks odd? Check, don't accuse.",
+      "hl": "Check, don't accuse.",
+      "line": "Chhuiye, roshni mein dekhiye, jhukaaiye. Shak ho toh supervisor.",
+      "variant": "ink",
+      "visual": {
+        "set": "sports",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1200,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1365
+          }
+        ],
+        "focusY": 480,
+        "label": "Note check"
+      }
+    },
+    {
+      "kicker": "Offers",
+      "title": "Apply offers right. Every bill.",
+      "hl": "Every bill.",
+      "line": "Har item scan, coupon code scan, aur bachat bataaiye.",
+      "variant": "paper",
+      "visual": {
+        "set": "sale",
+        "zoom": 1.5,
+        "offer": {
+          "text": "BUY 2 GET 1",
+          "sub": "Select styles"
+        },
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "coupon"
+            },
+            "camera": 1375
+          }
+        ],
+        "focusY": 525,
+        "label": "Offers"
+      }
+    },
+    {
+      "kicker": "Scanning",
+      "title": "Scan right, scan fast.",
+      "hl": "scan fast.",
+      "line": "Har item, har beep, aur trolley ka neeche wala hissa bhi.",
+      "variant": "ink",
+      "visual": {
+        "set": "scanlane",
+        "zoom": 1.5,
+        "trolley": true,
+        "queue": 1,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1390,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1225
+          }
+        ],
+        "focusY": 525,
+        "label": "Scanning"
+      }
+    },
+    {
+      "kicker": "Voids",
+      "title": "A void is a record, not a delete.",
+      "hl": "a record,",
+      "line": "Payment se pehle, customer ke saamne, sahi reason ke saath.",
+      "variant": "paper",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 730,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "camera": 895
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, ek wallet do baar scan hua tha."
+            }
+          }
+        ],
+        "focusY": 525,
+        "label": "Voids"
+      }
+    },
+    {
+      "kicker": "Queues",
+      "title": "Long queue? Keep it moving.",
+      "hl": "Keep it moving.",
+      "line": "Taiyaar counter, saaf baat, aur har customer pe dhyaan.",
+      "variant": "ink",
+      "visual": {
+        "set": "checkout",
+        "zoom": 1.5,
+        "laneOpen": true,
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 890,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 725
+          }
+        ],
+        "focusY": 480,
+        "label": "Queues"
+      }
+    },
+    {
+      "kicker": "Counter opening",
+      "title": "Ready counter, smooth shift.",
+      "hl": "smooth shift.",
+      "line": "Float, POS, printer aur card machine: shift se pehle check.",
+      "variant": "paper",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1060
+          }
+        ],
+        "focusY": 525,
+        "label": "Counter opening"
+      }
+    },
+    {
+      "kicker": "Store opening",
+      "title": "The store opens before the doors do.",
+      "hl": "before the doors do.",
+      "line": "Floor walk: lights, signage, safai aur stock.",
+      "variant": "ink",
+      "visual": {
+        "set": "shopfront",
+        "zoom": 1.5,
+        "shutter": [
+          {
+            "v": 0
+          }
+        ],
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 980,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 980
+          }
+        ],
+        "focusY": 430,
+        "label": "Store opening"
+      }
+    },
+    {
+      "kicker": "Shift handover",
+      "title": "Shift handover: miss nothing.",
+      "hl": "miss nothing.",
+      "line": "Pending kaam, customer promises aur cash: likh kar handover.",
+      "variant": "paper",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1605
+          }
+        ],
+        "focusY": 480,
+        "label": "Shift handover"
+      }
+    },
+    {
+      "kicker": "Backroom",
+      "title": "An organised backroom sells faster.",
+      "hl": "sells faster.",
+      "line": "Har carton label ke saath, sahi jagah, turant milne layak.",
+      "variant": "ink",
+      "visual": {
+        "set": "backroom",
+        "zoom": 1.5,
+        "backroomKind": "apparel",
+        "cartons": 6,
+        "wall": "#ECE6DE",
+        "cast": {
+          "associate": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 500,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 500
+          }
+        ],
+        "focusY": 470,
+        "label": "Backroom"
+      }
+    },
+    {
+      "kicker": "FIFO & FEFO",
+      "title": "First in, first out.",
+      "hl": "first out.",
+      "line": "Jo pehle aaya ya pehle expire hoga, woh pehle aage.",
+      "variant": "paper",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 490,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 655
+          }
+        ],
+        "focusY": 480,
+        "label": "FIFO & FEFO"
+      }
+    },
+    {
+      "kicker": "Price tags",
+      "title": "Right price on the shelf. Always.",
+      "hl": "Always.",
+      "line": "Shelf tag aur POS ka price ek jaisa ho.",
+      "variant": "ink",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 820
+          }
+        ],
+        "focusY": 480,
+        "label": "Price tags"
+      }
+    },
+    {
+      "kicker": "Visual merchandising",
+      "title": "If it's seen, it sells.",
+      "hl": "it sells.",
+      "line": "Visual merchandising ke simple rules, har din ke liye.",
+      "variant": "paper",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1650
+          }
+        ],
+        "focusY": 480,
+        "label": "Visual merchandising"
+      }
+    },
+    {
+      "kicker": "Eye level",
+      "title": "Eye level is buy level.",
+      "hl": "buy level.",
+      "line": "Zyada bikne wale products aankhon ki seedh mein.",
+      "variant": "ink",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "focusY": 480,
+        "label": "Eye level"
+      }
+    },
+    {
+      "kicker": "Displays",
+      "title": "Neat displays invite a closer look.",
+      "hl": "invite a closer look.",
+      "line": "Folding aur hanging ke standards, har table aur rack pe.",
+      "variant": "paper",
+      "visual": {
+        "set": "store",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 780,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 780
+          }
+        ],
+        "focusY": 470,
+        "label": "Displays"
+      }
+    },
+    {
+      "kicker": "Colour blocking",
+      "title": "Colour blocking makes walls pop.",
+      "hl": "makes walls pop.",
+      "line": "Ek rang ek saath: wall door se hi dikh jaati hai.",
+      "variant": "ink",
+      "visual": {
+        "set": "sports",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "box"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1530
+          }
+        ],
+        "focusY": 480,
+        "label": "Colour blocking"
+      }
+    },
+    {
+      "kicker": "Retail KPIs",
+      "title": "Know your numbers. Hit your target.",
+      "hl": "Know your numbers.",
+      "line": "Footfall, conversion, ABV aur UPT: aasaan bhasha mein.",
+      "variant": "paper",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 995
+          }
+        ],
+        "focusY": 525,
+        "label": "Retail KPIs"
+      }
+    },
+    {
+      "kicker": "Conversion",
+      "title": "Visitors are footfall. Buyers are conversion.",
+      "hl": "Buyers are conversion.",
+      "line": "Kitne aaye, kitno ne khareeda: yahi conversion rate hai.",
+      "variant": "ink",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 680,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 845
+          }
+        ],
+        "focusY": 480,
+        "label": "Conversion"
+      }
+    },
+    {
+      "kicker": "Daily report",
+      "title": "Read your store report in minutes.",
+      "hl": "in minutes.",
+      "line": "Target, achievement aur gap: roz ka report samajhiye.",
+      "variant": "paper",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 850
+          }
+        ],
+        "focusY": 480,
+        "label": "Daily report"
       }
     }
   ]
