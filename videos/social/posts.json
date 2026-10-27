@@ -369,7 +369,7 @@
       "kicker": "Questions",
       "title": "Ask open questions. Get real answers.",
       "hl": "Get real answers.",
-      "line": "Ek khula sawaal, 'haan ya na' se zyada batata hai.",
+      "line": "Ek open question, 'haan ya na' se zyada information deta hai.",
       "variant": "ink",
       "visual": {
         "set": "ethnic",
@@ -535,7 +535,7 @@
       "kicker": "Goodbye",
       "title": "The last impression stays longest.",
       "hl": "last impression",
-      "line": "Thank you, bag, aur ek sachchi muskurahat ke saath vida.",
+      "line": "Thank you, bag handover, aur ek genuine smile ke saath goodbye.",
       "variant": "ink",
       "visual": {
         "set": "billing",
@@ -578,7 +578,7 @@
       "kicker": "Body language",
       "title": "Your tone sells before your words.",
       "hl": "Your tone",
-      "line": "Khula posture, shaant awaaz, aur customer pe poora dhyaan.",
+      "line": "Open posture, calm tone, aur customer pe poora focus.",
       "variant": "paper",
       "visual": {
         "set": "optical",
@@ -614,7 +614,7 @@
       "kicker": "Selling",
       "title": "Sell benefits, not features.",
       "hl": "benefits,",
-      "line": "Feature ka matlab customer ki zindagi mein samjhaaiye.",
+      "line": "Har feature ka benefit customer ki zaroorat se jodiye.",
       "variant": "ink",
       "visual": {
         "set": "appliances",
@@ -729,7 +729,7 @@
       "kicker": "Price objection",
       "title": "\"It's too expensive.\" Now what?",
       "hl": "Now what?",
-      "line": "Value samjhaaiye, budget poochhiye, sahi vikalp dikhaiye.",
+      "line": "Value explain kijiye, budget poochhiye, sahi option dikhaiye.",
       "variant": "paper",
       "visual": {
         "set": "gadget",
@@ -887,7 +887,7 @@
       "kicker": "Complaints",
       "title": "Complaint? Listen first.",
       "hl": "Listen first.",
-      "line": "Beech mein mat kaatiye, defensive mat hoiye.",
+      "line": "Customer ko beech mein mat rokiye, defensive mat hoiye.",
       "variant": "paper",
       "visual": {
         "set": "helpdesk",
@@ -930,7 +930,7 @@
       "kicker": "Angry customer",
       "title": "Angry customer? Stay calm, solve it.",
       "hl": "Stay calm,",
-      "line": "Shaanti se suniye, saaf baat kijiye, sahi hal dijiye.",
+      "line": "Calmly suniye, clearly baat kijiye, sahi solution dijiye.",
       "variant": "ink",
       "visual": {
         "set": "whitegoods",
@@ -966,7 +966,7 @@
       "kicker": "Saying sorry",
       "title": "Say sorry the right way.",
       "hl": "the right way.",
-      "line": "Galti maaniye, hal bataaiye, aur waada nibhaaiye.",
+      "line": "Galti accept kijiye, solution bataiye, aur commitment poora kijiye.",
       "variant": "paper",
       "visual": {
         "set": "helpdesk",
@@ -1193,7 +1193,7 @@
       "kicker": "Cash handling",
       "title": "Count the change back. Out loud.",
       "hl": "Out loud.",
-      "line": "Note counter pe, change gin ke, phir drawer band.",
+      "line": "Cash counter pe rakhiye, change count karke dijiye, phir drawer band.",
       "variant": "paper",
       "visual": {
         "set": "homeware",
@@ -1229,7 +1229,7 @@
       "kicker": "Note check",
       "title": "Note looks odd? Check, don't accuse.",
       "hl": "Check, don't accuse.",
-      "line": "Chhuiye, roshni mein dekhiye, jhukaaiye. Shak ho toh supervisor.",
+      "line": "Touch, light aur tilt se check kijiye. Doubt ho toh supervisor.",
       "variant": "ink",
       "visual": {
         "set": "sports",
@@ -1265,7 +1265,7 @@
       "kicker": "Offers",
       "title": "Apply offers right. Every bill.",
       "hl": "Every bill.",
-      "line": "Har item scan, coupon code scan, aur bachat bataaiye.",
+      "line": "Har item scan, coupon code scan, aur customer ko saving bataiye.",
       "variant": "paper",
       "visual": {
         "set": "sale",
@@ -1305,7 +1305,7 @@
       "kicker": "Scanning",
       "title": "Scan right, scan fast.",
       "hl": "scan fast.",
-      "line": "Har item, har beep, aur trolley ka neeche wala hissa bhi.",
+      "line": "Har item, har beep, aur trolley ka lower tray bhi.",
       "variant": "ink",
       "visual": {
         "set": "scanlane",
@@ -1386,7 +1386,7 @@
       "kicker": "Queues",
       "title": "Long queue? Keep it moving.",
       "hl": "Keep it moving.",
-      "line": "Taiyaar counter, saaf baat, aur har customer pe dhyaan.",
+      "line": "Ready counter, clear communication, aur har customer pe focus.",
       "variant": "ink",
       "visual": {
         "set": "checkout",
@@ -1456,7 +1456,7 @@
       "kicker": "Store opening",
       "title": "The store opens before the doors do.",
       "hl": "before the doors do.",
-      "line": "Floor walk: lights, signage, safai aur stock.",
+      "line": "Floor walk: lights, signage, housekeeping aur inventory.",
       "variant": "ink",
       "visual": {
         "set": "shopfront",
@@ -1530,7 +1530,7 @@
       "kicker": "Backroom",
       "title": "An organised backroom sells faster.",
       "hl": "sells faster.",
-      "line": "Har carton label ke saath, sahi jagah, turant milne layak.",
+      "line": "Har carton labelled, sahi location pe, turant milne layak.",
       "variant": "ink",
       "visual": {
         "set": "backroom",
@@ -1566,7 +1566,7 @@
       "kicker": "FIFO & FEFO",
       "title": "First in, first out.",
       "hl": "first out.",
-      "line": "Jo pehle aaya ya pehle expire hoga, woh pehle aage.",
+      "line": "Jo inventory pehle aayi ya jiski expiry pehle hai, woh pehle sell.",
       "variant": "paper",
       "visual": {
         "set": "grocery",
@@ -1668,7 +1668,7 @@
       "kicker": "Eye level",
       "title": "Eye level is buy level.",
       "hl": "buy level.",
-      "line": "Zyada bikne wale products aankhon ki seedh mein.",
+      "line": "Best-selling products eye level par rakhiye.",
       "variant": "ink",
       "visual": {
         "set": "supermarket",
@@ -1735,7 +1735,7 @@
       "kicker": "Colour blocking",
       "title": "Colour blocking makes walls pop.",
       "hl": "makes walls pop.",
-      "line": "Ek rang ek saath: wall door se hi dikh jaati hai.",
+      "line": "Same colour ek saath: wall door se hi notice hoti hai.",
       "variant": "ink",
       "visual": {
         "set": "sports",
@@ -1804,7 +1804,7 @@
       "kicker": "Conversion",
       "title": "Visitors are footfall. Buyers are conversion.",
       "hl": "Buyers are conversion.",
-      "line": "Kitne aaye, kitno ne khareeda: yahi conversion rate hai.",
+      "line": "Kitne customers aaye, kitno ne purchase kiya: yahi conversion rate hai.",
       "variant": "ink",
       "visual": {
         "set": "luggage",
