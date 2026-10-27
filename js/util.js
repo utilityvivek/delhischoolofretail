@@ -353,7 +353,7 @@ export function applyAuthToNav(user, options = {}) {
       ? `<a href="${appCookieRole() === 'instructor' ? 'instructor.html' : 'learn.html'}" class="btn btn-dark">${appCookieRole() === 'instructor' ? 'Open the instructor portal' : 'Open my learning'}</a>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
       : `<a href="login.html" class="btn btn-ghost nav-signin">Sign in</a>
-         <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
+         <a href="login.html?signup=1" class="btn btn-dark">Sign up</a>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`);
 
     if (user && onSignOut) {
@@ -396,7 +396,7 @@ export function applyAuthToNav(user, options = {}) {
 
     const actionsHtml = user
       ? '<button id="mobile-signout-btn" class="mobile-signout">Sign out</button>'
-      : `<a href="login.html?signup=1" class="btn btn-accent">Join free</a>
+      : `<a href="login.html?signup=1" class="btn btn-accent">Sign up</a>
          <a href="login.html" class="btn btn-ghost-light">Sign in</a>`;
 
     menu.innerHTML = `
@@ -464,7 +464,7 @@ function renderFooter(signedIn, { full = false, homeHref = 'index.html', isInstr
          <div class="sf-cta">
            ${signedIn
              ? `<a href="${homeHref}" class="btn btn-accent btn-lg">${isInstructor ? 'Open the instructor portal' : 'Continue learning'}</a>`
-             : '<a href="login.html?signup=1" class="btn btn-accent btn-lg">Start learning free</a>'}
+             : '<a href="login.html?signup=1" class="btn btn-accent btn-lg">Start learning</a>'}
            <a href="courses.html" class="btn sf-btn-out btn-lg">Browse courses</a>
          </div>
        </div>
@@ -757,14 +757,6 @@ export function confettiBurst() {
   tick();
 }
 
-/* ============================================================
-   Course card as a shelf price tag (the site's signature).
-   c: course doc { id, title, description, category, lessons, heroImageUrl }
-   i: index in the list, used to vary the tag colour
-   opts: { href, showDesc, meta }
-   ============================================================ */
-const TAG_VARIANTS = ['', 'ink', 'sand'];
-
 /** Roles learners pick on the courses page; instructors tag courses with them. */
 export const ROLES = [
   { id: 'associate', label: 'Store associate' },
@@ -864,26 +856,3 @@ export function courseCardHtml(c, opts = {}) {
     </article>`);
 }
 
-export function courseTagHtml(c, i = 0, opts = {}) {
-  const { href = `course.html?id=${encodeURIComponent(c.id)}`, showDesc = true, meta } = opts;
-  const n = Array.isArray(c.lessons) ? c.lessons.length : 0;
-  const mins = courseMinutes(c);
-  const metaHtml = meta ?? `${n} lesson${n === 1 ? '' : 's'}${mins ? `<br>${mins} min` : ''}`;
-  const img = c.heroImageUrl
-    ? `<div class="ptag-img" style="background-image:url('${escapeHtml(c.heroImageUrl)}')"></div>`
-    : '';
-  return fixLinksHtml(`
-    <a href="${href}" class="ptag ${TAG_VARIANTS[i % TAG_VARIANTS.length]}">
-      <span class="ptag-hole" aria-hidden="true"></span>
-      <span class="ptag-head">${escapeHtml(c.category || 'General')}</span>
-      ${img}
-      <span class="ptag-body">
-        <span class="ptag-title">${escapeHtml(c.title || 'Untitled course')}</span>
-        ${showDesc && c.description ? `<span class="ptag-desc">${escapeHtml(c.description)}</span>` : ''}
-        <span class="ptag-foot">
-          <span class="price" aria-label="Free"><sup>₹</sup>0</span>
-          <span class="ptag-meta">${metaHtml}</span>
-        </span>
-      </span>
-    </a>`);
-}

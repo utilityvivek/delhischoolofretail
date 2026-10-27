@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Courses | Delhi School of Retail</title>
-<meta name="description" content="Browse free retail learning courses. Customer service, operations, billing, merchandising, management." />
+<meta name="description" content="Browse retail learning courses. Customer service, operations, billing, merchandising, management." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Delhi School of Retail" />
 <meta property="og:title" content="Courses | Delhi School of Retail" />
-<meta property="og:description" content="Browse free retail learning courses. Customer service, operations, billing, merchandising, management." />
+<meta property="og:description" content="Browse retail learning courses. Customer service, operations, billing, merchandising, management." />
 <meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -173,12 +173,12 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { paintNavEarly } from './js/util.js?v=20261025-b';
+  import { paintNavEarly } from './js/util.js?v=20261027-a';
   paintNavEarly({ currentPage: 'courses' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, where, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom, courseMinutes, ROLES } from './js/util.js?v=20261025-b';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom, courseMinutes, ROLES } from './js/util.js?v=20261027-a';
 
   setupNav();
 
@@ -217,7 +217,7 @@
     if (!counts.some(r => r.list.length)) {
       // No course is tagged with a role yet: plain catalogue header
       document.querySelector('.c-hero h1').innerHTML = 'Short courses for <span>the shop floor.</span>';
-      document.getElementById('role-lede').textContent = 'Free, in Hinglish, and most take less than an hour.';
+      document.getElementById('role-lede').textContent = 'Short courses in Hinglish; most take less than an hour.';
       row.hidden = true;
       document.getElementById('path-wrap').hidden = true;
       return;

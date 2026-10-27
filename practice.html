@@ -87,7 +87,7 @@
     </ul>
     <div class="nav-cta">
       <a href="login.html" class="btn btn-ghost">Sign in</a>
-      <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Sign up</a>
       <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </nav>
@@ -207,15 +207,15 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261025-b';
+  import { paintNavEarly } from './js/util.js?v=20261027-a';
   paintNavEarly({ currentPage: 'practice' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav } from './js/util.js?v=20261025-b';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261027-a';
   import { fillBusiness } from './js/business.js?v=20261016-a';
   import { sendLead } from './js/forms.js?v=20261021-a';
-  import { toast, getQueryParam } from './js/util.js?v=20261025-b';
+  import { toast, getQueryParam } from './js/util.js?v=20261027-a';
   setupNav();
   fillBusiness();
 

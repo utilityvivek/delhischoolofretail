@@ -85,14 +85,14 @@
 
   <main class="auth-wrap">
     <div class="tag-stack" aria-hidden="true">
-      <div class="ptag sand t1"><span class="ptag-hole"></span><span class="ptag-head">Operations</span><span class="ptag-body"><span class="ptag-title ghost">x</span><span class="ptag-foot"><span class="price"><sup>₹</sup>0</span><span class="ptag-meta">Store basics</span></span></span></div>
-      <div class="ptag ink t2"><span class="ptag-hole"></span><span class="ptag-head">Billing</span><span class="ptag-body"><span class="ptag-title ghost">x</span><span class="ptag-foot"><span class="price"><sup>₹</sup>0</span><span class="ptag-meta">Faster checkout</span></span></span></div>
+      <div class="ptag sand t1"><span class="ptag-hole"></span><span class="ptag-head">Operations</span><span class="ptag-body"><span class="ptag-title ghost">x</span><span class="ptag-foot"><span class="ptag-meta" style="text-align:left">Course</span><span class="ptag-meta">Store basics</span></span></span></div>
+      <div class="ptag ink t2"><span class="ptag-hole"></span><span class="ptag-head">Billing</span><span class="ptag-body"><span class="ptag-title ghost">x</span><span class="ptag-foot"><span class="ptag-meta" style="text-align:left">Course</span><span class="ptag-meta">Faster checkout</span></span></span></div>
       <div class="ptag t3"><span class="ptag-hole"></span><span class="ptag-head">Your certificate</span><span class="ptag-body"><span class="ptag-title">Your name here</span><span class="ptag-foot"><span class="ptag-meta" style="text-align:left">Verified online</span><span class="ptag-meta">ID ABC-123-XYZ</span></span></span></div>
     </div>
 
     <div class="auth-card">
       <h1>Start learning in one tap</h1>
-      <p class="sub">Sign in with your Google account. No password to remember, nothing to pay. New here? Your account is created automatically.</p>
+      <p class="sub">Sign in with your Google account. No password to remember. New here? Your account is created automatically.</p>
 
       <button id="google-btn" class="google-btn">
         <span class="google-icon-bg">
@@ -111,7 +111,7 @@
       <ul class="points">
         <li>Short lessons you can finish on a break</li>
         <li>Works on any phone</li>
-        <li>A free certificate for every course you finish</li>
+        <li>A certificate for every course you finish</li>
       </ul>
     </div>
   </main>
@@ -126,7 +126,7 @@
     signInWithPopup, signInWithRedirect, getRedirectResult,
     doc, getDoc, setDoc, serverTimestamp
   } from './js/firebase.js?v=20261016-a';
-  import { toast, signInWithGoogle, ensureUserDoc, rememberSignIn } from './js/util.js?v=20261025-b';
+  import { toast, signInWithGoogle, ensureUserDoc, rememberSignIn } from './js/util.js?v=20261027-a';
 
   const deps = {
     auth, db, googleProvider,

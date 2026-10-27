@@ -312,12 +312,12 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261025-b';
+  import { paintNavEarly } from './js/util.js?v=20261027-a';
   paintNavEarly({ currentPage: 'dashboard' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261025-b';
+  import { setupNav } from './js/util.js?v=20261027-a';
   setupNav();
 </script>
 <script type="module">
@@ -326,7 +326,7 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, courseCardHtml, activeStreak, freezesAvailable, weekKey } from './js/util.js?v=20261025-b';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, courseCardHtml, activeStreak, freezesAvailable, weekKey } from './js/util.js?v=20261027-a';
 import { loadGame, levelFor, BADGES, badgeHtml, nextBadgeHint, syncLeaderboard } from './js/game.js?v=20261021-a';
 
 setupNav();
