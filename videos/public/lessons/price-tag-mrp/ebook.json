@@ -1,0 +1,171 @@
+{
+  "title": "Correct Price Tags and MRP Display",
+  "subtitle": "Customer price do jagah dekhta hai: pack par MRP aur shelf par tag. Dono sahi hon, aur POS par wahi aaye, to bharosa banta hai.",
+  "learn": [
+    "MRP ka matlab aur uski seema",
+    "Shelf price tag par kya sahi hona chahiye",
+    "Tag aur bill alag hon to kya karein"
+  ],
+  "readTime": "4 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Sahi price tag aur MRP",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "₹199 ka tag, ₹249 ka bill"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Raat aath baje Nikhil ne ek shampoo liya. Shelf tag par ₹199 tha, POS par ₹249 aaya. Offer kal khatam ho gaya tha, par purana tag shelf par laga raha. Nikhil ko laga store use thag raha hai."
+        },
+        {
+          "t": "terms",
+          "title": "Teen shabd",
+          "items": [
+            [
+              "MRP (maximum retail price)",
+              "Packaged product par print, saare tax mila kar. Isse zyada mein bechna mana hai; kam mein bech sakte hain."
+            ],
+            [
+              "Selling price",
+              "Jis price par store abhi bech raha hai. Shelf tag aur POS dono par yahi."
+            ],
+            [
+              "Price mismatch",
+              "Shelf tag aur POS ka price alag. Galti store ki, customer ki nahi."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "MRP se zyada kabhi nahi.",
+          "hl": "kabhi nahi",
+          "sub": "Aur pack ki MRP ya zaroori jaankari par sticker nahi"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Tag sahi, MRP safe"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Tag par kya",
+              "d": "Product ka naam aur size, selling price, MRP, aur offer ho to aakhri tareekh.",
+              "ex": "Herbal shampoo 340 ml · ₹199 · MRP ₹249 · Offer valid till 11 Oct"
+            },
+            {
+              "t": "Sahi jagah",
+              "d": "Tag usi product ke theek neeche, seedha aur saaf padhne layak."
+            },
+            {
+              "t": "Tag = POS",
+              "d": "Jo price tag par hai, wahi scan par aaye. Selling price kabhi MRP se upar nahi."
+            },
+            {
+              "t": "Roz check",
+              "d": "Opening par, aur har price change ya offer ke shuru aur khatam hone par: kuch items scan karke tag se milaiye."
+            },
+            {
+              "t": "Offer khatam",
+              "d": "Usi din purana tag hataiye, naya lagaiye. Galat tag mile to turant theek, supervisor ko bataiye."
+            }
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Pack par kabhi nahi",
+          "left": [
+            "MRP ke upar sticker",
+            "MRP kaatna ya mitaana",
+            "Quantity, date, company ka naam dhakna",
+            "Kisi sticker par 'MRP' likhna"
+          ],
+          "rightTitle": "Iske bajaay",
+          "right": [
+            "Offer price shelf tag par",
+            "Pack jaisa aaya, waisa hi",
+            "MRP par sawaal ho to supervisor"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Mismatch ho to"
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Customer bole tag aur bill alag hain",
+              "do": "Behas nahi. Maafi, supervisor ko bulaaiye; customer ko shelf wala price, bas MRP se upar na ho.",
+              "say": "Sorry sir, galti hamari hai. Main supervisor ko bulaata hoon."
+            },
+            {
+              "if": "Price check mein purana offer tag mila",
+              "do": "Turant hataiye, sahi tag lagaiye, team ko note kijiye."
+            },
+            {
+              "if": "Pack par MRP saaf nahi padh raha ya mita hua hai",
+              "do": "Bechne se pehle supervisor ko dikhaiye; khud kuch mat likhiye."
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Price check · aisle ____  waqt ____",
+          "cols": 2,
+          "items": [
+            "Har product ke neeche tag",
+            "Naam aur size sahi",
+            "Tag price = POS price",
+            "Price MRP se upar nahi",
+            "Offer tag ki date valid",
+            "Khatam offer ke tag hataaye",
+            "Pack par MRP saaf, bina sticker",
+            "Galti supervisor ko bataayi"
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "MRP ₹249 hai. Kya store ₹229 mein bech sakta hai? ₹259 mein?"
+            },
+            {
+              "q": "Offer price dikhana ho to kahan dikhaate hain?"
+            },
+            {
+              "q": "Tag ₹199, bill ₹249: aap kya karenge?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "₹229 haan, ₹259 kabhi nahi.",
+            "Shelf tag par; pack ki MRP ko chhue bina.",
+            "Maafi, supervisor, aur customer ko shelf wala price (MRP se upar nahi)."
+          ]
+        }
+      ]
+    }
+  ]
+}

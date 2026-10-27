@@ -1,0 +1,185 @@
+{
+  "title": "Mannequin Styling Basics",
+  "subtitle": "Mannequin chupchaap bechne wala salesperson hai. Saaf, poora aur stock wala look customer ko poora set lene ka idea deta hai.",
+  "learn": [
+    "Look chunna aur taiyaar karna",
+    "Pehnane ka order aur fitting",
+    "Safety aur roz ka check"
+  ],
+  "readTime": "4 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Mannequin styling",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Jaldi ka mannequin"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Neha ne jaldi mein mannequin par kurta pehna diya: silvatein, bada size, latakta price tag, aur joote nahi. Ek customer ne wahi look maanga, par dupatta stock mein hi nahi tha. Steam, peeche clip aur poore look ke saath dobara set karne par, wahi set kai customers ne ek saath kharida."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Look",
+              "Ek poora outfit: kapde, joote aur 1–2 accessories."
+            ],
+            [
+              "Steam",
+              "Bhaap se silvatein nikaalna, kapda pehnane se pehle."
+            ],
+            [
+              "Back clip",
+              "Peeche lagaya clip, taaki saamne fitting saaf dikhe."
+            ],
+            [
+              "Colour palette",
+              "Look ke rang jo ek doosre ke saath jamte hain."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Jo dikhe, woh stock mein ho.",
+          "hl": "stock mein",
+          "sub": "Har size ke saath"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Cheat sheet",
+          "title": "Mannequin set karna"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Look chuniye",
+              "d": "Store ki theme se; har piece stock mein, har size ke saath."
+            },
+            {
+              "t": "Steam kijiye",
+              "d": "Pehnane se pehle; koi silvat nahi."
+            },
+            {
+              "t": "Neeche se upar",
+              "d": "Neeche ka kapda, upar ka, dupatta / jacket, phir joote aur accessories."
+            },
+            {
+              "t": "Fitting",
+              "d": "Mannequin ke size ka kapda; bada ho to peeche clip."
+            },
+            {
+              "t": "Finish",
+              "d": "Tag aur label andar; poora look ek colour palette mein."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Safety",
+          "head": [
+            "Kya karein",
+            "Kya nahi"
+          ],
+          "rows": [
+            [
+              "Body aur stand se pakdiye",
+              "Haath ya sar se uthana"
+            ],
+            [
+              "Haath, pair dheere se nikaaliye",
+              "Zor se kheenchna"
+            ],
+            [
+              "Toota mannequin alag rakhiye",
+              "Floor par chhod dena"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "text": "Mannequin wala product bik jaaye ya size khatam ho, to look badaliye ya manager ko bataiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Mannequin check sheet"
+        },
+        {
+          "t": "worksheet",
+          "title": "Mannequin ____  Date ____",
+          "text": "Roz ✓ ya ✕ lagaiye.",
+          "head": [
+            "Din",
+            "Kapde seedhe",
+            "Silvat nahi",
+            "Tag chhupe",
+            "Poora look",
+            "Stock / size"
+          ],
+          "rows": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Kapda bada hai",
+              "do": "Peeche clip lagaiye; saamne se fitting saaf."
+            },
+            {
+              "if": "Look ka piece stock mein nahi",
+              "do": "Look badaliye ya manager ko bataiye."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Pehnane ka order kya hai?"
+            },
+            {
+              "q": "Mannequin kahan se pakdein?"
+            },
+            {
+              "q": "Look mein kya-kya ho?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Neeche, upar, dupatta / jacket, joote aur accessories.",
+            "Body aur stand se.",
+            "Kapde, joote, 1–2 accessories, sab stock mein."
+          ]
+        }
+      ]
+    }
+  ]
+}

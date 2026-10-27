@@ -1,0 +1,178 @@
+{
+  "title": "Shelf Facing: Bring Products Forward",
+  "subtitle": "Maal shelf par ho, par dikhe nahi, to customer ke liye woh hai hi nahi. Product aage, label saamne, line seedhi: har din, sahi tareeke se.",
+  "learn": [
+    "Shelf facing aur facings ka matlab",
+    "Facing kab aur kis order mein",
+    "Go-backs, price tag aur khaali jagah"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Shelf facing",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Maal tha, par dikha nahi"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Shaam saat baje Anjali ko steel ki paani ki bottle chahiye thi. Bottles shelf ke peeche, andhere mein thi, aur do ka label deewar ki taraf. Anjali ko laga stock nahi hai, aur woh aage badh gayi."
+        },
+        {
+          "t": "terms",
+          "title": "Teen shabd",
+          "items": [
+            [
+              "Shelf facing",
+              "Har product ko shelf ki aage ki edge tak laana, label seedha customer ki taraf. Isse fronting ya recovery bhi kehte hain."
+            ],
+            [
+              "Facing (ek piece)",
+              "Saamne se dikhne wala ek piece. Teen bottles ek line mein = teen facings."
+            ],
+            [
+              "Planogram",
+              "Shelf ka layout plan: kaunsa product kis shelf par, kahan, aur kitni facings."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Jo dikhta nahi, woh bikta nahi.",
+          "hl": "dikhta nahi",
+          "sub": "Facing se shelf bhari, saaf aur dhoondhne mein aasaan lagti hai"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Facing ke chhe kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Upar se shuru",
+              "d": "Upar wali shelf se neeche. Har shelf par left se right, taaki koi product chhoote nahi."
+            },
+            {
+              "t": "Aage kheenchiye",
+              "d": "Har product shelf ki edge tak. Peeche se aage, ek line mein, line seedhi."
+            },
+            {
+              "t": "Label saamne",
+              "d": "Ghooma hua product seedha kijiye: naam aur label customer ki taraf."
+            },
+            {
+              "t": "Purana aage, naya peeche",
+              "d": "Facing karte waqt bhi rotation: pehle purana bike."
+            },
+            {
+              "t": "Go-backs aur damage",
+              "d": "Galat jagah ka maal go-back basket mein, baad mein sahi jagah. Toota ya kharab piece alag."
+            },
+            {
+              "t": "Price tag",
+              "d": "Sahi product ke neeche, seedha, aur saaf padhne layak.",
+              "ex": "Steel bottle 1L · ₹549 · bottles ke theek neeche"
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Facing kab?",
+          "head": [
+            "Waqt",
+            "Kyon"
+          ],
+          "rows": [
+            [
+              "Store khulne se pehle",
+              "Pehla customer bhari, saaf shelf dekhe"
+            ],
+            [
+              "Din mein, jab floor khaali ho",
+              "Peak ke baad shelf phir se set"
+            ],
+            [
+              "Closing par (recovery)",
+              "Kal subah ki taiyaari, go-backs wapas"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Galti se bachiye, phir check kijiye"
+        },
+        {
+          "t": "two",
+          "leftTitle": "Kabhi nahi",
+          "left": [
+            "Khaali jagah ko doosre product se bhar dena: out of stock chhup jaata hai",
+            "Planogram ki facings apne mann se badalna",
+            "Customer ko rok kar facing karna"
+          ],
+          "rightTitle": "Iske bajaay",
+          "right": [
+            "Khaali jagah: backroom se refill",
+            "Backroom bhi khaali: manager ko turant",
+            "Customer pehle: kaam rokiye, madad kijiye"
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Aisle check · har shelf ke baad tick",
+          "cols": 2,
+          "items": [
+            "Har product edge tak",
+            "Label customer ki taraf",
+            "Line seedhi",
+            "Purana aage",
+            "Go-backs basket mein",
+            "Damage alag",
+            "Price tag sahi product ke neeche",
+            "Khaali jagah: refill ya manager"
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Bottle ki teen facings ka matlab kya hai?"
+            },
+            {
+              "q": "Facing kis shelf se shuru karte hain?"
+            },
+            {
+              "q": "Ek product khatam hai. Kya bagal ka product khiska kar jagah bhar dein?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Teen bottles saamne, ek line mein.",
+            "Upar wali shelf se, left se right.",
+            "Nahi. Refill kijiye; backroom mein na ho to manager ko bataiye."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -717,7 +717,7 @@ export const HangSign: React.FC<{ x: number; width: number; y: number; text: str
 const SACK = ['#EFE6D3', '#E2D2B0', '#F3EEE2', '#D9C7A3'];
 // Aisle shelving with shelf-edge price labels. `feature` makes one label on
 // the eye-level shelf big enough to read (and to circle in a freeze frame).
-export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; feature?: { col: number; price: string } }> = ({ x, width = 640, seed = 0, feature }) => {
+export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; feature?: { col: number; price: string }; gap?: number; gapLabel?: string }> = ({ x, width = 640, seed = 0, feature, gap = 0, gapLabel }) => {
   const top = FLOOR - 560;
   const rowsY = [top + 150, top + 270, top + 390, top + 510];
   const sack = (sx: number, y: number, w: number, h: number, c: string, band: string, k: number) => (
@@ -753,7 +753,20 @@ export const AisleShelf: React.FC<{ x: number; width?: number; seed?: number; fe
         return (
           <g key={r}>
             {items}
+            {/* an empty slot on the bottom row (the atta sacks): the back of the shelf shows through */}
+            {r === 3 && gap > 0 ? (
+              <g opacity={gap}>
+                <rect x={x + 250} y={y - 108} width={260} height={108} fill="#C9CFCB" />
+                <rect x={x + 250} y={y - 108} width={260} height={10} fill="rgba(0,0,0,0.08)" />
+              </g>
+            ) : null}
             <rect x={x} y={y} width={width} height={26} rx={3} fill="#F4F1E6" stroke={P.borderStrong} strokeWidth={2} />
+            {r === 3 && gapLabel ? (
+              <g>
+                <rect x={x + 330} y={y + 3} width={100} height={20} rx={3} fill="#FFFFFF" stroke={P.ink} strokeWidth={2} />
+                <text x={x + 380} y={y + 18} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={800} fontSize={13} fill={P.ink}>{gapLabel}</text>
+              </g>
+            ) : null}
             {Array.from({ length: n }, (_, i) => {
               const lx = x + 30 + i * 120;
               if (feature && r === 1 && i === feature.col) {
@@ -1823,6 +1836,220 @@ export const SaleCounter: React.FC<{ x: number; width?: number; screen?: SaleScr
         <rect x={-96} y={-190} width={192} height={132} rx={12} fill="#2F3238" />
         <rect x={-30} y={-8} width={60} height={8} rx={3} fill={P.steel} />
       </g>
+    </g>
+  );
+};
+
+// A shop seen from the mall corridor at night: dark fascia, the glass front
+// (lit inside until `lights` drops to 0), a rolling shutter that comes down
+// to `shutter` (0 up, 1 shut) with slats and a bottom bar, and a padlock that
+// snaps on at the foot of the shutter with `padlock` (0..1).
+export const ShopFront: React.FC<{ x: number; width: number; shutter: number; lights: number; padlock: number }> = ({ x, width, shutter, lights, padlock }) => {
+  const top = FLOOR - 640;
+  const gx = x + 34, gw = width - 68;
+  const y0 = top + 128;
+  const H = FLOOR - 14 - y0;
+  const sy = y0 + H * shutter;
+  const slats = Math.max(0, Math.floor((sy - y0) / 22));
+  const lit = P.wood;
+  return (
+    <g>
+      {/* corridor ceiling lights pooling on the floor */}
+      {[x - 160, x + width / 2, x + width + 160].map((cx, i) => (
+        <ellipse key={i} cx={cx} cy={FLOOR + 90} rx={220} ry={46} fill="#FFFFFF" opacity={0.05 + 0.05 * lights} />
+      ))}
+      {/* pillars and fascia */}
+      <rect x={x} y={top} width={34} height={640 - 14} fill="#2A2D34" />
+      <rect x={x + width - 34} y={top} width={34} height={640 - 14} fill="#2A2D34" />
+      <rect x={x} y={top} width={width} height={92} rx={6} fill={P.ink} />
+      <rect x={x + 40} y={top + 34} width={24} height={24} rx={6} fill={lights > 0.5 ? P.lime : '#4A4D55'} />
+      <rect x={x + 80} y={top + 38} width={220} height={16} rx={8} fill={lights > 0.5 ? '#5A5D66' : '#33363D'} />
+      {/* glass front: lit interior fades to dark */}
+      <rect x={gx} y={top + 92} width={gw} height={640 - 14 - 92} fill="#1B1D23" />
+      <g opacity={lights}>
+        <rect x={gx} y={top + 92} width={gw} height={640 - 14 - 92} fill="#F4EEDF" />
+        <rect x={gx} y={FLOOR - 120} width={gw} height={106} fill="#E6DCC8" />
+      </g>
+      {/* racks inside, readable lit or dark */}
+      {Array.from({ length: Math.floor(gw / 70) }, (_, i) => {
+        const cx = gx + 50 + i * 70;
+        const col = [P.denim[1], P.garment[0], P.garment[4], P.denim[3], P.garment[1], P.garment[5]][i % 6];
+        return (
+          <path key={i} d={`M${cx - 26} ${top + 250} L${cx} ${top + 232} L${cx + 26} ${top + 250} L${cx + 22} ${top + 440} L${cx - 22} ${top + 440} Z`}
+            fill={col} opacity={0.25 + 0.65 * lights} />
+        );
+      })}
+      <line x1={gx} y1={top + 226} x2={gx + gw} y2={top + 226} stroke={P.steel} strokeWidth={6} opacity={0.3 + 0.6 * lights} />
+      <line x1={x + width / 2} y1={top + 92} x2={x + width / 2} y2={FLOOR - 14} stroke="#2A2D34" strokeWidth={8} />
+      {/* shutter box */}
+      <rect x={gx - 8} y={top + 92} width={gw + 16} height={36} rx={6} fill="#6C6F78" />
+      <rect x={gx - 8} y={top + 122} width={gw + 16} height={6} fill="#4E5159" />
+      {/* the shutter itself */}
+      {sy > y0 + 2 ? (
+        <g>
+          <rect x={gx} y={y0} width={gw} height={sy - y0} fill="#A4A7AE" />
+          {Array.from({ length: slats }, (_, i) => (
+            <line key={i} x1={gx} y1={y0 + 11 + i * 22} x2={gx + gw} y2={y0 + 11 + i * 22} stroke="#878A92" strokeWidth={3} />
+          ))}
+          <rect x={gx} y={sy - 20} width={gw} height={20} fill="#5C5F67" />
+          <rect x={gx + gw * 0.3 - 30} y={sy - 14} width={60} height={8} rx={4} fill="#2E3036" />
+          <rect x={gx + gw * 0.7 - 30} y={sy - 14} width={60} height={8} rx={4} fill="#2E3036" />
+        </g>
+      ) : null}
+      {/* shutter guide rails */}
+      <rect x={gx - 8} y={y0} width={10} height={H} fill="#5C5F67" />
+      <rect x={gx + gw - 2} y={y0} width={10} height={H} fill="#5C5F67" />
+      {padlock > 0 ? (
+        <g transform={`translate(${x + width / 2} ${FLOOR - 30}) scale(${0.6 + 0.4 * padlock})`} opacity={Math.min(1, padlock * 1.6)}>
+          <path d="M-16 -22 V-36 a16 16 0 0 1 32 0 V-22" fill="none" stroke="#C9CBD1" strokeWidth={8} />
+          <rect x={-26} y={-24} width={52} height={42} rx={8} fill={P.ink} />
+          <circle cx={0} cy={-6} r={6} fill={P.lime} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// The store's backroom receiving bay: a roller door open to the service lane
+// (the vendor's van backed up to it), the delivered cartons stacked on the
+// floor (`cartons`, taped, one can be `torn`), a receiving table with a
+// clipboard and, with `open`, a cut-open carton of folded garments, and steel
+// racks of stock along the right wall.
+export const Backroom: React.FC<{ x: number; width: number; cartons: number; open: boolean; torn: boolean; layer: 'back' | 'front'; kind?: 'apparel' | 'appliance' | 'footwear'; messy?: number; labels?: boolean }> = ({ x, width, cartons, open, torn, layer, kind = 'apparel', messy = 0, labels = false }) => {
+  const app = kind === 'appliance';
+  const shoe = kind === 'footwear';
+  const top = FLOOR - 620;
+  const box = (bx: number, by: number, w: number, h: number, k: number, rip = false) => app ? (
+    <g key={k}>
+      <rect x={bx} y={by} width={w} height={h} rx={4} fill="#F4F2EE" stroke="#C9C6BF" strokeWidth={3} />
+      <rect x={bx} y={by + h * 0.62} width={w} height={h * 0.2} fill="#3F6FB5" />
+      <g transform={`translate(${bx + 14} ${by + 12})`}>
+        <rect x={6} y={18} width={26} height={30} rx={5} fill="#3F6FB5" />
+        <path d="M8 18 L12 4 L28 4 L30 18 Z" fill="#9DB6DA" />
+        <rect x={10} y={46} width={18} height={6} rx={2} fill="#2D4F82" />
+      </g>
+      <rect x={bx + w - 54} y={by + 14} width={40} height={10} rx={3} fill="#C9C6BF" />
+      {rip ? (
+        <g>
+          <path d={`M${bx + w - 46} ${by - 1} L${bx + w + 1} ${by - 1} L${bx + w + 1} ${by + 44} Z`} fill="#ECE8E0" />
+          <path d={`M${bx + w - 46} ${by} L${bx + w - 18} ${by + 22} L${bx + w} ${by + 44}`} fill="none" stroke="#8C8778" strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M${bx + w - 30} ${by + 14} l10 4 M${bx + w - 14} ${by + 28} l8 -2`} stroke="#8C8778" strokeWidth={3} strokeLinecap="round" />
+        </g>
+      ) : null}
+    </g>
+  ) : (
+    <g key={k}>
+      <rect x={bx} y={by} width={w} height={h} rx={4} fill="#C9A77C" stroke="#A88A62" strokeWidth={3} />
+      <rect x={bx + w / 2 - 9} y={by} width={18} height={h} fill="#E2CDA8" opacity={0.9} />
+      <rect x={bx + 12} y={by + h - 30} width={w * 0.34} height={16} rx={3} fill="#FFFFFF" opacity={0.85} />
+      {rip ? <path d={`M${bx + w * 0.62} ${by + 6} l14 22 l-10 14 l16 20`} fill="none" stroke="#6B4E34" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /> : null}
+    </g>
+  );
+  // floor stack: rows of 3 boxes from the floor up
+  const stack: React.ReactNode[] = [];
+  const bw = 120, bh = 96, sx = x + 600;
+  for (let i = 0; i < cartons; i++) {
+    const row = Math.floor(i / 3), col = i % 3;
+    stack.push(box(sx + col * (bw + 6) + (row % 2) * 30, FLOOR - 14 - (row + 1) * (bh + 4), bw, bh, i, torn && i === 1));
+  }
+  const rackX = x + width - 600;
+  if (layer === 'front') return (
+    <g>
+      {open ? (
+        <g>
+          <rect x={x + 1020} y={FLOOR - 300} width={150} height={74} rx={4} fill={app ? '#F4F2EE' : '#C9A77C'} stroke={app ? '#C9C6BF' : '#A88A62'} strokeWidth={3} />
+          <path d={`M${x + 1020} ${FLOOR - 300} l-30 -40 l40 0 Z`} fill="#D8C3A0" />
+          <path d={`M${x + 1170} ${FLOOR - 300} l30 -40 l-40 0 Z`} fill="#D8C3A0" />
+          {app ? (
+            <g transform={`translate(${x + 1070} ${FLOOR - 352})`}>
+              <rect x={6} y={26} width={40} height={40} rx={6} fill="#3F6FB5" />
+              <path d="M8 26 L14 2 L38 2 L44 26 Z" fill="#9DB6DA" />
+              <path d="M36 8 l-6 10 l8 2 l-8 12" fill="none" stroke="#E5484D" strokeWidth={3} strokeLinecap="round" />
+            </g>
+          ) : [0, 1, 2].map((k) => <rect key={k} x={x + 1032 + k * 44} y={FLOOR - 318} width={40} height={22} rx={4} fill={[P.denim[1], P.denim[1], P.garment[0]][k]} />)}
+        </g>
+      ) : null}
+      <rect x={x + 1230} y={FLOOR - 250} width={120} height={22} rx={3} fill="#FFFFFF" transform={`rotate(-6 ${x + 1290} ${FLOOR - 240})`} />
+      <rect x={x + 960} y={FLOOR - 226} width={440} height={22} rx={4} fill={P.wood} />
+      <rect x={x + 980} y={FLOOR - 204} width={14} height={190} fill="#A89A82" />
+      <rect x={x + 1366} y={FLOOR - 204} width={14} height={190} fill="#A89A82" />
+    </g>
+  );
+  return (
+    <g>
+      {/* roller door, rolled up, opening onto the service lane with the van's back */}
+      <rect x={x + 40} y={top} width={460} height={620 - 14} fill="#BFC6CC" />
+      <rect x={x + 40} y={top + 330} width={460} height={620 - 14 - 330} fill="#9FA6AC" />
+      <rect x={x + 90} y={top + 120} width={360} height={360} rx={18} fill="#F4F5F2" stroke="#C9CCD0" strokeWidth={6} />
+      <rect x={x + 110} y={top + 150} width={150} height={300} rx={8} fill="#E2E5E8" />
+      <rect x={x + 280} y={top + 150} width={150} height={300} rx={8} fill="#E2E5E8" />
+      <rect x={x + 100} y={top + 470} width={340} height={26} rx={6} fill="#5C5F67" />
+      <rect x={x + 20} y={top - 40} width={500} height={56} rx={8} fill="#7A7D85" />
+      {[0, 1, 2].map((i) => <line key={i} x1={x + 24} y1={top - 30 + i * 16} x2={x + 516} y2={top - 30 + i * 16} stroke="#5E6168" strokeWidth={3} />)}
+      <rect x={x + 20} y={top} width={22} height={620 - 14} fill="#6C6F78" />
+      <rect x={x + 498} y={top} width={22} height={620 - 14} fill="#6C6F78" />
+      {/* steel racks with stock cartons */}
+      {shoe ? [0, 1, 2, 3].map((s) => (
+        <g key={s}>
+          <rect x={rackX} y={top + 30 + s * 150} width={560} height={12} fill={P.steel} />
+          {Array.from({ length: 9 }, (_, k) => {
+            const cols = ['#E4E1DA', '#E07B39', '#2F3A4A', '#F4F2EE', '#3F6FB5'];
+            const jit = messy ? Math.sin((k + 1) * (s + 2) * 2.7) : 0;
+            const bx = rackX + 14 + k * 60 + (k >= 4 ? 18 : 0);
+            const tilt = messy ? jit * 12 : 0;
+            const h = 52 + (messy && (k + s) % 3 === 0 ? 30 : 0);
+            return (
+              <g key={k} transform={`rotate(${tilt} ${bx + 26} ${top + 30 + s * 150})`}>
+                <rect x={bx} y={top + 30 + s * 150 - h} width={52} height={h} rx={3} fill={cols[messy ? (k * 3 + s) % 5 : (s + (k >= 4 ? 1 : 0)) % 5]} stroke="#9E9A90" strokeWidth={2} />
+                {!messy ? <rect x={bx + 10} y={top + 30 + s * 150 - 30} width={32} height={16} rx={2} fill="#FFFFFF" /> : null}
+              </g>
+            );
+          })}
+        </g>
+      )) : [0, 1, 2, 3].map((s) => (
+        <g key={s}>
+          <rect x={rackX} y={top + 30 + s * 150} width={560} height={12} fill={P.steel} />
+          {Array.from({ length: 4 }, (_, k) => (
+            <rect key={k} x={rackX + 18 + k * 136} y={top + 30 + s * 150 - (s === 0 ? 70 : 96)} width={118} height={s === 0 ? 70 : 96} rx={4} fill={(app ? ['#F4F2EE', '#DDE6F2', '#F4F2EE', '#E9E6DF'] : ['#C9A77C', '#D8C3A0', '#BFA078', '#D2B88E'])[(k + s) % 4]} stroke={app ? '#C9C6BF' : 'none'} strokeWidth={2} />
+          ))}
+        </g>
+      ))}
+      <rect x={rackX - 6} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
+      <rect x={rackX + 552} y={top - 20} width={14} height={620 + 6} fill="#80838B" />
+      {labels ? (
+        <g>
+          {[['A', 'MEN', rackX + 20], ['B', 'WOMEN', rackX + 300]].map(([k, t, lx]) => (
+            <g key={k as string}>
+              <rect x={lx as number} y={top - 70} width={240} height={46} rx={8} fill={P.ink} />
+              <rect x={(lx as number) + 8} y={top - 62} width={34} height={30} rx={6} fill={P.lime} />
+              <text x={(lx as number) + 25} y={top - 39} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={860} fontSize={24} fill={P.ink}>{k}</text>
+              <text x={(lx as number) + 54} y={top - 39} fontFamily="Bricolage Grotesque" fontWeight={760} fontSize={22} fill="#FFFFFF">{t}</text>
+            </g>
+          ))}
+          {[1, 2, 3, 4].map((n) => (
+            <g key={n}>
+              <rect x={rackX - 46} y={top + 30 + (n - 1) * 150 - 34} width={34} height={30} rx={6} fill={P.lime} stroke={P.ink} strokeWidth={2} />
+              <text x={rackX - 29} y={top + 30 + (n - 1) * 150 - 12} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={860} fontSize={20} fill={P.ink}>{n}</text>
+            </g>
+          ))}
+        </g>
+      ) : null}
+      {messy ? (
+        <g opacity={messy}>
+          {[[720, 0, -14, '#C9A77C'], [880, 0, 9, '#E07B39'], [1010, 0, -6, '#C9A77C'], [790, -96, 18, '#2F3A4A'], [1180, 0, 22, '#E4E1DA'], [1320, 0, -10, '#3F6FB5']].map(([bx, dy, r, col], k) => (
+            <rect key={k} x={x + (bx as number)} y={FLOOR - 100 + (dy as number)} width={k % 2 ? 70 : 120} height={k % 2 ? 44 : 86} rx={4} fill={col as string} stroke="#8C8778" strokeWidth={3} transform={`rotate(${r} ${x + (bx as number) + 50} ${FLOOR - 60})`} />
+          ))}
+          <path d={`M${x + 1240} ${FLOOR - 18} q30 -30 60 -4 q20 -26 50 0`} fill="none" stroke="#F4F2EE" strokeWidth={10} strokeLinecap="round" />
+        </g>
+      ) : null}
+      {/* floor stack of today's delivery (appliances sit on a pallet) */}
+      {app ? (
+        <g>
+          <rect x={sx - 16} y={FLOOR - 40} width={3 * (bw + 6) + 50} height={14} fill="#B48D5E" />
+          <rect x={sx - 16} y={FLOOR - 26} width={3 * (bw + 6) + 50} height={12} fill="#9C7A50" />
+        </g>
+      ) : null}
+      <g transform={app ? 'translate(0 -40)' : undefined}>{stack}</g>
     </g>
   );
 };

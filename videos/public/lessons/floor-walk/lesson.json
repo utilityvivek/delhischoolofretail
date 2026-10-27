@@ -1,0 +1,1083 @@
+{
+  "slug": "floor-walk",
+  "title": "Before Opening: The 20-Minute Floor Walk",
+  "titleHi": "Opening se pehle: 20 minute ka floor walk",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Shanivaar, subah das bajkar chaalees minute. Mall mein ek fashion store, jo gyaarah baje khulta hai.",
+      "say": "शनिवार, सुबह दस बजकर चालीस मिनट। मॉल में एक फ़ैशन स्टोर, जो ग्यारह बजे खुलता है।",
+      "start": 0.12,
+      "end": 6.59
+    },
+    {
+      "id": "l2",
+      "tag": "warmly",
+      "text": "Store manager Ritu aur associate Neha, main darwaaze se andar aati hain. Bilkul waise, jaise pehla customer aayega.",
+      "say": "स्टोर मैनेजर रितु और एसोसिएट नेहा, मेन दरवाज़े से अंदर आती हैं। बिल्कुल वैसे, जैसे पहला कस्टमर आएगा।",
+      "start": 6.68,
+      "end": 13.71
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Isse kehte hain opening floor walk: store khulne se pehle, lagbhag bees minute mein, customer ki nazar se poore floor ka chakkar.",
+      "say": "इसे कहते हैं ओपनिंग फ़्लोर वॉक: स्टोर खुलने से पहले, लगभग बीस मिनट में, कस्टमर की नज़र से पूरे फ़्लोर का चक्कर।",
+      "start": 13.8,
+      "end": 21.39
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Raasta pehle se tay hai: entrance, racks, trial rooms, aur peeche fire exit tak.",
+      "say": "रास्ता पहले से तय है: एंट्रेंस, रैक्स, ट्रायल रूम्स, और पीछे फ़ायर एग्ज़िट तक।",
+      "start": 21.48,
+      "end": 27.39
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Har stop par teen kaam: dekhiye, chhoti cheez wahin theek kijiye, aur jo aapke haath mein nahi, use note kijiye.",
+      "say": "हर स्टॉप पर तीन काम: देखिए, छोटी चीज़ वहीं ठीक कीजिए, और जो आपके हाथ में नहीं, उसे नोट कीजिए।",
+      "start": 27.48,
+      "end": 34.59
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Pehla stop, entrance. Glass saaf hai, offer ka sign seedha hai, aur darwaaze ke saamne koi rukaavat nahi.",
+      "say": "पहला स्टॉप, एंट्रेंस। ग्लास साफ़ है, ऑफ़र का साइन सीधा है, और दरवाज़े के सामने कोई रुकावट नहीं।",
+      "start": 34.68,
+      "end": 41.63
+    },
+    {
+      "id": "l7",
+      "tag": "serious",
+      "text": "Doosra stop, racks. Neha dekhti hain: naye jacket par purana price tag laga hai.",
+      "say": "दूसरा स्टॉप, रैक्स। नेहा देखती हैं: नए जैकेट पर पुराना प्राइस टैग लगा है।",
+      "start": 41.72,
+      "end": 47.23
+    },
+    {
+      "id": "l8",
+      "tag": "confident",
+      "text": "Andaaze se tag nahi badalte. Neha POS par price check karti hain, phir sahi tag lagaati hain.",
+      "say": "अंदाज़े से टैग नहीं बदलते। नेहा पीओएस पर प्राइस चेक करती हैं, फिर सही टैग लगाती हैं।",
+      "start": 47.32,
+      "end": 52.822
+    },
+    {
+      "id": "l9",
+      "tag": "serious",
+      "text": "Teesra stop, trial rooms. Ek room mein kal ke kapde aur hangers pade hain, aur teesre room ka lock kharab hai.",
+      "say": "तीसरा स्टॉप, ट्रायल रूम्स। एक रूम में कल के कपड़े और हैंगर्स पड़े हैं, और तीसरे रूम का लॉक ख़राब है।",
+      "start": 52.912,
+      "end": 59.775
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Kapde wapas floor par. Lock theek karna Neha ke haath mein nahi, toh woh opening log mein likhti hain. Ritu maintenance ko bataati hain, aur tab tak woh room band rehta hai.",
+      "say": "कपड़े वापस फ़्लोर पर। लॉक ठीक करना नेहा के हाथ में नहीं, तो वो ओपनिंग लॉग में लिखती हैं। रितु मेंटेनेंस को बताती हैं, और तब तक वो रूम बंद रहता है।",
+      "start": 59.865,
+      "end": 69.07
+    },
+    {
+      "id": "l11",
+      "tag": "serious",
+      "text": "Chautha stop, peeche ka raasta. Fire exit ke saamne ek carton rakha hai.",
+      "say": "चौथा स्टॉप, पीछे का रास्ता। फ़ायर एग्ज़िट के सामने एक कार्टन रखा है।",
+      "start": 69.16,
+      "end": 73.87
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Exit ka raasta kabhi band nahi hona chahiye. Neha carton turant stockroom mein rakhti hain.",
+      "say": "एग्ज़िट का रास्ता कभी बंद नहीं होना चाहिए। नेहा कार्टन तुरंत स्टॉकरूम में रखती हैं।",
+      "start": 73.96,
+      "end": 78.99
+    },
+    {
+      "id": "l13",
+      "tag": "warmly",
+      "text": "Das bajkar atthaavan minute. Walk poora. Jo theek ho saka, ho gaya, aur jo baaki hai, woh log mein likha hai.",
+      "say": "दस बजकर अट्ठावन मिनट। वॉक पूरा। जो ठीक हो सका, हो गया, और जो बाकी है, वो लॉग में लिखा है।",
+      "start": 79.08,
+      "end": 86.11
+    },
+    {
+      "id": "l14",
+      "tag": "warmly",
+      "text": "Gyaarah baje darwaaze khulte hain. Pehla customer wahi store dekhta hai, jo walk mein taiyaar hua.",
+      "say": "ग्यारह बजे दरवाज़े खुलते हैं। पहला कस्टमर वही स्टोर देखता है, जो वॉक में तैयार हुआ।",
+      "start": 86.2,
+      "end": 91.71
+    },
+    {
+      "id": "l15",
+      "tag": "confident",
+      "text": "Yaad rakhiye: khulne se pehle, bahar se andar, customer ki nazar se. Har stop par dekhiye, theek kijiye, ya note kijiye. Aur exit ka raasta hamesha khula.",
+      "say": "याद रखिए: खुलने से पहले, बाहर से अंदर, कस्टमर की नज़र से। हर स्टॉप पर देखिए, ठीक कीजिए, या नोट कीजिए। और एग्ज़िट का रास्ता हमेशा खुला।",
+      "start": 91.8,
+      "end": 102.29
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali",
+          "manager": "ritu"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 700,
+            "associate": {
+              "x": -300,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": -480,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l2",
+            "w": "दरवाज़े",
+            "associate": {
+              "x": 560
+            },
+            "manager": {
+              "x": 380
+            },
+            "delay": 2.84
+          },
+          {
+            "at": "l2",
+            "w": "बिल्कुल",
+            "associate": {
+              "look": "left",
+              "mouth": "talk"
+            },
+            "manager": {
+              "look": "right",
+              "mouth": "smile"
+            },
+            "delay": 4.4
+          },
+          {
+            "at": "l2",
+            "w": "$end",
+            "associate": {
+              "look": "right",
+              "mouth": "neutral"
+            },
+            "manager": {
+              "look": "right",
+              "mouth": "neutral"
+            },
+            "delay": 7.08
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.75,
+        "camera": 520,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Mall · fashion store · subah 10:40",
+        "delay": 0.2
+      },
+      "lowerThird": {
+        "name": "Ritu",
+        "role": "Store manager",
+        "side": "right",
+        "at": "l2",
+        "w": "रितु",
+        "pad": 0.6,
+        "delay": 1.36
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l3",
+      "kicker": "Opening floor walk",
+      "lines": [
+        {
+          "text": "Store khulne se pehle",
+          "at": "l3",
+          "w": "खुलने",
+          "delay": 2.68
+        },
+        {
+          "text": "Lagbhag 20 minute",
+          "at": "l3",
+          "w": "बीस",
+          "delay": 4.08
+        },
+        {
+          "text": "Customer ki nazar se, poora floor",
+          "at": "l3",
+          "w": "नज़र",
+          "delay": 5.56
+        }
+      ]
+    },
+    {
+      "type": "docroute",
+      "from": "l4",
+      "title": "Walk ka raasta",
+      "stops": [
+        {
+          "label": "Entrance",
+          "sub": "Glass, sign, darwaaza",
+          "time": "10:42",
+          "at": "l4",
+          "w": "एंट्रेंस",
+          "delay": 1.72
+        },
+        {
+          "label": "Racks",
+          "sub": "Stock, sizes, price tags",
+          "time": "10:45",
+          "at": "l4",
+          "w": "रैक्स",
+          "delay": 2.52
+        },
+        {
+          "label": "Trial rooms",
+          "sub": "Saaf, khaali, lock",
+          "time": "10:50",
+          "at": "l4",
+          "w": "ट्रायल",
+          "delay": 3.21
+        },
+        {
+          "label": "Fire exit",
+          "sub": "Raasta khula",
+          "time": "10:54",
+          "at": "l4",
+          "w": "फ़ायर",
+          "delay": 4.76
+        }
+      ]
+    },
+    {
+      "type": "doctrio",
+      "from": "l5",
+      "kicker": "Har stop par",
+      "items": [
+        {
+          "icon": "search",
+          "label": "Dekhiye",
+          "sub": "Customer ki nazar se",
+          "at": "l5",
+          "w": "देखिए",
+          "delay": 2
+        },
+        {
+          "icon": "hands",
+          "label": "Theek kijiye",
+          "sub": "Chhoti cheez, wahin",
+          "at": "l5",
+          "w": "ठीक",
+          "delay": 3.72
+        },
+        {
+          "icon": "chat",
+          "label": "Note kijiye",
+          "sub": "Jo aapke haath mein nahi",
+          "at": "l5",
+          "w": "नोट",
+          "delay": 6.28
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l6",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali",
+          "manager": "ritu"
+        },
+        "zoom": 1.3,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 420,
+            "associate": {
+              "x": 420,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 650,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l6",
+            "w": "साइन",
+            "associate": {
+              "arms": "explain"
+            },
+            "delay": 3.48
+          },
+          {
+            "at": "l6",
+            "w": "रुकावट",
+            "associate": {
+              "arms": "down",
+              "look": "left"
+            },
+            "manager": {
+              "mouth": "smile"
+            },
+            "delay": 6
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 420,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Entrance",
+          "Racks",
+          "Trial rooms",
+          "Fire exit"
+        ],
+        "active": 0
+      },
+      "notes": {
+        "title": "Entrance",
+        "items": [
+          {
+            "text": "Glass saaf",
+            "at": "l6",
+            "w": "ग्लास",
+            "delay": 1.96
+          },
+          {
+            "text": "Offer sign seedha",
+            "at": "l6",
+            "w": "ऑफ़र",
+            "delay": 3.04
+          },
+          {
+            "text": "Raasta khula",
+            "at": "l6",
+            "w": "रुकावट",
+            "delay": 6
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali",
+          "manager": "ritu"
+        },
+        "zoom": 1.5,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 640,
+            "associate": {
+              "x": 470,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 820,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l7",
+            "w": "नेहा",
+            "associate": {
+              "x": 640,
+              "look": "left"
+            },
+            "delay": 2
+          },
+          {
+            "at": "l7",
+            "w": "पुराना",
+            "associate": {
+              "arms": "bill",
+              "look": "left",
+              "mouth": "talk"
+            },
+            "delay": 4.07
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.9,
+        "camera": 620,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Entrance",
+          "Racks",
+          "Trial rooms",
+          "Fire exit"
+        ],
+        "active": 1
+      },
+      "lowerThird": {
+        "name": "Neha",
+        "role": "Sales associate",
+        "side": "right",
+        "at": "l7",
+        "w": "नेहा",
+        "delay": 2
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Purana price tag",
+            "icon": "tag",
+            "tone": "amber",
+            "at": "l7",
+            "w": "पुराना",
+            "delay": 4.07
+          }
+        ]
+      }
+    },
+    {
+      "type": "docinsert",
+      "from": "l8",
+      "variant": "swap",
+      "item": "Denim jacket · M",
+      "tag": "₹2,999",
+      "next": "₹2,499",
+      "note": "Racks: denim jacket ka tag badla. Daam POS se check kiya: ₹2,499.",
+      "marks": [
+        {
+          "at": "l8",
+          "w": "पीओएस",
+          "delay": 2.36
+        },
+        {
+          "at": "l8",
+          "w": "सही",
+          "delay": 4.32
+        },
+        {
+          "at": "l8",
+          "w": "$end",
+          "pad": -0.3,
+          "delay": 5.26
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l9",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "trialroom",
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali",
+          "manager": "ritu"
+        },
+        "zoom": 1.2,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 300,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 120,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l9",
+            "w": "ट्रायल",
+            "associate": {
+              "x": 880
+            },
+            "manager": {
+              "x": 620
+            },
+            "delay": 0.97
+          },
+          {
+            "at": "l9",
+            "w": "कल",
+            "associate": {
+              "look": "right",
+              "arms": "explain"
+            },
+            "delay": 2.81
+          },
+          {
+            "at": "l9",
+            "w": "लॉक",
+            "associate": {
+              "look": "left",
+              "mouth": "talk",
+              "arms": "down"
+            },
+            "manager": {
+              "look": "right"
+            },
+            "delay": 5.81
+          }
+        ],
+        "trialOpen": 1
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 820,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Entrance",
+          "Racks",
+          "Trial rooms",
+          "Fire exit"
+        ],
+        "active": 2
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Kal ke kapde, hangers",
+            "icon": "bag",
+            "tone": "amber",
+            "at": "l9",
+            "w": "कल",
+            "delay": 2.81
+          },
+          {
+            "text": "Room 3: lock kharab",
+            "icon": "lock",
+            "tone": "red",
+            "at": "l9",
+            "w": "लॉक",
+            "delay": 5.81
+          }
+        ]
+      }
+    },
+    {
+      "type": "docmemo",
+      "from": "l10",
+      "title": "OPENING LOG · SHANIVAAR",
+      "tag": "Udaaharan",
+      "lines": [
+        "10:42 · Entrance: theek",
+        "10:46 · Denim jacket ka tag badla (POS se check)",
+        "10:51 · Trial room 3: lock kharab",
+        "10:52 · Room 3 band, sign lagaaya"
+      ],
+      "marks": [
+        {
+          "line": 2,
+          "note": "Neha ne likha",
+          "at": "l10",
+          "w": "लॉग",
+          "delay": 4.37
+        },
+        {
+          "line": 3,
+          "note": "Ritu ne maintenance ko bataaya",
+          "at": "l10",
+          "w": "मेंटेनेंस",
+          "delay": 5.85
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali",
+          "manager": "ritu"
+        },
+        "zoom": 1.2,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 1800,
+            "associate": {
+              "x": 1500,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1300,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l11",
+            "w": "चौथा",
+            "associate": {
+              "x": 1880
+            },
+            "manager": {
+              "x": 1640
+            },
+            "delay": 0.04
+          },
+          {
+            "at": "l11",
+            "w": "कार्टन",
+            "associate": {
+              "look": "down",
+              "arms": "explain"
+            },
+            "delay": 3.67
+          },
+          {
+            "at": "l12",
+            "w": "नेहा",
+            "associate": {
+              "arms": "box",
+              "look": "right"
+            },
+            "delay": 2.68
+          },
+          {
+            "at": "l12",
+            "w": "स्टॉकरूम",
+            "associate": {
+              "x": 2500,
+              "arms": "box",
+              "look": "right"
+            },
+            "manager": {
+              "mouth": "smile"
+            },
+            "delay": 3.8
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1850,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Entrance",
+          "Racks",
+          "Trial rooms",
+          "Fire exit"
+        ],
+        "active": 3
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Fire exit ke saamne carton",
+            "icon": "cross",
+            "tone": "red",
+            "at": "l11",
+            "w": "कार्टन",
+            "delay": 3.67
+          }
+        ]
+      }
+    },
+    {
+      "type": "docroute",
+      "from": "l13",
+      "title": "Walk poora",
+      "stops": [
+        {
+          "label": "Entrance",
+          "time": "10:42",
+          "at": "l13",
+          "delay": 0.05,
+          "status": {
+            "kind": "ok",
+            "text": "Theek",
+            "at": "l13",
+            "w": "ठीक",
+            "delay": 3.32
+          }
+        },
+        {
+          "label": "Racks",
+          "time": "10:46",
+          "at": "l13",
+          "delay": 0.5,
+          "status": {
+            "kind": "fixed",
+            "text": "Tag badla",
+            "at": "l13",
+            "w": "ठीक",
+            "pad": 0.4,
+            "delay": 3.72
+          }
+        },
+        {
+          "label": "Trial rooms",
+          "time": "10:52",
+          "at": "l13",
+          "delay": 0.95,
+          "status": {
+            "kind": "note",
+            "text": "Lock: log mein",
+            "at": "l13",
+            "w": "बाकी",
+            "delay": 5.12
+          }
+        },
+        {
+          "label": "Fire exit",
+          "time": "10:58",
+          "at": "l13",
+          "delay": 1.4,
+          "status": {
+            "kind": "fixed",
+            "text": "Raasta khula",
+            "at": "l13",
+            "w": "ठीक",
+            "pad": 0.8,
+            "delay": 4.12
+          }
+        }
+      ],
+      "foot": {
+        "text": "Store taiyaar",
+        "at": "l13",
+        "w": "लिखा",
+        "delay": 6.36
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l14",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "fashion",
+        "cast": {
+          "associate": "neha",
+          "customer": "anjali",
+          "manager": "ritu"
+        },
+        "zoom": 1.2,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 520,
+            "associate": {
+              "x": 640,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": -200,
+              "snap": true,
+              "look": "right",
+              "arms": "bag"
+            },
+            "manager": {
+              "x": 860,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l14",
+            "w": "पहला",
+            "customer": {
+              "x": 360,
+              "look": "right"
+            },
+            "delay": 1.92
+          },
+          {
+            "at": "l14",
+            "w": "वही",
+            "associate": {
+              "mouth": "talk",
+              "arms": "open"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Welcome! Aaiye."
+            },
+            "delay": 2.8
+          },
+          {
+            "at": "l14",
+            "w": "$end",
+            "bubble": null,
+            "associate": {
+              "mouth": "smile"
+            },
+            "customer": {
+              "mouth": "smile"
+            },
+            "delay": 5.48
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 520,
+        "focusY": 560
+      },
+      "grade": "warm",
+      "stamp": {
+        "text": "11:00 · Store khula",
+        "at": "l14",
+        "delay": 0.2
+      }
+    },
+    {
+      "type": "doccontact",
+      "from": "l15",
+      "kicker": "Opening floor walk",
+      "frames": [
+        {
+          "caption": "Bahar se andar",
+          "at": "l15",
+          "w": "बाहर",
+          "visual": {
+            "set": "fashion",
+            "cast": {
+              "associate": "neha",
+              "customer": "anjali",
+              "manager": "ritu"
+            },
+            "beats": [
+              {
+                "camera": 420,
+                "associate": {
+                  "x": 420,
+                  "snap": true,
+                  "look": "left"
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                },
+                "manager": {
+                  "x": 650,
+                  "snap": true,
+                  "look": "left"
+                }
+              }
+            ],
+            "zoom": 1.6,
+            "focusY": 470
+          },
+          "delay": 2.16
+        },
+        {
+          "caption": "Dekhiye",
+          "at": "l15",
+          "w": "देखिए",
+          "visual": {
+            "set": "fashion",
+            "cast": {
+              "associate": "neha",
+              "customer": "anjali",
+              "manager": "ritu"
+            },
+            "beats": [
+              {
+                "camera": 640,
+                "associate": {
+                  "x": 640,
+                  "snap": true,
+                  "look": "left",
+                  "arms": "bill"
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                }
+              }
+            ],
+            "zoom": 2,
+            "focusY": 440
+          },
+          "delay": 5.32
+        },
+        {
+          "caption": "Theek kijiye",
+          "at": "l15",
+          "w": "ठीक",
+          "visual": {
+            "set": "trialroom",
+            "cast": {
+              "associate": "neha",
+              "customer": "anjali",
+              "manager": "ritu"
+            },
+            "beats": [
+              {
+                "camera": 880,
+                "associate": {
+                  "x": 880,
+                  "snap": true,
+                  "look": "right",
+                  "arms": "explain"
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                }
+              }
+            ],
+            "zoom": 1.8,
+            "focusY": 450,
+            "trialOpen": 1
+          },
+          "delay": 6.04
+        },
+        {
+          "caption": "Exit hamesha khula",
+          "at": "l15",
+          "w": "एग्ज़िट",
+          "visual": {
+            "set": "fashion",
+            "cast": {
+              "associate": "neha",
+              "customer": "anjali",
+              "manager": "ritu"
+            },
+            "beats": [
+              {
+                "camera": 1880,
+                "associate": {
+                  "x": 1880,
+                  "snap": true,
+                  "look": "right",
+                  "arms": "box"
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                }
+              }
+            ],
+            "zoom": 1.8,
+            "focusY": 450
+          },
+          "delay": 8.28
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

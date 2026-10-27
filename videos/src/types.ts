@@ -8,6 +8,7 @@ export type Line = {
   text: string; // exactly what is said; used for captions
   start: number;
   end: number;
+  marks?: [number, number, number][]; // spoken words: start, end, letters (set by align)
 };
 
 type SceneBase = {
@@ -21,7 +22,7 @@ export type Scene = SceneBase &
     | { type: 'story'; visual: Visual }
     | { type: 'tag'; head: string; title: string; price: string; unit?: string; meta?: string }
     | { type: 'bigNumber'; value: string; unit: string; caption?: string; icon?: IconName; countdown?: boolean }
-    | { type: 'points'; title?: string; items: { icon: IconName; text: string; at?: string }[]; visual?: Visual }
+    | { type: 'points'; title?: string; items: { icon: IconName; text: string; at?: string; delay?: number }[]; visual?: Visual }
     | {
         type: 'chat';
         setting: string;
@@ -42,7 +43,7 @@ export type Scene = SceneBase &
         focus?: { row: number; at: string }[];
       }
     | { type: 'pace'; title?: string; bars: { label: string; value: number; display?: string; at?: string }[]; note?: { text: string; at?: string } }
-    | { type: 'flow'; title?: string; steps: { title: string; text: string; at?: string }[] }
+    | { type: 'flow'; title?: string; steps: { title: string; text: string; at?: string; delay?: number }[] }
     | {
         type: 'chain';
         labels?: [string, string]; // pill above: before / after switchAt
@@ -50,7 +51,7 @@ export type Scene = SceneBase &
         nodes: { label: string; value: string; prev?: string; dir?: 'up' | 'down'; op?: string }[]; // op: sign after the node
         flag?: { node: number; at: string; note: string };
       }
-    | { type: 'checklist'; title: string; badge?: string; items: { text: string; at?: string }[]; visual?: Visual }
+    | { type: 'checklist'; title: string; badge?: string; items: { text: string; at?: string; delay?: number }[]; visual?: Visual }
     | {
         type: 'tree';
         nodes: { id: string; label: string; sub?: string; parent?: string; at?: string; delay?: number }[]; // delay: seconds after `at`
@@ -81,8 +82,8 @@ export type Scene = SceneBase &
     | {
         type: 'split';
         left: { label: string; visual: Visual; tone?: 'bad' | 'good' };
-        right: { label: string; visual: Visual; tone?: 'bad' | 'good'; at?: string };
-        verdict?: { text: string; at: string; side: 'left' | 'right' };
+        right: { label: string; visual: Visual; tone?: 'bad' | 'good'; at?: string; delay?: number };
+        verdict?: { text: string; at: string; delay?: number; side: 'left' | 'right' };
       }
     | {
         type: 'fab';
@@ -163,8 +164,8 @@ export type Scene = SceneBase &
     | {
         type: 'signals';
         title?: string;
-        items: { color: 'green' | 'yellow' | 'red'; title: string; text: string; at?: string }[];
-        note?: { text: string; at?: string };
+        items: { color: 'green' | 'yellow' | 'red'; title: string; text: string; at?: string; delay?: number }[];
+        note?: { text: string; at?: string; delay?: number };
       }
     | {
         type: 'decode';
@@ -658,6 +659,15 @@ export type Scene = SceneBase &
         after: { title: string; at?: string; delay?: number; rows: { text: string; sub?: string; icon: IconName; at?: string; delay?: number }[] };
       }
     | {
+        // return against the original bill (RETURN stamp), then refund routes back to the paying mode; ok:false strikes a route
+        type: 'refundroute';
+        title?: string;
+        bill: { title: string; date: string; lines: { text: string; amount: string; hot?: boolean }[]; total: string; mode: string; at?: string; delay?: number };
+        pos?: { text: string; at?: string; delay?: number };
+        routes: { from: string; to: string; sub?: string; ok?: boolean; at?: string; delay?: number }[];
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
         // recap as a bill: lines tick, then a CONFIRMED stamp lands
         type: 'stamprecap';
         stamp: string;
@@ -673,11 +683,11 @@ export type Scene = SceneBase &
         tag?: string; // small corner tag, e.g. "Udaaharan"
         stamp?: { text: string; at?: string; delay?: number };
         lowerThird?: { name: string; role: string; side?: 'left' | 'right'; at?: string; delay?: number }; // side: landscape only
-        meter?: { label: string; reelTop?: number; points: { value: number; at?: string; delay?: number }[] };
+        meter?: { label: string; reelTop?: number; hideValue?: boolean; points: { value: number; at?: string; delay?: number }[] };
         talk?: { rows: { who: string; color: 'coral' | 'lime'; segments: [number, number][] }[]; at?: string; seconds: number };
         notes?: { title?: string; items: { text: string; at?: string; delay?: number }[] };
         reel?: { zoom?: number; camera?: number; focusY?: number }; // framing override for 9:16
-        tracker?: { labels: string[]; active: number }; // small step rail; active = index, labels.length = all done
+        tracker?: { labels: string[]; active: number; steps?: { at?: string; delay?: number }[] }; // small step rail; active = index, labels.length = all done; steps: cue per label (lit as the voice reaches it)
         rewind?: { at?: string; delay?: number }; // from this cue the shot plays backwards at 3x under a VHS rewind look
         // a hanging tag with the promise made in this shot
         promise?: { label?: string; text: string; at?: string; delay?: number };
@@ -882,9 +892,475 @@ export type Scene = SceneBase &
         source?: string;
       }
     | {
+        // day-end closing sheet on a clipboard: per mode the POS figure and the counted figure, then a
+        // tick (mila) or a red gap pill; optional register note, two signatures and a SEALED stamp
+        type: 'doctally';
+        title: string;
+        sub?: string;
+        rows: { label: string; pos: number; actual: number; at?: string; delay?: number; check?: { at?: string; delay?: number } }[];
+        note?: { text: string; at?: string; delay?: number };
+        sign?: { names: [string, string]; roles: [string, string]; at?: string; delay?: number };
+        seal?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // top-down floor plan of the store: the walk route draws stop by stop from the entrance, a dot
+        // walks it, each stop gets a status chip (ok / fixed / note) and a wall clock shows the stop's time
+        type: 'docroute';
+        title?: string;
+        stops: {
+          label: string;
+          sub?: string;
+          pos?: [number, number]; // fractions of the plan; defaults follow a U from the entrance
+          time?: string;
+          at?: string;
+          delay?: number;
+          status?: { kind: 'ok' | 'fixed' | 'note'; text: string; at?: string; delay?: number };
+        }[];
+        foot?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // the store's switch plate: one rocker per system, labelled on cue, flipped on with a lit LED on its
+        // own cue, then an optional status chip (ok / fixed / note) under it
+        // the back office in close-up: the safe (cash bag goes in, door shuts, drawer left empty) and/or the key
+        // cabinet (keys hang on cue, `out` lifts one off its hook) beside the key register (cells written on cue,
+        // "~" draws a signature), with red "never" pills
+        // documents side by side (PO, invoice, what came): column cards rise on cue, item rows fill across,
+        // a status pill per row (ok / short / extra / diff) rings the cells in `ring`, a ribbon `badge`, a sticky `note`
+        type: 'docmatch';
+        title?: string;
+        cols: { label: string; sub?: string; at?: string; delay?: number }[];
+        rows: { item: string; vals: string[]; at?: string; delay?: number; ring?: number[]; status?: { kind: 'ok' | 'short' | 'extra' | 'diff'; text: string; at?: string; delay?: number } }[];
+        badge?: { text: string; at?: string; delay?: number };
+        note?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // the delivery challan in close-up: header and item lines, a handwritten remark written line by line,
+        // two signatures drawn on cue and a red "received subject to remarks" stamp
+        // top-down plan of the backroom: zones fill in on cue (x/y/w/h as fractions of the plan), racks with codes,
+        // a rack `pick` opens its shelves with a callout, an `aisle` that can be `blocked` (cartons, red X) then `clear`, an exit sign
+        // FIFO / FEFO. lane: one shelf lane from the side, customer side on the left; `units` are dated packs and
+        // each `state` sets their order front→back (`out` lifts packs above the shelf); positions ease between states.
+        // pack: one pack close-up with MFG and EXP lines that ring on cue.
+        type: 'docfifo';
+        title?: string;
+        units?: { id: string; top: string; sub?: string; tone: 'old' | 'new' | 'exp' }[];
+        states?: { order: string[]; out?: string[]; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+        minMark?: { slot: number; label: string; at?: string; delay?: number }; // a dashed min-level line after this many packs from the front
+        pack?: { name: string; mfg: string; exp: string; smudged?: boolean; mfgRing?: { text: string; at?: string; delay?: number }; expRing?: { text: string; at?: string; delay?: number }; pao?: { text: string; label: string; at?: string; delay?: number } }; // smudged: the date can't be read; pao: open-jar period-after-opening symbol
+      }
+    | {
+        type: 'docplan';
+        title?: string;
+        zones: { label: string; sub?: string; x: number; y: number; w: number; h: number; tone: 'lime' | 'amber' | 'red' | 'blue' | 'grey'; at?: string; delay?: number; on?: { at?: string; delay?: number } }[]; // `w` is the width: cue a zone by voice word through `on`
+        racks?: { code: string; sub?: string; x: number; y: number; w: number; h: number; at?: string; delay?: number; on?: { at?: string; delay?: number } }[];
+        pick?: { rack: number; shelf: number; shelves: number; text: string; at?: string; delay?: number };
+        aisle?: { x: number; y: number; w: number; h: number; label?: string; at?: string; delay?: number; blocked?: { at?: string; delay?: number }; clear?: { text: string; at?: string; delay?: number } };
+        exit?: { x: number; y: number; at?: string; delay?: number };
+      }
+    | {
+        // Vox mode: a store shot as a taped print on paper, with hand-drawn circles, arrows and torn-paper notes
+        // (`notes` x / y = the point to circle, tx / ty = the label, all fractions of the print; `reel` overrides)
+        type: 'voxphoto';
+        plain?: boolean; // house style instead of the Vox paper look
+        visual: Visual;
+        reel?: { zoom?: number; camera?: number; focusY?: number };
+        head?: string;
+        kicker?: string;
+        hl?: string;
+        headOn?: { at?: string; delay?: number };
+        stamp?: string;
+        notes?: VoxNote[];
+      }
+    | {
+        // Vox mode: a big serif statement line by line, `hl` highlighted, then torn paper `chips`
+        type: 'voxtitle';
+        plain?: boolean; // house style instead of the Vox paper look
+        kicker?: string;
+        lines: { text: string; hl?: string; at?: string; delay?: number }[];
+        chips?: { text: string; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: a T-shirt folded on a board; `steps` light in order and drive the stages:
+        // lay face down, board on, sides in, bottom up, flip, logo circled
+        type: 'voxfold';
+        plain?: boolean; // house style instead of the Vox paper look
+        kicker?: string;
+        head: string;
+        hl?: string;
+        color?: string;
+        steps: { label: string; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: a folded stack on a table, messy (shuffled, crooked, `extra` pieces over the limit) until `fix`;
+        // `notes` add the fold-edge arrow, size tags, the max-height line or the alignment line with a hand label
+        type: 'voxstack';
+        plain?: boolean; // house style instead of the Vox paper look
+        kicker?: string;
+        head: string;
+        hl?: string;
+        items: { size: string; color: string }[]; // standard order, top to bottom
+        extra?: number;
+        fix?: { at?: string; delay?: number };
+        notes?: { kind: 'edge' | 'sizes' | 'height' | 'align'; text: string; at?: string; delay?: number }[];
+        stamp?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // Vox mode: a hanging rail from the front: `wrong` hooks turn on `hooks`, `sort` puts sizes in order, `markers`
+        // pop size dividers, `spacing` opens a crowded rail; `zoom` circles one item in close-up whose `fixes` close the
+        // buttons, straighten the collar and tuck the tag; `notes` point at an item from above (or below with `low`)
+        type: 'voxrail';
+        plain?: boolean; // house style instead of the Vox paper look
+        kicker?: string;
+        head: string;
+        hl?: string;
+        items: { kind: 'shirt' | 'tee' | 'dress' | 'jacket'; color: string; size: string }[];
+        wrong?: number[];
+        hooks?: { at?: string; delay?: number };
+        sort?: { at?: string; delay?: number };
+        markers?: { at?: string; delay?: number };
+        spacing?: { at?: string; delay?: number };
+        zoom?: { item: number; at?: string; delay?: number; fixes?: { label: string; at?: string; delay?: number }[] };
+        notes?: { item?: number; lx?: number; low?: boolean; text: string; tone?: 'red' | 'blue'; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: a face-out arm: the full `look` in front on cue, then the same product behind in `sizes` order
+        type: 'voxfaceout';
+        plain?: boolean; // house style instead of the Vox paper look
+        kicker?: string;
+        head: string;
+        hl?: string;
+        color: string;
+        layer?: string;
+        sizes: string[];
+        look?: { at?: string; delay?: number };
+        backs?: { at?: string; delay?: number };
+        notes?: { x: number; y: number; tx: number; ty: number; text: string; reel?: { x: number; y: number; tx: number; ty: number }; at?: string; delay?: number }[];
+      }
+    | {
+        // Vox mode: torn "Agar…" cards, each with an arrow to a sticky note of what to do (`then`)
+        type: 'voxifthen';
+        plain?: boolean; // house style instead of the Vox paper look
+        kicker?: string;
+        head: string;
+        hl?: string;
+        rows: { text: string; at?: string; delay?: number; then: { text: string; tone?: 'red' | 'yellow'; at?: string; delay?: number } }[];
+      }
+    | {
+        // Vox mode: recap on a ruled notebook page, each row highlighted and ticked on cue
+        type: 'voxlist';
+        plain?: boolean; // house style instead of the Vox paper look
+        head: string;
+        rows: { text: string; at?: string; delay?: number }[];
+      }
+    | {
+        // offer signage on a detailed personal-care bay (shelf 0 shampoo, 1 soap, 2 face wash; slot 0..1 along the
+        // shelf): `signs` are `talker` cards at the shelf edge, `wobbler` discs or the `header` board; a `problem`
+        // (far / cover / expired / handwritten / torn / extra) is ringed on `mark` and resolved on `fix` (move to
+        // `fixTo`, `fixText` / `fixSub` reprint, or `remove`); `pos` compares sign and billing price, `match` fixes it
+        type: 'docsigns';
+        title?: string;
+        bay?: string;
+        signs?: { kind: 'talker' | 'wobbler' | 'header'; text: string; sub?: string; color?: string; shelf?: number; slot?: number; problem?: 'far' | 'cover' | 'expired' | 'handwritten' | 'torn' | 'extra'; on?: { at?: string; delay?: number }; mark?: { at?: string; delay?: number }; fix?: { at?: string; delay?: number }; fixTo?: { shelf: number; slot: number }; fixText?: string; fixSub?: string; remove?: boolean }[];
+        pos?: { item: string; sign: string; bill: string; at?: string; delay?: number; match?: { at?: string; delay?: number } };
+        spot?: { at?: string; delay?: number };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // the recap whiteboard (owner rule: every lesson's recap uses it): marker title + optional red `sub`, rows
+        // written left to right on cue with a marker riding the line, a hand-drawn box ticked green; `star` circles a
+        // row in red; `color` red / blue for a row's ink; 7+ rows go in two columns on landscape
+        type: 'docrecap';
+        title: string;
+        sub?: string;
+        rows: { text: string; color?: 'red' | 'blue'; star?: boolean; at?: string; delay?: number }[];
+      }
+    | {
+        // a styling studio with one large mannequin: `look` colours per part (bottom churidar, top kurta with `trim`,
+        // layer dupatta, shoes juttis, bag potli); parts in `has` are on from the start, `wear` drops parts in on cue;
+        // `issues` (creases / baggy / tag) are fixed by `fixes` (creases = steamer sweep); `clip` shows the back-clip
+        // close-up; `handle` rings where to hold (body, stand) and crosses head and arms; a side card lists `cards`
+        // (look pieces with `stock`: sizes or "none", shown on `stockOn`) or `checks` that tick on cue
+        type: 'docmannequin';
+        title?: string;
+        look: { top?: string; trim?: string; bottom?: string; layer?: string; shoes?: string; bag?: string };
+        has?: ('bottom' | 'top' | 'layer' | 'shoes' | 'bag')[];
+        wear?: { part: 'bottom' | 'top' | 'layer' | 'shoes' | 'bag'; at?: string; delay?: number }[];
+        issues?: ('creases' | 'baggy' | 'tag')[];
+        fixes?: { issue: 'creases' | 'baggy' | 'tag'; at?: string; delay?: number }[];
+        clip?: { at?: string; delay?: number };
+        clipLabel?: string;
+        handle?: { at?: string; delay?: number };
+        cardTitle?: string;
+        cards?: { label: string; part?: 'bottom' | 'top' | 'layer' | 'shoes' | 'bag'; color?: string; stock?: string; stockOn?: { at?: string; delay?: number }; at?: string; delay?: number }[];
+        checks?: { text: string; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // a detailed mall storefront: lit fascia, a window (`messy` until `fix`, else a three-mannequin festive set
+        // with one offer card) and an entrance doorway (`blocked` with cartons until `clear`). Overlays on cue:
+        // `triangle`, `focal`, `eyeline`, `wipe` (glass clean), `lights`; inside the door the empty `zone` and a
+        // display `table`; `walkers` shoppers pass and after `stop` two pause at the window and one walks in;
+        // `focus` / `camera` frame 'all', 'window' or 'door'; `callouts` pin labels (x / y, tx / ty fractions)
+        type: 'docstorefront';
+        title?: string;
+        store?: string;
+        window?: 'messy' | 'neat';
+        door?: 'blocked' | 'clear';
+        theme?: { main: string; second: string; third: string; name: string };
+        offerDate?: string;
+        fix?: { at?: string; delay?: number };
+        clear?: { at?: string; delay?: number };
+        lights?: { at?: string; delay?: number };
+        wipe?: { at?: string; delay?: number };
+        triangle?: { at?: string; delay?: number };
+        focal?: { at?: string; delay?: number };
+        eyeline?: { at?: string; delay?: number };
+        zone?: { at?: string; delay?: number };
+        table?: { at?: string; delay?: number };
+        walkers?: number;
+        stop?: { at?: string; delay?: number };
+        focus?: 'all' | 'window' | 'door';
+        camera?: { target: 'all' | 'window' | 'door'; at?: string; delay?: number }[];
+        callouts?: { x: number; y: number; tx?: number; ty?: number; text: string; tone: 'lime' | 'red'; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // a colour-blocked apparel wall: shelves of folded polo stacks over a rail of side-hung polos, one column per
+        // colour (`cols`, left to right; `group` marks neutrals kept apart from the light-to-dark run; `pattern: check`
+        // for prints). `mixed` starts jumbled and `sort` sends every piece to its column; `blocks` tints the columns
+        // and labels them; `groups` bracket a run of columns; `gradient` draws the light-to-dark bar; `eye` runs the
+        // customer's eye path; `spot` dims all but some columns; `sizes` tags one column S..XL; `wrong` hangs a piece
+        // of colour `col` in column `inCol` until `fix`; `empty` clears a column until `refill`
+        type: 'doccolour';
+        title?: string;
+        header?: string;
+        cols: { name: string; hex: string; group?: string; pattern?: 'check' }[];
+        stack?: number;
+        rail?: number;
+        mixed?: boolean;
+        sort?: { at?: string; delay?: number };
+        blocks?: { at?: string; delay?: number };
+        groups?: { first: number; last: number; label: string; at?: string; delay?: number }[];
+        gradient?: { at?: string; delay?: number };
+        eye?: { at?: string; delay?: number };
+        spot?: { cols: number[]; at?: string; delay?: number }[];
+        sizes?: { col: number; at?: string; delay?: number };
+        wrong?: { col: number; inCol: number; at?: string; delay?: number; fix?: { at?: string; delay?: number } };
+        empty?: { col: number; refill?: { at?: string; delay?: number } };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // shelf height zones on one gondola, 0-7 ft: four `zones` top to bottom (stretch, eye, touch, stoop) whose
+        // labels fade in on `on`; `spot` lights one band and dims the rest (zone -1 clears); `items` stand on their
+        // zone's shelf (`qty` facings, `kind` box / bag / bottle / jar, `tag` pill, `on` to appear), `bad` rings one
+        // red with a label and `move` carries it to another zone; `people` add an adult or child with a dashed eye line
+        type: 'doczones';
+        title?: string;
+        zones: { name: string; sub?: string; tone?: 'lime' | 'amber' | 'red' | 'blue'; on?: { at?: string; delay?: number } }[];
+        spot?: { zone: number; at?: string; delay?: number }[];
+        items?: { name: string; color: string; zone: number; qty?: number; kind?: 'box' | 'bag' | 'bottle' | 'jar'; tag?: string; on?: { at?: string; delay?: number }; bad?: { text: string; at?: string; delay?: number }; move?: { zone: number; at?: string; delay?: number } }[];
+        people?: { kind: 'adult' | 'child'; label: string; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // a planogram sheet beside the real shelf. `sheet`: bay, version, date and shelves of blocks (name, code,
+        // facings). `actual`: what is on the shelf now (else the sheet's layout); `fill` places the sheet's layout
+        // item by item, top shelf first; `checks` marks each actual item (ok / swap / facings / missing); `fix` turns
+        // the shelf into the sheet's layout; `reads` ring parts of the sheet with a label; `view: "sheet"` hides the shelf
+        type: 'docplano';
+        title?: string;
+        view?: 'both' | 'sheet';
+        sheet: { bay: string; version: string; date: string; shelves: { num: string; items: { name: string; code: string; facings: number; color: string }[] }[] };
+        actual?: { items: { name: string; facings: number; color: string; mark?: 'ok' | 'swap' | 'facings' | 'missing' }[] }[];
+        fill?: { at?: string; delay?: number; step?: number };
+        checks?: { at?: string; delay?: number };
+        fix?: { at?: string; delay?: number };
+        reads?: { target: 'header' | 'shelfnum' | 'block'; shelf?: number; item?: number; text: string; at?: string; delay?: number }[];
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // storefronts seen from the mall corridor (one or two): a `messy` front (dim, jumbled racks, old sale sign)
+        // or a `neat` one (lit window, mannequin in a full look, racks in colour order); `fix` turns a messy front
+        // neat on cue; shoppers walk the corridor from `walkers` and, after `stopAt.at`, turn into that store;
+        // `callouts` pin labels to points on a front (x / y as fractions)
+        type: 'docwindow';
+        title?: string;
+        stores: { name: string; state: 'messy' | 'neat'; fix?: { at?: string; delay?: number } }[];
+        walkers?: { count: number; at?: string; delay?: number; stopAt?: { store: number; at?: string; delay?: number } };
+        callouts?: { store: number; x: number; y: number; text: string; tone: 'lime' | 'red'; at?: string; delay?: number }[];
+      }
+    | {
+        // stock moving between two places: a `src` and a `dst` card with stock counters, a carton that travels the
+        // dashed route on `move` (arriving on `arrive`), document chips riding on it (`docs`), status chips pinned to
+        // either end or the route (`chips`), and counters that tick to new values (`srcCount` / `dstCount`)
+        type: 'doctransfer';
+        title?: string;
+        src: { name: string; sub?: string; stock?: number; icon?: IconName }; // not `from`: that is the scene's start line
+        dst: { name: string; sub?: string; stock?: number; icon?: IconName };
+        move?: { label: string; at?: string; delay?: number; arrive?: { at?: string; delay?: number } };
+        docs?: { text: string; at?: string; delay?: number }[];
+        chips?: { text: string; side: 'src' | 'dst' | 'path'; tone: 'red' | 'lime' | 'amber' | 'ink'; at?: string; delay?: number }[];
+        srcCount?: { qty: number; at?: string; delay?: number };
+        dstCount?: { qty: number; at?: string; delay?: number };
+      }
+    | {
+        // a cycle-count sheet on a clipboard: per row the location `parts` add up into the count cell, the system
+        // column stays masked (blind) until `reveal`, `variance` pills show count minus system, a second person's
+        // `recount` fills in; a `reasons` card lists what to check (one `found` turns lime) and `approve` stamps it
+        type: 'doccount';
+        title?: string;
+        head: string;
+        sub?: string;
+        rows: {
+          item: string;
+          parts?: { label: string; qty: number; at?: string; delay?: number }[]; // qty, not n: align reads n as a word occurrence
+          count: number;
+          countAt?: { at?: string; delay?: number };
+          system: number;
+          recount?: { qty: number; by: string; at?: string; delay?: number };
+        }[];
+        blind?: boolean;
+        reveal?: { at?: string; delay?: number };
+        variance?: { at?: string; delay?: number };
+        reasons?: { title?: string; items: { text: string; at?: string; delay?: number; found?: { text: string; at?: string; delay?: number } }[] };
+        approve?: { text: string; by: string; at?: string; delay?: number };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // MRP and shelf tags. pack: the back label of a pack in close-up (name, net quantity, MRP, "incl. of all taxes"),
+        // `mrpRing` / `taxRing` ring those lines; `scale` is a price bar from ₹0 up past the MRP: `low` lights the
+        // allowed zone below it, `high` the never zone above, `pin` marks a selling price; a `sticker` slides over the
+        // MRP, is struck on `strike` and moves aside on `move` so the MRP shows again.
+        // tag: a shelf price tag in close-up whose rows ring on cue.
+        type: 'docmrp';
+        title?: string;
+        view: 'pack' | 'tag';
+        pack?: {
+          name: string;
+          qty: string;
+          mrp: string;
+          mrpRing?: { text: string; at?: string; delay?: number };
+          taxRing?: { text: string; at?: string; delay?: number };
+          scale?: { mrp: number; max: number; low?: { text: string; at?: string; delay?: number }; high?: { text: string; at?: string; delay?: number }; pin?: { value: number; text: string; at?: string; delay?: number } };
+          sticker?: { text: string; at?: string; delay?: number; strike?: { at?: string; delay?: number }; move?: { at?: string; delay?: number } };
+        };
+        tag?: { offer?: string; rows: { text: string; size: 's' | 'm' | 'xl'; ring?: { text: string; at?: string; delay?: number } }[] };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // a shelf bay front-on for facing: products pushed `back` sit small and dark until `pull` brings them to the
+        // edge (top shelf first, left to right), `turned` labels face out on `turn`, a `stray` item and `damaged`
+        // units fly to the go-back / damage bins on `goback`, crooked price tags straighten on `tags`, `count`
+        // numbers a product's facings, `sweep` traces the working order, and `cover` fills an empty slot with the
+        // wrong product until its `strike`
+        type: 'docface';
+        title?: string;
+        rows: {
+          skus: {
+            name: string;
+            color: string;
+            kind?: 'bottle' | 'box' | 'jar';
+            qty: number;
+            back?: number[];
+            turned?: number[];
+            empty?: number[];
+            damaged?: number;
+            price?: string;
+            crooked?: boolean;
+            count?: { text: string; at?: string; delay?: number };
+            cover?: { name: string; color: string; at?: string; delay?: number; strike?: { at?: string; delay?: number } };
+          }[];
+          stray?: { after: number; name: string; color: string; kind?: 'bottle' | 'box' | 'jar' };
+        }[];
+        pull?: { at?: string; delay?: number };
+        turn?: { at?: string; delay?: number };
+        goback?: { at?: string; delay?: number };
+        damage?: { at?: string; delay?: number }; // damaged packs leave on their own cue (default: just after goback)
+        tags?: { at?: string; delay?: number };
+        sweep?: { at?: string; delay?: number; dur?: number };
+        bins?: { at?: string; delay?: number };
+        flags?: { text: string; tone: 'red' | 'lime' | 'amber'; at?: string; delay?: number }[];
+      }
+    | {
+        // one shelf front-on: boxes in a row with size labels; `flip` turns the labels to face out, `swap` trades two
+        // boxes into order, `flags` pin a pill over a box, the shelf edge carries a location tag
+        type: 'docshelf';
+        title?: string;
+        tag?: string;
+        boxes: { size: string; color?: string; blank?: boolean }[]; // blank: label turned inward until `flip`
+        flip?: { at?: string; delay?: number };
+        swap?: { a: number; b: number; at?: string; delay?: number };
+        flags?: { box: number; text: string; tone: 'red' | 'lime'; at?: string; delay?: number }[];
+      }
+    | {
+        type: 'docchallan';
+        vendor: string;
+        number: string;
+        date: string;
+        items: { text: string; qty: string }[];
+        remark: { text: string; at?: string; delay?: number }[];
+        signs?: { names: [string, string]; roles: [string, string]; at?: string; delay?: number; second?: number };
+        stamp?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        type: 'dockeys';
+        title?: string;
+        safe?: { bag?: { at?: string; delay?: number }; shut?: { at?: string; delay?: number }; drawer?: { text: string; at?: string; delay?: number } };
+        keys?: { label: string; at?: string; delay?: number; out?: { at?: string; delay?: number } }[];
+        holders?: { text: string; at?: string; delay?: number };
+        register?: { rows: { cells: { text: string; at?: string; delay?: number }[] }[] };
+        never?: { text: string; at?: string; delay?: number }[];
+      }
+    | {
+        type: 'docswitch';
+        title?: string;
+        switches: {
+          label: string;
+          sub?: string;
+          icon: IconName;
+          at?: string;
+          delay?: number;
+          on?: { at?: string; delay?: number };
+          status?: { kind: 'ok' | 'fixed' | 'note'; text: string; at?: string; delay?: number };
+        }[];
+        foot?: { text: string; at?: string; delay?: number };
+      }
+    | {
+        // the huddle whiteboard: rows written in marker on cue (key in colour, value in black), an optional
+        // marker ring round a row and a tick after it
+        type: 'docboard';
+        title: string;
+        sub?: string;
+        rows: {
+          k: string;
+          v: string;
+          color?: 'blue' | 'red' | 'green';
+          at?: string;
+          delay?: number;
+          ring?: { at?: string; delay?: number };
+          tick?: { at?: string; delay?: number };
+        }[];
+      }
+    | {
+        // back-office report on a tablet: hourly footfall bars grow, then the peak band and the prep window
+        // (bar index ranges, inclusive) light up on cue; an optional "now" line
+        type: 'dochours';
+        title: string;
+        sub?: string;
+        tag?: string;
+        hours: string[];
+        values: number[];
+        bars?: { at?: string; delay?: number };
+        peak?: { from: number; to: number; label: string; at?: string; delay?: number };
+        prep?: { from: number; to: number; label: string; at?: string; delay?: number };
+        now?: { index: number; label: string; at?: string; delay?: number };
+      }
+    | {
         // a POS receipt printing out line by line as the recap, with a total
         type: 'docreceipt';
         head: string;
+        printer?: string; // label on the printer head (default "POS · LANE 2")
         items: { text: string; at?: string; delay?: number }[];
         total?: { label: string; value: string; at?: string; delay?: number };
         foot?: string;
@@ -893,10 +1369,10 @@ export type Scene = SceneBase &
         // a phone close-up: a message thread, a call screen with live transcript, or a reminder;
         // an optional side card ticks off points as they are said
         type: 'docphone';
-        mode: 'message' | 'call' | 'reminder';
+        mode: 'message' | 'call' | 'reminder' | 'camera'; // camera: viewfinder on a dented carton, one photo per line (its text = the shot)
         title: string;
         sub?: string;
-        lines: { text: string; from?: 'them' | 'me'; at?: string; delay?: number }[];
+        lines: { text: string; from?: 'them' | 'me'; photo?: boolean; at?: string; delay?: number }[];
         side?: { title: string; items: { text: string; at?: string; delay?: number }[] };
       }
     | {
@@ -951,3 +1427,5 @@ export type Lesson = {
   lines: Line[];
   scenes: Scene[];
 };
+
+export type VoxNote = { x: number; y: number; r?: number; tx: number; ty: number; text: string; tone?: 'red' | 'ink' | 'green'; reel?: { x: number; y: number; tx: number; ty: number }; at?: string; delay?: number };

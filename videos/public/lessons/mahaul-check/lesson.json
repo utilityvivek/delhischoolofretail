@@ -1,0 +1,960 @@
+{
+  "slug": "mahaul-check",
+  "title": "Lights, Music, AC and Signage Check",
+  "titleHi": "Lights, music, AC, signage check",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Somvaar subah, das bajkar paintees minute. Mall mein ek sports store. Shutter abhi-abhi upar hua hai.",
+      "say": "सोमवार सुबह, दस बजकर पैंतीस मिनट। मॉल में एक स्पोर्ट्स स्टोर। शटर अभी-अभी ऊपर हुआ है।",
+      "start": 0.12,
+      "end": 7.055
+    },
+    {
+      "id": "l2",
+      "tag": "warmly",
+      "text": "Associate Rohit ke paas ek kaam hai: store ka maahaul taiyaar karna. Lights, music, AC aur signage.",
+      "say": "एसोसिएट रोहित के पास एक काम है: स्टोर का माहौल तैयार करना। लाइट्स, म्यूज़िक, एसी और साइनेज।",
+      "start": 7.145,
+      "end": 14.175
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Customer andar aate hi, product dekhne se bhi pehle, yahi chaar cheezein mehsoos karta hai: roshni, awaaz, thandak aur board.",
+      "say": "कस्टमर अंदर आते ही, प्रोडक्ट देखने से भी पहले, यही चार चीज़ें महसूस करता है: रोशनी, आवाज़, ठंडक और बोर्ड।",
+      "start": 14.265,
+      "end": 22.255
+    },
+    {
+      "id": "l4",
+      "tag": "confident",
+      "text": "Isliye yeh check roz hota hai, store khulne se pehle, ek tay kram mein.",
+      "say": "इसलिए ये चेक रोज़ होता है, स्टोर खुलने से पहले, एक तय क्रम में।",
+      "start": 22.345,
+      "end": 26.655
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Pehla, lights. Har section mein roshni, aur display par spotlight. Rohit dekhte hain: sneaker wall ki ek spotlight band hai.",
+      "say": "पहला, लाइट्स। हर सेक्शन में रोशनी, और डिस्प्ले पर स्पॉटलाइट। रोहित देखते हैं: स्नीकर वॉल की एक स्पॉटलाइट बंद है।",
+      "start": 26.745,
+      "end": 34.503
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Woh maintenance ko report karte hain, aur tab tak naye launch wale shoes roshni wali shelf par rakh dete hain.",
+      "say": "वो मेंटेनेंस को रिपोर्ट करते हैं, और तब तक नए लॉन्च वाले शूज़ रोशनी वाली शेल्फ़ पर रख देते हैं।",
+      "start": 34.593,
+      "end": 40.19
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Doosra, music. Store ki approved playlist, apni pasand ki nahi. Aur awaaz itni, ki customer aur associate aaraam se baat kar sakein.",
+      "say": "दूसरा, म्यूज़िक। स्टोर की अप्रूव्ड प्लेलिस्ट, अपनी पसंद की नहीं। और आवाज़ इतनी, कि कस्टमर और एसोसिएट आराम से बात कर सकें।",
+      "start": 40.28,
+      "end": 48.99
+    },
+    {
+      "id": "l8",
+      "tag": "serious",
+      "text": "Aaj volume bahut zyaada hai. Rohit use kam karte hain, aur manager Harpreet se baat karke dekhte hain.",
+      "say": "आज वॉल्यूम बहुत ज़्यादा है। रोहित उसे कम करते हैं, और मैनेजर हरप्रीत से बात करके देखते हैं।",
+      "start": 49.08,
+      "end": 54.663
+    },
+    {
+      "id": "l9",
+      "tag": "confident",
+      "text": "Teesra, AC. Customer aane se pehle store thanda hona chahiye, isliye AC khulne se pehle chalu. Temperature store ya mall ke SOP ke hisaab se.",
+      "say": "तीसरा, एसी। कस्टमर आने से पहले स्टोर ठंडा होना चाहिए, इसलिए एसी खुलने से पहले चालू। टेम्परेचर स्टोर या मॉल के एसओपी के हिसाब से।",
+      "start": 54.753,
+      "end": 64.182
+    },
+    {
+      "id": "l10",
+      "tag": "serious",
+      "text": "Chautha, signage. Entrance par festive sale ka poster abhi bhi laga hai, jabki offer kal khatam ho gaya.",
+      "say": "चौथा, साइनेज। एंट्रेंस पर फ़ेस्टिव सेल का पोस्टर अभी भी लगा है, जबकि ऑफ़र कल ख़त्म हो गया।",
+      "start": 64.272,
+      "end": 70.27
+    },
+    {
+      "id": "l11",
+      "tag": "serious",
+      "text": "Customer poster dekhkar discount maangega, aur billing par behas hogi. Purana poster turant hataaiye, aur aaj ka offer manager se confirm kijiye.",
+      "say": "कस्टमर पोस्टर देखकर डिस्काउंट माँगेगा, और बिलिंग पर बहस होगी। पुराना पोस्टर तुरंत हटाइए, और आज का ऑफ़र मैनेजर से कन्फ़र्म कीजिए।",
+      "start": 70.36,
+      "end": 78.51
+    },
+    {
+      "id": "l12",
+      "tag": "calm",
+      "text": "Saath mein digital screen, store timing ka board, aur trial room ka sign bhi ek nazar dekh lijiye.",
+      "say": "साथ में डिजिटल स्क्रीन, स्टोर टाइमिंग का बोर्ड, और ट्रायल रूम का साइन भी एक नज़र देख लीजिए।",
+      "start": 78.6,
+      "end": 84.35
+    },
+    {
+      "id": "l13",
+      "tag": "warmly",
+      "text": "Das bajkar pachpan minute. Roshni, awaaz, thandak aur board, chaaron taiyaar. Gyaarah baje pehla customer aata hai, aur store use sahi lagta hai.",
+      "say": "दस बजकर पचपन मिनट। रोशनी, आवाज़, ठंडक और बोर्ड, चारों तैयार। ग्यारह बजे पहला कस्टमर आता है, और स्टोर उसे सही लगता है।",
+      "start": 84.44,
+      "end": 94.11
+    },
+    {
+      "id": "l14",
+      "tag": "confident",
+      "text": "Yaad rakhiye: roz, khulne se pehle, chaar check. Jo theek kar sakte hain, kijiye; jo nahi, report kijiye. Aur purana offer kabhi deewar par nahi.",
+      "say": "याद रखिए: रोज़, खुलने से पहले, चार चेक। जो ठीक कर सकते हैं, कीजिए; जो नहीं, रिपोर्ट कीजिए। और पुराना ऑफ़र कभी दीवार पर नहीं।",
+      "start": 94.2,
+      "end": 103.81
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil",
+          "manager": "harpreet"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 700,
+            "associate": {
+              "x": -250,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l1",
+            "w": "शटर",
+            "associate": {
+              "x": 520
+            },
+            "delay": 4.92
+          },
+          {
+            "at": "l1",
+            "w": "$end",
+            "associate": {
+              "look": "left"
+            },
+            "delay": 6.92
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 560,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Mall · sports store · subah 10:35",
+        "delay": 0.2
+      }
+    },
+    {
+      "type": "docswitch",
+      "from": "l2",
+      "title": "Store ka maahaul",
+      "switches": [
+        {
+          "label": "Lights",
+          "icon": "bolt",
+          "at": "l2",
+          "w": "लाइट्स",
+          "delay": 4.05
+        },
+        {
+          "label": "Music",
+          "icon": "volume",
+          "at": "l2",
+          "w": "म्यूज़िक",
+          "delay": 4.74
+        },
+        {
+          "label": "AC",
+          "icon": "space",
+          "at": "l2",
+          "w": "एसी",
+          "delay": 5.5
+        },
+        {
+          "label": "Signage",
+          "icon": "tag",
+          "at": "l2",
+          "w": "साइनेज",
+          "delay": 6.21
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l3",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil",
+          "manager": "harpreet"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 700,
+            "associate": {
+              "x": 1500,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": -200,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l3",
+            "w": "कस्टमर",
+            "customer": {
+              "x": 560,
+              "look": "right"
+            },
+            "delay": 0.04
+          },
+          {
+            "at": "l3",
+            "w": "रोशनी",
+            "customer": {
+              "look": "left"
+            },
+            "delay": 4.86
+          },
+          {
+            "at": "l3",
+            "w": "बोर्ड",
+            "customer": {
+              "look": "right",
+              "mouth": "smile"
+            },
+            "delay": 7.34
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 560,
+        "focusY": 560
+      },
+      "grade": "warm",
+      "tag": "11 baje ke baad",
+      "notes": {
+        "title": "Customer pehle mehsoos karta hai",
+        "items": [
+          {
+            "text": "Roshni",
+            "at": "l3",
+            "w": "रोशनी",
+            "delay": 4.86
+          },
+          {
+            "text": "Awaaz",
+            "at": "l3",
+            "w": "आवाज़",
+            "delay": 5.66
+          },
+          {
+            "text": "Thandak",
+            "at": "l3",
+            "w": "ठंडक",
+            "delay": 6.5
+          },
+          {
+            "text": "Board",
+            "at": "l3",
+            "w": "बोर्ड",
+            "delay": 7.34
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l5",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil",
+          "manager": "harpreet"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "beats": [
+          {
+            "camera": 640,
+            "associate": {
+              "x": 1000,
+              "snap": true,
+              "look": "left"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l5",
+            "w": "स्नीकर",
+            "associate": {
+              "x": 780,
+              "look": "left"
+            },
+            "delay": 5.54
+          },
+          {
+            "at": "l5",
+            "w": "बंद",
+            "associate": {
+              "arms": "explain",
+              "mouth": "talk"
+            },
+            "delay": 7.18
+          },
+          {
+            "at": "l6",
+            "w": "मेंटेनेंस",
+            "associate": {
+              "arms": "phone",
+              "mouth": "talk",
+              "look": "right"
+            },
+            "delay": 0.21
+          },
+          {
+            "at": "l6",
+            "w": "शूज़",
+            "associate": {
+              "arms": "box",
+              "mouth": "neutral",
+              "look": "right",
+              "x": 1050
+            },
+            "delay": 3.25
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 780,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Lights",
+          "Music",
+          "AC",
+          "Signage"
+        ],
+        "active": 0
+      },
+      "flags": {
+        "items": [
+          {
+            "text": "Sneaker wall: spotlight band",
+            "icon": "bolt",
+            "tone": "amber",
+            "at": "l5",
+            "w": "स्पॉटलाइट",
+            "n": 2,
+            "delay": 6.65
+          }
+        ]
+      },
+      "notes": {
+        "title": "Lights",
+        "items": [
+          {
+            "text": "Maintenance ko report",
+            "at": "l6",
+            "w": "रिपोर्ट",
+            "delay": 0.74
+          },
+          {
+            "text": "Naye shoes roshni mein",
+            "at": "l6",
+            "w": "रोशनी",
+            "delay": 3.73
+          }
+        ]
+      },
+      "lowerThird": {
+        "name": "Rohit",
+        "role": "Sales associate",
+        "side": "right",
+        "at": "l5",
+        "delay": 0.4
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil",
+          "manager": "harpreet"
+        },
+        "zoom": 1.2,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 1500,
+            "associate": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "arms": "phone"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1150,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l8",
+            "w": "कम",
+            "associate": {
+              "arms": "down"
+            },
+            "delay": 2.48
+          },
+          {
+            "at": "l8",
+            "w": "हरप्रीत",
+            "manager": {
+              "mouth": "talk"
+            },
+            "bubble": {
+              "who": "manager",
+              "text": "Haan, ab theek hai."
+            },
+            "delay": 3.84
+          },
+          {
+            "at": "l8",
+            "w": "$end",
+            "associate": {
+              "mouth": "smile"
+            },
+            "bubble": null,
+            "delay": 5.64
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1400,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Lights",
+          "Music",
+          "AC",
+          "Signage"
+        ],
+        "active": 1
+      },
+      "levels": {
+        "title": "Awaaz ka level",
+        "at": "l7",
+        "delay": 0.2,
+        "seconds": 14.18,
+        "rows": [
+          {
+            "who": "Music",
+            "color": "coral",
+            "env": [
+              [
+                0,
+                0.92
+              ],
+              [
+                10.88,
+                0.92
+              ],
+              [
+                11.68,
+                0.35
+              ],
+              [
+                14.18,
+                0.35
+              ]
+            ]
+          },
+          {
+            "who": "Baat",
+            "color": "lime",
+            "env": [
+              [
+                0,
+                0.25
+              ],
+              [
+                12.22,
+                0.25
+              ],
+              [
+                12.92,
+                0.6
+              ],
+              [
+                14.18,
+                0.6
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l9",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil",
+          "manager": "harpreet"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "beats": [
+          {
+            "camera": 1500,
+            "associate": {
+              "x": 1560,
+              "snap": true,
+              "look": "right",
+              "arms": "phone"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l9",
+            "w": "चालू",
+            "associate": {
+              "arms": "down",
+              "look": "left"
+            },
+            "delay": 5.81
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1450,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Lights",
+          "Music",
+          "AC",
+          "Signage"
+        ],
+        "active": 2
+      },
+      "meter": {
+        "label": "Garmi ka ehsaas",
+        "reelTop": 340,
+        "points": [
+          {
+            "value": 0.82,
+            "at": "l9",
+            "delay": 0.2
+          },
+          {
+            "value": 0.7,
+            "at": "l9",
+            "w": "ठंडा",
+            "delay": 2.85
+          },
+          {
+            "value": 0.38,
+            "at": "l9",
+            "w": "चालू",
+            "delay": 5.81
+          },
+          {
+            "value": 0.32,
+            "at": "l9",
+            "w": "टेम्परेचर",
+            "delay": 6.39
+          }
+        ],
+        "hideValue": true
+      },
+      "notes": {
+        "title": "AC",
+        "items": [
+          {
+            "text": "Khulne se pehle chalu",
+            "at": "l9",
+            "w": "चालू",
+            "delay": 5.81
+          },
+          {
+            "text": "Temp: SOP ke hisaab se",
+            "at": "l9",
+            "w": "टेम्परेचर",
+            "delay": 6.39
+          }
+        ]
+      }
+    },
+    {
+      "type": "docmemo",
+      "from": "l10",
+      "title": "FESTIVE SALE",
+      "tag": "Entrance poster · aaj 3 Nov",
+      "lines": [
+        "Running shoes: flat 30% off",
+        "₹3,999 ab sirf ₹2,799",
+        "Offer: 2 Nov tak"
+      ],
+      "marks": [
+        {
+          "line": 2,
+          "note": "Offer kal khatam",
+          "at": "l10",
+          "w": "ख़त्म",
+          "delay": 5.25
+        }
+      ]
+    },
+    {
+      "type": "docinsert",
+      "from": "l11",
+      "variant": "compare",
+      "item": "Running shoes · UK 8",
+      "tag": "₹2,799",
+      "bill": "3,999.00",
+      "diff": "₹1,200 ka farq",
+      "marks": [
+        {
+          "at": "l11",
+          "w": "डिस्काउंट",
+          "delay": 1.28
+        },
+        {
+          "at": "l11",
+          "w": "बिलिंग",
+          "delay": 2.52
+        },
+        {
+          "at": "l11",
+          "w": "बहस",
+          "delay": 3.04
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sports",
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil",
+          "manager": "harpreet"
+        },
+        "zoom": 1.1,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 1200,
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1700,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "टाइमिंग",
+            "associate": {
+              "x": 1150,
+              "look": "right"
+            },
+            "delay": 2.04
+          },
+          {
+            "at": "l12",
+            "w": "ट्रायल",
+            "associate": {
+              "arms": "explain"
+            },
+            "delay": 3.32
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 1100,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Lights",
+          "Music",
+          "AC",
+          "Signage"
+        ],
+        "active": 3
+      },
+      "notes": {
+        "title": "Signage",
+        "items": [
+          {
+            "text": "Purana poster hataaya",
+            "at": "l12",
+            "delay": 0.1
+          },
+          {
+            "text": "Digital screen",
+            "at": "l12",
+            "w": "डिजिटल",
+            "delay": 0.68
+          },
+          {
+            "text": "Timing board",
+            "at": "l12",
+            "w": "टाइमिंग",
+            "delay": 2.04
+          },
+          {
+            "text": "Trial room sign",
+            "at": "l12",
+            "w": "ट्रायल",
+            "delay": 3.32
+          }
+        ]
+      }
+    },
+    {
+      "type": "docswitch",
+      "from": "l13",
+      "title": "10:55 · Store ka maahaul",
+      "switches": [
+        {
+          "label": "Lights",
+          "icon": "bolt",
+          "delay": 0,
+          "at": "l13",
+          "on": {
+            "at": "l13",
+            "w": "रोशनी",
+            "delay": 1.8
+          },
+          "status": {
+            "kind": "note",
+            "text": "1 spotlight: report",
+            "at": "l13",
+            "w": "रोशनी",
+            "pad": 0.4,
+            "delay": 2.2
+          }
+        },
+        {
+          "label": "Music",
+          "icon": "volume",
+          "delay": 0,
+          "at": "l13",
+          "on": {
+            "at": "l13",
+            "w": "आवाज़",
+            "delay": 2.6
+          },
+          "status": {
+            "kind": "fixed",
+            "text": "Volume kam",
+            "at": "l13",
+            "w": "आवाज़",
+            "pad": 0.4,
+            "delay": 3
+          }
+        },
+        {
+          "label": "AC",
+          "icon": "space",
+          "delay": 0,
+          "at": "l13",
+          "on": {
+            "at": "l13",
+            "w": "ठंडक",
+            "delay": 3.36
+          },
+          "status": {
+            "kind": "ok",
+            "text": "Chalu",
+            "at": "l13",
+            "w": "ठंडक",
+            "pad": 0.4,
+            "delay": 3.76
+          }
+        },
+        {
+          "label": "Signage",
+          "icon": "tag",
+          "delay": 0,
+          "at": "l13",
+          "on": {
+            "at": "l13",
+            "w": "बोर्ड",
+            "delay": 4.2
+          },
+          "status": {
+            "kind": "fixed",
+            "text": "Purana poster hataaya",
+            "at": "l13",
+            "w": "बोर्ड",
+            "pad": 0.4,
+            "delay": 4.6
+          }
+        }
+      ],
+      "foot": {
+        "text": "Store taiyaar · 11:00",
+        "at": "l13",
+        "w": "ग्यारह",
+        "delay": 5.92
+      }
+    },
+    {
+      "type": "stepcard",
+      "from": "l14",
+      "kicker": "Roz, khulne se pehle",
+      "steps": [
+        "Lights",
+        "Music",
+        "AC",
+        "Signage"
+      ],
+      "reveal": [
+        {
+          "at": "l14",
+          "w": "चार",
+          "pad": 0.1,
+          "delay": 2.74
+        },
+        {
+          "at": "l14",
+          "w": "चार",
+          "pad": 0.4,
+          "delay": 3.04
+        },
+        {
+          "at": "l14",
+          "w": "चार",
+          "pad": 0.7,
+          "delay": 3.34
+        },
+        {
+          "at": "l14",
+          "w": "चार",
+          "pad": 1,
+          "delay": 3.64
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

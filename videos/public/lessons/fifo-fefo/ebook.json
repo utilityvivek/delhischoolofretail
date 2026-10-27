@@ -1,0 +1,194 @@
+{
+  "title": "FIFO and FEFO: What Sells First",
+  "subtitle": "Shelf par sabse aage hamesha woh, jo sabse pehle bikna chahiye. FIFO, FEFO, stock rotation aur date padhna.",
+  "learn": [
+    "FIFO aur FEFO ka matlab",
+    "Restock mein stock rotation",
+    "MFG, EXP aur Best Before padhna"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · FIFO aur FEFO",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Naya aage, purana peeche: nuksaan"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Rohit ne jaldi mein naya maal shelf ke aage rakh diya. Purane packet peeche chale gaye. Do hafte baad wahi packet expire mile: paisa gaya, aur ek customer ne expired packet utha liya, to bharosa bhi."
+        },
+        {
+          "t": "terms",
+          "title": "Do niyam",
+          "items": [
+            [
+              "FIFO · First In, First Out",
+              "Jo maal pehle aaya, woh pehle bikega. Naya peeche, purana aage."
+            ],
+            [
+              "FEFO · First Expiry, First Out",
+              "Jiski expiry pehle, woh pehle bikega, chahe woh baad mein aaya ho."
+            ]
+          ]
+        },
+        {
+          "t": "versus",
+          "title": "Poster: FIFO vs FEFO",
+          "left": {
+            "name": "FIFO",
+            "sub": "Pehle aaya, pehle bika"
+          },
+          "right": {
+            "name": "FEFO",
+            "sub": "Pehle expiry, pehle bika"
+          },
+          "same": [
+            "Purana / jaldi kharab hone wala aage",
+            "Naya peeche",
+            "Har restock par rotation"
+          ],
+          "diffs": [
+            {
+              "label": "Kis cheez se tay",
+              "left": "Aane ki date",
+              "right": "Expiry date"
+            },
+            {
+              "label": "Kahan",
+              "left": "Kapde, bartan, electronics",
+              "right": "Dairy, biscuit, dawai, cosmetics",
+              "pick": "right"
+            },
+            {
+              "label": "Galti ka nuksaan",
+              "left": "Purana stock pada rehta",
+              "right": "Expired maal, paisa aur bharosa gaya",
+              "pick": "right"
+            }
+          ],
+          "verdict": {
+            "side": "right",
+            "text": "Expiry wala maal: hamesha FEFO"
+          }
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Restock: stock rotation"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Purana bahar",
+              "d": "Shelf ka purana maal bahar nikaaliye aur uski date dekhiye."
+            },
+            {
+              "t": "Expired alag",
+              "d": "Expired mila to shelf par wapas nahi: alag rakhiye aur manager ko bataaiye."
+            },
+            {
+              "t": "Naya peeche",
+              "d": "Naya maal peeche rakhiye (FEFO mein: jiski expiry baad mein)."
+            },
+            {
+              "t": "Purana aage",
+              "d": "Purana, ya jiski expiry pehle hai, wapas aage. Label customer ki taraf."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Date kaise padhein",
+          "head": [
+            "Pack par",
+            "Matlab",
+            "Shelf ke liye"
+          ],
+          "rows": [
+            [
+              "MFG / Mfd",
+              "Banne ki date",
+              "Sirf jaankari"
+            ],
+            [
+              "EXP / Use By",
+              "Is date ke baad nahi bechna",
+              "Yahi dekhiye"
+            ],
+            [
+              "Best Before",
+              "Is date tak sabse achha",
+              "Yahi dekhiye"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Ek nazar ka test",
+          "text": "Shelf ke saamne khade hokar sabse aage wala packet uthaaiye. Uski expiry peeche wale packet se pehle honi chahiye. Agar nahi, to rotation galat hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Kaunsa niyam lagega?"
+        },
+        {
+          "t": "quiz",
+          "title": "Jaldi jaanchiye",
+          "items": [
+            {
+              "q": "Doodh ke packet: kal aaye wale ki expiry 2 Nov, purane ki 5 Nov. Aage kaunsa?"
+            },
+            {
+              "q": "Cotton shirts ki do lot: Somvaar aur Guruvaar wali. Aage kaunsi?"
+            },
+            {
+              "q": "Face cream: ek pack ki expiry nikal gayi hai. Kya karenge?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "2 Nov wala aage (FEFO: jiski expiry pehle).",
+            "Somvaar wali aage (FIFO: jo pehle aaya).",
+            "Shelf se hataaiye, alag rakhiye, manager ko bataaiye."
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Restock checklist",
+          "cols": 2,
+          "items": [
+            "Purana maal bahar nikaala",
+            "Har pack ki date dekhi",
+            "Expired alag, manager ko bataya",
+            "Naya maal peeche",
+            "Pehle expiry wala aage",
+            "Label customer ki taraf",
+            "Shelf ki safai",
+            "Sign: ________"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "title": "Cycle Counts: A Little Every Day",
+  "subtitle": "Saal mein ek baar poora count, aur beech mein system galat. Roz thoda count karke farak jaldi pakdiye, wajah dhoondhiye, aur stock sach rakhiye.",
+  "learn": [
+    "Cycle count aur variance ka matlab",
+    "Blind count, har jagah giniye, recount",
+    "Wajah dhoondhna aur manager approval"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Cycle count",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "System 12, mile 9"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Ek gadget store ko barah earbuds ka bulk order mila. System mein barah the, par dhoondhne par sirf nau mile. Order adhoora gaya, aur customer ka bharosa bhi."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Cycle count",
+              "Poora store ek saath nahi; roz kuch items ka count, ek tay schedule par."
+            ],
+            [
+              "Blind count",
+              "Ginne wala system ki quantity nahi dekhta. Pehle giniye, phir milaiye."
+            ],
+            [
+              "Variance",
+              "Count minus system. Count 9, system 12 = −3."
+            ],
+            [
+              "Recount",
+              "Doosra saathi phir se blind count kare, taaki farak pakka ho."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Pehle giniye, phir milaiye.",
+          "hl": "phir milaiye",
+          "sub": "Aur number sirf manager ki approval se badle"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Cycle count ke chhe kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "List aur waqt",
+              "d": "Aaj ke items list se. Store khulne se pehle ya floor khaali ho tab."
+            },
+            {
+              "t": "Aana-jaana roko",
+              "d": "Jis shelf ka count ho raha hai, wahan us waqt maal andar-bahar nahi."
+            },
+            {
+              "t": "Har jagah giniye",
+              "d": "Shelf, backroom, display, counter. Sab jodiye.",
+              "ex": "Shelf 6 + backroom 3 + display 0 + counter 0 = 9"
+            },
+            {
+              "t": "System se milaiye",
+              "d": "Count likhne ke baad hi system dekhiye. Variance = count − system."
+            },
+            {
+              "t": "Farak? Recount",
+              "d": "Doosra saathi blind recount kare. Tab bhi farak, to wajah dhoondhiye."
+            },
+            {
+              "t": "Manager approval",
+              "d": "Adjustment sirf manager ki approval se, wajah likh kar. Galti ki jagah bhi theek kijiye."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Kya, kitni baar? (udaaharan)",
+          "head": [
+            "Item",
+            "Kyon",
+            "Kitni baar"
+          ],
+          "rows": [
+            [
+              "Earbuds, smart watches",
+              "Mehnga, chori ka darr",
+              "Har hafte"
+            ],
+            [
+              "Chargers, power banks",
+              "Tez bikta hai",
+              "Har 2 hafte"
+            ],
+            [
+              "Cables, covers",
+              "Sasta, dheema",
+              "Mahine mein ek baar"
+            ]
+          ],
+          "verdict": "Frequency apne store ke schedule aur manager ke hisaab se."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Count sheet aur wajah"
+        },
+        {
+          "t": "worksheet",
+          "title": "Cycle count · Bay ____  Din ____  Ginne wala ____",
+          "text": "Pehle count bhariye, system column baad mein.",
+          "head": [
+            "Item",
+            "Shelf",
+            "Backroom",
+            "Baaki jagah",
+            "Count",
+            "System",
+            "Variance"
+          ],
+          "rows": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Count system se kam",
+              "do": "Recount, phir check: GRN baaki? galat scan? kisi aur jagah? damage ya chori? Manager ko bataiye."
+            },
+            {
+              "if": "Count system se zyada",
+              "do": "Check: GRN do baar? return bina entry? doosre item ki jagah scan? Manager ko bataiye."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Count 9, system 12. Variance kitna?"
+            },
+            {
+              "q": "Farak mila. Pehla kadam kya?"
+            },
+            {
+              "q": "System number kaun badal sakta hai?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "−3.",
+            "Doosre saathi se blind recount.",
+            "Sirf manager ki approval se, wajah ke saath."
+          ]
+        }
+      ]
+    }
+  ]
+}

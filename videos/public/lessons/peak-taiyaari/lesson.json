@@ -1,0 +1,1053 @@
+{
+  "slug": "peak-taiyaari",
+  "title": "Preparing for Peak Hours",
+  "titleHi": "Peak hours ki taiyaari",
+  "course": "Operations",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "musicVolume": 0.12,
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "name": "Viraj - Energetic & Clear Hindi Narrator"
+  },
+  "voiceover": "voiceover.mp3",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "calm",
+      "text": "Saturday, shaam 4:30. Mall mein ek fashion store, aur aaj end of season sale hai.",
+      "say": "सैटरडे, शाम चार तीस। मॉल में एक फ़ैशन स्टोर, और आज एंड ऑफ़ सीज़न सेल है।",
+      "start": 0.12,
+      "end": 6.262
+    },
+    {
+      "id": "l2",
+      "tag": "serious",
+      "text": "Pichhle Saturday, shaam saat baje, billing par baarah log line mein the, aur rack par size M khatam tha. Kai customers bina kuch liye chale gaye.",
+      "say": "पिछले सैटरडे, शाम सात बजे, बिलिंग पर बारह लोग लाइन में थे, और रैक पर साइज़ एम ख़त्म था। कई कस्टमर्स बिना कुछ लिए चले गए।",
+      "start": 6.352,
+      "end": 14.983
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Peak hours woh time hai, jab store mein sabse zyaada customers hote hain. Aur peak ki taiyaari, peak se pehle hoti hai.",
+      "say": "पीक आवर्स वो टाइम है, जब स्टोर में सबसे ज़्यादा कस्टमर्स होते हैं। और पीक की तैयारी, पीक से पहले होती है।",
+      "start": 15.073,
+      "end": 22.03
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Store manager Harpreet pichhle chaar Saturday ki footfall report kholte hain. Footfall, yaani store mein aane wale logon ki ginti.",
+      "say": "स्टोर मैनेजर हरप्रीत पिछले चार सैटरडे की फ़ुटफ़ॉल रिपोर्ट खोलते हैं। फ़ुटफ़ॉल, यानी स्टोर में आने वाले लोगों की गिनती।",
+      "start": 22.12,
+      "end": 29.63
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Report saaf batati hai: shaam chhe se nau baje tak sabse zyaada footfall. Yahi aaj ka peak hai.",
+      "say": "रिपोर्ट साफ़ बताती है: शाम छह से नौ बजे तक सबसे ज़्यादा फ़ुटफ़ॉल। यही आज का पीक है।",
+      "start": 29.72,
+      "end": 35.863
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Toh taiyaari ka time hai, chaar se chhe baje tak. Plan mein chaar kaam hain.",
+      "say": "तो तैयारी का टाइम है, चार से छह बजे तक। प्लान में चार काम हैं।",
+      "start": 35.953,
+      "end": 40.27
+    },
+    {
+      "id": "l7",
+      "tag": "calm",
+      "text": "Pehla, stock. Fast-moving sizes, jaise M aur L, stockroom se floor par. Aur extra stock rack ke paas, taaki peak mein baar baar stockroom na jaana pade.",
+      "say": "पहला, स्टॉक। फ़ास्ट-मूविंग साइज़ेज़, जैसे एम और एल, स्टॉकरूम से फ़्लोर पर। और एक्स्ट्रा स्टॉक रैक के पास, ताकि पीक में बार बार स्टॉकरूम न जाना पड़े।",
+      "start": 40.36,
+      "end": 50.75
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Doosra, floor. Tables par kapde fold, trial rooms khaali, aur hangers ready.",
+      "say": "दूसरा, फ़्लोर। टेबल्स पर कपड़े फ़ोल्ड, ट्रायल रूम्स ख़ाली, और हैंगर्स रेडी।",
+      "start": 50.84,
+      "end": 56.19
+    },
+    {
+      "id": "l9",
+      "tag": "confident",
+      "text": "Teesra, billing. Doosra counter ready: bags, change aur printer roll. Line badhe, toh turant chalu.",
+      "say": "तीसरा, बिलिंग। दूसरा काउंटर रेडी: बैग्स, चेंज और प्रिंटर रोल। लाइन बढ़े, तो तुरंत चालू।",
+      "start": 56.28,
+      "end": 63.15
+    },
+    {
+      "id": "l10",
+      "tag": "confident",
+      "text": "Chautha, team. Saare lunch aur tea breaks chhe baje se pehle khatam. Peak mein poori team floor par, aur har associate ka zone fix.",
+      "say": "चौथा, टीम। सारे लंच और टी ब्रेक्स छह बजे से पहले ख़त्म। पीक में पूरी टीम फ़्लोर पर, और हर एसोसिएट का ज़ोन फ़िक्स।",
+      "start": 63.24,
+      "end": 71.55
+    },
+    {
+      "id": "l11",
+      "tag": "serious",
+      "text": "Aur peak mein naya kaam shuru mat kijiye, jaise naya stock kholna ya display badalna. Woh kaam peak ke baad.",
+      "say": "और पीक में नया काम शुरू मत कीजिए, जैसे नया स्टॉक खोलना या डिस्प्ले बदलना। वो काम पीक के बाद।",
+      "start": 71.64,
+      "end": 78.83
+    },
+    {
+      "id": "l12",
+      "tag": "warmly",
+      "text": "Shaam saat baje. Rush aata hai, par is baar size M rack par hai, doosra counter chal raha hai, aur line chhoti hai.",
+      "say": "शाम सात बजे। रश आता है, पर इस बार साइज़ एम रैक पर है, दूसरा काउंटर चल रहा है, और लाइन छोटी है।",
+      "start": 78.92,
+      "end": 86.19
+    },
+    {
+      "id": "l13",
+      "tag": "confident",
+      "text": "Yaad rakhiye: report se peak pehchaaniye. Peak se pehle stock, floor, billing aur team ready kijiye. Aur peak mein, sirf customer par focus.",
+      "say": "याद रखिए: रिपोर्ट से पीक पहचानिए। पीक से पहले स्टॉक, फ़्लोर, बिलिंग और टीम रेडी कीजिए। और पीक में, सिर्फ़ कस्टमर पर फ़ोकस।",
+      "start": 86.28,
+      "end": 95.81
+    }
+  ],
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sale",
+        "cast": {
+          "associate": "neha",
+          "customer": "kavita",
+          "manager": "harpreet"
+        },
+        "zoom": 1,
+        "focusY": 480,
+        "offer": {
+          "text": "END OF SEASON SALE",
+          "sub": "Udaaharan"
+        },
+        "beats": [
+          {
+            "camera": 800,
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "left",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1500,
+              "snap": true,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l1",
+            "w": "सेल",
+            "associate": {
+              "look": "right",
+              "mouth": "smile"
+            },
+            "delay": 5.24
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 800,
+        "focusY": 560
+      },
+      "stamp": {
+        "text": "Mall · fashion store · Saturday 4:30",
+        "delay": 0.2
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sale",
+        "cast": {
+          "associate": "neha",
+          "customer": "kavita",
+          "manager": "harpreet"
+        },
+        "zoom": 1.1,
+        "focusY": 480,
+        "offer": {
+          "text": "END OF SEASON SALE",
+          "sub": "Udaaharan"
+        },
+        "beats": [
+          {
+            "camera": 900,
+            "associate": {
+              "x": 1500,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 900,
+              "snap": true,
+              "look": "left",
+              "arms": "bag"
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l2",
+            "w": "साइज़",
+            "customer": {
+              "look": "left",
+              "arms": "explain",
+              "mouth": "talk"
+            },
+            "delay": 4.89
+          },
+          {
+            "at": "l2",
+            "w": "चले",
+            "customer": {
+              "x": -250,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "neutral"
+            },
+            "delay": 7.85
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.8,
+        "camera": 900,
+        "focusY": 560
+      },
+      "grade": "mono",
+      "tag": "Pichhla Saturday · 7:00",
+      "flags": {
+        "items": [
+          {
+            "text": "Billing: 12 log line mein",
+            "icon": "cart",
+            "tone": "red",
+            "at": "l2",
+            "w": "बारह",
+            "delay": 2.85
+          },
+          {
+            "text": "Rack par size M khatam",
+            "icon": "tag",
+            "tone": "amber",
+            "at": "l2",
+            "w": "साइज़",
+            "delay": 4.89
+          }
+        ]
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l3",
+      "kicker": "Peak hours",
+      "lines": [
+        {
+          "text": "Sabse zyaada customers ka time",
+          "at": "l3",
+          "w": "सबसे",
+          "delay": 2.21
+        },
+        {
+          "text": "Taiyaari: peak se pehle",
+          "at": "l3",
+          "w": "तैयारी",
+          "delay": 4.69
+        }
+      ]
+    },
+    {
+      "type": "dochours",
+      "from": "l4",
+      "title": "Footfall · Saturday",
+      "sub": "Pichhle 4 Saturday ka average",
+      "tag": "Udaaharan",
+      "hours": [
+        "11",
+        "12",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "values": [
+        18,
+        24,
+        30,
+        28,
+        26,
+        34,
+        42,
+        68,
+        84,
+        76,
+        38
+      ],
+      "bars": {
+        "at": "l4",
+        "w": "रिपोर्ट",
+        "delay": 3.11
+      },
+      "now": {
+        "index": 5,
+        "label": "Abhi 4:30",
+        "at": "l4",
+        "w": "गिनती",
+        "delay": 6.84
+      },
+      "peak": {
+        "from": 7,
+        "to": 9,
+        "label": "Peak",
+        "at": "l5",
+        "w": "छह",
+        "delay": 2.04
+      },
+      "prep": {
+        "from": 5,
+        "to": 6,
+        "label": "Taiyaari",
+        "at": "l6",
+        "w": "चार",
+        "delay": 1.41
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sale",
+        "cast": {
+          "associate": "neha",
+          "customer": "kavita",
+          "manager": "harpreet"
+        },
+        "zoom": 1.2,
+        "focusY": 470,
+        "offer": {
+          "text": "END OF SEASON SALE",
+          "sub": "Udaaharan"
+        },
+        "beats": [
+          {
+            "camera": 1100,
+            "associate": {
+              "x": 1700,
+              "snap": true,
+              "look": "left",
+              "arms": "box"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l7",
+            "w": "स्टॉकरूम",
+            "associate": {
+              "x": 1000,
+              "look": "left",
+              "arms": "box"
+            },
+            "delay": 4.08
+          },
+          {
+            "at": "l7",
+            "w": "एक्स्ट्रा",
+            "associate": {
+              "arms": "explain",
+              "look": "left"
+            },
+            "delay": 5.92
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1050,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Stock",
+          "Floor",
+          "Billing",
+          "Team"
+        ],
+        "active": 0
+      },
+      "lowerThird": {
+        "name": "Neha",
+        "role": "Sales associate",
+        "side": "right",
+        "at": "l7",
+        "delay": 0.3
+      },
+      "notes": {
+        "title": "Stock",
+        "items": [
+          {
+            "text": "Size M, L floor par",
+            "at": "l7",
+            "w": "एम",
+            "delay": 3.08
+          },
+          {
+            "text": "Extra stock rack ke paas",
+            "at": "l7",
+            "w": "एक्स्ट्रा",
+            "delay": 5.92
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l8",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sale",
+        "cast": {
+          "associate": "neha",
+          "customer": "kavita",
+          "manager": "harpreet"
+        },
+        "zoom": 1.3,
+        "focusY": 470,
+        "offer": {
+          "text": "END OF SEASON SALE",
+          "sub": "Udaaharan"
+        },
+        "beats": [
+          {
+            "camera": 600,
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "left",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          },
+          {
+            "at": "l8",
+            "w": "ट्रायल",
+            "associate": {
+              "look": "right",
+              "arms": "down"
+            },
+            "delay": 2.96
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 620,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Stock",
+          "Floor",
+          "Billing",
+          "Team"
+        ],
+        "active": 1
+      },
+      "notes": {
+        "title": "Floor",
+        "items": [
+          {
+            "text": "Tables par fold",
+            "at": "l8",
+            "w": "टेबल्स",
+            "delay": 1.44
+          },
+          {
+            "text": "Trial rooms khaali",
+            "at": "l8",
+            "w": "ट्रायल",
+            "delay": 2.96
+          },
+          {
+            "text": "Hangers ready",
+            "at": "l8",
+            "w": "हैंगर्स",
+            "delay": 4.28
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l9",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sale",
+        "cast": {
+          "associate": "neha",
+          "customer": "kavita",
+          "manager": "harpreet"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "offer": {
+          "text": "END OF SEASON SALE",
+          "sub": "Udaaharan"
+        },
+        "beats": [
+          {
+            "camera": 1500,
+            "associate": {
+              "x": 1380,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1720,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            }
+          },
+          {
+            "at": "l9",
+            "w": "लाइन",
+            "manager": {
+              "mouth": "talk",
+              "arms": "open",
+              "look": "left"
+            },
+            "delay": 5.08
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1550,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Stock",
+          "Floor",
+          "Billing",
+          "Team"
+        ],
+        "active": 2
+      },
+      "lowerThird": {
+        "name": "Harpreet",
+        "role": "Store manager",
+        "side": "left",
+        "at": "l9",
+        "delay": 0.3
+      },
+      "notes": {
+        "title": "Billing",
+        "items": [
+          {
+            "text": "Counter 2 ready",
+            "at": "l9",
+            "w": "दूसरा",
+            "delay": 1.48
+          },
+          {
+            "text": "Bags, change, printer roll",
+            "at": "l9",
+            "w": "बैग्स",
+            "delay": 2.84
+          },
+          {
+            "text": "Line badhe: turant chalu",
+            "at": "l9",
+            "w": "लाइन",
+            "delay": 5.08
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sale",
+        "cast": {
+          "associate": "neha",
+          "customer": "kavita",
+          "manager": "harpreet"
+        },
+        "zoom": 1.3,
+        "focusY": 460,
+        "offer": {
+          "text": "END OF SEASON SALE",
+          "sub": "Udaaharan"
+        },
+        "beats": [
+          {
+            "camera": 1200,
+            "associate": {
+              "x": 1000,
+              "snap": true,
+              "look": "right"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "manager": {
+              "x": 1300,
+              "snap": true,
+              "look": "left",
+              "mouth": "talk",
+              "arms": "explain"
+            }
+          },
+          {
+            "at": "l10",
+            "w": "ब्रेक्स",
+            "bubble": {
+              "who": "manager",
+              "text": "Break 6 se pehle, Neha."
+            },
+            "delay": 2.44
+          },
+          {
+            "at": "l10",
+            "w": "पीक",
+            "bubble": null,
+            "associate": {
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "manager": {
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "delay": 4.4
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1150,
+        "focusY": 560
+      },
+      "tracker": {
+        "labels": [
+          "Stock",
+          "Floor",
+          "Billing",
+          "Team"
+        ],
+        "active": 3
+      },
+      "notes": {
+        "title": "Team",
+        "items": [
+          {
+            "text": "Breaks: 6 baje se pehle",
+            "at": "l10",
+            "w": "ब्रेक्स",
+            "delay": 2.44
+          },
+          {
+            "text": "Peak mein sab floor par",
+            "at": "l10",
+            "w": "फ़्लोर",
+            "delay": 5.56
+          },
+          {
+            "text": "Har associate ka zone",
+            "at": "l10",
+            "w": "ज़ोन",
+            "delay": 7.32
+          }
+        ]
+      }
+    },
+    {
+      "type": "docredact",
+      "from": "l11",
+      "kicker": "Peak mein nahi",
+      "rows": [
+        {
+          "bad": "Naya stock kholna",
+          "good": "Peak ke baad",
+          "at": "l11",
+          "w": "स्टॉक",
+          "fixAt": "l11",
+          "fixDelay": 5.96,
+          "delay": 3.08
+        },
+        {
+          "bad": "Display badalna",
+          "good": "Peak ke baad",
+          "at": "l11",
+          "w": "डिस्प्ले",
+          "fixAt": "l11",
+          "fixDelay": 6.52,
+          "delay": 4.28
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "sale",
+        "cast": {
+          "associate": "neha",
+          "customer": "kavita",
+          "manager": "harpreet"
+        },
+        "zoom": 1.2,
+        "focusY": 470,
+        "offer": {
+          "text": "END OF SEASON SALE",
+          "sub": "Udaaharan"
+        },
+        "beats": [
+          {
+            "camera": 1300,
+            "associate": {
+              "x": 1500,
+              "snap": true,
+              "look": "left",
+              "arms": "bill",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1150,
+              "snap": true,
+              "look": "right",
+              "arms": "bag",
+              "mouth": "smile"
+            },
+            "manager": {
+              "x": 1780,
+              "snap": true,
+              "look": "left",
+              "arms": "bill"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "साइज़",
+            "associate": {
+              "mouth": "talk"
+            },
+            "delay": 2.92
+          },
+          {
+            "at": "l12",
+            "w": "लाइन",
+            "associate": {
+              "mouth": "smile"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Size M mil gaya, thank you!"
+            },
+            "delay": 6.12
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.85,
+        "camera": 1350,
+        "focusY": 560
+      },
+      "grade": "warm",
+      "stamp": {
+        "text": "Saturday · 7:00 · peak",
+        "delay": 0.2
+      },
+      "notes": {
+        "title": "Is baar",
+        "items": [
+          {
+            "text": "Size M rack par",
+            "at": "l12",
+            "w": "साइज़",
+            "delay": 2.92
+          },
+          {
+            "text": "Counter 2 chalu",
+            "at": "l12",
+            "w": "काउंटर",
+            "delay": 4.72
+          },
+          {
+            "text": "Line chhoti",
+            "at": "l12",
+            "w": "लाइन",
+            "delay": 6.12
+          }
+        ]
+      }
+    },
+    {
+      "type": "doccontact",
+      "from": "l13",
+      "kicker": "Peak ki taiyaari",
+      "frames": [
+        {
+          "caption": "Report se peak",
+          "at": "l13",
+          "w": "रिपोर्ट",
+          "visual": {
+            "set": "sale",
+            "cast": {
+              "associate": "neha",
+              "customer": "kavita",
+              "manager": "harpreet"
+            },
+            "zoom": 2,
+            "focusY": 440,
+            "offer": {
+              "text": "END OF SEASON SALE",
+              "sub": "Udaaharan"
+            },
+            "beats": [
+              {
+                "camera": 1550,
+                "associate": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                },
+                "manager": {
+                  "x": 1550,
+                  "snap": true,
+                  "look": "left",
+                  "arms": "phone"
+                }
+              }
+            ]
+          },
+          "delay": 0.92
+        },
+        {
+          "caption": "Stock floor par",
+          "at": "l13",
+          "w": "स्टॉक",
+          "visual": {
+            "set": "sale",
+            "cast": {
+              "associate": "neha",
+              "customer": "kavita",
+              "manager": "harpreet"
+            },
+            "zoom": 2,
+            "focusY": 440,
+            "offer": {
+              "text": "END OF SEASON SALE",
+              "sub": "Udaaharan"
+            },
+            "beats": [
+              {
+                "camera": 1000,
+                "associate": {
+                  "x": 1000,
+                  "snap": true,
+                  "look": "left",
+                  "arms": "box"
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                },
+                "manager": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                }
+              }
+            ]
+          },
+          "delay": 3.56
+        },
+        {
+          "caption": "Counter 2 ready",
+          "at": "l13",
+          "w": "बिलिंग",
+          "visual": {
+            "set": "sale",
+            "cast": {
+              "associate": "neha",
+              "customer": "kavita",
+              "manager": "harpreet"
+            },
+            "zoom": 2,
+            "focusY": 440,
+            "offer": {
+              "text": "END OF SEASON SALE",
+              "sub": "Udaaharan"
+            },
+            "beats": [
+              {
+                "camera": 1700,
+                "associate": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                },
+                "manager": {
+                  "x": 1720,
+                  "snap": true,
+                  "look": "left",
+                  "arms": "bill"
+                }
+              }
+            ]
+          },
+          "delay": 4.95
+        },
+        {
+          "caption": "Team floor par",
+          "at": "l13",
+          "w": "टीम",
+          "visual": {
+            "set": "sale",
+            "cast": {
+              "associate": "neha",
+              "customer": "kavita",
+              "manager": "harpreet"
+            },
+            "zoom": 1.8,
+            "focusY": 450,
+            "offer": {
+              "text": "END OF SEASON SALE",
+              "sub": "Udaaharan"
+            },
+            "beats": [
+              {
+                "camera": 1150,
+                "associate": {
+                  "x": 1000,
+                  "snap": true,
+                  "look": "right",
+                  "mouth": "smile"
+                },
+                "customer": {
+                  "x": -600,
+                  "snap": true,
+                  "visible": false
+                },
+                "manager": {
+                  "x": 1300,
+                  "snap": true,
+                  "look": "left",
+                  "mouth": "smile"
+                }
+              }
+            ]
+          },
+          "delay": 5.64
+        }
+      ]
+    }
+  ],
+  "voiceUsed": {
+    "model": "eleven_v4",
+    "voice": "Viraj - Energetic & Clear Hindi Narrator",
+    "voice_id": "FmBhnvP58BK0vz65OOj7",
+    "take": 1,
+    "prompt": "voiceover.elevenlabs-prompt.txt",
+    "cleaned": true,
+    "timing": "forced alignment"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "title": "End of Day: Cash Closing and Reconciliation",
+  "subtitle": "Pehle ginti, float alag, har mode ka milaan. Aur fark ho toh chhupaaiye nahi, report kijiye.",
+  "learn": [
+    "Cash closing aur reconciliation ka matlab",
+    "Closing ke paanch kadam, float ke saath ek udaaharan",
+    "Fark aaye toh kya karein, aur kya kabhi nahi"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · End of Day: Cash Closing",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Har rupaye ka hisaab"
+        },
+        {
+          "t": "story",
+          "icon": "chat",
+          "text": "Raat ke das baje. Mall ke ek fashion store mein aakhri bill ho gaya hai. Din bhar Priya ke counter par cash, card aur UPI, teeno mein payment aaya. Ab counter band karne se pehle har rupaye ka hisaab milaana hai."
+        },
+        {
+          "t": "p",
+          "text": "Cash closing aur reconciliation ka matlab hai: POS ke hisaab se kitna aana chahiye tha, aur asal mein kitna aaya, dono ka milaan. Yeh har payment mode ke liye alag hota hai, aur din ke aakhir mein (ya shift ke aakhir mein) hota hai."
+        },
+        {
+          "t": "formula",
+          "title": "Aaj ki cash bikri (udaaharan)",
+          "nodes": [
+            {
+              "label": "Drawer mein gina",
+              "value": "₹21,200",
+              "op": "−"
+            },
+            {
+              "label": "Subah ka float",
+              "value": "₹3,000",
+              "op": "="
+            },
+            {
+              "label": "Cash bikri",
+              "value": "₹18,200",
+              "hl": true
+            }
+          ],
+          "caption": "Float din ki bikri nahi hai; woh change ke liye rakha gaya fixed cash hai. Float ki rakam store ka SOP tay karta hai."
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Reconciliation",
+              "POS ke figures ko asal cash, card aur UPI se milaana."
+            ],
+            [
+              "Float",
+              "Subah counter par diya gaya fixed cash, change ke liye."
+            ],
+            [
+              "Settlement report",
+              "Card machine ki din bhar ki transactions ka total."
+            ],
+            [
+              "Short / excess",
+              "Asal cash POS se kam ya zyaada ho, toh woh fark."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Closing ke paanch kadam"
+        },
+        {
+          "t": "timelog",
+          "rows": [
+            {
+              "time": "10:00",
+              "step": "1 · Billing band",
+              "text": "Aakhri bill ke baad billing band. Cash ginne se pehle POS ka total mat dekhiye."
+            },
+            {
+              "time": "10:05",
+              "step": "2 · Ginti",
+              "text": "Drawer ka cash denomination ke hisaab se giniye, note aur sikke alag, aur count sheet par likhiye."
+            },
+            {
+              "time": "10:10",
+              "step": "3 · Float alag",
+              "text": "Subah ka float alag rakhiye. Baaki cash hi aaj ki cash bikri hai."
+            },
+            {
+              "time": "10:12",
+              "step": "4 · Milaan",
+              "text": "Cash ko POS ke cash total se, card ko card machine ki settlement report se, UPI ko merchant app ki report se milaaiye."
+            },
+            {
+              "time": "10:20",
+              "step": "5 · Sign aur seal",
+              "text": "Cashier aur supervisor closing sheet par sign karte hain; cash store ke SOP ke hisaab se seal hokar safe mein jaata hai."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Pehle ginti, phir milaan",
+          "text": "Jab aap POS ka total pehle nahi dekhte, toh aapki ginti us number ki taraf nahi jhukti. Isse galti bhi jaldi pakdi jaati hai. Kai stores ise blind count kehte hain; aapke store ka tareeka supervisor se poochhiye."
+        },
+        {
+          "t": "redlines",
+          "title": "Kabhi nahi",
+          "items": [
+            "Apni jeb se paise daal kar fark chhupaana",
+            "Extra cash chupchaap rakh lena",
+            "Bina ginti ke figures sheet par likh dena",
+            "Supervisor ke bina closing sheet band karna"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Fark aaye toh",
+          "title": "Kam ho ya zyaada, dono report"
+        },
+        {
+          "t": "casefile",
+          "head": "Closing case",
+          "ref": "Counter 2 · Priya",
+          "stamp": "Udaaharan",
+          "facts": [
+            [
+              "POS cash total",
+              "₹18,400"
+            ],
+            [
+              "Asal cash",
+              "₹18,200"
+            ],
+            [
+              "Card, UPI",
+              "Mile ✓"
+            ],
+            [
+              "Fark",
+              "₹200 kam"
+            ]
+          ],
+          "text": "Priya ne dobara gina, phir us din ke voids, returns aur refunds check kiye. Fark phir bhi nahi mila. Unhone supervisor Vikram ko bulaaya, dono ne closing register mein likha: cash ₹200 kam, aur closing sheet par sign kiya."
+        },
+        {
+          "t": "worksheet",
+          "title": "Aapki closing sheet (print karke bhariye)",
+          "head": [
+            "Mode",
+            "POS ke hisaab se",
+            "Asal",
+            "Fark"
+          ],
+          "rows": [
+            "Cash (float ke baad)",
+            "Card",
+            "UPI"
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Counter band karne se pehle",
+          "cols": 2,
+          "items": [
+            "Billing band, aakhri bill print",
+            "Cash gina, count sheet bhari",
+            "Float alag rakha",
+            "Har mode ka milaan kiya",
+            "Fark register mein likha (agar hai)",
+            "Cashier + supervisor sign",
+            "Cash seal karke safe mein"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,8 @@ import { SocialPost, type SocialPostProps } from './SocialPost';
 import type { Lesson as LessonT } from './types';
 
 loadFont({ family: FONT, url: staticFile('fonts/BricolageGrotesque.ttf'), weight: '200 800' });
+loadFont({ family: 'DM Serif Display', url: staticFile('fonts/DMSerifDisplay.woff2'), weight: '400' });
+loadFont({ family: 'Caveat', url: staticFile('fonts/Caveat-Bold.woff2'), weight: '700' });
 
 const FPS = 30;
 

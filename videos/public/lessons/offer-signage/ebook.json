@@ -1,0 +1,193 @@
+{
+  "title": "Placing Offer and Promo Signage Correctly",
+  "subtitle": "Offer sign customer ko batata hai kya offer hai, kis product par aur kab tak. Sahi sign bikri badhata hai, galat sign bharosa todta hai.",
+  "learn": [
+    "Sign kahan aur kaise lagaayein",
+    "Lagane se pehle kya milaayein",
+    "Purana sign aur price mismatch"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Offer signage",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Ek purana sign"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Shampoo par ₹299 ka offer sign laga raha, jabki offer pichhle hafte khatam ho chuka tha. Billing par ₹349 aaye, customer naraz hua aur line mein bahas ho gayi. Priya ne har subah saare sign check karne shuru kiye, aur us mahine ek bhi offer ka jhagda nahi hua."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Shelf talker",
+              "Shelf ki edge par lagne wala chhota offer card, product ke theek neeche."
+            ],
+            [
+              "Wobbler",
+              "Stalk par lagne wala gol sign jo thoda bahar nikalta hai."
+            ],
+            [
+              "Header",
+              "Bay ke upar bada board, bade offer ke liye."
+            ],
+            [
+              "Validity",
+              "Offer kab se kab tak hai: sign par saaf tareekh."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Jo sign par, wahi billing par.",
+          "hl": "wahi billing par",
+          "sub": "Har sign, har din check"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Cheat sheet",
+          "title": "Sign lagane ke rules"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Product ke paas",
+              "d": "Talker usi product ke theek neeche, shelf ki edge par."
+            },
+            {
+              "t": "Ek offer, ek sign",
+              "d": "Ek hi offer ke kai sign nahi; bay mein sign kam par saaf."
+            },
+            {
+              "t": "Kuch dhake nahi",
+              "d": "Product, MRP ya doosra sign na dhake; header upar, talker aankhon ki oonchai par."
+            },
+            {
+              "t": "Milaiye",
+              "d": "Product ka naam, offer price aur tareekh; phir billing par scan karke check."
+            },
+            {
+              "t": "Hataiye",
+              "d": "Offer khatam hote hi usi din; naya lagane se pehle purana hataiye."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Sahi aur galat",
+          "head": [
+            "Kya dekhein",
+            "Sahi",
+            "Galat"
+          ],
+          "rows": [
+            [
+              "Jagah",
+              "Product ke theek neeche",
+              "Doosre product par"
+            ],
+            [
+              "Haalat",
+              "Printed, seedha, holder mein",
+              "Haath se likha, phata, tape"
+            ],
+            [
+              "Tareekh",
+              "Abhi chal raha offer",
+              "Expired offer"
+            ],
+            [
+              "Price",
+              "Billing se match",
+              "Billing alag"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "text": "Price mismatch par customer se bahas nahi: manager ko bulaiye aur store policy follow kijiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Subah ka sign check"
+        },
+        {
+          "t": "worksheet",
+          "title": "Bay ____  Date ____",
+          "text": "Har sign ke liye ✓ ya ✕.",
+          "head": [
+            "Sign / product",
+            "Sahi jagah",
+            "Tareekh valid",
+            "Scan match",
+            "Saaf, seedha",
+            "Note"
+          ],
+          "rows": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Offer aaj khatam ho raha hai",
+              "do": "Closing par ya kal khulne se pehle sign hataiye."
+            },
+            {
+              "if": "Sign aur billing price alag",
+              "do": "Manager ko bulaiye; sign ya system theek karwaiye."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Shelf talker kahan lagta hai?"
+            },
+            {
+              "q": "Sign lagane se pehle kya milaayein?"
+            },
+            {
+              "q": "Purana sign kab hataayein?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Product ke theek neeche, shelf ki edge par.",
+            "Naam, offer price, tareekh; phir scan.",
+            "Offer khatam hote hi, usi din."
+          ]
+        }
+      ]
+    }
+  ]
+}

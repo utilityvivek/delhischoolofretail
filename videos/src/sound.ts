@@ -55,7 +55,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       }
       case 'points':
-        s.items.forEach((it, j) => add('click', at(it.at, startF, pointDelay(j)) + 2, 0.45));
+        s.items.forEach((it, j) => add('click', at(it.at, startF, pointDelay(j)) + Math.round((it.delay ?? 0) * fps) + 2, 0.45));
         break;
       case 'chat':
         s.messages.forEach((m, j) => add('pop-high', at(m.at, startF, chatDelay(j)) + Math.round((m.delay ?? 0) * fps) + 3, 0.34));
@@ -76,7 +76,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.note) add('pop', at(s.note.at, startF, 0) + 3, 0.45);
         break;
       case 'flow':
-        s.steps.forEach((st, j) => add('pop', at(st.at, startF, flowDelay(j)) + 3, 0.42));
+        s.steps.forEach((st, j) => add('pop', at(st.at, startF, flowDelay(j)) + Math.round((st.delay ?? 0) * fps) + 3, 0.42));
         break;
       case 'chain':
         add('pop', startF + 8, 0.4);
@@ -107,8 +107,8 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         s.items.forEach((it, j) => add('pop', at(it.at, startF, timelineDelay(j)) + Math.round((it.delay ?? 0) * fps) + 3, 0.42));
         break;
       case 'split':
-        add('whoosh-soft', at(s.right.at, startF, 30), 0.32);
-        if (s.verdict) add('pop-high', at(s.verdict.at, startF, 0) + 3, 0.45);
+        add('whoosh-soft', at(s.right.at, startF, 30) + Math.round((s.right.delay ?? 0) * fps), 0.32);
+        if (s.verdict) add('pop-high', at(s.verdict.at, startF, 0) + Math.round((s.verdict.delay ?? 0) * fps) + 3, 0.45);
         break;
       case 'fab':
         s.rows.forEach((r, ri) => r.cells.forEach((c, ci) => add(ci === r.cells.length - 1 ? 'pop' : 'click', at(c.at, startF, 20 + ri * 40 + ci * 12) + Math.round((c.delay ?? 0) * fps) + 2, 0.38)));
@@ -188,8 +188,8 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       }
       case 'signals':
-        s.items.forEach((it, j) => add('pop-high', at(it.at, startF, 10 + j * 40) + 2, 0.4));
-        if (s.note) add('pop', at(s.note.at, startF, 0) + 3, 0.4);
+        s.items.forEach((it, j) => add('pop-high', at(it.at, startF, 10 + j * 40) + Math.round((it.delay ?? 0) * fps) + 2, 0.4));
+        if (s.note) add('pop', at(s.note.at, startF, 0) + Math.round((s.note.delay ?? 0) * fps) + 3, 0.4);
         break;
       case 'decode': {
         const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
@@ -608,6 +608,14 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.ring) add('chime', d(s.ring) + 3, 0.26);
         break;
       }
+      case 'refundroute': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb = 0) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d(s.bill, 0), 0.22);
+        if (s.pos) add('pop', d(s.pos) + 2, 0.36);
+        s.routes.forEach((x, j) => add(x.ok === false ? 'tick' : 'pop-high', d(x, 30 + j * 20) + 2, 0.3));
+        if (s.note) add('click', d(s.note) + 2, 0.28);
+        break;
+      }
       case 'couponrecap':
         s.stubs.forEach((x, j) => add('tick', at(x.at, startF, 30 + j * 30) + Math.round((x.delay ?? 0) * fps) + 2, 0.34));
         if (s.stamp) { add('pop', at(s.stamp.at, startF, 200) + Math.round((s.stamp.delay ?? 0) * fps) + 3, 0.44); add('chime', at(s.stamp.at, startF, 200) + Math.round((s.stamp.delay ?? 0) * fps) + 8, 0.28); }
@@ -724,6 +732,237 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         add('whoosh-soft', startF + 2, 0.22);
         s.pairs.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 50) + Math.round((x.delay ?? 0) * fps) + 2, 0.28));
         break;
+      case 'dochours': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        add('whoosh-soft', d(s.bars ?? {}, 10), 0.22);
+        if (s.peak) add('pop', d(s.peak, 0) + 2, 0.34);
+        if (s.prep) add('tick', d(s.prep, 0) + 2, 0.3);
+        if (s.now) add('click', d(s.now, 0) + 2, 0.3);
+        break;
+      }
+      case 'docboard': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.rows.forEach((r, j) => {
+          add('whoosh-soft', d(r, 20 + j * 40), 0.16);
+          if (r.ring) add('tick', d(r.ring, 0) + 2, 0.26);
+          if (r.tick) add('pop', d(r.tick, 0) + 2, 0.3);
+        });
+        break;
+      }
+      case 'docfifo': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        (s.states ?? []).slice(1).forEach((st) => add('whoosh-soft', d(st, 0), 0.24));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.3));
+        if (s.pack?.mfgRing) add('tick', d(s.pack.mfgRing, 0) + 2, 0.28);
+        if (s.pack?.expRing) add('pop', d(s.pack.expRing, 0) + 2, 0.32);
+        break;
+      }
+      case 'docplan': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.zones.forEach((z, j) => add('whoosh-soft', d(z.on ?? z, 10 + j * 14), 0.2));
+        (s.racks ?? []).forEach((r, j) => add('tick', d(r.on ?? r, 6 + j * 4) + 2, 0.2));
+        if (s.pick) add('pop', d(s.pick, 0) + 4, 0.32);
+        if (s.aisle?.blocked) add('click', d(s.aisle.blocked, 0) + 2, 0.4);
+        if (s.aisle?.clear) add('chime', d(s.aisle.clear, 0) + 6, 0.28);
+        if (s.exit) add('pop', d(s.exit, 0) + 2, 0.26);
+        break;
+      }
+      case 'docplano': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        (s.reads ?? []).forEach((r) => add('tick', d(r, 0) + 2, 0.24));
+        if (s.fill) add('whoosh-soft', d(s.fill, 0), 0.24);
+        if (s.checks) add('pop', d(s.checks, 0) + 2, 0.3);
+        if (s.fix) add('whoosh-soft', d(s.fix, 0), 0.26);
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.28));
+        break;
+      }
+      case 'voxphoto': case 'voxtitle': case 'voxfold': case 'voxstack': case 'voxrail': case 'voxfaceout': case 'voxifthen': case 'voxlist': {
+        // paper sounds: a soft tick for every cue in the scene, a whoosh for the big moves; the photo's own beats stay silent
+        const d = (c: { at?: string; delay?: number }) => at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps);
+        const big = new Set(['fix', 'sort', 'hooks', 'spacing', 'look', 'backs']);
+        const walk = (o: unknown, key: string) => {
+          if (!o || typeof o !== 'object') return;
+          if (Array.isArray(o)) { o.forEach((x) => walk(x, key)); return; }
+          const c = o as Record<string, unknown>;
+          if (key === 'visual') return;
+          if (typeof c.at === 'string' && key !== '') add(big.has(key) ? 'whoosh-soft' : 'tick', d(c as { at?: string; delay?: number }) + 1, big.has(key) ? 0.26 : 0.2);
+          for (const [k, v] of Object.entries(c)) if (v && typeof v === 'object') walk(v, k);
+        };
+        walk(s, '');
+        break;
+      }
+      case 'docsigns': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        (s.signs ?? []).forEach((g) => { if (g.on) add('pop', d(g.on) + 2, 0.22); if (g.mark) add('click', d(g.mark) + 2, 0.28); if (g.fix) add('whoosh-soft', d(g.fix), 0.24); });
+        if (s.pos) { add('tick', d(s.pos) + 2, 0.26); if (s.pos.match) add('chime', d(s.pos.match) + 4, 0.26); }
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f) + 2, 0.28));
+        break;
+      }
+      case 'docrecap': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        add('whoosh-soft', d({}) + 4, 0.18);
+        s.rows.forEach((r) => { add('tick', d(r) + 1, 0.18); add('pop', d(r) + 24, 0.22); });
+        break;
+      }
+      case 'docmannequin': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        (s.wear ?? []).forEach((w) => add('whoosh-soft', d(w), 0.22));
+        (s.fixes ?? []).forEach((f) => add(f.issue === 'creases' ? 'whoosh-soft' : 'pop', d(f) + 2, 0.26));
+        if (s.clip) add('pop', d(s.clip) + 2, 0.26);
+        if (s.handle) add('click', d(s.handle) + 2, 0.3);
+        (s.cards ?? []).forEach((c) => { if (c.at) add('tick', d(c) + 1, 0.2); if (c.stockOn) add(c.stock === 'none' ? 'click' : 'tick', d(c.stockOn) + 1, 0.24); });
+        (s.checks ?? []).forEach((c) => add('tick', d(c) + 1, 0.24));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f) + 2, 0.28));
+        break;
+      }
+      case 'docstorefront': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        for (const k of ['fix', 'clear', 'wipe'] as const) if (s[k]) add('whoosh-soft', d(s[k]), 0.28);
+        for (const k of ['triangle', 'focal', 'eyeline', 'zone', 'table', 'lights'] as const) if (s[k]) add('pop', d(s[k]) + 2, 0.24);
+        (s.camera ?? []).forEach((c) => add('whoosh-soft', d(c), 0.18));
+        (s.callouts ?? []).forEach((c) => add(c.tone === 'red' ? 'click' : 'pop', d(c) + 2, 0.26));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f) + 2, 0.28));
+        break;
+      }
+      case 'doccolour': {
+        const d = (c: { at?: string; delay?: number } | undefined) => (c ? at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.sort) add('whoosh-soft', d(s.sort), 0.3);
+        if (s.blocks) add('pop', d(s.blocks) + 2, 0.24);
+        (s.groups ?? []).forEach((g) => add('tick', d(g) + 2, 0.24));
+        if (s.gradient) add('whoosh-soft', d(s.gradient), 0.22);
+        if (s.eye) add('whoosh-soft', d(s.eye), 0.2);
+        (s.spot ?? []).forEach((x) => add('tick', d(x) + 1, 0.22));
+        if (s.sizes) add('tick', d(s.sizes) + 2, 0.24);
+        if (s.wrong) { add('click', d(s.wrong) + 2, 0.32); if (s.wrong.fix) add('whoosh-soft', d(s.wrong.fix), 0.26); }
+        if (s.empty?.refill) add('whoosh-soft', d(s.empty.refill), 0.26);
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f) + 2, 0.28));
+        break;
+      }
+      case 'doczones': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.zones.forEach((z) => { if (z.on) add('whoosh-soft', d(z.on, 0), 0.2); });
+        (s.spot ?? []).forEach((x) => add('tick', d(x, 0) + 1, 0.24));
+        (s.items ?? []).forEach((it) => { if (it.on) add('tick', d(it.on, 0) + 2, 0.18); if (it.bad) add('click', d(it.bad, 0) + 2, 0.3); if (it.move) add('whoosh-soft', d(it.move, 0), 0.24); });
+        (s.people ?? []).forEach((p) => add('pop', d(p, 0) + 2, 0.24));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.28));
+        break;
+      }
+      case 'docwindow': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.stores.forEach((st) => { if (st.fix) add('whoosh-soft', d(st.fix, 0), 0.26); });
+        (s.callouts ?? []).forEach((c) => add(c.tone === 'red' ? 'click' : 'pop', d(c, 0) + 2, 0.28));
+        break;
+      }
+      case 'doctransfer': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.move) { add('whoosh-soft', d(s.move, 0), 0.26); if (s.move.arrive) add('click', d(s.move.arrive, 0), 0.3); }
+        (s.docs ?? []).forEach((x) => add('tick', d(x, 0) + 1, 0.24));
+        (s.chips ?? []).forEach((c) => add(c.tone === 'red' ? 'click' : 'pop', d(c, 0) + 2, 0.28));
+        if (s.srcCount) add('tick', d(s.srcCount, 0), 0.22);
+        if (s.dstCount) add('tick', d(s.dstCount, 0), 0.22);
+        break;
+      }
+      case 'doccount': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.rows.forEach((r) => { (r.parts ?? []).forEach((pt) => add('tick', d(pt, 0) + 1, 0.24)); if (r.recount) add('tick', d(r.recount, 0) + 2, 0.26); });
+        if (s.reveal) add('whoosh-soft', d(s.reveal, 0), 0.22);
+        if (s.variance) add('pop', d(s.variance, 0) + 2, 0.3);
+        (s.reasons?.items ?? []).forEach((it) => { add('tick', d(it, 0) + 1, 0.2); if (it.found) add('chime', d(it.found, 0) + 2, 0.26); });
+        if (s.approve) add('click', d(s.approve, 0) + 4, 0.55);
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.3));
+        break;
+      }
+      case 'docmrp': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        const pk = s.pack;
+        if (pk?.mrpRing) add('pop', d(pk.mrpRing, 0) + 2, 0.3);
+        if (pk?.taxRing) add('tick', d(pk.taxRing, 0) + 2, 0.26);
+        if (pk?.scale?.low) add('pop', d(pk.scale.low, 0) + 2, 0.28);
+        if (pk?.scale?.high) add('click', d(pk.scale.high, 0) + 2, 0.32);
+        if (pk?.scale?.pin) add('tick', d(pk.scale.pin, 0) + 2, 0.26);
+        if (pk?.sticker) { add('whoosh-soft', d(pk.sticker, 0), 0.24); if (pk.sticker.strike) add('click', d(pk.sticker.strike, 0) + 2, 0.4); if (pk.sticker.move) add('whoosh-soft', d(pk.sticker.move, 0), 0.22); }
+        (s.tag?.rows ?? []).forEach((r) => { if (r.ring) add('tick', d(r.ring, 0) + 2, 0.26); });
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.3));
+        break;
+      }
+      case 'docface': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.pull) add('whoosh-soft', d(s.pull, 0), 0.26);
+        if (s.turn) add('whoosh-soft', d(s.turn, 0), 0.22);
+        if (s.goback) { add('whoosh-soft', d(s.goback, 0), 0.26); add('click', d(s.goback, 0) + 18, 0.3); }
+        if (s.damage) add('click', d(s.damage, 0) + 18, 0.3);
+        if (s.tags) add('tick', d(s.tags, 0) + 8, 0.26);
+        if (s.sweep) add('whoosh-soft', d(s.sweep, 0), 0.2);
+        s.rows.forEach((r) => r.skus.forEach((k) => {
+          if (k.count) add('pop', d(k.count, 0) + 2, 0.3);
+          if (k.cover) { add('whoosh-soft', d(k.cover, 0), 0.22); if (k.cover.strike) add('click', d(k.cover.strike, 0) + 2, 0.4); }
+        }));
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.3));
+        break;
+      }
+      case 'docshelf': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.flip) add('whoosh-soft', d(s.flip, 0), 0.24);
+        if (s.swap) add('whoosh-soft', d(s.swap, 0) + 2, 0.26);
+        (s.flags ?? []).forEach((f) => add(f.tone === 'red' ? 'click' : 'pop', d(f, 0) + 2, 0.32));
+        break;
+      }
+      case 'docchallan': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.remark.forEach((r, j) => add('tick', d(r, 20 + j * 30) + 1, 0.2));
+        if (s.signs) { add('whoosh-soft', d(s.signs, 0), 0.22); add('whoosh-soft', d(s.signs, 0) + Math.round((s.signs.second ?? 1.2) * fps), 0.22); }
+        if (s.stamp) add('click', d(s.stamp, 0) + 4, 0.6);
+        break;
+      }
+      case 'docmatch': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        s.cols.forEach((c, j) => add('whoosh-soft', d(c, 6 + j * 10), 0.2));
+        s.rows.forEach((r, j) => { if (r.at) add('tick', d(r, 0) + 2, 0.24); if (r.status) add(r.status.kind === 'ok' ? 'pop' : 'click', d(r.status, 0) + 2, 0.32); });
+        if (s.badge) add('chime', d(s.badge, 0) + 2, 0.26);
+        if (s.note) add('pop', d(s.note, 0) + 2, 0.26);
+        break;
+      }
+      case 'dockeys': {
+        const d = (c: { at?: string; delay?: number } | undefined, fb: number) => (c ? at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps) : -1);
+        if (s.safe?.bag) add('whoosh', d(s.safe.bag, 0), 0.3);
+        if (s.safe?.shut) { add('click', d(s.safe.shut, 0) + 14, 0.6); add('tick', d(s.safe.shut, 0) + 34, 0.4); }
+        if (s.safe?.drawer) add('pop', d(s.safe.drawer, 0) + 2, 0.28);
+        (s.keys ?? []).forEach((k, j) => { add('tick', d(k, 10 + j * 12) + 2, 0.3); if (k.out) add('click', d(k.out, 0), 0.4); });
+        if (s.holders) add('pop', d(s.holders, 0) + 2, 0.28);
+        (s.register?.rows ?? []).forEach((r) => r.cells.forEach((c) => add('tick', d(c, 0) + 1, 0.18)));
+        (s.never ?? []).forEach((nv) => add('pop', d(nv, 0) + 2, 0.32));
+        break;
+      }
+      case 'docswitch': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.switches.forEach((sw, j) => {
+          add('tick', d(sw, 15 + j * 25) + 2, 0.22);
+          if (sw.on) add('click', d(sw.on, 0) + 1, 0.55);
+          if (sw.status) add(sw.status.kind === 'note' ? 'click' : 'pop', d(sw.status, 0) + 2, 0.3);
+        });
+        if (s.foot) add('chime', d(s.foot, 0) + 2, 0.26);
+        break;
+      }
+      case 'docroute': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.stops.forEach((st, j) => {
+          add('whoosh-soft', d(st, 15 + j * 40), 0.2);
+          add('tick', d(st, 15 + j * 40) + 22, 0.28);
+          if (st.status) add(st.status.kind === 'note' ? 'click' : 'pop', d(st.status, 0) + 2, 0.32);
+        });
+        if (s.foot) add('chime', d(s.foot, 0) + 2, 0.26);
+        break;
+      }
+      case 'doctally': {
+        const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
+        s.rows.forEach((r, j) => {
+          add('tick', d(r, 15 + j * 30) + 2, 0.26);
+          if (r.check) add(r.actual === r.pos ? 'pop' : 'pop-high', d(r.check, 0) + 2, 0.32);
+        });
+        if (s.sign) add('click', d(s.sign, 0) + 4, 0.3);
+        if (s.seal) add('pop', d(s.seal, 0) + 2, 0.45);
+        break;
+      }
       case 'docreceipt':
         s.items.forEach((x, j) => add('tick', at(x.at, startF, 20 + j * 30) + Math.round((x.delay ?? 0) * fps) + 1, 0.3));
         if (s.total) add('chime', at(s.total.at, startF, 0) + Math.round((s.total.delay ?? 0) * fps) + 2, 0.28);
@@ -731,7 +970,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
       case 'docphone': {
         const d = (c: { at?: string; delay?: number }, fb: number) => at(c.at, startF, fb) + Math.round((c.delay ?? 0) * fps);
         add('whoosh-soft', startF + 2, 0.22);
-        s.lines.forEach((l, j) => add(s.mode === 'message' ? 'pop-high' : 'tick', d(l, 20 + j * 40) + 2, 0.3));
+        s.lines.forEach((l, j) => add(s.mode === 'message' ? 'pop-high' : s.mode === 'camera' ? 'click' : 'tick', d(l, 20 + j * 40) + 2, s.mode === 'camera' ? 0.55 : 0.3));
         (s.side?.items ?? []).forEach((x, j) => add('click', d(x, 40 + j * 40) + 2, 0.26));
         break;
       }
@@ -775,7 +1014,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         break;
       case 'checklist':
         s.items.forEach((it, j) => {
-          const f = at(it.at, startF, checkDelay(j));
+          const f = at(it.at, startF, checkDelay(j)) + Math.round((it.delay ?? 0) * fps);
           add('click', f + 2, 0.38);
           add('tick', f + CHECK_TICK + 2, 0.3);
         });

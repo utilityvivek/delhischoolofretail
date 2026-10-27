@@ -1,0 +1,219 @@
+{
+  "title": "Preparing for Peak Hours",
+  "subtitle": "Report se peak pehchaaniye. Peak se pehle stock, floor, billing aur team ready. Peak mein sirf customer par focus.",
+  "learn": [
+    "Peak hours aur footfall ka matlab",
+    "Footfall report se apna peak kaise pehchaanein",
+    "Peak se pehle ke chaar kaam, aur peak mein kya nahi"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Preparing for Peak Hours",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Pichhle Saturday kya hua"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Pichhle Saturday shaam 7 baje, sale wale fashion store mein billing par 12 log line mein the, aur rack par size M khatam tha. Kai customers bina kuch liye chale gaye. Is Saturday store manager Harpreet ne peak se pehle hi plan bana liya."
+        },
+        {
+          "t": "terms",
+          "title": "Kuch words, aasaan bhasha mein",
+          "items": [
+            [
+              "Peak hours",
+              "Woh time jab store mein sabse zyaada customers hote hain."
+            ],
+            [
+              "Footfall",
+              "Store mein aane wale logon ki ginti."
+            ],
+            [
+              "Fast-moving",
+              "Woh sizes ya products jo sabse jaldi bikte hain."
+            ],
+            [
+              "Zone",
+              "Floor ka woh hissa jiski zimmedaari ek associate ki hai."
+            ]
+          ]
+        },
+        {
+          "t": "bars",
+          "title": "Footfall · pichhle 4 Saturday ka average (udaaharan)",
+          "bars": [
+            {
+              "label": "11",
+              "value": 18,
+              "display": "18",
+              "kind": "base"
+            },
+            {
+              "label": "12",
+              "value": 24,
+              "display": "24",
+              "kind": "base"
+            },
+            {
+              "label": "1",
+              "value": 30,
+              "display": "30",
+              "kind": "base"
+            },
+            {
+              "label": "2",
+              "value": 28,
+              "display": "28",
+              "kind": "base"
+            },
+            {
+              "label": "3",
+              "value": 26,
+              "display": "26",
+              "kind": "base"
+            },
+            {
+              "label": "4",
+              "value": 34,
+              "display": "34",
+              "kind": "base"
+            },
+            {
+              "label": "5",
+              "value": 42,
+              "display": "42",
+              "kind": "base"
+            },
+            {
+              "label": "6",
+              "value": 68,
+              "display": "68",
+              "kind": "total"
+            },
+            {
+              "label": "7",
+              "value": 84,
+              "display": "84",
+              "kind": "total"
+            },
+            {
+              "label": "8",
+              "value": 76,
+              "display": "76",
+              "kind": "total"
+            },
+            {
+              "label": "9",
+              "value": 38,
+              "display": "38",
+              "kind": "base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Plan",
+          "title": "Peak se pehle chaar kaam"
+        },
+        {
+          "t": "timelog",
+          "rows": [
+            {
+              "time": "4:00",
+              "step": "1 · Stock",
+              "text": "Fast-moving sizes (jaise M aur L) stockroom se floor par; extra stock rack ke paas."
+            },
+            {
+              "time": "4:45",
+              "step": "2 · Floor",
+              "text": "Tables par kapde fold, trial rooms khaali, hangers ready."
+            },
+            {
+              "time": "5:15",
+              "step": "3 · Billing",
+              "text": "Doosra counter ready: bags, change, printer roll. Line badhe toh turant chalu."
+            },
+            {
+              "time": "5:45",
+              "step": "4 · Team",
+              "text": "Saare lunch aur tea breaks khatam; har associate ka zone fix."
+            },
+            {
+              "time": "6:00",
+              "step": "Peak",
+              "text": "Poori team floor par. Focus sirf customer par."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Apna peak khud dekhiye",
+          "text": "Har store ka peak alag hota hai: weekend shaam, salary ke baad ke din, ya festival season. Pichhle kuch hafton ki footfall ya hourly sales report dekhiye, aur peak ka time wahin se tay kijiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Peak mein",
+          "title": "Kya karein, kya baad mein"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Peak mein karein",
+            "Peak ke baad karein"
+          ],
+          "rows": [
+            [
+              "Customer ko turant greet",
+              "Naya stock kholna"
+            ],
+            [
+              "Billing aur trial room par nazar",
+              "Display badalna"
+            ],
+            [
+              "Rack par sizes bharte rahiye",
+              "Lambi stock counting"
+            ],
+            [
+              "Line badhe toh counter 2",
+              "Training ya meeting"
+            ]
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Peak prep checklist (print kijiye)",
+          "cols": 2,
+          "items": [
+            "Report se peak time dekha",
+            "Fast-moving sizes floor par",
+            "Extra stock rack ke paas",
+            "Tables fold, trial rooms khaali",
+            "Counter 2: bags, change, roll",
+            "Saare breaks peak se pehle",
+            "Har associate ka zone fix",
+            "Naya kaam peak ke baad"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,34 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   scene types, vary the opener and the recap style, and build a new scene type
   when the topic deserves one.
 - Hinglish in a professional register; warm but business-like.
+- **Captions sit just above the © line (owner rule).** Doc subtitles are anchored at the bottom of the frame,
+  directly above "© Delhi School of Retail" (landscape and reel); keep shot overlays (notes, bubbles, flags) clear of that strip.
+- **One-line karaoke captions (owner rule).** A doc caption is always a single line (≤52 chars landscape,
+  ≤28 reel, chunked through the line) with the word being spoken highlighted in lime. The highlight follows
+  the voice through `marks` (per-word `[start, end, letters]`), which `npm run align` writes on every line,
+  so always re-run align after a new take; without marks it falls back to a linear sweep.
+- **Enough information to understand the topic (owner rule).** A script teaches the topic, not just names it:
+  define every term the first time it is said (e.g. GRN, PO, invoice), explain why it matters, give the steps in
+  order with what to check at each, show one worked example with real-looking numbers, and say what to do when
+  things go wrong (short, extra, wrong rate). A lesson may run longer (up to ~2 min of voice) to do this.
+- **Every visual matches the voice (owner rule).** Each line gets a picture of exactly what is said, timed to the
+  word: if the voice says "shutter lock", the shutter comes down and the padlock snaps on; if it lists steps, they
+  light one by one. When no device can show a line faithfully, build one (or rewrite the line) rather than reuse a
+  loosely related scene.
+- **Cue keys never collide with data keys.** align reads `w` (word), `n` (occurrence) and `pad` on any object, and every scene's `from` is its start line: name data fields `qty`, `num`, `src`/`dst`, and put the cue of a box with a width in a nested `on`.
+- **Anchor every cue.** A flag, status or insert with a `delay` but no `at` is timed from the scene's fallback
+  (a route status never shows), so keep `at` on it when you hand-tune a delay. Check the last cue of a scene lands
+  before the scene cuts, and that a speech bubble is not clipped at the top on a close zoom (≤1.1 with a bubble).
+- **Plain, urban word choice (owner rule).** Use the everyday English word a store team actually says
+  instead of formal or heavy Hindi: environment (not maahaul), percent (not pratishat), average (not
+  ausat), order / sequence (not kram), temperature (not taapmaan), problem (not samasya), customer
+  (not grahak), payment (not bhugtaan), safety (not suraksha), team, target, sale, focus, meeting,
+  time, break. Keep simple Hindi glue words (hai, kijiye, pehle, baad mein, sab, kaam). Before
+  voicing, reread every `text` line and swap any word a young mall associate would not use.
+- **Professional retail words, not bazaar words (owner rule).** Say inventory, stock or products, never "maal";
+  likewise customer (not grahak), billing (not hisaab), store (never dukaan), staff / team (not log). Pick the
+  simple, professional word an organised-retail team uses on the floor and in its SOPs. Check every `text` and
+  `say` line, every on-screen label and the ebook before voicing.
 - **Never mention the next topic (owner rule)** anywhere: no "agle lesson mein…",
   "next module", or teaser line at the end of a video, and nothing about the next
   lesson in the ebook. Each lesson stands alone and ends on its recap.
@@ -47,6 +75,12 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   storyboard for your own check, voice, render and send the MP4s in one go,
   without stopping for approval. Still ask (AskUserQuestion) when a fact or SOP
   would otherwise have to be assumed.
+
+- **Recap = the good whiteboard (owner rule).** Every lesson's closing recap / checklist uses `docrecap`
+  (`src/scenes/Whiteboard.tsx`): a real whiteboard with aluminium frame, corner caps, sheen, marker tray and
+  the DSR magnet card; the title is written in marker and underlined, each row is written on cue with a marker
+  riding the line and its hand-drawn box ticked green, the key row `star` red-circled. Not `stepcard` or
+  `docboard` for recaps any more. Keep rows short (≤ 30 characters), 5–7 rows, one cue word per row.
 
 ## Lean production (owner rule: same quality, far less session usage)
 
@@ -98,6 +132,7 @@ Scene types (`videos/src/types.ts`): `hook`, `story`, `points`, `bigNumber`,
 `ladder` (good/better/best steps, arrow + pin on the step that fits the need),
 `balance` (extra price on one pan, benefits tip it back), `calc` (a worked sum
 as tiles, result counts up), `signals` (traffic light: green/yellow/red cards),
+(`flow` steps, `signals` cards, `split` items and `points` items also take `delay`/`w` cues),
 `decode` (a customer phrase branching into its possible meanings), `strike`
 (reflex replies struck through, with the reason), `scriptcard` (ruled index
 card, highlighter on the row being spoken), `tabs` (one tab per case, the panel
@@ -169,6 +204,8 @@ roads with barriers, the supervisor road and `after` chips), `auditlog` (POS log
 lock rule card and a shield card), `savingsay` (the saving said aloud with the customer display; `paid` pill, then
 the receipt with the offer line ringed, since the receipt only exists after payment) and `couponrecap` (recap on a
 perforated coupon: header stub, numbered stubs tick, stamp),
+and `refundroute` (`src/scenes/Returns.tsx`: the original bill stamped RETURN, then refund routes back to the paying mode;
+`ok: false` strikes a route, plus a store-policy `note`; checklist items now take `delay`/`w` cues),
 and the void devices (`src/scenes/Void.tsx`): `voidpos` (POS bill before payment: a `flag` chip on the duplicate
 line, `steps` badges (use `num`, not `n`, which align reads as a word occurrence), the told-the-customer `say` card, a
 reason menu per void between `select` and `done`, the line struck VOID with its reason (it stays on screen, logged),
@@ -179,16 +216,16 @@ and `recap` (`variant: "ink"` poster with `chips`, or the default price tag).
 Optional cues that may be absent must be guarded (`Number.isFinite`) before
 they reach `spring`.
 
-**Documentary mode (owner liked it; use it for course 3, "Difficult Customers, Simple Solutions").** `"mode": "doc"` in lesson.json switches the
+**Documentary mode (owner rule: the default style for new lessons from course 4 topic 11 on; scenes show what the voice is saying, line by line).** `"mode": "doc"` in lesson.json switches the
 lesson to a documentary look: `docshot` scenes (full-bleed illustration with film framing:
 `visual.zoom`/`focusY`/first-beat `camera`, a slow `push`, optional `grade`, `tag`, `stamp`,
 `lowerThird`, and overlays `meter`, `talk`, `notes`; `reel` overrides the framing for 9:16),
 `chapter` title cards and `doccard` text cards, under letterbox, grain, vignette, a small logo and
 plain subtitles. Keep it to the logo intro/outro and the © line. Also: `stepcard` (a method as a
-numbered rail: `reveal` cues light each step, `active` makes it a chapter card for that step),
+numbered rail (more than five steps, or four or more longer than 16 characters: a vertical list in landscape too, and a smaller one on reels): `reveal` cues light each step, `active` makes it a chapter card for that step),
 `docinsert` (macro close-up on a counter: `compare` bill vs shelf tag with ringed prices and a
 difference badge, or `swap` old tag off / corrected tag on / team note), and on `docshot` a
-`tracker` (small step rail) and `freeze` (the shot stops and greys; `callouts` ring points given as
+`tracker` (small step rail; `steps` gives one cue per label so it lights as the voice names each step) and `freeze` (the shot stops and greys; `callouts` ring points given as
 frame fractions, `rx`/`ry`/`rside` for the reel), `levels` on `docshot` (live voice waveforms per
 person, loudness from `env` keyframes), `docredact` (bad line typed, redacted, better line under it),
 `docsplit` (same moment two ways, Galat/Sahi halves with focus cues; stacked on reels) and `doctrio`
@@ -209,13 +246,20 @@ survey number), `docradio` (walkie-talkie close-up: LCD channel, TX/RX lights, r
 counter), `docflow` (decision flowchart recap), `docqueue` (top-down checkout lanes as rows of dots: a
 lane opens, the wrong move (back of the line rushes) then the right move (front goes, rest step up)),
 `dochourglass` (what makes a wait feel long vs short, pair by pair) and `docreceipt` (a POS receipt
-printing the recap with a total), `docphone` (phone close-up: `message` thread, `call` screen with live
-transcript, or `reminder`; a `side` card ticks points off), `docaxis` (trust scale with pins and a bracket)
-and `docweek` (week planner recap), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
-meter on reels). Reel lower
+printing the recap with a total; `printer` relabels the printer head), `docphone` (phone close-up: `message` thread (a line with `photo: true` carries photo thumbnails), `call` screen with live
+transcript, `reminder`, or `camera` (viewfinder on a dented carton; each line is one photo, flash and thumbnail on its cue, framing moves closer shot by shot); a `side` card ticks points off), `docaxis` (trust scale with pins and a bracket)
+and `docweek` (week planner recap), `doctally` (day-end closing sheet on a clipboard: per mode the POS figure and the counted
+figure, a `check` cue gives a lime "Mila" tick or a red gap pill; `sign` draws two signatures and `seal` stamps it), `docroute` (top-down store plan: the walk route draws stop by stop
+from the entrance, a status chip per stop (`ok` / `fixed` / `note`) and a clock with each stop's `time`), `docswitch` (the store's switch plate:
+one rocker per system, labelled on cue, flipped ON with a lit LED by `on`, then a status chip), `docboard` (huddle whiteboard: rows written in marker
+on cue, key in a marker colour, optional `ring` and `tick`; keep it to 5 rows), `dochours` (back-office tablet: hourly footfall bars, then a lime
+`peak` band, an amber hatched `prep` window and a red `now` line on cue), `docfifo` (FIFO/FEFO: one shelf lane from the side, customer side left; `units` are dated packs (`old` / `new` / `exp` tones) and each `state` sets their `order` front→back ('' leaves a gap) or lifts them `out` above the shelf, easing between states; `flags` pills; or `pack`: one pack close-up with MFG and EXP lines ringed on cue, `pao` adds the open-jar 12M symbol with a label, `smudged` blurs the expiry date; `minMark` draws a dashed min-level line after that slot; lanes up to ~12 units auto-shrink to fit), `docplan` (backroom from above, blueprint style: `zones` fill in on cue (x/y/w/h fractions; `w` is the width, so cue a zone or rack by a voice word through its `on: {at, w}`, never a top-level `w`), `racks` with codes, `pick` opens a rack into numbered shelves with a callout (A-2 …), an `aisle` that can be `blocked` with cartons and a red X, an `exit` sign), `docplano` (a planogram sheet beside the real shelf: `sheet` {bay, version, date, shelves of blocks with name / code / facings}; `reads` ring the header, a shelf number or a block with a label; `fill` stocks the empty shelf in the sheet's order (top shelf first, left to right); `actual` is what's on the shelf now, `checks` marks each item ok / swap / facings / missing and `fix` turns it into the sheet's layout; `view: "sheet"` shows the sheet alone; `flags` sit under the frame), `doczones` (shelf height zones on one gondola, 0–7 ft with a ft ruler: four `zones` top to bottom (stretch, eye, touch, stoop) whose labels fade in on `on` (an empty `name` hides a zone's label); `spot` lights one band and dims the rest (zone −1 clears); `items` stand on their zone's shelf (`qty` facings, `kind` box / bag / bottle / jar, `tag` pill, `on` to appear), `bad` rings one red with a label and `move` carries it to another zone; `people` add an adult (~5 ft eye line) or a child (~3 ft) with a dashed eye line across the shelf; `flags` sit under the frame), `doccolour` (a detailed colour-blocked apparel wall in `src/scenes/Colour.tsx`: lit bay with two shelves of shaded folded polo stacks over a chrome rail of side-hung polos, one column per `cols` entry (`group` marks neutrals / prints, `pattern: "check"`); `mixed` + `sort` fly every piece from a jumbled wall into its column; `blocks` tints and labels the columns; `groups` bracket runs of columns under the wall (keys `first` / `last`, never `from`); `gradient` light→dark bar; `eye` the customer's eye path across; `spot` dims all but some columns; `sizes` tags one column; `wrong` hangs a piece in the wrong block until `fix`; `empty` clears a column until `refill`), `docstorefront` (a detailed mall storefront in `src/scenes/Storefront.tsx`, drawn in a 1600×700 space: lit fascia sign, a window with a spotlight track and an entrance doorway looking into the store. `window: "messy"` (crowded rail, crooked old sale posters, smudged glass, a dead spot) until `fix`, else a festive three-mannequin set (dress, kurta with dupatta on a plinth, nehru jacket) on a marigold backdrop with one offer card (`theme`, `offerDate`); overlays `triangle`, `focal`, `eyeline`, `wipe` (glass clean), `lights`; `door: "blocked"` with cartons and a trolley until `clear`, then the empty `zone` just inside and a display `table`; `walkers` shoppers pass and after `stop` two pause at the window and one walks in; `focus` / `camera` frame `all`, `window` or `door`; `callouts` pin labels at x / y with the pill at tx / ty, fractions of the facade), `docmannequin` (a styling studio with one large, detailed mannequin in `src/scenes/MannequinStudio.tsx`: `look` colours per part (churidar `bottom`, kurta `top` with `trim`, dupatta `layer`, juttis `shoes`, potli `bag`); `has` parts are on from the start, `wear` drops parts in on cue; `issues` creases / baggy / tag fixed by `fixes` (creases = a steamer sweep); `clip` back-clip close-up circle; `handle` rings body and stand and crosses head and arms; side card of look `cards` with `stock` (sizes or "none" on `stockOn`) or ticking `checks`), `docrecap` (the recap whiteboard, see the owner rule above: `title`, red `sub`, `rows` {text, color, star} written on cue and ticked), `docsigns` (offer signage on a detailed personal-care bay in `src/scenes/Signs.tsx`: shelf 0 shampoo, 1 soap, 2 face wash, `slot` 0..1; `signs` are `talker` cards at the shelf edge, `wobbler` discs or the `header` board; `problem` far / cover / expired / handwritten / torn / extra is ringed on `mark` and fixed on `fix` (`fixTo`, `fixText` / `fixSub`, `remove`); `pos` card compares sign and billing price, `match` turns it green), `docwindow` (VM: one or two storefronts seen from the mall corridor: `messy` (dim, jumbled garments, old torn SALE sign) or `neat` (lit window, mannequin in a full look, rail and stack in colour order, NEW FESTIVE poster); `fix` turns a messy front neat on cue; `walkers` shoppers cross the corridor and after `stopAt` some turn into that store; `callouts` pin lime / red labels at x / y fractions of a front), `doctransfer` (stock leaving one place for another: `src` and `dst` cards (never `from`/`to`: `from` is the scene's start line) with optional `stock` counters that tick on `srcCount` / `dstCount`, a carton that travels the dashed route on `move` and lands short of the card on `move.arrive`, `docs` chips riding on it, status `chips` pinned to `src`, `dst` or the `path`), `doccount` (cycle-count sheet on a clipboard: per row location `parts` (`qty`, not `n`) pop in and add up into the count cell, `blind` masks the system column until `reveal`, `variance` pills show count − system, a second person's `recount` (`qty`, `by`); a `reasons` card beside it whose one `found` turns lime, and an `approve` stamp), `docmrp` (MRP and shelf tags: `view: "pack"` is a pack's back label with `mrpRing` / `taxRing` on the MRP and "incl. of all taxes" lines, an optional `scale` price bar (₹0 to past the MRP: `low` allowed zone, `high` never zone, a `pin` for the selling price) and a `sticker` that slides over the MRP, is struck on `strike` and moves off the pack on `move`; `view: "tag"` is a shelf price tag whose `rows` (`s` / `m` / `xl`) ring on cue, with an `offer` validity band; `flags` pills), `docface` (a shelf bay front-on for facing: per row `skus` with `qty`; `back` packs sit small and dark until `pull` brings them to the edge (top row first, left to right), `turned` packs show their plain side until `turn`, a row `stray` flies to the GO-BACK basket on `goback` and a `damaged` pack to the DAMAGE tray on `damage`, the row closing up; `crooked` price tags straighten on `tags`; `count` numbers one product's facings and dims the rest; `sweep` draws the working order row by row; `empty` slots plus `cover` slide the wrong product in until its `strike`; `flags` pills sit in a right column (reel: the last two at the top)), `docshelf` (one shelf front-on: shoeboxes with UK size labels, `blank` boxes turn their label out on `flip`, `swap` trades two into size order, `flags` pin a pill over a box, a shelf-edge location `tag`), `docchallan` (the vendor's delivery challan close-up: header and item lines, the receiver's `remark` handwritten line by line, two `signs` drawn on cue (`second` = seconds to the second one), a red `stamp` such as "RECEIVED SUBJECT TO REMARKS"), `docmatch` (documents side by side: column cards (PO / invoice / counted goods / GRN) rise on cue, item rows fill across, a status pill per row (`ok`, `short`, `extra`, `diff`) rings the cells listed in `ring`, a ribbon `badge`, a sticky `note`; 2–4 columns), `dockeys` (back office: `safe` = cash bag drops in, door swings shut with the dial spinning, an empty till drawer chip; `keys` = wall key cabinet, keys hang on cue and `out` lifts one away, `holders` chip, a `register` written cell by cell with `~` for a signature, red `never` pills), and on `docshot` `promise` (a hanging WADA tag) and `flags` (warning pills; `meter.reelTop` moves the
+meter on reels, `meter.hideValue` hides its number when it would read as a real measurement). Reel lower
 thirds sit at the top under the stamp; `lowerThird.side: "right"` keeps a landscape card off the
 customer. A third person can walk in: `manager` on beats and `cast.manager` (a castable associate shown
-in a blazer via `managerLook`). Vary the devices from one doc lesson
+in a blazer via `managerLook`). Any regular device (`drawer`, `calc` …) can sit in a doc lesson: it is shown as a paper insert on the
+stage. The `cashdesk`, `fashion`, `trialroom` and `gadget` sets draw a `manager` too (and `cast.customer` can be a
+second associate, e.g. for a team huddle); with a `tracker`, `flags` sit below it. Vary the devices from one doc lesson
 to the next. If the narrator runs sentences
 together, set line start/end from the forced-alignment words (retime splits on pauses only).
 
@@ -242,7 +286,7 @@ style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (
 corner, background shoppers), `whitegoods` (washing machines, fridges, delivery desk), `fashion` (rack, wall cubbies, exchange
 counter, policy board), `beauty` (department-store beauty counter: tester table, lit skin-care wall,
 glass counter with mirror, staff-room door), `checkout` (hypermarket tills with numbered lane lights,
-a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead), `eyewear`
+a queue of shoppers, impulse rack; `laneOpen` lights lane 3, `queue` sets the shoppers ahead, and it draws a `manager` too), `eyewear`
 (eye-test corner, frame wall, ready-for-pickup shelf, order desk with phone; `arms: "phone"` puts a phone
 to the ear), `cashdesk` (brand-store cash desk: card machine, UPI QR standee, soundbox, receipt printer and
 POS monitor, bag shelf, wall clock; `clock` sets the time, `alerts` pins red warning pills with leader lines
@@ -254,7 +298,7 @@ bottom tray; cashier at 1060, customer at 1560), the `billing` set also takes `q
 sale day: SEASON SALE sign, tee table with an offer standee (`offer: {text, sub}`), SALE rack, BILLING counter with a
 customer display (`screen` states: `lines`, `total`, `save` pill) and folded tees (`items` states: `{n}`); cashier at
 1540, customer at 1130; `zoom: 1.2, focusY: 525`, `reel: {zoom: 1.15, camera: 1330}`; the customer can hold a phone
-with a coupon, `arms: "coupon"`), `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
+with a coupon, `arms: "coupon"`), `backroom` (stockroom receiving bay; `backroomKind: "footwear"` fills the racks with shoeboxes, `rackLabels` adds bay signs (A MEN, B WOMEN) and shelf numbers, `messy` strews boxes on the floor and jumbles the racks from its cue (`messy.clean` tidies it); `backroomKind: "appliance"` swaps in white appliance boxes on a pallet with a crushed corner for `torn`, and a different `wall` tint makes it read as another store: roller door open to the vendor's van, `cartons` stacked on the floor (`torn` adds a torn one), a receiving table that the associate stands behind (associate ~1180, delivery person in the customer slot ~470–880), `openBox` puts a cut-open carton on the table, steel racks of stock; `zoom: 1.0, focusY: 460` keeps speech bubbles inside the frame), `shopfront` (a shop seen from the mall corridor at night: lit glass front, rolling shutter; `shutter` is a list of states (0 up, 1 shut; the first is the start, later ones ease over 1.6 s), `lightsOff` and `padlock` cues; actors stand outside, ~700–1100; use `zoom: 0.8, focusY: 430`, reel `zoom: 0.8, camera: 900`), `homeware` (home & kitchen store: crockery wall, pendant lamps, wooden till desk with a cashier-side change
 tray, a customer pole display and the POS monitor; `tray` lists what lies in the tray state by state, `pole`
 sets the display text state by state; cashier at 1160, customer at ~600; use `zoom: 1.2, focusY: 525`,
 `reel: {zoom: 1.15, camera: 900}`), `gadget` (electronics
@@ -263,12 +307,37 @@ payment in a lime pill; `appCard` (any set) pops the store's merchant-app confir
 and dims the soundbox pill, since the app is the proof and the sound only a hint; cashier at 1160, customer at 690; `arms: "show"` holds a phone out with a payment
 screen), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
 billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
-shelf-edge labels; `price` sets the readable tag), `mall`), and optionally `wall` for a tint. Use the
+shelf-edge labels; `price` sets the readable tag; `shelfGap` {label, refill cue} empties a bottom-row slot and fills it back on cue), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
 not stock clip-art. Use `"snap": true` on an actor's first beat to place them
 without a walk-in. Any `visual` can take `reel: {zoom, camera, focusY}`, a framing override used only for
 square and portrait frames (the reel), so a wide set can be framed separately for 9:16.
+
+### Vox style (explainer collage)
+
+When the owner asks for a "Vox-style" video, keep `mode: "doc"` (same header, karaoke captions and ©) and
+build every scene from the `vox*` devices in `src/scenes/Vox.tsx`: warm textured paper with fibres, moving
+film grain and a vignette; DM Serif Display headlines (`VoxHead`: red kicker + serif line, `hl` part swept
+with a yellow highlighter); torn paper cards held with tape; hand-drawn red circles, arrows and notes in
+Caveat. Fonts: `public/fonts/DMSerifDisplay.woff2`, `Caveat-Bold.woff2` (OFL), loaded in `Root.tsx`.
+Devices: `voxphoto` (a store set shot as a taped print, `notes` circle a point x / y and label it at tx / ty,
+fractions of the print, `reel` overrides; `stamp` caption strip; optional `head`), `voxtitle` (big serif
+statement line by line with `hl`, then torn `chips`), `voxfold` (T-shirt folded on a board; six `steps` drive
+the stages: face down, board, sides in, bottom up, flip, logo circled), `voxstack` (folded stack messy →
+standard on `fix`, `extra` pieces over the limit leave; `notes` kinds edge / sizes / height / align),
+`voxrail` (rail from the front: `wrong` hooks turn on `hooks`, `sort` into size order, `markers` size
+dividers, `spacing` opens a crowded rail; `zoom` close-up whose `fixes` close buttons, straighten the
+collar, tuck the tag; `notes` point at an item, `low` from below, `lx` landscape label x), `voxfaceout`
+(face-out arm: full `look` in front, `sizes` behind on `backs`), `voxifthen` ("Agar…" cards → sticky note
+of what to do), `voxlist` (recap on a ruled notebook page, rows highlighted and ticked). Paper ticks and
+whooshes come from `sound.ts` automatically for every cue. First lesson in this style: `folding-hanging`.
+Any vox device takes `plain: true` to draw in the house style instead (clean light paper, Bricolage, lime
+highlighter, no grain), so the fold, stack, rail and face-out animations work in a normal doc lesson too:
+`folding-hanging-doc` is the same lesson and audio in the usual style (the curriculum points to it).
+The moving grain makes Vox renders ~100 MB; after `render`, re-encode both MP4s with
+`ffmpeg -i in.mp4 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4`
+(~7–8 MB, audio untouched), then run the audio check.
 
 ## Voice
 
@@ -359,7 +428,7 @@ three for a new course and let the owner pick:
    what is and is not proof), `statusflow` (SUCCESS / PENDING / FAILED: steps and a line each) and `upicard`
    (printable UPI payment check card; `cut` overrides the scissor caption), `twopaths` (wrong vs right path as step chains with an outcome badge),
    `stepstrip` (five step cards: word, what to do, what to say), `countladder` (worked count-up rows from bill to
-   note with hop chips, plus blank practice rows), `ifthen` (situation / kya karein / kya kahein table) and
+   note with hop chips, plus blank practice rows), `ifthen` (situation / kya karein / kya kahein table; `say` is optional) and
    `tillcard` (printable cash-counter card: five steps, kabhi nahi, foot line), `threechecks` (three check columns with how-to and points),
    `featureposter` (printable poster: the diagram card with numbered pins plus a legend grouped by check; `pin`
    overrides a pin position), `denomtable` (feature table across denominations), `doubtflow` (numbered steps with
@@ -378,7 +447,8 @@ three for a new course and let the owner pick:
    one-page `npm run pdf` are retired.
 6. Spot-check frames against captions, send both MP4s (and the PDF), and commit on the working branch (never `main`, no PR unless asked).
 
-Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell`.
+Render env in Claude Code cloud: `REMOTION_BROWSER_EXECUTABLE` set to the headless shell under `/opt/pw-browsers/` (e.g.
+`chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`; the version folder changes, so `ls` it), after `npm ci` in `videos/`.
 
 ## Related skills
 

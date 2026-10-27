@@ -1,0 +1,171 @@
+{
+  "title": "Why Visual Merchandising Matters",
+  "subtitle": "Ek jaise products, ek jaisi price, phir bhi ek store mein customers rukte hain. Farak hai display ka: visual merchandising.",
+  "learn": [
+    "VM ka matlab aur kyun zaroori",
+    "Window, raasta, colour aur look",
+    "Floor team ka roz ka VM"
+  ],
+  "readTime": "4 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · VM kyun zaroori hai",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Ek corridor, do store"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Mall ke corridor mein aamne-saamne do ethnic wear store, ek jaise kurte, ek jaisi price. Ek ki window dim aur bikhri, purana SALE sign. Doosre ki window roshan, mannequin par poora look. Customers doosre store mein ruke."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Visual merchandising (VM)",
+              "Products ko aise display karna ki customer ruke, andar aaye aur khareede."
+            ],
+            [
+              "Window display",
+              "Store ki pehli nazar: mannequin, lighting, nayi collection."
+            ],
+            [
+              "Signage",
+              "Board aur tag jo bataayein kya kahan hai, aur kya offer hai."
+            ],
+            [
+              "Add-on sale",
+              "Ek product ke saath doosra: kurte ke saath dupatta."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Customer pehle dekhta hai, phir khareedta hai.",
+          "hl": "dekhta hai",
+          "sub": "Isliye display bhi sale ka hissa hai"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "VM kya karta hai",
+          "title": "Chaar kaam, ek goal"
+        },
+        {
+          "t": "cards",
+          "cols": 2,
+          "items": [
+            {
+              "icon": "eye",
+              "t": "Rokta hai",
+              "d": "Window, entrance aur lighting se customer ki pehli nazar pakadta hai."
+            },
+            {
+              "icon": "arrow",
+              "t": "Raasta dikhata hai",
+              "d": "Saaf aisle, aage nayi collection ya offer, aur saaf signage."
+            },
+            {
+              "icon": "search",
+              "t": "Dhoondhna aasaan",
+              "d": "Ek design ke saare size saath, colours ek order mein."
+            },
+            {
+              "icon": "bag",
+              "t": "Bill badhata hai",
+              "d": "Mannequin par poora look: kurta, dupatta, jootiyaan saath dikhte hain."
+            }
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Kharab VM",
+          "left": [
+            "Bikhre products, toote hanger",
+            "Purane offer sign",
+            "Andhere kone, band lights",
+            "Bhara hua, rukawat wala raasta"
+          ],
+          "rightTitle": "Achha VM",
+          "right": [
+            "Fold aur hanger ek jaise",
+            "Sign up to date",
+            "Saari lights on",
+            "Khula raasta, saaf signage"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Roz ka VM check"
+        },
+        {
+          "t": "checks",
+          "title": "Store khulne se pehle · tick kijiye",
+          "cols": 2,
+          "items": [
+            "Window saaf, mannequin ka look poora",
+            "Saari lights on",
+            "Products theek se fold",
+            "Hanger ek direction mein",
+            "Size order sahi",
+            "Colours ek order mein",
+            "Offer sign up to date",
+            "Aisle khula, kuch raste mein nahi"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Offer khatam, sign abhi bhi laga hai",
+              "do": "Turant hataiye, supervisor ko bataiye."
+            },
+            {
+              "if": "Mannequin ka koi piece bik gaya",
+              "do": "Usi din doosra size ya similar piece lagaiye, look poora rakhiye."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "VM ka simple matlab kya hai?"
+            },
+            {
+              "q": "Poora look dikhane se kya badhta hai?"
+            },
+            {
+              "q": "Roz ka VM kiska kaam hai?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Products ko aise display karna ki customer ruke, andar aaye aur khareede.",
+            "Add-on sale aur bill.",
+            "Poori floor team ka, sirf VM team ka nahi."
+          ]
+        }
+      ]
+    }
+  ]
+}

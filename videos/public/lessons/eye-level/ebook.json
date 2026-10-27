@@ -1,0 +1,190 @@
+{
+  "title": "Eye Level Is Buy Level",
+  "subtitle": "Customer ki nazar pehle saamne jaati hai. Shelf ke chaar zone samajh kar sahi product sahi oonchai par rakhiye, to wahi product zyada bikta hai.",
+  "learn": [
+    "Shelf ke chaar zone",
+    "Kaunsa product kis zone mein",
+    "Safety aur khaali jagah"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Eye level",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Oats sabse upar"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Ek supermarket mein naya oats brand aaya. Rohit ne use sabse upar wali shelf par rakh diya, aur 5 kg atta ke bag bhi upar. Hafte bhar mein oats bas 2 pack bike. Eye level par set karne ke baad, agle hafte 18 pack bike."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar zone",
+          "items": [
+            [
+              "Stretch level",
+              "Sabse upar (lagbhag 5½ ft se upar). Haath badhana padta hai."
+            ],
+            [
+              "Eye level",
+              "Lagbhag 4–5 ft. Aankhon ke saamne, sabse zyada bikta hai."
+            ],
+            [
+              "Touch level",
+              "Kamar ki oonchai (lagbhag 2½–4 ft). Aasaani se haath pahunchta hai."
+            ],
+            [
+              "Stoop level",
+              "Sabse neeche. Jhukna padta hai."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Jo aankhon ke saamne, wahi zyada bikta hai.",
+          "hl": "aankhon ke saamne",
+          "sub": "Eye level is buy level"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Cheat sheet",
+          "title": "Kaunsa product kis zone mein"
+        },
+        {
+          "t": "table",
+          "title": "Zone guide",
+          "head": [
+            "Zone",
+            "Kya rakhein",
+            "Kya nahi"
+          ],
+          "rows": [
+            [
+              "Stretch",
+              "Halke products, kam bikne wale size",
+              "Bhaari pack, kaanch ki bottle"
+            ],
+            [
+              "Eye level",
+              "Nayi launch, offer, top seller, achha margin",
+              "Kam bikne wale products"
+            ],
+            [
+              "Touch",
+              "Roz ke products, saath bikne wale items",
+              "—"
+            ],
+            [
+              "Stoop",
+              "Bhaari, bade pack: atta, chawal, tel ke can",
+              "Chhote pack (neeche kho jaate hain)"
+            ]
+          ]
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Planogram pehle",
+              "d": "Planogram hai to wahi follow kijiye."
+            },
+            {
+              "t": "Bhaari neeche",
+              "d": "Atta, chawal, tel: stoop level par."
+            },
+            {
+              "t": "Top seller aur nayi launch",
+              "d": "Eye level par, sahi facings ke saath."
+            },
+            {
+              "t": "Halke upar",
+              "d": "Stretch level par halke products."
+            },
+            {
+              "t": "Badlaav manager se",
+              "d": "Koi bhi jagah badalni ho, manager se poochh kar."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "text": "Bachchon ka eye level lagbhag 3 ft hota hai. Bachchon ke cereal aur snacks unki oonchai par rakhiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Apni bay check kijiye"
+        },
+        {
+          "t": "worksheet",
+          "title": "Bay ____  Date ____",
+          "text": "Har zone ke liye likhiye kya rakha hai, aur ✓ ya ✕.",
+          "head": [
+            "Zone",
+            "Abhi kya rakha hai",
+            "Sahi?",
+            "Kya badalna hai"
+          ],
+          "rows": [
+            "Stretch",
+            "Eye level",
+            "Touch",
+            "Stoop"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Eye level par product khatam",
+              "do": "Backroom se refill. Stock nahi to manager ko bataiye. Doosre product se mat bhariye."
+            },
+            {
+              "if": "Bhaari ya kaanch ka product upar rakha hai",
+              "do": "Turant neeche shift kijiye, manager ko bataiye."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Eye level lagbhag kitni oonchai par hota hai?"
+            },
+            {
+              "q": "5 kg atta kis zone mein?"
+            },
+            {
+              "q": "Nayi launch kahan rakhein?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Lagbhag 4–5 ft.",
+            "Stoop level, sabse neeche.",
+            "Eye level par."
+          ]
+        }
+      ]
+    }
+  ]
+}

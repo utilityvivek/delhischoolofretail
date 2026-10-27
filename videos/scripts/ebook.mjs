@@ -20,6 +20,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import QRCode from 'qrcode';
 import { ROOT, lessonDir, readLesson } from './lib/lesson.mjs';
+import { cover as coverX, closing as closingX, ENDS_CSS } from './lib/ebook-ends.mjs';
+import { existsSync } from 'node:fs';
 
 const [slug, style = 'editorial'] = process.argv.slice(2);
 if (!slug || !['editorial', 'tag', 'workbook'].includes(style)) {
@@ -43,7 +45,21 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const mark = (s, h) => (h ? esc(s).replace(esc(h), `<em>${esc(h)}</em>`) : esc(s));
 const file = (p) => pathToFileURL(join(ROOT, p)).href;
 const course = lesson.course ?? 'Customer service';
-const N = 5;
+// where this lesson sits in the curriculum (for the cover's course tag and progress)
+const META = (() => {
+  try {
+    const cur = JSON.parse(readFileSync(join(ROOT, 'curriculum/curriculum.json'), 'utf8'));
+    for (const [ci, c] of cur.courses.entries()) {
+      const t = c.topics.find((x) => x.lessonSlug === slug || x.voxSlug === slug);
+      if (t) return { courseNo: ci + 1, courseTitle: c.title, topicNo: t.n, topicCount: c.topics.length };
+    }
+  } catch {}
+  return null;
+})();
+const COVER = process.env.EBOOK_COVER ?? e.coverStyle ?? 'course'; // owner's choice: course card cover
+const CLOSING = process.env.EBOOK_CLOSING ?? e.closingStyle ?? 'ladder'; // owner's choice: get-certified career ladder
+const HERO = (() => { const h = process.env.EBOOK_HERO ?? join(lessonDir(slug), 'cover.png'); return existsSync(h) ? pathToFileURL(h).href : null; })();
+const N = CLOSING === 'thanks' ? 5 : 6; // legacy books get the closing page as page 6
 // section labels; an ebook can override any of them with "labels" (e.g. a more formal register)
 const LB = { s1: 'Shuruaat', why: 'Kyun zaroori hai?', terms: 'Kuch shabd, aasaan bhasha mein', s2: 'Kya karein', s2t: 'Teen kadam, har baar', say: 'Aise bolo', tip: 'Dhyaan rakho:',
   s3: 'Example', s3t: 'Ek hi customer, do tarike', bad: 'Pehli baar', good: 'Doosri baar', s4: 'Ready lines', s4t: 'Floor pe bolne ke liye 8 lines',
@@ -462,7 +478,7 @@ const BLOCK = {
     const worked = b.rows.map((r) => `<div class="cl-r"><span class="cl-b">Bill ${inr(r.bill)}<span class="cl-m">Mile ${inr(r.paid)}</span></span><div class="cl-h"><span class="cl-n">${r.bill}</span>${r.hops.map(([d, to]) => `<span class="cl-a">+${esc(d)}</span><span class="cl-n">${to}</span>`).join('')}</div><span class="cl-t">Change ${inr(r.paid - r.bill)}</span></div>`).join('');
     const prac = (b.practice ?? []).map((r, i) => `<div class="cl-r cl-p"><span class="cl-b">${String.fromCharCode(65 + i)}. Bill ${inr(r.bill)}<span class="cl-m">Mile ${inr(r.paid)}</span></span><div class="cl-h"><span class="cl-n">${r.bill}</span>${Array.from({ length: r.slots ?? 3 }, () => '<span class="cl-a">+__</span><span class="cl-n cl-x">___</span>').join('')}</div><span class="cl-t">Change ₹____</span></div>`).join('');
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="cl">${worked}${prac ? `<div class="cl-k">${esc(b.practiceLabel ?? 'Ab aap giniye')}</div>${prac}` : ''}</div>`; },
-  ifthen: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="itn"><div class="itn-hd"><span>Agar…</span><span>Kya karein</span><span>Kya kahein</span></div>${b.rows.map((r) => `<div class="itn-r"><b>${esc(r.if)}</b><p>${esc(r.do)}</p><q>${esc(r.say)}</q></div>`).join('')}</div>`,
+  ifthen: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="itn"><div class="itn-hd"><span>Agar…</span><span>Kya karein</span><span>Kya kahein</span></div>${b.rows.map((r) => `<div class="itn-r"><b>${esc(r.if)}</b><p>${esc(r.do)}</p>${r.say ? `<q>${esc(r.say)}</q>` : '<span></span>'}</div>`).join('')}</div>`,
   tillcard: (b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tcd"><span class="scis">✂ ${esc(b.cut ?? 'Kaatiye, cash drawer ke paas rakhiye')}</span><div class="tcd-in"><div class="tcd-h"><i>₹</i><b>${esc(b.head)}</b></div><div class="tcd-g"><div>${b.steps.map(([w, line], i) => `<p><span>${i + 1}</span><b>${esc(w)}</b>${esc(line)}</p>`).join('')}</div><div class="tcd-x"><span class="tcd-k">Kabhi nahi</span>${b.never.map((c) => `<p>✕ ${esc(c)}</p>`).join('')}</div></div>${b.foot ? `<div class="tcd-f">${esc(b.foot)}</div>` : ''}<div class="tcd-b">Delhi School of Retail</div></div></div>`,
   threechecks: (b) => { const ic = { feel: '<path d="M18 26 V10 a3 3 0 0 1 6 0 v13"/><path d="M24 22 v-3 a3 3 0 0 1 6 0 v5"/><path d="M30 23 a3 3 0 0 1 6 0 v7 c0 8 -5 13 -12 13 c-6 0 -9 -3 -12 -8 l-4 -7 a3 3 0 0 1 5 -3 l3 4"/>', light: '<circle cx="24" cy="20" r="10"/><path d="M20 34 h8 M21 39 h6 M10 8 l3 3 M38 8 l-3 3 M4 20 h4 M40 20 h4"/>', tilt: '<rect x="8" y="14" width="26" height="16" rx="3" transform="rotate(-18 21 22)"/><path d="M36 10 a14 14 0 0 1 4 18"/><path d="M40 28 l-5 -1 M40 28 l1 -5"/>' };
     return `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<div class="tc3">${b.items.map((it, i) => `<div class="tc3-c"><div class="tc3-h"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="#15171C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${ic[it.kind]}</svg><b>${i + 1}. ${esc(it.title)}</b></div>${it.how ? `<span class="tc3-w">${esc(it.how)}</span>` : ''}${it.points.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`).join('')}</div>`; },
@@ -551,7 +567,8 @@ async function blocksBook() {
   </div>
   <div class="cover-foot"><span>Building India's retail professionals.</span><span>© Delhi School of Retail</span></div>
 </section>`;
-  return coverB + pagesB + thanks;
+  const ctx = { e, esc, logo: file('public/brand/logo.png'), meta: META, hero: HERO, course, qr, site: SITE };
+  return (COVER === 'classic' ? coverB : coverX(COVER, ctx)) + pagesB + (CLOSING === 'thanks' ? thanks : closingX(CLOSING, ctx));
 }
 
 const BLOCKS_CSS = `
@@ -1415,11 +1432,16 @@ const BLOCKS_CSS = `
 `;
 
 const html = e.pages
-  ? `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME.editorial}${BLOCKS_CSS}</style></head><body>${await blocksBook()}</body></html>`
-  : `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME[style]}</style></head><body>${cover()}${p2()}${p3()}${p4()}${p5()}</body></html>`;
+  ? `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME.editorial}${BLOCKS_CSS}${ENDS_CSS}</style></head><body>${await blocksBook()}</body></html>`
+  : await (async () => {
+    // legacy books: the chosen cover and the closing page too
+    const qr = await QRCode.toString(SITE, { type: 'svg', margin: 0, color: { dark: '#15171C', light: '#FFFFFF' } });
+    const ctx = { e, esc, logo: file('public/brand/logo.png'), meta: META, hero: HERO, course, qr, site: SITE };
+    return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}${THEME[style]}${ENDS_CSS}</style></head><body>${COVER === 'classic' ? cover() : coverX(COVER, ctx)}${p2()}${p3()}${p4()}${p5()}${CLOSING === 'thanks' ? '' : closingX(CLOSING, ctx)}</body></html>`;
+  })();
 
 mkdirSync(join(ROOT, 'out'), { recursive: true });
-const base = join(ROOT, 'out', `${slug}-ebook-${style}`);
+const base = join(ROOT, 'out', process.env.EBOOK_OUT ?? `${slug}-ebook-${style}`);
 writeFileSync(`${base}.html`, html);
 const common = ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', '--hide-scrollbars', '--virtual-time-budget=3000'];
 execFileSync(chrome, [...common, `--print-to-pdf=${base}.pdf`, '--no-pdf-header-footer', pathToFileURL(`${base}.html`).href], { stdio: 'ignore' });

@@ -1,0 +1,197 @@
+{
+  "title": "Returns and Exchanges at the Counter",
+  "subtitle": "Policy se faisla, kharab item par mana nahi. Chaar check, original bill se return, aur refund usi raaste.",
+  "learn": [
+    "Store policy aur customer ke haq ka farak",
+    "Return se pehle chaar check",
+    "POS mein return aur refund ka sahi tareeka"
+  ],
+  "readTime": "5 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Returns and Exchanges at the Counter",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Faisla kaun karta hai?"
+        },
+        {
+          "t": "p",
+          "text": "Somvaar subah, Arjun teen din pehle li hui shirt laate hain: size chhota hai. Counter par har return ya exchange ek hi sawaal se shuru hota hai: kya customer ka mann badla hai, ya item kharab hai? Dono ke niyam alag hain."
+        },
+        {
+          "t": "two",
+          "leftTitle": "Mann badla (size, pasand)",
+          "left": [
+            "Store ki policy tay karti hai: kitne din, kaunse items",
+            "Exchange, refund ya credit note: policy ke hisaab se",
+            "Policy bahar ho, toh reason ke saath vinamrata se mana, ya supervisor"
+          ],
+          "rightTitle": "Item kharab nikla",
+          "right": [
+            "Customer ka haq: refund, replacement ya repair",
+            "'No return, no exchange' bolkar mana nahi",
+            "Supervisor ko bulaaiye; store SOP se aage"
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Kyun zaroori hai",
+          "text": "Reported cases mein consumer commissions ne kharab saamaan ka return 'no return policy' ke naam par mana karne ko unfair trade practice aur deficiency in service maana hai."
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Return",
+              "Item wapas, paisa wapas (policy ke hisaab se)."
+            ],
+            [
+              "Exchange",
+              "Item badalna: size, rang ya doosra item."
+            ],
+            [
+              "Credit note",
+              "Store ka likhit credit; aage ki khareed mein lagta hai."
+            ],
+            [
+              "Original bill",
+              "Jis bill se item khareeda gaya; return isi se juda hota hai."
+            ],
+            [
+              "Final sale",
+              "Aise items jin par return ya exchange nahi (policy mein likha ho)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Kya karein",
+          "title": "Chaar check, phir POS"
+        },
+        {
+          "t": "checks",
+          "title": "Return se pehle",
+          "cols": 2,
+          "items": [
+            "Bill, ya POS mein us purchase ka record",
+            "Policy ke din ke andar",
+            "Tag laga, unused, bina dhula",
+            "Item policy mein (innerwear, final sale aksar bahar)"
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Return hamesha POS mein original bill se jodkar kijiye, haath se minus entry karke nahi. Tab tax, offer aur stock sahi palat-te hain, aur bill par record rehta hai. Offer wale item (jaise Buy 2 Get 1) ka refund bhi POS calculate karta hai, aap nahi."
+        },
+        {
+          "t": "table",
+          "title": "Paisa usi raaste wapas",
+          "head": [
+            "Customer ne kaise diya",
+            "Refund kaise",
+            "Dhyaan dein"
+          ],
+          "rows": [
+            [
+              "Card",
+              "Usi card par",
+              "Bank ke hisaab se kuch din lag sakte hain; customer ko bataiye"
+            ],
+            [
+              "UPI",
+              "Usi UPI / account par",
+              "Refund ka reference customer ko dijiye"
+            ],
+            [
+              "Cash",
+              "Cash",
+              "Drawer mein ginti ke saath"
+            ],
+            [
+              "Card / UPI",
+              "Cash mein nahi (apne man se)",
+              "Policy kuch aur kahe, toh supervisor tay karenge"
+            ]
+          ],
+          "hl": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Counter par",
+          "title": "Kya kahein, kab supervisor"
+        },
+        {
+          "t": "ifthen",
+          "title": "Aam situations",
+          "rows": [
+            {
+              "if": "Size badalna hai, sab check theek",
+              "do": "POS mein exchange, original bill se",
+              "say": "Sir, bada size dekh leti hoon, exchange abhi ho jaayega."
+            },
+            {
+              "if": "Policy ke din nikal gaye",
+              "do": "Reason bataiye, supervisor se confirm",
+              "say": "Sir, yeh item policy ke dinon se bahar hai. Main supervisor se ek baar confirm kar leti hoon."
+            },
+            {
+              "if": "Item kharab nikla",
+              "do": "Mana nahi; supervisor, store SOP",
+              "say": "Sorry sir, main abhi supervisor ko bulaati hoon."
+            },
+            {
+              "if": "Bill nahi, record bhi nahi mila",
+              "do": "Khud return nahi; supervisor",
+              "say": "Sir, bina record ke main return nahi kar sakti; supervisor se baat karwa deti hoon."
+            },
+            {
+              "if": "Card ka payment, customer cash maange",
+              "do": "Refund usi raaste; policy supervisor",
+              "say": "Ma'am, refund usi card par jaayega; yahi store ka tareeka hai."
+            }
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Kabhi nahi",
+          "left": [
+            "Kharab item par 'no return, no exchange'",
+            "Card ya UPI ka refund apne man se cash mein",
+            "Bina bill ya record ke return",
+            "Haath se minus entry"
+          ],
+          "rightTitle": "Hamesha",
+          "right": [
+            "Chaar check pehle",
+            "Original bill se return",
+            "Refund usi raaste",
+            "Shak ho toh supervisor"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Return original bill se, refund usi raaste.",
+          "hl": "usi raaste",
+          "sub": "Kharab item par 'no return' nahi; faisla supervisor ke saath."
+        }
+      ]
+    }
+  ]
+}

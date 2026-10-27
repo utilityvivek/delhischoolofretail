@@ -1,0 +1,203 @@
+{
+  "title": "Folding and Hanging Standards",
+  "subtitle": "Har piece ek hi tareeke se fold aur hang ho, to section saaf dikhta hai, customer ko size jaldi milta hai, aur product achha lagta hai.",
+  "learn": [
+    "T-shirt ka standard fold",
+    "Stack aur rail ke rules",
+    "Recovery aur galti theek karna"
+  ],
+  "readTime": "4 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Folding & hanging",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Saturday ka bikhra section"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Saturday shaam customers ne T-shirt ke stack khol kar dekhe, aur rail par shirts ulte-seedhe latak gaye. Ritu ka section bikhra dikha, aur customers aage nikal gaye. Standard se set karke aur har ghante round lekar, agle Saturday rush mein bhi section saaf raha."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Folding board",
+              "Ek plate jis par har piece ek hi size mein fold hota hai."
+            ],
+            [
+              "Stack",
+              "Table ya shelf par ek product ke folded pieces ki line."
+            ],
+            [
+              "Size marker",
+              "Rail par size batane wala divider (S, M, L, XL)."
+            ],
+            [
+              "Recovery",
+              "Customer ke dekhne ke baad section ko wapas standard mein laana."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Har piece, ek hi tareeke se.",
+          "hl": "ek hi tareeke",
+          "sub": "Store ka VM guide hi standard hai"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Cheat sheet",
+          "title": "Fold aur hang kaise karein"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Shirt ulti rakhiye",
+              "d": "Saamne wala hissa neeche."
+            },
+            {
+              "t": "Folding board lagaiye",
+              "d": "Collar ke neeche, beech mein."
+            },
+            {
+              "t": "Dono side andar",
+              "d": "Sleeves ke saath, board ke upar."
+            },
+            {
+              "t": "Neeche se upar",
+              "d": "Board nikaal kar seedha kijiye."
+            },
+            {
+              "t": "Logo saamne",
+              "d": "Stack mein logo aur fold wala kinara customer ki taraf."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Stack aur rail",
+          "head": [
+            "Kahan",
+            "Standard",
+            "Galti"
+          ],
+          "rows": [
+            [
+              "Stack",
+              "Ek size ka fold, kinare ek line mein",
+              "Tedhe, alag size ke pieces"
+            ],
+            [
+              "Stack",
+              "Chhota size upar, bada neeche",
+              "Size mix"
+            ],
+            [
+              "Stack",
+              "Height: VM guide jitni",
+              "Bahut ooncha, girta hua stack"
+            ],
+            [
+              "Rail",
+              "Ek type ke hanger, hook ek taraf",
+              "Ulte hook, alag hanger"
+            ],
+            [
+              "Rail",
+              "S se XL, left se right, size marker",
+              "Size mix, marker nahi"
+            ],
+            [
+              "Rail",
+              "Button, zip band, tag andar",
+              "Khule button, latakta tag"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "text": "Face-out arm par sabse aage poora look, peeche wahi product size ke order mein."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Section round sheet"
+        },
+        {
+          "t": "worksheet",
+          "title": "Section ____  Date ____",
+          "text": "Har round mein ✓ ya ✕ lagaiye.",
+          "head": [
+            "Time",
+            "Stack seedhe",
+            "Size order",
+            "Hook ek taraf",
+            "Trial room pieces",
+            "Note"
+          ],
+          "rows": [
+            "11 am",
+            "12 pm",
+            "1 pm",
+            "2 pm",
+            "3 pm"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Rail bahut bhari",
+              "do": "Extra pieces backroom bhejiye."
+            },
+            {
+              "if": "Daag ya phata piece",
+              "do": "Floor par mat rakhiye. Damage mein alag kijiye, manager ko bataiye."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Stack mein kaunsa size upar?"
+            },
+            {
+              "q": "Rail par size ka order?"
+            },
+            {
+              "q": "Recovery round kitni baar?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Chhota size upar, bada neeche.",
+            "S, M, L, XL, left se right.",
+            "Har ghante."
+          ]
+        }
+      ]
+    }
+  ]
+}

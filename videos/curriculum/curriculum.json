@@ -457,8 +457,9 @@
           "slug": "return-aur-exchange-counter-pe",
           "pdf": null,
           "review": true,
-          "status": "todo",
-          "titleHi": "Return aur exchange counter pe"
+          "status": "done",
+          "titleHi": "Return aur exchange counter pe",
+          "lessonSlug": "return-exchange"
         },
         {
           "n": 10,
@@ -466,8 +467,9 @@
           "slug": "queue-ko-tez-chalana",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Queue ko tez chalana"
+          "status": "done",
+          "titleHi": "Queue ko tez chalana",
+          "lessonSlug": "queue-tez"
         },
         {
           "n": 11,
@@ -475,8 +477,9 @@
           "slug": "end-of-day-cash-closing-aur-tally",
           "pdf": "Checklist: end-of-day cash closing",
           "review": false,
-          "status": "todo",
-          "titleHi": "End of day: cash closing aur tally"
+          "status": "done",
+          "titleHi": "End of day: cash closing aur tally",
+          "lessonSlug": "din-ka-hisaab"
         }
       ],
       "titleHi": "Counter pe champion"
@@ -494,8 +497,9 @@
           "slug": "opening-se-pehle-20-minute-ka-floor-walk",
           "pdf": "Checklist: store opening",
           "review": false,
-          "status": "todo",
-          "titleHi": "Opening se pehle: 20 minute ka floor walk"
+          "status": "done",
+          "titleHi": "Opening se pehle: 20 minute ka floor walk",
+          "lessonSlug": "floor-walk"
         },
         {
           "n": 2,
@@ -503,8 +507,9 @@
           "slug": "lights-music-ac-signage-check",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Lights, music, AC, signage check"
+          "status": "done",
+          "titleHi": "Lights, music, AC, signage check",
+          "lessonSlug": "mahaul-check"
         },
         {
           "n": 3,
@@ -512,8 +517,9 @@
           "slug": "opening-huddle-din-ka-plan",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Opening huddle: din ka plan"
+          "status": "done",
+          "titleHi": "Opening huddle: din ka plan",
+          "lessonSlug": "opening-huddle"
         },
         {
           "n": 4,
@@ -521,8 +527,9 @@
           "slug": "peak-hours-ki-taiyaari",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Peak hours ki taiyaari"
+          "status": "done",
+          "titleHi": "Peak hours ki taiyaari",
+          "lessonSlug": "peak-taiyaari"
         },
         {
           "n": 5,
@@ -530,8 +537,9 @@
           "slug": "shift-handover-kuch-chhoote-nahi",
           "pdf": "Template: shift handover note",
           "review": false,
-          "status": "todo",
-          "titleHi": "Shift handover: kuch chhoote nahi"
+          "status": "done",
+          "titleHi": "Shift handover: kuch chhoote nahi",
+          "lessonSlug": "shift-handover"
         },
         {
           "n": 6,
@@ -539,8 +547,9 @@
           "slug": "closing-checklist",
           "pdf": "Checklist: store closing",
           "review": false,
-          "status": "todo",
-          "titleHi": "Closing checklist"
+          "status": "done",
+          "titleHi": "Closing checklist",
+          "lessonSlug": "closing-checklist"
         },
         {
           "n": 7,
@@ -548,8 +557,9 @@
           "slug": "band-karte-waqt-cash-keys-aur-security",
           "pdf": null,
           "review": true,
-          "status": "todo",
-          "titleHi": "Band karte waqt: cash, keys aur security"
+          "status": "done",
+          "titleHi": "Band karte waqt: cash, keys aur security",
+          "lessonSlug": "closing-security"
         }
       ],
       "titleHi": "Store khulna, store band hona"
@@ -567,8 +577,9 @@
           "slug": "grn-basics-po-invoice-aur-maal-milao",
           "pdf": "Checklist: goods receiving (GRN)",
           "review": false,
-          "status": "todo",
-          "titleHi": "GRN basics: PO, invoice aur maal milao"
+          "status": "done",
+          "titleHi": "GRN basics: PO, invoice aur maal milao",
+          "lessonSlug": "grn-basics"
         },
         {
           "n": 2,
@@ -576,8 +587,9 @@
           "slug": "damage-ya-short-maal-kaise-note-karein",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Damage ya short maal: kaise note karein"
+          "status": "done",
+          "titleHi": "Damage ya short maal: kaise note karein",
+          "lessonSlug": "damage-short-delivery"
         },
         {
           "n": 3,
@@ -585,8 +597,9 @@
           "slug": "backroom-ko-organise-rakhna",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Backroom ko organise rakhna"
+          "status": "done",
+          "titleHi": "Backroom ko organise rakhna",
+          "lessonSlug": "backroom-organise"
         },
         {
           "n": 4,
@@ -594,8 +607,9 @@
           "slug": "fifo-aur-fefo-pehle-kya-bikega",
           "pdf": "Poster: FIFO vs FEFO",
           "review": false,
-          "status": "todo",
-          "titleHi": "FIFO aur FEFO: pehle kya bikega"
+          "status": "done",
+          "titleHi": "FIFO aur FEFO: pehle kya bikega",
+          "lessonSlug": "fifo-fefo"
         },
         {
           "n": 5,
@@ -603,17 +617,19 @@
           "slug": "expiry-aur-near-expiry-check",
           "pdf": "Log sheet: expiry check",
           "review": false,
-          "status": "todo",
-          "titleHi": "Expiry aur near-expiry check"
+          "status": "done",
+          "titleHi": "Expiry aur near-expiry check",
+          "lessonSlug": "expiry-check"
         },
         {
           "n": 6,
           "title": "Never an Empty Shelf: Replenishment",
           "slug": "shelf-kabhi-khaali-nahi-replenishment",
-          "pdf": null,
+          "pdf": "Pull list: shelf walk",
           "review": false,
-          "status": "todo",
-          "titleHi": "Shelf kabhi khaali nahi: replenishment"
+          "status": "done",
+          "titleHi": "Shelf kabhi khaali nahi: replenishment",
+          "lessonSlug": "replenishment"
         },
         {
           "n": 7,
@@ -621,8 +637,9 @@
           "slug": "shelf-facing-products-ko-aage-lao",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Shelf facing: products ko aage lao"
+          "status": "done",
+          "titleHi": "Shelf facing: products ko aage lao",
+          "lessonSlug": "shelf-facing"
         },
         {
           "n": 8,
@@ -630,8 +647,9 @@
           "slug": "price-tag-aur-mrp-sahi-dikhna",
           "pdf": null,
           "review": true,
-          "status": "todo",
-          "titleHi": "Price tag aur MRP sahi dikhna"
+          "status": "done",
+          "titleHi": "Price tag aur MRP sahi dikhna",
+          "lessonSlug": "price-tag-mrp"
         },
         {
           "n": 9,
@@ -639,8 +657,9 @@
           "slug": "cycle-count-roz-thoda-thoda",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Cycle count: roz thoda thoda"
+          "status": "done",
+          "titleHi": "Cycle count: roz thoda thoda",
+          "lessonSlug": "cycle-count"
         },
         {
           "n": 10,
@@ -648,8 +667,9 @@
           "slug": "stock-transfer-aur-vendor-return",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Stock transfer aur vendor return"
+          "status": "done",
+          "titleHi": "Stock transfer aur vendor return",
+          "lessonSlug": "stock-transfer-rtv"
         }
       ],
       "titleHi": "Stock ki samajh"
@@ -667,8 +687,9 @@
           "slug": "vm-kyun-zaroori-hai",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "VM kyun zaroori hai"
+          "status": "done",
+          "titleHi": "VM kyun zaroori hai",
+          "lessonSlug": "vm-kyun"
         },
         {
           "n": 2,
@@ -676,53 +697,60 @@
           "slug": "planogram-padhna-aur-follow-karna",
           "pdf": "Cheat sheet: reading a planogram",
           "review": false,
-          "status": "todo",
-          "titleHi": "Planogram padhna aur follow karna"
+          "status": "done",
+          "titleHi": "Planogram padhna aur follow karna",
+          "lessonSlug": "planogram"
         },
         {
           "n": 3,
           "title": "Eye Level Is Buy Level",
           "slug": "eye-level-buy-level",
-          "pdf": null,
+          "pdf": "Cheat sheet: shelf zones",
           "review": false,
-          "status": "todo",
-          "titleHi": "Eye level, buy level"
+          "status": "done",
+          "titleHi": "Eye level, buy level",
+          "lessonSlug": "eye-level"
         },
         {
           "n": 4,
           "title": "Folding and Hanging Standards",
           "slug": "folding-aur-hanging-standards",
-          "pdf": "Guide: folding standards",
+          "pdf": "Cheat sheet: folding and hanging standards",
           "review": false,
-          "status": "todo",
-          "titleHi": "Folding aur hanging standards"
+          "status": "done",
+          "titleHi": "Folding aur hanging standards",
+          "lessonSlug": "folding-hanging-doc",
+          "voxSlug": "folding-hanging"
         },
         {
           "n": 5,
           "title": "The Simple Rule of Colour Blocking",
           "slug": "colour-blocking-ka-simple-rule",
-          "pdf": null,
+          "pdf": "Cheat sheet: colour blocking a wall",
           "review": false,
-          "status": "todo",
-          "titleHi": "Colour blocking ka simple rule"
+          "status": "done",
+          "titleHi": "Colour blocking ka simple rule",
+          "lessonSlug": "colour-blocking"
         },
         {
           "n": 6,
           "title": "Entrance and Window Displays",
           "slug": "entrance-aur-window-display",
-          "pdf": null,
+          "pdf": "Cheat sheet: window and entrance",
           "review": false,
-          "status": "todo",
-          "titleHi": "Entrance aur window display"
+          "status": "done",
+          "titleHi": "Entrance aur window display",
+          "lessonSlug": "window-entrance"
         },
         {
           "n": 7,
           "title": "Mannequin Styling Basics",
           "slug": "mannequin-styling-basics",
-          "pdf": null,
+          "pdf": "Cheat sheet: mannequin styling",
           "review": false,
-          "status": "todo",
-          "titleHi": "Mannequin styling basics"
+          "status": "done",
+          "titleHi": "Mannequin styling basics",
+          "lessonSlug": "mannequin-styling"
         },
         {
           "n": 8,

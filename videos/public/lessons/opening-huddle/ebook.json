@@ -1,0 +1,186 @@
+{
+  "title": "The Opening Huddle: Plan for the Day",
+  "subtitle": "Store khulne se pehle 10 minute ki standing meeting. Paanch points, ek team, ek plan.",
+  "learn": [
+    "Opening huddle kya hai aur kyon zaroori hai",
+    "Huddle ke paanch points, ek example ke saath",
+    "ATV kya hai aur kaise nikalte hain"
+  ],
+  "readTime": "4 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · The Opening Huddle",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "10 minute, ek plan"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Saturday subah 10:45, mall ka ek electronics store. Store manager Vikram poori team ko billing counter ke paas bulaate hain. Sab khade hain, phone pocket mein. Das minute mein poori team ko pata hai ki aaj kya karna hai."
+        },
+        {
+          "t": "p",
+          "text": "Opening huddle ek chhoti standing meeting hai jo store khulne se pehle hoti hai. Iska kaam hai poori team ko ek hi plan par laana: kal kaisa gaya, aaj ka target kya hai, focus kis cheez par hai, kaun kahan khada hoga, aur aaj ka ek service tip. Huddle roz, ek hi time par, aur chhota hona chahiye."
+        },
+        {
+          "t": "terms",
+          "title": "Kuch words, aasaan bhasha mein",
+          "items": [
+            [
+              "Huddle",
+              "Khulne se pehle 10 minute ki standing team meeting."
+            ],
+            [
+              "Target",
+              "Aaj kitni sale karni hai, store ke plan ke hisaab se."
+            ],
+            [
+              "KPI",
+              "Key performance indicator: ek number jisse kaam ka result mapa jaata hai."
+            ],
+            [
+              "ATV",
+              "Average transaction value: ek bill ki average value."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Paanch points",
+          "title": "Huddle mein kya bolein"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Kal ka result",
+              "d": "Kal ki sale aur target, aur ek achhi baat jo kisi ne ki.",
+              "ex": "Kal ₹1,82,000, target ₹2,00,000: 91%. Priya ne 3 extended warranty bechi."
+            },
+            {
+              "t": "Aaj ka target",
+              "d": "Aaj ka target, aur use chhote hisson mein todiye.",
+              "ex": "₹2,10,000, matlab har ghante lagbhag ₹19,000."
+            },
+            {
+              "t": "Aaj ka focus",
+              "d": "Ek product ya offer, aur ek KPI.",
+              "ex": "Naye headphones ka launch, aur ATV."
+            },
+            {
+              "t": "Kaun kahan",
+              "d": "Har associate ki jagah aur break ka time.",
+              "ex": "Priya: mobiles, Ritu: audio. Lunch 2–3 aur 3–4."
+            },
+            {
+              "t": "Ek service tip",
+              "d": "Ek chhoti, kaam ki baat jo aaj sab karenge.",
+              "ex": "Har customer ko turant eye contact aur smile ke saath greet kijiye."
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "title": "ATV kaise nikaalein",
+          "nodes": [
+            {
+              "label": "Kal ki total sale",
+              "value": "₹1,82,000",
+              "op": "÷"
+            },
+            {
+              "label": "Bills",
+              "value": "70",
+              "op": "="
+            },
+            {
+              "label": "ATV",
+              "value": "₹2,600",
+              "hl": true
+            }
+          ],
+          "caption": "ATV badhane ke liye har bill mein sahi add-on suggest kijiye, jaise warranty ya accessory."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Sahi tareeka",
+          "title": "Huddle chhota aur positive"
+        },
+        {
+          "t": "verdicts",
+          "items": [
+            {
+              "ok": true,
+              "text": "Shabaash Priya, kal teen warranty!",
+              "why": "Achhe kaam ko sabke saamne pehchaaniye."
+            },
+            {
+              "ok": false,
+              "text": "Rohit, kal tumne phir galti ki.",
+              "why": "Galti par baat baad mein, akele mein."
+            },
+            {
+              "ok": true,
+              "text": "Aaj har ghante lagbhag ₹19,000.",
+              "why": "Bada target chhote hisson mein samajh aata hai."
+            },
+            {
+              "ok": false,
+              "text": "Bees minute ki lambi speech.",
+              "why": "10 minute, 5 points. Phir store kholiye."
+            }
+          ]
+        },
+        {
+          "t": "script",
+          "title": "Manager ka huddle card (print kijiye)",
+          "cut": "Kaat kar huddle board ke paas rakhiye",
+          "head": "Opening huddle · 10 minute",
+          "rows": [
+            {
+              "tag": "1",
+              "cue": "Kal ka result",
+              "reply": "Sale vs target, aur ek shabaash."
+            },
+            {
+              "tag": "2",
+              "cue": "Aaj ka target",
+              "reply": "Total, aur har ghante ka hissa."
+            },
+            {
+              "tag": "3",
+              "cue": "Aaj ka focus",
+              "reply": "Ek product ya offer, ek KPI."
+            },
+            {
+              "tag": "4",
+              "cue": "Kaun kahan",
+              "reply": "Jagah aur break ka time."
+            },
+            {
+              "tag": "5",
+              "cue": "Ek service tip",
+              "reply": "Phir: koi question?"
+            }
+          ],
+          "foot": "Khade hokar · roz ek hi time"
+        }
+      ]
+    }
+  ]
+}

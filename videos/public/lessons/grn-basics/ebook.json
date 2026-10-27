@@ -1,0 +1,183 @@
+{
+  "title": "GRN Basics: Match the PO, Invoice and Goods",
+  "subtitle": "Vendor ka maal store mein lene se pehle teen cheezein milaaiye: PO, invoice aur asli maal. Sign tabhi, jab sab mel khaaye.",
+  "learn": [
+    "GRN, PO aur invoice ka matlab",
+    "Three-way match kaise karte hain",
+    "Kam, zyada ya galat rate par kya karein"
+  ],
+  "readTime": "5 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · GRN Basics",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Sign ka matlab hai: maal poora aur sahi"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Subah gyaarah baje vendor ki gaadi se nau carton utre. Delivery wala jaldi mein tha: \"Madam, bas yahan sign kar dijiye.\" Bina gine sign hota, to L size ke do kam piece aur ek extra item bhi store ke stock mein chadh jaate, aur vendor ko poora payment chala jaata."
+        },
+        {
+          "t": "terms",
+          "title": "Teen shabd jo roz kaam aayenge",
+          "items": [
+            [
+              "PO (Purchase Order)",
+              "Store ne vendor se kya, kitna aur kis rate par maanga tha."
+            ],
+            [
+              "Invoice",
+              "Vendor ka bill: uske hisaab se kya bheja, kitna, kis rate par."
+            ],
+            [
+              "GRN (Goods Receipt Note)",
+              "Store ka record ki asal mein kya aur kitna mila. Isi se stock badhta hai aur vendor ka payment banta hai."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "PO, invoice aur maal: teeno mel khaayein, tabhi maal stock mein.",
+          "hl": "teeno mel khaayein,",
+          "sub": "Ise three-way match kehte hain"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Tareeka",
+          "title": "Receiving ke paanch kadam"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Cartons giniye",
+              "d": "Invoice ya challan par likhe cartons se milaaiye. Seal aur tape dekhiye; phata ya geela carton ho to wahin note kijiye."
+            },
+            {
+              "t": "Item-wise ginti",
+              "d": "Carton kholkar har item, har size, har colour alag giniye. Invoice ki har line haath ke maal se milaaiye."
+            },
+            {
+              "t": "Rate check",
+              "d": "Invoice ka rate PO ke rate se milaaiye. Zyada ho to bina manager se poochhe accept mat kijiye."
+            },
+            {
+              "t": "Fark note",
+              "d": "GRN mein wahi likhiye jo asal mein aaya. Kam ya zyada maal invoice par note kijiye; jo item PO mein nahi tha, alag rakhiye aur manager ko bataaiye."
+            },
+            {
+              "t": "Phir sign, phir system",
+              "d": "Sab milne ke baad hi sign: naam, date aur time ke saath. GRN usi din system mein."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Udaaharan: three-way match",
+          "head": [
+            "Item",
+            "PO",
+            "Invoice",
+            "Aaya",
+            "GRN mein"
+          ],
+          "rows": [
+            [
+              "Kurta M · blue",
+              "20",
+              "20",
+              "20",
+              "20 ✓"
+            ],
+            [
+              "Kurta L · blue",
+              "20",
+              "20",
+              "18",
+              "18 (2 kam, note)"
+            ],
+            [
+              "Kurta XL · blue",
+              "10",
+              "10",
+              "10",
+              "10 ✓"
+            ],
+            [
+              "Dupatta · red",
+              "—",
+              "5",
+              "5",
+              "Hold (PO mein nahi)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Agar aisa ho",
+          "title": "Fark mile to kya karein"
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Delivery wala jaldi sign maange",
+              "do": "Politely ginti poori hone tak rukne ko kahiye. Sign ka matlab hai maal poora aur sahi mila.",
+              "say": "Bas das minute, ginti karke turant sign karti hoon."
+            },
+            {
+              "if": "Kuch piece kam aaye",
+              "do": "GRN mein utna hi likhiye jitna aaya. Fark invoice par note kijiye, delivery wale ko dikhaaiye aur manager ko bataaiye.",
+              "say": "L size ke do piece kam hain, maine invoice par likh diya hai."
+            },
+            {
+              "if": "Aisa item aaya jo PO mein nahi tha",
+              "do": "Stock mein mat lijiye. Alag rakhiye aur manager ke approval ka intezaar kijiye.",
+              "say": "Yeh item order mein nahi tha, manager se confirm karke hi lenge."
+            },
+            {
+              "if": "Invoice ka rate PO se zyada hai",
+              "do": "Accept karne se pehle manager se poochhiye.",
+              "say": "Rate PO se alag hai, main manager se check karti hoon."
+            }
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Goods receiving (GRN) checklist (print kijiye)",
+          "cols": 2,
+          "items": [
+            "PO number invoice par hai",
+            "Cartons ki ginti mili",
+            "Seal aur tape theek",
+            "Phata / geela carton note kiya",
+            "Item-wise ginti (size, colour)",
+            "Invoice ki har line mili",
+            "Rate PO se mila",
+            "Kam / zyada invoice par note",
+            "Extra item alag, manager ko bataya",
+            "Sign: naam, date, time",
+            "GRN usi din system mein",
+            "Receiver: ________"
+          ]
+        }
+      ]
+    }
+  ]
+}

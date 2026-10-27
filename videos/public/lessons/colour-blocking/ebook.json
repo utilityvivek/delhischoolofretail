@@ -1,0 +1,194 @@
+{
+  "title": "The Simple Rule of Colour Blocking",
+  "subtitle": "Ek rang ke saare products ek block mein. Wall door se saaf dikhti hai, aur customer apna rang turant pakadta hai.",
+  "learn": [
+    "Colour block kya hai",
+    "Rang aur size ka order",
+    "Recovery aur khaali rang"
+  ],
+  "readTime": "4 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · Colour blocking",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Carton se seedha wall par"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Sports store mein nayi polo T-shirts kai rangon mein aayin. Harpreet ne jaise carton khula, waise hi wall par laga di. Wall bikhri dikhi aur customers ko apna rang dhoondhna mushkil hua. Colour block banane ke baad, customers door se hi apna rang dekh kar seedhe wall par aaye."
+        },
+        {
+          "t": "terms",
+          "title": "Chaar shabd",
+          "items": [
+            [
+              "Colour block",
+              "Ek rang ke saare products ek saath, ek column mein."
+            ],
+            [
+              "Khada block",
+              "Upar shelf se neeche rail tak ek hi rang."
+            ],
+            [
+              "Neutral",
+              "White, grey, black jaise rang; apne group mein."
+            ],
+            [
+              "VM guide",
+              "Store ka visual merchandising guide. Order alag ho to wahi follow."
+            ]
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Ek rang, ek block.",
+          "hl": "ek block",
+          "sub": "Upar se neeche, halke se gehre"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Cheat sheet",
+          "title": "Wall kaise set karein"
+        },
+        {
+          "t": "numbered",
+          "items": [
+            {
+              "t": "Rang alag kijiye",
+              "d": "Har rang ke pieces ek jagah nikaal lijiye."
+            },
+            {
+              "t": "Khade block",
+              "d": "Har rang ka ek column: shelf se rail tak."
+            },
+            {
+              "t": "Halke se gehre",
+              "d": "Left se right: peela, aasmaani, laal, navy (ya VM guide ka order)."
+            },
+            {
+              "t": "Neutral aur print",
+              "d": "White, grey, black ek group; check / print ka apna block."
+            },
+            {
+              "t": "Size order",
+              "d": "Stack mein chhota upar; rail par S se XL."
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "title": "Sahi aur galat",
+          "head": [
+            "Kya dekhein",
+            "Sahi",
+            "Galat"
+          ],
+          "rows": [
+            [
+              "Block",
+              "Ek column, ek rang",
+              "Rang mix"
+            ],
+            [
+              "Order",
+              "Halke se gehre, left se right",
+              "Koi bhi order"
+            ],
+            [
+              "Neutral",
+              "Ek saath, apne group mein",
+              "Rangon ke beech bikhre"
+            ],
+            [
+              "Gap",
+              "Refill ya manager",
+              "Doosra rang bhar diya"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "text": "Recovery round mein pehle yahi dekhiye: kisi block mein doosre rang ka piece to nahi?"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Practice",
+          "title": "Wall check sheet"
+        },
+        {
+          "t": "worksheet",
+          "title": "Wall ____  Date ____",
+          "text": "Har block ke liye ✓ ya ✕ lagaiye.",
+          "head": [
+            "Block / rang",
+            "Ek hi rang",
+            "Order sahi",
+            "Size order",
+            "Gap nahi",
+            "Note"
+          ],
+          "rows": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Block mein doosre rang ka piece",
+              "do": "Usi waqt apne block mein wapas."
+            },
+            {
+              "if": "Koi rang khatam",
+              "do": "Backroom se refill; stock nahi to manager, aur VM guide se block adjust."
+            }
+          ]
+        },
+        {
+          "t": "quiz",
+          "title": "Khud se poochhiye",
+          "items": [
+            {
+              "q": "Rang ka order kya hai?"
+            },
+            {
+              "q": "Neutral rang kahan rakhein?"
+            },
+            {
+              "q": "Rang khatam ho to gap mein kya?"
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "items": [
+            "Halke se gehre, left se right (ya VM guide ka order).",
+            "Ek saath, apne group mein.",
+            "Koi bhi rang nahi; refill ya manager."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "title": "Lights, Music, AC and Signage Check",
+  "subtitle": "Customer product dekhne se pehle roshni, awaaz, thandak aur board mehsoos karta hai. Roz, khulne se pehle, chaar check.",
+  "learn": [
+    "Store ka maahaul kyon pehle mehsoos hota hai",
+    "Lights, music, AC aur signage: har ek mein kya dekhein",
+    "Kya khud theek karein, kya report karein"
+  ],
+  "readTime": "4 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · Lights, Music, AC and Signage",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Store ka maahaul"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Somvaar subah 10:35, mall ka ek sports store. Shutter abhi upar hua hai. Associate Rohit ka kaam hai store ka maahaul taiyaar karna: lights, music, AC aur signage, taaki 11 baje pehla customer andar aaye toh store sahi lage."
+        },
+        {
+          "t": "p",
+          "text": "Customer andar aate hi, product dekhne se pehle, yeh chaar cheezein mehsoos karta hai: roshni, awaaz, thandak aur board. Isliye yeh check roz, store khulne se pehle, ek tay kram mein hota hai. Kaun karega aur kab, yeh store manager tay karte hain."
+        },
+        {
+          "t": "cards",
+          "cols": 4,
+          "items": [
+            {
+              "icon": "bolt",
+              "t": "Lights",
+              "d": "Har section mein roshni, display par spotlight."
+            },
+            {
+              "icon": "volume",
+              "t": "Music",
+              "d": "Approved playlist, baat ho sake itni awaaz."
+            },
+            {
+              "icon": "space",
+              "t": "AC",
+              "d": "Khulne se pehle chalu, SOP ka temperature."
+            },
+            {
+              "icon": "tag",
+              "t": "Signage",
+              "d": "Sirf aaj ka offer, saare board seedhe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Chaar check",
+          "title": "Kya dekhein, kya karein"
+        },
+        {
+          "t": "ifthen",
+          "rows": [
+            {
+              "if": "Ek spotlight ya light band hai",
+              "do": "Maintenance ko report kijiye; tab tak zaroori product roshni wali jagah rakhiye.",
+              "say": "Sneaker wall ki ek spotlight band hai, report kar diya hai."
+            },
+            {
+              "if": "Music bahut tez hai ya galat playlist",
+              "do": "Store ki approved playlist lagaaiye; counter se baat karke volume check kijiye.",
+              "say": "Ab baat aaraam se ho rahi hai?"
+            },
+            {
+              "if": "Store garam hai",
+              "do": "AC khulne se pehle chalu kijiye; mall ka central AC ho toh facility team ko bataaiye.",
+              "say": "AC chalu hai, temperature SOP ke hisaab se."
+            },
+            {
+              "if": "Purana offer poster laga hai",
+              "do": "Turant hataaiye; aaj ka offer manager se confirm kijiye.",
+              "say": "Aaj kaun sa offer chal raha hai, confirm kar dijiye."
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "icon": "star",
+          "title": "Purana offer, nayi behas",
+          "text": "Deewar par laga purana offer dekhkar customer wahi daam maangega. Billing par mana karna padega, aur bharosa toot jaayega. Offer khatam hote hi poster hatna chahiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Roz ka check",
+          "title": "Theek kijiye ya report kijiye"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Khud theek kijiye",
+            "Report kijiye"
+          ],
+          "rows": [
+            [
+              "Volume kam ya zyaada karna",
+              "Fuse ya kharab light"
+            ],
+            [
+              "Approved playlist lagaana",
+              "AC thanda nahi kar raha"
+            ],
+            [
+              "AC chalu karna",
+              "Digital screen band"
+            ],
+            [
+              "Purana poster hataana",
+              "Toota hua sign ya board"
+            ],
+            [
+              "Tedha sign seedha karna",
+              "Mall ka central AC ya bijli"
+            ]
+          ]
+        },
+        {
+          "t": "worksheet",
+          "title": "Roz ka maahaul check (print kijiye)",
+          "text": "Har subah khulne se pehle bhariye.",
+          "head": [
+            "Check",
+            "Theek?",
+            "Kya kiya",
+            "Report kiya (kisko)"
+          ],
+          "rows": [
+            "Lights aur spotlights",
+            "Music: playlist aur volume",
+            "AC",
+            "Offer aur sale signage",
+            "Digital screen, timing board, trial room sign"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export const Checklist: React.FC<{ scene: Extract<Scene, { type: 'checklist' }> 
   const L = useLayout();
   const R = L.isReel;
   const v = scene.visual;
-  const starts = scene.items.map((it, i) => at(it.at, checkDelay(i)));
+  const starts = scene.items.map((it, i) => at(it.at, checkDelay(i)) + Math.round((it.delay ?? 0) * fps));
   const board = spring({ frame, fps, config: SPRING.soft });
   const box = R ? 58 : 56;
 

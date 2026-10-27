@@ -66,8 +66,15 @@ import { MerchantCheck, PendingHold, PinFlow, StampRecap, TwoScreens } from './s
 import { CoinRecap, CountUp, NoteDrop, OneDeal, StepRail } from './scenes/Cash';
 import { MythFlip, NoteCheck, PosterRecap, SuspectFlow, WrongWays } from './scenes/NoteCheck';
 import { VoidPos, VoidTime } from './scenes/Void';
+import { RefundRoute } from './scenes/Returns';
 import { AuditLog, BillBuild, CouponCheck, CouponRecap, ForkPath, SavingSay, Stakes } from './scenes/Offer';
-import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
+import { DocColour } from './scenes/Colour';
+import { DocStorefront } from './scenes/Storefront';
+import { DocMannequin } from './scenes/MannequinStudio';
+import { DocRecap } from './scenes/Whiteboard';
+import { DocSigns } from './scenes/Signs';
+import { VoxLook, VoxPhoto, VoxTitle, VoxFold, VoxStack, VoxRail, VoxFaceout, VoxIfThen, VoxList } from './scenes/Vox';
+import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocTally, DocRoute, DocSwitch, DocKeys, DocMatch, DocChallan, DocPlan, DocShelf, DocFifo, DocFace, DocMrp, DocCount, DocTransfer, DocWindow, DocPlano, DocZones, DocBoard, DocHours, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
 import { Copyright, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
@@ -167,6 +174,7 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'auditlog': return <AuditLog scene={scene} />;
     case 'savingsay': return <SavingSay scene={scene} />;
     case 'couponrecap': return <CouponRecap scene={scene} />;
+    case 'refundroute': return <RefundRoute scene={scene} />;
     case 'voidpos': return <VoidPos scene={scene} />;
     case 'voidtime': return <VoidTime scene={scene} />;
     case 'docshot': return <DocShot scene={scene} />;
@@ -195,6 +203,37 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'docqueue': return <DocQueue scene={scene} />;
     case 'dochourglass': return <DocHourglass scene={scene} />;
     case 'docreceipt': return <DocReceipt scene={scene} />;
+    case 'doctally': return <DocTally scene={scene} />;
+    case 'docroute': return <DocRoute scene={scene} />;
+    case 'docswitch': return <DocSwitch scene={scene} />;
+    case 'dockeys': return <DocKeys scene={scene} />;
+    case 'docmatch': return <DocMatch scene={scene} />;
+    case 'docchallan': return <DocChallan scene={scene} />;
+    case 'docplan': return <DocPlan scene={scene} />;
+    case 'docshelf': return <DocShelf scene={scene} />;
+    case 'docfifo': return <DocFifo scene={scene} />;
+    case 'docface': return <DocFace scene={scene} />;
+    case 'docmrp': return <DocMrp scene={scene} />;
+    case 'doccount': return <DocCount scene={scene} />;
+    case 'doctransfer': return <DocTransfer scene={scene} />;
+    case 'docwindow': return <DocWindow scene={scene} />;
+    case 'docplano': return <DocPlano scene={scene} />;
+    case 'doczones': return <DocZones scene={scene} />;
+    case 'doccolour': return <DocColour scene={scene} />;
+    case 'docstorefront': return <DocStorefront scene={scene} />;
+    case 'docmannequin': return <DocMannequin scene={scene} />;
+    case 'docrecap': return <DocRecap scene={scene} />;
+    case 'docsigns': return <DocSigns scene={scene} />;
+    case 'voxphoto': return <VoxLook.Provider value={!!scene.plain}><VoxPhoto scene={scene} /></VoxLook.Provider>;
+    case 'voxtitle': return <VoxLook.Provider value={!!scene.plain}><VoxTitle scene={scene} /></VoxLook.Provider>;
+    case 'voxfold': return <VoxLook.Provider value={!!scene.plain}><VoxFold scene={scene} /></VoxLook.Provider>;
+    case 'voxstack': return <VoxLook.Provider value={!!scene.plain}><VoxStack scene={scene} /></VoxLook.Provider>;
+    case 'voxrail': return <VoxLook.Provider value={!!scene.plain}><VoxRail scene={scene} /></VoxLook.Provider>;
+    case 'voxfaceout': return <VoxLook.Provider value={!!scene.plain}><VoxFaceout scene={scene} /></VoxLook.Provider>;
+    case 'voxifthen': return <VoxLook.Provider value={!!scene.plain}><VoxIfThen scene={scene} /></VoxLook.Provider>;
+    case 'voxlist': return <VoxLook.Provider value={!!scene.plain}><VoxList scene={scene} /></VoxLook.Provider>;
+    case 'docboard': return <DocBoard scene={scene} />;
+    case 'dochours': return <DocHours scene={scene} />;
     case 'docphone': return <DocPhone scene={scene} />;
     case 'docaxis': return <DocAxis scene={scene} />;
     case 'docweek': return <DocWeek scene={scene} />;
@@ -205,6 +244,8 @@ function minutesLabel(seconds: number) {
   if (seconds < 75) return '1 min';
   return `${Math.round(seconds / 30) / 2} min`;
 }
+
+const DOC_NATIVE = (t: string) => t.startsWith('doc') || t.startsWith('vox') || t === 'chapter' || t === 'slate' || t === 'stepcard';
 
 export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
   const { fps, durationInFrames } = useVideoConfig();
@@ -231,7 +272,14 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
           <SceneProvider value={{ lesson, ...wins[i] }}>
             {doc ? (
               <DocShell>
-                <SceneBody scene={scene} />
+                {DOC_NATIVE(scene.type) ? <SceneBody scene={scene} /> : (
+                  // a regular device inside a doc lesson: paper insert, laid out on the stage
+                  <AbsoluteFill style={{ background: C.paper }}>
+                    <Shell>
+                      <SceneBody scene={scene} />
+                    </Shell>
+                  </AbsoluteFill>
+                )}
               </DocShell>
             ) : (
               <Shell>

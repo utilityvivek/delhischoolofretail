@@ -6,7 +6,7 @@ import { P } from './palette';
 import { Person, type Arms, type Look, type Mouth } from './Person';
 import { CAST, DEFAULT_CAST, PERSON_VARIANT, managerLook } from './cast';
 import { STORE_BRANDING } from './branding';
-import { TeeTable, SaleCounter, type SaleScreen, CrockeryWall, PendantLamp, TillDesk, HeadphoneWall, LoadedTrolley, ScanCounter, AlertPill, BagShelf, CashDesk, WallClock, cashDeskSpots, EyeTestCorner, OrderDesk, PickupShelf, CheckoutLane, ImpulseRack, QueueLine, BeautyCounter, BeautyWall, TesterTable, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall } from './Fixtures';
+import { TeeTable, SaleCounter, type SaleScreen, CrockeryWall, PendantLamp, TillDesk, HeadphoneWall, LoadedTrolley, ScanCounter, AlertPill, BagShelf, CashDesk, WallClock, cashDeskSpots, EyeTestCorner, OrderDesk, PickupShelf, CheckoutLane, ImpulseRack, QueueLine, BeautyCounter, BeautyWall, TesterTable, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall, ShopFront, Backroom } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
 // position and pose change on script lines ("beats"). The camera follows the
@@ -23,7 +23,7 @@ export type Beat = {
   bubble?: { who: 'associate' | 'customer' | 'manager'; text: string } | null;
   camera?: number | null; // world x to centre on; null = follow the actors
 };
-export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports' | 'beauty' | 'checkout' | 'eyewear' | 'cashdesk' | 'scanlane' | 'gadget' | 'homeware' | 'sale';
+export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electronics' | 'trialroom' | 'luggage' | 'appliances' | 'optical' | 'billing' | 'helpdesk' | 'grocery' | 'ethnic' | 'whitegoods' | 'fashion' | 'sports' | 'beauty' | 'checkout' | 'eyewear' | 'cashdesk' | 'scanlane' | 'gadget' | 'homeware' | 'sale' | 'shopfront' | 'backroom';
 export type Visual = {
   set: SetName;
   cast?: { associate?: string; customer?: string; manager?: string }; // names from cast.ts
@@ -50,6 +50,16 @@ export type Visual = {
   screen?: (SaleScreen & { at?: string; delay?: number })[]; // sale: the customer display (lines, total, savings pill), state by state
   items?: { n: number; at?: string; delay?: number }[]; // sale: folded tees lying on the counter, state by state
   offer?: { text: string; sub?: string }; // sale: the table standee
+  shutter?: { v: number; at?: string; delay?: number }[]; // shopfront: how far the shutter is down (0 up, 1 shut), state by state; the first is the start
+  lightsOff?: { at?: string; delay?: number }; // shopfront: the store lights go out
+  padlock?: { at?: string; delay?: number }; // shopfront: the padlock snaps on the shutter
+  cartons?: number; // backroom: delivered cartons stacked on the floor (default 9)
+  messy?: { at?: string; delay?: number; clean?: { at?: string; delay?: number } }; // backroom: boxes strewn across the floor and racks jumbled (from its cue; `clean` tidies it)
+  shelfGap?: { label?: string; at?: string; delay?: number; refill?: { at?: string; delay?: number } }; // grocery: an empty slot on the bottom row (shown from its cue; `refill` fills it)
+  rackLabels?: boolean; // backroom: bay signs (A MEN, B WOMEN) and shelf numbers on the racks
+  openBox?: { at?: string; delay?: number }; // backroom: a cut-open carton of garments appears on the receiving table
+  torn?: boolean; // backroom: one carton in the stack is torn (appliance: its corner is crushed)
+  backroomKind?: 'apparel' | 'appliance' | 'footwear'; // backroom: brown apparel cartons (default) or white appliance boxes on a pallet
 };
 
 // Free wall spots (left x) for the brand poster or banner in each set.
@@ -77,9 +87,11 @@ const BRAND_SLOTS: Partial<Record<SetName, { x: number; y?: number; w?: number }
   gadget: [{ x: 1520 }],
   homeware: [{ x: 1480 }],
   sale: [{ x: 1880 }],
+  shopfront: [{ x: 1530 }],
+  backroom: [{ x: 1000, y: FLOOR - 640, w: 150 }],
 };
 
-const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300, beauty: 2300, checkout: 2500, eyewear: 2400, cashdesk: 1800, scanlane: 2000, gadget: 1800, homeware: 1800, sale: 2140 };
+const WORLD: Record<SetName, number> = { store: 1600, mall: 2400, footwear: 1600, supermarket: 1700, electronics: 1600, trialroom: 1600, luggage: 1600, appliances: 1600, optical: 1600, billing: 1800, helpdesk: 1600, grocery: 2300, ethnic: 2300, whitegoods: 2300, fashion: 2200, sports: 2300, beauty: 2300, checkout: 2500, eyewear: 2400, cashdesk: 1800, scanlane: 2000, gadget: 1800, homeware: 1800, sale: 2140, shopfront: 1800, backroom: 2000 };
 // each set has its own wall/floor tint so lessons don't all look alike
 const THEME: Record<SetName, { wall: string; floor: string }> = {
   store: { wall: P.wall, floor: P.floor },
@@ -106,6 +118,8 @@ const THEME: Record<SetName, { wall: string; floor: string }> = {
   gadget: { wall: '#EEF0F5', floor: '#DCDFE6' },
   homeware: { wall: '#F7EFE8', floor: '#E7DED4' },
   sale: { wall: '#F3F0F4', floor: '#E2DEE3' },
+  shopfront: { wall: '#3E424C', floor: '#555A65' },
+  backroom: { wall: '#ECE8E0', floor: '#D8D3C9' },
 };
 const SPEED = 330; // world units per second when walking
 
@@ -150,7 +164,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
   const theme = THEME[visual.set];
-  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350, checkout: 560, eyewear: 1770, cashdesk: 1060, scanlane: 1060, gadget: 1160, homeware: 1160, sale: 1500 };
+  const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350, checkout: 560, eyewear: 1770, cashdesk: 1060, scanlane: 1060, gadget: 1160, homeware: 1160, sale: 1500, shopfront: 700, backroom: 1180 };
   const assocInit: Resolved = { x: ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
@@ -230,6 +244,17 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
     ) : null;
   }
 
+  // shopfront: shutter height eases between states; lights and padlock on their cues
+  const cueF = (c?: { at?: string; delay?: number }) => (c ? at(c.at, 0) + Math.round((c.delay ?? 0) * fps) : Infinity);
+  let shutterV = visual.shutter?.[0]?.v ?? 0;
+  (visual.shutter ?? []).slice(1).forEach((e, i) => {
+    const prev = visual.shutter![i].v;
+    const f = cueF(e);
+    if (frame >= f) shutterV = prev + (e.v - prev) * Easing.inOut(Easing.cubic)(Math.min(1, (frame - f) / (fps * 1.6)));
+  });
+  const lightsV = visual.lightsOff ? interpolate(frame - cueF(visual.lightsOff), [0, 3, 5, 10], [1, 0.3, 0.7, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
+  const padlockV = visual.padlock && frame >= cueF(visual.padlock) ? spring({ frame: frame - cueF(visual.padlock), fps, config: SPRING.pop }) : 0;
+
   const speaker = bubble ? (bubble.who === 'associate' ? assoc : bubble.who === 'manager' ? mgr : cust) : null;
 
   return (
@@ -255,6 +280,22 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <FoldTable x={560} folding={folding ? frame * 0.16 : 0} />
             {custEl}
+            {mgrEl}
+          </>
+        ) : visual.set === 'shopfront' ? (
+          <>
+            <ShopFront x={260} width={1180} shutter={shutterV} lights={lightsV} padlock={padlockV} />
+            {assocEl}
+            {custEl}
+            {mgrEl}
+          </>
+        ) : visual.set === 'backroom' ? (
+          <>
+            <Backroom layer="back" kind={visual.backroomKind ?? 'apparel'} x={0} width={2000} cartons={visual.cartons ?? 9} open={false} torn={!!visual.torn} labels={!!visual.rackLabels} messy={visual.messy ? Math.min(frame >= cueF(visual.messy) ? 1 : 0, 1 - interpolate(frame - cueF(visual.messy.clean), [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })) : 0} />
+            {custEl}
+            {assocEl}
+            <Backroom layer="front" kind={visual.backroomKind ?? 'apparel'} x={0} width={2000} cartons={0} open={!!visual.openBox && frame >= cueF(visual.openBox)} torn={false} />
+            {mgrEl}
           </>
         ) : visual.set === 'footwear' ? (
           <>
@@ -278,6 +319,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <TrialRooms x={760} open={visual.trialOpen ?? -1} />
             {assocEl}
             {custEl}
+            {mgrEl}
           </>
         ) : visual.set === 'fashion' ? (
           <>
@@ -289,6 +331,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <BillingCounter x={1110} width={440} />
             {custEl}
+            {mgrEl}
             {measureEl}
           </>
         ) : visual.set === 'gadget' ? (
@@ -299,6 +342,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <CashDesk x={780} width={660} />
             {custEl}
+            {mgrEl}
             {visual.soundSay ? (() => {
               const f = at(visual.soundSay.at, 0) + Math.round((visual.soundSay.delay ?? 0) * fps);
               if (frame < f) return null;
@@ -361,6 +405,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             {assocEl}
             <CashDesk x={680} width={660} print={visual.printing && !(visual.printing.tear !== undefined && frame >= at(visual.printing.at, 0) + Math.round(visual.printing.tear * fps)) ? interpolate(frame - at(visual.printing.at, 0) - Math.round((visual.printing.delay ?? 0) * fps), [0, 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0} />
             {custEl}
+            {mgrEl}
             {(visual.alerts?.items ?? []).map((a, i) => {
               const sp: { x: number; y: number; ax?: number; ay?: number } = cashDeskSpots(680)[a.spot];
               const f = at(visual.alerts?.at, 0) + Math.round((a.delay ?? 0) * fps);
@@ -386,6 +431,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <QueueLine x={1160} count={visual.queue ?? 3} gap={115} />
             {assocEl}
             {custEl}
+            {mgrEl}
             <CheckoutLane x={1560} n={2} open />
             <CheckoutLane x={2060} n={3} open={!!visual.laneOpen} />
             {measureEl}
@@ -452,7 +498,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <BillingCounter x={80} width={400} />
             <Trolley x={560} />
             <HangSign x={1100} width={780} y={FLOOR - 660} text="AISLE 4 · CHAWAL · DAAL · ATTA" />
-            <AisleShelf x={1060} width={680} feature={{ col: 4, price: visual.price ?? '₹199' }} />
+            <AisleShelf x={1060} width={680} feature={{ col: 4, price: visual.price ?? '₹199' }} gapLabel={visual.shelfGap?.label} gap={visual.shelfGap ? (frame >= cueF(visual.shelfGap) ? 1 : 0) * (1 - interpolate(frame - cueF(visual.shelfGap.refill), [0, 18], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })) : 0} />
             <AisleShelf x={1800} width={460} seed={3} />
             {assocEl}
             {custEl}
