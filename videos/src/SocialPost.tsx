@@ -89,10 +89,11 @@ const Brand: React.FC<{ dark?: boolean }> = ({ dark }) => (
   </div>
 );
 
-// full-bleed scene (no card frame, no corner label) for the tip layouts
-const Bleed: React.FC<{ visual: Visual; w: number; h: number }> = ({ visual, w, h }) => (
+// full-bleed scene (no card frame, no corner label) for the tip layouts; `quiet` drops speech
+// bubbles, which the split crop cuts and the cover badges collide with
+const Bleed: React.FC<{ visual: Visual; w: number; h: number; quiet?: boolean }> = ({ visual, w, h, quiet }) => (
   <SceneProvider value={{ lesson: NO_LESSON, startF: 0, endF: 90 }}>
-    <Illustration visual={{ ...visual, label: undefined }} width={w} height={h} bare />
+    <Illustration visual={{ ...visual, label: undefined, beats: quiet ? visual.beats?.map(({ bubble, ...b }) => b) : visual.beats }} width={w} height={h} bare />
   </SceneProvider>
 );
 
@@ -118,7 +119,7 @@ const TipLayout: React.FC<SocialPostProps & { rows: [string, string][] }> = ({ v
     return (
       <AbsoluteFill style={{ background: C.lime, fontFamily: FONT, flexDirection: 'row' }}>
         <div style={{ width: 470, height: 1080, position: 'relative', overflow: 'hidden', background: C.paper }}>
-          {visual ? <Bleed visual={visual} w={470} h={1080} /> : null}
+          {visual ? <Bleed visual={visual} w={470} h={1080} quiet /> : null}
           <span style={{ position: 'absolute', left: 32, top: 36, background: C.ink, color: C.lime, borderRadius: 999, padding: '10px 22px', fontSize: 26, fontWeight: 800, letterSpacing: '0.06em' }}>{num}</span>
         </div>
         <div style={{ flex: 1, padding: '48px 56px 46px', display: 'flex', flexDirection: 'column', gap: 22 }}>
@@ -179,7 +180,7 @@ const TipLayout: React.FC<SocialPostProps & { rows: [string, string][] }> = ({ v
   return (
     <AbsoluteFill style={{ background: C.ink, fontFamily: FONT }}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 560, overflow: 'hidden' }}>
-        {visual ? <Bleed visual={visual} w={1080} h={560} /> : null}
+        {visual ? <Bleed visual={visual} w={1080} h={560} quiet /> : null}
         <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, rgba(21,23,28,0) 55%, ${C.ink} 100%)` }} />
       </div>
       <div style={{ position: 'absolute', left: 56, top: 44, display: 'flex', alignItems: 'center', gap: 14, background: C.ink, borderRadius: 999, padding: '8px 22px 8px 8px' }}>

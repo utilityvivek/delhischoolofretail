@@ -53,7 +53,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 945,
           "focusY": 520
         },
@@ -78,7 +78,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "fashion",
         "zoom": 1.5,
@@ -113,7 +113,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1815,
           "focusY": 520
         },
@@ -138,7 +138,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "ethnic",
         "zoom": 1.5,
@@ -173,7 +173,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1375,
           "focusY": 520
         },
@@ -226,7 +226,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1005,
           "focusY": 520
         },
@@ -251,7 +251,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "trialroom",
         "zoom": 1.5,
@@ -287,7 +287,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 765,
           "focusY": 520
         },
@@ -312,7 +312,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "footwear",
         "zoom": 1.5,
@@ -347,7 +347,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 595,
           "focusY": 520
         },
@@ -407,7 +407,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1015,
           "focusY": 520
         },
@@ -432,7 +432,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "electronics",
         "zoom": 1.5,
@@ -457,7 +457,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 900,
           "focusY": 520
         },
@@ -482,7 +482,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "fashion",
         "zoom": 1.5,
@@ -510,7 +510,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1815,
           "focusY": 520
         },
@@ -570,7 +570,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1185,
           "focusY": 520
         },
@@ -595,7 +595,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "ethnic",
         "zoom": 1.5,
@@ -623,7 +623,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1375,
           "focusY": 520
         },
@@ -648,7 +648,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "luggage",
         "zoom": 1.5,
@@ -676,7 +676,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 845,
           "focusY": 520
         },
@@ -736,7 +736,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 995,
           "focusY": 520
         },
@@ -761,7 +761,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "appliances",
         "zoom": 1.5,
@@ -789,7 +789,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1005,
           "focusY": 520
         },
@@ -814,7 +814,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "optical",
         "zoom": 1.5,
@@ -849,7 +849,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1015,
           "focusY": 520
         },
@@ -902,7 +902,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1015,
           "focusY": 520
         },
@@ -927,7 +927,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "helpdesk",
         "zoom": 1.5,
@@ -955,7 +955,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 925,
           "focusY": 520
         },
@@ -980,7 +980,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "helpdesk",
         "zoom": 1.5,
@@ -1015,7 +1015,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 925,
           "focusY": 520
         },
@@ -1068,7 +1068,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1165,
           "focusY": 520
         },
@@ -1093,7 +1093,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "fashion",
         "zoom": 1.5,
@@ -1121,7 +1121,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1815,
           "focusY": 520
         },
@@ -1146,7 +1146,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "eyewear",
         "zoom": 1.5,
@@ -1174,7 +1174,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1605,
           "focusY": 520
         },
@@ -1224,7 +1224,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1770,
           "focusY": 520
         },
@@ -1249,7 +1249,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "checkout",
         "zoom": 1.5,
@@ -1285,7 +1285,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 725,
           "focusY": 520
         },
@@ -1310,7 +1310,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "cashdesk",
         "zoom": 1.5,
@@ -1338,7 +1338,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 895,
           "focusY": 520
         },
@@ -1391,7 +1391,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 995,
           "focusY": 520
         },
@@ -1416,7 +1416,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "homeware",
         "zoom": 1.5,
@@ -1444,7 +1444,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 995,
           "focusY": 520
         },
@@ -1469,7 +1469,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "cashdesk",
         "zoom": 1.5,
@@ -1497,7 +1497,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 895,
           "focusY": 520
         },
@@ -1552,7 +1552,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1225,
           "focusY": 520
         },
@@ -1577,7 +1577,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "sale",
         "zoom": 1.5,
@@ -1616,7 +1616,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1375,
           "focusY": 520
         },
@@ -1641,7 +1641,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "sports",
         "zoom": 1.5,
@@ -1669,7 +1669,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1365,
           "focusY": 520
         },
@@ -1719,7 +1719,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1060,
           "focusY": 520
         },
@@ -1744,7 +1744,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "billing",
         "zoom": 1.5,
@@ -1772,7 +1772,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1015,
           "focusY": 520
         },
@@ -1797,7 +1797,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "shopfront",
         "zoom": 1.5,
@@ -1827,7 +1827,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 980,
           "focusY": 520
         },
@@ -1877,7 +1877,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1160,
           "focusY": 520
         },
@@ -1902,7 +1902,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "eyewear",
         "zoom": 1.5,
@@ -1930,7 +1930,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1605,
           "focusY": 520
         },
@@ -1955,7 +1955,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "grocery",
         "zoom": 1.5,
@@ -1980,7 +1980,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 820,
           "focusY": 520
         },
@@ -2030,7 +2030,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 820,
           "focusY": 520
         },
@@ -2055,7 +2055,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "supermarket",
         "zoom": 1.5,
@@ -2081,7 +2081,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 900,
           "focusY": 520
         },
@@ -2106,7 +2106,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "supermarket",
         "zoom": 1.5,
@@ -2132,7 +2132,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 900,
           "focusY": 520
         },
@@ -2183,7 +2183,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 900,
           "focusY": 520
         },
@@ -2208,7 +2208,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "store",
         "zoom": 1.5,
@@ -2233,7 +2233,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 780,
           "focusY": 520
         },
@@ -2258,7 +2258,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "sale",
         "zoom": 1.5,
@@ -2290,7 +2290,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1375,
           "focusY": 520
         },
@@ -2340,7 +2340,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1650,
           "focusY": 520
         },
@@ -2365,7 +2365,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "shopfront",
         "zoom": 1.5,
@@ -2395,7 +2395,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 980,
           "focusY": 520
         },
@@ -2420,7 +2420,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "luggage",
         "zoom": 1.5,
@@ -2448,7 +2448,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 845,
           "focusY": 520
         },
@@ -2501,7 +2501,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1015,
           "focusY": 520
         },
@@ -2526,7 +2526,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "backroom",
         "zoom": 1.5,
@@ -2554,7 +2554,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 500,
           "focusY": 520
         },
@@ -2579,7 +2579,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "cover",
       "visual": {
         "set": "backroom",
         "zoom": 1.5,
@@ -2607,7 +2607,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 500,
           "focusY": 520
         },
@@ -2657,7 +2657,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 1350,
           "focusY": 520
         },
@@ -2682,7 +2682,7 @@
           ]
         ]
       },
-      "variant": "split",
+      "variant": "board",
       "visual": {
         "set": "billing",
         "zoom": 1.5,
@@ -2707,7 +2707,7 @@
           }
         ],
         "reel": {
-          "zoom": 1.0,
+          "zoom": 0.85,
           "camera": 850,
           "focusY": 520
         },
