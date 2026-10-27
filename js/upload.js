@@ -141,7 +141,7 @@ export function deleteMediaQuietly(url, key) {
 }
 
 // Each slot remembers the file that is saved in the database. Saved files the
-// instructor removes or replaces are deleted from Bunny only once the change is
+// instructor removes or replaces are deleted from storage only once the change is
 // saved, so leaving without saving never breaks a lesson.
 const slots = new Set();
 

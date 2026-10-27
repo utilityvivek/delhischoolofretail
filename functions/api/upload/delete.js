@@ -1,7 +1,8 @@
 // POST /api/upload/delete  { url, key }
-// Deletes a video from Bunny Stream or a file from Bunny Storage. Instructors
-// can only delete what they uploaded: files live under a folder named after
-// their uid, and videos carry a key signed for their uid at upload time.
+// Deletes a video from Bunny Stream, a course image from R2 or a file from
+// Bunny Storage. Instructors can only delete what they uploaded: files live
+// under a folder named after their uid, and videos carry a key signed for
+// their uid at upload time.
 import { json, handle, requireInstructor, hmacHex, HttpError } from '../../_lib/auth.js';
 
 const VIDEO_RE = /^https:\/\/iframe\.mediadelivery\.net\/(?:embed|play)\/(\d+)\/([0-9a-f-]{36})/i;
@@ -30,6 +31,15 @@ export const onRequestPost = handle(async ({ request, env }) => {
   let parsed;
   try { parsed = new URL(url); } catch { throw new HttpError(400, 'Not a file link'); }
   const path = decodeURIComponent(parsed.pathname.replace(/^\/+/, ''));
+
+  // Course images uploaded since the move to R2
+  const r2Host = String(env.R2_IMAGES_HOST || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  if (env.COURSE_IMAGES && r2Host && parsed.host === r2Host) {
+    if (!new RegExp(`^course-images/${uid}/[^/]+$`).test(path)) throw new HttpError(403, 'You can only delete files you uploaded');
+    await env.COURSE_IMAGES.delete(path);
+    return json({ deleted: true });
+  }
+
   const ownPath = new RegExp(`^(course-images|pdfs)/${uid}/[^/]+$`);
   if (!host || parsed.host !== host || !ownPath.test(path)) {
     throw new HttpError(403, 'You can only delete files you uploaded');

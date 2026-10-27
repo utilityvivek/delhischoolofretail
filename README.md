@@ -88,13 +88,14 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ---
 
-## Instructor uploads (Bunny.net)
+## Instructor uploads (Bunny.net + R2)
 
 Instructors can upload videos, PDFs and course images straight from the course editor.
 
 - **Videos** go from the browser directly to **Bunny Stream** (TUS upload, up to 4 GB). The server only hands out a 6-hour signed upload ticket.
-- **PDFs and images** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (PDF up to 50 MB, image up to 10 MB).
-- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Bunny, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
+- **PDFs** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (up to 50 MB).
+- **Images** (course hero images and company logos, up to 10 MB) go through the same endpoint into the **Cloudflare R2** bucket bound as `COURSE_IMAGES`, served from its custom domain. Until that binding exists they go to Bunny Storage like PDFs. Images uploaded earlier stay on Bunny and keep working.
+- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Bunny or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
 - Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
 - Server code lives in `functions/` (Cloudflare Pages Functions). Bunny keys are **never** in the website code.
 
@@ -111,6 +112,16 @@ Instructors can upload videos, PDFs and course images straight from the course e
 | `FIREBASE_PROJECT_ID` | Optional; defaults to `retail-learning-marketplace` |
 
 If a variable is missing, the upload shows "Server is missing settings: …" naming it.
+
+**Course images on R2 (once):**
+
+1. Cloudflare dashboard → **R2 Object Storage** → **Create bucket**, e.g. `dsr-course-images` (location: Automatic).
+2. The bucket → **Settings → Custom Domains → Add**: `images.delhischoolofretail.com`. Cloudflare adds the DNS record; wait until it shows *Active*. Don't use the `r2.dev` link: it is rate-limited and meant for testing.
+3. Workers & Pages → your Pages project → **Settings → Bindings → Add → R2 bucket**: variable name `COURSE_IMAGES`, bucket `dsr-course-images`.
+4. Same project → **Settings → Variables and Secrets → Add**: `R2_IMAGES_HOST` = `images.delhischoolofretail.com` (plain text).
+5. Do steps 3–4 for both *Production* and *Preview*, then redeploy (Deployments → latest → Retry deployment).
+
+No R2 API keys are needed: the binding gives the server direct access. No CORS or `_headers` change either: images load in `<img>` tags, which the site's CSP already allows from any https address.
 
 ---
 
