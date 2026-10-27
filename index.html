@@ -196,6 +196,9 @@
 
 /* Dark theme: ink and lime panels keep their light-theme colours */
 :root[data-theme="dark"] :is(.trust i, .demo-phone, .demo-video, .demo-label, .demo-list .done em, .demo-list .now em, .demo-btn, .demo-xp, .side-learn, .side-hire, .tick, .hire-eg .tick) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
+/* the islands above keep light colours, so text that only inherits its colour must be set again */
+:root[data-theme="dark"] :is(.demo-screen, .demo-xp) { color: var(--ink); }
+:root[data-theme="dark"] .demo-phone { box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 40px 60px -30px rgba(0,0,0,.6); }
 </style>
 </head>
 <body>
