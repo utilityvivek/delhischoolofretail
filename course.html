@@ -1229,9 +1229,15 @@ function render() {
     const lesson = course.lessons[activeLessonIdx];
     const done = completedLessons().has(lesson.id);
     const next = course.lessons[activeLessonIdx + 1];
-    // PDFs kept in this repo are on both of our addresses: read them from this one
+    // PDFs kept in this repo are on both of our addresses: read them from this one.
+    // PDFs on another host (R2, Bunny) get their own cache key, so a copy cached
+    // without CORS headers (from someone opening the link directly) never reaches the reader.
     let src = lesson.bunnyUrl;
-    try { const u = new URL(src, location.href); if (/(^|\.)delhischoolofretail\.com$/.test(u.hostname)) src = u.pathname + u.search; } catch {}
+    try {
+      const u = new URL(src, location.href);
+      if (/^(www\.|app\.)?delhischoolofretail\.com$/.test(u.hostname)) src = u.pathname + u.search;
+      else if (u.origin !== location.origin) { u.searchParams.set('cors', '1'); src = u.href; }
+    } catch {}
     import('./js/pdf-reader.js?v=20261026-a').then(m => m.mountPdfReader(pdfEl, {
       url: src, title: lesson.title || 'PDF', done, xp: XP.lesson,
       doneLabel: done ? 'Next lesson' : !next ? 'Done · finish the course' : next.type === 'quiz' ? 'Done · start the quick check' : 'Done · next lesson',
@@ -1427,6 +1433,9 @@ function renderPlayerView() {
     playerBody = renderPdfPlayer(lesson);
   } else if (lesson.type === 'quiz') {
     playerBody = renderQuiz(lesson, done);
+  } else if (/\.mp4$/i.test((lesson.bunnyUrl || '').split('?')[0])) {
+    // MP4 on R2: the browser's own player streams it (seeking loads only the part needed)
+    playerBody = `<video class="player-frame" src="${escapeHtml(lesson.bunnyUrl)}" controls playsinline preload="metadata" controlslist="nodownload" title="${escapeHtml(lesson.title)}"></video>`;
   } else {
     const embedUrl = normalizeBunnyUrl(lesson.bunnyUrl || '');
     playerBody = `<iframe class="player-frame" src="${escapeHtml(embedUrl)}" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="${escapeHtml(lesson.title)}"></iframe>`;

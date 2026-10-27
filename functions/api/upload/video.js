@@ -1,10 +1,16 @@
 // POST /api/upload/video  { title }
-// Creates an empty video in Bunny Stream and returns a short-lived signature
-// so the browser can upload the file straight to Bunny over TUS. The Stream
-// API key never leaves the server.
+// Once the R2 bucket is bound as MEDIA, answers { r2: true } and the browser
+// sends the video to /api/upload/file?kind=video instead. Until then, creates
+// an empty video in Bunny Stream and returns a short-lived signature so the
+// browser can upload the file straight to Bunny over TUS. The Stream API key
+// never leaves the server.
 import { json, handle, requireInstructor, requireEnv, sha256Hex, hmacHex, HttpError } from '../../_lib/auth.js';
 
 export const onRequestPost = handle(async ({ request, env }) => {
+  if (env.MEDIA) {
+    await requireInstructor(request, env);
+    return json({ r2: true });
+  }
   requireEnv(env, ['BUNNY_STREAM_LIBRARY_ID', 'BUNNY_STREAM_API_KEY']);
   const { uid } = await requireInstructor(request, env);
 

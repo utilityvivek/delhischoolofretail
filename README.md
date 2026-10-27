@@ -88,18 +88,32 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ---
 
-## Instructor uploads (Bunny.net + R2)
+## Instructor uploads (Cloudflare R2)
 
-Instructors can upload videos, PDFs and course images straight from the course editor.
+Instructors can upload videos, PDFs and course images straight from the course editor. Everything goes into one **Cloudflare R2** bucket, bound to the Pages project as `MEDIA` and served from its custom domain (`MEDIA_HOST`, e.g. `media.delhischoolofretail.com`). R2 has no bandwidth charges; the free tier covers 10 GB of storage a month.
 
-- **Videos** go from the browser directly to **Bunny Stream** (TUS upload, up to 4 GB). The server only hands out a 6-hour signed upload ticket.
-- **PDFs** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (up to 50 MB).
-- **Images** (course hero images and company logos, up to 10 MB) go through the same endpoint into the **Cloudflare R2** bucket bound as `COURSE_IMAGES`, served from its custom domain. Until that binding exists they go to Bunny Storage like PDFs. Images uploaded earlier stay on Bunny and keep working.
-- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Bunny or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
+- **All uploads** go through `/api/upload/file`, which streams the file straight into R2 under `course-images/`, `pdfs/` or `videos/` + the instructor's uid. Limits: image 10 MB (JPG, PNG, WebP), PDF 50 MB, video 90 MB (Cloudflare caps a request at 100 MB).
+- **Videos must be MP4 with H.264**, because R2 serves the file as it is, with no conversion. Before uploading, the editor reads the video's header (`mp4VideoCodecs` in `js/upload.js`) and refuses `.mov`, HEVC (H.265), AV1 and VP9 with a message telling the instructor to export as MP4 (H.264). Learners watch in the browser's own `<video>` player, which streams in byte ranges, so seeking doesn't download the whole file.
+- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
 - Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
-- Server code lives in `functions/` (Cloudflare Pages Functions). Bunny keys are **never** in the website code.
+- No storage keys anywhere: the `MEDIA` binding gives the server direct access to the bucket.
+- **Before R2 is set up**, and for anything uploaded before the move: images and PDFs live on Bunny Storage, videos on Bunny Stream (Bunny's player). Those keep working, and deleting them still removes them from Bunny. New uploads use Bunny only while the `MEDIA` binding is missing.
 
-**Setup (once):** Cloudflare dashboard → Workers & Pages → your Pages project → **Settings → Variables and Secrets** → add these for *Production* (use "Encrypt" for the two keys), then redeploy:
+**Setup (once):**
+
+1. Cloudflare dashboard → **R2 Object Storage** → **Create bucket**, e.g. `dsr-media` (location: Automatic).
+2. The bucket → **Settings → Custom Domains → Add**: `media.delhischoolofretail.com`. Cloudflare adds the DNS record; wait until it shows *Active*. Don't use the `r2.dev` link: it is rate-limited and meant for testing. (Any `*.delhischoolofretail.com` name works: the site's `_headers` allow videos and PDFs from those.)
+3. The bucket → **Settings → CORS policy → Add**, paste this and save (the PDF reader fetches PDFs from the page, which needs it; images and videos don't):
+   ```json
+   [{"AllowedOrigins":["*"],"AllowedMethods":["GET","HEAD"],"AllowedHeaders":["Range"],"ExposeHeaders":["Content-Length","Content-Range","Accept-Ranges"],"MaxAgeSeconds":86400}]
+   ```
+4. Workers & Pages → your Pages project → **Settings → Bindings → Add → R2 bucket**: variable name `MEDIA`, bucket `dsr-media`.
+5. Same project → **Settings → Variables and Secrets → Add**: `MEDIA_HOST` = `media.delhischoolofretail.com` (plain text).
+6. Do steps 4–5 for both *Production* and *Preview*, then redeploy (Deployments → latest → Retry deployment).
+
+The PDF reader adds `?cors=1` to PDFs on other hosts. Cloudflare's cache keeps one copy per URL whatever site asked for it, so a copy cached when someone opened the plain link directly (no CORS headers) would otherwise be handed to the reader and blocked.
+
+**Bunny (only for files from before the move):** these Pages variables stay until old content is moved off Bunny. Use "Encrypt" for the two keys:
 
 | Name | Where to find it in Bunny |
 |---|---|
@@ -112,16 +126,6 @@ Instructors can upload videos, PDFs and course images straight from the course e
 | `FIREBASE_PROJECT_ID` | Optional; defaults to `retail-learning-marketplace` |
 
 If a variable is missing, the upload shows "Server is missing settings: …" naming it.
-
-**Course images on R2 (once):**
-
-1. Cloudflare dashboard → **R2 Object Storage** → **Create bucket**, e.g. `dsr-course-images` (location: Automatic).
-2. The bucket → **Settings → Custom Domains → Add**: `images.delhischoolofretail.com`. Cloudflare adds the DNS record; wait until it shows *Active*. Don't use the `r2.dev` link: it is rate-limited and meant for testing.
-3. Workers & Pages → your Pages project → **Settings → Bindings → Add → R2 bucket**: variable name `COURSE_IMAGES`, bucket `dsr-course-images`.
-4. Same project → **Settings → Variables and Secrets → Add**: `R2_IMAGES_HOST` = `images.delhischoolofretail.com` (plain text).
-5. Do steps 3–4 for both *Production* and *Preview*, then redeploy (Deployments → latest → Retry deployment).
-
-No R2 API keys are needed: the binding gives the server direct access. No CORS or `_headers` change either: images load in `<img>` tags, which the site's CSP already allows from any https address.
 
 ---
 
@@ -271,19 +275,20 @@ The Firestore rules prevent users from promoting themselves — role changes onl
 
 ## Lesson content URLs
 
-### Video lessons → Bunny.net Stream
+### Video lessons
 
-Paste **either** format — the player auto-converts:
-
-- **Share/play URL:** `https://player.mediadelivery.net/play/<library>/<video>`
-- **Iframe embed URL:** `https://iframe.mediadelivery.net/embed/<library>/<video>`
+- **MP4 on R2** (what the course editor uploads): any URL ending in `.mp4` plays in the browser's own `<video>` player, e.g. `https://media.delhischoolofretail.com/videos/<uid>/<file>.mp4`. Lessons are marked done with the "Mark as done" button, as before.
+- **Bunny Stream** (older lessons): either format plays in Bunny's player:
+  - **Share/play URL:** `https://player.mediadelivery.net/play/<library>/<video>`
+  - **Iframe embed URL:** `https://iframe.mediadelivery.net/embed/<library>/<video>`
 
 ### PDF lessons
 
 Learners read PDFs as swipe cards inside the lesson: one page per screen, progress bars on top, tap / swipe / arrow keys to turn, page pictures down the side on wide screens, and a "Handout done!" screen that marks the lesson done (+XP) and opens the next lesson. Pages are drawn by PDF.js (`js/vendor/pdfjs`, Apache-2.0) in `js/pdf-reader.js`, so there's no download button and no outside viewer. If a PDF can't be opened in the page, an "Open the PDF" link is shown instead.
 
 Where the PDF can live:
-- **Uploaded by instructors (Bunny Storage):** works once Bunny sends CORS headers. In Bunny → your Pull Zone → Headers, turn on **Add CORS headers** and make sure `pdf` is in the extension list. Without it, learners get the "Open the PDF" link.
+- **Uploaded by instructors (R2):** works once the bucket's CORS policy is set (see *Instructor uploads* above). Without it, learners get the "Open the PDF" link.
+- **Uploaded before the move (Bunny Storage):** works once Bunny sends CORS headers. In Bunny → your Pull Zone → Headers, turn on **Add CORS headers** and make sure `pdf` is in the extension list.
 - **This repo:** put the file in `pdfs/`, push, and use its URL (Cloudflare Pages limit: 25 MB per file). Works on both addresses with no setup.
 ```
 https://delhischoolofretail.com/pdfs/your-document.pdf
