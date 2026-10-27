@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
-<title>Verified resume — Delhi School of Retail</title>
+<title>Verified resume | Delhi School of Retail</title>
 <meta name="description" content="Check a resume and its certificates issued by Delhi School of Retail." />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -137,7 +137,7 @@
     const shown = { ...r, courses: checks.map(x => x.ok ? { ...x.c, title: x.cert.courseTitle || x.c.title, issued: tsDate(x.cert.issuedAt)?.toISOString().slice(0, 10) || x.c.issued } : x.c) };
     const okCount = checks.filter(x => x.ok).length;
 
-    document.title = `${r.name || 'Resume'} — Verified resume — Delhi School of Retail`;
+    document.title = `${r.name || 'Resume'} | Verified resume | Delhi School of Retail`;
     root.innerHTML = `
       <section class="rv-card" aria-label="Verification">
         <div class="rv-top">
