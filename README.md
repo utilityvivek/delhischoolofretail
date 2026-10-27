@@ -213,7 +213,7 @@ The page for the POS, stockroom, CRM and work-email practice tools: the flow, wh
 
 Some posts are in Hindi: their page says `lang="hi"`, they show in the **हिंदी** topic, and the Hindi font (Noto Sans Devanagari, in `assets/fonts/`, open font licence) is self-hosted and only downloads on pages with Hindi text.
 
-To add a post: copy an existing post, change the text, title, description, dates, sources and cover, then add a card to `blog.html` (keep its `data-cat` topic), a line to `js/blog-posts.js` and an item to `blog/feed.xml`. Link to two or three related posts and get two older posts to link back. (Or ask Claude to generate it the same way the first forty were.)
+To add a post: copy an existing post, change the text, title, description, dates, sources and cover, then add a card to `blog.html` (keep its `data-cat` topic), a line to `js/blog-posts.js` and an item to `blog/feed.xml`. Link to two or three related posts and get two older posts to link back. Give every post its own publish date. (Or ask Claude to generate it the same way the others were.)
 
 ## SEO, AdSense and the favicon
 

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<base href="/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<title>Inventory management for small shops in India: simple systems that stop stock-outs and dead stock — Delhi School of Retail</title>
+<meta name="description" content="A practical stock system for kiranas, chemists, stationers and small stores: ABC analysis, reorder levels with a worked example, receiving checks, FIFO and FEFO, cycle counts, dealing with dead stock and choosing between a notebook, Excel or a billing app." />
+<link rel="canonical" href="https://delhischoolofretail.com/blog/inventory-management-small-shops" />
+<meta property="og:url" content="https://delhischoolofretail.com/blog/inventory-management-small-shops" />
+<meta property="og:site_name" content="Delhi School of Retail" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Inventory management for small shops in India: simple systems that stop stock-outs and dead stock — Delhi School of Retail" />
+<meta property="og:description" content="A practical stock system for kiranas, chemists, stationers and small stores: ABC analysis, reorder levels with a worked example, receiving checks, FIFO and FEFO, cycle counts, dealing with dead stock and choosing between a notebook, Excel or a billing app." />
+<meta property="og:image" content="https://delhischoolofretail.com/assets/blog/inventory-management-small-shops.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-02" />
+<meta property="article:modified_time" content="2026-10-26" />
+<meta property="article:section" content="Store operations" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Inventory management for small shops in India: simple systems that stop stock-outs and dead stock","description":"A practical stock system for kiranas, chemists, stationers and small stores: ABC analysis, reorder levels with a worked example, receiving checks, FIFO and FEFO, cycle counts, dealing with dead stock and choosing between a notebook, Excel or a billing app.","image":"https://delhischoolofretail.com/assets/blog/inventory-management-small-shops.png","datePublished":"2026-10-02","dateModified":"2026-10-26","inLanguage":"en-IN","wordCount":1565,"mainEntityOfPage":"https://delhischoolofretail.com/blog/inventory-management-small-shops","articleSection":"Store operations","keywords":"Inventory, Small business, Stock control","author":{"@type":"Organization","name":"Delhi School of Retail","url":"https://delhischoolofretail.com/"},"publisher":{"@type":"Organization","name":"Delhi School of Retail","logo":{"@type":"ImageObject","url":"https://delhischoolofretail.com/assets/icons/icon-512.png"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://delhischoolofretail.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://delhischoolofretail.com/blog"},{"@type":"ListItem","position":3,"name":"Inventory management for small shops in India: simple systems that stop stock-outs and dead stock","item":"https://delhischoolofretail.com/blog/inventory-management-small-shops"}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-180.png" />
+<link rel="alternate" type="application/rss+xml" title="Delhi School of Retail blog" href="/blog/feed.xml" />
+<meta name="theme-color" content="#F6F6F2" />
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
+<link rel="stylesheet" href="assets/blog.css?v=20261026-a" />
+</head>
+<body>
+
+<div class="page">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Delhi School of Retail</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="practice.html">Practice lab</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="hire.html">For companies</a></li>
+      <li><a href="verify.html">Verify a certificate</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Sign in</a>
+      <a href="login.html?signup=1" class="btn btn-dark">Join free</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu"></div>
+
+  <main>
+    <article class="post">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span>Store operations</span></nav>
+      <h1>Inventory management for small shops in India: simple systems that stop stock-outs and dead stock</h1>
+      <p class="post-dek">A practical stock system for kiranas, chemists, stationers and small stores: ABC analysis, reorder levels with a worked example, receiving checks, FIFO and FEFO, cycle counts, dealing with dead stock and choosing between a notebook, Excel or a billing app.</p>
+      <div class="post-byline"><span>By the Delhi School of Retail team</span><time datetime="2026-10-02">2 October 2026</time><span>7 min read</span></div>
+      <div class="post-cover"><img src="assets/blog/inventory-management-small-shops.png" alt="Illustration of a stock rack with boxes labelled A, B and C, a tablet showing sales by item and an alert saying reorder 3 items" width="1200" height="630" fetchpriority="high" /></div>
+      <nav class="toc" aria-label="In this article"><b>In this article</b><ol><li><a href="blog/inventory-management-small-shops.html#why-stock-control-matters-so-much-for-small-shops">Why stock control matters so much for small shops</a></li><li><a href="blog/inventory-management-small-shops.html#step-1-know-what-sells-using-abc-analysis">Step 1: Know what sells, using ABC analysis</a></li><li><a href="blog/inventory-management-small-shops.html#step-2-set-reorder-levels-for-your-a-and-b-items">Step 2: Set reorder levels for your A and B items</a></li><li><a href="blog/inventory-management-small-shops.html#step-3-receive-stock-properly">Step 3: Receive stock properly</a></li><li><a href="blog/inventory-management-small-shops.html#step-4-fifo-and-fefo">Step 4: FIFO and FEFO</a></li><li><a href="blog/inventory-management-small-shops.html#step-5-give-everything-a-home">Step 5: Give everything a home</a></li><li><a href="blog/inventory-management-small-shops.html#step-6-count-a-little-often">Step 6: Count a little, often</a></li><li><a href="blog/inventory-management-small-shops.html#step-7-deal-with-dead-stock">Step 7: Deal with dead stock</a></li><li><a href="blog/inventory-management-small-shops.html#choosing-a-system-notebook-excel-or-app">Choosing a system: notebook, Excel or app</a></li><li><a href="blog/inventory-management-small-shops.html#two-numbers-worth-tracking">Two numbers worth tracking</a></li><li><a href="blog/inventory-management-small-shops.html#a-weekly-stock-routine">A weekly stock routine</a></li><li><a href="blog/inventory-management-small-shops.html#common-questions">Common questions</a></li><li><a href="blog/inventory-management-small-shops.html#the-short-version">The short version</a></li><li><a href="blog/inventory-management-small-shops.html#common-mistakes">Common mistakes</a></li></ol></nav>
+      <div class="prose">
+<p>Ask a small shopkeeper where their money is and the honest answer is often: “On the shelves.” Stock is usually a small shop’s biggest investment, bigger than the counter, the fridge and the signboard combined. Yet most small shops manage it from memory: the owner glances at the shelf, thinks “atta is low”, and calls the distributor.</p>
+
+<p>Memory works surprisingly well, until it doesn’t. Best-sellers run out on busy days. Slow items sit for months tying up cash. Expiry dates pass unnoticed. Money goes missing and nobody knows where. This guide gives small shops a simple stock system that works with a notebook, a spreadsheet or a billing app, and doesn’t take more than a few minutes a day.</p>
+
+<h2 id="why-stock-control-matters-so-much-for-small-shops">Why stock control matters so much for small shops</h2>
+
+<figure class="bfig"><div class="bf-two"><div><h4>Too little stock</h4><ul><li>Regular customers find their product missing</li><li>They buy it elsewhere, and maybe the rest of their list too</li><li>Lost sales you never see in your accounts</li><li>Rushed emergency orders at worse prices</li></ul></div><div><h4>Too much stock</h4><ul><li>Cash locked on shelves instead of in the bank</li><li>Expired and damaged goods you can’t sell</li><li>Cluttered shelves that hide good products</li><li>Discounts just to clear space</li></ul></div></div><figcaption>Good inventory management is finding the middle: enough of what sells, little of what doesn’t.</figcaption></figure>
+
+<h2 id="step-1-know-what-sells-using-abc-analysis">Step 1: Know what sells, using ABC analysis</h2>
+
+<p>You can’t watch every item equally closely. ABC analysis sorts your products so you focus where it matters:</p>
+
+<figure class="bfig"><div class="table-wrap"><table><thead><tr><th scope="col">Group</th><th scope="col">What it is</th><th scope="col">Typically</th><th scope="col">How to manage it</th></tr></thead><tbody><tr><td><strong>A items</strong></td><td>Your biggest sellers by value</td><td>A small share of items bringing most of your sales</td><td>Never let them run out. Check daily. Keep a buffer.</td></tr><tr><td><strong>B items</strong></td><td>Steady middle sellers</td><td>A larger group bringing a moderate share of sales</td><td>Check weekly. Normal reorder levels.</td></tr><tr><td><strong>C items</strong></td><td>Slow or occasional sellers</td><td>Many items bringing a small share of sales</td><td>Keep low stock. Review whether to keep them at all.</td></tr></tbody></table></div><figcaption>The exact split varies by shop. What matters is knowing which of your items are A, B and C.</figcaption></figure>
+
+<p><strong>How to do it:</strong> list your items with last month’s sales value (from your billing app, or from your purchase records if you don’t have one). Sort from highest to lowest. The top items that together make up most of your sales are your A list. For most kiranas, that’s a few dozen products: milk, atta, rice, oil, sugar, tea, popular biscuits and soaps.</p>
+
+<h2 id="step-2-set-reorder-levels-for-your-a-and-b-items">Step 2: Set reorder levels for your A and B items</h2>
+
+<p>A reorder level is the point at which you place a new order, so the new stock arrives before you run out. You need two numbers: how much you sell per day, and how many days the supplier takes to deliver.</p>
+
+<figure class="bfig"><div class="bfig-title">Reorder level, worked out</div><div class="bf-eq"><span class="t">Reorder level</span><i>=</i><span>Daily sales<small>average units</small></span><i>×</i><span>Lead time<small>days to arrive</small></span><i>+</i><span>Safety stock<small>buffer</small></span></div><div class="bf-eq"><span class="t">Example: 26 packs</span><i>=</i><span>6 packs<small>atta 5 kg a day</small></span><i>×</i><span>3 days<small>distributor delivery</small></span><i>+</i><span>8 packs<small>for busy days</small></span></div><figcaption>When stock of 5 kg atta falls to 26 packs, place the order. Raise safety stock before festivals and month-start, when sales jump.</figcaption></figure>
+
+<p>Write the reorder level on the shelf edge, in your notebook or in your billing app. Now anyone in the shop knows when to order, not just the owner.</p>
+
+<h2 id="step-3-receive-stock-properly">Step 3: Receive stock properly</h2>
+
+<p>Many stock problems start at the door. A delivery arrives during a rush, someone signs the challan without counting, and the missing cartons or damaged packets are never claimed.</p>
+
+<figure class="bfig"><div class="bfig-title">Five checks for every delivery</div><ol class="bf-flow"><li><b>Count against the invoice</b>Check every item and quantity before signing. Open a sample of cartons.</li><li><b>Check condition and dates</b>Damaged, leaking or near-expiry goods go back or are noted on the challan.</li><li><b>Check prices and MRP</b>Rates match what you agreed; packs carry a proper MRP and label.</li><li><b>Record it the same day</b>In your app, sheet or notebook. Note any shortage and get the delivery person to sign it.</li><li><b>Store it right</b>New stock behind old stock, in its labelled place.</li></ol></figure>
+
+<p>We go deeper into receiving and loss in our guide to <a href="blog/inventory-shrinkage-stock-control.html">inventory shrinkage and stock control</a>.</p>
+
+<h2 id="step-4-fifo-and-fefo">Step 4: FIFO and FEFO</h2>
+
+<p><strong>FIFO</strong> (first in, first out) means older stock is sold before newer stock. <strong>FEFO</strong> (first expiry, first out) means whatever expires first goes in front, which matters more for food, medicines and cosmetics. Every time you refill a shelf, put new stock behind old stock and check dates on the way. Once a week, check the expiry dates of slow-moving food and medicine items.</p>
+
+<h2 id="step-5-give-everything-a-home">Step 5: Give everything a home</h2>
+
+<p>A shop where every product has a fixed place is faster to serve from, easier to refill and much easier to count. Label shelves in the backroom as well as the shop. Keep a photo of each well-arranged shelf on your phone as a simple guide for helpers; see <a href="blog/planogram-guide.html">how to make a simple planogram</a>.</p>
+
+<h2 id="step-6-count-a-little-often">Step 6: Count a little, often</h2>
+
+<p>Instead of one exhausting full count a year, do <strong>cycle counts</strong>: count 10–20 items a week, starting with your A items and anything expensive or easy to steal. Compare with your records. If there’s a gap, find out why while it’s fresh: a missed entry, a damaged pack, a billing mistake or theft.</p>
+
+<h2 id="step-7-deal-with-dead-stock">Step 7: Deal with dead stock</h2>
+
+<p>Every shop has items that haven’t sold in months. They tie up cash and space. Once a month:</p>
+
+<ul>
+  <li>List items that haven’t sold in 60–90 days.</li>
+  <li>Move them to a more visible spot, or bundle them with a popular item.</li>
+  <li>Ask the supplier about returns or exchanges, if your terms allow.</li>
+  <li>Offer a clear discount (never above MRP, and never selling expired goods).</li>
+  <li>Stop reordering them, and note why, so you don’t make the same buying mistake.</li>
+</ul>
+
+<h2 id="choosing-a-system-notebook-excel-or-app">Choosing a system: notebook, Excel or app</h2>
+
+<figure class="bfig"><div class="table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Good for</th><th scope="col">Limits</th></tr></thead><tbody><tr><td><strong>Stock notebook</strong></td><td>Very small shops; owners comfortable with paper; zero cost</td><td>Hard to see trends; depends on one person; easy to forget entries</td></tr><tr><td><strong>Spreadsheet (Excel or Google Sheets)</strong></td><td>Shops with a computer or phone and a few hundred items</td><td>Manual entry; needs discipline to update daily</td></tr><tr><td><strong>Billing / inventory app</strong></td><td>Shops ready to bill digitally; stock updates automatically with each sale</td><td>Setup time; small monthly fees for some; needs accurate barcode or item entry</td></tr></tbody></table></div><figcaption>Start with what you’ll actually use every day. A simple system used daily beats a fancy one used once a month.</figcaption></figure>
+
+<p>If you plan to sell online, through WhatsApp, ONDC (which had over 1.16 lakh retail sellers by late 2025) or a delivery app, accurate stock records become essential, because online customers order what your system says you have. See <a href="blog/ondc-explained-small-retailers.html">ONDC explained for small retailers</a>.</p>
+
+<h2 id="two-numbers-worth-tracking">Two numbers worth tracking</h2>
+
+<figure class="bfig"><div class="bf-eq"><span class="t">Stock turns<small>per year</small></span><i>=</i><span>Cost of goods sold<small>in a year</small></span><i>÷</i><span>Average stock value<small>at cost</small></span></div><div class="bf-eq"><span class="t">Days of stock</span><i>=</i><span>Stock value<small>at cost</small></span><i>÷</i><span>Daily cost of goods sold</span></div><figcaption>Higher stock turns mean your money comes back faster. If you hold 60 days of stock in items that sell in a week, that’s cash you could use elsewhere.</figcaption></figure>
+
+<h2 id="a-weekly-stock-routine">A weekly stock routine</h2>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Day</th><th scope="col">Task</th><th scope="col">Time</th></tr></thead><tbody><tr><td>Every day</td><td>Check A items against reorder levels; refill shelves FIFO/FEFO; record deliveries</td><td>10–15 min</td></tr><tr><td>Monday</td><td>Place regular orders for B items</td><td>20 min</td></tr><tr><td>Wednesday</td><td>Cycle count 10–20 items; investigate gaps</td><td>20 min</td></tr><tr><td>Friday</td><td>Check expiry dates on food and medicines; plan weekend stock</td><td>15 min</td></tr><tr><td>Month end</td><td>Review dead stock; update ABC list; adjust reorder levels for the coming month</td><td>45 min</td></tr></tbody></table></div>
+
+<p>Pair stock records with simple daily accounts and you’ll always know where your money is. Our Hindi guide <a href="blog/dukan-ka-hisab-kitab-hindi.html">दुकान का हिसाब-किताब कैसे रखें</a> covers that side. For opening and closing routines that include stock checks, see the <a href="blog/store-opening-closing-checklist.html">store opening and closing checklist</a>.</p>
+
+<h2 id="common-questions">Common questions</h2>
+
+<h3>How much stock should a small shop carry?</h3>
+
+<p>Enough of your A items to never run out between deliveries, plus a buffer; as little as possible of C items. Many kiranas aim to hold a few weeks of stock overall, but your supplier frequency and credit terms decide what’s right.</p>
+
+<h3>Is it worth buying in bulk for a discount?</h3>
+
+<p>Only for fast-moving items with a long shelf life, and only if the discount is worth more than the cash you lock up. Bulk-buying slow items is a common way to create dead stock.</p>
+
+<h2 id="the-short-version">The short version</h2>
+
+<ul>
+  <li>Sort products into A, B and C by sales value; watch A items daily.</li>
+  <li>Set reorder levels from daily sales, lead time and a buffer.</li>
+  <li>Count deliveries before signing; rotate stock FIFO and FEFO.</li>
+  <li>Cycle count a few items every week.</li>
+  <li>Clear dead stock monthly and stop reordering it.</li>
+</ul>
+
+<h2 id="common-mistakes">Common mistakes</h2>
+
+<ol>
+  <li><strong>Ordering by feel instead of by sales.</strong> Use your numbers, even rough ones.</li>
+  <li><strong>Treating every item the same.</strong> Focus on A items first.</li>
+  <li><strong>Signing for deliveries without counting.</strong> Shortages are rarely recovered later.</li>
+  <li><strong>Forgetting seasonality.</strong> Festivals, weddings, school reopening and summer change what sells.</li>
+  <li><strong>Keeping slow stock “just in case”.</strong> Cash on a shelf earns nothing.</li>
+  <li><strong>Only the owner knows the system.</strong> Teach helpers the reorder levels and receiving checks.</li>
+</ol>
+
+<p>Good stock control isn’t about software. It’s about a few habits repeated every day. Start with your top 20 items this week, set their reorder levels, and see how many fewer “sorry, khatam ho gaya” moments you have by the end of the month. If you’re just starting a shop, read <a href="blog/how-to-start-kirana-store.html">how to start a kirana store</a> for the bigger picture.</p>
+      </div>
+      <section class="post-sources" aria-labelledby="sources"><h2 id="sources">Sources</h2><ol><li><a href="https://investindia.gov.in/team-india-blogs/modernization-kirana-stores-india" rel="noopener">Invest India: modernisation of kirana stores in India</a></li><li><a href="https://www.cbinsights.com/research/kirana-store-india-retail/" rel="noopener">CB Insights: the kirana store and India’s retail opportunity</a></li><li><a href="https://ianslive.in/over-116-lakh-retail-sellers-now-live-on-ondc-govt--20251216164816" rel="noopener">IANS: over 1.16 lakh retail sellers now live on ONDC (December 2025)</a></li></ol></section>
+      <aside class="post-cta"><div><b>Train your team on stock basics</b><span>Free short lessons on receiving, FIFO, counting and shrinkage, in Hinglish, for small shop staff.</span></div><a class="btn btn-lg" href="courses.html">See courses</a></aside>
+      <div class="post-tags" aria-label="Topics"><a href="blog.html">Inventory</a><a href="blog.html">Small business</a><a href="blog.html">Stock control</a></div>
+    </article>
+    <section class="related" aria-labelledby="more">
+      <h2 id="more">Keep reading</h2>
+      <div class="blog-grid"><a class="post-card" href="blog/store-opening-closing-checklist.html" data-cat="Store operations">
+      <img src="assets/blog/store-opening-closing-checklist.png" alt="Illustration split between sunrise and night, with a half-open shop shutter and a checklist clipboard on each side" width="1200" height="630" loading="lazy" />
+      <div class="post-card-body">
+        <span class="post-cat">Store operations</span>
+        <h3>The store opening and closing checklist every team should use</h3>
+        <p>A practical, step-by-step opening and closing routine for retail stores: security, cash, systems, displays, safety and handover, with a printable checklist and the mistakes that cause the most trouble.</p>
+        <span class="post-meta">8 min read</span>
+      </div>
+    </a><a class="post-card" href="blog/store-safety-basics.html" data-cat="Store operations">
+      <img src="assets/blog/store-safety-basics.png" alt="Illustration of a red fire extinguisher, a first-aid box and a green exit sign above a clear aisle" width="1200" height="630" loading="lazy" />
+      <div class="post-card-body">
+        <span class="post-cat">Store operations</span>
+        <h3>Store safety basics: fire, first aid, lifting and emergencies for retail teams</h3>
+        <p>A practical safety guide for Indian stores: preventing fires and using extinguishers, electrical safety, slips and lifting, a proper first-aid kit, what to do in an emergency and a monthly safety check.</p>
+        <span class="post-meta">8 min read</span>
+      </div>
+    </a><a class="post-card" href="blog/store-audit-ready.html" data-cat="Store operations">
+      <img src="assets/blog/store-audit-ready.png" alt="Illustration of an auditor in a navy uniform with a clipboard beside a fully stocked shelf, with a magnifying glass and a grade A badge" width="1200" height="630" loading="lazy" />
+      <div class="post-card-body">
+        <span class="post-cat">Store operations</span>
+        <h3>How to keep your store audit-ready every day, not just the week before</h3>
+        <p>What store auditors actually check, from cash and stock to pricing, displays, safety and paperwork, with a scoring sheet, daily habits and a calm plan for audit day.</p>
+        <span class="post-meta">8 min read</span>
+      </div>
+    </a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { paintNavEarly, setupNav } from './js/util.js?v=20261025-b';
+  import { fillBusiness } from './js/business.js?v=20261016-a';
+  paintNavEarly({ currentPage: 'blog' });
+  setupNav();
+  fillBusiness();
+</script>
+
+</body>
+</html>
