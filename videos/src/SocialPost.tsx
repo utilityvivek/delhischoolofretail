@@ -20,6 +20,7 @@ export type SocialPostProps = {
   line: string; // one Hinglish supporting line
   cta?: string;
   n?: number; // post number, shown small on 'paper'
+  term?: { formula?: string; example?: string }; // explainer posts: a formula / rule card and a worked example
   visual?: Visual; // store scene from the illustration engine; render late (frame 75) so entrances settle
 };
 
@@ -47,6 +48,24 @@ const Headline: React.FC<{ title: string; hl?: string; size: number; color: stri
   );
 };
 
+// formula (or rule) and a worked example, for the KPI / term explainer posts
+const TermCard: React.FC<{ term: { formula?: string; example?: string }; dark?: boolean }> = ({ term, dark }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, background: dark ? '#232730' : C.surface, border: `3px solid ${dark ? '#3A4050' : C.ink}`, borderRadius: 22, padding: '20px 26px' }}>
+    {term.formula ? (
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+        <span style={{ flexShrink: 0, background: C.lime, color: C.ink, borderRadius: 8, padding: '3px 12px', fontSize: 20, fontWeight: 820, letterSpacing: '0.1em' }}>FORMULA</span>
+        <span style={{ fontSize: 37, fontWeight: 760, lineHeight: 1.22, color: dark ? C.surface : C.ink, textWrap: 'balance' }}>{term.formula}</span>
+      </div>
+    ) : null}
+    {term.example ? (
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+        <span style={{ flexShrink: 0, background: dark ? C.surface : C.ink, color: dark ? C.ink : C.surface, borderRadius: 8, padding: '3px 12px', fontSize: 20, fontWeight: 820, letterSpacing: '0.1em' }}>EXAMPLE</span>
+        <span style={{ fontSize: 31, fontWeight: 620, lineHeight: 1.3, color: dark ? '#C9CFD9' : C.inkSoft }}>{term.example}</span>
+      </div>
+    ) : null}
+  </div>
+);
+
 const Qr: React.FC<{ size: number; pad?: number }> = ({ size, pad = 14 }) => (
   <div style={{ background: C.surface, borderRadius: 18, padding: pad, flexShrink: 0 }}>
     <Img src={staticFile('brand/qr-site.svg')} style={{ width: size, height: size, display: 'block' }} />
@@ -64,19 +83,22 @@ const Brand: React.FC<{ dark?: boolean }> = ({ dark }) => (
   </div>
 );
 
-export const SocialPost: React.FC<SocialPostProps> = ({ variant, kicker, title, hl, line, cta = 'Start learning', n, visual }) => {
+export const SocialPost: React.FC<SocialPostProps> = ({ variant, kicker, title, hl, line, cta = 'Start learning', n, visual, term }) => {
   const V = !!visual;
+  const T = !!term; // explainer: smaller picture, formula card under the definition
+  const ph = T ? 270 : 0;
   if (variant === 'ink') {
     return (
       <AbsoluteFill style={{ background: C.ink, padding: V ? '64px 80px' : 80, fontFamily: FONT, justifyContent: 'space-between' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 2px, transparent 2px)', backgroundSize: '54px 54px' }} />
         <div style={{ position: 'absolute', right: -220, top: -220, width: 640, height: 640, borderRadius: '50%', border: `56px solid ${C.lime}`, opacity: 0.9 }} />
         <div style={{ position: 'relative' }}><Brand dark /></div>
-        {V ? <div style={{ position: 'relative', alignSelf: 'center' }}><Pic visual={visual!} w={920} h={400} /></div> : null}
-        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: V ? 18 : 30 }}>
+        {V ? <div style={{ position: 'relative', alignSelf: 'center' }}><Pic visual={visual!} w={920} h={ph || 400} /></div> : null}
+        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: T ? 14 : V ? 18 : 30 }}>
           <span style={{ display: V ? 'none' : undefined, alignSelf: 'flex-start', fontSize: 30, fontWeight: 720, color: C.lime, border: `3px solid ${C.lime}`, borderRadius: 999, padding: '8px 24px' }}>{kicker}</span>
-          <Headline title={title} hl={hl} size={V ? 76 : 112} color={C.surface} mark="text" />
-          <div style={{ fontSize: V ? 32 : 40, fontWeight: 560, lineHeight: 1.3, color: '#B9C0CC', maxWidth: 860 }}>{line}</div>
+          <Headline title={title} hl={hl} size={T ? 80 : V ? 76 : 112} color={C.surface} mark="text" />
+          <div style={{ fontSize: T ? 32 : V ? 32 : 40, fontWeight: 560, lineHeight: 1.3, color: '#B9C0CC', maxWidth: 860 }}>{line}</div>
+          {T ? <TermCard term={term!} dark /> : null}
         </div>
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -96,12 +118,13 @@ export const SocialPost: React.FC<SocialPostProps> = ({ variant, kicker, title, 
             <Brand />
             {n ? <span style={{ fontSize: 28, fontWeight: 700, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{String(n).padStart(2, '0')}</span> : null}
           </div>
-          {V ? <div style={{ alignSelf: 'center' }}><Pic visual={visual!} w={920} h={380} /></div> : null}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: V ? 16 : 34 }}>
+          {V ? <div style={{ alignSelf: 'center' }}><Pic visual={visual!} w={920} h={ph || 380} /></div> : null}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: T ? 14 : V ? 16 : 34 }}>
             <span style={{ display: V ? 'none' : undefined, fontSize: 30, fontWeight: 760, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.inkSoft }}>{kicker}</span>
-            <Headline title={title} hl={hl} size={V ? 78 : 116} color={C.ink} mark="marker" />
+            <Headline title={title} hl={hl} size={T ? 80 : V ? 78 : 116} color={C.ink} mark="marker" />
             <div style={{ display: V ? 'none' : undefined, height: 4, width: 120, background: C.ink, borderRadius: 2 }} />
-            <div style={{ fontSize: V ? 32 : 40, fontWeight: 560, lineHeight: 1.3, color: C.inkSoft, maxWidth: 880 }}>{line}</div>
+            <div style={{ fontSize: T ? 32 : V ? 32 : 40, fontWeight: 560, lineHeight: 1.3, color: C.inkSoft, maxWidth: 880 }}>{line}</div>
+            {T ? <TermCard term={term!} /> : null}
           </div>
         </div>
         <div style={{ background: C.ink, padding: V ? '24px 80px' : '34px 80px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

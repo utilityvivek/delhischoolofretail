@@ -1,0 +1,1947 @@
+{
+  "note": "50 KPI and retail-term explainer posts, Ink and Paper alternating: term, Hinglish definition, formula / example card, scene. No course cost. Render: npm run posts -- all --set kpi",
+  "posts": [
+    {
+      "kicker": "KPI basics",
+      "title": "KPI: Key Performance Indicator",
+      "hl": "KPI:",
+      "line": "Ek number jo batata hai ki store ka kaam kitna achha chal raha hai.",
+      "term": {
+        "example": "Sales, footfall, conversion, ABV aur UPT: sab KPIs hain."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 850
+          }
+        ],
+        "focusY": 480,
+        "label": "KPI basics"
+      }
+    },
+    {
+      "kicker": "Customer numbers",
+      "title": "Footfall",
+      "hl": "Footfall",
+      "line": "Ek din mein store ke andar aaye logon ki ginti.",
+      "term": {
+        "formula": "Door counter par andar aaye log",
+        "example": "Aaj 400 log store mein aaye: footfall 400."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "store",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 780,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "wave"
+            },
+            "customer": {
+              "x": 1110,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 945
+          }
+        ],
+        "focusY": 470,
+        "label": "Customer numbers"
+      }
+    },
+    {
+      "kicker": "Sales KPI",
+      "title": "Conversion rate",
+      "hl": "Conversion rate",
+      "line": "Store mein aaye logon mein se kitno ne khareeda.",
+      "term": {
+        "formula": "Bills ÷ Footfall × 100",
+        "example": "80 bills ÷ 400 footfall = 20%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 730,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "camera": 895
+          }
+        ],
+        "focusY": 525,
+        "label": "Sales KPI"
+      }
+    },
+    {
+      "kicker": "Sales KPI",
+      "title": "ABV: Average Bill Value",
+      "hl": "ABV:",
+      "line": "Ek bill ki average value. Ise ATV bhi kehte hain.",
+      "term": {
+        "formula": "Sales ÷ Bills",
+        "example": "₹2,40,000 ÷ 80 bills = ₹3,000"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Total ₹3,000, ma'am."
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Sales KPI"
+      }
+    },
+    {
+      "kicker": "Sales KPI",
+      "title": "UPT: Units Per Transaction",
+      "hl": "UPT:",
+      "line": "Ek bill mein average kitne items bike.",
+      "term": {
+        "formula": "Units ÷ Bills",
+        "example": "200 units ÷ 80 bills = 2.5"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "ethnic",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          }
+        ],
+        "focusY": 480,
+        "label": "Sales KPI"
+      }
+    },
+    {
+      "kicker": "Sales KPI",
+      "title": "ASP: Average Selling Price",
+      "hl": "ASP:",
+      "line": "Ek item average kitne mein bika.",
+      "term": {
+        "formula": "Sales ÷ Units",
+        "example": "₹2,40,000 ÷ 200 units = ₹1,200"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 680,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 845
+          }
+        ],
+        "focusY": 480,
+        "label": "Sales KPI"
+      }
+    },
+    {
+      "kicker": "Sales formula",
+      "title": "Sales = Footfall × Conversion × ABV",
+      "hl": "Sales",
+      "line": "Teen number milkar sales banate hain. Ek badhe, sales badhe.",
+      "term": {
+        "formula": "Footfall × Conversion % × ABV",
+        "example": "400 × 20% × ₹3,000 = ₹2,40,000"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1160
+          }
+        ],
+        "focusY": 525,
+        "label": "Sales formula"
+      }
+    },
+    {
+      "kicker": "Sales formula",
+      "title": "ABV = ASP × UPT",
+      "hl": "ABV",
+      "line": "Bill value badhaane ke do raaste: zyada items, ya behtar items.",
+      "term": {
+        "formula": "ASP × UPT",
+        "example": "₹1,200 × 2.5 = ₹3,000"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "optical",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "focusY": 480,
+        "label": "Sales formula"
+      }
+    },
+    {
+      "kicker": "Targets",
+      "title": "Achievement %",
+      "hl": "Achievement %",
+      "line": "Target ka kitna hissa poora hua.",
+      "term": {
+        "formula": "Actual sales ÷ Target × 100",
+        "example": "₹2,40,000 ÷ ₹3,00,000 = 80%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1650
+          }
+        ],
+        "focusY": 480,
+        "label": "Targets"
+      }
+    },
+    {
+      "kicker": "Targets",
+      "title": "Gap to target",
+      "hl": "Gap",
+      "line": "Target tak pahunchne ke liye aur kitni sales chahiye.",
+      "term": {
+        "formula": "Target − Actual sales",
+        "example": "₹3,00,000 − ₹2,40,000 = ₹60,000"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "footwear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 430,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 595
+          }
+        ],
+        "focusY": 470,
+        "label": "Targets"
+      }
+    },
+    {
+      "kicker": "Targets",
+      "title": "MTD: Month to Date",
+      "hl": "MTD:",
+      "line": "Mahine ki 1 tareekh se aaj tak ka total.",
+      "term": {
+        "formula": "1st se aaj tak ka jod",
+        "example": "20 October tak sales ₹18 lakh: MTD ₹18 lakh"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1770
+          }
+        ],
+        "focusY": 480,
+        "label": "Targets"
+      }
+    },
+    {
+      "kicker": "Targets",
+      "title": "Current run rate",
+      "hl": "run rate",
+      "line": "Abhi tak har din average kitni sales hui.",
+      "term": {
+        "formula": "MTD sales ÷ Din beete",
+        "example": "₹18 lakh ÷ 20 din = ₹90,000 per din"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "gadget",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1160
+          }
+        ],
+        "focusY": 420,
+        "label": "Targets"
+      }
+    },
+    {
+      "kicker": "Targets",
+      "title": "Required run rate",
+      "hl": "Required",
+      "line": "Target poora karne ke liye ab har din kitni sales chahiye.",
+      "term": {
+        "formula": "Baaki target ÷ Baaki din",
+        "example": "(₹30 lakh − ₹18 lakh) ÷ 10 din = ₹1.2 lakh per din"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "electronics",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "focusY": 480,
+        "label": "Targets"
+      }
+    },
+    {
+      "kicker": "Growth",
+      "title": "LFL: Like-for-Like growth",
+      "hl": "LFL:",
+      "line": "Sirf same stores ko, same period mein compare kijiye. Naye stores bahar.",
+      "term": {
+        "formula": "(Is saal − Pichhla saal) ÷ Pichhla saal × 100",
+        "example": "₹11 lakh vs ₹10 lakh = 10% LFL growth"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "neha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "focusY": 480,
+        "label": "Growth"
+      }
+    },
+    {
+      "kicker": "Growth",
+      "title": "YoY: Year on Year",
+      "hl": "YoY:",
+      "line": "Is saal ka number, pichhle saal ke usi period se.",
+      "term": {
+        "formula": "(Is saal − Pichhla saal) ÷ Pichhla saal × 100",
+        "example": "October ₹12 lakh vs pichhla October ₹10 lakh = 20%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "appliances",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1170,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1170
+          }
+        ],
+        "focusY": 480,
+        "label": "Growth"
+      }
+    },
+    {
+      "kicker": "Productivity",
+      "title": "Sales per sq ft",
+      "hl": "per sq ft",
+      "line": "Store ki har square foot jagah kitna bechti hai.",
+      "term": {
+        "formula": "Sales ÷ Selling area (sq ft)",
+        "example": "₹30 lakh ÷ 2,000 sq ft = ₹1,500 per sq ft (mahine ka)"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "store",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 780,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 780
+          }
+        ],
+        "focusY": 470,
+        "label": "Productivity"
+      }
+    },
+    {
+      "kicker": "Productivity",
+      "title": "Sales per staff hour",
+      "hl": "per staff hour",
+      "line": "Team ke har kaam ke ghante par kitni sales hui.",
+      "term": {
+        "formula": "Sales ÷ Total staff hours",
+        "example": "₹2,40,000 ÷ 80 ghante = ₹3,000 per ghanta"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "checkout",
+        "zoom": 1.5,
+        "laneOpen": true,
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 890,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 725
+          }
+        ],
+        "focusY": 480,
+        "label": "Productivity"
+      }
+    },
+    {
+      "kicker": "Customer numbers",
+      "title": "Capture rate",
+      "hl": "Capture rate",
+      "line": "Store ke saamne se guzre logon mein se kitne andar aaye.",
+      "term": {
+        "formula": "Footfall ÷ Saamne se guzre log × 100",
+        "example": "400 ÷ 4,000 = 10%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "shopfront",
+        "zoom": 1.5,
+        "shutter": [
+          {
+            "v": 0
+          }
+        ],
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 980,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 980
+          }
+        ],
+        "focusY": 430,
+        "label": "Customer numbers"
+      }
+    },
+    {
+      "kicker": "Customer numbers",
+      "title": "Peak hours",
+      "hl": "Peak hours",
+      "line": "Din ke woh ghante jab footfall sabse zyada hota hai.",
+      "term": {
+        "formula": "Ghante ke hisaab se footfall dekhiye",
+        "example": "Shaam 6 se 9: zyada staff floor par"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "checkout",
+        "zoom": 1.5,
+        "laneOpen": true,
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 890,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 725
+          }
+        ],
+        "focusY": 480,
+        "label": "Customer numbers"
+      }
+    },
+    {
+      "kicker": "Customer numbers",
+      "title": "Dwell time",
+      "hl": "Dwell time",
+      "line": "Customer store mein kitni der rukta hai.",
+      "term": {
+        "example": "Achhi service aur display: customer zyada der rukta hai."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "beauty",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1020,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1185
+          }
+        ],
+        "focusY": 470,
+        "label": "Customer numbers"
+      }
+    },
+    {
+      "kicker": "Selling KPI",
+      "title": "Attachment rate",
+      "hl": "Attachment rate",
+      "line": "Kitne bills mein main item ke saath add-on bhi bika.",
+      "term": {
+        "formula": "Add-on wale bills ÷ Total bills × 100",
+        "example": "20 ÷ 80 bills = 25%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "ethnic",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          }
+        ],
+        "focusY": 480,
+        "label": "Selling KPI"
+      }
+    },
+    {
+      "kicker": "Customer KPI",
+      "title": "Repeat customer rate",
+      "hl": "Repeat",
+      "line": "Kitne customers dobara khareedne aaye.",
+      "term": {
+        "formula": "Repeat customers ÷ Total customers × 100",
+        "example": "120 ÷ 400 = 30%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Phir se aapka swagat hai!"
+            }
+          }
+        ],
+        "focusY": 480,
+        "label": "Customer KPI"
+      }
+    },
+    {
+      "kicker": "Customer KPI",
+      "title": "Loyalty enrolment rate",
+      "hl": "enrolment rate",
+      "line": "Kitne bills par naya loyalty member juda.",
+      "term": {
+        "formula": "Naye members ÷ Bills × 100",
+        "example": "16 ÷ 80 bills = 20%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "focusY": 480,
+        "label": "Customer KPI"
+      }
+    },
+    {
+      "kicker": "Customer KPI",
+      "title": "NPS: Net Promoter Score",
+      "hl": "NPS:",
+      "line": "\"Kya aap hamein recommend karenge?\" 0 se 10 ke score se.",
+      "term": {
+        "formula": "% Promoters (9–10) − % Detractors (0–6)",
+        "example": "50% − 20% = NPS 30"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "helpdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1090,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 925
+          }
+        ],
+        "focusY": 480,
+        "label": "Customer KPI"
+      }
+    },
+    {
+      "kicker": "Customer KPI",
+      "title": "CSAT: Customer Satisfaction",
+      "hl": "CSAT:",
+      "line": "Kitne customers apni visit se khush the.",
+      "term": {
+        "formula": "4 ya 5 rating dene wale ÷ Total ratings × 100",
+        "example": "160 ÷ 200 = 80%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "optical",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "focusY": 480,
+        "label": "Customer KPI"
+      }
+    },
+    {
+      "kicker": "Returns",
+      "title": "Return rate",
+      "hl": "Return rate",
+      "line": "Beche gaye items mein se kitne wapas aaye.",
+      "term": {
+        "formula": "Returned units ÷ Sold units × 100",
+        "example": "10 ÷ 200 = 5%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "helpdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1090,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 925
+          }
+        ],
+        "focusY": 480,
+        "label": "Returns"
+      }
+    },
+    {
+      "kicker": "Sales",
+      "title": "Gross vs net sales",
+      "hl": "net sales",
+      "line": "Net sales mein se returns hat jaate hain.",
+      "term": {
+        "formula": "Net = Gross sales − Returns",
+        "example": "₹2,50,000 − ₹10,000 = ₹2,40,000"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1060
+          }
+        ],
+        "focusY": 525,
+        "label": "Sales"
+      }
+    },
+    {
+      "kicker": "Stock KPI",
+      "title": "Sell-through %",
+      "hl": "Sell-through",
+      "line": "Aaye hue stock mein se kitna bik gaya.",
+      "term": {
+        "formula": "Units sold ÷ Units received × 100",
+        "example": "60 ÷ 100 = 60%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1650
+          }
+        ],
+        "focusY": 480,
+        "label": "Stock KPI"
+      }
+    },
+    {
+      "kicker": "Stock KPI",
+      "title": "Stock cover",
+      "hl": "Stock cover",
+      "line": "Aaj ka stock, aaj ki speed se, kitne hafte chalega.",
+      "term": {
+        "formula": "Stock in hand ÷ Average weekly sales",
+        "example": "300 units ÷ 50 per hafta = 6 hafte"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "backroom",
+        "zoom": 1.5,
+        "backroomKind": "apparel",
+        "cartons": 6,
+        "wall": "#ECE6DE",
+        "cast": {
+          "associate": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 500,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 500
+          }
+        ],
+        "focusY": 470,
+        "label": "Stock KPI"
+      }
+    },
+    {
+      "kicker": "Stock KPI",
+      "title": "Out-of-stock %",
+      "hl": "Out-of-stock",
+      "line": "Kitne SKUs ka stock zero hai. Khaali shelf, khoyi sale.",
+      "term": {
+        "formula": "Zero-stock SKUs ÷ Total SKUs × 100",
+        "example": "20 ÷ 500 = 4%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 820
+          }
+        ],
+        "focusY": 480,
+        "label": "Stock KPI"
+      }
+    },
+    {
+      "kicker": "Loss",
+      "title": "Shrinkage",
+      "hl": "Shrinkage",
+      "line": "Record ke hisaab se stock aur asli stock ka fark: chori, damage ya galti.",
+      "term": {
+        "formula": "Stock loss ÷ Sales × 100 (aam taur par)",
+        "example": "₹30,000 ÷ ₹30 lakh = 1%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "focusY": 480,
+        "label": "Loss"
+      }
+    },
+    {
+      "kicker": "Margin",
+      "title": "Gross margin %",
+      "hl": "Gross margin",
+      "line": "Bechne ke daam mein se kitna hissa kamaai hai.",
+      "term": {
+        "formula": "(Sale price − Cost) ÷ Sale price × 100",
+        "example": "(₹1,000 − ₹600) ÷ ₹1,000 = 40%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1010
+          }
+        ],
+        "focusY": 480,
+        "label": "Margin"
+      }
+    },
+    {
+      "kicker": "Margin",
+      "title": "Markup vs margin",
+      "hl": "Markup",
+      "line": "Markup cost par, margin sale price par nikalta hai.",
+      "term": {
+        "formula": "Markup = (Price − Cost) ÷ Cost × 100",
+        "example": "Cost ₹600, price ₹1,000: markup 67%, margin 40%"
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "appliances",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1170,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1170
+          }
+        ],
+        "focusY": 480,
+        "label": "Margin"
+      }
+    },
+    {
+      "kicker": "Pricing",
+      "title": "Discount %",
+      "hl": "Discount %",
+      "line": "MRP se kitna kam liya gaya.",
+      "term": {
+        "formula": "(MRP − Selling price) ÷ MRP × 100",
+        "example": "(₹2,000 − ₹1,500) ÷ ₹2,000 = 25%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "sale",
+        "zoom": 1.5,
+        "offer": {
+          "text": "BUY 2 GET 1",
+          "sub": "Select styles"
+        },
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "coupon"
+            },
+            "camera": 1375
+          }
+        ],
+        "focusY": 525,
+        "label": "Pricing"
+      }
+    },
+    {
+      "kicker": "Pricing",
+      "title": "Markdown",
+      "hl": "Markdown",
+      "line": "Stock nikaalne ke liye price ko pakke taur par kam karna.",
+      "term": {
+        "example": "Season khatam, ₹1,999 ki jacket ab ₹1,499: markdown."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "sale",
+        "zoom": 1.5,
+        "offer": {
+          "text": "BUY 2 GET 1",
+          "sub": "Select styles"
+        },
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          }
+        ],
+        "focusY": 525,
+        "label": "Pricing"
+      }
+    },
+    {
+      "kicker": "Pricing",
+      "title": "MRP: Maximum Retail Price",
+      "hl": "MRP:",
+      "line": "Product par chhapa sabse zyada daam, taxes ke saath. Isse zyada nahi le sakte.",
+      "term": {
+        "example": "MRP ₹499 hai: ₹499 ya kam, usse zyada kabhi nahi."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 490,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 655
+          }
+        ],
+        "focusY": 480,
+        "label": "Pricing"
+      }
+    },
+    {
+      "kicker": "Stock terms",
+      "title": "SKU: Stock Keeping Unit",
+      "hl": "SKU:",
+      "line": "Har item variant ka alag code: size aur rang badla, SKU badla.",
+      "term": {
+        "example": "Blue T-shirt M aur L: do alag SKUs."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "store",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 780,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 780
+          }
+        ],
+        "focusY": 470,
+        "label": "Stock terms"
+      }
+    },
+    {
+      "kicker": "Stock terms",
+      "title": "GRN: Goods Received Note",
+      "hl": "GRN:",
+      "line": "Maal aane ka record: PO, invoice aur asli maal ek jaise hon.",
+      "term": {
+        "example": "PO mein 50, invoice mein 50, carton mein 48: GRN mein 48."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "backroom",
+        "zoom": 1.5,
+        "backroomKind": "apparel",
+        "cartons": 6,
+        "wall": "#ECE6DE",
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 500,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 500
+          }
+        ],
+        "focusY": 470,
+        "label": "Stock terms"
+      }
+    },
+    {
+      "kicker": "Stock terms",
+      "title": "PO: Purchase Order",
+      "hl": "PO:",
+      "line": "Supplier ko diya gaya likhit order: kya, kitna, kis daam par.",
+      "term": {
+        "example": "PO: 50 shirts, size M, ₹600 each."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1770
+          }
+        ],
+        "focusY": 480,
+        "label": "Stock terms"
+      }
+    },
+    {
+      "kicker": "Stock terms",
+      "title": "FIFO and FEFO",
+      "hl": "FIFO",
+      "line": "FIFO: pehle aaya, pehle bike. FEFO: pehle expire hoga, pehle bike.",
+      "term": {
+        "example": "Doodh ka puraana batch aage, naya peeche."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 490,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 655
+          }
+        ],
+        "focusY": 480,
+        "label": "Stock terms"
+      }
+    },
+    {
+      "kicker": "Stock terms",
+      "title": "Cycle count",
+      "hl": "Cycle count",
+      "line": "Poore stock ki jagah, roz thoda-thoda ginna.",
+      "term": {
+        "example": "Aaj sirf Aisle 4: system 120, shelf par 118. Fark check kijiye."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "focusY": 480,
+        "label": "Stock terms"
+      }
+    },
+    {
+      "kicker": "Stock terms",
+      "title": "Replenishment",
+      "hl": "Replenishment",
+      "line": "Bikte hi shelf ko backroom se dobara bharna.",
+      "term": {
+        "example": "Shelf par 2 bache, backroom se 10 laaye: shelf full."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "box"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 820
+          }
+        ],
+        "focusY": 480,
+        "label": "Stock terms"
+      }
+    },
+    {
+      "kicker": "VM terms",
+      "title": "Planogram",
+      "hl": "Planogram",
+      "line": "Shelf ka naksha: kaunsa product, kahaan, kitne facings.",
+      "term": {
+        "example": "Planogram kehta hai: shampoo eye level par, 4 facings."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "neha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "focusY": 480,
+        "label": "VM terms"
+      }
+    },
+    {
+      "kicker": "VM terms",
+      "title": "Facing",
+      "hl": "Facing",
+      "line": "Shelf ke saamne dikhne wale ek product ki ek line.",
+      "term": {
+        "example": "Ek hi shampoo ki 4 bottles saamne: 4 facings."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 820
+          }
+        ],
+        "focusY": 480,
+        "label": "VM terms"
+      }
+    },
+    {
+      "kicker": "Cash terms",
+      "title": "Float",
+      "hl": "Float",
+      "line": "Shift ki shuruaat mein drawer mein rakha tay cash, change ke liye.",
+      "term": {
+        "example": "Float ₹5,000: chhote note aur sikke, gin kar sign."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1060
+          }
+        ],
+        "focusY": 525,
+        "label": "Cash terms"
+      }
+    },
+    {
+      "kicker": "Cash terms",
+      "title": "Cash variance",
+      "hl": "Cash variance",
+      "line": "Drawer ka asli cash aur POS ke cash ka fark.",
+      "term": {
+        "formula": "Asli cash − POS cash",
+        "example": "₹25,000 − ₹25,200 = ₹200 short"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1160
+          }
+        ],
+        "focusY": 525,
+        "label": "Cash terms"
+      }
+    },
+    {
+      "kicker": "Billing terms",
+      "title": "Void vs return",
+      "hl": "Void",
+      "line": "Void: payment se pehle line hatana. Return: bikne ke baad item wapas.",
+      "term": {
+        "example": "Double scan = void. Ghar se wapas laaya item = return."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 730,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "camera": 895
+          }
+        ],
+        "focusY": 525,
+        "label": "Billing terms"
+      }
+    },
+    {
+      "kicker": "Billing terms",
+      "title": "Tender",
+      "hl": "Tender",
+      "line": "Payment ka tareeka: cash, card ya UPI. POS mein sahi mode chuniye.",
+      "term": {
+        "example": "₹3,000 UPI se mila: tender UPI, cash nahi."
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "gadget",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "show"
+            },
+            "camera": 995
+          }
+        ],
+        "focusY": 420,
+        "label": "Billing terms"
+      }
+    },
+    {
+      "kicker": "Reports",
+      "title": "Daily store report",
+      "hl": "store report",
+      "line": "Roz ka scorecard: sales, target, footfall, conversion, ABV, UPT.",
+      "term": {
+        "example": "Pehle result, phir kaaran, phir aaj ka ek action."
+      },
+      "variant": "ink",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 850
+          }
+        ],
+        "focusY": 480,
+        "label": "Reports"
+      }
+    },
+    {
+      "kicker": "Reports",
+      "title": "Target vs achievement",
+      "hl": "vs",
+      "line": "Roz dekhiye: kitna tay tha, kitna hua, aur kya badalna hai.",
+      "term": {
+        "formula": "Achievement ÷ Target × 100",
+        "example": "Aaj ka target ₹1 lakh, hua ₹92,000: 92%"
+      },
+      "variant": "paper",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 995
+          }
+        ],
+        "focusY": 525,
+        "label": "Reports"
+      }
+    }
+  ]
+}
