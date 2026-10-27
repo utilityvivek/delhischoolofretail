@@ -12,8 +12,8 @@ const args = process.argv.slice(2);
 const si = args.indexOf('--set');
 const set = si >= 0 ? args.splice(si, 2)[1] : '';
 const [style, only] = args;
-if (!['all', 'ink', 'paper', 'tag'].includes(style)) {
-  console.error('usage: npm run posts -- <all|ink|paper|tag> [n]');
+if (!['all', 'ink', 'paper', 'tag', 'split', 'board', 'cover'].includes(style)) {
+  console.error('usage: npm run posts -- <all|ink|paper|tag|split|board|cover> [n] [--set name]');
   process.exit(1);
 }
 const { posts } = JSON.parse(readFileSync(join(ROOT, 'social', set ? `${set}-posts.json` : 'posts.json'), 'utf8'));

@@ -13,14 +13,14 @@ import type { Visual } from './illustrations/Illustration';
 // cost anywhere (owner rule). Styles: 'ink' (bold dark), 'paper' (editorial,
 // lime marker) and 'tag' (the shelf price tag on lime).
 export type SocialPostProps = {
-  variant: 'ink' | 'paper' | 'tag';
+  variant: 'ink' | 'paper' | 'tag' | 'split' | 'board' | 'cover';
   kicker: string; // short label, e.g. "For freshers"
   title: string; // English headline
   hl?: string; // part of the title to highlight
   line: string; // one Hinglish supporting line
   cta?: string;
   n?: number; // post number, shown small on 'paper'
-  term?: { formula?: string; example?: string }; // explainer posts: a formula / rule card and a worked example
+  term?: { formula?: string; example?: string; rows?: [string, string][] }; // explainer / tip posts: a card under the line
   visual?: Visual; // store scene from the illustration engine; render late (frame 75) so entrances settle
 };
 
@@ -48,23 +48,29 @@ const Headline: React.FC<{ title: string; hl?: string; size: number; color: stri
   );
 };
 
-// formula (or rule) and a worked example, for the KPI / term explainer posts
-const TermCard: React.FC<{ term: { formula?: string; example?: string }; dark?: boolean }> = ({ term, dark }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, background: dark ? '#232730' : C.surface, border: `3px solid ${dark ? '#3A4050' : C.ink}`, borderRadius: 22, padding: '20px 26px' }}>
-    {term.formula ? (
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-        <span style={{ flexShrink: 0, background: C.lime, color: C.ink, borderRadius: 8, padding: '3px 12px', fontSize: 20, fontWeight: 820, letterSpacing: '0.1em' }}>FORMULA</span>
-        <span style={{ fontSize: 37, fontWeight: 760, lineHeight: 1.22, color: dark ? C.surface : C.ink, textWrap: 'balance' }}>{term.formula}</span>
-      </div>
-    ) : null}
-    {term.example ? (
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-        <span style={{ flexShrink: 0, background: dark ? C.surface : C.ink, color: dark ? C.ink : C.surface, borderRadius: 8, padding: '3px 12px', fontSize: 20, fontWeight: 820, letterSpacing: '0.1em' }}>EXAMPLE</span>
-        <span style={{ fontSize: 31, fontWeight: 620, lineHeight: 1.3, color: dark ? '#C9CFD9' : C.inkSoft }}>{term.example}</span>
-      </div>
-    ) : null}
-  </div>
-);
+// formula (or rule) and a worked example, for the KPI / term explainer posts; tip posts pass
+// labelled `rows` instead (SAY, AVOID, CHECK...): the first row leads in lime, the rest follow
+type Term = { formula?: string; example?: string; rows?: [string, string][] };
+const TermCard: React.FC<{ term: Term; dark?: boolean }> = ({ term, dark }) => {
+  const tip = !!term.rows;
+  const rows: [string, string][] = term.rows ?? [
+    ...(term.formula ? [['FORMULA', term.formula] as [string, string]] : []),
+    ...(term.example ? [['EXAMPLE', term.example] as [string, string]] : []),
+  ];
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14, background: dark ? '#232730' : C.surface, border: `3px solid ${dark ? '#3A4050' : C.ink}`, borderRadius: 22, padding: '20px 26px' }}>
+      {rows.map(([label, text], i) => {
+        const lead = i === 0 && (tip || label === 'FORMULA');
+        return (
+          <div key={i} style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+            <span style={{ flexShrink: 0, background: lead ? C.lime : dark ? C.surface : C.ink, color: lead ? C.ink : dark ? C.ink : C.surface, borderRadius: 8, padding: '3px 12px', fontSize: 20, fontWeight: 820, letterSpacing: '0.1em' }}>{label}</span>
+            <span style={{ fontSize: lead ? (tip ? 32 : 37) : tip ? 29 : 31, fontWeight: lead ? 760 : 620, lineHeight: lead ? 1.22 : 1.3, color: lead ? (dark ? C.surface : C.ink) : dark ? '#C9CFD9' : C.inkSoft, textWrap: lead ? 'balance' : undefined }}>{text}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 const Qr: React.FC<{ size: number; pad?: number }> = ({ size, pad = 14 }) => (
   <div style={{ background: C.surface, borderRadius: 18, padding: pad, flexShrink: 0 }}>
@@ -83,7 +89,137 @@ const Brand: React.FC<{ dark?: boolean }> = ({ dark }) => (
   </div>
 );
 
-export const SocialPost: React.FC<SocialPostProps> = ({ variant, kicker, title, hl, line, cta = 'Start learning', n, visual, term }) => {
+// full-bleed scene (no card frame, no corner label) for the tip layouts
+const Bleed: React.FC<{ visual: Visual; w: number; h: number }> = ({ visual, w, h }) => (
+  <SceneProvider value={{ lesson: NO_LESSON, startF: 0, endF: 90 }}>
+    <Illustration visual={{ ...visual, label: undefined }} width={w} height={h} bare />
+  </SceneProvider>
+);
+
+// a tip's labelled rows as stacked blocks: label pill on top, text under it
+const TipRows: React.FC<{ rows: [string, string][]; dark?: boolean; size?: number }> = ({ rows, dark, size = 30 }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+    {rows.map(([label, text], i) => (
+      <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <span style={{ alignSelf: 'flex-start', background: i === 0 ? (dark ? C.lime : C.ink) : 'transparent', color: i === 0 ? (dark ? C.ink : C.lime) : dark ? '#AEB5C2' : C.inkSoft, border: i === 0 ? 'none' : `2px solid ${dark ? '#5A6170' : C.inkSoft}`, borderRadius: 8, padding: '3px 12px', fontSize: 19, fontWeight: 820, letterSpacing: '0.1em' }}>{label}</span>
+        <span style={{ fontSize: i === 0 ? size : size - 3, fontWeight: i === 0 ? 760 : 600, lineHeight: 1.25, color: dark ? (i === 0 ? C.surface : '#C9CFD9') : i === 0 ? C.ink : C.inkSoft }}>{text}</span>
+      </div>
+    ))}
+  </div>
+);
+
+// Tip layouts (2026-10 owner request: a different design for the tips set).
+// 'split': portrait scene on the left, lime panel with the tip on the right.
+// 'board': ink header band with the tip, two side-by-side cards, scene strip, CTA bar.
+// 'cover': magazine cover, scene full bleed on top fading into ink, tip and CTA below.
+const TipLayout: React.FC<SocialPostProps & { rows: [string, string][] }> = ({ variant, kicker, title, hl, line, cta = 'Start learning', n, visual, rows }) => {
+  const num = n ? `TIP ${String(n).padStart(2, '0')}` : 'TIP';
+  if (variant === 'split') {
+    return (
+      <AbsoluteFill style={{ background: C.lime, fontFamily: FONT, flexDirection: 'row' }}>
+        <div style={{ width: 470, height: 1080, position: 'relative', overflow: 'hidden', background: C.paper }}>
+          {visual ? <Bleed visual={visual} w={470} h={1080} /> : null}
+          <span style={{ position: 'absolute', left: 32, top: 36, background: C.ink, color: C.lime, borderRadius: 999, padding: '10px 22px', fontSize: 26, fontWeight: 800, letterSpacing: '0.06em' }}>{num}</span>
+        </div>
+        <div style={{ flex: 1, padding: '48px 56px 46px', display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <Logo size={56} />
+            <span style={{ fontSize: 24, fontWeight: 760, color: C.ink }}>Delhi School of Retail</span>
+          </div>
+          <span style={{ fontSize: 24, fontWeight: 780, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.inkSoft, marginTop: 10 }}>{kicker}</span>
+          <div style={{ fontWeight: 800, fontSize: 60, lineHeight: 1.02, letterSpacing: '-0.045em', color: C.ink, textWrap: 'balance' }}>{title}</div>
+          <div style={{ fontSize: 27, fontWeight: 580, lineHeight: 1.3, color: C.ink }}>{line}</div>
+          <div style={{ height: 3, background: C.ink, opacity: 0.25 }} />
+          <TipRows rows={rows} size={28} />
+          <div style={{ flex: 1 }} />
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, alignSelf: 'flex-start', background: C.ink, color: C.lime, borderRadius: 999, padding: '13px 24px', fontSize: 30, fontWeight: 800 }}>{cta}<Arrow color={C.lime} size={28} /></span>
+              <span style={{ fontSize: 22, fontWeight: 700, color: C.ink, paddingLeft: 6 }}>{SITE}</span>
+            </div>
+            <Qr size={90} pad={8} />
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (variant === 'board') {
+    return (
+      <AbsoluteFill style={{ background: C.paper, fontFamily: FONT }}>
+        <div style={{ background: C.ink, padding: '44px 64px 40px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <Logo size={52} />
+              <span style={{ fontSize: 24, fontWeight: 760, color: C.surface }}>Delhi School of Retail</span>
+            </div>
+            <span style={{ background: C.lime, color: C.ink, borderRadius: 999, padding: '8px 20px', fontSize: 22, fontWeight: 820, letterSpacing: '0.06em' }}>{num} · {kicker.toUpperCase()}</span>
+          </div>
+          <Headline title={title} hl={hl} size={70} color={C.surface} mark="text" />
+          <div style={{ fontSize: 28, fontWeight: 560, lineHeight: 1.3, color: '#B9C0CC' }}>{line}</div>
+        </div>
+        <div style={{ display: 'flex', gap: 24, padding: '30px 64px 0' }}>
+          {rows.slice(0, 2).map(([label, text], i) => (
+            <div key={i} style={{ flex: 1, background: i === 0 ? C.lime : C.surface, border: `3px solid ${C.ink}`, borderRadius: 24, padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <span style={{ alignSelf: 'flex-start', background: C.ink, color: i === 0 ? C.lime : C.surface, borderRadius: 8, padding: '3px 12px', fontSize: 19, fontWeight: 820, letterSpacing: '0.1em' }}>{label}</span>
+              <span style={{ fontSize: 28, fontWeight: i === 0 ? 760 : 620, lineHeight: 1.25, color: C.ink }}>{text}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1, margin: '26px 64px 0', borderRadius: 24, overflow: 'hidden', border: `3px solid ${C.ink}`, position: 'relative' }}>
+          {visual ? <Bleed visual={visual} w={946} h={300} /> : null}
+        </div>
+        <div style={{ margin: '24px 0 0', background: C.ink, padding: '20px 64px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 36, fontWeight: 800, color: C.lime }}>{cta}<Arrow color={C.lime} size={34} /><span style={{ fontSize: 26, fontWeight: 620, color: C.surface, marginLeft: 16 }}>{SITE}</span></span>
+          <Qr size={70} pad={7} />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  // 'cover'
+  return (
+    <AbsoluteFill style={{ background: C.ink, fontFamily: FONT }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 560, overflow: 'hidden' }}>
+        {visual ? <Bleed visual={visual} w={1080} h={560} /> : null}
+        <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, rgba(21,23,28,0) 55%, ${C.ink} 100%)` }} />
+      </div>
+      <div style={{ position: 'absolute', left: 56, top: 44, display: 'flex', alignItems: 'center', gap: 14, background: C.ink, borderRadius: 999, padding: '8px 22px 8px 8px' }}>
+        <Logo size={48} />
+        <span style={{ fontSize: 22, fontWeight: 760, color: C.surface }}>Delhi School of Retail</span>
+      </div>
+      <div style={{ position: 'absolute', right: 56, top: 44, background: C.lime, color: C.ink, borderRadius: 999, padding: '12px 24px', fontSize: 26, fontWeight: 820, letterSpacing: '0.06em' }}>{num}</div>
+      <div style={{ position: 'absolute', left: 64, right: 64, top: 470, bottom: 44, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <span style={{ fontSize: 24, fontWeight: 780, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.lime }}>{kicker}</span>
+        <Headline title={title} hl={hl} size={70} color={C.surface} mark="text" />
+        <div style={{ fontSize: 27, fontWeight: 560, lineHeight: 1.3, color: '#B9C0CC' }}>{line}</div>
+        <div style={{ display: 'flex', gap: 28, marginTop: 6 }}>
+          {rows.slice(0, 2).map(([label, text], i) => (
+            <div key={i} style={{ flex: 1, borderLeft: `5px solid ${i === 0 ? C.lime : '#5A6170'}`, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <span style={{ fontSize: 19, fontWeight: 820, letterSpacing: '0.1em', color: i === 0 ? C.lime : '#AEB5C2' }}>{label}</span>
+              <span style={{ fontSize: 27, fontWeight: i === 0 ? 740 : 580, lineHeight: 1.25, color: i === 0 ? C.surface : '#C9CFD9' }}>{text}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1 }} />
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: C.lime, color: C.ink, borderRadius: 999, padding: '14px 28px', fontSize: 32, fontWeight: 800 }}>{cta}<Arrow color={C.ink} size={30} /></span>
+            <span style={{ fontSize: 24, fontWeight: 650, color: C.surface }}>{SITE}</span>
+          </div>
+          <Qr size={84} pad={8} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const SocialPost: React.FC<SocialPostProps> = (props) => {
+  if (props.variant === 'split' || props.variant === 'board' || props.variant === 'cover') {
+    return <TipLayout {...props} rows={props.term?.rows ?? []} />;
+  }
+  return <ClassicPost {...props} />;
+};
+
+const ClassicPost: React.FC<SocialPostProps> = ({ variant, kicker, title, hl, line, cta = 'Start learning', n, visual, term }) => {
   const V = !!visual;
   const T = !!term; // explainer: smaller picture, formula card under the definition
   const ph = T ? 270 : 0;

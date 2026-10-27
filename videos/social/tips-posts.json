@@ -1,0 +1,2719 @@
+{
+  "note": "50 practical tip posts: tip headline, Hinglish line, two labelled rows (SAY / AVOID / CHECK...), scene. Professional register, no colloquial words such as maal. No course cost. Render: npm run posts -- all --set tips",
+  "posts": [
+    {
+      "kicker": "Greeting",
+      "title": "Greet within 10 seconds.",
+      "hl": "10 seconds.",
+      "line": "Customer enter kare, toh eye contact aur smile ke saath acknowledge kijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Good evening! Aaram se dekhiye, main yahin hoon.\""
+          ],
+          [
+            "AVOID",
+            "\"Kya chahiye?\" se baat shuru karna."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "store",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 780,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "wave"
+            },
+            "customer": {
+              "x": 1110,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 945
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Good evening! Aaram se dekhiye."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 945,
+          "focusY": 520
+        },
+        "focusY": 470,
+        "label": "Greeting"
+      }
+    },
+    {
+      "kicker": "Busy floor",
+      "title": "Busy? Still acknowledge.",
+      "hl": "Still acknowledge.",
+      "line": "Doosre customer ke saath hon, tab bhi naye customer ko smile aur nod dijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Ek minute mein aapke paas aati hoon.\""
+          ],
+          [
+            "WHY",
+            "Customer ko lagta hai ki uska wait notice hua."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1980,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1815
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Ek minute mein aati hoon."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1815,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Busy floor"
+      }
+    },
+    {
+      "kicker": "Questions",
+      "title": "Swap yes/no for open questions.",
+      "hl": "open questions.",
+      "line": "Open question se customer ki zaroorat jaldi samajh aati hai.",
+      "term": {
+        "rows": [
+          [
+            "ASK",
+            "\"Kis occasion ke liye dekh rahe hain?\""
+          ],
+          [
+            "INSTEAD OF",
+            "\"Shirt chahiye?\""
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "ethnic",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Kis occasion ke liye dekh rahe hain?"
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1375,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Questions"
+      }
+    },
+    {
+      "kicker": "Listening",
+      "title": "Repeat back what you heard.",
+      "hl": "Repeat back",
+      "line": "Customer ki zaroorat summary mein dohraaiye, phir product dikhaiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Toh aapko office ke liye, light colour, ₹2,000 ke andar chahiye?\""
+          ],
+          [
+            "RESULT",
+            "Galat products dikhane ka time bachta hai."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "appliances",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1170,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 840,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1005
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1005,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Listening"
+      }
+    },
+    {
+      "kicker": "Fitting room",
+      "title": "Offer the next size before they ask.",
+      "hl": "before they ask.",
+      "line": "Trial ke time doosra size ya colour ready rakhiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Main aapke liye ek size bada bhi le aati hoon.\""
+          ],
+          [
+            "AVOID",
+            "Customer ko trial room ke bahar wait karwana."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "trialroom",
+        "zoom": 1.5,
+        "trialOpen": 0,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 600,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 930,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 765
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Ek size bada bhi le aati hoon."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 765,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Fitting room"
+      }
+    },
+    {
+      "kicker": "Out of stock",
+      "title": "Never end at \"Nahi hai.\"",
+      "hl": "\"Nahi hai.\"",
+      "line": "Har out-of-stock ke saath customer ko ek option dijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Yeh size abhi nahi hai. Yeh similar style aapke size mein hai.\""
+          ],
+          [
+            "OR",
+            "Store policy ke hisaab se doosre store se order."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "footwear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 430,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 595
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Yeh similar style aapke size mein hai."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 595,
+          "focusY": 520
+        },
+        "focusY": 470,
+        "label": "Out of stock"
+      }
+    },
+    {
+      "kicker": "Goodbye",
+      "title": "End with their name, not \"Next!\"",
+      "hl": "their name,",
+      "line": "Bill ke baad thank you, bag handover aur personal goodbye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Thank you, Meera ji. Phir aaiyega.\""
+          ],
+          [
+            "AVOID",
+            "Customer ke jaate hi agle customer ko bulaana."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Thank you, Meera ji. Phir aaiyega."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1015,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Goodbye"
+      }
+    },
+    {
+      "kicker": "Phone use",
+      "title": "Phone away when a customer is near.",
+      "hl": "Phone away",
+      "line": "Floor par phone dekhna customer ko signal deta hai ki aap busy hain.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Personal phone sirf break mein."
+          ],
+          [
+            "EXCEPTION",
+            "Store ka kaam, jaise stock check app."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "electronics",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 900,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Phone use"
+      }
+    },
+    {
+      "kicker": "Selling",
+      "title": "Turn every feature into a benefit.",
+      "hl": "a benefit.",
+      "line": "Feature batata hai product kya hai. Benefit batata hai customer ko kya milega.",
+      "term": {
+        "rows": [
+          [
+            "FEATURE",
+            "\"Cotton-linen fabric\""
+          ],
+          [
+            "BENEFIT",
+            "\"Garmi mein bhi poora din comfortable.\""
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1980,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1815
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1815,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Selling"
+      }
+    },
+    {
+      "kicker": "Recommending",
+      "title": "Suggest one, not five.",
+      "hl": "one, not five.",
+      "line": "Zyada options confusion badhaate hain. 2-3 dikhaiye, ek recommend kijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Aapki zaroorat ke hisaab se main yeh recommend karungi.\""
+          ],
+          [
+            "WHY",
+            "Clear recommendation se decision aasaan hota hai."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "beauty",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1020,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1185
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Main yeh recommend karungi."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1185,
+          "focusY": 520
+        },
+        "focusY": 470,
+        "label": "Recommending"
+      }
+    },
+    {
+      "kicker": "Add-ons",
+      "title": "Add-ons: suggest after the main choice.",
+      "hl": "after the main choice.",
+      "line": "Pehle main product final ho, phir ek relevant add-on suggest kijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Is kurte ke saath yeh dupatta achha lagega. Dekhna chahenge?\""
+          ],
+          [
+            "AVOID",
+            "Shuru mein hi add-ons dikhana."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "ethnic",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1375,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Add-ons"
+      }
+    },
+    {
+      "kicker": "Upselling",
+      "title": "Upsell with a reason, not a push.",
+      "hl": "a reason,",
+      "line": "Higher model tabhi dikhaiye jab woh customer ki zaroorat behtar poori kare.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Aap roz travel karte hain, isliye yeh lighter model behtar rahega.\""
+          ],
+          [
+            "RULE",
+            "Final decision hamesha customer ka."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 680,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 845
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 845,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Upselling"
+      }
+    },
+    {
+      "kicker": "Price objection",
+      "title": "\"Too expensive\"? Ask, don't discount.",
+      "hl": "Ask, don't discount.",
+      "line": "Price objection ka matlab aksar yeh hai ki value abhi clear nahi hui.",
+      "term": {
+        "rows": [
+          [
+            "ASK",
+            "\"Aapka budget kya hai, taaki main sahi option dikha sakoon?\""
+          ],
+          [
+            "AVOID",
+            "Bina approval discount ka promise."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "gadget",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 995
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "customer",
+              "text": "Yeh thoda expensive hai."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 995,
+          "focusY": 520
+        },
+        "focusY": 420,
+        "label": "Price objection"
+      }
+    },
+    {
+      "kicker": "Comparing",
+      "title": "Comparing two? Start with what's same.",
+      "hl": "what's same.",
+      "line": "Pehle common features, phir sirf important differences bataaiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Dono mein yeh same hai. Fark sirf battery aur warranty ka hai.\""
+          ],
+          [
+            "THEN",
+            "Customer ki top priority se match kijiye."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "appliances",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1170,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 840,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1005
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1005,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Comparing"
+      }
+    },
+    {
+      "kicker": "Closing",
+      "title": "Spot the buying signal.",
+      "hl": "buying signal.",
+      "line": "Customer price dobara poochhe ya size confirm kare, toh close karne ka time hai.",
+      "term": {
+        "rows": [
+          [
+            "SIGNALS",
+            "Price, delivery ya payment ke sawaal."
+          ],
+          [
+            "SAY",
+            "\"Kya main ise billing ke liye rakh doon?\""
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "optical",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Kya main ise billing ke liye rakh doon?"
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1015,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Closing"
+      }
+    },
+    {
+      "kicker": "Loyalty",
+      "title": "Explain loyalty in one line.",
+      "hl": "one line.",
+      "line": "Pehle benefit bataaiye, phir consent ke saath enrol kijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Is bill par points milenge, agli shopping mein use kar sakte hain.\""
+          ],
+          [
+            "RULE",
+            "Phone number sirf customer ki permission se."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1015,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Loyalty"
+      }
+    },
+    {
+      "kicker": "Complaints",
+      "title": "Let them finish first.",
+      "hl": "finish first.",
+      "line": "Complaint ke beech mein explanation dene se frustration badhta hai.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Poori baat suniye, zaroori points note kijiye."
+          ],
+          [
+            "SAY",
+            "\"Aapne jo bataya, main samajh gayi.\""
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "helpdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1090,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "camera": 925
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 925,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Complaints"
+      }
+    },
+    {
+      "kicker": "Angry customer",
+      "title": "Lower your voice, not your respect.",
+      "hl": "not your respect.",
+      "line": "Customer ki awaaz tez ho, toh aapki awaaz calm aur dheemi rakhiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Main aapki baat samajh raha hoon. Chaliye ise solve karte hain.\""
+          ],
+          [
+            "AVOID",
+            "\"Aap galat hain\" ya behas."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "helpdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1090,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "camera": 925
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Chaliye ise solve karte hain."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 925,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Angry customer"
+      }
+    },
+    {
+      "kicker": "Apology",
+      "title": "A real apology has three parts.",
+      "hl": "three parts.",
+      "line": "Galti accept kijiye, solution bataaiye, aur follow-up commit kijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Sorry, yeh hamari galti thi. Main abhi theek karwa deti hoon.\""
+          ],
+          [
+            "AVOID",
+            "\"Sorry, but...\": 'but' apology ko cancel kar deta hai."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "whitegoods",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1330,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1000,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1165
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1165,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Apology"
+      }
+    },
+    {
+      "kicker": "Store policy",
+      "title": "Say what you can do.",
+      "hl": "what you can do.",
+      "line": "Policy explain karte waqt pehle option bataaiye, phir limit.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Is item par exchange ho sakta hai. Main abhi options dikhati hoon.\""
+          ],
+          [
+            "INSTEAD OF",
+            "\"Yeh nahi ho sakta.\""
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1980,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1815
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1815,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Store policy"
+      }
+    },
+    {
+      "kicker": "Escalation",
+      "title": "Escalate early, not late.",
+      "hl": "early,",
+      "line": "Situation aapke control se bahar ho, toh manager ko jaldi bulaaiye.",
+      "term": {
+        "rows": [
+          [
+            "WHEN",
+            "Approval chahiye, safety issue, ya repeat complaint."
+          ],
+          [
+            "SAY",
+            "\"Main apne manager ko bulata hoon, woh aapki madad karenge.\""
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "fold"
+            },
+            "camera": 1605
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1605,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Escalation"
+      }
+    },
+    {
+      "kicker": "Promises",
+      "title": "Promise only what you control.",
+      "hl": "what you control.",
+      "line": "Har promise mein clear time dijiye, aur use poora kijiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Main kal 12 baje tak call karke update dungi.\""
+          ],
+          [
+            "AVOID",
+            "\"Ho jaayega\", bina time ke."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "phone"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1770
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1770,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Promises"
+      }
+    },
+    {
+      "kicker": "Queues",
+      "title": "Acknowledge the wait.",
+      "hl": "the wait.",
+      "line": "Lambi queue mein ek chhota update bhi frustration kam karta hai.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Thank you for waiting. Bas do customers aur hain.\""
+          ],
+          [
+            "DO",
+            "Supervisor ko extra counter ke liye inform kijiye."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "checkout",
+        "zoom": 1.5,
+        "laneOpen": true,
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 890,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 725
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Thank you for waiting."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 725,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Queues"
+      }
+    },
+    {
+      "kicker": "Mistakes",
+      "title": "Own the mistake, fast.",
+      "hl": "fast.",
+      "line": "Galti chhupaane se trust jaata hai. Maan lene se trust bachta hai.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Yeh meri galti thi. Main abhi theek karti hoon.\""
+          ],
+          [
+            "THEN",
+            "Supervisor ko bataiye, taaki dobara na ho."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 730,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "camera": 895
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 895,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "Mistakes"
+      }
+    },
+    {
+      "kicker": "UPI payments",
+      "title": "Never bill on the customer's screen.",
+      "hl": "customer's screen.",
+      "line": "Payment confirm sirf store ke POS ya merchant app se. Soundbox sirf hint hai.",
+      "term": {
+        "rows": [
+          [
+            "CHECK",
+            "Amount, status aur time."
+          ],
+          [
+            "AVOID",
+            "Customer ke phone par \"Successful\" dekh kar bill."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "gadget",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "show"
+            },
+            "camera": 995
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 995,
+          "focusY": 520
+        },
+        "focusY": 420,
+        "label": "UPI payments"
+      }
+    },
+    {
+      "kicker": "Cash handling",
+      "title": "Keep the note out until change is given.",
+      "hl": "until change is given.",
+      "line": "Customer ka note counter par rakhiye; change dene ke baad hi drawer mein.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"₹500 mile. Aapke ₹325 wapas.\""
+          ],
+          [
+            "WHY",
+            "Dispute ho, toh note dono ke saamne hai."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 830,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 995
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 995,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "Cash handling"
+      }
+    },
+    {
+      "kicker": "Card payments",
+      "title": "The PIN is the customer's alone.",
+      "hl": "customer's alone.",
+      "line": "Card machine customer ki taraf dijiye, PIN unhein khud daalne dijiye.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Machine customer ko hand over kijiye."
+          ],
+          [
+            "NEVER",
+            "PIN poochhna ya dekhna."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 730,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 895
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 895,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "Card payments"
+      }
+    },
+    {
+      "kicker": "Scanning",
+      "title": "Check the screen after every scan.",
+      "hl": "every scan.",
+      "line": "Har beep ke saath screen par naam, price aur quantity confirm kijiye.",
+      "term": {
+        "rows": [
+          [
+            "CATCH",
+            "Double scan, galat size, galat price."
+          ],
+          [
+            "FIX",
+            "Payment se pehle, customer ko bata kar."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "scanlane",
+        "zoom": 1.5,
+        "trolley": true,
+        "queue": 1,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1390,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1225
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1225,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "Scanning"
+      }
+    },
+    {
+      "kicker": "Offers",
+      "title": "Read the total aloud before payment.",
+      "hl": "aloud",
+      "line": "Payment se pehle total aur saving bataaiye, display par dikhaiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Aapki ₹799 ki saving hui, total ₹1,898.\""
+          ],
+          [
+            "WHY",
+            "Billing disputes kam hote hain."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "sale",
+        "zoom": 1.5,
+        "offer": {
+          "text": "BUY 2 GET 1",
+          "sub": "Select styles"
+        },
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "coupon"
+            },
+            "camera": 1375
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Aapki ₹799 ki saving hui."
+            }
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1375,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "Offers"
+      }
+    },
+    {
+      "kicker": "Note check",
+      "title": "Check the note without accusing.",
+      "hl": "without accusing.",
+      "line": "Note doubtful lage, toh politely doosra note maangiye aur supervisor ko bulaaiye.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Sir, yeh note check mein clear nahi ho raha. Kya doosra note de denge?\""
+          ],
+          [
+            "NEVER",
+            "Sabke saamne \"nakli\" kehna."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "sports",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1530,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1200,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1365
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1365,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Note check"
+      }
+    },
+    {
+      "kicker": "POS login",
+      "title": "Never bill on someone else's login.",
+      "hl": "someone else's login.",
+      "line": "Har bill, void aur discount aapki ID par record hota hai.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Shift start par apni ID se login."
+          ],
+          [
+            "NEVER",
+            "Password share karna."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1060
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1060,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "POS login"
+      }
+    },
+    {
+      "kicker": "Receipts",
+      "title": "Hand over the receipt, every time.",
+      "hl": "every time.",
+      "line": "Receipt customer ka proof hai, aur exchange ya warranty mein kaam aati hai.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Yeh aapki receipt hai. Ise sambhaal kar rakhiye.\""
+          ],
+          [
+            "CHECK",
+            "Printer roll, shift se pehle."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1015,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Receipts"
+      }
+    },
+    {
+      "kicker": "Store opening",
+      "title": "Walk the floor before doors open.",
+      "hl": "before doors open.",
+      "line": "Opening se pehle ka floor walk din ki problems pehle pakad leta hai.",
+      "term": {
+        "rows": [
+          [
+            "CHECK",
+            "Lights, AC, music, signage aur housekeeping."
+          ],
+          [
+            "ALSO",
+            "Empty shelves aur galat price tags."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "shopfront",
+        "zoom": 1.5,
+        "shutter": [
+          {
+            "v": 0
+          }
+        ],
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 980,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 980
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 980,
+          "focusY": 520
+        },
+        "focusY": 430,
+        "label": "Store opening"
+      }
+    },
+    {
+      "kicker": "Huddle",
+      "title": "Five-minute huddle, one focus.",
+      "hl": "one focus.",
+      "line": "Huddle mein kal ka result, aaj ka target aur ek focus area.",
+      "term": {
+        "rows": [
+          [
+            "EXAMPLE",
+            "\"Aaj ka focus: har bill par ek add-on suggest karna.\""
+          ],
+          [
+            "AVOID",
+            "Lambi meeting jo floor time le le."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "homeware",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1160,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1160
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1160,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "Huddle"
+      }
+    },
+    {
+      "kicker": "Shift handover",
+      "title": "Write the handover, don't just say it.",
+      "hl": "Write the handover,",
+      "line": "Written handover mein koi pending kaam miss nahi hota.",
+      "term": {
+        "rows": [
+          [
+            "INCLUDE",
+            "Pending customer calls, deliveries aur cash issues."
+          ],
+          [
+            "SIGN",
+            "Dono shifts ke naam aur time."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "eyewear",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya",
+          "customer": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1770,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1440,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "bag"
+            },
+            "camera": 1605
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1605,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Shift handover"
+      }
+    },
+    {
+      "kicker": "Price tags",
+      "title": "Shelf price must match the POS.",
+      "hl": "match the POS.",
+      "line": "Price mismatch se customer ka trust aur store ka revenue dono jaate hain.",
+      "term": {
+        "rows": [
+          [
+            "CHECK",
+            "Har offer change ke baad."
+          ],
+          [
+            "FIX",
+            "Mismatch turant supervisor ko report kijiye."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 820
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 820,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Price tags"
+      }
+    },
+    {
+      "kicker": "Replenishment",
+      "title": "Refill before the shelf goes empty.",
+      "hl": "before the shelf goes empty.",
+      "line": "Fast-moving products ko peak hours se pehle refill kijiye.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Backroom se refill, FIFO follow karke."
+          ],
+          [
+            "AVOID",
+            "Peak time mein aisle block karna."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "grocery",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "box"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 820
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 820,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Replenishment"
+      }
+    },
+    {
+      "kicker": "Expiry",
+      "title": "Check near-expiry stock every week.",
+      "hl": "every week.",
+      "line": "Near-expiry products jaldi pehchaaniye, aur store policy se action lijiye.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Purana batch aage, near-expiry ko report."
+          ],
+          [
+            "NEVER",
+            "Expired product shelf par."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 900,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Expiry"
+      }
+    },
+    {
+      "kicker": "Shelf facing",
+      "title": "Face the shelf after every rush.",
+      "hl": "after every rush.",
+      "line": "Products aage laaiye, label saamne rakhiye: shelf full aur neat dikhti hai.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Label front, rows straight."
+          ],
+          [
+            "WHY",
+            "Customer ko product jaldi milta hai."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "neha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 900,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Shelf facing"
+      }
+    },
+    {
+      "kicker": "Eye level",
+      "title": "Bestsellers belong at eye level.",
+      "hl": "eye level.",
+      "line": "Customer sabse pehle eye level par dekhta hai.",
+      "term": {
+        "rows": [
+          [
+            "EYE LEVEL",
+            "Bestsellers aur new arrivals."
+          ],
+          [
+            "BOTTOM SHELF",
+            "Heavy aur bulk items."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "supermarket",
+        "zoom": 1.5,
+        "wall": "#F3F1EA",
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 900
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 900,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Eye level"
+      }
+    },
+    {
+      "kicker": "Folding",
+      "title": "Fold to the store standard.",
+      "hl": "store standard.",
+      "line": "Same size folds aur aligned stacks se table premium dikhti hai.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Size order mein stack, edges aligned."
+          ],
+          [
+            "AFTER TRIAL",
+            "Turant refold, aur sahi jagah wapas."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "store",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 780,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 780
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 780,
+          "focusY": 520
+        },
+        "focusY": 470,
+        "label": "Folding"
+      }
+    },
+    {
+      "kicker": "Offer signage",
+      "title": "Every offer needs a correct sign.",
+      "hl": "correct sign.",
+      "line": "Offer sign, product aur POS, teeno match hone chahiye.",
+      "term": {
+        "rows": [
+          [
+            "CHECK",
+            "Date, product aur offer terms."
+          ],
+          [
+            "REMOVE",
+            "Expired offer signs, turant."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "sale",
+        "zoom": 1.5,
+        "offer": {
+          "text": "BUY 2 GET 1",
+          "sub": "Select styles"
+        },
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1540,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1375
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1375,
+          "focusY": 520
+        },
+        "focusY": 525,
+        "label": "Offer signage"
+      }
+    },
+    {
+      "kicker": "Grooming",
+      "title": "Look ready before the first customer.",
+      "hl": "Look ready",
+      "line": "Uniform, name badge aur grooming, store ke standard ke hisaab se.",
+      "term": {
+        "rows": [
+          [
+            "CHECK",
+            "Clean uniform, name badge, neat hair."
+          ],
+          [
+            "WHY",
+            "Pehla impression presentation se banta hai."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1650,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1650
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1650,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Grooming"
+      }
+    },
+    {
+      "kicker": "Punctuality",
+      "title": "Arrive before your reporting time.",
+      "hl": "before your reporting time.",
+      "line": "Thoda pehle aane se briefing aur handover miss nahi hote.",
+      "term": {
+        "rows": [
+          [
+            "USE IT FOR",
+            "Huddle, handover aur counter setup."
+          ],
+          [
+            "AVOID",
+            "Exactly shift start par pahunchna."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "shopfront",
+        "zoom": 1.5,
+        "shutter": [
+          {
+            "v": 0
+          }
+        ],
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 980,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 980
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 980,
+          "focusY": 520
+        },
+        "focusY": 430,
+        "label": "Punctuality"
+      }
+    },
+    {
+      "kicker": "Teamwork",
+      "title": "Cover for each other on the floor.",
+      "hl": "Cover for each other",
+      "line": "Ek associate busy ho, toh doosra uske customer ko acknowledge kare.",
+      "term": {
+        "rows": [
+          [
+            "SAY",
+            "\"Main aapki madad karti hoon, meri colleague abhi aati hain.\""
+          ],
+          [
+            "RESULT",
+            "Koi customer bina attention ke nahi jaata."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "luggage",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1010,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 680,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 845
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 845,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Teamwork"
+      }
+    },
+    {
+      "kicker": "Customer data",
+      "title": "Customer data is not yours to share.",
+      "hl": "not yours to share.",
+      "line": "Phone number sirf store ke kaam ke liye, customer ke consent ke saath.",
+      "term": {
+        "rows": [
+          [
+            "NEVER",
+            "Number personal phone mein save karna."
+          ],
+          [
+            "NEVER",
+            "Customer details kisi aur ko dena."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1180,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1015
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1015,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Customer data"
+      }
+    },
+    {
+      "kicker": "Fire safety",
+      "title": "Know your nearest fire exit.",
+      "hl": "fire exit.",
+      "line": "Har shift mein exit aur fire extinguisher ki location pata honi chahiye.",
+      "term": {
+        "rows": [
+          [
+            "CHECK",
+            "Exit path clear ho, saamne kuch rakha na ho."
+          ],
+          [
+            "EMERGENCY",
+            "Supervisor ke instructions follow kijiye."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "backroom",
+        "zoom": 1.5,
+        "backroomKind": "apparel",
+        "cartons": 6,
+        "wall": "#ECE6DE",
+        "cast": {
+          "associate": "harpreet"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 500,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 500
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 500,
+          "focusY": 520
+        },
+        "focusY": 470,
+        "label": "Fire safety"
+      }
+    },
+    {
+      "kicker": "Safe lifting",
+      "title": "Lift with your legs, not your back.",
+      "hl": "with your legs,",
+      "line": "Heavy cartons uthaate waqt ghutne mod kar, back seedhi rakhiye.",
+      "term": {
+        "rows": [
+          [
+            "DO",
+            "Load ko body ke paas rakhiye."
+          ],
+          [
+            "ASK",
+            "Bahut heavy ho, toh colleague ki help lijiye."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "backroom",
+        "zoom": 1.5,
+        "backroomKind": "apparel",
+        "cartons": 6,
+        "wall": "#ECE6DE",
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 500,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "box"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 500
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 500,
+          "focusY": 520
+        },
+        "focusY": 470,
+        "label": "Safe lifting"
+      }
+    },
+    {
+      "kicker": "Feedback",
+      "title": "Ask for one feedback every week.",
+      "hl": "one feedback",
+      "line": "Regular feedback se skills tez improve hoti hain.",
+      "term": {
+        "rows": [
+          [
+            "ASK",
+            "\"Main is week kya better kar sakti hoon?\""
+          ],
+          [
+            "THEN",
+            "Ek point choose karke practice kijiye."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "beauty",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "priya"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 1350
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 1350,
+          "focusY": 520
+        },
+        "focusY": 470,
+        "label": "Feedback"
+      }
+    },
+    {
+      "kicker": "Career growth",
+      "title": "Know your store's numbers.",
+      "hl": "store's numbers.",
+      "line": "Jo associate footfall, conversion aur ABV samajhta hai, woh team mein alag dikhta hai.",
+      "term": {
+        "rows": [
+          [
+            "START",
+            "Aaj ka target aur achievement."
+          ],
+          [
+            "NEXT",
+            "Apne section ka UPT track kijiye."
+          ]
+        ]
+      },
+      "variant": "split",
+      "visual": {
+        "set": "billing",
+        "zoom": 1.5,
+        "cast": {
+          "associate": "vikram"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 850,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            },
+            "camera": 850
+          }
+        ],
+        "reel": {
+          "zoom": 1.0,
+          "camera": 850,
+          "focusY": 520
+        },
+        "focusY": 480,
+        "label": "Career growth"
+      }
+    }
+  ]
+}
