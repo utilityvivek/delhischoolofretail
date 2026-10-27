@@ -17,6 +17,6 @@ mkdirSync(dir, { recursive: true });
 posts.forEach((p, i) => {
   if (only && Number(only) !== i + 1) return;
   const png = join(dir, `dsr-post-${String(i + 1).padStart(2, '0')}-${variant}.png`);
-  execFileSync('npx', ['remotion', 'still', 'SocialPost', png, `--props=${JSON.stringify({ ...p, variant, n: i + 1 })}`, '--log=error'], { stdio: 'inherit', cwd: ROOT });
+  execFileSync('npx', ['remotion', 'still', 'SocialPost', png, `--props=${JSON.stringify({ ...p, variant, n: i + 1 })}`, '--frame=75', '--log=error'], { stdio: 'inherit', cwd: ROOT });
   console.log(`✓ out/posts/${png.split('/').pop()}`);
 });

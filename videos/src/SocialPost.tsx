@@ -2,9 +2,14 @@ import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { C, FONT } from './brand';
 import { Logo } from './components/Logo';
+import { SceneProvider } from './context';
+import { Illustration } from './illustrations/Illustration';
+import type { Lesson } from './types';
+import type { Visual } from './illustrations/Illustration';
 
 // Square marketing posts (1080×1080) for Instagram, Facebook, LinkedIn and
-// WhatsApp. Text only, brand colours, one CTA with the site QR code. No course
+// WhatsApp. Brand colours, an optional store illustration (`visual`, the lesson
+// engine and cast), one CTA with the site QR code. No course
 // cost anywhere (owner rule). Styles: 'ink' (bold dark), 'paper' (editorial,
 // lime marker) and 'tag' (the shelf price tag on lime).
 export type SocialPostProps = {
@@ -15,7 +20,16 @@ export type SocialPostProps = {
   line: string; // one Hinglish supporting line
   cta?: string;
   n?: number; // post number, shown small on 'paper'
+  visual?: Visual; // store scene from the illustration engine; render late (frame 75) so entrances settle
 };
+
+// the illustration reads cues from a lesson context; a post has no script lines
+const NO_LESSON = { lines: [], scenes: [] } as unknown as Lesson;
+const Pic: React.FC<{ visual: Visual; w: number; h: number }> = ({ visual, w, h }) => (
+  <SceneProvider value={{ lesson: NO_LESSON, startF: 0, endF: 90 }}>
+    <Illustration visual={visual} width={w} height={h} />
+  </SceneProvider>
+);
 
 const SITE = 'delhischoolofretail.com';
 
@@ -50,24 +64,26 @@ const Brand: React.FC<{ dark?: boolean }> = ({ dark }) => (
   </div>
 );
 
-export const SocialPost: React.FC<SocialPostProps> = ({ variant, kicker, title, hl, line, cta = 'Start learning', n }) => {
+export const SocialPost: React.FC<SocialPostProps> = ({ variant, kicker, title, hl, line, cta = 'Start learning', n, visual }) => {
+  const V = !!visual;
   if (variant === 'ink') {
     return (
-      <AbsoluteFill style={{ background: C.ink, padding: 80, fontFamily: FONT, justifyContent: 'space-between' }}>
+      <AbsoluteFill style={{ background: C.ink, padding: V ? '64px 80px' : 80, fontFamily: FONT, justifyContent: 'space-between' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 2px, transparent 2px)', backgroundSize: '54px 54px' }} />
         <div style={{ position: 'absolute', right: -220, top: -220, width: 640, height: 640, borderRadius: '50%', border: `56px solid ${C.lime}`, opacity: 0.9 }} />
         <div style={{ position: 'relative' }}><Brand dark /></div>
-        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 30 }}>
-          <span style={{ alignSelf: 'flex-start', fontSize: 30, fontWeight: 720, color: C.lime, border: `3px solid ${C.lime}`, borderRadius: 999, padding: '8px 24px' }}>{kicker}</span>
-          <Headline title={title} hl={hl} size={112} color={C.surface} mark="text" />
-          <div style={{ fontSize: 40, fontWeight: 560, lineHeight: 1.3, color: '#B9C0CC', maxWidth: 860 }}>{line}</div>
+        {V ? <div style={{ position: 'relative', alignSelf: 'center' }}><Pic visual={visual!} w={920} h={400} /></div> : null}
+        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: V ? 18 : 30 }}>
+          <span style={{ display: V ? 'none' : undefined, alignSelf: 'flex-start', fontSize: 30, fontWeight: 720, color: C.lime, border: `3px solid ${C.lime}`, borderRadius: 999, padding: '8px 24px' }}>{kicker}</span>
+          <Headline title={title} hl={hl} size={V ? 76 : 112} color={C.surface} mark="text" />
+          <div style={{ fontSize: V ? 32 : 40, fontWeight: 560, lineHeight: 1.3, color: '#B9C0CC', maxWidth: 860 }}>{line}</div>
         </div>
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, alignSelf: 'flex-start', background: C.lime, color: C.ink, borderRadius: 999, padding: '20px 36px', fontSize: 42, fontWeight: 800 }}>{cta}<Arrow color={C.ink} size={40} /></span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, alignSelf: 'flex-start', background: C.lime, color: C.ink, borderRadius: 999, padding: V ? '16px 30px' : '20px 36px', fontSize: V ? 36 : 42, fontWeight: 800 }}>{cta}<Arrow color={C.ink} size={V ? 34 : 40} /></span>
             <span style={{ fontSize: 30, fontWeight: 650, color: C.surface, paddingLeft: 8 }}>{SITE}</span>
           </div>
-          <Qr size={150} />
+          <Qr size={V ? 112 : 150} pad={V ? 10 : 14} />
         </div>
       </AbsoluteFill>
     );
@@ -75,49 +91,51 @@ export const SocialPost: React.FC<SocialPostProps> = ({ variant, kicker, title, 
   if (variant === 'paper') {
     return (
       <AbsoluteFill style={{ background: C.paper, fontFamily: FONT }}>
-        <div style={{ flex: 1, padding: '80px 80px 60px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div style={{ flex: 1, padding: V ? '60px 80px 44px' : '80px 80px 60px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Brand />
             {n ? <span style={{ fontSize: 28, fontWeight: 700, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{String(n).padStart(2, '0')}</span> : null}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
-            <span style={{ fontSize: 30, fontWeight: 760, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.inkSoft }}>{kicker}</span>
-            <Headline title={title} hl={hl} size={116} color={C.ink} mark="marker" />
-            <div style={{ height: 4, width: 120, background: C.ink, borderRadius: 2 }} />
-            <div style={{ fontSize: 40, fontWeight: 560, lineHeight: 1.3, color: C.inkSoft, maxWidth: 880 }}>{line}</div>
+          {V ? <div style={{ alignSelf: 'center' }}><Pic visual={visual!} w={920} h={380} /></div> : null}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: V ? 16 : 34 }}>
+            <span style={{ display: V ? 'none' : undefined, fontSize: 30, fontWeight: 760, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.inkSoft }}>{kicker}</span>
+            <Headline title={title} hl={hl} size={V ? 78 : 116} color={C.ink} mark="marker" />
+            <div style={{ display: V ? 'none' : undefined, height: 4, width: 120, background: C.ink, borderRadius: 2 }} />
+            <div style={{ fontSize: V ? 32 : 40, fontWeight: 560, lineHeight: 1.3, color: C.inkSoft, maxWidth: 880 }}>{line}</div>
           </div>
         </div>
-        <div style={{ background: C.ink, padding: '34px 80px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ background: C.ink, padding: V ? '24px 80px' : '34px 80px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 46, fontWeight: 800, color: C.lime }}>{cta}<Arrow color={C.lime} size={44} /></span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: V ? 40 : 46, fontWeight: 800, color: C.lime }}>{cta}<Arrow color={C.lime} size={44} /></span>
             <span style={{ fontSize: 30, fontWeight: 620, color: C.surface }}>{SITE}</span>
           </div>
-          <Qr size={124} pad={12} />
+          <Qr size={V ? 104 : 124} pad={10} />
         </div>
       </AbsoluteFill>
     );
   }
-  // 'tag': the shelf price tag hanging from a rail, on lime
+  // 'tag': the shelf price tag hanging from a rail, on lime (with a visual: scene above, a smaller tag below)
   return (
     <AbsoluteFill style={{ background: C.lime, fontFamily: FONT, alignItems: 'center' }}>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 96, height: 16, background: C.ink }} />
-      <div style={{ position: 'absolute', left: 150, top: 112, width: 4, height: 86, background: C.ink }} />
-      <div style={{ position: 'relative', marginTop: 190, width: 920, background: C.surface, border: `4px solid ${C.ink}`, borderRadius: 40, overflow: 'hidden', boxShadow: '0 40px 60px -40px rgba(21,23,28,0.5)' }}>
-        <span style={{ position: 'absolute', left: 38, top: 34, width: 34, height: 34, borderRadius: '50%', background: C.lime, boxShadow: `inset 0 0 0 4px ${C.ink}` }} />
-        <div style={{ background: C.ink, color: C.lime, padding: '26px 40px 26px 100px', fontSize: 34, fontWeight: 760, display: 'flex', justifyContent: 'space-between' }}>
-          <span>{kicker}</span><span style={{ color: C.surface, fontWeight: 650, fontSize: 28, alignSelf: 'center' }}>Delhi School of Retail</span>
+      {V ? <div style={{ position: 'absolute', left: 80, top: 56 }}><Pic visual={visual!} w={920} h={420} /></div> : null}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 500 : 96, height: 16, background: C.ink }} />
+      <div style={{ position: 'absolute', left: 150, top: V ? 516 : 112, width: 4, height: V ? 26 : 86, background: C.ink }} />
+      <div style={{ position: 'relative', marginTop: V ? 540 : 190, width: 920, background: C.surface, border: `4px solid ${C.ink}`, borderRadius: 40, overflow: 'hidden', boxShadow: '0 40px 60px -40px rgba(21,23,28,0.5)' }}>
+        <span style={{ position: 'absolute', left: 38, top: V ? 24 : 34, width: 34, height: 34, borderRadius: '50%', background: C.lime, boxShadow: `inset 0 0 0 4px ${C.ink}` }} />
+        <div style={{ background: C.ink, color: C.lime, padding: V ? '16px 40px 16px 100px' : '26px 40px 26px 100px', fontSize: V ? 30 : 34, fontWeight: 760, display: 'flex', justifyContent: 'space-between' }}>
+          <span>{kicker}</span><span style={{ color: C.surface, fontWeight: 650, fontSize: V ? 26 : 28, alignSelf: 'center' }}>Delhi School of Retail</span>
         </div>
-        <div style={{ padding: '44px 50px 50px', display: 'flex', flexDirection: 'column', gap: 26 }}>
-          <Headline title={title} hl={hl} size={96} color={C.ink} mark="marker" />
-          <div style={{ fontSize: 36, fontWeight: 560, lineHeight: 1.3, color: C.inkSoft }}>{line}</div>
+        <div style={{ padding: V ? '24px 44px 30px' : '44px 50px 50px', display: 'flex', flexDirection: 'column', gap: V ? 12 : 26 }}>
+          <Headline title={title} hl={hl} size={V ? 66 : 96} color={C.ink} mark="marker" />
+          <div style={{ fontSize: V ? 29 : 36, fontWeight: 560, lineHeight: 1.3, color: C.inkSoft }}>{line}</div>
         </div>
       </div>
-      <div style={{ position: 'absolute', left: 80, right: 80, bottom: 72, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, alignSelf: 'flex-start', background: C.ink, color: C.lime, borderRadius: 999, padding: '18px 34px', fontSize: 40, fontWeight: 800 }}>{cta}<Arrow color={C.lime} size={38} /></span>
-          <span style={{ fontSize: 30, fontWeight: 700, color: C.ink, paddingLeft: 8 }}>{SITE}</span>
+      <div style={{ position: 'absolute', left: 80, right: 80, bottom: V ? 44 : 72, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', flexDirection: V ? 'row' : 'column', alignItems: V ? 'center' : undefined, gap: V ? 24 : 10 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, alignSelf: 'flex-start', background: C.ink, color: C.lime, borderRadius: 999, padding: V ? '14px 28px' : '18px 34px', fontSize: V ? 34 : 40, fontWeight: 800 }}>{cta}<Arrow color={C.lime} size={V ? 32 : 38} /></span>
+          <span style={{ fontSize: V ? 28 : 30, fontWeight: 700, color: C.ink, paddingLeft: 8 }}>{SITE}</span>
         </div>
-        <Qr size={130} pad={12} />
+        <Qr size={V ? 92 : 130} pad={10} />
       </div>
     </AbsoluteFill>
   );

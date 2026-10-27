@@ -1,15 +1,368 @@
 {
   "note": "Square marketing posts. English headline + one Hinglish line, CTA 'Start learning' + site QR. No course cost (owner rule). Render: npm run posts -- <ink|paper|tag> [n]",
   "posts": [
-    { "kicker": "Retail careers", "title": "Retail is a career. Train like it.", "hl": "Train like it.", "line": "Floor se leadership tak, har kadam ki taiyaari yahan." },
-    { "kicker": "For freshers", "title": "First retail job? Walk in ready.", "hl": "Walk in ready.", "line": "Customer, counter aur stock: pehle din se confident." },
-    { "kicker": "Billing", "title": "Every bill right. Every time.", "hl": "Every time.", "line": "Cash, card, UPI, offers aur voids: counter pe champion baniye." },
-    { "kicker": "Selling", "title": "Sell without the pressure.", "hl": "without the pressure.", "line": "Customer ki zaroorat samjhiye, aur bharosa jeetiye." },
-    { "kicker": "Customer service", "title": "Angry customer? Stay calm, solve it.", "hl": "Stay calm,", "line": "Shaanti se suniye, saaf baat kijiye, sahi hal dijiye." },
-    { "kicker": "Retail KPIs", "title": "Know your numbers. Hit your target.", "hl": "Know your numbers.", "line": "Footfall, conversion, ABV aur UPT: aasaan bhasha mein." },
-    { "kicker": "Short lessons", "title": "Learn on your phone, in your break.", "hl": "on your phone,", "line": "1 se 3 minute ke video lessons, saath mein mini ebook." },
-    { "kicker": "Certificate", "title": "A certificate employers can verify.", "hl": "employers can verify.", "line": "Har certificate ki apni ID. WhatsApp ya LinkedIn pe share kijiye." },
-    { "kicker": "Made for India", "title": "Real store moments. In Hinglish.", "hl": "In Hinglish.", "line": "Brand stores, malls aur supermarkets ki asli situations." },
-    { "kicker": "Grow with skills", "title": "Your skills get you noticed.", "hl": "get you noticed.", "line": "Service, billing aur numbers: ek-ek skill se aage badhiye." }
+    {
+      "kicker": "Retail careers",
+      "title": "Retail is a career. Train like it.",
+      "hl": "Train like it.",
+      "line": "Floor se leadership tak, har kadam ki taiyaari yahan.",
+      "visual": {
+        "set": "store",
+        "zoom": 1.45,
+        "focusY": 470,
+        "cast": {
+          "associate": "ritu",
+          "customer": "kavita"
+        },
+        "beats": [
+          {
+            "camera": 900,
+            "associate": {
+              "x": 780,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1050,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "customer",
+              "text": "Yeh kurta mere size mein hai?"
+            }
+          }
+        ],
+        "label": "Retail careers"
+      }
+    },
+    {
+      "kicker": "For freshers",
+      "title": "First retail job? Walk in ready.",
+      "hl": "Walk in ready.",
+      "line": "Customer, counter aur stock: pehle din se confident.",
+      "visual": {
+        "set": "fashion",
+        "zoom": 1.1,
+        "focusY": 480,
+        "cast": {
+          "associate": "rohit"
+        },
+        "beats": [
+          {
+            "camera": 1300,
+            "associate": {
+              "x": 1300,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "wave"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          }
+        ],
+        "label": "For freshers"
+      }
+    },
+    {
+      "kicker": "Billing",
+      "title": "Every bill right. Every time.",
+      "hl": "Every time.",
+      "line": "Cash, card, UPI, offers aur voids: counter pe champion baniye.",
+      "visual": {
+        "set": "cashdesk",
+        "zoom": 1.2,
+        "focusY": 525,
+        "clock": "18:44",
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "beats": [
+          {
+            "camera": 860,
+            "associate": {
+              "x": 1060,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bill"
+            },
+            "customer": {
+              "x": 610,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "down"
+            }
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, total ₹3,498."
+            }
+          }
+        ],
+        "label": "Billing"
+      }
+    },
+    {
+      "kicker": "Selling",
+      "title": "Sell without the pressure.",
+      "hl": "without the pressure.",
+      "line": "Customer ki zaroorat samjhiye, aur bharosa jeetiye.",
+      "visual": {
+        "set": "beauty",
+        "zoom": 1.05,
+        "focusY": 470,
+        "cast": {
+          "associate": "neha",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "camera": 1150,
+            "associate": {
+              "x": 1350,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 950,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            }
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Kis occasion ke liye dekh rahi hain?"
+            }
+          }
+        ],
+        "label": "Selling"
+      }
+    },
+    {
+      "kicker": "Customer service",
+      "title": "Angry customer? Stay calm, solve it.",
+      "hl": "Stay calm,",
+      "line": "Shaanti se suniye, saaf baat kijiye, sahi hal dijiye.",
+      "visual": {
+        "set": "helpdesk",
+        "zoom": 0.92,
+        "cast": {
+          "associate": "vikram",
+          "customer": "nikhil"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 760,
+              "snap": true,
+              "look": "right",
+              "mouth": "neutral",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1250,
+              "snap": true,
+              "look": "left",
+              "arms": "fold",
+              "mouth": "neutral"
+            }
+          },
+          {
+            "delay": 0.2,
+            "bubble": {
+              "who": "associate",
+              "text": "Main samajh raha hoon. Abhi dekhta hoon."
+            }
+          }
+        ],
+        "label": "Customer service"
+      }
+    },
+    {
+      "kicker": "Retail KPIs",
+      "title": "Know your numbers. Hit your target.",
+      "hl": "Know your numbers.",
+      "line": "Footfall, conversion, ABV aur UPT: aasaan bhasha mein.",
+      "visual": {
+        "set": "grocery",
+        "zoom": 0.85,
+        "cast": {
+          "associate": "harpreet",
+          "customer": "anjali"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 820,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 400,
+              "snap": true,
+              "look": "right",
+              "arms": "bill",
+              "mouth": "smile"
+            }
+          }
+        ],
+        "label": "Retail KPIs"
+      }
+    },
+    {
+      "kicker": "Short lessons",
+      "title": "Learn on your phone, in your break.",
+      "hl": "on your phone,",
+      "line": "1 se 3 minute ke video lessons, saath mein mini ebook.",
+      "visual": {
+        "set": "electronics",
+        "zoom": 1,
+        "cast": {
+          "associate": "ritu"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "show"
+            },
+            "customer": {
+              "x": -600,
+              "snap": true,
+              "visible": false
+            }
+          }
+        ],
+        "label": "Short lessons"
+      }
+    },
+    {
+      "kicker": "Certificate",
+      "title": "A certificate employers can verify.",
+      "hl": "employers can verify.",
+      "line": "Har certificate ki apni ID. WhatsApp ya LinkedIn pe share kijiye.",
+      "visual": {
+        "set": "ethnic",
+        "zoom": 0.85,
+        "cast": {
+          "associate": "neha",
+          "customer": "arjun"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 1210,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 1560,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "bag"
+            }
+          }
+        ],
+        "label": "Certificate"
+      }
+    },
+    {
+      "kicker": "Made for India",
+      "title": "Real store moments. In Hinglish.",
+      "hl": "In Hinglish.",
+      "line": "Brand stores, malls aur supermarkets ki asli situations.",
+      "visual": {
+        "set": "supermarket",
+        "wall": "#F3F1EA",
+        "zoom": 1,
+        "cast": {
+          "associate": "rohit",
+          "customer": "sharmaji"
+        },
+        "beats": [
+          {
+            "associate": {
+              "x": 900,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "open"
+            },
+            "customer": {
+              "x": 1200,
+              "snap": true,
+              "look": "left",
+              "arms": "down",
+              "mouth": "smile"
+            }
+          }
+        ],
+        "label": "Made for India"
+      }
+    },
+    {
+      "kicker": "Grow with skills",
+      "title": "Your skills get you noticed.",
+      "hl": "get you noticed.",
+      "line": "Service, billing aur numbers: ek-ek skill se aage badhiye.",
+      "visual": {
+        "set": "checkout",
+        "zoom": 0.85,
+        "laneOpen": true,
+        "cast": {
+          "associate": "vikram",
+          "customer": "sneha"
+        },
+        "beats": [
+          {
+            "camera": 1250,
+            "associate": {
+              "x": 560,
+              "snap": true,
+              "look": "right",
+              "mouth": "smile"
+            },
+            "customer": {
+              "x": 1040,
+              "snap": true,
+              "look": "left",
+              "arms": "bag",
+              "mouth": "smile"
+            }
+          }
+        ],
+        "label": "Grow with skills"
+      }
+    }
   ]
 }
