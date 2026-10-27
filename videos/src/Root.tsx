@@ -10,6 +10,7 @@ import { CastChart, type CastChartProps } from './CastChart';
 import { GestureOptions } from './GestureOptions';
 import { KpiHero, type KpiHeroProps } from './KpiHero';
 import { SocialCover, SOCIAL, type SocialCoverProps } from './SocialCover';
+import { SocialPost, type SocialPostProps } from './SocialPost';
 import type { Lesson as LessonT } from './types';
 
 loadFont({ family: FONT, url: staticFile('fonts/BricolageGrotesque.ttf'), weight: '200 800' });
@@ -40,6 +41,8 @@ export const Root: React.FC = () => (
       defaultProps={{ variant: 'soft', label: 'Option A · Soft flat' } as CastChartProps} />
     <Composition id="KpiHero" component={KpiHero} width={1600} height={600} fps={FPS} durationInFrames={300}
       defaultProps={{ variant: 'tiles' } as KpiHeroProps} />
+    <Composition id="SocialPost" component={SocialPost} width={1080} height={1080} fps={FPS} durationInFrames={1}
+      defaultProps={{ variant: 'ink', kicker: 'Kicker', title: 'Headline', line: 'Line' } as SocialPostProps} />
     <Composition id="SocialCover" component={SocialCover} width={1500} height={500} fps={FPS} durationInFrames={1}
       defaultProps={{ platform: 'x' } as SocialCoverProps}
       calculateMetadata={({ props }) => ({ width: SOCIAL[props.platform].w, height: SOCIAL[props.platform].h })} />

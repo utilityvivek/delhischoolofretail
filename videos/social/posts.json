@@ -1,0 +1,15 @@
+{
+  "note": "Square marketing posts. English headline + one Hinglish line, CTA 'Start learning' + site QR. No course cost (owner rule). Render: npm run posts -- <ink|paper|tag> [n]",
+  "posts": [
+    { "kicker": "Retail careers", "title": "Retail is a career. Train like it.", "hl": "Train like it.", "line": "Floor se leadership tak, har kadam ki taiyaari yahan." },
+    { "kicker": "For freshers", "title": "First retail job? Walk in ready.", "hl": "Walk in ready.", "line": "Customer, counter aur stock: pehle din se confident." },
+    { "kicker": "Billing", "title": "Every bill right. Every time.", "hl": "Every time.", "line": "Cash, card, UPI, offers aur voids: counter pe champion baniye." },
+    { "kicker": "Selling", "title": "Sell without the pressure.", "hl": "without the pressure.", "line": "Customer ki zaroorat samjhiye, aur bharosa jeetiye." },
+    { "kicker": "Customer service", "title": "Angry customer? Stay calm, solve it.", "hl": "Stay calm,", "line": "Shaanti se suniye, saaf baat kijiye, sahi hal dijiye." },
+    { "kicker": "Retail KPIs", "title": "Know your numbers. Hit your target.", "hl": "Know your numbers.", "line": "Footfall, conversion, ABV aur UPT: aasaan bhasha mein." },
+    { "kicker": "Short lessons", "title": "Learn on your phone, in your break.", "hl": "on your phone,", "line": "1 se 3 minute ke video lessons, saath mein mini ebook." },
+    { "kicker": "Certificate", "title": "A certificate employers can verify.", "hl": "employers can verify.", "line": "Har certificate ki apni ID. WhatsApp ya LinkedIn pe share kijiye." },
+    { "kicker": "Made for India", "title": "Real store moments. In Hinglish.", "hl": "In Hinglish.", "line": "Brand stores, malls aur supermarkets ki asli situations." },
+    { "kicker": "Grow with skills", "title": "Your skills get you noticed.", "hl": "get you noticed.", "line": "Service, billing aur numbers: ek-ek skill se aage badhiye." }
+  ]
+}

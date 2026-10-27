@@ -19,7 +19,8 @@
     "ebook": "node scripts/ebook.mjs",
     "clean-voice": "node scripts/clean-voice.mjs",
     "align": "node scripts/align.mjs",
-    "spotcheck": "node scripts/spotcheck.mjs"
+    "spotcheck": "node scripts/spotcheck.mjs",
+    "posts": "node scripts/posts.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",
