@@ -1261,6 +1261,207 @@
           "lessonSlug": "numbers-badhane-ke-kaam"
         }
       ]
+    },
+    {
+      "id": "luxury-ka-standard",
+      "category": "Luxury retail",
+      "role": "Client advisor, sales associate, store manager",
+      "title": "Luxury Retail: Service Beyond Selling",
+      "subtitle": "Clients, service and selling in luxury and premium formats",
+      "description": "Serve luxury clients the way the best boutiques do: a calm selling ceremony, the product's story, honest price and authenticity conversations, discreet VIP service, clienteling with consent, and after-sales trust. For watches, jewellery, designer fashion, leather goods, premium beauty and luxury home.",
+      "hero": {
+        "set": "beauty",
+        "cast": {
+          "associate": "priya",
+          "customer": "meera"
+        },
+        "zoom": 1.6,
+        "focusY": 470,
+        "beats": [
+          {
+            "associate": {
+              "x": 1350,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "explain"
+            },
+            "customer": {
+              "x": 1020,
+              "look": "right",
+              "mouth": "smile",
+              "arms": "bag"
+            },
+            "camera": 1185
+          }
+        ]
+      },
+      "heroChips": [
+        {
+          "icon": "star",
+          "text": "Selling ceremony"
+        },
+        {
+          "icon": "heart",
+          "text": "Client book"
+        },
+        {
+          "icon": "lock",
+          "text": "Discretion"
+        }
+      ],
+      "heroStyle": "type",
+      "heroLines": [
+        "Every client, a relationship.",
+        "Story before price.",
+        "Discretion, always."
+      ],
+      "titleHi": "Luxury ka standard",
+      "topics": [
+        {
+          "n": 1,
+          "title": "What Makes Luxury Retail Different",
+          "slug": "luxury-retail-alag-kyun",
+          "pdf": null,
+          "review": false,
+          "status": "todo",
+          "titleHi": "Luxury retail alag kyun hai"
+        },
+        {
+          "n": 2,
+          "title": "The Luxury Selling Ceremony: Welcome to Farewell",
+          "slug": "selling-ceremony",
+          "pdf": "Card: the selling ceremony",
+          "review": false,
+          "status": "todo",
+          "titleHi": "Selling ceremony: welcome se vida tak"
+        },
+        {
+          "n": 3,
+          "title": "Never Judge a Client by Appearance",
+          "slug": "client-ko-mat-parakhiye",
+          "pdf": null,
+          "review": false,
+          "status": "todo",
+          "titleHi": "Client ko kapdon se mat parakhiye"
+        },
+        {
+          "n": 4,
+          "title": "The Informed Client: Researched Online, Shopped Abroad",
+          "slug": "informed-client",
+          "pdf": null,
+          "review": false,
+          "status": "todo",
+          "titleHi": "Client pehle se sab jaanta hai"
+        },
+        {
+          "n": 5,
+          "title": "The Language and Etiquette of Luxury",
+          "slug": "luxury-ki-bhasha",
+          "pdf": null,
+          "review": false,
+          "status": "todo",
+          "titleHi": "Luxury ki bhasha aur etiquette"
+        },
+        {
+          "n": 6,
+          "title": "Telling the Story: Craftsmanship, Materials and Heritage",
+          "slug": "product-ki-kahani",
+          "pdf": null,
+          "review": false,
+          "status": "todo",
+          "titleHi": "Product ki kahani"
+        },
+        {
+          "n": 7,
+          "title": "Presenting and Protecting High-Value Pieces",
+          "slug": "keemti-piece-security",
+          "pdf": null,
+          "review": true,
+          "status": "todo",
+          "titleHi": "Keemti piece: presentation aur security"
+        },
+        {
+          "n": 8,
+          "title": "Talking About Price and Value",
+          "slug": "price-aur-value",
+          "pdf": null,
+          "review": true,
+          "status": "todo",
+          "titleHi": "Price aur value ki baat"
+        },
+        {
+          "n": 9,
+          "title": "Authenticity, Warranty and Authorised Purchase",
+          "slug": "authenticity-warranty",
+          "pdf": null,
+          "review": true,
+          "status": "todo",
+          "titleHi": "Authentic product, valid warranty"
+        },
+        {
+          "n": 10,
+          "title": "Bridal and Family Shopping: Private Viewings",
+          "slug": "bridal-private-viewing",
+          "pdf": null,
+          "review": false,
+          "status": "todo",
+          "titleHi": "Wedding shopping aur private viewing"
+        },
+        {
+          "n": 11,
+          "title": "VIP Clients, Appointments and Discretion",
+          "slug": "vip-discretion",
+          "pdf": null,
+          "review": true,
+          "status": "todo",
+          "titleHi": "VIP clients aur discretion"
+        },
+        {
+          "n": 12,
+          "title": "Clienteling: Building and Keeping the Client Book",
+          "slug": "client-book",
+          "pdf": "Template: client book card",
+          "review": true,
+          "status": "todo",
+          "titleHi": "Client book: rishta banaaiye"
+        },
+        {
+          "n": 13,
+          "title": "Remote Clienteling on WhatsApp, the Right Way",
+          "slug": "whatsapp-clienteling",
+          "pdf": null,
+          "review": true,
+          "status": "todo",
+          "titleHi": "WhatsApp clienteling, sahi tareeke se"
+        },
+        {
+          "n": 14,
+          "title": "Gifting, Occasions and In-Store Events",
+          "slug": "gifting-events",
+          "pdf": null,
+          "review": false,
+          "status": "todo",
+          "titleHi": "Gifting, occasions aur in-store events"
+        },
+        {
+          "n": 15,
+          "title": "After-Sales: Repairs, Servicing and Complaints",
+          "slug": "after-sales-bharosa",
+          "pdf": null,
+          "review": true,
+          "status": "todo",
+          "titleHi": "Sale ke baad ka bharosa"
+        },
+        {
+          "n": 16,
+          "title": "High-Value Payments: PAN, Cash Limits and Store Policy",
+          "slug": "high-value-payment",
+          "pdf": "Card: high-value payment checks",
+          "review": true,
+          "status": "todo",
+          "titleHi": "High-value payment, sahi tareeke se"
+        }
+      ]
     }
   ]
 }
