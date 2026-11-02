@@ -314,7 +314,11 @@ tray), a PRIVATE VIEWING door; associate behind the counter at 1260, client at ~
 for shots with bubbles, reel `{zoom: 0.72, camera: 1070}`), `plate` (owner request: a background for every retail format; `plate: '<id>'` picks one of 53 store recipes in
 `src/illustrations/Plates.tsx`: apparel, accessories, luxury, beauty, electronics, grocery, food, home, health, leisure and
 formats such as department or convenience store; each has wall/floor tints, front counters drawn over the associate, and
-the usual associate/customer spots; catalogue `npm run plates` → `out/backgrounds/sheet.png` + one PNG per plate; prefer
+the usual associate/customer spots; catalogue `npm run plates` → `out/backgrounds/sheet.png` + one PNG per plate (set A,
+one warm cream look); set B (owner: "all has same colortone") adds `plateArt`: `'auto'` gives each store its own art
+direction from `ART_FOR`, or name one of `noir`, `industrial`, `terracotta`, `fresh`, `pastel`, `tech`, `nordic`,
+`heritage`, `bold` to put any plate in that look (wall, ceiling, floor and fixture finishes change; layout and spots stay);
+omit it for set A; catalogue `npm run plates -- b` → `out/backgrounds-b/`; keep one look per lesson; prefer
 a dedicated set when the lesson needs props that change on cues), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag; `shelfGap` {label, refill cue} empties a bottom-row slot and fills it back on cue), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,

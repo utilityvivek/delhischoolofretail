@@ -34,6 +34,7 @@ export type Visual = {
   watchTray?: number; // boutique: pieces presented on the velvet tray (0 = none)
   boutique?: 'watches' | 'leather'; // boutique stock: watches (default) or leather goods
   plate?: string; // set 'plate': which store plate (ids in Plates.tsx, e.g. 'pharmacy', 'bakery')
+  plateArt?: string; // set B art direction: 'auto' (the plate's own) or noir, industrial, terracotta, fresh, pastel, tech, nordic, heritage, bold
   measure?: { x1: number; x2: number; text: string; at?: string; y?: number }; // y: world height of the line (default below the feet)
   zoom?: number;
   trialOpen?: number; // trialroom set: which cubicle's curtain is open
@@ -170,7 +171,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const isStore = visual.set !== 'mall';
   const assocStyle = CAST[visual.cast?.associate ?? DEFAULT_CAST.associate] ?? CAST.ritu;
   const custStyle = CAST[visual.cast?.customer ?? DEFAULT_CAST.customer] ?? CAST.meera;
-  const theme = visual.set === 'plate' ? plateTheme(visual.plate) : THEME[visual.set];
+  const theme = visual.set === 'plate' ? plateTheme(visual.plate, visual.plateArt) : THEME[visual.set];
   const ASSOC_X: Record<SetName, number> = { store: 740, mall: 400, footwear: 630, supermarket: 900, electronics: 640, trialroom: 600, luggage: 620, appliances: 1000, optical: 1100, billing: 830, helpdesk: 760, grocery: 760, ethnic: 1210, whitegoods: 1330, fashion: 1360, sports: 1530, beauty: 1350, checkout: 560, eyewear: 1770, cashdesk: 1060, scanlane: 1060, gadget: 1160, homeware: 1160, sale: 1500, shopfront: 700, backroom: 1180, boutique: 1260, plate: 1200 };
   const assocInit: Resolved = { x: visual.set === 'plate' ? plateAssocX(visual.plate) : ASSOC_X[visual.set], look: 'forward', mouth: 'neutral', arms: 'down', visible: isStore };
   const custInit: Resolved = { x: isStore ? -200 : 400, look: 'forward', mouth: 'neutral', arms: 'bag', visible: true };
@@ -445,9 +446,9 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
           </>
         ) : visual.set === 'plate' ? (
           <>
-            <PlateLayer id={visual.plate} layer="back" />
+            <PlateLayer id={visual.plate} layer="back" art={visual.plateArt} />
             {assocEl}
-            <PlateLayer id={visual.plate} layer="front" />
+            <PlateLayer id={visual.plate} layer="front" art={visual.plateArt} />
             {custEl}
             {mgrEl}
             {measureEl}

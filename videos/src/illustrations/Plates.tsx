@@ -16,6 +16,42 @@ import {
 const GOLD = '#C9A24B';
 const WOOD = '#B89A72';
 const DARKWOOD = '#5A4636';
+
+// ---------- art directions (set B): each changes walls, ceiling, floor and the finishes of the generic fixtures
+export type Art = {
+  name: string; wall: string; floor: string;
+  wallFx: 'slats' | 'tiles' | 'brick' | 'panels' | 'arches' | 'concrete' | 'blocks' | 'wash' | 'none';
+  ceiling: 'track' | 'ducts' | 'cove' | 'chandelier' | 'neon' | 'beams' | 'pendants' | 'panels';
+  floorFx: 'planks' | 'concrete' | 'checker' | 'terrazzo' | 'tile' | 'gloss';
+  fx: string; fx2?: string; // treatment colours
+  wood: string; dark: string; shelfBack: string; header: string; headerText: string; caseBase: string; counter: string;
+};
+export const ART: Record<string, Art> = {
+  noir: { name: 'Noir', wall: '#2A2B31', floor: '#3A2E26', wallFx: 'wash', ceiling: 'track', floorFx: 'planks', fx: '#F6D9A0', wood: '#C9A24B', dark: '#15171C', shelfBack: '#34353D', header: '#15171C', headerText: '#C9A24B', caseBase: '#15171C', counter: '#24252B' },
+  industrial: { name: 'Industrial', wall: '#B9BAB6', floor: '#9A9B98', wallFx: 'concrete', ceiling: 'ducts', floorFx: 'concrete', fx: '#A9AAA6', wood: '#2B2D33', dark: '#15171C', shelfBack: '#C9CAC6', header: '#15171C', headerText: '#E2734A', caseBase: '#2B2D33', counter: '#3A3D45' },
+  terracotta: { name: 'Terracotta', wall: '#D88A68', floor: '#EFE3D2', wallFx: 'arches', ceiling: 'beams', floorFx: 'tile', fx: '#C4704D', fx2: '#F3E6D6', wood: '#8C5A3C', dark: '#5A3626', shelfBack: '#F3E6D6', header: '#5A3626', headerText: '#F3E6D6', caseBase: '#8C5A3C', counter: '#F3E6D6' },
+  fresh: { name: 'Fresh market', wall: '#F7F8F6', floor: '#E7E9E4', wallFx: 'tiles', ceiling: 'panels', floorFx: 'checker', fx: '#DDE2DC', fx2: '#2F8F4E', wood: '#2F8F4E', dark: '#1F5C3A', shelfBack: '#FFFFFF', header: '#2F8F4E', headerText: '#FFFFFF', caseBase: '#2F8F4E', counter: '#FFFFFF' },
+  pastel: { name: 'Pastel', wall: '#F6E3E6', floor: '#F2EEE8', wallFx: 'blocks', ceiling: 'cove', floorFx: 'terrazzo', fx: '#CFE8DD', fx2: '#F3D6B8', wood: '#E9B7C1', dark: '#C77E92', shelfBack: '#FFF7F2', header: '#7FB5A0', headerText: '#FFFFFF', caseBase: '#E9B7C1', counter: '#FFF7F2' },
+  tech: { name: 'Tech', wall: '#1B2233', floor: '#2A3246', wallFx: 'none', ceiling: 'neon', floorFx: 'gloss', fx: '#43E0F0', fx2: '#C5F82A', wood: '#E6E8EC', dark: '#0F1420', shelfBack: '#232C40', header: '#0F1420', headerText: '#43E0F0', caseBase: '#0F1420', counter: '#E6E8EC' },
+  nordic: { name: 'Nordic', wall: '#F4F1EA', floor: '#DAD8D2', wallFx: 'slats', ceiling: 'pendants', floorFx: 'planks', fx: '#E2D3B8', wood: '#D9C29C', dark: '#9C8564', shelfBack: '#FAF8F3', header: '#3A3D45', headerText: '#F4F1EA', caseBase: '#D9C29C', counter: '#FAF8F3' },
+  heritage: { name: 'Heritage', wall: '#5E1F2B', floor: '#4A3426', wallFx: 'panels', ceiling: 'chandelier', floorFx: 'planks', fx: '#C9A24B', wood: '#C9A24B', dark: '#3A2418', shelfBack: '#6E2A36', header: '#3A2418', headerText: '#E8C27A', caseBase: '#3A2418', counter: '#F3E6D6' },
+  bold: { name: 'Bold', wall: '#F3F0E8', floor: '#DCD6CA', wallFx: 'blocks', ceiling: 'track', floorFx: 'tile', fx: '#E0A33A', fx2: '#2E7D7A', wood: '#2E7D7A', dark: '#15171C', shelfBack: '#FFFFFF', header: '#15171C', headerText: '#E0A33A', caseBase: '#2E7D7A', counter: '#FFFFFF' },
+};
+const DEFAULT_ART = { wood: '#B89A72', dark: '#5A4636', shelfBack: '#EFEAE2', header: '#5A4636', headerText: '#F3E1B8', caseBase: '#5A4636', counter: '#F2EEE6' };
+const ArtCtx = React.createContext<Art | null>(null);
+const useArt = () => React.useContext(ArtCtx) ?? DEFAULT_ART;
+// set B: the art direction each store type gets in the second catalogue
+export const ART_FOR: Record<string, string> = {
+  'fashion-apparel': 'bold', 'ethnic-wear': 'heritage', 'kids-wear': 'pastel', 'menswear-formal': 'noir', 'denim-store': 'industrial', 'innerwear': 'pastel',
+  'sportswear': 'industrial', 'footwear': 'bold', 'trial-rooms': 'nordic', 'luggage': 'industrial', 'watches': 'noir', 'leather-goods': 'terracotta',
+  'fine-jewellery': 'heritage', 'fashion-jewellery': 'pastel', 'eyewear': 'nordic', 'perfumery': 'noir', 'beauty-cosmetics': 'pastel', 'salon-products': 'fresh',
+  'consumer-electronics': 'tech', 'mobile-store': 'tech', 'laptops': 'tech', 'large-appliances': 'nordic', 'kitchen-appliances': 'bold', 'gadgets-audio': 'tech',
+  'camera-store': 'noir', 'hypermarket-checkout': 'fresh', 'supermarket-aisle': 'fresh', 'fresh-produce': 'fresh', 'dairy-frozen': 'fresh', 'staples-aisle': 'terracotta',
+  'gourmet-deli': 'noir', 'bakery': 'terracotta', 'cafe-qsr': 'industrial', 'sweets-counter': 'heritage', 'beverages': 'bold', 'homeware': 'nordic',
+  'furniture': 'terracotta', 'home-furnishing': 'nordic', 'home-decor': 'terracotta', 'home-improvement': 'industrial', 'hardware-tools': 'industrial', 'garden-plants': 'terracotta',
+  'pharmacy': 'fresh', 'wellness': 'nordic', 'books-stationery': 'heritage', 'toys-games': 'pastel', 'sports-equipment': 'bold', 'pet-store': 'pastel',
+  'music-instruments': 'industrial', 'gifts-cards': 'pastel', 'department-store': 'heritage', 'convenience-store': 'tech', 'help-desk': 'bold',
+};
 type Kind = 'box' | 'jar' | 'bottle' | 'book' | 'can' | 'cloth' | 'shoebox' | 'pot' | 'perfume' | 'cake' | 'bread' | 'paint' | 'pack'
   | 'jewel' | 'toy' | 'gadget' | 'phone' | 'laptop' | 'cup' | 'tin' | 'pharma' | 'sweet' | 'cushion' | 'lamp' | 'frame' | 'ball'
   | 'card' | 'shoe' | 'tool' | 'petfood' | 'camera' | 'watch' | 'bag';
@@ -72,7 +108,9 @@ const Item: React.FC<{ kind: Kind; x: number; y: number; k: number }> = ({ kind,
 };
 
 // Wall shelving holding any product kind: back panel, optional header, `rows` shelves.
-export const WallShelves: React.FC<{ x: number; width?: number; rows?: number; kind: Kind; top?: number; back?: string; header?: string; dark?: boolean; seed?: number }> = ({ x, width = 600, rows = 4, kind, top = FLOOR - 640, back = '#EFEAE2', header, dark, seed = 0 }) => {
+export const WallShelves: React.FC<{ x: number; width?: number; rows?: number; kind: Kind; top?: number; back?: string; header?: string; dark?: boolean; seed?: number }> = ({ x, width = 600, rows = 4, kind, top = FLOOR - 640, back: backIn, header, dark, seed = 0 }) => {
+  const t = useArt();
+  const back = backIn ?? t.shelfBack;
   const h0 = header ? 64 : 20;
   const gap = (FLOOR - 40 - top - h0) / rows;
   const iw = ITEM_W[kind];
@@ -80,13 +118,13 @@ export const WallShelves: React.FC<{ x: number; width?: number; rows?: number; k
   return (
     <g>
       <rect x={x} y={top} width={width} height={FLOOR - 20 - top} rx={8} fill={back} />
-      {header ? <g><rect x={x} y={top} width={width} height={52} rx={8} fill={dark ? P.ink : DARKWOOD} /><text x={x + width / 2} y={top + 35} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={24} letterSpacing={4} fill={dark ? P.lime : '#F3E1B8'}>{header}</text></g> : null}
+      {header ? <g><rect x={x} y={top} width={width} height={52} rx={8} fill={dark ? P.ink : t.header} /><text x={x + width / 2} y={top + 35} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={720} fontSize={24} letterSpacing={4} fill={dark ? P.lime : t.headerText}>{header}</text></g> : null}
       {Array.from({ length: rows }, (_, r) => {
         const y = top + h0 + gap * (r + 1);
         return (
           <g key={r}>
             {Array.from({ length: n }, (_, i) => <Item key={i} kind={kind} x={x + 14 + i * iw + (iw - (ITEM_W[kind] - 6)) / 2} y={y - 4} k={i + r * 3 + seed} />)}
-            <rect x={x - 6} y={y - 4} width={width + 12} height={10} rx={3} fill={dark ? '#3A3D45' : WOOD} />
+            <rect x={x - 6} y={y - 4} width={width + 12} height={10} rx={3} fill={dark ? '#3A3D45' : t.wood} />
           </g>
         );
       })}
@@ -119,19 +157,22 @@ export const PegWall: React.FC<{ x: number; width?: number; kind?: 'card' | 'too
 
 // Display table (wood top, legs) with products on top.
 export const DisplayTable: React.FC<{ x: number; width?: number; kind: Kind; seed?: number }> = ({ x, width = 360, kind, seed = 0 }) => {
+  const t = useArt();
   const top = FLOOR - 190, iw = ITEM_W[kind], n = Math.max(1, Math.floor((width - 30) / iw));
   return (
     <g>
-      <rect x={x + 20} y={top + 20} width={14} height={170} fill={DARKWOOD} />
-      <rect x={x + width - 34} y={top + 20} width={14} height={170} fill={DARKWOOD} />
+      <rect x={x + 20} y={top + 20} width={14} height={170} fill={t.dark} />
+      <rect x={x + width - 34} y={top + 20} width={14} height={170} fill={t.dark} />
       {Array.from({ length: n }, (_, i) => <Item key={i} kind={kind} x={x + 16 + i * iw} y={top} k={i + seed} />)}
-      <rect x={x} y={top} width={width} height={22} rx={6} fill={WOOD} />
+      <rect x={x} y={top} width={width} height={22} rx={6} fill={t.wood} />
     </g>
   );
 };
 
 // Glass-topped service case on a base: bakery, sweets, jewellery, phones, pharmacy counter.
-export const GlassCase: React.FC<{ x: number; width?: number; kind: Kind; base?: string; header?: string }> = ({ x, width = 460, kind, base = DARKWOOD }) => {
+export const GlassCase: React.FC<{ x: number; width?: number; kind: Kind; base?: string; header?: string }> = ({ x, width = 460, kind, base: baseIn }) => {
+  const t = useArt();
+  const base = baseIn ?? t.caseBase;
   const top = FLOOR - 260, iw = ITEM_W[kind], n = Math.max(1, Math.floor((width - 30) / iw));
   return (
     <g>
@@ -203,6 +244,7 @@ export const MenuBoard: React.FC<{ x: number; y?: number; width?: number; title?
 
 // Cafe / QSR counter: coffee machine, cups, a small pastry case and a POS.
 export const CafeCounter: React.FC<{ x: number; width?: number }> = ({ x, width = 560 }) => {
+  const t = useArt();
   const top = FLOOR - 250;
   return (
     <g>
@@ -212,8 +254,8 @@ export const CafeCounter: React.FC<{ x: number; width?: number }> = ({ x, width 
       {[0, 1, 2].map((i) => <Item key={i} kind="cup" x={x + width - 290 + i * 40} y={top} k={i + 2} />)}
       <rect x={x + 30} y={top - 90} width={190} height={90} rx={8} fill="rgba(226,234,236,0.7)" stroke="#BFC9CC" strokeWidth={3} />
       {[0, 1, 2].map((i) => <Item key={i} kind={i % 2 ? 'bread' : 'cake'} x={x + 36 + i * 56} y={top - 8} k={i} />)}
-      <rect x={x} y={top} width={width} height={250} rx={10} fill={WOOD} />
-      <rect x={x} y={top} width={width} height={18} rx={6} fill={DARKWOOD} />
+      <rect x={x} y={top} width={width} height={250} rx={10} fill={t.wood} />
+      <rect x={x} y={top} width={width} height={18} rx={6} fill={t.dark} />
       <rect x={x + 30} y={top + 60} width={width - 60} height={8} fill="rgba(90,70,54,0.4)" />
     </g>
   );
@@ -304,7 +346,9 @@ export const WallSign: React.FC<{ x: number; y?: number; width?: number; text: s
 );
 
 // Generic service counter with POS (front layer: drawn over the associate).
-export const ServiceCounter: React.FC<{ x: number; width?: number; color?: string }> = ({ x, width = 420, color = '#F2EEE6' }) => {
+export const ServiceCounter: React.FC<{ x: number; width?: number; color?: string }> = ({ x, width = 420, color: colorIn }) => {
+  const t = useArt();
+  const color = colorIn ?? t.counter;
   const top = FLOOR - 240;
   return (
     <g>
@@ -312,7 +356,7 @@ export const ServiceCounter: React.FC<{ x: number; width?: number; color?: strin
       <rect x={x + width - 122} y={top - 84} width={76} height={46} rx={3} fill="#3A4558" />
       <rect x={x + width - 92} y={top - 28} width={14} height={28} fill={P.ink} />
       <rect x={x} y={top} width={width} height={240} rx={10} fill={color} stroke={P.borderStrong} strokeWidth={3} />
-      <rect x={x - 8} y={top - 10} width={width + 16} height={16} rx={6} fill={DARKWOOD} />
+      <rect x={x - 8} y={top - 10} width={width + 16} height={16} rx={6} fill={t.dark} />
     </g>
   );
 };
@@ -440,36 +484,79 @@ const SingleFix: React.FC<{ e: El }> = ({ e }) => {
   }
 };
 
-export const PlateLayer: React.FC<{ id?: string; layer: 'back' | 'front' }> = ({ id, layer }) => {
+// wall, ceiling and floor treatments for an art direction (set B)
+const ArtWall: React.FC<{ a: Art }> = ({ a }) => {
+  const W0 = -400, W1 = 2400, top = -200;
+  switch (a.wallFx) {
+    case 'slats': return <g>{Array.from({ length: 95 }, (_, i) => <rect key={i} x={W0 + i * 30} y={top} width={14} height={FLOOR - top} fill={a.fx} opacity={0.55} />)}</g>;
+    case 'tiles': return <g>{Array.from({ length: 30 }, (_, r) => Array.from({ length: 60 }, (_, c) => <rect key={`${r}-${c}`} x={W0 + c * 48 + (r % 2) * 24} y={top + r * 26} width={46} height={24} rx={3} fill="none" stroke={a.fx} strokeWidth={2} />))}<rect x={W0} y={FLOOR - 110} width={W1 - W0} height={14} fill={a.fx2} /></g>;
+    case 'brick': return <g>{Array.from({ length: 30 }, (_, r) => Array.from({ length: 48 }, (_, c) => <rect key={`${r}-${c}`} x={W0 + c * 60 + (r % 2) * 30} y={top + r * 34} width={56} height={30} rx={2} fill={a.fx} opacity={0.5} />))}</g>;
+    case 'concrete': return <g>{Array.from({ length: 6 }, (_, r) => Array.from({ length: 11 }, (_, c) => <g key={`${r}-${c}`}><rect x={W0 + c * 260} y={top + r * 180} width={258} height={178} fill="none" stroke={a.fx} strokeWidth={3} /><circle cx={W0 + c * 260 + 40} cy={top + r * 180 + 40} r={6} fill={a.fx} /><circle cx={W0 + c * 260 + 218} cy={top + r * 180 + 138} r={6} fill={a.fx} /></g>))}</g>;
+    case 'panels': return <g><rect x={W0} y={FLOOR - 260} width={W1 - W0} height={240} fill="rgba(0,0,0,0.18)" />{Array.from({ length: 14 }, (_, i) => <g key={i}><rect x={W0 + 40 + i * 200} y={FLOOR - 240} width={160} height={200} fill="none" stroke={a.fx} strokeWidth={4} /><rect x={W0 + 40 + i * 200} y={top + 240} width={160} height={400} fill="none" stroke={a.fx} strokeWidth={3} opacity={0.6} /></g>)}<rect x={W0} y={FLOOR - 268} width={W1 - W0} height={10} fill={a.fx} /></g>;
+    case 'arches': return <g>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${-60 + i * 480} ${FLOOR - 20} L${-60 + i * 480} ${FLOOR - 560} A160 160 0 0 1 ${260 + i * 480} ${FLOOR - 560} L${260 + i * 480} ${FLOOR - 20} Z`} fill={a.fx} />)}</g>;
+    case 'blocks': return <g><rect x={W0} y={FLOOR - 330} width={W1 - W0} height={310} fill={a.fx} opacity={0.75} /><circle cx={1700} cy={FLOOR - 520} r={260} fill={a.fx2} opacity={0.8} /><rect x={-200} y={top} width={380} height={FLOOR - top} fill={a.fx2} opacity={0.45} /></g>;
+    case 'wash': return <g><defs><radialGradient id="artwash"><stop offset="0" stopColor={a.fx} stopOpacity={0.28} /><stop offset="1" stopColor={a.fx} stopOpacity={0} /></radialGradient></defs>{[420, 1000, 1580].map((x) => <ellipse key={x} cx={x} cy={FLOOR - 420} rx={300} ry={420} fill="url(#artwash)" />)}</g>;
+    default: return null;
+  }
+};
+
+const ArtCeiling: React.FC<{ a: Art }> = ({ a }) => {
+  switch (a.ceiling) {
+    case 'ducts': return <g><rect x={-400} y={30} width={2800} height={46} rx={23} fill="#7E8086" /><rect x={-400} y={46} width={2800} height={6} fill="rgba(255,255,255,0.25)" />{Array.from({ length: 9 }, (_, i) => <g key={i}><line x1={160 + i * 220} y1={76} x2={160 + i * 220} y2={190} stroke="#15171C" strokeWidth={3} /><circle cx={160 + i * 220} cy={202} r={13} fill="#F6D9A0" stroke="#15171C" strokeWidth={3} /></g>)}</g>;
+    case 'cove': return <g><defs><linearGradient id="artcove" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF4D6" stopOpacity={0.9} /><stop offset="1" stopColor="#FFF4D6" stopOpacity={0} /></linearGradient></defs><rect x={-400} y={-200} width={2800} height={300} fill="url(#artcove)" /></g>;
+    case 'chandelier': return <g>{[560, 1440].map((x) => <g key={x}><line x1={x} y1={-200} x2={x} y2={90} stroke={a.fx} strokeWidth={4} /><path d={`M${x - 90} 110 Q${x} 170 ${x + 90} 110`} stroke={a.fx} strokeWidth={6} fill="none" />{[-90, -45, 0, 45, 90].map((d) => <g key={d}><line x1={x + d} y1={118} x2={x + d} y2={96} stroke={a.fx} strokeWidth={3} /><ellipse cx={x + d} cy={86} rx={9} ry={14} fill="#FFE6A8" /></g>)}{[-60, -20, 20, 60].map((d) => <circle key={d} cx={x + d} cy={150} r={5} fill="#F6E7B8" />)}</g>)}</g>;
+    case 'neon': return <g><rect x={-400} y={-200} width={2800} height={250} fill="#141A28" />{[40, 70].map((y, i) => <rect key={y} x={-400} y={y} width={2800} height={5} fill={i ? a.fx2 : a.fx} opacity={0.9} />)}<rect x={-400} y={36} width={2800} height={14} fill={a.fx} opacity={0.15} /></g>;
+    case 'beams': return <g>{Array.from({ length: 12 }, (_, i) => <rect key={i} x={-400 + i * 240} y={-200} width={36} height={270} fill={a.wood} opacity={0.9} />)}<rect x={-400} y={50} width={2800} height={28} fill={a.dark} /></g>;
+    case 'pendants': return <g>{[420, 780, 1140, 1500].map((x) => <g key={x}><line x1={x} y1={-200} x2={x} y2={140} stroke="#3A3D45" strokeWidth={3} /><path d={`M${x - 40} 190 Q${x} 120 ${x + 40} 190 Z`} fill={a.wood} /><ellipse cx={x} cy={190} rx={40} ry={6} fill="#FFF0C8" /></g>)}</g>;
+    case 'panels': return <g>{Array.from({ length: 6 }, (_, i) => <rect key={i} x={20 + i * 340} y={24} width={260} height={22} rx={6} fill="#FFFFFF" stroke="#D5DAD4" strokeWidth={3} />)}</g>;
+    default: return <g><rect x={120} y={22} width={1760} height={10} rx={5} fill="#3A3D45" />{Array.from({ length: 8 }, (_, i) => <g key={i} transform={`translate(${210 + i * 225} 32)`}><rect x={-4} y={0} width={8} height={16} fill="#3A3D45" /><path d="M-16 16 L16 16 L22 52 L-22 52 Z" fill="#3A3D45" /><ellipse cx={0} cy={52} rx={22} ry={5} fill="#F6E7B8" /></g>)}</g>;
+  }
+};
+
+const ArtFloor: React.FC<{ a: Art }> = ({ a }) => {
+  const shade = 'rgba(0,0,0,0.08)', light = 'rgba(255,255,255,0.12)';
+  switch (a.floorFx) {
+    case 'planks': return <g>{Array.from({ length: 8 }, (_, r) => Array.from({ length: 14 }, (_, c) => <rect key={`${r}-${c}`} x={-400 + c * 220 + (r % 2) * 110} y={FLOOR + r * 34} width={4} height={34} fill={shade} />))}{Array.from({ length: 8 }, (_, r) => <rect key={r} x={-400} y={FLOOR + r * 34} width={2800} height={2} fill={shade} />)}</g>;
+    case 'checker': return <g>{Array.from({ length: 6 }, (_, r) => Array.from({ length: 40 }, (_, c) => ((r + c) % 2 ? <rect key={`${r}-${c}`} x={-400 + c * 70} y={FLOOR + r * 50} width={70} height={50} fill="rgba(47,143,78,0.16)" /> : null)))}</g>;
+    case 'terrazzo': return <g>{Array.from({ length: 160 }, (_, i) => <circle key={i} cx={-300 + ((i * 97) % 2600)} cy={FLOOR + 12 + ((i * 53) % 200)} r={2 + (i % 4)} fill={['#E9B7C1', '#7FB5A0', '#F3D6B8', '#B9BBC2'][i % 4]} opacity={0.7} />)}</g>;
+    case 'tile': return <g>{Array.from({ length: 24 }, (_, c) => <rect key={c} x={-400 + c * 120} y={FLOOR} width={3} height={400} fill={shade} />)}{[60, 140, 220].map((y) => <rect key={y} x={-400} y={FLOOR + y} width={2800} height={3} fill={shade} />)}</g>;
+    case 'gloss': return <g><defs><linearGradient id="artgloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#43E0F0" stopOpacity={0.12} /><stop offset="1" stopColor="#43E0F0" stopOpacity={0} /></linearGradient></defs><rect x={-400} y={FLOOR} width={2800} height={400} fill="url(#artgloss)" /></g>;
+    case 'concrete': return <g>{Array.from({ length: 9 }, (_, i) => <rect key={i} x={-400 + i * 320} y={FLOOR} width={3} height={400} fill={shade} />)}<rect x={-400} y={FLOOR + 90} width={2800} height={3} fill={light} /></g>;
+    default: return null;
+  }
+};
+
+const artOf = (id?: string, art?: string): Art | undefined => (art ? ART[art === 'auto' ? ART_FOR[id ?? ''] ?? 'bold' : art] : undefined);
+
+export const PlateLayer: React.FC<{ id?: string; layer: 'back' | 'front'; art?: string }> = ({ id, layer, art }) => {
   const p = PLATES[id ?? ''] ?? PLATES['fashion-apparel'];
-  if (layer === 'front') return <g>{(p.front ?? []).map((e, i) => <SingleFix key={i} e={e} />)}</g>;
-  // dressing shared by every plate: ceiling track with spots, floor tiles, an entrance on the left and a
-  // staff door with a plant on the right wherever the recipe leaves room
+  const a = artOf(id, art);
+  if (layer === 'front') return <ArtCtx.Provider value={a ?? null}><g>{(p.front ?? []).map((e, i) => <SingleFix key={i} e={e} />)}</g></ArtCtx.Provider>;
+  // dressing shared by every plate: ceiling, floor pattern, an entrance on the left and a staff door with a
+  // plant on the right wherever the recipe leaves room; set B swaps in the art direction's treatments
   const els = [...p.back, ...(p.front ?? [])];
   const left = Math.min(...els.map((e) => e.x));
   const right = Math.max(...els.map((e) => e.x + (((e as Record<string, unknown>).width as number) ?? 400)));
   const hasEntrance = els.some((e) => e.f === 'entrance');
   return (
-    <g>
-      {Array.from({ length: 9 }, (_, i) => <rect key={i} x={-400 + i * 320} y={FLOOR} width={4} height={400} fill="rgba(21,23,28,0.05)" />)}
-      <rect x={-400} y={FLOOR + 60} width={2800} height={3} fill="rgba(21,23,28,0.05)" />
-      {!p.lamps ? (
-        <g>
-          <rect x={120} y={22} width={1760} height={10} rx={5} fill="#3A3D45" />
-          {Array.from({ length: 8 }, (_, i) => <g key={i} transform={`translate(${210 + i * 225} 32)`}><rect x={-4} y={0} width={8} height={16} fill="#3A3D45" /><path d="M-16 16 L16 16 L22 52 L-22 52 Z" fill="#3A3D45" /><ellipse cx={0} cy={52} rx={22} ry={5} fill="#F6E7B8" /></g>)}
-        </g>
-      ) : null}
-      {!hasEntrance && left >= 320 ? <Entrance x={40} /> : null}
-      {right < 1640 ? <g><StockDoor x={1740} title="STAFF ONLY" sub="Stock room" /><Item kind="pot" x={1650} y={FLOOR - 4} k={1} /></g> : null}
-      {p.poster ? <BrandPoster x={p.poster.x} y={p.poster.y} /> : null}
-      {p.back.map((e, i) => <SingleFix key={i} e={e} />)}
-      {(p.lamps ?? []).map((lx) => <PendantLamp key={lx} x={lx} drop={150} />)}
-    </g>
+    <ArtCtx.Provider value={a ?? null}>
+      <g>
+        {a ? <ArtWall a={a} /> : null}
+        {a ? <ArtFloor a={a} /> : <g>{Array.from({ length: 9 }, (_, i) => <rect key={i} x={-400 + i * 320} y={FLOOR} width={4} height={400} fill="rgba(21,23,28,0.05)" />)}<rect x={-400} y={FLOOR + 60} width={2800} height={3} fill="rgba(21,23,28,0.05)" /></g>}
+        {p.lamps ? null : <ArtCeiling a={a ?? { ...ART.bold, ceiling: 'track' }} />}
+        {!hasEntrance && left >= 320 ? <Entrance x={40} /> : null}
+        {right < 1640 ? <g><StockDoor x={1740} title="STAFF ONLY" sub="Stock room" /><Item kind="pot" x={1650} y={FLOOR - 4} k={1} /></g> : null}
+        {p.poster ? <BrandPoster x={p.poster.x} y={p.poster.y} /> : null}
+        {p.back.map((e, i) => <SingleFix key={i} e={e} />)}
+        {(p.lamps ?? []).map((lx) => <PendantLamp key={lx} x={lx} drop={150} />)}
+      </g>
+    </ArtCtx.Provider>
   );
 };
 
-export const plateTheme = (id?: string) => {
+export const plateTheme = (id?: string, art?: string) => {
   const p = PLATES[id ?? ''] ?? PLATES['fashion-apparel'];
-  return { wall: p.wall, floor: p.floor };
+  const a = artOf(id, art);
+  return a ? { wall: a.wall, floor: a.floor } : { wall: p.wall, floor: p.floor };
 };
 export const plateAssocX = (id?: string) => (PLATES[id ?? ''] ?? PLATES['fashion-apparel']).assoc;
