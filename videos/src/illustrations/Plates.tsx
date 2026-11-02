@@ -377,7 +377,7 @@ export const PLATES: Record<string, PlateDef> = {
   'denim-store': { name: 'Denim store', group: 'Apparel', wall: '#EEF1F6', floor: '#D9DEE7', assoc: 1150, cust: 800, poster: { x: 260 }, back: [R('cubbies', 560, { width: 560 }), R('table', 1180, { width: 360, kind: 'cloth', seed: 1 }), R('rack', 1600)] },
   'innerwear': { name: 'Innerwear & loungewear', group: 'Apparel', wall: '#F7F1F3', floor: '#E8E0E2', assoc: 1250, cust: 880, poster: { x: 300 }, back: [R('shelves', 560, { width: 520, kind: 'box', rows: 4, header: 'BASICS' }), R('table', 1150, { width: 300, kind: 'cloth', seed: 4 })], front: [R('counter', 1120, { width: 380, color: '#F7F1F3' })] },
   'sportswear': { name: 'Sportswear', group: 'Apparel', wall: '#F0F2F1', floor: '#DCDFDD', assoc: 1300, cust: 900, poster: { x: 300 }, back: [R('sneakers', 560, { width: 520 }), R('rail', 1180, { width: 380 }), R('pouf', 1000)] },
-  'footwear': { name: 'Footwear', group: 'Apparel', wall: '#F7F2EA', floor: '#E8E1D5', assoc: 760, cust: 1100, poster: { x: 1300 }, back: [R('shoewall', 300), R('boxshelf', 1450, { width: 360 }), R('pouf', 1100)] },
+  'footwear': { name: 'Footwear', group: 'Apparel', wall: '#F7F2EA', floor: '#E8E1D5', assoc: 760, cust: 1100, poster: { x: 1180 }, back: [R('shoewall', 300), R('boxshelf', 1450, { width: 360 }), R('pouf', 1100)] },
   'trial-rooms': { name: 'Trial room area', group: 'Apparel', wall: '#F5F1F3', floor: '#E6E0E2', assoc: 600, cust: 880, poster: { x: 300 }, back: [R('trialrooms', 1000, { count: 3 }), R('rail', 500, { width: 300 })] },
   'luggage': { name: 'Bags & luggage', group: 'Accessories', wall: '#F3F4EF', floor: '#E4E5DE', assoc: 1010, cust: 700, poster: { x: 300 }, back: [R('luggagewall', 600), R('shelves', 1250, { width: 420, kind: 'bag', rows: 3, header: 'BAGS' })] },
   'watches': { name: 'Watch boutique', group: 'Luxury', wall: '#EFE8DE', floor: '#DCD2C4', assoc: 1260, cust: 880, poster: { x: 600, y: 210 }, lamps: [1010, 1260, 1510], back: [R('entrance', 60), R('seating', 360), R('vitrine', 940, { width: 640 })], front: [R('displaycounter', 1040, { width: 440, tray: 2 })] },
@@ -409,8 +409,8 @@ export const PLATES: Record<string, PlateDef> = {
   'beverages': { name: 'Beverages & juices', group: 'Grocery', wall: '#F1F4F0', floor: '#DFE4DC', assoc: 1250, cust: 900, poster: { x: 300 }, back: [R('shelves', 560, { width: 900, kind: 'bottle', rows: 4, header: 'JUICES · DRINKS', dark: true })] },
   // home
   'homeware': { name: 'Homeware & kitchen', group: 'Home', wall: '#F7EFE8', floor: '#E7DED4', assoc: 1160, cust: 600, poster: { x: 300 }, back: [R('crockery', 560, { width: 520 }), R('table', 1150, { width: 360, kind: 'cup' })] },
-  'furniture': { name: 'Furniture showroom', group: 'Home', wall: '#F3EEE6', floor: '#E0D7CA', assoc: 1300, cust: 1000, poster: { x: 1500 }, back: [R('shelves', 1280, { width: 380, kind: 'frame', rows: 3, top: FLOOR - 640 }), R('lounge', 360), R('table', 1000, { width: 280, kind: 'lamp' })] },
-  'home-furnishing': { name: 'Home furnishing', group: 'Home', wall: '#F2EFEA', floor: '#E1DCD3', assoc: 1350, cust: 1050, poster: { x: 1500 }, back: [R('bed', 300, { width: 560 }), R('shelves', 1050, { width: 340, kind: 'cushion', rows: 4 })] },
+  'furniture': { name: 'Furniture showroom', group: 'Home', wall: '#F3EEE6', floor: '#E0D7CA', assoc: 1300, cust: 1000, poster: { x: 1050 }, back: [R('shelves', 1280, { width: 380, kind: 'frame', rows: 3, top: FLOOR - 640 }), R('lounge', 360), R('table', 1000, { width: 280, kind: 'lamp' })] },
+  'home-furnishing': { name: 'Home furnishing', group: 'Home', wall: '#F2EFEA', floor: '#E1DCD3', assoc: 1350, cust: 1050, poster: { x: 1430 }, back: [R('bed', 300, { width: 560 }), R('shelves', 1050, { width: 340, kind: 'cushion', rows: 4 })] },
   'home-decor': { name: 'Home décor & lighting', group: 'Home', wall: '#F5F0EA', floor: '#E4DDD3', assoc: 1250, cust: 900, poster: { x: 300 }, lamps: [700, 900, 1100], back: [R('shelves', 560, { width: 440, kind: 'frame', rows: 3 }), R('table', 1150, { width: 380, kind: 'lamp' })] },
   'home-improvement': { name: 'Paint & home improvement', group: 'Home', wall: '#F2F3F4', floor: '#DEE0E2', assoc: 1300, cust: 950, poster: { x: 300 }, back: [R('swatch', 560, { width: 520 }), R('shelves', 1150, { width: 420, kind: 'paint', rows: 4, dark: true, header: 'PAINTS' })] },
   'hardware-tools': { name: 'Hardware & tools', group: 'Home', wall: '#EFF0EC', floor: '#DCDDD6', assoc: 1250, cust: 900, poster: { x: 300 }, back: [R('peg', 560, { width: 520, kind: 'tool', header: 'TOOLS' }), R('shelves', 1180, { width: 380, kind: 'box', rows: 4 })] },
@@ -536,7 +536,11 @@ export const PlateLayer: React.FC<{ id?: string; layer: 'back' | 'front'; art?: 
   // plant on the right wherever the recipe leaves room; set B swaps in the art direction's treatments
   const els = [...p.back, ...(p.front ?? [])];
   const left = Math.min(...els.map((e) => e.x));
-  const right = Math.max(...els.map((e) => e.x + (((e as Record<string, unknown>).width as number) ?? 400)));
+  const widthOf = (e: El) => {
+    const o = e as Record<string, unknown>;
+    return e.f === 'trialrooms' ? ((o.count as number) ?? 3) * 240 + 12 : ((o.width as number) ?? 400);
+  };
+  const right = Math.max(...els.map((e) => e.x + widthOf(e)));
   const hasEntrance = els.some((e) => e.f === 'entrance');
   return (
     <ArtCtx.Provider value={a ?? null}>
@@ -545,7 +549,8 @@ export const PlateLayer: React.FC<{ id?: string; layer: 'back' | 'front'; art?: 
         {a ? <ArtFloor a={a} /> : <g>{Array.from({ length: 9 }, (_, i) => <rect key={i} x={-400 + i * 320} y={FLOOR} width={4} height={400} fill="rgba(21,23,28,0.05)" />)}<rect x={-400} y={FLOOR + 60} width={2800} height={3} fill="rgba(21,23,28,0.05)" /></g>}
         {p.lamps ? null : <ArtCeiling a={a ?? { ...ART.bold, ceiling: 'track' }} />}
         {!hasEntrance && left >= 320 ? <Entrance x={40} /> : null}
-        {right < 1640 ? <g><StockDoor x={1740} title="STAFF ONLY" sub="Stock room" /><Item kind="pot" x={1650} y={FLOOR - 4} k={1} /></g> : null}
+        {/* kept inside the catalogue frame (world x up to ~1870), so the door's sign is never cut */}
+        {right < 1650 ? <g><StockDoor x={1670} title="STAFF ONLY" sub="Stock room" />{right < 1580 ? <Item kind="pot" x={1590} y={FLOOR - 4} k={1} /> : null}</g> : null}
         {p.poster ? <BrandPoster x={p.poster.x} y={p.poster.y} /> : null}
         {p.back.map((e, i) => <SingleFix key={i} e={e} />)}
         {(p.lamps ?? []).map((lx) => <PendantLamp key={lx} x={lx} drop={150} />)}
