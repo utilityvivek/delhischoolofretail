@@ -1,0 +1,172 @@
+{
+  "title": "What Makes Luxury Retail Different",
+  "subtitle": "Luxury mein customer nahi, client hota hai. Rishta ek bill ka nahi, saalon ka. Jaldi nahi, dhyaan; discount nahi, value.",
+  "learn": [
+    "Luxury retail aur mass retail mein chaar bade fark",
+    "Ek visit ko rishte mein kaise badlein",
+    "Floor par roz ke liye ek self-check"
+  ],
+  "readTime": "5 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · What Makes Luxury Retail Different",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Ek visit, do tareeke"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Shaam ke chhe baje, ek watch boutique. Arjun andar aate hain. Associate turant kehta hai: 'Sir, kya chahiye? Aaj offer bhi chal raha hai.' Arjun do minute ghoomte hain aur chale jaate hain. Kuch galat nahi kaha gaya, par yeh tareeka luxury ka nahi tha."
+        },
+        {
+          "t": "p",
+          "text": "Busy supermarket mein speed aur offers kaam karte hain. Luxury retail mein client kam aate hain, har visit ka matlab zyada hota hai, aur client sirf product nahi, poora anubhav khareedta hai. Isliye wahan ke niyam alag hain."
+        },
+        {
+          "t": "terms",
+          "title": "Kuch shabd, aasaan bhasha mein",
+          "items": [
+            [
+              "Client",
+              "Luxury mein customer ko client kehte hain, kyunki rishta ek bill ka nahi, lambe samay ka hota hai."
+            ],
+            [
+              "Client advisor",
+              "Luxury store ka sales associate: product dikhaane ke saath client ki zaroorat samajhne aur rishta banaane wala."
+            ],
+            [
+              "Clienteling",
+              "Har client ko yaad rakhna aur rishte ko aage badhaana: pasand, size, khaas tareekhein, consent ke saath."
+            ],
+            [
+              "After-sales",
+              "Sale ke baad ki service: servicing, repair, follow-up. Luxury mein agli sale yahin se banti hai."
+            ],
+            [
+              "Discretion",
+              "Client ki purchase aur jaankari ko private rakhna. Luxury ki sabse zaroori service."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Chaar fark",
+          "title": "Luxury ke niyam alag kyun hain"
+        },
+        {
+          "t": "cards",
+          "cols": 2,
+          "items": [
+            {
+              "icon": "user",
+              "t": "1. Kam clients, har client khaas",
+              "d": "Din mein gine-chune clients. Aaj na khareedein, toh bhi achhi visit bharosa banaati hai, aur bharosa client ko wapas laata hai."
+            },
+            {
+              "icon": "star",
+              "t": "2. Product ke saath kahani aur service",
+              "d": "Client craftsmanship, brand ki kahani aur aapki service khareedta hai. Isliye jaldi nahi, dhyaan."
+            },
+            {
+              "icon": "tag",
+              "t": "3. Discount nahi, value",
+              "d": "Baat offer se shuru nahi hoti. Kai luxury brands discount dete hi nahi; value samjhaana aapka kaam hai."
+            },
+            {
+              "icon": "heart",
+              "t": "4. Sale ke baad, rishta",
+              "d": "Servicing, follow-up aur khaas mauke par yaad rakhna. Sale rishte ki shuruaat hai, ant nahi."
+            }
+          ]
+        },
+        {
+          "t": "twopaths",
+          "title": "Wahi visit, do raaste",
+          "wrong": {
+            "head": "Galat: mass retail ka tareeka",
+            "steps": [
+              "\"Sir, kya chahiye?\"",
+              "Seedha offer ki baat",
+              "Jaldi-jaldi options",
+              "Client do minute mein bahar"
+            ],
+            "end": "Na sale, na rishta"
+          },
+          "right": {
+            "head": "Sahi: luxury ka tareeka",
+            "steps": [
+              "\"Good evening, sir. Aaram se dekhiye.\"",
+              "Mauka aur pasand poochhi",
+              "Do watches, har ek ki kahani",
+              "Naam yaad, bina pressure"
+            ],
+            "end": "Kuch hafton baad, client wapas"
+          }
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Floor par",
+          "title": "Mass retail se luxury tak"
+        },
+        {
+          "t": "table",
+          "title": "Kya badalta hai",
+          "head": [
+            "Mass retail mein",
+            "Luxury retail mein"
+          ],
+          "rows": [
+            [
+              "Zyada footfall, tez billing",
+              "Kam clients, poora samay har client ko"
+            ],
+            [
+              "\"Kya chahiye?\"",
+              "\"Koi khaas occasion hai, ya apne liye dekh rahe hain?\""
+            ],
+            [
+              "Offer se shuruaat",
+              "Product ki kahani aur value se shuruaat"
+            ],
+            [
+              "Bill ke saath baat khatam",
+              "Bill ke baad follow-up, servicing aur rishta"
+            ]
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Self-check: aaj ki har visit ke baad",
+          "cols": 2,
+          "items": [
+            "Maine client ko jaldi ke bina, poora samay diya",
+            "Maine mauka aur pasand poochhi",
+            "Maine offer se nahi, product ki kahani se baat shuru ki",
+            "Maine bina pressure ke, permission se follow-up ki baat ki"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Transaction nahi, rishta.",
+          "hl": "rishta",
+          "sub": "Jaldi nahi, dhyaan · Discount nahi, value · Sale ke baad bhi, saath"
+        }
+      ]
+    }
+  ]
+}

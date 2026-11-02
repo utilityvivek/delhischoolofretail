@@ -1323,8 +1323,9 @@
           "slug": "luxury-retail-alag-kyun",
           "pdf": null,
           "review": false,
-          "status": "todo",
-          "titleHi": "Luxury retail alag kyun hai"
+          "status": "done",
+          "titleHi": "Luxury retail alag kyun hai",
+          "lessonSlug": "luxury-alag"
         },
         {
           "n": 2,

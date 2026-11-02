@@ -306,7 +306,10 @@ accessories store: headphone pegboard, the cash desk, BILLING sign; `soundSay` m
 payment in a lime pill; `appCard` (any set) pops the store's merchant-app confirmation into the stage corner
 and dims the soundbox pill, since the app is the proof and the sound only a hint; cashier at 1160, customer at 690; `arms: "show"` holds a phone out with a payment
 screen), `sports` (sneaker wall, fitting poufs + foot measure, shoebox shelf behind the
-billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `grocery` (billing exit + Aisle 4 with
+billing/exchange counter, stock-room door; associate can carry a shoebox with `arms: "box"`), `boutique` (luxury watch boutique for course 12: seating corner with armchairs and a water tray, lit wall
+niches of watches under pendant lamps, a glass display counter on dark wood (`watchTray: n` puts n watches on a velvet
+tray), a PRIVATE VIEWING door; associate behind the counter at 1260, client at ~880; landscape `zoom: 1.1, focusY: 450`
+for shots with bubbles, reel `{zoom: 0.72, camera: 1070}`), `grocery` (billing exit + Aisle 4 with
 shelf-edge labels; `price` sets the readable tag; `shelfGap` {label, refill cue} empties a bottom-row slot and fills it back on cue), `mall`), and optionally `wall` for a tint. Use the
 associate's name in the script to match the cast. When a lesson needs a new place (POS counter, trial room,
 stockroom, supermarket aisle), add a set and fixtures in the same flat style,
