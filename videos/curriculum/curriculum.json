@@ -1333,8 +1333,9 @@
           "slug": "selling-ceremony",
           "pdf": "Card: the selling ceremony",
           "review": false,
-          "status": "todo",
-          "titleHi": "Selling ceremony: welcome se vida tak"
+          "status": "done",
+          "titleHi": "Selling ceremony: welcome se vida tak",
+          "lessonSlug": "selling-ceremony"
         },
         {
           "n": 3,

@@ -1,0 +1,157 @@
+{
+  "title": "The Luxury Selling Ceremony: Welcome to Farewell",
+  "subtitle": "Welcome, discover, present, close aur farewell. Ek tay kram, par har client ke saath natural baat.",
+  "learn": [
+    "Selling ceremony ke paanch kadam",
+    "Har kadam par kya karein, kya kahein",
+    "Ceremony ko script nahi, guide kaise banaayein"
+  ],
+  "readTime": "5 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · The Luxury Selling Ceremony",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "Das minute, aur baat khatam"
+        },
+        {
+          "t": "story",
+          "icon": "store",
+          "text": "Kavita ek leather boutique mein handbag dekhne aati hain. Rohit seedhe price aur stock batate hain, aur das minute mein baat khatam. Kuch galat nahi kaha gaya, par Kavita ko woh anubhav nahi mila jiske liye woh luxury store aayi thin."
+        },
+        {
+          "t": "p",
+          "text": "Kai luxury brands ek tay kram follow karte hain, jise selling ceremony kehte hain. Iska maqsad har client ko ek jaisa, poora aur khaas anubhav dena hai: pehle pal se vida tak, aur uske baad bhi."
+        },
+        {
+          "t": "stepstrip",
+          "steps": [
+            {
+              "word": "Welcome",
+              "do": "Client ko turant acknowledge kijiye. Unhein aaram se store mein aane dijiye; jaldi nahi.",
+              "say": "Good evening, ma'am. Aaram se dekhiye."
+            },
+            {
+              "word": "Discover",
+              "do": "Sawaal poochhiye aur poori baat suniye: kiske liye, kis mauke ke liye, pasand kya hai.",
+              "say": "Aap kis mauke ke liye dekh rahi hain?"
+            },
+            {
+              "word": "Present",
+              "do": "Sirf do ya teen options, har ek ki kahani ke saath, client ki zaroorat se jodkar.",
+              "say": "Yeh do aapke mauke ke liye sabse sahi hain."
+            },
+            {
+              "word": "Close",
+              "do": "Client taiyaar ho, tab shaanti se poochhiye. Faisla na ho, toh bhi pressure nahi.",
+              "say": "Kya main yeh wala aapke liye final kar doon?"
+            },
+            {
+              "word": "Farewell",
+              "do": "Packaging, receipt, warranty card, darwaze tak vida. Phir permission se follow-up.",
+              "say": "Kya main kuch dinon baad aapse haal poochh sakta hoon?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Kaise kahein",
+          "title": "Har kadam ke liye ek line"
+        },
+        {
+          "t": "script",
+          "head": "Selling ceremony: client advisor ka card",
+          "rows": [
+            {
+              "tag": "Welcome",
+              "cue": "Client andar aaye",
+              "reply": "\"Good evening. Aaram se dekhiye, main yahin hoon.\""
+            },
+            {
+              "tag": "Discover",
+              "cue": "Client ek piece dekh rahe hain",
+              "reply": "\"Kya yeh aapke liye hai, ya kisi ke liye gift?\""
+            },
+            {
+              "tag": "Present",
+              "cue": "Zaroorat samajh aa gayi",
+              "reply": "\"Aapke mauke ke liye main yeh do dikhata hoon. Iski silai haath se hui hai.\""
+            },
+            {
+              "tag": "Close",
+              "cue": "Client ek piece par ruk gaye",
+              "reply": "\"Kya main ise aapke liye final kar doon? Koi jaldi nahi.\""
+            },
+            {
+              "tag": "Farewell",
+              "cue": "Bill aur packaging ke baad",
+              "reply": "\"Thank you. Kya main kuch dinon baad haal poochh sakta hoon?\""
+            }
+          ],
+          "foot": "Lines guide hain, script nahi: apne shabdon mein, client ke hisaab se."
+        },
+        {
+          "t": "tip",
+          "title": "Guide, script nahi",
+          "text": "Har client alag hai. Koi jaldi mein hai, koi baat karna chahta hai. Kram wahi rahe, par shabd aur samay client ke hisaab se badliye. Ratta-maar script se baat banavati lagti hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Floor par",
+          "title": "Sahi ya galat?"
+        },
+        {
+          "t": "verdicts",
+          "title": "Ceremony mein",
+          "items": [
+            {
+              "ok": false,
+              "text": "Client ke aate hi price aur stock batana.",
+              "why": "Pehle welcome aur discover. Price tab, jab client ki zaroorat samajh aa jaaye."
+            },
+            {
+              "ok": true,
+              "text": "Pehle poochha ki gift hai ya apne liye.",
+              "why": "Discover se sahi options chunna aasaan hota hai."
+            },
+            {
+              "ok": false,
+              "text": "Counter par aath-das options ek saath rakh dena.",
+              "why": "Zyada options confusion badhaate hain. Do ya teen, kahani ke saath."
+            },
+            {
+              "ok": true,
+              "text": "Client ne faisla nahi kiya, phir bhi muskura kar vida kiya.",
+              "why": "Bina pressure ki visit se bharosa banta hai, aur client wapas aata hai."
+            },
+            {
+              "ok": false,
+              "text": "Bina poochhe personal number se roz photos bhejna.",
+              "why": "Follow-up sirf permission se, aur store ke official tareeke se."
+            }
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Kram poora, par baat dil se.",
+          "hl": "dil se",
+          "sub": "Welcome · Discover · Present · Close · Farewell"
+        }
+      ]
+    }
+  ]
+}

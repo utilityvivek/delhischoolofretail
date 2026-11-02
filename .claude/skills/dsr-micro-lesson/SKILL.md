@@ -366,7 +366,11 @@ The moving grain makes Vox renders ~100 MB; after `render`, re-encode both MP4s 
   file, that is a paid ASR run), download its `words_download_url`, then
   `npm run clean-voice -- <slug> words.json`. It mutes everything between one
   line's last word and the next line's first word (throat clears, hums,
-  breaths) without touching speech. Then `npm run align -- <slug> words.json` (line windows
+  breaths) without touching speech.
+- **Owner-uploaded takes (no connector):** `npm run retime -- <slug> voiceover.mp3`, then
+  `python3 scripts/estimate-words.py <slug> words.json` (word times estimated from the pauses inside each line) and
+  `npm run align -- <slug> words.json`, so `w` cues still resolve. Skip `clean-voice` (estimated word ends could clip
+  speech) and say in the hand-off that timing is estimated. Then `npm run align -- <slug> words.json` (line windows
   from the words, plus every `w` cue); `npm run retime` is only the fallback when there is no
   words file.
 
