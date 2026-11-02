@@ -273,7 +273,9 @@ characters use the calm clasp gesture**, applied automatically when `mouth: talk
 script line ids. **Vary people and places (owner rule): never reuse the same characters or the
 same setting in consecutive lessons.** **Non-Muslim characters only (owner rule).** Castable: associates Ritu,
 Neha, Priya, Rohit, Vikram, Harpreet; customers Meera, Anjali, Sneha, Kavita, Nikhil, Arjun,
-Sharma ji. Farhan, Aman, Sara and Rahul are retired (kept in `cast.ts` only so older lessons
+Sharma ji; premium clients for luxury lessons (course 12): Malini (senior, emerald silk, pearls), Tanvi (camel blazer),
+Devika (bride-to-be), Aditya (navy suit), Mehra ji (ivory kurta), Varun (charcoal jacket), with `necklace`, `pocketSquare`
+and `handbag` (gold clasp) in `PersonStyle`; sheet: `npx remotion still PremiumChart out/premium-clients-chart.png`. Farhan, Aman, Sara and Rahul are retired (kept in `cast.ts` only so older lessons
 render); never cast them or use those names in a script. The character chart (`npx remotion still CastChart out/cast-chart.png
 --props='{"variant":"soft","label":"..."}'`) shows the cast, expressions and poses; the drawing
 style for every scene is `PERSON_VARIANT` in `cast.ts`: the owner chose `soft` (soft flat).

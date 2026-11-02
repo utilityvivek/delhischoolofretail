@@ -22,6 +22,13 @@ export const CAST: Record<string, PersonStyle> = {
   nikhil: { role: 'customer', skin: P.skin[2], top: '#9DB4CF', bottom: '#4A4D57', hair: 'side', glasses: true, outfit: 'shirt', watch: true },
   arjun: { role: 'customer', skin: P.skin[0], top: '#6E8B7A', bottom: P.denim[2], hair: 'short', hairColor: '#241B17', outfit: 'jacket', accent: '#F2F0EA' },
   sharmaji: { role: 'customer', skin: P.skin[0], top: '#E2D6C3', bottom: '#EDE7DB', hair: 'grey', mustache: true, glasses: true, outfit: 'kurta', shoes: '#6E4A3A' },
+  // premium clients (luxury lessons, course 12): jewel tones, ivory, camel, navy; gold accents; no logos
+  malini: { role: 'customer', premium: true, female: true, skin: P.skin[1], top: '#1F5C4A', bottom: '#E8DCC6', hair: 'bun', hairColor: '#A39C93', outfit: 'kurti', accent: '#C9A24B', dupatta: '#D8B46A', bindi: true, earrings: true, necklace: '#F2EEE6', handbag: '#7A4A2A', shoes: '#5A3A2A' },
+  tanvi: { role: 'customer', premium: true, female: true, skin: P.skin[0], top: '#B98E62', bottom: '#2B2F38', hair: 'bob', hairColor: '#2A1F1A', outfit: 'jacket', accent: '#F4EFE6', earrings: true, watch: true, necklace: '#C9A24B', handbag: '#15171C', shoes: '#15171C' },
+  devika: { role: 'customer', premium: true, female: true, skin: P.skin[2], top: '#B0284F', bottom: '#F1E3C8', hair: 'long', outfit: 'kurti', accent: '#D8B46A', dupatta: '#E2734A', bindi: true, earrings: true, necklace: '#D8B46A', handbag: '#F1E3C8', shoes: '#B0284F' },
+  aditya: { role: 'customer', premium: true, skin: P.skin[2], top: '#1E2A44', bottom: '#1E2A44', hair: 'short', hairColor: '#1C1612', outfit: 'jacket', accent: '#F4F4F0', beard: 'stubble', watch: true, pocketSquare: '#8C2F39', shoes: '#3A2A22' },
+  mehraji: { role: 'customer', premium: true, skin: P.skin[0], top: '#F1ECE2', bottom: '#F6F2EA', hair: 'grey', mustache: true, glasses: true, outfit: 'kurta', watch: true, shoes: '#6E4A3A' },
+  varun: { role: 'customer', premium: true, skin: P.skin[1], top: '#3A3D45', bottom: '#4B5D7C', hair: 'curly', hairColor: '#2A1F1A', outfit: 'jacket', accent: '#15171C', beard: 'stubble', glasses: true, watch: true, shoes: '#15171C' },
   // retired (older lessons only)
   farhan: { role: 'associate', skin: P.skin[1], top: P.ink, bottom: '#4A4D57', hair: 'short', glasses: true, retired: true },
   aman: { role: 'associate', skin: P.skin[0], top: '#3A3D45', bottom: P.ink, hair: 'side', beard: 'full', retired: true },
@@ -44,6 +51,12 @@ export const CAST_META: Record<string, { name: string; note: string }> = {
   nikhil: { name: 'Nikhil', note: 'Glasses, office shirt' },
   arjun: { name: 'Arjun', note: 'Jacket, jeans' },
   sharmaji: { name: 'Sharma ji', note: 'Senior, kurta, glasses' },
+  malini: { name: 'Malini', note: 'Senior client · emerald silk, pearls' },
+  tanvi: { name: 'Tanvi', note: 'Young professional · camel blazer' },
+  devika: { name: 'Devika', note: 'Bride-to-be · rani pink, gold' },
+  aditya: { name: 'Aditya', note: 'Business client · navy suit' },
+  mehraji: { name: 'Mehra ji', note: 'Senior patron · ivory kurta' },
+  varun: { name: 'Varun', note: 'Collector · charcoal jacket' },
 };
 
 export const DEFAULT_CAST = { associate: 'ritu', customer: 'meera' };

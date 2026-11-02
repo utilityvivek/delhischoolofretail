@@ -43,6 +43,10 @@ export type PersonStyle = {
   earrings?: boolean;
   watch?: boolean;
   shoes?: string;
+  necklace?: string; // premium clients: necklace colour (gold, pearl)
+  pocketSquare?: string; // premium clients: pocket square colour, on a jacket
+  handbag?: string; // premium clients: handbag colour (gold clasp) when arms: 'bag'
+  premium?: boolean; // premium / luxury client (own character sheet; cast in luxury lessons)
   kurta?: boolean; // legacy: same as outfit 'kurta'
   collar?: boolean; // legacy: same as outfit 'shirt'
   retired?: boolean; // kept only so older lessons still render; never cast again
@@ -500,9 +504,10 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       {!foldFront ? arm(L, 'al', true) : null}
       {arms === 'bag' ? (
         <g transform={`translate(${L.hx} ${L.hy - 20})`}>
-          <path d="M-18 0 Q0 -40 18 0" stroke={P.bag} strokeWidth={6} fill="none" />
-          <rect x={-34} y={-2} width={68} height={56} rx={12} fill={P.bag} {...ol} />
-          {!ink ? <rect x={-34} y={14} width={68} height={6} fill={shade(P.bag, 0.2)} /> : null}
+          <path d="M-18 0 Q0 -40 18 0" stroke={style.handbag ?? P.bag} strokeWidth={6} fill="none" />
+          <rect x={-34} y={-2} width={68} height={56} rx={12} fill={style.handbag ?? P.bag} {...ol} />
+          {!ink ? <rect x={-34} y={14} width={68} height={6} fill={shade(style.handbag ?? P.bag, 0.2)} /> : null}
+          {style.handbag ? <rect x={-8} y={10} width={16} height={10} rx={3} fill="#C9A24B" /> : null}
         </g>
       ) : null}
       {backBehind ? <g transform={headT}>{hairBack}</g> : null}
@@ -511,6 +516,15 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       <path d={torso} fill={style.top} {...ol} />
       {!ink ? <path d={torsoShade} fill={shade(style.top, 0.1)} /> : null}
       {outfitDetail}
+      {style.necklace ? (
+        <g>
+          <path d={`M-19 ${topY + 1} Q0 ${topY + 30} 19 ${topY + 1}`} stroke={style.necklace} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <circle cx={0} cy={topY + 18} r={5.5} fill={style.necklace} {...ol} />
+        </g>
+      ) : null}
+      {style.pocketSquare && outfit === 'jacket' ? (
+        <path d={`M${-sw * 0.62} ${topY + 52} L${-sw * 0.62 + 26} ${topY + 52} L${-sw * 0.62 + 20} ${topY + 40} L${-sw * 0.62 + 12} ${topY + 47} L${-sw * 0.62 + 6} ${topY + 40} Z`} fill={style.pocketSquare} {...ol} />
+      ) : null}
       {dupatta}
       {lanyard}
       {shoebox}
