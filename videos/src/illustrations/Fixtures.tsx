@@ -2069,14 +2069,29 @@ const Watch: React.FC<{ x: number; y: number; s?: number; k?: number }> = ({ x, 
   </g>
 );
 
-// Back wall of lit niches, a watch on a small stand in each, with a slim header.
-export const VitrineWall: React.FC<{ x: number; width?: number; title?: string }> = ({ x, width = 640, title = 'FINE WATCHES' }) => {
+// a structured handbag: body, flap, handle and a gold clasp
+const BAGS = ['#7A4A2A', '#15171C', '#B98E62', '#8C2F39', '#2F3A4A', '#C9C3B8'];
+const Handbag: React.FC<{ x: number; y: number; s?: number; k?: number }> = ({ x, y, s = 1, k = 0 }) => {
+  const c = BAGS[k % BAGS.length];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M-14 -22 Q0 -44 14 -22" stroke={c} strokeWidth={5} fill="none" />
+      <path d="M-26 -22 L26 -22 L30 18 L-30 18 Z" fill={c} />
+      <path d="M-26 -22 L26 -22 L22 -4 L-22 -4 Z" fill="rgba(255,255,255,0.12)" />
+      <rect x={-5} y={-8} width={10} height={7} rx={2} fill={BRASS} />
+    </g>
+  );
+};
+
+// Back wall of lit niches, a watch (or a handbag, kind 'leather') on a small stand in each, with a slim header.
+export const VitrineWall: React.FC<{ x: number; width?: number; title?: string; kind?: 'watches' | 'leather' }> = ({ x, width = 640, title, kind = 'watches' }) => {
+  const head = title ?? (kind === 'leather' ? 'LEATHER GOODS' : 'FINE WATCHES');
   const top = FLOOR - 600, cols = 4, rows = 2, gap = 22;
   const w = (width - gap * (cols + 1)) / cols, h = 120;
   return (
     <g>
       <rect x={x} y={top} width={width} height={360} rx={10} fill={WOOD} />
-      <text x={x + width / 2} y={top + 38} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={22} letterSpacing={6} fill={BRASS}>{title}</text>
+      <text x={x + width / 2} y={top + 38} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={22} letterSpacing={6} fill={BRASS}>{head}</text>
       {Array.from({ length: rows * cols }, (_, i) => {
         const c = i % cols, r = Math.floor(i / cols);
         const nx = x + gap + c * (w + gap), ny = top + 64 + r * (h + 22);
@@ -2085,7 +2100,7 @@ export const VitrineWall: React.FC<{ x: number; width?: number; title?: string }
             <rect x={nx} y={ny} width={w} height={h} rx={6} fill="#F7EBD2" />
             <rect x={nx} y={ny} width={w} height={h} rx={6} fill="url(#nicheGlow)" />
             <rect x={nx + w / 2 - 22} y={ny + h - 22} width={44} height={14} rx={3} fill={VELVET} />
-            <Watch x={nx + w / 2} y={ny + h / 2 - 2} s={0.95} k={i} />
+            {kind === 'leather' ? <Handbag x={nx + w / 2} y={ny + h / 2 + 8} s={1.1} k={i} /> : <Watch x={nx + w / 2} y={ny + h / 2 - 2} s={0.95} k={i} />}
           </g>
         );
       })}
@@ -2101,7 +2116,7 @@ export const VitrineWall: React.FC<{ x: number; width?: number; title?: string }
 
 // Glass display counter on a dark-wood base; watches on cushions inside, an optional velvet
 // tray on top (`tray` = number of watches presented, at the customer's end).
-export const DisplayCounter: React.FC<{ x: number; width?: number; tray?: number }> = ({ x, width = 440, tray = 0 }) => {
+export const DisplayCounter: React.FC<{ x: number; width?: number; tray?: number; kind?: 'watches' | 'leather' }> = ({ x, width = 440, tray = 0, kind = 'watches' }) => {
   const top = FLOOR - 250;
   return (
     <g>
@@ -2109,13 +2124,13 @@ export const DisplayCounter: React.FC<{ x: number; width?: number; tray?: number
       <rect x={x + 14} y={top + 110} width={width - 28} height={8} fill={BRASS} opacity={0.8} />
       <rect x={x} y={top} width={width} height={100} rx={8} fill="rgba(226,234,236,0.75)" stroke="#BFC9CC" strokeWidth={3} />
       <rect x={x + 8} y={top + 70} width={width - 16} height={22} rx={4} fill="#EADFCB" />
-      {Array.from({ length: Math.floor((width - 60) / 80) }, (_, i) => <Watch key={i} x={x + 60 + i * 80} y={top + 52} s={0.7} k={i + 2} />)}
+      {Array.from({ length: Math.floor((width - 60) / 80) }, (_, i) => (kind === 'leather' ? <rect key={i} x={x + 36 + i * 80} y={top + 46} width={48} height={22} rx={5} fill={BAGS[(i + 1) % BAGS.length]} /> : <Watch key={i} x={x + 60 + i * 80} y={top + 52} s={0.7} k={i + 2} />))}
       <path d={`M${x + 30} ${top + 10} L${x + 90} ${top + 90}`} stroke="rgba(255,255,255,0.8)" strokeWidth={6} strokeLinecap="round" />
       {tray > 0 ? (
         <g transform={`translate(${x + 40} ${top - 14})`}>
           <rect x={0} y={0} width={60 + tray * 54} height={16} rx={5} fill={VELVET} />
           <rect x={4} y={-4} width={52 + tray * 54} height={6} rx={3} fill={BRASS} opacity={0.6} />
-          {Array.from({ length: tray }, (_, i) => <g key={i} transform="rotate(-90 0 0)"><Watch x={-6} y={44 + i * 54} s={0.6} k={i * 2 + 1} /></g>)}
+          {Array.from({ length: tray }, (_, i) => (kind === 'leather' ? <Handbag key={i} x={36 + i * 58} y={-14} s={0.85} k={i * 2 + 2} /> : <g key={i} transform="rotate(-90 0 0)"><Watch x={-6} y={44 + i * 54} s={0.6} k={i * 2 + 1} /></g>))}
         </g>
       ) : null}
     </g>

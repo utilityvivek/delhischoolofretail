@@ -30,7 +30,8 @@ export type Visual = {
   wall?: string; // override the set's wall tint
   beats: Beat[];
   label?: string; // small pill in the corner, e.g. "Pehli baar"
-  watchTray?: number; // boutique: watches presented on the velvet tray (0 = none)
+  watchTray?: number; // boutique: pieces presented on the velvet tray (0 = none)
+  boutique?: 'watches' | 'leather'; // boutique stock: watches (default) or leather goods
   measure?: { x1: number; x2: number; text: string; at?: string; y?: number }; // y: world height of the line (default below the feet)
   zoom?: number;
   trialOpen?: number; // trialroom set: which cubicle's curtain is open
@@ -444,10 +445,10 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
             <Entrance x={60} />
             <SeatingCorner x={360} />
             {[1010, 1260, 1510].map((lx) => <PendantLamp key={lx} x={lx} drop={150} />)}
-            <VitrineWall x={940} width={640} />
+            <VitrineWall x={940} width={640} kind={visual.boutique} />
             <StockDoor x={1760} title="PRIVATE VIEWING" sub="By appointment" />
             {assocEl}
-            <DisplayCounter x={1040} width={440} tray={visual.watchTray ?? 0} />
+            <DisplayCounter x={1040} width={440} tray={visual.watchTray ?? 0} kind={visual.boutique} />
             {custEl}
             {mgrEl}
             {measureEl}

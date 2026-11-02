@@ -6,7 +6,7 @@
   "lessonLabel": "Micro-lesson",
   "mode": "doc",
   "voiceover": "voiceover.mp3",
-  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "voice": "Anant (ElevenLabs, male) · Re7dJzwIoAyhfj8OLrEz",
   "lines": [
     {
       "id": "l1",
@@ -121,5 +121,800 @@
       "end": 127.8
     }
   ],
-  "scenes": []
+  "scenes": [
+    {
+      "type": "docshot",
+      "from": "l1",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.1,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1060,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -150,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l1",
+            "w": "आती",
+            "customer": {
+              "x": 880
+            }
+          },
+          {
+            "at": "l1",
+            "w": "सीधे",
+            "associate": {
+              "arms": "explain"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, price yeh hai. Stock mein do colour hain."
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "tag": "Udaaharan",
+      "stamp": {
+        "text": "Leather boutique · Shaam 5:30",
+        "delay": 0.3
+      },
+      "clock": {
+        "label": "Visit",
+        "to": 10,
+        "seconds": 3,
+        "at": "l1",
+        "w": "दस"
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l2",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.1,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1060,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l2",
+            "w": "पर",
+            "customer": {
+              "x": -200,
+              "look": "left"
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "grade": "mono",
+      "tag": "Kya kami thi?"
+    },
+    {
+      "type": "stepcard",
+      "from": "l3",
+      "kicker": "Selling ceremony",
+      "steps": [
+        "Welcome",
+        "Discover",
+        "Present",
+        "Close",
+        "Farewell"
+      ],
+      "reveal": [
+        {
+          "at": "l3",
+          "w": "पाँच",
+          "pad": 0.0
+        },
+        {
+          "at": "l3",
+          "w": "पाँच",
+          "pad": 0.35
+        },
+        {
+          "at": "l3",
+          "w": "पाँच",
+          "pad": 0.7
+        },
+        {
+          "at": "l3",
+          "w": "पाँच",
+          "pad": 1.0499999999999998
+        },
+        {
+          "at": "l3",
+          "w": "पाँच",
+          "pad": 1.4
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l4",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.1,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1060,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -150,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l4",
+            "w": "क्लाइंट",
+            "customer": {
+              "x": 880
+            }
+          },
+          {
+            "at": "l4",
+            "w": "एक्नॉलेज",
+            "associate": {
+              "arms": "wave"
+            }
+          },
+          {
+            "at": "l4",
+            "w": "आराम",
+            "associate": {
+              "arms": "clasp"
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "tracker": {
+        "labels": [
+          "Welcome",
+          "Discover",
+          "Present",
+          "Close",
+          "Farewell"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l5",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.1,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1060,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l5",
+            "w": "सवाल",
+            "associate": {
+              "arms": "open"
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "tracker": {
+        "labels": [
+          "Welcome",
+          "Discover",
+          "Present",
+          "Close",
+          "Farewell"
+        ],
+        "active": 1
+      },
+      "notes": {
+        "title": "Rohit ke sawaal",
+        "items": [
+          {
+            "text": "Kiske liye?",
+            "at": "l5",
+            "w": "किसके"
+          },
+          {
+            "text": "Kis mauke ke liye?",
+            "at": "l5",
+            "w": "किस",
+            "n": 2
+          },
+          {
+            "text": "Pasand kya hai?",
+            "at": "l5",
+            "w": "पसंद"
+          }
+        ]
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l6",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.4,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 1090,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l6",
+            "w": "सिर्फ़",
+            "associate": {
+              "arms": "explain"
+            }
+          }
+        ],
+        "watchTray": 2
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "tracker": {
+        "labels": [
+          "Welcome",
+          "Discover",
+          "Present",
+          "Close",
+          "Farewell"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l7",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.4,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 1090,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l7",
+            "w": "पूछिए",
+            "bubble": {
+              "who": "associate",
+              "text": "Kya main yeh wala aapke liye final kar doon?"
+            }
+          },
+          {
+            "at": "l7",
+            "w": "प्रेशर",
+            "bubble": null,
+            "customer": {
+              "mouth": "smile"
+            }
+          }
+        ],
+        "watchTray": 1
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "tracker": {
+        "labels": [
+          "Welcome",
+          "Discover",
+          "Present",
+          "Close",
+          "Farewell"
+        ],
+        "active": 3
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l8",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.1,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1060,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l8",
+            "w": "दरवाज़े",
+            "customer": {
+              "x": 330,
+              "look": "left"
+            },
+            "associate": {
+              "x": 620,
+              "look": "left"
+            }
+          },
+          {
+            "at": "l8",
+            "w": "परमिशन",
+            "customer": {
+              "look": "right",
+              "arms": "wave"
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "tracker": {
+        "labels": [
+          "Welcome",
+          "Discover",
+          "Present",
+          "Close",
+          "Farewell"
+        ],
+        "active": 4
+      },
+      "notes": {
+        "title": "Farewell",
+        "items": [
+          {
+            "text": "Packaging",
+            "at": "l8",
+            "w": "पैकेजिंग"
+          },
+          {
+            "text": "Receipt aur warranty card",
+            "at": "l8",
+            "w": "रसीद"
+          },
+          {
+            "text": "Darwaze tak vida",
+            "at": "l8",
+            "w": "दरवाज़े"
+          },
+          {
+            "text": "Permission se follow-up",
+            "at": "l8",
+            "w": "परमिशन"
+          }
+        ]
+      }
+    },
+    {
+      "type": "doccard",
+      "from": "l9",
+      "kicker": "Ek zaroori baat",
+      "lines": [
+        {
+          "text": "Kram ek guide hai, script nahi.",
+          "at": "l9",
+          "w": "क्रम"
+        },
+        {
+          "text": "Har client alag hai. Baat natural rakhiye.",
+          "at": "l9",
+          "w": "हर"
+        }
+      ]
+    },
+    {
+      "type": "docshot",
+      "from": "l10",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.1,
+        "focusY": 450,
+        "beats": [
+          {
+            "camera": 1060,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": -150,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l10",
+            "w": "रोहित",
+            "customer": {
+              "x": 880
+            }
+          },
+          {
+            "at": "l10",
+            "w": "मैम",
+            "associate": {
+              "arms": "open"
+            },
+            "bubble": {
+              "who": "associate",
+              "text": "Ma'am, aap kis mauke ke liye dekh rahi hain?"
+            }
+          }
+        ]
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      },
+      "tag": "Sahi tareeka",
+      "stamp": {
+        "text": "Wahi shaam, ceremony ke saath",
+        "delay": 0.3
+      },
+      "lowerThird": {
+        "name": "Rohit",
+        "role": "Client advisor",
+        "at": "l10",
+        "w": "रोहित"
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l11",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.4,
+        "focusY": 480,
+        "beats": [
+          {
+            "camera": 1090,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l11",
+            "w": "बताती",
+            "customer": {
+              "arms": "open"
+            },
+            "bubble": {
+              "who": "customer",
+              "text": "Behen ki shaadi ka gift hai."
+            }
+          },
+          {
+            "at": "l11",
+            "w": "दो",
+            "bubble": null,
+            "customer": {
+              "arms": "bag"
+            },
+            "associate": {
+              "arms": "explain"
+            }
+          }
+        ],
+        "watchTray": 2
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "docshot",
+      "from": "l12",
+      "push": [
+        1,
+        1.05
+      ],
+      "visual": {
+        "set": "boutique",
+        "boutique": "leather",
+        "cast": {
+          "associate": "rohit",
+          "customer": "kavita"
+        },
+        "zoom": 1.2,
+        "focusY": 470,
+        "beats": [
+          {
+            "camera": 1090,
+            "associate": {
+              "x": 1260,
+              "snap": true,
+              "look": "left",
+              "mouth": "smile",
+              "arms": "clasp"
+            },
+            "customer": {
+              "x": 880,
+              "snap": true,
+              "look": "right"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "चुनती",
+            "customer": {
+              "mouth": "smile"
+            }
+          },
+          {
+            "at": "l12",
+            "w": "दरवाज़े",
+            "customer": {
+              "x": 330,
+              "look": "left"
+            },
+            "associate": {
+              "x": 620,
+              "look": "left"
+            }
+          }
+        ],
+        "watchTray": 1
+      },
+      "reel": {
+        "zoom": 0.72,
+        "camera": 1070,
+        "focusY": 500
+      }
+    },
+    {
+      "type": "docphone",
+      "from": "l13",
+      "mode": "message",
+      "title": "Kavita ji",
+      "sub": "Store ka official number",
+      "lines": [
+        {
+          "text": "Ummeed hai gift sabko pasand aaya.",
+          "from": "me",
+          "at": "l13",
+          "w": "उम्मीद"
+        },
+        {
+          "text": "Sabko bahut pasand aaya. Thank you!",
+          "from": "them",
+          "at": "l13",
+          "w": "$end",
+          "pad": 0.4
+        }
+      ]
+    },
+    {
+      "type": "stepcard",
+      "from": "l14",
+      "kicker": "Yaad rakhiye",
+      "steps": [
+        "Welcome",
+        "Discover",
+        "Present",
+        "Close",
+        "Farewell"
+      ],
+      "reveal": [
+        {
+          "at": "l14",
+          "w": "वेलकम"
+        },
+        {
+          "at": "l14",
+          "w": "डिस्कवर"
+        },
+        {
+          "at": "l14",
+          "w": "प्रेज़ेंट"
+        },
+        {
+          "at": "l14",
+          "w": "क्लोज़"
+        },
+        {
+          "at": "l14",
+          "w": "फ़ेयरवेल"
+        }
+      ]
+    }
+  ],
+  "musicVolume": 0.12
 }
