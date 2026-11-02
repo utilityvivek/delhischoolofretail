@@ -1,7 +1,7 @@
 # Luxury course: narration and documentary guide
 
 How Course 12 ("Luxury Retail: Service Beyond Selling") is narrated, animated and voiced. The owner generates
-the voice in ElevenLabs with a female narrator; Claude writes the script, then builds the video on the audio.
+the voice in ElevenLabs with a male narrator (changed from female on 2026-11-02); Claude writes the script, then builds the video on the audio.
 
 ## 1. How we teach (the audit, in short)
 
@@ -9,7 +9,7 @@ the voice in ElevenLabs with a female narrator; Claude writes the script, then b
 | --- | --- | --- |
 | One idea per lesson | Each topic = one lesson, about 2 to 3 minutes | Microlearning practice (vendor guidance; test against our completion data) |
 | Conversational voice | "Aap" and "kijiye", short spoken sentences, no textbook Hindi | Mayer: personalization principle |
-| Natural human-sounding voice | Pick a warm, natural female voice, not a robotic one | Mayer: voice principle |
+| Natural human-sounding voice | Pick a warm, natural male voice, not a robotic one | Mayer: voice principle |
 | Signaling | The word on screen is the word being spoken (chapter cards, highlighted keywords) | Mayer: signaling principle |
 | Segmenting | 2 to 4 chapters per lesson, each with a chapter card | Mayer: segmenting principle |
 | Coherence | No decorative text; captions carry the full words, the screen carries only the key word | Mayer: coherence / redundancy |
@@ -27,9 +27,9 @@ the voice in ElevenLabs with a female narrator; Claude writes the script, then b
   tray, soft light, private viewing room) will be built once and reused for all 16 lessons.
 - Pace is slower than the billing lessons: fewer pop-ups, longer holds, calm music. Luxury should feel unhurried.
 
-## 3. Script rules for a female narrator
+## 3. Script rules for the narrator
 
-- The narrator is third person ("Neha kehti hain"); she never says "main" about herself, so no gender agreement issues.
+- The narrator is third person ("Neha kehti hain") and never says "main" about himself, so the scripts work with a male or female voice.
 - Quoted lines from characters are read as quotes ("Neha kehti hain: '...'").
 - Lines of 8 to 20 words, one thought each. A `[pause]` between every line (needed to time the video).
 - Devanagari for the voice (better pronunciation), Roman Hinglish for the captions.
@@ -40,8 +40,8 @@ the voice in ElevenLabs with a female narrator; Claude writes the script, then b
 ## 4. Your ElevenLabs steps (per lesson)
 
 1. Open the lesson's prompt file: `videos/public/lessons/<slug>/voiceover.elevenlabs-prompt.txt`.
-2. Text to Speech → model **Eleven v3** (or v4 if available) → your chosen **female** voice.
-   Suggested voice character: Hindi-native, warm, calm, mid-low pitch, documentary narrator. Stability: **Natural**.
+2. Text to Speech → model **Eleven v3** (or v4 if available) → your chosen **male** voice.
+   Suggested voice character: Hindi-native, warm, calm, unhurried, mid-low pitch, documentary narrator (not an energetic promo voice). Stability: **Natural**.
 3. Paste the whole prompt exactly as it is, including the tags and every `[pause]`.
 4. Generate, listen once. Check: no skipped line, numbers read correctly, no hums between lines.
 5. Download **MP3** and send it in chat, with the lesson name (e.g. "luxury-alag audio").
@@ -52,6 +52,8 @@ scenes, render landscape + reel, and send both MP4s with the ebook.
 
 Optional, more precise timing: if you also generate in the ElevenLabs workspace connected to this session, I can
 run a free word-level alignment on it. Otherwise I time from the pauses, which works because of the `[pause]` tags.
+
+All 16 scripts: `curriculum/luxury-scripts.md`; prompt files in each lesson folder and zipped as `out/luxury-prompts.zip`.
 
 ## 5. Lesson 1 script: "What Makes Luxury Retail Different" (luxury-alag)
 

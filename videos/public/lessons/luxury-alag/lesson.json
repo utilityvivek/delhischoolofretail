@@ -6,7 +6,7 @@
   "lessonLabel": "Micro-lesson",
   "mode": "doc",
   "voiceover": "voiceover.mp3",
-  "voice": "Owner-generated female narrator (ElevenLabs)",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
   "lines": [
     {
       "id": "l1",
@@ -14,119 +14,119 @@
       "text": "Ek watch boutique. Arjun andar aate hain, aur ek associate turant kehta hai: 'Sir, kya chahiye? Aaj offer bhi chal raha hai.'",
       "say": "एक वॉच बुटीक। अर्जुन अंदर आते हैं, और एक एसोसिएट तुरंत कहता है: 'सर, क्या चाहिए? आज ऑफ़र भी चल रहा है।'",
       "start": 0,
-      "end": 10.0
+      "end": 7.97
     },
     {
       "id": "l2",
       "tag": "calm",
       "text": "Arjun muskuraate hain, do minute ghoomte hain, aur chale jaate hain. Galti kahaan hui?",
       "say": "अर्जुन मुस्कुराते हैं, दो मिनट घूमते हैं, और चले जाते हैं। ग़लती कहाँ हुई?",
-      "start": 10.6,
-      "end": 16.96
+      "start": 8.641,
+      "end": 13.869
     },
     {
       "id": "l3",
       "tag": "confident",
       "text": "Yeh tareeka ek busy supermarket mein chal sakta hai. Par luxury retail ke niyam alag hain.",
       "say": "यह तरीक़ा एक बिज़ी सुपरमार्केट में चल सकता है। पर लग्ज़री रिटेल के नियम अलग हैं।",
-      "start": 17.56,
-      "end": 24.84
+      "start": 14.462,
+      "end": 19.778
     },
     {
       "id": "l4",
       "tag": "calm",
       "text": "Luxury retail mein customer ko client kehte hain. Kyunki yahan rishta ek bill ka nahi, saalon ka hota hai.",
       "say": "लग्ज़री रिटेल में कस्टमर को क्लाइंट कहते हैं। क्योंकि यहाँ रिश्ता एक बिल का नहीं, सालों का होता है।",
-      "start": 25.44,
-      "end": 34.07
+      "start": 20.313,
+      "end": 28.099
     },
     {
       "id": "l5",
       "tag": "warmly",
       "text": "Pehla fark: kam clients, par har client khaas. Din mein gine-chune log aate hain, aur har visit maayne rakhti hai.",
       "say": "पहला फ़र्क़: कम क्लाइंट्स, पर हर क्लाइंट ख़ास। दिन में गिने-चुने लोग आते हैं, और हर विज़िट मायने रखती है।",
-      "start": 34.67,
-      "end": 43.76
+      "start": 28.676,
+      "end": 35.181
     },
     {
       "id": "l6",
       "tag": "calm",
       "text": "Kai baar client aaj nahi khareedta. Woh dekhta hai, samajhta hai, aur bharosa banne par wapas aata hai. Yeh bhi ek safal visit hai.",
       "say": "कई बार क्लाइंट आज नहीं ख़रीदता। वो देखता है, समझता है, और भरोसा बनने पर वापस आता है। यह भी एक सफल विज़िट है।",
-      "start": 44.36,
-      "end": 55.27
+      "start": 35.685,
+      "end": 45.551
     },
     {
       "id": "l7",
       "tag": "confident",
       "text": "Doosra fark: client sirf product nahi khareedta. Woh craftsmanship, brand ki kahani, aur aapki service khareedta hai.",
       "say": "दूसरा फ़र्क़: क्लाइंट सिर्फ़ प्रोडक्ट नहीं ख़रीदता। वो क्राफ़्ट्समैनशिप, ब्रांड की कहानी, और आपकी सर्विस ख़रीदता है।",
-      "start": 55.87,
-      "end": 63.6
+      "start": 46.142,
+      "end": 55.038
     },
     {
       "id": "l8",
       "tag": "calm",
       "text": "Isliye jaldi nahi, dhyaan. Client ko time dijiye, aaram se baithne dijiye, aur unki baat poori suniye.",
       "say": "इसलिए जल्दी नहीं, ध्यान। क्लाइंट को टाइम दीजिए, आराम से बैठने दीजिए, और उनकी बात पूरी सुनिए।",
-      "start": 64.2,
-      "end": 71.93
+      "start": 55.565,
+      "end": 61.67
     },
     {
       "id": "l9",
       "tag": "serious",
       "text": "Teesra fark: baat discount se shuru nahi hoti. Kai luxury brands discount dete hi nahi. Value samjhaana aapka kaam hai.",
       "say": "तीसरा फ़र्क़: बात डिस्काउंट से शुरू नहीं होती। कई लग्ज़री ब्रांड्स डिस्काउंट देते ही नहीं। वैल्यू समझाना आपका काम है।",
-      "start": 72.53,
-      "end": 81.62
+      "start": 62.143,
+      "end": 70.182
     },
     {
       "id": "l10",
       "tag": "calm",
       "text": "Chautha fark: sale ke baad rishta shuru hota hai. Servicing, follow-up, aur khaas mauke par client ko yaad rakhna, sab isi ka hissa hai.",
       "say": "चौथा फ़र्क़: सेल के बाद रिश्ता शुरू होता है। सर्विसिंग, फ़ॉलो-अप, और ख़ास मौक़े पर क्लाइंट को याद रखना, सब इसी का हिस्सा है।",
-      "start": 82.22,
-      "end": 93.13
+      "start": 70.764,
+      "end": 79.243
     },
     {
       "id": "l11",
       "tag": "warmly",
       "text": "Ab wahi moment, sahi tareeke se. Arjun andar aate hain. Neha eye contact ke saath muskuraati hain, aur shaanti se kehti hain:",
       "say": "अब वही मोमेंट, सही तरीक़े से। अर्जुन अंदर आते हैं। नेहा आई कॉन्टैक्ट के साथ मुस्कुराती हैं, और शांति से कहती हैं:",
-      "start": 93.73,
-      "end": 103.73
+      "start": 79.718,
+      "end": 87.901
     },
     {
       "id": "l12",
       "tag": "warmly",
       "text": "'Good evening, sir. Aaram se dekhiye. Koi khaas occasion hai, ya aap apne liye dekh rahe hain?'",
       "say": "'गुड ईवनिंग, सर। आराम से देखिए। कोई ख़ास ओकेज़न है, या आप अपने लिए देख रहे हैं?'",
-      "start": 104.33,
-      "end": 112.05
+      "start": 88.358,
+      "end": 94.018
     },
     {
       "id": "l13",
       "tag": "calm",
       "text": "Neha poori baat sunti hain, sirf do watches dikhaati hain, aur har ek ki kahani batati hain. Arjun us din nahi khareedte, par Neha ka naam yaad rakhte hain.",
       "say": "नेहा पूरी बात सुनती हैं, सिर्फ़ दो वॉचेज़ दिखाती हैं, और हर एक की कहानी बताती हैं। अर्जुन उस दिन नहीं ख़रीदते, पर नेहा का नाम याद रखते हैं।",
-      "start": 112.65,
-      "end": 125.84
+      "start": 94.499,
+      "end": 104.687
     },
     {
       "id": "l14",
       "tag": "confident",
       "text": "Kuch hafton baad, Arjun apni anniversary ke liye wapas aate hain, seedhe Neha ke paas. Yahi luxury retail hai.",
       "say": "कुछ हफ़्तों बाद, अर्जुन अपनी एनिवर्सरी के लिए वापस आते हैं, सीधे नेहा के पास। यही लग्ज़री रिटेल है।",
-      "start": 126.44,
-      "end": 135.07
+      "start": 105.163,
+      "end": 112.24
     },
     {
       "id": "l15",
       "tag": "confident",
       "text": "Yaad rakhiye: transaction nahi, rishta. Jaldi nahi, dhyaan. Discount nahi, value. Aur sale ke baad bhi, saath.",
       "say": "याद रखिए: ट्रांज़ैक्शन नहीं, रिश्ता। जल्दी नहीं, ध्यान। डिस्काउंट नहीं, वैल्यू। और सेल के बाद भी, साथ।",
-      "start": 135.67,
-      "end": 143.4
+      "start": 112.673,
+      "end": 121.77
     }
   ],
   "scenes": []

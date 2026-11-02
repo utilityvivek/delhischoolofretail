@@ -1,0 +1,109 @@
+{
+  "slug": "bridal-private-viewing",
+  "title": "Bridal and Family Shopping: Private Viewings",
+  "titleHi": "Wedding shopping aur private viewing",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Meera apni shaadi ki jewellery ke liye aati hain, saath mein maa, saas aur behen. Counter par chaar log, chaar raay, aur sab ek saath.",
+      "say": "मीरा अपनी शादी की ज्वेलरी के लिए आती हैं, साथ में माँ, सास और बहन। काउंटर पर चार लोग, चार राय, और सब एक साथ।",
+      "start": 0,
+      "end": 11.36
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Associate sirf Meera se baat karta hai, aur baaki family ko ignore karta hai. Do ghante baad bhi koi faisla nahi.",
+      "say": "एसोसिएट सिर्फ़ मीरा से बात करता है, और बाक़ी फ़ैमिली को इग्नोर करता है। दो घंटे बाद भी कोई फ़ैसला नहीं।",
+      "start": 11.96,
+      "end": 21.51
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Wedding shopping luxury retail ka ek bada mauka hai. Ismein client ek nahi, poora parivaar hota hai.",
+      "say": "वेडिंग शॉपिंग लग्ज़री रिटेल का एक बड़ा मौक़ा है। इसमें क्लाइंट एक नहीं, पूरा परिवार होता है।",
+      "start": 22.11,
+      "end": 29.84
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Pehla: appointment aur private viewing. Store mein suvidha ho, toh shaant room, baithne ki jagah, aur ek advisor jo poora samay de.",
+      "say": "पहला: अपॉइंटमेंट और प्राइवेट व्यूइंग। स्टोर में सुविधा हो, तो शांत रूम, बैठने की जगह, और एक एडवाइज़र जो पूरा समय दे।",
+      "start": 30.44,
+      "end": 40.44
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Doosra: faisla lene wale aur raay dene wale, dono ko pehchaaniye. Bride ki pasand pehle, par har family member ki raay ka sammaan.",
+      "say": "दूसरा: फ़ैसला लेने वाले और राय देने वाले, दोनों को पहचानिए। ब्राइड की पसंद पहले, पर हर फ़ैमिली मेंबर की राय का सम्मान।",
+      "start": 41.04,
+      "end": 51.49
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesra: poora look sochiye. Har function ke outfit aur colour ko ek saath dekhiye: haldi, sangeet, shaadi aur reception.",
+      "say": "तीसरा: पूरा लुक सोचिए। हर फ़ंक्शन के आउटफ़िट और कलर को एक साथ देखिए: हल्दी, संगीत, शादी और रिसेप्शन।",
+      "start": 52.09,
+      "end": 60.73
+    },
+    {
+      "id": "l7",
+      "tag": "calm",
+      "text": "Chautha: options kam rakhiye. Pehle do-teen, phir shortlist. Ek saath bahut saare pieces sirf confusion badhaate hain.",
+      "say": "चौथा: ऑप्शंस कम रखिए। पहले दो-तीन, फिर शॉर्टलिस्ट। एक साथ बहुत सारे पीसेज़ सिर्फ़ कन्फ़्यूज़न बढ़ाते हैं।",
+      "start": 61.33,
+      "end": 69.05
+    },
+    {
+      "id": "l8",
+      "tag": "serious",
+      "text": "Aur budget ki baat, faisla lene wale se, akele mein aur izzat ke saath.",
+      "say": "और बजट की बात, फ़ैसला लेने वाले से, अकेले में और इज़्ज़त के साथ।",
+      "start": 69.65,
+      "end": 76.02
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Priya ka tareeka. Woh family ko private viewing room mein bithaati hain, paani ya coffee offer karti hain, aur sabke naam yaad rakhti hain.",
+      "say": "अब प्रिया का तरीक़ा। वो फ़ैमिली को प्राइवेट व्यूइंग रूम में बिठाती हैं, पानी या कॉफ़ी ऑफ़र करती हैं, और सबके नाम याद रखती हैं।",
+      "start": 76.62,
+      "end": 87.98
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Priya Meera se poochhti hain: 'Aapka outfit kis colour ka hai?' Phir maa ki pasand bhi sunti hain, aur teen sets dikhaati hain.",
+      "say": "प्रिया मीरा से पूछती हैं: 'आपका आउटफ़िट किस कलर का है?' फिर माँ की पसंद भी सुनती हैं, और तीन सेट्स दिखाती हैं।",
+      "start": 88.58,
+      "end": 99.04
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Ek ghante mein shortlist, aur Meera ki muskaan se faisla. Priya agle function ke liye bhi appointment fix karti hain.",
+      "say": "एक घंटे में शॉर्टलिस्ट, और मीरा की मुस्कान से फ़ैसला। प्रिया अगले फ़ंक्शन के लिए भी अपॉइंटमेंट फ़िक्स करती हैं।",
+      "start": 99.64,
+      "end": 108.73
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: appointment aur private space, poore parivaar ka sammaan, poora look, aur chhoti shortlist.",
+      "say": "याद रखिए: अपॉइंटमेंट और प्राइवेट स्पेस, पूरे परिवार का सम्मान, पूरा लुक, और छोटी शॉर्टलिस्ट।",
+      "start": 109.33,
+      "end": 116.15
+    }
+  ],
+  "scenes": []
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "vip-discretion",
+  "title": "VIP Clients, Appointments and Discretion",
+  "titleHi": "VIP clients aur discretion",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Ek jaane-maane businessman, Nikhil, store mein aate hain. Ek associate chupke se unki photo kheench kar ek group mein bhej deta hai.",
+      "say": "एक जाने-माने बिज़नेसमैन, निखिल, स्टोर में आते हैं। एक एसोसिएट चुपके से उनकी फ़ोटो खींच कर एक ग्रुप में भेज देता है।",
+      "start": 0,
+      "end": 10.0
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Shaam tak photo social media par hai. Nikhil wapas kabhi nahi aate, aur store ka naam kharab hota hai.",
+      "say": "शाम तक फ़ोटो सोशल मीडिया पर है। निखिल वापस कभी नहीं आते, और स्टोर का नाम ख़राब होता है।",
+      "start": 10.6,
+      "end": 19.24
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Luxury retail mein discretion sabse badi service hai. Client kya, kab aur kitne mein khareedte hain, yeh unki privacy hai.",
+      "say": "लग्ज़री रिटेल में डिस्क्रिशन सबसे बड़ी सर्विस है। क्लाइंट क्या, कब और कितने में ख़रीदते हैं, यह उनकी प्राइवेसी है।",
+      "start": 19.84,
+      "end": 28.93
+    },
+    {
+      "id": "l4",
+      "tag": "serious",
+      "text": "Pehla niyam: client ki photo, video ya jaankari kabhi share nahi. Na social media, na personal group, na doston se.",
+      "say": "पहला नियम: क्लाइंट की फ़ोटो, वीडियो या जानकारी कभी शेयर नहीं। न सोशल मीडिया, न पर्सनल ग्रुप, न दोस्तों से।",
+      "start": 29.53,
+      "end": 38.62
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Doosra: client ke baare mein gossip nahi. Store ke andar bhi, sirf kaam ki baat, aur sirf zaroori logon se.",
+      "say": "दूसरा: क्लाइंट के बारे में गॉसिप नहीं। स्टोर के अंदर भी, सिर्फ़ काम की बात, और सिर्फ़ ज़रूरी लोगों से।",
+      "start": 39.22,
+      "end": 48.31
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesra: appointment aur private viewing. Jaane-maane ya high-value clients ke liye, store policy ke hisaab se, alag samay ya alag room.",
+      "say": "तीसरा: अपॉइंटमेंट और प्राइवेट व्यूइंग। जाने-माने या हाई-वैल्यू क्लाइंट्स के लिए, स्टोर पॉलिसी के हिसाब से, अलग समय या अलग रूम।",
+      "start": 48.91,
+      "end": 58.45
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Chautha: pehchaan kar bhi normal rahiye. Autograph ya selfie nahi. Wahi service, wahi izzat, jo har client ko.",
+      "say": "चौथा: पहचान कर भी नॉर्मल रहिए। ऑटोग्राफ़ या सेल्फ़ी नहीं। वही सर्विस, वही इज़्ज़त, जो हर क्लाइंट को।",
+      "start": 59.05,
+      "end": 67.24
+    },
+    {
+      "id": "l8",
+      "tag": "serious",
+      "text": "Aur koi client ki jaankari maange, phone par ya store mein, toh politely mana kijiye, aur manager ko bataiye.",
+      "say": "और कोई क्लाइंट की जानकारी माँगे, फ़ोन पर या स्टोर में, तो पोलाइटली मना कीजिए, और मैनेजर को बताइए।",
+      "start": 67.84,
+      "end": 76.47
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Harpreet ka tareeka. Nikhil aate hain. Harpreet unhein shaanti se private viewing room mein le jaate hain.",
+      "say": "अब हरप्रीत का तरीक़ा। निखिल आते हैं। हरप्रीत उन्हें शांति से प्राइवेट व्यूइंग रूम में ले जाते हैं।",
+      "start": 77.07,
+      "end": 85.25
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Nikhil apni pasand ki watch lete hain. Harpreet unka naam kisi ke saamne nahi lete, aur unki purchase ki baat kahin nahi karte.",
+      "say": "निखिल अपनी पसंद की वॉच लेते हैं। हरप्रीत उनका नाम किसी के सामने नहीं लेते, और उनकी परचेज़ की बात कहीं नहीं करते।",
+      "start": 85.85,
+      "end": 96.31
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Nikhil apne doston ko is store ka naam bataate hain, kyunki yahan unhein shopping ke saath sukoon bhi mila.",
+      "say": "निखिल अपने दोस्तों को इस स्टोर का नाम बताते हैं, क्योंकि यहाँ उन्हें शॉपिंग के साथ सुकून भी मिला।",
+      "start": 96.91,
+      "end": 105.55
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: photo nahi, share nahi, gossip nahi. Pehchaaniye, par normal rahiye. Client ki privacy, aapki zimmedaari.",
+      "say": "याद रखिए: फ़ोटो नहीं, शेयर नहीं, गॉसिप नहीं। पहचानिए, पर नॉर्मल रहिए। क्लाइंट की प्राइवेसी, आपकी ज़िम्मेदारी।",
+      "start": 106.15,
+      "end": 113.87
+    }
+  ],
+  "scenes": []
+}

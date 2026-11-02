@@ -1,0 +1,109 @@
+{
+  "slug": "whatsapp-clienteling",
+  "title": "Remote Clienteling on WhatsApp, the Right Way",
+  "titleHi": "WhatsApp clienteling, sahi tareeke se",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Rohit apne personal WhatsApp se Meera ko roz new arrivals ki das photos bhejte hain. Kabhi-kabhi raat ko bhi.",
+      "say": "रोहित अपने पर्सनल व्हाट्सऐप से मीरा को रोज़ न्यू अराइवल्स की दस फ़ोटोज़ भेजते हैं। कभी-कभी रात को भी।",
+      "start": 0,
+      "end": 8.64
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Meera ne kabhi in messages ke liye haan nahi kaha tha. Ek din woh Rohit ka number block kar deti hain.",
+      "say": "मीरा ने कभी इन मैसेजेज़ के लिए हाँ नहीं कहा था। एक दिन वो रोहित का नंबर ब्लॉक कर देती हैं।",
+      "start": 9.24,
+      "end": 18.78
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "WhatsApp luxury clienteling ka ek bada zariya hai. Par sahi tareeke se, aur store ke rules ke saath.",
+      "say": "व्हाट्सऐप लग्ज़री क्लाइंटेलिंग का एक बड़ा ज़रिया है। पर सही तरीक़े से, और स्टोर के रूल्स के साथ।",
+      "start": 19.38,
+      "end": 27.56
+    },
+    {
+      "id": "l4",
+      "tag": "serious",
+      "text": "Pehla: store ka official number ya app. Personal number se client ko message nahi, jab tak store policy allow na kare.",
+      "say": "पहला: स्टोर का ऑफ़िशियल नंबर या ऐप। पर्सनल नंबर से क्लाइंट को मैसेज नहीं, जब तक स्टोर पॉलिसी अलाउ न करे।",
+      "start": 28.16,
+      "end": 37.71
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Doosra: consent. Client ne WhatsApp updates ke liye haan kaha ho, tabhi message. Aur unka mana karna, turant maaniye.",
+      "say": "दूसरा: कंसेंट। क्लाइंट ने व्हाट्सऐप अपडेट्स के लिए हाँ कहा हो, तभी मैसेज। और उनका मना करना, तुरंत मानिए।",
+      "start": 38.31,
+      "end": 46.95
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Teesra: kam aur personal. Roz ka broadcast nahi. Sirf woh, jo client ki pasand se juda ho, ek ya do photos ke saath.",
+      "say": "तीसरा: कम और पर्सनल। रोज़ का ब्रॉडकास्ट नहीं। सिर्फ़ वो, जो क्लाइंट की पसंद से जुड़ा हो, एक या दो फ़ोटोज़ के साथ।",
+      "start": 47.55,
+      "end": 58.0
+    },
+    {
+      "id": "l7",
+      "tag": "calm",
+      "text": "Chautha: samay ka dhyaan. Store ke kaam ke ghanton mein message kijiye, raat ya subah-subah nahi.",
+      "say": "चौथा: समय का ध्यान। स्टोर के काम के घंटों में मैसेज कीजिए, रात या सुबह-सुबह नहीं।",
+      "start": 58.6,
+      "end": 65.87
+    },
+    {
+      "id": "l8",
+      "tag": "serious",
+      "text": "Paanchwa: price, stock aur delivery ka promise, check karke. Aur payment ki baat, sirf store ke approved tareeke se.",
+      "say": "पाँचवाँ: प्राइस, स्टॉक और डिलीवरी का प्रॉमिस, चेक करके। और पेमेंट की बात, सिर्फ़ स्टोर के अप्रूव्ड तरीक़े से।",
+      "start": 66.47,
+      "end": 75.11
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab sahi tareeka. Store visit par Meera ne WhatsApp updates ke liye haan kaha, aur Rohit ne yeh store ke system mein note kiya.",
+      "say": "अब सही तरीक़ा। स्टोर विज़िट पर मीरा ने व्हाट्सऐप अपडेट्स के लिए हाँ कहा, और रोहित ने यह स्टोर के सिस्टम में नोट किया।",
+      "start": 75.71,
+      "end": 86.62
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Ek mahine baad, store ke official number se ek message: 'Meera ji, aapki pasand ke tan colour mein ek nayi bag aayi hai. Kya main photo bhejoon?'",
+      "say": "एक महीने बाद, स्टोर के ऑफ़िशियल नंबर से एक मैसेज: 'मीरा जी, आपकी पसंद के टैन कलर में एक नई बैग आई है। क्या मैं फ़ोटो भेजूँ?'",
+      "start": 87.22,
+      "end": 99.49
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Meera haan kehti hain. Rohit do photos bhejte hain, aur unki suvidha se store visit fix karte hain.",
+      "say": "मीरा हाँ कहती हैं। रोहित दो फ़ोटोज़ भेजते हैं, और उनकी सुविधा से स्टोर विज़िट फ़िक्स करते हैं।",
+      "start": 100.09,
+      "end": 108.27
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: official number, pehle consent, kam aur personal, sahi samay, aur har promise check karke.",
+      "say": "याद रखिए: ऑफ़िशियल नंबर, पहले कंसेंट, कम और पर्सनल, सही समय, और हर प्रॉमिस चेक करके।",
+      "start": 108.87,
+      "end": 116.15
+    }
+  ],
+  "scenes": []
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "luxury-ki-bhasha",
+  "title": "The Language and Etiquette of Luxury",
+  "titleHi": "Luxury ki bhasha aur etiquette",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Meera boutique mein aati hain. Ek associate kehta hai: 'Haan ji, boliye, kya dikhaaun?' Aur saath mein phone bhi dekh raha hai.",
+      "say": "मीरा बुटीक में आती हैं। एक एसोसिएट कहता है: 'हाँ जी, बोलिए, क्या दिखाऊँ?' और साथ में फ़ोन भी देख रहा है।",
+      "start": 0,
+      "end": 10.0
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Shabd galat nahi the, par andaaz luxury ka nahi tha. Meera ko laga ki woh yahan khaas nahi hain.",
+      "say": "शब्द ग़लत नहीं थे, पर अंदाज़ लग्ज़री का नहीं था। मीरा को लगा कि वो यहाँ ख़ास नहीं हैं।",
+      "start": 10.6,
+      "end": 19.24
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Luxury retail mein aapki bhasha aur etiquette bhi product ka hissa hain. Chaliye, chaar baatein dekhte hain.",
+      "say": "लग्ज़री रिटेल में आपकी भाषा और एटिकेट भी प्रोडक्ट का हिस्सा हैं। चलिए, चार बातें देखते हैं।",
+      "start": 19.84,
+      "end": 27.56
+    },
+    {
+      "id": "l4",
+      "tag": "warmly",
+      "text": "Pehli: sambodhan. 'Sir' ya 'Ma'am' se shuru kijiye. Client naam batayein, toh 'Meera ji' jaise, izzat ke saath naam lijiye.",
+      "say": "पहली: संबोधन। 'सर' या 'मैम' से शुरू कीजिए। क्लाइंट नाम बताएँ, तो 'मीरा जी' जैसे, इज़्ज़त के साथ नाम लीजिए।",
+      "start": 28.16,
+      "end": 37.25
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Doosri: shabdon ka chunaav. 'Sasta' nahi, 'entry piece'. Aur 'Kya chahiye?' ki jagah: 'Main aapki kaise madad kar sakta hoon?'",
+      "say": "दूसरी: शब्दों का चुनाव। 'सस्ता' नहीं, 'एंट्री पीस'। और 'क्या चाहिए?' की जगह: 'मैं आपकी कैसे मदद कर सकता हूँ?'",
+      "start": 37.85,
+      "end": 46.95
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesri: body language. Seedhe khade rahiye, haath aage, aur client se thodi doori. Phone aur jaldbaazi, bilkul nahi.",
+      "say": "तीसरी: बॉडी लैंग्वेज। सीधे खड़े रहिए, हाथ आगे, और क्लाइंट से थोड़ी दूरी। फ़ोन और जल्दबाज़ी, बिल्कुल नहीं।",
+      "start": 47.55,
+      "end": 55.73
+    },
+    {
+      "id": "l7",
+      "tag": "serious",
+      "text": "Chauthi: awaaz. Dheemi, saaf aur garmjoshi bhari. Luxury store mein sabse tez awaaz kabhi associate ki nahi honi chahiye.",
+      "say": "चौथी: आवाज़। धीमी, साफ़ और गर्मजोशी भरी। लग्ज़री स्टोर में सबसे तेज़ आवाज़ कभी एसोसिएट की नहीं होनी चाहिए।",
+      "start": 56.33,
+      "end": 64.96
+    },
+    {
+      "id": "l8",
+      "tag": "confident",
+      "text": "Aur client jis bhasha mein baat karein, usi mein jawab dijiye. Hindi, English, ya dono. Client ka comfort pehle.",
+      "say": "और क्लाइंट जिस भाषा में बात करें, उसी में जवाब दीजिए। हिंदी, इंग्लिश, या दोनों। क्लाइंट का कंफ़र्ट पहले।",
+      "start": 65.56,
+      "end": 74.2
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Harpreet ka tareeka. 'Good afternoon, ma'am. Welcome. Main Harpreet hoon. Aaram se dekhiye, main yahin hoon.'",
+      "say": "अब हरप्रीत का तरीक़ा। 'गुड आफ़्टरनून, मैम। वेलकम। मैं हरप्रीत हूँ। आराम से देखिए, मैं यहीं हूँ।'",
+      "start": 74.8,
+      "end": 82.53
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Meera ek scarf ke baare mein poochhti hain. Harpreet use ek tray par rakh kar, dono haathon se dikhaate hain.",
+      "say": "मीरा एक स्कार्फ़ के बारे में पूछती हैं। हरप्रीत उसे एक ट्रे पर रख कर, दोनों हाथों से दिखाते हैं।",
+      "start": 83.13,
+      "end": 92.22
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Baat ke beech Harpreet ek baar bhi phone nahi dekhte, aur Meera ka naam yaad rakhte hain: 'Meera ji, yeh colour aapke outfit ke saath achha jayega.'",
+      "say": "बात के बीच हरप्रीत एक बार भी फ़ोन नहीं देखते, और मीरा का नाम याद रखते हैं: 'मीरा जी, यह कलर आपके आउटफ़िट के साथ अच्छा जाएगा।'",
+      "start": 92.82,
+      "end": 105.09
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: izzat se sambodhan, sahi shabd, shaant body language, aur client ki bhasha. Andaaz bhi service hai.",
+      "say": "याद रखिए: इज़्ज़त से संबोधन, सही शब्द, शांत बॉडी लैंग्वेज, और क्लाइंट की भाषा। अंदाज़ भी सर्विस है।",
+      "start": 105.69,
+      "end": 113.87
+    }
+  ],
+  "scenes": []
+}

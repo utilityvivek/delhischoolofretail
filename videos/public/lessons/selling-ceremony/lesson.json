@@ -1,0 +1,125 @@
+{
+  "slug": "selling-ceremony",
+  "title": "The Luxury Selling Ceremony: Welcome to Farewell",
+  "titleHi": "Selling ceremony: welcome se vida tak",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Kavita ek handbag dekhne aati hain. Rohit seedhe price aur stock batane lagte hain, aur das minute mein baat khatam.",
+      "say": "कविता एक हैंडबैग देखने आती हैं। रोहित सीधे प्राइस और स्टॉक बताने लगते हैं, और दस मिनट में बात ख़त्म।",
+      "start": 0,
+      "end": 9.09
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Kuch galat nahi kaha. Par Kavita ko woh anubhav nahi mila, jiske liye woh luxury store aayi thin.",
+      "say": "कुछ ग़लत नहीं कहा। पर कविता को वो अनुभव नहीं मिला, जिसके लिए वो लग्ज़री स्टोर आई थीं।",
+      "start": 9.69,
+      "end": 17.87
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Kai luxury brands ek tay kram follow karte hain, jise selling ceremony kehte hain. Iske paanch kadam hain.",
+      "say": "कई लग्ज़री ब्रांड्स एक तय क्रम फ़ॉलो करते हैं, जिसे सेलिंग सेरेमनी कहते हैं। इसके पाँच कदम हैं।",
+      "start": 18.47,
+      "end": 26.65
+    },
+    {
+      "id": "l4",
+      "tag": "warmly",
+      "text": "Pehla: welcome. Client ko turant acknowledge kijiye, aur unhein store mein aaram se aane dijiye.",
+      "say": "पहला: वेलकम। क्लाइंट को तुरंत एक्नॉलेज कीजिए, और उन्हें स्टोर में आराम से आने दीजिए।",
+      "start": 27.25,
+      "end": 34.07
+    },
+    {
+      "id": "l5",
+      "tag": "calm",
+      "text": "Doosra: discover. Sawaal poochhiye aur suniye: kis ke liye, kis mauke ke liye, aur unki pasand kya hai.",
+      "say": "दूसरा: डिस्कवर। सवाल पूछिए और सुनिए: किसके लिए, किस मौक़े के लिए, और उनकी पसंद क्या है।",
+      "start": 34.67,
+      "end": 42.85
+    },
+    {
+      "id": "l6",
+      "tag": "confident",
+      "text": "Teesra: present. Sirf do ya teen options, har ek ki kahani ke saath, aur client ki zaroorat se juda hua.",
+      "say": "तीसरा: प्रेज़ेंट। सिर्फ़ दो या तीन ऑप्शंस, हर एक की कहानी के साथ, और क्लाइंट की ज़रूरत से जुड़ा हुआ।",
+      "start": 43.45,
+      "end": 52.55
+    },
+    {
+      "id": "l7",
+      "tag": "calm",
+      "text": "Chautha: close. Jab client taiyaar ho, tab shaanti se poochhiye. Aur faisla na ho, toh bhi pressure nahi.",
+      "say": "चौथा: क्लोज़। जब क्लाइंट तैयार हो, तब शांति से पूछिए। और फ़ैसला न हो, तो भी प्रेशर नहीं।",
+      "start": 53.15,
+      "end": 61.33
+    },
+    {
+      "id": "l8",
+      "tag": "warmly",
+      "text": "Paanchwa: farewell aur follow-up. Packaging, receipt, warranty card, aur door tak vida. Phir, permission ke saath, ek follow-up.",
+      "say": "पाँचवाँ: फ़ेयरवेल और फ़ॉलो-अप। पैकेजिंग, रसीद, वारंटी कार्ड, और दरवाज़े तक विदा। फिर, परमिशन के साथ, एक फ़ॉलो-अप।",
+      "start": 61.93,
+      "end": 70.11
+    },
+    {
+      "id": "l9",
+      "tag": "serious",
+      "text": "Ek baat yaad rakhiye: yeh kram ek guide hai, script nahi. Har client alag hai, isliye baat natural rakhiye.",
+      "say": "एक बात याद रखिए: यह क्रम एक गाइड है, स्क्रिप्ट नहीं। हर क्लाइंट अलग है, इसलिए बात नैचुरल रखिए।",
+      "start": 70.71,
+      "end": 79.35
+    },
+    {
+      "id": "l10",
+      "tag": "warmly",
+      "text": "Ab Kavita ki wahi visit, ceremony ke saath. Rohit welcome karte hain, aur poochhte hain: 'Ma'am, aap kis mauke ke liye dekh rahi hain?'",
+      "say": "अब कविता की वही विज़िट, सेरेमनी के साथ। रोहित वेलकम करते हैं, और पूछते हैं: 'मैम, आप किस मौक़े के लिए देख रही हैं?'",
+      "start": 79.95,
+      "end": 90.85
+    },
+    {
+      "id": "l11",
+      "tag": "calm",
+      "text": "Kavita batati hain ki yeh unki behen ki shaadi ka gift hai. Rohit do bags dikhaate hain, aur dono ki craftsmanship samjhaate hain.",
+      "say": "कविता बताती हैं कि यह उनकी बहन की शादी का गिफ़्ट है। रोहित दो बैग्स दिखाते हैं, और दोनों की क्राफ़्ट्समैनशिप समझाते हैं।",
+      "start": 91.45,
+      "end": 101.91
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Kavita ek chunti hain. Rohit gift packaging karte hain, warranty card samjhaate hain, aur unhein door tak chhodne aate hain.",
+      "say": "कविता एक चुनती हैं। रोहित गिफ़्ट पैकेजिंग करते हैं, वारंटी कार्ड समझाते हैं, और उन्हें दरवाज़े तक छोड़ने आते हैं।",
+      "start": 102.51,
+      "end": 111.6
+    },
+    {
+      "id": "l13",
+      "tag": "calm",
+      "text": "Do din baad, Kavita ki permission se, Rohit ek chhota message bhejte hain: 'Ummeed hai gift sabko pasand aaya.'",
+      "say": "दो दिन बाद, कविता की परमिशन से, रोहित एक छोटा मैसेज भेजते हैं: 'उम्मीद है गिफ़्ट सबको पसंद आया।'",
+      "start": 112.2,
+      "end": 120.84
+    },
+    {
+      "id": "l14",
+      "tag": "confident",
+      "text": "Yaad rakhiye: welcome, discover, present, close, aur farewell. Kram poora, par baat dil se.",
+      "say": "याद रखिए: वेलकम, डिस्कवर, प्रेज़ेंट, क्लोज़, और फ़ेयरवेल। क्रम पूरा, पर बात दिल से।",
+      "start": 121.44,
+      "end": 127.8
+    }
+  ],
+  "scenes": []
+}

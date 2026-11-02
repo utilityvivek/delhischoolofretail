@@ -1,0 +1,109 @@
+{
+  "slug": "informed-client",
+  "title": "The Informed Client: Researched Online, Shopped Abroad",
+  "titleHi": "Client pehle se sab jaanta hai",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Sneha ek watch ke baare mein poochhti hain. Vikram brand ki history sunaane lagte hain. Sneha kehti hain: 'Yeh sab maine online padh liya hai.'",
+      "say": "स्नेहा एक वॉच के बारे में पूछती हैं। विक्रम ब्रांड की हिस्ट्री सुनाने लगते हैं। स्नेहा कहती हैं: 'यह सब मैंने ऑनलाइन पढ़ लिया है।'",
+      "start": 0,
+      "end": 11.36
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Sneha ne reviews dekhe hain, aur Dubai mein price bhi check kiya hai. Ab woh Vikram se kuch naya sunna chahti hain.",
+      "say": "स्नेहा ने रिव्यूज़ देखे हैं, और दुबई में प्राइस भी चेक किया है। अब वो विक्रम से कुछ नया सुनना चाहती हैं।",
+      "start": 11.96,
+      "end": 21.96
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Aaj ka luxury client aksar research karke aata hai. Isliye aapka kaam brochure padhna nahi, value jodna hai.",
+      "say": "आज का लग्ज़री क्लाइंट अक्सर रिसर्च करके आता है। इसलिए आपका काम ब्रोशर पढ़ना नहीं, वैल्यू जोड़ना है।",
+      "start": 22.56,
+      "end": 30.75
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Pehla kadam: poochhiye ki unhein kya pehle se pata hai. 'Aapne kaunsa model dekha hai? Kya pasand aaya?'",
+      "say": "पहला कदम: पूछिए कि उन्हें क्या पहले से पता है। 'आपने कौनसा मॉडल देखा है? क्या पसंद आया?'",
+      "start": 31.35,
+      "end": 39.53
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Doosra: woh dikhaiye jo online nahi milta. Haath mein weight, finish ka feel, sahi fit, aur strap ka adjustment.",
+      "say": "दूसरा: वो दिखाइए जो ऑनलाइन नहीं मिलता। हाथ में वेट, फ़िनिश का फ़ील, सही फ़िट, और स्ट्रैप का एडजस्टमेंट।",
+      "start": 40.13,
+      "end": 48.76
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesra: in-store service ki value bataiye. Authorised warranty, servicing, aur ek advisor jo saalon tak saath rahe.",
+      "say": "तीसरा: इन-स्टोर सर्विस की वैल्यू बताइए। ऑथराइज़्ड वारंटी, सर्विसिंग, और एक एडवाइज़र जो सालों तक साथ रहे।",
+      "start": 49.36,
+      "end": 57.09
+    },
+    {
+      "id": "l7",
+      "tag": "serious",
+      "text": "Chautha: bahar ke price par behas mat kijiye. Kahiye: 'Ma'am, prices market ke hisaab se alag hote hain. Yahan aapko authorised warranty aur local service milti hai.'",
+      "say": "चौथा: बाहर के प्राइस पर बहस मत कीजिए। कहिए: 'मैम, प्राइसेज़ मार्केट के हिसाब से अलग होते हैं। यहाँ आपको ऑथराइज़्ड वारंटी और लोकल सर्विस मिलती है।'",
+      "start": 57.69,
+      "end": 69.96
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Aur agar client aapse zyada jaante hon, toh achhi baat hai. Seekhiye, aur sach bataiye. Jo pata na ho, use check karke bataiye.",
+      "say": "और अगर क्लाइंट आपसे ज़्यादा जानते हों, तो अच्छी बात है। सीखिए, और सच बताइए। जो पता न हो, उसे चेक करके बताइए।",
+      "start": 70.56,
+      "end": 81.02
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Vikram ka naya tareeka. Woh poochhte hain: 'Aapne kaunse models compare kiye hain?' Sneha do naam batati hain.",
+      "say": "अब विक्रम का नया तरीक़ा। वो पूछते हैं: 'आपने कौनसे मॉडल्स कंपेयर किए हैं?' स्नेहा दो नाम बताती हैं।",
+      "start": 81.62,
+      "end": 90.25
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Vikram dono watches unki kalaai par try karwaate hain. Sneha ko ek ka size behtar lagta hai, jo photos mein pata nahi chalta tha.",
+      "say": "विक्रम दोनों वॉचेज़ उनकी कलाई पर ट्राई करवाते हैं। स्नेहा को एक का साइज़ बेहतर लगता है, जो फ़ोटोज़ में पता नहीं चलता था।",
+      "start": 90.85,
+      "end": 101.76
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Vikram warranty aur servicing samjhaate hain. Sneha wahin purchase karti hain, kyunki store ne woh diya jo screen nahi de sakti.",
+      "say": "विक्रम वारंटी और सर्विसिंग समझाते हैं। स्नेहा वहीं परचेज़ करती हैं, क्योंकि स्टोर ने वो दिया जो स्क्रीन नहीं दे सकती।",
+      "start": 102.36,
+      "end": 111.91
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: pehle poochhiye kya pata hai. Phir woh dikhaiye jo online nahi milta. Price par behas nahi, value par baat.",
+      "say": "याद रखिए: पहले पूछिए क्या पता है। फिर वो दिखाइए जो ऑनलाइन नहीं मिलता। प्राइस पर बहस नहीं, वैल्यू पर बात।",
+      "start": 112.51,
+      "end": 122.05
+    }
+  ],
+  "scenes": []
+}

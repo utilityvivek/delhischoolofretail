@@ -1,0 +1,109 @@
+{
+  "slug": "gifting-events",
+  "title": "Gifting, Occasions and In-Store Events",
+  "titleHi": "Gifting, occasions aur in-store events",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Sharma ji apni patni ke liye birthday gift lene aate hain. Associate bill banata hai, aur product price tag ke saath ek saade bag mein de deta hai.",
+      "say": "शर्मा जी अपनी पत्नी के लिए बर्थडे गिफ़्ट लेने आते हैं। एसोसिएट बिल बनाता है, और प्रोडक्ट प्राइस टैग के साथ एक सादे बैग में दे देता है।",
+      "start": 0,
+      "end": 12.73
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Gift wahi tha, par anubhav adhoora. Price tag ne surprise bhi kharab kar diya.",
+      "say": "गिफ़्ट वही था, पर अनुभव अधूरा। प्राइस टैग ने सरप्राइज़ भी ख़राब कर दिया।",
+      "start": 13.33,
+      "end": 19.69
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Luxury mein gifting ek khaas service hai. Aur occasions, jaise festivals ya in-store events, rishte ko aage badhaate hain.",
+      "say": "लग्ज़री में गिफ़्टिंग एक ख़ास सर्विस है। और ओकेज़न्स, जैसे फ़ेस्टिवल्स या इन-स्टोर इवेंट्स, रिश्ते को आगे बढ़ाते हैं।",
+      "start": 20.29,
+      "end": 28.93
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Pehla: occasion poochhiye. Kiske liye, kis mauke par, aur kab dena hai. Isse sahi product aur sahi packaging chunna aasaan hota hai.",
+      "say": "पहला: ओकेज़न पूछिए। किसके लिए, किस मौक़े पर, और कब देना है। इससे सही प्रोडक्ट और सही पैकेजिंग चुनना आसान होता है।",
+      "start": 29.53,
+      "end": 39.53
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Doosra: gift packaging, brand ke standard ke hisaab se. Price tag hataiye, aur store deta ho, toh gift receipt ka vikalp bataiye.",
+      "say": "दूसरा: गिफ़्ट पैकेजिंग, ब्रांड के स्टैंडर्ड के हिसाब से। प्राइस टैग हटाइए, और स्टोर देता हो, तो गिफ़्ट रसीद का विकल्प बताइए।",
+      "start": 40.13,
+      "end": 50.13
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesra: personal touch. Haath se likha note, ya store mein ho toh personalisation. Client se poochh kar.",
+      "say": "तीसरा: पर्सनल टच। हाथ से लिखा नोट, या स्टोर में हो तो पर्सनलाइज़ेशन। क्लाइंट से पूछ कर।",
+      "start": 50.73,
+      "end": 58.45
+    },
+    {
+      "id": "l7",
+      "tag": "calm",
+      "text": "Chautha: exchange aur size ki jaankari. Gift paane wale ko kya karna hoga, yeh client ko saaf bataiye, store policy ke hisaab se.",
+      "say": "चौथा: एक्सचेंज और साइज़ की जानकारी। गिफ़्ट पाने वाले को क्या करना होगा, यह क्लाइंट को साफ़ बताइए, स्टोर पॉलिसी के हिसाब से।",
+      "start": 59.05,
+      "end": 69.51
+    },
+    {
+      "id": "l8",
+      "tag": "warmly",
+      "text": "Aur in-store events, jaise new collection preview, mein sirf unhi clients ko invite kijiye jinhone consent diya ho. Kam log, khaas anubhav.",
+      "say": "और इन-स्टोर इवेंट्स, जैसे न्यू कलेक्शन प्रीव्यू, में सिर्फ़ उन्हीं क्लाइंट्स को इनवाइट कीजिए जिन्होंने कंसेंट दिया हो। कम लोग, ख़ास अनुभव।",
+      "start": 70.11,
+      "end": 80.11
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Neha ka tareeka. Neha poochhti hain: 'Sir, gift kis mauke ke liye hai?' Sharma ji batate hain: shaadi ki chaalisvi saalgirah.",
+      "say": "अब नेहा का तरीक़ा। नेहा पूछती हैं: 'सर, गिफ़्ट किस मौक़े के लिए है?' शर्मा जी बताते हैं: शादी की चालीसवीं सालगिरह।",
+      "start": 80.71,
+      "end": 90.71
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Neha do options dikhaati hain, price tag hata kar gift packaging karti hain, aur Sharma ji ko ek card deti hain, apne haath se likhne ke liye.",
+      "say": "नेहा दो ऑप्शंस दिखाती हैं, प्राइस टैग हटा कर गिफ़्ट पैकेजिंग करती हैं, और शर्मा जी को एक कार्ड देती हैं, अपने हाथ से लिखने के लिए।",
+      "start": 91.31,
+      "end": 103.58
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Neha exchange ki jaankari samjhaati hain. Agle hafte, Sharma ji ki patni khud store aati hain, Neha ko thank you kehne.",
+      "say": "नेहा एक्सचेंज की जानकारी समझाती हैं। अगले हफ़्ते, शर्मा जी की पत्नी ख़ुद स्टोर आती हैं, नेहा को थैंक यू कहने।",
+      "start": 104.18,
+      "end": 113.73
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: occasion poochhiye, price tag hataiye, personal touch dijiye, exchange ki jaankari saaf, aur events sirf consent se.",
+      "say": "याद रखिए: ओकेज़न पूछिए, प्राइस टैग हटाइए, पर्सनल टच दीजिए, एक्सचेंज की जानकारी साफ़, और इवेंट्स सिर्फ़ कंसेंट से।",
+      "start": 114.33,
+      "end": 122.96
+    }
+  ],
+  "scenes": []
+}

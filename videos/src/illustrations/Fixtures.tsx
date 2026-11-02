@@ -2053,3 +2053,100 @@ export const Backroom: React.FC<{ x: number; width: number; cartons: number; ope
     </g>
   );
 };
+
+// ---------- luxury boutique (course 12): calm, warm, brass and dark wood
+
+const BRASS = '#C9A24B', WOOD = '#5A4636', VELVET = '#2E2A33';
+const STRAPS = ['#3A2A22', '#15171C', '#7A5A3A', '#C9C3B8', '#2F3A4A', '#8C2F39'];
+
+// a wristwatch seen from the front: strap, case, dial and hands
+const Watch: React.FC<{ x: number; y: number; s?: number; k?: number }> = ({ x, y, s = 1, k = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-9} y={-34} width={18} height={68} rx={6} fill={STRAPS[k % STRAPS.length]} />
+    <circle cx={0} cy={0} r={19} fill={k % 3 === 1 ? '#D9D4CA' : BRASS} />
+    <circle cx={0} cy={0} r={14} fill={k % 2 ? '#F6F3EC' : '#1F2633'} />
+    <path d="M0 0 L0 -9 M0 0 L7 3" stroke={k % 2 ? P.ink : '#F6F3EC'} strokeWidth={2.2} strokeLinecap="round" />
+  </g>
+);
+
+// Back wall of lit niches, a watch on a small stand in each, with a slim header.
+export const VitrineWall: React.FC<{ x: number; width?: number; title?: string }> = ({ x, width = 640, title = 'FINE WATCHES' }) => {
+  const top = FLOOR - 600, cols = 4, rows = 2, gap = 22;
+  const w = (width - gap * (cols + 1)) / cols, h = 120;
+  return (
+    <g>
+      <rect x={x} y={top} width={width} height={360} rx={10} fill={WOOD} />
+      <text x={x + width / 2} y={top + 38} textAnchor="middle" fontFamily="Bricolage Grotesque" fontWeight={700} fontSize={22} letterSpacing={6} fill={BRASS}>{title}</text>
+      {Array.from({ length: rows * cols }, (_, i) => {
+        const c = i % cols, r = Math.floor(i / cols);
+        const nx = x + gap + c * (w + gap), ny = top + 64 + r * (h + 22);
+        return (
+          <g key={i}>
+            <rect x={nx} y={ny} width={w} height={h} rx={6} fill="#F7EBD2" />
+            <rect x={nx} y={ny} width={w} height={h} rx={6} fill="url(#nicheGlow)" />
+            <rect x={nx + w / 2 - 22} y={ny + h - 22} width={44} height={14} rx={3} fill={VELVET} />
+            <Watch x={nx + w / 2} y={ny + h / 2 - 2} s={0.95} k={i} />
+          </g>
+        );
+      })}
+      <defs>
+        <linearGradient id="nicheGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.55} />
+          <stop offset="1" stopColor="#E9D6B0" stopOpacity={0.2} />
+        </linearGradient>
+      </defs>
+    </g>
+  );
+};
+
+// Glass display counter on a dark-wood base; watches on cushions inside, an optional velvet
+// tray on top (`tray` = number of watches presented, at the customer's end).
+export const DisplayCounter: React.FC<{ x: number; width?: number; tray?: number }> = ({ x, width = 440, tray = 0 }) => {
+  const top = FLOOR - 250;
+  return (
+    <g>
+      <rect x={x} y={top + 96} width={width} height={154} rx={8} fill={WOOD} />
+      <rect x={x + 14} y={top + 110} width={width - 28} height={8} fill={BRASS} opacity={0.8} />
+      <rect x={x} y={top} width={width} height={100} rx={8} fill="rgba(226,234,236,0.75)" stroke="#BFC9CC" strokeWidth={3} />
+      <rect x={x + 8} y={top + 70} width={width - 16} height={22} rx={4} fill="#EADFCB" />
+      {Array.from({ length: Math.floor((width - 60) / 80) }, (_, i) => <Watch key={i} x={x + 60 + i * 80} y={top + 52} s={0.7} k={i + 2} />)}
+      <path d={`M${x + 30} ${top + 10} L${x + 90} ${top + 90}`} stroke="rgba(255,255,255,0.8)" strokeWidth={6} strokeLinecap="round" />
+      {tray > 0 ? (
+        <g transform={`translate(${x + 40} ${top - 14})`}>
+          <rect x={0} y={0} width={60 + tray * 54} height={16} rx={5} fill={VELVET} />
+          <rect x={4} y={-4} width={52 + tray * 54} height={6} rx={3} fill={BRASS} opacity={0.6} />
+          {Array.from({ length: tray }, (_, i) => <g key={i} transform="rotate(-90 0 0)"><Watch x={-6} y={44 + i * 54} s={0.6} k={i * 2 + 1} /></g>)}
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+// Seating corner: two armchairs, a low round table with a tray, two water glasses and a vase.
+export const SeatingCorner: React.FC<{ x: number }> = ({ x }) => {
+  const chair = (cx: number, flip: boolean) => (
+    <g transform={`translate(${cx} 0) scale(${flip ? -1 : 1} 1)`}>
+      <rect x={-70} y={FLOOR - 200} width={30} height={150} rx={14} fill="#B89C7E" />
+      <rect x={-70} y={FLOOR - 120} width={140} height={60} rx={18} fill="#CDB394" />
+      <rect x={-56} y={FLOOR - 230} width={110} height={120} rx={26} fill="#C2A586" />
+      <rect x={-62} y={FLOOR - 60} width={8} height={56} fill={WOOD} />
+      <rect x={54} y={FLOOR - 60} width={8} height={56} fill={WOOD} />
+    </g>
+  );
+  return (
+    <g>
+      <rect x={x - 40} y={FLOOR - 16} width={460} height={14} rx={7} fill="#D9CFC0" />
+      {chair(x + 80, false)}
+      {chair(x + 340, true)}
+      <rect x={x + 205} y={FLOOR - 120} width={10} height={116} fill={WOOD} />
+      <ellipse cx={x + 210} cy={FLOOR - 122} rx={70} ry={12} fill={WOOD} />
+      <rect x={x + 160} y={FLOOR - 140} width={100} height={12} rx={4} fill={BRASS} />
+      <rect x={x + 175} y={FLOOR - 176} width={18} height={36} rx={4} fill="rgba(200,225,235,0.8)" stroke="#9FB8C2" strokeWidth={2} />
+      <rect x={x + 203} y={FLOOR - 176} width={18} height={36} rx={4} fill="rgba(200,225,235,0.8)" stroke="#9FB8C2" strokeWidth={2} />
+      <rect x={x + 234} y={FLOOR - 172} width={16} height={32} rx={6} fill="#F1ECE2" />
+      <path d={`M${x + 242} ${FLOOR - 172} q-12 -30 -4 -50 M${x + 242} ${FLOOR - 172} q10 -28 16 -44`} stroke="#6E8C5A" strokeWidth={3} fill="none" />
+      <circle cx={x + 238} cy={FLOOR - 222} r={7} fill="#E9C9C3" />
+      <circle cx={x + 258} cy={FLOOR - 216} r={6} fill="#F3E1B8" />
+    </g>
+  );
+};

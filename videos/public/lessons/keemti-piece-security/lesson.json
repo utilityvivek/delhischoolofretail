@@ -1,0 +1,109 @@
+{
+  "slug": "keemti-piece-security",
+  "title": "Presenting and Protecting High-Value Pieces",
+  "titleHi": "Keemti piece: presentation aur security",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Shaam ka rush. Rohit teen clients ke liye counter par paanch watches nikaal dete hain. Thodi der baad, ek watch dikh nahi rahi.",
+      "say": "शाम का रश। रोहित तीन क्लाइंट्स के लिए काउंटर पर पाँच वॉचेज़ निकाल देते हैं। थोड़ी देर बाद, एक वॉच दिख नहीं रही।",
+      "start": 0,
+      "end": 10.45
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Watch counter ke neeche gir gayi thi, aur mil gayi. Par woh pal store ke liye ek bada risk tha.",
+      "say": "वॉच काउंटर के नीचे गिर गई थी, और मिल गई। पर वो पल स्टोर के लिए एक बड़ा रिस्क था।",
+      "start": 11.05,
+      "end": 20.15
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "High-value pieces ko dikhana ek kala hai, aur unki security ek zimmedaari. Dono saath chalte hain.",
+      "say": "हाई-वैल्यू पीसेज़ को दिखाना एक कला है, और उनकी सिक्योरिटी एक ज़िम्मेदारी। दोनों साथ चलते हैं।",
+      "start": 20.75,
+      "end": 28.02
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Pehla: tray par dikhaiye. Velvet tray, saaf haath, aur brand ke standard ho toh gloves. Piece seedha glass par nahi.",
+      "say": "पहला: ट्रे पर दिखाइए। वेल्वेट ट्रे, साफ़ हाथ, और ब्रांड का स्टैंडर्ड हो तो ग्लव्ज़। पीस सीधा ग्लास पर नहीं।",
+      "start": 28.62,
+      "end": 37.71
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Doosra: ek client, ek tray, aur gine hue pieces. Store policy ke hisaab se, ek baar mein sirf do ya teen.",
+      "say": "दूसरा: एक क्लाइंट, एक ट्रे, और गिने हुए पीसेज़। स्टोर पॉलिसी के हिसाब से, एक बार में सिर्फ़ दो या तीन।",
+      "start": 38.31,
+      "end": 47.85
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesra: har piece ki ginti, nikaalte waqt bhi aur wapas rakhte waqt bhi. Aur showcase har baar lock.",
+      "say": "तीसरा: हर पीस की गिनती, निकालते वक़्त भी और वापस रखते वक़्त भी। और शोकेस हर बार लॉक।",
+      "start": 48.45,
+      "end": 56.64
+    },
+    {
+      "id": "l7",
+      "tag": "serious",
+      "text": "Chautha: dhyaan bhatkaane wali situations pehchaaniye. Ek saath kai sawaal, bheed, ya jaldi ki zid. Aise mein shaanti se, ek-ek karke.",
+      "say": "चौथा: ध्यान भटकाने वाली सिचुएशंस पहचानिए। एक साथ कई सवाल, भीड़, या जल्दी की ज़िद। ऐसे में शांति से, एक-एक करके।",
+      "start": 57.24,
+      "end": 66.78
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Kuch gum lage, toh shor nahi. Turant manager ko bataiye, aur store ki security SOP follow kijiye.",
+      "say": "कुछ गुम लगे, तो शोर नहीं। तुरंत मैनेजर को बताइए, और स्टोर की सिक्योरिटी एसओपी फ़ॉलो कीजिए।",
+      "start": 67.38,
+      "end": 75.11
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Rohit ka sahi tareeka. Anjali ek watch dekhna chahti hain. Rohit tray nikaalte hain, aur do watches us par rakhte hain.",
+      "say": "अब रोहित का सही तरीक़ा। अंजलि एक वॉच देखना चाहती हैं। रोहित ट्रे निकालते हैं, और दो वॉचेज़ उस पर रखते हैं।",
+      "start": 75.71,
+      "end": 85.71
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Anjali teesri watch maangti hain. Rohit pehle ek watch showcase mein wapas rakhte hain, lock karte hain, phir nayi nikaalte hain.",
+      "say": "अंजलि तीसरी वॉच माँगती हैं। रोहित पहले एक वॉच शोकेस में वापस रखते हैं, लॉक करते हैं, फिर नई निकालते हैं।",
+      "start": 86.31,
+      "end": 95.85
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Anjali ko yeh tareeka dhyaan dene wala lagta hai, aur bharosa badhta hai. Achhi security bhi achhi service lagti hai.",
+      "say": "अंजलि को यह तरीक़ा ध्यान देने वाला लगता है, और भरोसा बढ़ता है। अच्छी सिक्योरिटी भी अच्छी सर्विस लगती है।",
+      "start": 96.45,
+      "end": 105.55
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: tray par, gine hue pieces, har baar lock, aur shak ho toh manager. Security bhi service hai.",
+      "say": "याद रखिए: ट्रे पर, गिने हुए पीसेज़, हर बार लॉक, और शक हो तो मैनेजर। सिक्योरिटी भी सर्विस है।",
+      "start": 106.15,
+      "end": 114.78
+    }
+  ],
+  "scenes": []
+}

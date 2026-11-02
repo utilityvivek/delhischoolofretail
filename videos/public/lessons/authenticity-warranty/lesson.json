@@ -1,0 +1,109 @@
+{
+  "slug": "authenticity-warranty",
+  "title": "Authenticity, Warranty and Authorised Purchase",
+  "titleHi": "Authentic product, valid warranty",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Arjun ek watch dikhaate hain, jo unhone ek website se li thi. 'Kya aap iski warranty validate kar denge?'",
+      "say": "अर्जुन एक वॉच दिखाते हैं, जो उन्होंने एक वेबसाइट से ली थी। 'क्या आप इसकी वारंटी वैलिडेट कर देंगे?'",
+      "start": 0,
+      "end": 8.64
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Vikram kehte hain: 'Sir, yeh toh nakli lag rahi hai.' Arjun naraz ho jaate hain, aur baat bigad jaati hai.",
+      "say": "विक्रम कहते हैं: 'सर, यह तो नकली लग रही है।' अर्जुन नाराज़ हो जाते हैं, और बात बिगड़ जाती है।",
+      "start": 9.24,
+      "end": 18.33
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Authenticity aur warranty ke sawaal luxury mein aam hain. Inka jawab sach, shaanti aur store policy ke saath diya jaata hai.",
+      "say": "ऑथेंटिसिटी और वारंटी के सवाल लग्ज़री में आम हैं। इनका जवाब सच, शांति और स्टोर पॉलिसी के साथ दिया जाता है।",
+      "start": 18.93,
+      "end": 28.47
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Pehla: authorised store ka matlab. Yahan ka har piece brand ki taraf se aata hai, aur uske saath valid brand warranty milti hai.",
+      "say": "पहला: ऑथराइज़्ड स्टोर का मतलब। यहाँ का हर पीस ब्रांड की तरफ़ से आता है, और उसके साथ वैलिड ब्रांड वारंटी मिलती है।",
+      "start": 29.07,
+      "end": 39.53
+    },
+    {
+      "id": "l5",
+      "tag": "serious",
+      "text": "Doosra: doosre seller se li gayi cheez ko kabhi 'nakli' mat kahiye. Aap uski jaanch ke expert nahi hain, aur yeh client ke liye apmaan hai.",
+      "say": "दूसरा: दूसरे सेलर से ली गई चीज़ को कभी 'नकली' मत कहिए। आप उसकी जाँच के एक्सपर्ट नहीं हैं, और यह क्लाइंट के लिए अपमान है।",
+      "start": 40.13,
+      "end": 51.95
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesra: aisi cheez ke liye brand ka official raasta bataiye. Store policy ke hisaab se, authorised service centre ya brand support.",
+      "say": "तीसरा: ऐसी चीज़ के लिए ब्रांड का ऑफ़िशियल रास्ता बताइए। स्टोर पॉलिसी के हिसाब से, ऑथराइज़्ड सर्विस सेंटर या ब्रांड सपोर्ट।",
+      "start": 52.55,
+      "end": 62.09
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Chautha: grey market ka farak, bina daraaye. 'Authorised channel ke bahar se li gayi watch par brand warranty valid na ho, aisa ho sakta hai.'",
+      "say": "चौथा: ग्रे मार्केट का फ़र्क़, बिना डराए। 'ऑथराइज़्ड चैनल के बाहर से ली गई वॉच पर ब्रांड वारंटी वैलिड न हो, ऐसा हो सकता है।'",
+      "start": 62.69,
+      "end": 74.05
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Aur apne store ki har purchase par warranty card, invoice aur certificates, sab ek saath, samjha kar dijiye.",
+      "say": "और अपने स्टोर की हर परचेज़ पर वारंटी कार्ड, इनवॉइस और सर्टिफ़िकेट्स, सब एक साथ, समझा कर दीजिए।",
+      "start": 74.65,
+      "end": 82.84
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Vikram ka sahi tareeka. 'Sir, yeh watch hamare store se nahi li gayi, isliye main yahan warranty validate nahi kar sakta. Par main aapko brand ka official process batata hoon.'",
+      "say": "अब विक्रम का सही तरीक़ा। 'सर, यह वॉच हमारे स्टोर से नहीं ली गई, इसलिए मैं यहाँ वारंटी वैलिडेट नहीं कर सकता। पर मैं आपको ब्रांड का ऑफ़िशियल प्रोसेस बताता हूँ।'",
+      "start": 83.44,
+      "end": 97.53
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Arjun poochhte hain: 'Kya yeh asli hai?' Vikram kehte hain: 'Sir, iski jaanch brand ka service centre hi kar sakta hai. Main aapko uska process bata deta hoon.'",
+      "say": "अर्जुन पूछते हैं: 'क्या यह असली है?' विक्रम कहते हैं: 'सर, इसकी जाँच ब्रांड का सर्विस सेंटर ही कर सकता है। मैं आपको उसका प्रोसेस बता देता हूँ।'",
+      "start": 98.13,
+      "end": 110.85
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Arjun shaant hain, aur Vikram par bharosa karte hain. Kuch hafton baad, woh apni agli watch isi store se lete hain.",
+      "say": "अर्जुन शांत हैं, और विक्रम पर भरोसा करते हैं। कुछ हफ़्तों बाद, वो अपनी अगली वॉच इसी स्टोर से लेते हैं।",
+      "start": 111.45,
+      "end": 121.0
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: authorised ka matlab valid warranty. Kisi cheez ko 'nakli' mat kahiye. Aur jaanch ke liye, brand ka official raasta.",
+      "say": "याद रखिए: ऑथराइज़्ड का मतलब वैलिड वारंटी। किसी चीज़ को 'नकली' मत कहिए। और जाँच के लिए, ब्रांड का ऑफ़िशियल रास्ता।",
+      "start": 121.6,
+      "end": 131.15
+    }
+  ],
+  "scenes": []
+}

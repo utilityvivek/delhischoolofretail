@@ -1,0 +1,109 @@
+{
+  "slug": "after-sales-bharosa",
+  "title": "After-Sales: Repairs, Servicing and Complaints",
+  "titleHi": "Sale ke baad ka bharosa",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Kavita apni watch servicing ke liye laati hain. Associate kehta hai: 'Chhod jaaiye, ho jaayega.' Na receipt, na tareekh.",
+      "say": "कविता अपनी वॉच सर्विसिंग के लिए लाती हैं। एसोसिएट कहता है: 'छोड़ जाइए, हो जाएगा।' न रसीद, न तारीख़।",
+      "start": 0,
+      "end": 8.64
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Teen hafte tak koi khabar nahi. Kavita phone karti hain, aur kisi ko pata nahi ki watch kahaan hai.",
+      "say": "तीन हफ़्ते तक कोई ख़बर नहीं। कविता फ़ोन करती हैं, और किसी को पता नहीं कि वॉच कहाँ है।",
+      "start": 9.24,
+      "end": 17.87
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Luxury mein sale ke baad ka anubhav hi agli sale tay karta hai. Repair aur servicing mein bharosa sabse zaroori hai.",
+      "say": "लग्ज़री में सेल के बाद का अनुभव ही अगली सेल तय करता है। रिपेयर और सर्विसिंग में भरोसा सबसे ज़रूरी है।",
+      "start": 18.47,
+      "end": 28.02
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Pehla: intake. Client ke saamne piece check kijiye, condition likhiye, store process ho toh photos lijiye, aur service receipt dijiye.",
+      "say": "पहला: इनटेक। क्लाइंट के सामने पीस चेक कीजिए, कंडीशन लिखिए, स्टोर प्रोसेस हो तो फ़ोटोज़ लीजिए, और सर्विस रसीद दीजिए।",
+      "start": 28.62,
+      "end": 37.71
+    },
+    {
+      "id": "l5",
+      "tag": "confident",
+      "text": "Doosra: samay aur kharch ki saaf baat. Andaaza bataiye, aur kahiye ki final jaankari brand service centre ki jaanch ke baad milegi.",
+      "say": "दूसरा: समय और ख़र्च की साफ़ बात। अंदाज़ा बताइए, और कहिए कि फ़ाइनल जानकारी ब्रांड सर्विस सेंटर की जाँच के बाद मिलेगी।",
+      "start": 38.31,
+      "end": 48.31
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Teesra: update khud dijiye. Client ko phone karna na pade. Har badlaav par, aur der ho toh pehle se.",
+      "say": "तीसरा: अपडेट ख़ुद दीजिए। क्लाइंट को फ़ोन करना न पड़े। हर बदलाव पर, और देर हो तो पहले से।",
+      "start": 48.91,
+      "end": 57.55
+    },
+    {
+      "id": "l7",
+      "tag": "serious",
+      "text": "Chautha: der ya problem ho, toh sach bataiye. Maafi maangiye, naya samay dijiye, aur manager ko saath rakhiye.",
+      "say": "चौथा: देर या प्रॉब्लम हो, तो सच बताइए। माफ़ी माँगिए, नया समय दीजिए, और मैनेजर को साथ रखिए।",
+      "start": 58.15,
+      "end": 66.33
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Aur piece wapas dete waqt, client ke saamne check karwaiye, aur care ki ek-do tips bataiye.",
+      "say": "और पीस वापस देते वक़्त, क्लाइंट के सामने चेक करवाइए, और केयर की एक-दो टिप्स बताइए।",
+      "start": 66.93,
+      "end": 74.2
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Vikram ka tareeka. Woh Kavita ke saamne watch check karte hain, ek scratch note karte hain, aur service receipt dete hain.",
+      "say": "अब विक्रम का तरीक़ा। वो कविता के सामने वॉच चेक करते हैं, एक स्क्रैच नोट करते हैं, और सर्विस रसीद देते हैं।",
+      "start": 74.8,
+      "end": 84.8
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "'Ma'am, lagbhag teen hafte lagenge. Har hafte main aapko update dunga.' Aur Vikram har hafte update dete hain.",
+      "say": "'मैम, लगभग तीन हफ़्ते लगेंगे। हर हफ़्ते मैं आपको अपडेट दूँगा।' और विक्रम हर हफ़्ते अपडेट देते हैं।",
+      "start": 85.4,
+      "end": 93.58
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Der hone par Vikram pehle hi call karte hain. Kavita naraz nahi hotin, kyunki unhein har kadam ki jaankari thi.",
+      "say": "देर होने पर विक्रम पहले ही कॉल करते हैं। कविता नाराज़ नहीं होतीं, क्योंकि उन्हें हर कदम की जानकारी थी।",
+      "start": 94.18,
+      "end": 103.27
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: saamne check, likhi hui receipt, saaf timeline, khud se update, aur der ho toh sach.",
+      "say": "याद रखिए: सामने चेक, लिखी हुई रसीद, साफ़ टाइमलाइन, ख़ुद से अपडेट, और देर हो तो सच।",
+      "start": 103.87,
+      "end": 111.6
+    }
+  ],
+  "scenes": []
+}

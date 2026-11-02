@@ -1,0 +1,109 @@
+{
+  "slug": "client-book",
+  "title": "Clienteling: Building and Keeping the Client Book",
+  "titleHi": "Client book: rishta banaaiye",
+  "course": "Luxury retail",
+  "lessonLabel": "Micro-lesson",
+  "mode": "doc",
+  "voiceover": "voiceover.mp3",
+  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "lines": [
+    {
+      "id": "l1",
+      "tag": "serious",
+      "text": "Sneha har saal apni anniversary par store aati hain. Par har baar unhein apni pasand aur size dobara batana padta hai.",
+      "say": "स्नेहा हर साल अपनी एनिवर्सरी पर स्टोर आती हैं। पर हर बार उन्हें अपनी पसंद और साइज़ दोबारा बताना पड़ता है।",
+      "start": 0,
+      "end": 9.55
+    },
+    {
+      "id": "l2",
+      "tag": "calm",
+      "text": "Store unhein yaad nahi rakhta, isliye woh khaas mehsoos nahi kartin. Ek din woh doosre store chali jaati hain.",
+      "say": "स्टोर उन्हें याद नहीं रखता, इसलिए वो ख़ास महसूस नहीं करतीं। एक दिन वो दूसरे स्टोर चली जाती हैं।",
+      "start": 10.15,
+      "end": 18.78
+    },
+    {
+      "id": "l3",
+      "tag": "confident",
+      "text": "Clienteling ka matlab hai har client ko yaad rakhna, aur rishte ko aage badhaana. Iska aadhaar hai client book.",
+      "say": "क्लाइंटेलिंग का मतलब है हर क्लाइंट को याद रखना, और रिश्ते को आगे बढ़ाना। इसका आधार है क्लाइंट बुक।",
+      "start": 19.38,
+      "end": 28.02
+    },
+    {
+      "id": "l4",
+      "tag": "calm",
+      "text": "Client book mein kya likhein? Naam, sampark ka tareeka, size, pasand, pichhli purchases, aur khaas tareekhein, jaise birthday ya anniversary.",
+      "say": "क्लाइंट बुक में क्या लिखें? नाम, संपर्क का तरीक़ा, साइज़, पसंद, पिछली परचेज़ेज़, और ख़ास तारीख़ें, जैसे बर्थडे या एनिवर्सरी।",
+      "start": 28.62,
+      "end": 37.71
+    },
+    {
+      "id": "l5",
+      "tag": "serious",
+      "text": "Par pehle consent. Client ko bataiye ki jaankari kyun le rahe hain, aur kis kaam aayegi. Woh haan kahein, tabhi likhiye.",
+      "say": "पर पहले कंसेंट। क्लाइंट को बताइए कि जानकारी क्यों ले रहे हैं, और किस काम आएगी। वो हाँ कहें, तभी लिखिए।",
+      "start": 38.31,
+      "end": 47.85
+    },
+    {
+      "id": "l6",
+      "tag": "calm",
+      "text": "Jaankari sirf store ke system ya approved client book mein. Personal phone, diary ya alag list mein kabhi nahi.",
+      "say": "जानकारी सिर्फ़ स्टोर के सिस्टम या अप्रूव्ड क्लाइंट बुक में। पर्सनल फ़ोन, डायरी या अलग लिस्ट में कभी नहीं।",
+      "start": 48.45,
+      "end": 57.09
+    },
+    {
+      "id": "l7",
+      "tag": "confident",
+      "text": "Client kabhi bhi kahein ki unhein message nahi chahiye, ya unki jaankari hata dijiye, toh store policy ke hisaab se turant kijiye.",
+      "say": "क्लाइंट कभी भी कहें कि उन्हें मैसेज नहीं चाहिए, या उनकी जानकारी हटा दीजिए, तो स्टोर पॉलिसी के हिसाब से तुरंत कीजिए।",
+      "start": 57.69,
+      "end": 67.69
+    },
+    {
+      "id": "l8",
+      "tag": "calm",
+      "text": "Ab client book ka sahi istemaal. Unki pasand ki nayi collection aaye, ya unki khaas tareekh paas ho, tab ek personal message.",
+      "say": "अब क्लाइंट बुक का सही इस्तेमाल। उनकी पसंद की नई कलेक्शन आए, या उनकी ख़ास तारीख़ पास हो, तब एक पर्सनल मैसेज।",
+      "start": 68.29,
+      "end": 78.29
+    },
+    {
+      "id": "l9",
+      "tag": "warmly",
+      "text": "Ab Ritu ka tareeka. Sneha ki pehli visit par, Ritu unki permission ke saath unki pasand aur anniversary note karti hain.",
+      "say": "अब रितु का तरीक़ा। स्नेहा की पहली विज़िट पर, रितु उनकी परमिशन के साथ उनकी पसंद और एनिवर्सरी नोट करती हैं।",
+      "start": 78.89,
+      "end": 88.44
+    },
+    {
+      "id": "l10",
+      "tag": "calm",
+      "text": "Agle saal, anniversary se do hafte pehle, Ritu ek chhota message bhejti hain: 'Sneha ji, aapki pasand ki ek nayi collection aayi hai. Kya aap dekhna chahengi?'",
+      "say": "अगले साल, एनिवर्सरी से दो हफ़्ते पहले, रितु एक छोटा मैसेज भेजती हैं: 'स्नेहा जी, आपकी पसंद की एक नई कलेक्शन आई है। क्या आप देखना चाहेंगी?'",
+      "start": 89.04,
+      "end": 101.31
+    },
+    {
+      "id": "l11",
+      "tag": "confident",
+      "text": "Sneha aati hain, aur Ritu ko unka size aur pasand pehle se yaad hai. Pandrah minute mein, perfect gift.",
+      "say": "स्नेहा आती हैं, और रितु को उनका साइज़ और पसंद पहले से याद है। पंद्रह मिनट में, परफ़ेक्ट गिफ़्ट।",
+      "start": 101.91,
+      "end": 110.55
+    },
+    {
+      "id": "l12",
+      "tag": "confident",
+      "text": "Yaad rakhiye: pehle consent, phir record. Sirf store ke system mein. Aur har message personal, sahi samay par.",
+      "say": "याद रखिए: पहले कंसेंट, फिर रिकॉर्ड। सिर्फ़ स्टोर के सिस्टम में। और हर मैसेज पर्सनल, सही समय पर।",
+      "start": 111.15,
+      "end": 119.33
+    }
+  ],
+  "scenes": []
+}
