@@ -20,7 +20,8 @@
     "clean-voice": "node scripts/clean-voice.mjs",
     "align": "node scripts/align.mjs",
     "spotcheck": "node scripts/spotcheck.mjs",
-    "posts": "node scripts/posts.mjs"
+    "posts": "node scripts/posts.mjs",
+    "plates": "node scripts/plates.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.535",

@@ -7,6 +7,7 @@ import { totalFrames } from './timeline';
 import { CourseHero, type CourseHeroProps } from './CourseHero';
 import { CourseThumb, type CourseThumbProps } from './CourseThumb';
 import { CastChart, PremiumChart, type CastChartProps } from './CastChart';
+import { Plate, PlateSheet, type PlateProps } from './PlateSheet';
 import { GestureOptions } from './GestureOptions';
 import { KpiHero, type KpiHeroProps } from './KpiHero';
 import { SocialCover, SOCIAL, type SocialCoverProps } from './SocialCover';
@@ -39,6 +40,9 @@ export const Root: React.FC = () => (
     <Composition id="CourseThumb" component={CourseThumb} width={1132} height={640} fps={FPS} durationInFrames={1}
       defaultProps={{ title: 'Course title', category: 'Category', variant: 'ink' } as CourseThumbProps} />
     <Composition id="GestureOptions" component={GestureOptions} width={1920} height={1080} fps={FPS} durationInFrames={300} defaultProps={{ who: 'neha' }} />
+    <Composition id="Plate" component={Plate} width={1920} height={1080} fps={FPS} durationInFrames={1}
+      defaultProps={{ id: 'pharmacy' } as PlateProps} />
+    <Composition id="PlateSheet" component={PlateSheet} width={3200} height={3560} fps={FPS} durationInFrames={1} defaultProps={{ people: false }} />
     <Composition id="PremiumChart" component={PremiumChart} width={2400} height={1900} fps={FPS} durationInFrames={1}
       defaultProps={{ variant: 'soft', label: 'Luxury retail' } as CastChartProps} />
     <Composition id="CastChart" component={CastChart} width={2400} height={2380} fps={FPS} durationInFrames={1}
