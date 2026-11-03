@@ -1341,10 +1341,11 @@
           "n": 3,
           "title": "Never Judge a Client by Appearance",
           "slug": "client-ko-mat-parakhiye",
-          "pdf": null,
+          "pdf": "Card: har client, ek jaisa standard",
           "review": false,
-          "status": "todo",
-          "titleHi": "Client ko kapdon se mat parakhiye"
+          "status": "done",
+          "titleHi": "Client ko kapdon se mat parakhiye",
+          "lessonSlug": "client-ko-mat-parakhiye"
         },
         {
           "n": 4,

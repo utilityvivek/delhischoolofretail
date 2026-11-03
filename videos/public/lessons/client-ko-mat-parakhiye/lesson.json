@@ -6,112 +6,35 @@
   "lessonLabel": "Micro-lesson",
   "mode": "doc",
   "voiceover": "voiceover.mp3",
-  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "voice": "Anant (ElevenLabs, male) · Re7dJzwIoAyhfj8OLrEz",
+  "musicVolume": 0.12,
   "lines": [
-    {
-      "id": "l1",
-      "tag": "serious",
-      "text": "Ek jewellery boutique. Sharma ji simple kurte aur chappal mein aate hain. Ek associate unhein dekh kar dhyaan hi nahi deta.",
-      "say": "एक ज्वेलरी बुटीक। शर्मा जी सिंपल कुर्ते और चप्पल में आते हैं। एक एसोसिएट उन्हें देख कर ध्यान ही नहीं देता।",
-      "start": 0,
-      "end": 9.55
-    },
-    {
-      "id": "l2",
-      "tag": "calm",
-      "text": "Sharma ji thodi der rukte hain, aur chale jaate hain. Agle din pata chalta hai, unhone paas ke store se ek bada purchase kiya.",
-      "say": "शर्मा जी थोड़ी देर रुकते हैं, और चले जाते हैं। अगले दिन पता चलता है, उन्होंने पास के स्टोर से एक बड़ा परचेज़ किया।",
-      "start": 10.15,
-      "end": 21.05
-    },
-    {
-      "id": "l3",
-      "tag": "confident",
-      "text": "Luxury retail ka ek pakka niyam: client ko kapdon, umar, bhasha ya gaadi se mat parakhiye.",
-      "say": "लग्ज़री रिटेल का एक पक्का नियम: क्लाइंट को कपड़ों, उम्र, भाषा या गाड़ी से मत परखिए।",
-      "start": 21.65,
-      "end": 28.93
-    },
-    {
-      "id": "l4",
-      "tag": "calm",
-      "text": "Kyunki kai high-value clients bilkul simple dikhte hain. Aur jo bahut stylish dikhe, woh shayad sirf dekhne aaya ho.",
-      "say": "क्योंकि कई हाई-वैल्यू क्लाइंट्स बिल्कुल सिंपल दिखते हैं। और जो बहुत स्टाइलिश दिखे, वो शायद सिर्फ़ देखने आया हो।",
-      "start": 29.53,
-      "end": 38.16
-    },
-    {
-      "id": "l5",
-      "tag": "serious",
-      "text": "Pehli galti: andaaza lagana. Andaaza service ko kam ya zyada kar deta hai, aur dono galat hain.",
-      "say": "पहली ग़लती: अंदाज़ा लगाना। अंदाज़ा सर्विस को कम या ज़्यादा कर देता है, और दोनों ग़लत हैं।",
-      "start": 38.76,
-      "end": 46.49
-    },
-    {
-      "id": "l6",
-      "tag": "confident",
-      "text": "Har client ko ek jaisa welcome, ek jaisa samay, aur ek jaisi izzat. Yahi standard hai.",
-      "say": "हर क्लाइंट को एक जैसा वेलकम, एक जैसा समय, और एक जैसी इज़्ज़त। यही स्टैंडर्ड है।",
-      "start": 47.09,
-      "end": 54.36
-    },
-    {
-      "id": "l7",
-      "tag": "calm",
-      "text": "Doosri galti: bhasha se parakhna. Client Hindi mein baat karein ya English mein, aap usi bhasha mein aaram se jawab dijiye.",
-      "say": "दूसरी ग़लती: भाषा से परखना। क्लाइंट हिंदी में बात करें या इंग्लिश में, आप उसी भाषा में आराम से जवाब दीजिए।",
-      "start": 54.96,
-      "end": 64.51
-    },
-    {
-      "id": "l8",
-      "tag": "calm",
-      "text": "Teesri galti: pehle hi sasti range dikhana. Client ki zaroorat poochhiye, phir sahi range dikhaiye.",
-      "say": "तीसरी ग़लती: पहले ही सस्ती रेंज दिखाना। क्लाइंट की ज़रूरत पूछिए, फिर सही रेंज दिखाइए।",
-      "start": 65.11,
-      "end": 71.93
-    },
-    {
-      "id": "l9",
-      "tag": "warmly",
-      "text": "Ab wahi visit, sahi tareeke se. Priya Sharma ji ko muskura kar welcome karti hain: 'Namaste, sir. Aaram se dekhiye.'",
-      "say": "अब वही विज़िट, सही तरीक़े से। प्रिया शर्मा जी को मुस्कुरा कर वेलकम करती हैं: 'नमस्ते, सर। आराम से देखिए।'",
-      "start": 72.53,
-      "end": 81.62
-    },
-    {
-      "id": "l10",
-      "tag": "calm",
-      "text": "Sharma ji batate hain ki unhein apni poti ke liye kuch khaas chahiye. Priya dhyaan se sunti hain, aur teen options dikhaati hain.",
-      "say": "शर्मा जी बताते हैं कि उन्हें अपनी पोती के लिए कुछ ख़ास चाहिए। प्रिया ध्यान से सुनती हैं, और तीन ऑप्शंस दिखाती हैं।",
-      "start": 82.22,
-      "end": 92.67
-    },
-    {
-      "id": "l11",
-      "tag": "confident",
-      "text": "Sharma ji usi din purchase karte hain, aur jaate waqt kehte hain: 'Aapne itni izzat se baat ki, achha laga.'",
-      "say": "शर्मा जी उसी दिन परचेज़ करते हैं, और जाते वक़्त कहते हैं: 'आपने इतनी इज़्ज़त से बात की, अच्छा लगा।'",
-      "start": 93.27,
-      "end": 102.36
-    },
-    {
-      "id": "l12",
-      "tag": "serious",
-      "text": "Aur agar woh us din kuch na khareedte, tab bhi yahi service sahi hoti. Kyunki har client store ki pehchaan banata hai.",
-      "say": "और अगर वो उस दिन कुछ न ख़रीदते, तब भी यही सर्विस सही होती। क्योंकि हर क्लाइंट स्टोर की पहचान बनाता है।",
-      "start": 102.96,
-      "end": 112.96
-    },
-    {
-      "id": "l13",
-      "tag": "confident",
-      "text": "Yaad rakhiye: kapde nahi, client ki zaroorat dekhiye. Har client ko ek jaisa samay, aur ek jaisi izzat.",
-      "say": "याद रखिए: कपड़े नहीं, क्लाइंट की ज़रूरत देखिए। हर क्लाइंट को एक जैसा समय, और एक जैसी इज़्ज़त।",
-      "start": 113.56,
-      "end": 121.75
-    }
+    {"id":"l1","tag":"serious","text":"Ek jewellery boutique. Sharma ji simple kurte aur chappal mein aate hain. Ek associate unhein dekh kar dhyaan hi nahi deta.","say":"एक ज्वेलरी बुटीक। शर्मा जी सिंपल कुर्ते और चप्पल में आते हैं। एक एसोसिएट उन्हें देख कर ध्यान ही नहीं देता।","start":0,"end":7.312,"marks":[[0,0.146,2],[0.159,0.671,7],[0.716,1.155,5],[1.778,2.109,5],[2.138,2.271,2],[2.282,2.614,5],[2.643,3.041,6],[3.075,3.208,2],[3.219,3.551,5],[3.58,3.779,3],[3.796,3.995,3],[4.012,4.278,3],[4.895,5.018,2],[5.028,5.456,7],[5.494,5.861,6],[5.892,6.076,3],[6.092,6.214,2],[6.225,6.531,5],[6.557,6.68,2],[6.69,6.935,4],[6.956,7.262,4]]},
+    {"id":"l2","tag":"calm","text":"Sharma ji thodi der rukte hain, aur chale jaate hain. Agle din pata chalta hai, unhone paas ke store se ek bada purchase kiya.","say":"शर्मा जी थोड़ी देर रुकते हैं, और चले जाते हैं। अगले दिन पता चलता है, उन्होंने पास के स्टोर से एक बड़ा परचेज़ किया।","start":8.222,"end":16.054,"marks":[[8.262,8.582,5],[8.61,8.738,2],[8.749,9.069,5],[9.097,9.289,3],[9.305,9.625,5],[9.653,9.909,3],[10.243,10.356,2],[10.366,10.536,3],[10.551,10.778,4],[10.798,11.025,3],[11.695,11.956,4],[11.978,12.174,3],[12.191,12.386,3],[12.403,12.664,4],[12.687,12.882,2],[13.32,13.859,8],[13.906,14.109,3],[14.126,14.261,2],[14.273,14.61,5],[14.64,14.775,2],[14.786,14.921,2],[14.933,15.203,4],[15.226,15.631,6],[15.666,16.004,4]]},
+    {"id":"l3","tag":"confident","text":"Luxury retail ka ek pakka niyam: client ko kapdon, umar, bhasha ya gaadi se mat parakhiye.","say":"लग्ज़री रिटेल का एक पक्का नियम: क्लाइंट को कपड़ों, उम्र, भाषा या गाड़ी से मत परखिए।","start":16.677,"end":23.326,"marks":[[16.717,17.248,7],[17.295,17.674,5],[17.707,17.859,2],[17.872,18.024,2],[18.037,18.417,5],[18.45,18.829,4],[19.361,19.874,7],[19.918,20.065,2],[20.077,20.589,6],[20.79,21.166,4],[21.198,21.571,4],[21.604,21.79,2],[21.806,22.272,5],[22.312,22.499,2],[22.515,22.701,2],[22.717,23.276,5]]},
+    {"id":"l4","tag":"calm","text":"Kyunki kai high-value clients bilkul simple dikhte hain. Aur jo bahut stylish dikhe, woh shayad sirf dekhne aaya ho.","say":"क्योंकि कई हाई-वैल्यू क्लाइंट्स बिल्कुल सिंपल दिखते हैं। और जो बहुत स्टाइलिश दिखे, वो शायद सिर्फ़ देखने आया हो।","start":23.814,"end":30.823,"marks":[[23.854,24.26,7],[24.295,24.411,2],[24.421,25.001,10],[25.051,25.573,9],[25.618,26.024,7],[26.059,26.349,5],[26.374,26.664,5],[26.689,26.921,3],[27.398,27.518,2],[27.529,27.649,2],[27.66,27.901,4],[27.922,28.404,8],[28.445,28.747,4],[29.197,29.325,2],[29.336,29.591,4],[29.613,29.995,6],[30.028,30.347,5],[30.375,30.566,3],[30.582,30.773,2]]},
+    {"id":"l5","tag":"serious","text":"Pehli galti: andaaza lagana. Andaaza service ko kam ya zyada kar deta hai, aur dono galat hain.","say":"पहली ग़लती: अंदाज़ा लगाना। अंदाज़ा सर्विस को कम या ज़्यादा कर देता है, और दोनों ग़लत हैं।","start":31.257,"end":37.892,"marks":[[31.297,31.532,4],[31.553,31.906,5],[32.416,32.82,7],[32.855,33.201,5],[33.82,34.324,7],[34.368,34.8,6],[34.838,34.982,2],[34.995,35.139,2],[35.151,35.295,2],[35.308,35.812,7],[35.856,36.001,2],[36.013,36.301,4],[36.326,36.543,2],[36.935,37.049,2],[37.059,37.343,5],[37.368,37.595,4],[37.615,37.842,3]]},
+    {"id":"l6","tag":"confident","text":"Har client ko ek jaisa welcome, ek jaisa samay, aur ek jaisi izzat. Yahi standard hai.","say":"हर क्लाइंट को एक जैसा वेलकम, एक जैसा समय, और एक जैसी इज़्ज़त। यही स्टैंडर्ड है।","start":38.274,"end":44.389,"marks":[[38.314,38.468,2],[38.482,39.022,7],[39.069,39.224,2],[39.237,39.392,2],[39.405,39.714,4],[39.741,40.204,5],[40.559,40.722,2],[40.737,41.063,4],[41.091,41.417,3],[41.755,41.912,2],[41.925,42.083,2],[42.096,42.411,4],[42.438,43.067,7],[43.521,43.674,3],[43.687,44.146,9],[44.186,44.339,2]]},
+    {"id":"l7","tag":"calm","text":"Doosri galti: bhasha se parakhna. Client Hindi mein baat karein ya English mein, aap usi bhasha mein aaram se jawab dijiye.","say":"दूसरी ग़लती: भाषा से परखना। क्लाइंट हिंदी में बात करें या इंग्लिश में, आप उसी भाषा में आराम से जवाब दीजिए।","start":44.719,"end":53.355,"marks":[[44.759,45.061,5],[45.088,45.45,5],[45.899,46.223,4],[46.252,46.414,2],[46.428,46.914,5],[47.431,48.025,7],[48.077,48.502,5],[48.538,48.793,3],[48.815,49.07,3],[49.092,49.432,4],[49.461,49.631,2],[49.646,50.24,7],[50.291,50.631,3],[50.66,50.837,2],[50.853,51.118,3],[51.141,51.495,4],[51.525,51.791,3],[51.814,52.167,4],[52.198,52.375,2],[52.39,52.744,4],[52.775,53.305,5]]},
+    {"id":"l8","tag":"calm","text":"Teesri galti: pehle hi sasti range dikhana. Client ki zaroorat poochhiye, phir sahi range dikhaiye.","say":"तीसरी ग़लती: पहले ही सस्ती रेंज दिखाना। क्लाइंट की ज़रूरत पूछिए, फिर सही रेंज दिखाइए।","start":53.79,"end":61.044,"marks":[[53.83,54.462,5],[54.517,55.275,5],[55.803,56.041,4],[56.062,56.181,2],[56.192,56.49,5],[56.516,56.755,4],[56.776,57.194,6],[57.483,57.852,7],[57.884,57.989,2],[57.998,58.315,6],[58.342,58.659,5],[59.097,59.415,3],[59.443,59.762,3],[59.789,60.214,4],[60.251,60.994,6]]},
+    {"id":"l9","tag":"warmly","text":"Ab wahi visit, sahi tareeke se. Priya Sharma ji ko muskura kar welcome karti hain: 'Namaste, sir. Aaram se dekhiye.'","say":"अब वही विज़िट, सही तरीक़े से। प्रिया शर्मा जी को मुस्कुरा कर वेलकम करती हैं: 'नमस्ते, सर। आराम से देखिए।'","start":61.476,"end":70.007,"marks":[[61.516,61.695,2],[61.71,61.979,3],[62.002,62.628,6],[62.683,62.951,3],[62.974,63.511,6],[63.558,63.826,2],[64.349,64.913,6],[64.962,65.432,5],[65.472,65.66,2],[65.677,65.865,2],[65.881,66.633,8],[66.698,66.886,2],[66.902,67.372,5],[67.413,67.789,4],[67.822,68.198,3],[68.363,68.826,6],[68.866,69.04,2],[69.055,69.322,4],[69.345,69.479,2],[69.49,69.957,5]]},
+    {"id":"l10","tag":"calm","text":"Sharma ji batate hain ki unhein apni poti ke liye kuch khaas chahiye. Priya dhyaan se sunti hain, aur teen options dikhaati hain.","say":"शर्मा जी बताते हैं कि उन्हें अपनी पोती के लिए कुछ ख़ास चाहिए। प्रिया ध्यान से सुनती हैं, और तीन ऑप्शंस दिखाती हैं।","start":70.401,"end":77.217,"marks":[[70.441,70.724,5],[70.749,70.862,2],[70.872,71.156,5],[71.18,71.35,3],[71.365,71.478,2],[71.488,71.828,6],[71.858,72.085,4],[72.104,72.331,4],[72.351,72.464,2],[72.474,72.644,3],[72.659,72.829,3],[72.844,73.07,4],[73.09,73.43,5],[73.799,74.307,6],[74.351,74.774,5],[74.811,74.98,2],[74.995,75.418,5],[75.455,75.794,3],[76.007,76.11,2],[76.119,76.274,3],[76.287,76.597,6],[76.624,76.934,6],[76.961,77.167,3]]},
+    {"id":"l11","tag":"confident","text":"Sharma ji usi din purchase karte hain, aur jaate waqt kehte hain: 'Aapne itni izzat se baat ki, achha laga.'","say":"शर्मा जी उसी दिन परचेज़ करते हैं, और जाते वक़्त कहते हैं: 'आपने इतनी इज़्ज़त से बात की, अच्छा लगा।'","start":77.623,"end":82.724,"marks":[[77.663,77.954,5],[77.98,78.096,2],[78.106,78.281,3],[78.296,78.471,3],[78.487,78.836,6],[78.867,79.1,4],[79.12,79.353,3],[79.758,79.805,2],[79.809,79.905,4],[79.913,80.032,5],[80.043,80.138,4],[80.146,80.242,3],[80.626,80.828,4],[80.845,81.007,4],[81.021,81.304,7],[81.328,81.409,2],[81.416,81.537,3],[81.548,81.669,2],[81.805,82.221,5],[82.257,82.674,3]]},
+    {"id":"l12","tag":"serious","text":"Aur agar woh us din kuch na khareedte, tab bhi yahi service sahi hoti. Kyunki har client store ki pehchaan banata hai.","say":"और अगर वो उस दिन कुछ न ख़रीदते, तब भी यही सर्विस सही होती। क्योंकि हर क्लाइंट स्टोर की पहचान बनाता है।","start":83.018,"end":89.065,"marks":[[83.058,83.198,2],[83.21,83.421,3],[83.439,83.58,2],[83.592,83.732,2],[83.744,83.955,3],[83.973,84.183,3],[84.202,84.272,1],[84.278,84.839,7],[85.321,85.401,2],[85.408,85.487,2],[85.494,85.614,3],[85.625,85.864,6],[85.885,86.005,3],[86.015,86.215,4],[86.483,86.939,7],[86.979,87.109,2],[87.121,87.577,7],[87.616,87.942,5],[87.97,88.101,2],[88.112,88.438,5],[88.466,88.792,5],[88.82,89.015,2]]},
+    {"id":"l13","tag":"confident","text":"Yaad rakhiye: kapde nahi, client ki zaroorat dekhiye. Har client ko ek jaisa samay, aur ek jaisi izzat.","say":"याद रखिए: कपड़े नहीं, क्लाइंट की ज़रूरत देखिए। हर क्लाइंट को एक जैसा समय, और एक जैसी इज़्ज़त।","start":89.448,"end":95.793,"marks":[[89.488,89.696,3],[89.714,90.06,4],[90.46,90.673,5],[90.691,90.904,4],[90.923,91.232,7],[91.259,91.347,2],[91.355,91.62,6],[91.644,91.909,5],[92.337,92.497,2],[92.511,93.069,7],[93.118,93.278,2],[93.292,93.451,2],[93.465,93.784,4],[93.812,94.131,3],[94.408,94.568,2],[94.582,94.742,2],[94.756,95.076,4],[95.103,95.743,7]]}
   ],
-  "scenes": []
+  "scenes": [
+    {"type":"docshot","from":"l1","push":[1,1.05],"tag":"Udaaharan","stamp":{"text":"Jewellery boutique · Subah 11:30","delay":0.3},"visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"vikram","customer":"sharmaji"},"zoom":1.1,"focusY":450,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"right","mouth":"neutral","arms":"phone"},"customer":{"x":-150,"snap":true,"look":"right","mouth":"neutral"}},{"at":"l1","w":"शर्मा","customer":{"x":860},"delay":1.78},{"at":"l1","w":"उन्हें","associate":{"look":"left"},"delay":5.49},{"at":"l1","w":"ध्यान","associate":{"look":"right"},"delay":6.22}]},"reel":{"zoom":0.72,"camera":1060,"focusY":500}},
+    {"type":"docshot","from":"l2","push":[1.04,1],"grade":"mono","tag":"Kya kami thi?","visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"vikram","customer":"sharmaji"},"zoom":1.2,"focusY":470,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"right","mouth":"neutral","arms":"phone"},"customer":{"x":860,"snap":true,"look":"right","mouth":"neutral"}},{"at":"l2","w":"रुकते","customer":{"arms":"fold"},"delay":1.08},{"at":"l2","w":"चले","customer":{"x":-250,"look":"left","arms":"down"},"delay":2.14}]},"notes":{"title":"Agle din","items":[{"text":"Paas ke store se bada purchase","at":"l2","w":"उन्होंने","delay":5.1}]},"reel":{"zoom":0.72,"camera":1060,"focusY":500}},
+    {"type":"doccard","from":"l3","kicker":"Pakka niyam · client ko mat parakhiye","lines":[{"text":"Kapdon se nahi.","at":"l3","w":"कपड़ों","delay":3.4},{"text":"Umar se nahi.","at":"l3","w":"उम्र","delay":4.11},{"text":"Bhasha se nahi.","at":"l3","w":"भाषा","delay":4.52},{"text":"Gaadi se nahi.","at":"l3","w":"गाड़ी","delay":5.13}]},
+    {"type":"docsplit","from":"l4","left":{"label":"Simple look · bada purchase","tone":"lime","visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"priya","customer":"sharmaji"},"zoom":1.3,"focusY":480,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":860,"snap":true,"look":"right","mouth":"smile","arms":"bag"}}]}},"right":{"label":"Stylish look · sirf dekhna","tone":"red","visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"priya","customer":"aditya"},"zoom":1.3,"focusY":480,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":860,"snap":true,"look":"right","mouth":"neutral","arms":"fold"}}]}},"focus":[{"side":"left","at":"l4","w":"कई","delay":0.48},{"side":"right","at":"l4","w":"और","delay":3.58}]},
+    {"type":"docredact","from":"l5","kicker":"Galti 1 · Andaaza lagana","rows":[{"bad":"Simple kapde? Kam dhyaan.","good":"Har client: poora dhyaan.","at":"l5","w":"कम","fixAt":"l5","fixDelay":5.8,"delay":3.74},{"bad":"Stylish look? Zyada dhyaan.","good":"Har client: wahi izzat.","at":"l5","w":"ज़्यादा","fixAt":"l5","fixDelay":6.15,"delay":4.05}]},
+    {"type":"docshot","from":"l6","push":[1,1.06],"tag":"Yahi standard","visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"priya","customer":"malini"},"zoom":1.3,"focusY":480,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":860,"snap":true,"look":"right","mouth":"smile"}},{"at":"l6","w":"हर","associate":{"arms":"wave"},"delay":0.04},{"at":"l6","w":"समय","associate":{"arms":"clasp"},"delay":2.82}]},"notes":{"title":"Har client ke liye","items":[{"text":"Ek jaisa welcome","at":"l6","w":"वेलकम","delay":1.47},{"text":"Ek jaisa samay","at":"l6","w":"समय","delay":2.82},{"text":"Ek jaisi izzat","at":"l6","w":"इज़्ज़त","delay":4.16}]},"reel":{"zoom":0.72,"camera":1060,"focusY":500}},
+    {"type":"docshot","from":"l7","push":[1,1.05],"tag":"Galti 2 · Bhasha se parakhna","visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"priya","customer":"meera"},"zoom":1.1,"focusY":450,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":860,"snap":true,"look":"right","mouth":"smile"}},{"at":"l7","w":"हिंदी","customer":{"arms":"open"},"bubble":{"who":"customer","text":"Yeh jhumke dikhayenge?"},"delay":3.36},{"at":"l7","w":"आप","customer":{"arms":"down"},"associate":{"arms":"explain"},"bubble":{"who":"associate","text":"Ji zaroor. Aaram se dekhiye."},"delay":5.94}]},"reel":{"zoom":0.72,"camera":1060,"focusY":500}},
+    {"type":"docshot","from":"l8","push":[1,1.05],"tag":"Galti 3 · Pehle hi sasti range","visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"vikram","customer":"sharmaji"},"zoom":1.1,"focusY":450,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"left","mouth":"neutral","arms":"clasp"},"customer":{"x":860,"snap":true,"look":"right","mouth":"neutral"}},{"at":"l8","w":"सस्ती","associate":{"arms":"explain","mouth":"talk"},"bubble":{"who":"associate","text":"Sir, yeh simple range dekh lijiye."},"delay":2.4},{"at":"l8","w":"क्लाइंट","bubble":null,"associate":{"arms":"clasp","mouth":"neutral"},"delay":3.69}]},"freeze":{"at":"l8","w":"ज़रूरत","callouts":[{"x":0.62,"y":0.42,"rx":0.73,"ry":0.44,"text":"Andaaze se range","tone":"red","side":"right","rside":"up","at":"l8","w":"ज़रूरत","delay":4.21},{"x":0.37,"y":0.42,"rx":0.22,"ry":0.44,"text":"Pehle zaroorat poochhiye","tone":"lime","side":"left","rside":"down","at":"l8","w":"फिर","delay":5.31}],"delay":4.21},"reel":{"zoom":0.72,"camera":1060,"focusY":500}},
+    {"type":"docshot","from":"l9","push":[1,1.05],"tag":"Sahi tareeka","stamp":{"text":"Wahi visit · sahi tareeke se","delay":0.3},"lowerThird":{"name":"Priya","role":"Client advisor","at":"l9","w":"प्रिया","delay":2.87},"visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"priya","customer":"sharmaji"},"zoom":1.1,"focusY":450,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":-150,"snap":true,"look":"right","mouth":"neutral"}},{"at":"l9","w":"वही","customer":{"x":860},"delay":0.23},{"at":"l9","w":"मुस्कुरा","associate":{"arms":"wave"},"delay":4.41},{"at":"l9","w":"नमस्ते","associate":{"arms":"clasp"},"bubble":{"who":"associate","text":"Namaste, sir. Aaram se dekhiye."},"delay":6.89}]},"reel":{"zoom":0.72,"camera":1060,"focusY":500}},
+    {"type":"docshot","from":"l10","push":[1.02,1.08],"visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"priya","customer":"sharmaji"},"zoom":1.1,"focusY":450,"beats":[{"camera":900,"associate":{"x":1220,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":860,"snap":true,"look":"right","mouth":"smile"}},{"at":"l10","w":"बताते","customer":{"arms":"open"},"bubble":{"who":"customer","text":"Poti ke liye kuch khaas chahiye."},"delay":0.47},{"at":"l10","w":"प्रिया","bubble":null,"customer":{"arms":"down"},"delay":3.4},{"at":"l10","w":"तीन","associate":{"arms":"explain"},"delay":5.72},{"at":"l11","w":"परचेज़","associate":{"arms":"clasp"},"customer":{"arms":"bag"},"delay":0.86},{"at":"l11","w":"आपने","bubble":{"who":"customer","text":"Aapne itni izzat se baat ki. Achha laga."},"delay":3}]},"options":{"items":[{"icon":"sparkle","text":"Pendant","at":"l10","w":"तीन","delay":5.72},{"icon":"star","text":"Jhumke","at":"l10","w":"ऑप्शंस","delay":5.89},{"icon":"heart","text":"Bracelet","at":"l10","w":"दिखाती","delay":6.22}],"pick":{"index":0,"label":"Chuna","at":"l11","w":"परचेज़","delay":0.86}},"reel":{"zoom":0.72,"camera":1040,"focusY":640}},
+    {"type":"docshot","from":"l12","push":[1,1.05],"tag":"Purchase ho ya na ho","visual":{"set":"plate","plate":"fine-jewellery","plateArt":"heritage","cast":{"associate":"priya","customer":"sharmaji"},"zoom":1.1,"focusY":450,"beats":[{"camera":1040,"associate":{"x":1220,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":860,"snap":true,"look":"left","mouth":"smile"}},{"at":"l12","w":"ख़रीदते","camera":560,"customer":{"x":420,"snap":true,"look":"right","arms":"down","mouth":"smile"},"associate":{"x":660,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"delay":1.26},{"at":"l12","w":"क्योंकि","associate":{"arms":"wave"},"customer":{"arms":"wave"},"delay":3.47}]},"reel":{"zoom":0.72,"camera":1060,"focusY":500}},
+    {"type":"doccard","from":"l13","numbered":true,"kicker":"Yaad rakhiye","lines":[{"text":"Kapde nahi, zaroorat dekhiye.","at":"l13","w":"कपड़े","delay":1.01},{"text":"Har client ko ek jaisa samay.","at":"l13","w":"हर","delay":2.89},{"text":"Aur ek jaisi izzat.","at":"l13","w":"और","delay":4.96}]}
+  ]
 }

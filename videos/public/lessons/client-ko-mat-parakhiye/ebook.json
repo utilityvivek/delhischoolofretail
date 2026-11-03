@@ -1,0 +1,70 @@
+{
+  "title": "Never Judge a Client by Appearance",
+  "subtitle": "Kapde, umar, bhasha ya gaadi se client ko mat parakhiye. Har client ko ek jaisa welcome, ek jaisa samay aur ek jaisi izzat.",
+  "learn": [
+    "Andaaza lagana luxury service mein galti kyun hai",
+    "Teen aam galtiyan aur unki jagah kya karein",
+    "Har client ke saath ek jaisa standard kaise rakhein"
+  ],
+  "readTime": "5 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Never Judge a Client by Appearance",
+  "pages": [
+    {
+      "blocks": [
+        { "t": "h", "num": "01", "label": "Shuruaat", "title": "Ek simple kurta, ek galat andaaza" },
+        { "t": "story", "icon": "store", "text": "Subah saadhe gyaarah baje, ek jewellery boutique. Sharma ji simple kurte aur chappal mein aate hain. Counter par associate phone mein vyast hai, aur unhein dekh kar bhi dhyaan nahi deta. Sharma ji thodi der rukte hain aur chale jaate hain. Agle din pata chalta hai, unhone paas ke store se ek bada purchase kiya." },
+        { "t": "p", "text": "Associate ne kuch bura nahi kaha. Usne bas ek andaaza lagaya: 'yeh nahi khareedenge.' Luxury retail mein yahi andaaza sabse mehenga padta hai. Kai high-value clients bilkul simple dikhte hain, aur jo bahut stylish dikhe, woh shayad sirf dekhne aaya ho. Kapde, umar, bhasha aur gaadi client ki zaroorat nahi batate." },
+        { "t": "signals", "title": "Client ke baare mein asli jaankari kahan se milti hai", "items": [
+          { "color": "red", "title": "Kapde, joote, gaadi, umar", "text": "Inse na paisa pata chalta hai, na khareedne ka irada. In par service tay mat kijiye." },
+          { "color": "yellow", "title": "Bhasha aur lehja", "text": "Yeh sirf batata hai ki client kis bhasha mein aaram se baat karta hai. Usi bhasha mein jawab dijiye, bas." },
+          { "color": "green", "title": "Client ki baat aur sawaal", "text": "Zaroorat yahin se samajh aati hai: kiske liye, kis mauke ke liye, kya pasand hai.", "say": "Kya aap kisi khaas mauke ke liye dekh rahe hain?" }
+        ] }
+      ]
+    },
+    {
+      "blocks": [
+        { "t": "h", "num": "02", "label": "Teen galtiyan", "title": "Andaaze ki jagah standard" },
+        { "t": "swapline", "title": "Galti, aur uski jagah kya karein", "rows": [
+          { "bad": "Simple kapde dekh kar dhyaan na dena", "good": "Har client ko turant, muskura kar welcome", "why": "Galti 1: andaaza. Kam service bhi galat hai." },
+          { "bad": "Stylish client ke aage-peeche rehna, baaki intezaar karein", "good": "Har client ko ek jaisa samay", "why": "Zyada service bhi andaaze se hi aati hai." },
+          { "bad": "Client ki Hindi ya English se uski 'class' tay karna", "good": "Client ki bhasha mein aaram se jawab", "why": "Galti 2: bhasha se parakhna." },
+          { "bad": "Bina poochhe sasti range saamne rakh dena", "good": "Pehle zaroorat poochhiye, phir sahi range", "why": "Galti 3: range ka faisla client ka hai, aapka nahi." }
+        ] },
+        { "t": "takes", "title": "Wahi visit, do take", "takes": [
+          { "n": 1, "good": false, "label": "Andaaze se", "line": "\"Sir, yeh simple range dekh lijiye.\"", "notes": ["Kapdon se range tay ki", "Zaroorat poochhi hi nahi", "Client ko lagta hai: mujhe parakha gaya"] },
+          { "n": 2, "good": true, "label": "Standard se", "line": "\"Namaste, sir. Aaram se dekhiye. Kisi khaas mauke ke liye dekh rahe hain?\"", "notes": ["Wahi welcome jo har client ko", "Pehle sawaal, phir options", "Client ko lagta hai: meri izzat hui"] }
+        ] }
+      ]
+    },
+    {
+      "blocks": [
+        { "t": "h", "num": "03", "label": "Floor par", "title": "Aap kya karenge?" },
+        { "t": "quiz", "title": "Chaar sthitiyan", "items": [
+          { "q": "Ek bujurg client chappal mein aate hain aur shaant khade hain. Aap kya karenge?" },
+          { "q": "Ek client sirf Hindi mein baat karte hain. Aapka product training English mein hua hai. Aap kya karenge?" },
+          { "q": "Ek bahut stylish client aaye, saath hi ek simple dikhne wala client bhi. Aap kise pehle dekhenge?" },
+          { "q": "Client ne poore samay dekha, par kuch nahi khareeda. Vida kaise karenge?" }
+        ] },
+        { "t": "answers", "title": "Uttar", "items": [
+          "Turant muskura kar welcome kijiye: 'Namaste, aaram se dekhiye.' Phir poochhiye kisi khaas mauke ke liye dekh rahe hain.",
+          "Hindi mein hi aaram se samjhaiye. Product ke English shabd zaroori hon toh saath mein unka matlab bhi bataiye.",
+          "Jo pehle aaya, use pehle. Doosre ko turant acknowledge kijiye: 'Main ek minute mein aapke paas aati hoon.'",
+          "Utni hi izzat se, darwaze tak: 'Aane ke liye shukriya. Jab chahein, phir aaiye.' Aaj ki achhi visit kal ka bharosa hai."
+        ] },
+        { "t": "pocketcard", "title": "Jeb ke liye", "head": "Har client, ek jaisa standard", "steps": [
+          { "t": "Welcome", "say": "\"Namaste, aaram se dekhiye.\"" },
+          { "t": "Poochhiye", "say": "\"Kisi khaas mauke ke liye dekh rahe hain?\"" },
+          { "t": "Suniye", "say": "Poori baat, bina beech mein kaate." },
+          { "t": "Dikhaiye", "say": "Zaroorat ke hisaab se do-teen options." }
+        ], "backHead": "Har visit ke baad khud se poochhiye", "checks": [
+          "Kya maine kapdon ya umar se andaaza lagaya?",
+          "Kya maine client ki bhasha mein baat ki?",
+          "Kya range client ki zaroorat se chuni?",
+          "Kya bina purchase wale client ko bhi wahi vida di?"
+        ] },
+        { "t": "rule", "text": "Kapde nahi, zaroorat dekhiye.", "hl": "zaroorat", "sub": "Har client ko ek jaisa samay, aur ek jaisi izzat" }
+      ]
+    }
+  ]
+}
