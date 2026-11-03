@@ -1351,10 +1351,11 @@
           "n": 4,
           "title": "The Informed Client: Researched Online, Shopped Abroad",
           "slug": "informed-client",
-          "pdf": null,
+          "pdf": "Card: research ke upar value",
           "review": false,
-          "status": "todo",
-          "titleHi": "Client pehle se sab jaanta hai"
+          "status": "done",
+          "titleHi": "Client pehle se sab jaanta hai",
+          "lessonSlug": "informed-client"
         },
         {
           "n": 5,

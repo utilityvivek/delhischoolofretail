@@ -1,0 +1,185 @@
+{
+  "title": "The Informed Client: Researched Online, Shopped Abroad",
+  "subtitle": "Aaj ka luxury client research karke aata hai. Aapka kaam brochure dohraana nahi, woh value jodna hai jo screen nahi de sakti.",
+  "learn": [
+    "Research karke aaye client ke saath baat kahan se shuru karein",
+    "Woh chaar cheezein jo sirf store de sakta hai",
+    "Bahar ke price par behas ke bina value kaise samjhaayein"
+  ],
+  "readTime": "5 minute",
+  "cover": "lime",
+  "lesson": "Micro-lesson · The Informed Client",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "\"Yeh sab maine online padh liya hai\""
+        },
+        {
+          "t": "story",
+          "icon": "phone",
+          "text": "Shaam saat baje, ek watch boutique. Sneha ek model ke baare mein poochhti hain, aur Vikram brand ki history sunaane lagte hain. Sneha muskura kar phone dikhati hain: reviews padh liye hain, Dubai ka price bhi check kiya hai, aur do models shortlist hain. Unhein Vikram se kuch naya sunna hai."
+        },
+        {
+          "t": "p",
+          "text": "Aaj ka luxury client aksar research karke aata hai: brand ki kahani, specs, reviews, aur kai baar doosre shehron ya deshon ke price bhi. Jo baatein woh pehle se jaanta hai, unhein dohraana uska samay lena hai. Advisor ki value wahan hai jahan screen ruk jaati hai."
+        },
+        {
+          "t": "two",
+          "leftTitle": "Inhein dohraane ki zaroorat nahi",
+          "left": [
+            "Brand ki history aur kahani",
+            "Specs aur photos",
+            "Reviews aur ratings",
+            "Doosre market ka price"
+          ],
+          "rightTitle": "Yeh sirf store de sakta hai",
+          "right": [
+            "Haath mein weight aur finish ka feel",
+            "Sahi fit aur strap adjustment",
+            "Authorised warranty aur servicing",
+            "Ek advisor jo saalon tak saath rahe"
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Chaar kadam",
+          "title": "Research ke upar value"
+        },
+        {
+          "t": "steps4",
+          "items": [
+            {
+              "t": "Poochhiye, kya pata hai",
+              "d": "Client ki research se shuru kijiye, aur baat wahin se aage badhaiye.",
+              "say": "Aapne kaunsa model dekha hai? Kya pasand aaya?",
+              "avoid": "Bina poochhe brand history sunaana"
+            },
+            {
+              "t": "Woh dikhaiye jo online nahi",
+              "d": "Watch kalaai par try karwaiye: weight, finish, fit aur strap.",
+              "say": "Ek baar pehen kar dekhiye, size ka asli andaaza hoga.",
+              "avoid": "Sirf specs aur photos ki baat"
+            },
+            {
+              "t": "Store ki service bataiye",
+              "d": "Authorised warranty, servicing, aur ek advisor jo saalon tak saath rahe.",
+              "say": "Iski servicing aur warranty hum yahin sambhaalte hain.",
+              "avoid": "Service ko 'baad ki baat' samajhna"
+            },
+            {
+              "t": "Price par behas nahi",
+              "d": "Bahar ke price ko galat mat kahiye. Farq shaanti se samjhaiye.",
+              "say": "Prices market ke hisaab se alag hote hain. Yahan authorised warranty aur local service milti hai.",
+              "avoid": "Doosre market ya store ki burai karna"
+            }
+          ]
+        },
+        {
+          "t": "dialog",
+          "title": "Jab client aapse zyada jaane",
+          "lines": [
+            [
+              "Client",
+              "Is model ka naya version aaya hai na? Usme kya badla hai?",
+              "l"
+            ],
+            [
+              "Advisor",
+              "Achha sawaal hai. Main abhi brand se confirm karke batata hoon, taaki aapko sahi jaankari mile.",
+              "r"
+            ],
+            [
+              "Client",
+              "Theek hai.",
+              "l"
+            ],
+            [
+              "Advisor",
+              "Tab tak aap yeh wala pehen kar dekhiye. Iska size photos se kaafi alag lagta hai.",
+              "r"
+            ]
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Seekhiye, aur sach bataiye",
+          "text": "Client aapse zyada jaane, toh achhi baat hai: unse seekhiye. Jo pata na ho, andaaze se mat bataiye. 'Main confirm karke batata hoon' kehna bharosa badhaata hai."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Floor par",
+          "title": "Aap kya kahenge?"
+        },
+        {
+          "t": "scenario",
+          "title": "Teen sthitiyan, apna jawab likhiye",
+          "items": [
+            {
+              "who": "Client",
+              "text": "Yeh model Dubai mein kam price par mil raha tha.",
+              "asks": [
+                "Aap kya kahenge?"
+              ]
+            },
+            {
+              "who": "Client",
+              "text": "Maine iske saare reviews padh liye hain. Bas size ko lekar confuse hoon.",
+              "asks": [
+                "Aapka agla kadam?"
+              ]
+            },
+            {
+              "who": "Client",
+              "text": "Is model ka power reserve kitna hai? (Aapko pakka nahi pata.)",
+              "asks": [
+                "Aap kya karenge?"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "answers",
+          "title": "Sambhavit uttar",
+          "items": [
+            "Behas nahi: 'Prices market ke hisaab se alag hote hain. Yahan aapko authorised warranty aur local service milti hai.'",
+            "Try karwaiye: 'Ek baar pehen kar dekhiye.' Size aur fit wahi hai jo photos nahi bata sakti.",
+            "Andaaza nahi: 'Main abhi confirm karke batata hoon.' Phir sahi jaankari ke saath laut kar aaiye."
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Self-check: research wale client ke baad",
+          "cols": 2,
+          "items": [
+            "Maine pehle poochha ki client ko kya pata hai",
+            "Maine watch pehen kar dekhne ka mauka diya",
+            "Maine warranty aur servicing samjhaayi",
+            "Maine bahar ke price par behas nahi ki",
+            "Jo pata nahi tha, maine confirm karke bataya",
+            "Maine client se kuch naya seekha"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Price par behas nahi, value par baat.",
+          "hl": "value",
+          "sub": "Pehle poochhiye kya pata hai · Phir woh dikhaiye jo online nahi milta"
+        }
+      ]
+    }
+  ]
+}
