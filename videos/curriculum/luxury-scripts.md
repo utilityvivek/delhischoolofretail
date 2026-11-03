@@ -86,7 +86,7 @@ Male narrator (ElevenLabs). Paste each lesson's prompt file exactly as it is, in
 3. **[confident]** Luxury retail mein aapki bhasha aur etiquette bhi product ka hissa hain. Chaliye, chaar baatein dekhte hain.
 4. **[warmly]** Pehli: sambodhan. 'Sir' ya 'Ma'am' se shuru kijiye. Client naam batayein, toh 'Meera ji' jaise, izzat ke saath naam lijiye.
 5. **[calm]** Doosri: shabdon ka chunaav. 'Sasta' nahi, 'entry piece'. Aur 'Kya chahiye?' ki jagah: 'Main aapki kaise madad kar sakta hoon?'
-6. **[calm]** Teesri: body language. Seedhe khade rahiye, haath aage, aur client se thodi doori. Phone aur jaldbaazi, bilkul nahi.
+6. **[calm]** Teesri: body language. Seedhe khade rahiye, haath saamne, aur client se thodi doori. Phone aur jaldbaazi, bilkul nahi.
 7. **[serious]** Chauthi: awaaz. Dheemi, saaf aur garmjoshi bhari. Luxury store mein sabse tez awaaz kabhi associate ki nahi honi chahiye.
 8. **[confident]** Aur client jis bhasha mein baat karein, usi mein jawab dijiye. Hindi, English, ya dono. Client ka comfort pehle.
 9. **[warmly]** Ab Harpreet ka tareeka. 'Good afternoon, ma'am. Welcome. Main Harpreet hoon. Aaram se dekhiye, main yahin hoon.'
