@@ -6,104 +6,34 @@
   "lessonLabel": "Micro-lesson",
   "mode": "doc",
   "voiceover": "voiceover.mp3",
-  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "voice": "Babli (ElevenLabs) · owner upload",
+  "musicVolume": 0.12,
   "lines": [
-    {
-      "id": "l1",
-      "tag": "serious",
-      "text": "Nikhil ek leather briefcase dekhte hain. Ritu kehti hain: 'Sir, yeh bahut premium hai. Bahut log lete hain.' Nikhil ko kuch samajh nahi aata.",
-      "say": "निखिल एक लेदर ब्रीफ़केस देखते हैं। रितु कहती हैं: 'सर, यह बहुत प्रीमियम है। बहुत लोग लेते हैं।' निखिल को कुछ समझ नहीं आता।",
-      "start": 0,
-      "end": 10.91
-    },
-    {
-      "id": "l2",
-      "tag": "calm",
-      "text": "'Premium' kehna aasaan hai. Par client jaanna chahta hai ki yeh premium kyun hai.",
-      "say": "'प्रीमियम' कहना आसान है। पर क्लाइंट जानना चाहता है कि यह प्रीमियम क्यों है।",
-      "start": 11.51,
-      "end": 17.87
-    },
-    {
-      "id": "l3",
-      "tag": "confident",
-      "text": "Luxury mein har product ki ek kahani hoti hai: material, banane ka tareeka, aur brand ki heritage. Wahi kahani value samjhaati hai.",
-      "say": "लग्ज़री में हर प्रोडक्ट की एक कहानी होती है: मटीरियल, बनाने का तरीक़ा, और ब्रांड की हेरिटेज। वही कहानी वैल्यू समझाती है।",
-      "start": 18.47,
-      "end": 28.47
-    },
-    {
-      "id": "l4",
-      "tag": "calm",
-      "text": "Pehla: material. Kaunsa leather, aur uski khaasiyat kya hai. Jaise, full-grain leather samay ke saath aur sundar dikhta hai.",
-      "say": "पहला: मटीरियल। कौनसा लेदर, और उसकी ख़ासियत क्या है। जैसे, फ़ुल-ग्रेन लेदर समय के साथ और सुंदर दिखता है।",
-      "start": 29.07,
-      "end": 37.71
-    },
-    {
-      "id": "l5",
-      "tag": "calm",
-      "text": "Doosra: craftsmanship. Haath ki silai, baarik finishing, aur kaam ki mehnat. Client ko woh detail chhoo kar dikhaiye.",
-      "say": "दूसरा: क्राफ़्ट्समैनशिप। हाथ की सिलाई, बारीक फ़िनिशिंग, और काम की मेहनत। क्लाइंट को वो डिटेल छू कर दिखाइए।",
-      "start": 38.31,
-      "end": 46.49
-    },
-    {
-      "id": "l6",
-      "tag": "confident",
-      "text": "Teesra: heritage. Brand kab se yeh craft kar raha hai, aur uski pehchaan kya hai. Sirf sach, aur sirf brand ki di hui jaankari.",
-      "say": "तीसरा: हेरिटेज। ब्रांड कब से यह क्राफ़्ट कर रहा है, और उसकी पहचान क्या है। सिर्फ़ सच, और सिर्फ़ ब्रांड की दी हुई जानकारी।",
-      "start": 47.09,
-      "end": 58.0
-    },
-    {
-      "id": "l7",
-      "tag": "serious",
-      "text": "Aur dhyaan rakhiye: kahani lambi lecture nahi. Do-teen baatein, jo client ki zaroorat se judi hon.",
-      "say": "और ध्यान रखिए: कहानी लंबी लेक्चर नहीं। दो-तीन बातें, जो क्लाइंट की ज़रूरत से जुड़ी हों।",
-      "start": 58.6,
-      "end": 65.87
-    },
-    {
-      "id": "l8",
-      "tag": "calm",
-      "text": "Client roz travel karte hain? Toh durability aur halke frame ki baat kijiye. Gift hai? Toh packaging aur personal touch ki.",
-      "say": "क्लाइंट रोज़ ट्रैवल करते हैं? तो ड्यूरेबिलिटी और हल्के फ़्रेम की बात कीजिए। गिफ़्ट है? तो पैकेजिंग और पर्सनल टच की।",
-      "start": 66.47,
-      "end": 76.02
-    },
-    {
-      "id": "l9",
-      "tag": "warmly",
-      "text": "Ab Ritu ka naya tareeka. 'Sir, yeh full-grain leather hai. Dekhiye, iski silai haath se hui hai.' Ritu Nikhil ko edge chhoo kar dekhne deti hain.",
-      "say": "अब रितु का नया तरीक़ा। 'सर, यह फ़ुल-ग्रेन लेदर है। देखिए, इसकी सिलाई हाथ से हुई है।' रितु निखिल को एज छू कर देखने देती हैं।",
-      "start": 76.62,
-      "end": 88.44
-    },
-    {
-      "id": "l10",
-      "tag": "calm",
-      "text": "'Aap roz travel karte hain, toh yeh frame halka aur mazboot hai.' Nikhil sawaal poochhte hain, aur Ritu har jawab simple rakhti hain.",
-      "say": "'आप रोज़ ट्रैवल करते हैं, तो यह फ़्रेम हल्का और मज़बूत है।' निखिल सवाल पूछते हैं, और रितु हर जवाब सिंपल रखती हैं।",
-      "start": 89.04,
-      "end": 99.49
-    },
-    {
-      "id": "l11",
-      "tag": "confident",
-      "text": "Nikhil ab sirf price nahi dekh rahe. Woh samajh rahe hain ki is price mein unhein kya mil raha hai.",
-      "say": "निखिल अब सिर्फ़ प्राइस नहीं देख रहे। वो समझ रहे हैं कि इस प्राइस में उन्हें क्या मिल रहा है।",
-      "start": 100.09,
-      "end": 109.18
-    },
-    {
-      "id": "l12",
-      "tag": "confident",
-      "text": "Yaad rakhiye: material, craftsmanship aur heritage. Kahani chhoti, sach, aur client ki zaroorat se judi.",
-      "say": "याद रखिए: मटीरियल, क्राफ़्ट्समैनशिप और हेरिटेज। कहानी छोटी, सच, और क्लाइंट की ज़रूरत से जुड़ी।",
-      "start": 109.78,
-      "end": 116.6
-    }
+    {"id":"l1","tag":"serious","text":"Nikhil ek leather briefcase dekhte hain. Ritu kehti hain: 'Sir, yeh bahut premium hai. Bahut log lete hain.' Nikhil ko kuch samajh nahi aata.","say":"निखिल एक लेदर ब्रीफ़केस देखते हैं। रितु कहती हैं: 'सर, यह बहुत प्रीमियम है। बहुत लोग लेते हैं।' निखिल को कुछ समझ नहीं आता।","start":0,"end":9.26,"marks":[[0,0.337,5],[0.366,0.501,2],[0.513,0.783,4],[0.806,1.413,9],[1.465,1.802,5],[1.832,2.101,3],[2.646,2.883,4],[2.903,3.139,4],[3.16,3.396,3],[3.866,4.183,2],[4.422,4.556,2],[4.567,4.834,4],[4.857,5.39,8],[5.437,5.637,2],[5.988,6.312,4],[6.34,6.582,3],[6.603,6.926,4],[6.955,7.359,3],[7.394,7.798,5],[7.833,7.995,2],[8.009,8.251,3],[8.272,8.514,3],[8.536,8.859,4],[8.887,9.21,3]]},
+    {"id":"l2","tag":"calm","text":"'Premium' kehna aasaan hai. Par client jaanna chahta hai ki yeh premium kyun hai.","say":"'प्रीमियम' कहना आसान है। पर क्लाइंट जानना चाहता है कि यह प्रीमियम क्यों है।","start":9.963,"end":15.116,"marks":[[10.003,10.701,8],[10.762,11.041,4],[11.065,11.344,4],[11.369,11.578,2],[12.107,12.24,2],[12.252,12.719,7],[12.76,13.094,5],[13.123,13.457,5],[13.486,13.62,2],[13.631,13.765,2],[13.777,13.91,2],[13.922,14.456,8],[14.503,14.837,5],[14.866,15.066,2]]},
+    {"id":"l3","tag":"confident","text":"Luxury mein har product ki ek kahani hoti hai: material, banane ka tareeka, aur brand ki heritage. Wahi kahani value samjhaati hai.","say":"लग्ज़री में हर प्रोडक्ट की एक कहानी होती है: मटीरियल, बनाने का तरीक़ा, और ब्रांड की हेरिटेज। वही कहानी वैल्यू समझाती है।","start":15.604,"end":24.759,"marks":[[15.644,16.137,7],[16.179,16.391,3],[16.409,16.55,2],[16.562,17.125,8],[17.174,17.315,2],[17.327,17.467,2],[17.48,17.832,5],[17.862,18.144,4],[18.168,18.379,2],[18.844,19.476,7],[19.715,20.059,5],[20.089,20.226,2],[20.238,20.72,6],[21.019,21.154,2],[21.166,21.572,6],[21.607,21.742,2],[21.754,22.295,7],[22.755,22.992,3],[23.012,23.407,5],[23.442,23.916,6],[23.957,24.431,6],[24.472,24.709,2]]},
+    {"id":"l4","tag":"calm","text":"Pehla: material. Kaunsa leather, aur uski khaasiyat kya hai. Jaise, full-grain leather samay ke saath aur sundar dikhta hai.","say":"पहला: मटीरियल। कौनसा लेदर, और उसकी ख़ासियत क्या है। जैसे, फ़ुल-ग्रेन लेदर समय के साथ और सुंदर दिखता है।","start":25.336,"end":35.598,"marks":[[25.376,25.666,4],[26.119,26.659,7],[27.238,27.577,5],[27.606,27.945,4],[28.152,28.348,2],[28.365,28.757,4],[28.791,29.478,7],[29.538,29.93,4],[29.964,30.258,2],[30.532,30.996,4],[31.036,32.165,10],[32.264,32.715,4],[32.754,33.093,3],[33.123,33.349,2],[33.368,33.707,3],[33.736,33.962,2],[33.982,34.546,5],[34.596,35.16,5],[35.209,35.548,2]]},
+    {"id":"l5","tag":"calm","text":"Doosra: craftsmanship. Haath ki silai, baarik finishing, aur kaam ki mehnat. Client ko woh detail chhoo kar dikhaiye.","say":"दूसरा: क्राफ़्ट्समैनशिप। हाथ की सिलाई, बारीक फ़िनिशिंग, और काम की मेहनत। क्लाइंट को वो डिटेल छू कर दिखाइए।","start":36.197,"end":42.446,"marks":[[36.237,36.496,5],[36.518,37.251,16],[37.315,37.467,3],[37.481,37.583,2],[37.592,37.897,5],[37.924,38.154,5],[38.174,38.633,9],[38.805,38.92,2],[38.93,39.103,3],[39.118,39.234,2],[39.244,39.59,5],[40.248,40.771,7],[40.816,40.966,2],[40.979,41.128,2],[41.141,41.515,5],[41.547,41.697,2],[41.71,41.859,2],[41.872,42.396,6]]},
+    {"id":"l6","tag":"confident","text":"Teesra: heritage. Brand kab se yeh craft kar raha hai, aur uski pehchaan kya hai. Sirf sach, aur sirf brand ki di hui jaankari.","say":"तीसरा: हेरिटेज। ब्रांड कब से यह क्राफ़्ट कर रहा है, और उसकी पहचान क्या है। सिर्फ़ सच, और सिर्फ़ ब्रांड की दी हुई जानकारी।","start":42.953,"end":51.596,"marks":[[42.993,43.349,5],[43.797,44.353,7],[44.84,45.21,6],[45.243,45.366,2],[45.377,45.5,2],[45.511,45.635,2],[45.645,46.139,8],[46.182,46.306,2],[46.317,46.502,3],[46.518,46.703,2],[46.934,47.065,2],[47.076,47.337,4],[47.36,47.687,5],[47.715,47.976,4],[47.999,48.195,2],[48.653,49.115,6],[49.155,49.386,2],[49.597,49.724,2],[49.735,50.114,6],[50.147,50.526,6],[50.559,50.686,2],[50.697,50.823,2],[50.834,51.024,3],[51.04,51.546,7]]},
+    {"id":"l7","tag":"serious","text":"Aur dhyaan rakhiye: kahani lambi lecture nahi. Do-teen baatein, jo client ki zaroorat se judi hon.","say":"और ध्यान रखिए: कहानी लंबी लेक्चर नहीं। दो-तीन बातें, जो क्लाइंट की ज़रूरत से जुड़ी हों।","start":52.005,"end":58.178,"marks":[[52.045,52.164,2],[52.174,52.471,5],[52.497,52.794,4],[53.279,53.659,5],[53.692,53.996,4],[54.023,54.479,6],[54.519,54.899,4],[55.367,55.755,6],[55.789,56.177,5],[56.372,56.489,2],[56.499,56.907,7],[56.943,57.06,2],[57.07,57.42,6],[57.45,57.567,2],[57.577,57.869,5],[57.894,58.128,3]]},
+    {"id":"l8","tag":"calm","text":"Client roz travel karte hain? Toh durability aur halke frame ki baat kijiye. Gift hai? Toh packaging aur personal touch ki.","say":"क्लाइंट रोज़ ट्रैवल करते हैं? तो ड्यूरेबिलिटी और हल्के फ़्रेम की बात कीजिए। गिफ़्ट है? तो पैकेजिंग और पर्सनल टच की।","start":58.598,"end":66.147,"marks":[[58.638,59.013,7],[59.046,59.26,4],[59.279,59.6,6],[59.628,59.842,4],[59.861,60.075,3],[60.438,60.558,2],[60.568,61.288,12],[61.351,61.471,2],[61.481,61.781,5],[61.807,62.167,6],[62.198,62.318,2],[62.328,62.508,3],[62.524,62.884,5],[63.391,63.689,6],[63.715,63.864,2],[64.313,64.457,2],[64.47,65.047,8],[65.097,65.241,2],[65.254,65.686,6],[65.724,65.868,2],[65.881,66.097,2]]},
+    {"id":"l9","tag":"warmly","text":"Ab Ritu ka naya tareeka. 'Sir, yeh full-grain leather hai. Dekhiye, iski silai haath se hui hai.' Ritu Nikhil ko edge chhoo kar dekhne deti hain.","say":"अब रितु का नया तरीक़ा। 'सर, यह फ़ुल-ग्रेन लेदर है। देखिए, इसकी सिलाई हाथ से हुई है।' रितु निखिल को एज छू कर देखने देती हैं।","start":66.572,"end":76.284,"marks":[[66.612,66.771,2],[66.785,67.103,4],[67.131,67.29,2],[67.304,67.542,3],[67.563,68.12,6],[68.741,69.033,2],[69.289,69.408,2],[69.418,70.012,10],[70.064,70.301,4],[70.322,70.5,2],[70.921,71.213,5],[71.563,71.902,4],[71.932,72.356,5],[72.393,72.647,3],[72.669,72.839,2],[72.853,73.108,3],[73.13,73.469,2],[73.499,73.838,4],[73.867,74.291,5],[74.328,74.498,2],[74.513,74.682,2],[74.697,74.866,2],[74.881,75.051,2],[75.066,75.49,5],[75.526,75.866,4],[75.895,76.234,3]]},
+    {"id":"l10","tag":"calm","text":"'Aap roz travel karte hain, toh yeh frame halka aur mazboot hai.' Nikhil sawaal poochhte hain, aur Ritu har jawab simple rakhti hain.","say":"'आप रोज़ ट्रैवल करते हैं, तो यह फ़्रेम हल्का और मज़बूत है।' निखिल सवाल पूछते हैं, और रितु हर जवाब सिंपल रखती हैं।","start":76.683,"end":84.653,"marks":[[76.723,76.911,2],[76.927,77.178,4],[77.2,77.576,6],[77.609,77.86,4],[77.882,78.133,3],[78.38,78.537,2],[78.551,78.708,2],[78.722,79.194,6],[79.235,79.628,5],[79.662,79.819,2],[79.833,80.305,6],[80.346,80.661,2],[80.688,81.081,5],[81.115,81.43,4],[81.457,81.851,5],[81.885,82.199,3],[82.485,82.643,2],[82.657,82.973,4],[83,83.158,2],[83.172,83.488,4],[83.515,83.91,5],[83.944,84.26,4],[84.287,84.603,3]]},
+    {"id":"l11","tag":"confident","text":"Nikhil ab sirf price nahi dekh rahe. Woh samajh rahe hain ki is price mein unhein kya mil raha hai.","say":"निखिल अब सिर्फ़ प्राइस नहीं देख रहे। वो समझ रहे हैं कि इस प्राइस में उन्हें क्या मिल रहा है।","start":84.989,"end":90.803,"marks":[[85.029,85.341,5],[85.368,85.493,2],[85.504,85.878,6],[85.911,86.285,6],[86.317,86.567,4],[86.589,86.776,3],[86.792,87.042,3],[87.451,87.593,2],[87.605,87.818,3],[87.837,88.05,3],[88.068,88.282,3],[88.3,88.442,2],[88.455,88.597,2],[88.609,89.035,6],[89.072,89.285,3],[89.304,89.73,6],[89.767,90.051,4],[90.076,90.289,3],[90.308,90.521,3],[90.539,90.753,2]]},
+    {"id":"l12","tag":"confident","text":"Yaad rakhiye: material, craftsmanship aur heritage. Kahani chhoti, sach, aur client ki zaroorat se judi.","say":"याद रखिए: मटीरियल, क्राफ़्ट्समैनशिप और हेरिटेज। कहानी छोटी, सच, और क्लाइंट की ज़रूरत से जुड़ी।","start":91.118,"end":98.843,"marks":[[91.158,91.384,3],[91.404,91.781,4],[92.169,92.757,7],[93.063,94.027,16],[94.111,94.232,2],[94.242,94.724,7],[95.189,95.614,5],[95.651,96.077,4],[96.425,96.819,2],[97.124,97.249,2],[97.26,97.698,7],[97.736,97.862,2],[97.873,98.248,6],[98.281,98.406,2],[98.417,98.793,5]]}
   ],
-  "scenes": []
+  "scenes": [
+    {"type":"docshot","from":"l1","push":[1,1.05],"tag":"Udaaharan","stamp":{"text":"Leather boutique · Shaam 6:30","delay":0.3},"visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"ritu","customer":"nikhil"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"neutral","arms":"open"}},{"at":"l1","w":"रितु","associate":{"arms":"open","mouth":"talk"},"bubble":{"who":"associate","text":"Sir, yeh bahut premium hai. Bahut log lete hain."},"delay":2.65},{"at":"l1","w":"निखिल","n":2,"associate":{"arms":"clasp","mouth":"smile"},"customer":{"arms":"fold","mouth":"neutral"},"bubble":{"who":"customer","text":"Hmm... premium kyun?"},"delay":7.39}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"doccard","from":"l2","kicker":"'Premium' kehna aasaan hai","lines":[{"text":"Par client poochhta hai:","at":"l2","w":"पर","delay":2.14},{"text":"Premium kyun?","at":"l2","w":"क्यों","delay":4.54}]},
+    {"type":"stepcard","from":"l3","kicker":"Har product ki kahani","steps":["Material","Craftsmanship","Heritage"],"reveal":[{"at":"l3","w":"मटीरियल","delay":3.24},{"at":"l3","w":"बनाने","delay":4.11},{"at":"l3","w":"हेरिटेज","delay":6.15}]},
+    {"type":"docshot","from":"l4","push":[1,1.05],"tracker":{"labels":["Material","Craftsmanship","Heritage"],"active":0},"visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"neha","customer":"aditya"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l4","w":"कौनसा","associate":{"arms":"explain"},"delay":1.9},{"at":"l4","w":"फ़ुल-ग्रेन","associate":{"arms":"open"},"delay":5.7}]},"notes":{"title":"Material","items":[{"text":"Kaunsa leather?","at":"l4","w":"कौनसा","delay":1.9},{"text":"Uski khaasiyat kya?","at":"l4","w":"ख़ासियत","delay":3.46},{"text":"Full-grain: samay ke saath aur sundar","at":"l4","w":"फ़ुल-ग्रेन","delay":5.7}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docshot","from":"l5","push":[1.02,1.08],"tracker":{"labels":["Material","Craftsmanship","Heritage"],"active":1},"visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"neha","customer":"aditya"},"zoom":1.1,"focusY":450,"beats":[{"camera":960,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l5","w":"हाथ","associate":{"arms":"explain"},"delay":1.12},{"at":"l5","w":"छू","customer":{"arms":"open"},"associate":{"arms":"clasp"},"delay":5.35}]},"options":{"items":[{"icon":"hands","text":"Haath ki silai","at":"l5","w":"हाथ","delay":1.12},{"icon":"sparkle","text":"Baarik finishing","at":"l5","w":"बारीक","delay":1.73},{"icon":"star","text":"Kaam ki mehnat","at":"l5","w":"मेहनत","delay":3.05}]},"reel":{"zoom":0.72,"camera":1080,"focusY":640}},
+    {"type":"docshot","from":"l6","push":[1,1.05],"tracker":{"labels":["Material","Craftsmanship","Heritage"],"active":2},"visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"neha","customer":"aditya"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l6","w":"ब्रांड","associate":{"arms":"explain"},"delay":1.89},{"at":"l6","w":"सिर्फ़","associate":{"arms":"clasp"},"delay":5.7}]},"notes":{"title":"Heritage","items":[{"text":"Kab se yeh craft?","at":"l6","w":"कब","delay":2.29},{"text":"Brand ki pehchaan","at":"l6","w":"पहचान","delay":4.41},{"text":"Sirf sach, sirf brand ki jaankari","at":"l6","w":"सिर्फ़","delay":5.7}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docredact","from":"l7","kicker":"Kahani, lecture nahi","rows":[{"bad":"Das minute ka lecture","good":"Do-teen baatein","at":"l7","w":"लंबी","fixAt":"l7","fixDelay":3.36,"delay":1.69},{"bad":"Har feature ki lambi list","good":"Jo client ki zaroorat se jude","at":"l7","w":"लेक्चर","fixAt":"l7","fixDelay":5.06,"delay":2.02}]},
+    {"type":"docsplit","from":"l8","left":{"label":"Roz travel","caption":"Durability · halka frame","tone":"lime","visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"neha","customer":"aditya"},"zoom":1.3,"focusY":480,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile","arms":"bag"}}]}},"right":{"label":"Gift","caption":"Packaging · personal touch","tone":"lime","visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"neha","customer":"malini"},"zoom":1.3,"focusY":480,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"box"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}}]}},"focus":[{"side":"left","at":"l8","w":"क्लाइंट","delay":0.04},{"side":"right","at":"l8","w":"गिफ़्ट","delay":4.79}]},
+    {"type":"docshot","from":"l9","push":[1,1.05],"tag":"Sahi tareeka","stamp":{"text":"Ritu ka naya tareeka","delay":0.3},"lowerThird":{"name":"Ritu","role":"Client advisor","at":"l9","w":"रितु","delay":0.21},"visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"ritu","customer":"nikhil"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l9","w":"सर","associate":{"arms":"open","mouth":"talk"},"bubble":{"who":"associate","text":"Sir, yeh full-grain leather hai."},"delay":2.17},{"at":"l9","w":"देखिए","associate":{"arms":"explain"},"bubble":{"who":"associate","text":"Dekhiye, iski silai haath se hui hai."},"delay":4.35},{"at":"l9","w":"एज","bubble":null,"associate":{"arms":"clasp","mouth":"smile"},"customer":{"arms":"open","mouth":"smile"},"delay":7.94}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docshot","from":"l10","push":[1,1.05],"visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"ritu","customer":"nikhil"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l10","w":"आप","associate":{"arms":"open","mouth":"talk"},"bubble":{"who":"associate","text":"Aap roz travel karte hain, toh yeh frame halka aur mazboot hai."},"delay":0.04},{"at":"l10","w":"निखिल","associate":{"arms":"clasp","mouth":"smile"},"customer":{"arms":"open"},"bubble":{"who":"customer","text":"Lock kaise khulta hai?"},"delay":4},{"at":"l10","w":"रितु","customer":{"arms":"down"},"associate":{"arms":"explain"},"bubble":{"who":"associate","text":"Bas yeh button. Itna hi."},"delay":5.97}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docshot","from":"l11","push":[1.02,1.08],"visual":{"set":"plate","plate":"leather-goods","plateArt":"nordic","cast":{"associate":"ritu","customer":"nikhil"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l11","w":"समझ","customer":{"arms":"fold","mouth":"smile"},"delay":2.62}]},"notes":{"title":"Is price mein","items":[{"text":"Full-grain leather","at":"l11","w":"समझ","delay":2.62},{"text":"Haath ki silai","at":"l11","w":"इस","delay":3.47},{"text":"Halka, mazboot frame","at":"l11","w":"मिल","delay":5.09}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"doccard","from":"l12","numbered":true,"kicker":"Yaad rakhiye","lines":[{"text":"Material.","at":"l12","w":"मटीरियल","delay":1.05},{"text":"Craftsmanship.","at":"l12","w":"क्राफ़्ट्समैनशिप","delay":1.95},{"text":"Heritage.","at":"l12","w":"हेरिटेज","delay":3.12},{"text":"Kahani chhoti, sach, aur zaroorat se judi.","at":"l12","w":"कहानी","delay":4.07}]}
+  ]
 }

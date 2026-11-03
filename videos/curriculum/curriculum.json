@@ -1371,10 +1371,11 @@
           "n": 6,
           "title": "Telling the Story: Craftsmanship, Materials and Heritage",
           "slug": "product-ki-kahani",
-          "pdf": null,
+          "pdf": "Worksheet: apne product ki kahani",
           "review": false,
-          "status": "todo",
-          "titleHi": "Product ki kahani"
+          "status": "done",
+          "titleHi": "Product ki kahani",
+          "lessonSlug": "product-ki-kahani"
         },
         {
           "n": 7,

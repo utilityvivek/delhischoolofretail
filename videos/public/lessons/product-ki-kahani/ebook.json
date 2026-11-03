@@ -1,0 +1,195 @@
+{
+  "title": "Telling the Story: Craftsmanship, Materials and Heritage",
+  "subtitle": "'Premium' kehna aasaan hai. Luxury client jaanna chahta hai ki yeh premium kyun hai: material, craftsmanship aur heritage.",
+  "learn": [
+    "Product ki kahani ke teen hisse",
+    "Kahani ko chhota, sach aur client ki zaroorat se juda kaise rakhein",
+    "Apne store ke product ki kahani kaise taiyaar karein"
+  ],
+  "readTime": "5 minute",
+  "cover": "ink",
+  "lesson": "Micro-lesson · Telling the Story",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "\"Bahut premium hai\""
+        },
+        {
+          "t": "story",
+          "icon": "bag",
+          "text": "Shaam saadhe chhe baje, ek leather boutique. Nikhil ek briefcase dekhte hain. Ritu kehti hain: 'Sir, yeh bahut premium hai. Bahut log lete hain.' Nikhil sir hilaate hain, par unhein samajh nahi aata ki is briefcase mein khaas kya hai."
+        },
+        {
+          "t": "p",
+          "text": "'Premium', 'best quality', 'bahut log lete hain': yeh shabd kuch nahi batate. Luxury mein har product ki ek kahani hoti hai, aur wahi kahani client ko value samjhaati hai. Kahani ke teen hisse hain: material, craftsmanship aur heritage."
+        },
+        {
+          "t": "fab",
+          "title": "Kahani ke teen hisse, ek briefcase par",
+          "heads": [
+            "Hissa",
+            "Kya bataayein",
+            "Client ke liye matlab"
+          ],
+          "rows": [
+            [
+              "Material",
+              "Full-grain leather",
+              "Samay ke saath aur sundar dikhta hai"
+            ],
+            [
+              "Craftsmanship",
+              "Haath ki silai, baarik finishing",
+              "Mazboot, aur saalon tak saath"
+            ],
+            [
+              "Heritage",
+              "Brand kab se yeh craft kar raha hai (sirf brand ki jaankari)",
+              "Bharosa ki yeh kaam purana aur parkha hua hai"
+            ]
+          ]
+        },
+        {
+          "t": "two",
+          "leftTitle": "Yeh shabd kuch nahi batate",
+          "left": [
+            "\"Bahut premium hai\"",
+            "\"Best quality hai\"",
+            "\"Bahut log lete hain\"",
+            "\"Ekdum top piece hai\""
+          ],
+          "rightTitle": "Yeh batate hain",
+          "right": [
+            "\"Yeh full-grain leather hai\"",
+            "\"Iski silai haath se hui hai\"",
+            "\"Yeh brand leather ke kaam ke liye jaana jaata hai\"",
+            "\"Aapke roz ke travel ke liye yeh halka hai\""
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Kaise sunaayein",
+          "title": "Chhoti, sach, aur zaroorat se judi"
+        },
+        {
+          "t": "trio",
+          "title": "Har hissa, ek line mein",
+          "items": [
+            {
+              "t": "Material",
+              "d": "Kaunsa material, aur uski ek khaasiyat. Bas itna.",
+              "ex": "Sir, yeh full-grain leather hai. Samay ke saath iska rang aur sundar hota hai."
+            },
+            {
+              "t": "Craftsmanship",
+              "d": "Ek detail jo client chhoo kar dekh sake: silai, edge, finishing.",
+              "ex": "Dekhiye, iski silai haath se hui hai. Edge chhoo kar dekhiye."
+            },
+            {
+              "t": "Heritage",
+              "d": "Brand ki pehchaan, sirf training ya brand ki di hui jaankari se. Andaaze se kabhi nahi.",
+              "ex": "Yeh brand leather ke kaam ke liye jaana jaata hai. Brand ki details main aapko dikha sakti hoon."
+            }
+          ]
+        },
+        {
+          "t": "pairs",
+          "title": "Kahani ko zaroorat se jodiye",
+          "items": [
+            {
+              "cat": "Zaroorat",
+              "main": "Roz travel",
+              "adds": [
+                "Durability",
+                "Halka frame"
+              ]
+            },
+            {
+              "cat": "Zaroorat",
+              "main": "Gift",
+              "adds": [
+                "Packaging",
+                "Personal touch"
+              ]
+            },
+            {
+              "cat": "Zaroorat",
+              "main": "Office meetings",
+              "adds": [
+                "Classic look",
+                "Documents ki jagah"
+              ]
+            },
+            {
+              "cat": "Zaroorat",
+              "main": "Khaas mauka",
+              "adds": [
+                "Rang aur finish",
+                "Matching accessories"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Lecture nahi",
+          "text": "Do-teen baatein kaafi hain. Client ka sawaal aaye, tab aur bataiye. Jo pata na ho, use banaiye mat: 'Main confirm karke batati hoon' kahiye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Apne product ki kahani"
+        },
+        {
+          "t": "worksheet",
+          "title": "Ek product chuniye, aur bhariye",
+          "text": "Apne store ka koi ek product lijiye. Har line mein ek chhota, sach jawab likhiye. Phir 30 second mein saathi ko sunaaiye.",
+          "head": [
+            "Sawaal",
+            "Aapka jawab"
+          ],
+          "rows": [
+            "Product ka naam",
+            "Material: kya hai, aur kya khaas hai?",
+            "Craftsmanship: kaunsi detail chhoo kar dikhayenge?",
+            "Heritage: brand ki di hui ek sach baat",
+            "Kis zaroorat se jodenge?"
+          ]
+        },
+        {
+          "t": "checks",
+          "title": "Kahani sunaane se pehle",
+          "cols": 2,
+          "items": [
+            "Maine pehle client ki zaroorat poochhi",
+            "Maine 'premium' ki jagah wajah batayi",
+            "Client ko detail chhoo kar dekhne di",
+            "Heritage mein sirf brand ki jaankari di",
+            "Do-teen baaton mein baat poori ki",
+            "Har jawab simple rakha"
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Kahani chhoti, sach, aur zaroorat se judi.",
+          "hl": "sach",
+          "sub": "Material · Craftsmanship · Heritage"
+        }
+      ]
+    }
+  ]
+}
