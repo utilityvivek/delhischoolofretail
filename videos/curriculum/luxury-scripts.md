@@ -49,7 +49,7 @@ Male narrator (ElevenLabs). Paste each lesson's prompt file exactly as it is, in
 1. **[serious]** Ek jewellery boutique. Sharma ji simple kurte aur chappal mein aate hain. Ek associate unhein dekh kar dhyaan hi nahi deta.
 2. **[calm]** Sharma ji thodi der rukte hain, aur chale jaate hain. Agle din pata chalta hai, unhone paas ke store se ek bada purchase kiya.
 3. **[confident]** Luxury retail ka ek pakka niyam: client ko kapdon, umar, bhasha ya gaadi se mat parakhiye.
-4. **[calm]** Kyunki kai affluent clients bilkul simple dikhte hain. Aur jo bahut stylish dikhe, woh shayad sirf dekhne aaya ho.
+4. **[calm]** Kyunki kai high-value clients bilkul simple dikhte hain. Aur jo bahut stylish dikhe, woh shayad sirf dekhne aaya ho.
 5. **[serious]** Pehli galti: andaaza lagana. Andaaza service ko kam ya zyada kar deta hai, aur dono galat hain.
 6. **[confident]** Har client ko ek jaisa welcome, ek jaisa samay, aur ek jaisi izzat. Yahi standard hai.
 7. **[calm]** Doosri galti: bhasha se parakhna. Client Hindi mein baat karein ya English mein, aap usi bhasha mein aaram se jawab dijiye.
