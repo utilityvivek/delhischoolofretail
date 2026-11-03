@@ -65,7 +65,7 @@ Male narrator (ElevenLabs). Paste each lesson's prompt file exactly as it is, in
 
 1. **[serious]** Sneha ek watch ke baare mein poochhti hain. Vikram brand ki history sunaane lagte hain. Sneha kehti hain: 'Yeh sab maine online padh liya hai.'
 2. **[calm]** Sneha ne reviews dekhe hain, aur Dubai mein price bhi check kiya hai. Ab woh Vikram se kuch naya sunna chahti hain.
-3. **[confident]** Aaj ka luxury client aksar research karke aata hai. Isliye aapka kaam brochure padhna nahi, value jodna hai.
+3. **[confident]** Aaj ka luxury client aksar research karke aata hai. Isliye aapka kaam brochure dohraana nahi, value jodna hai.
 4. **[calm]** Pehla kadam: poochhiye ki unhein kya pehle se pata hai. 'Aapne kaunsa model dekha hai? Kya pasand aaya?'
 5. **[confident]** Doosra: woh dikhaiye jo online nahi milta. Haath mein weight, finish ka feel, sahi fit, aur strap ka adjustment.
 6. **[calm]** Teesra: in-store service ki value bataiye. Authorised warranty, servicing, aur ek advisor jo saalon tak saath rahe.
