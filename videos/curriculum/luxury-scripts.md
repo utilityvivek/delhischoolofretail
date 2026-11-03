@@ -116,7 +116,7 @@ Male narrator (ElevenLabs). Paste each lesson's prompt file exactly as it is, in
 1. **[serious]** Shaam ka rush. Rohit teen clients ke liye counter par paanch watches nikaal dete hain. Thodi der baad, ek watch dikh nahi rahi.
 2. **[calm]** Watch counter ke neeche gir gayi thi, aur mil gayi. Par woh pal store ke liye ek bada risk tha.
 3. **[confident]** High-value pieces ko dikhana ek kala hai, aur unki security ek zimmedaari. Dono saath chalte hain.
-4. **[calm]** Pehla: tray par dikhaiye. Velvet tray, saaf haath, aur brand ke standard ho toh gloves. Piece seedha glass par nahi.
+4. **[calm]** Pehla: tray par dikhaiye. Velvet tray, saaf haath, aur brand ka standard ho toh gloves. Piece seedha glass par nahi.
 5. **[confident]** Doosra: ek client, ek tray, aur gine hue pieces. Store policy ke hisaab se, ek baar mein sirf do ya teen.
 6. **[calm]** Teesra: har piece ki ginti, nikaalte waqt bhi aur wapas rakhte waqt bhi. Aur showcase har baar lock.
 7. **[serious]** Chautha: dhyaan bhatkaane wali situations pehchaaniye. Ek saath kai sawaal, bheed, ya jaldi ki zid. Aise mein shaanti se, ek-ek karke.
