@@ -1,0 +1,185 @@
+{
+  "title": "The Language and Etiquette of Luxury",
+  "subtitle": "Luxury retail mein aapki bhasha aur andaaz bhi product ka hissa hain: sambodhan, shabd, body language aur awaaz.",
+  "learn": [
+    "Client ko izzat se kaise sambodhit karein",
+    "Kaun se shabd chunein, aur kaun se chhodein",
+    "Body language aur awaaz se luxury ka anubhav kaise banta hai"
+  ],
+  "readTime": "5 minute",
+  "cover": "paper",
+  "lesson": "Micro-lesson · The Language and Etiquette of Luxury",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "01",
+          "label": "Shuruaat",
+          "title": "\"Haan ji, boliye\""
+        },
+        {
+          "t": "story",
+          "icon": "chat",
+          "text": "Dopahar teen baje, ek accessories boutique. Meera andar aati hain. Associate phone haath mein liye kehta hai: 'Haan ji, boliye, kya dikhaaun?' Shabd galat nahi the. Par andaaz luxury ka nahi tha, aur Meera ko laga ki woh yahan khaas nahi hain."
+        },
+        {
+          "t": "p",
+          "text": "Luxury client sirf product nahi, poora anubhav khareedta hai. Us anubhav ka bada hissa aapke shabd, aapka khade hone ka tareeka aur aapki awaaz hai. Isliye luxury retail mein bhasha aur etiquette bhi product ka hissa hain."
+        },
+        {
+          "t": "doors",
+          "title": "Wahi baat, do andaaz",
+          "closedTitle": "Mass retail ka andaaz",
+          "closed": [
+            "\"Haan ji, boliye.\"",
+            "\"Kya chahiye?\"",
+            "\"Yeh sasta wala hai.\"",
+            "\"Ruko, abhi aata hoon.\""
+          ],
+          "openTitle": "Luxury ka andaaz",
+          "open": [
+            "\"Good afternoon, ma'am. Welcome.\"",
+            "\"Main aapki kaise madad kar sakta hoon?\"",
+            "\"Yeh hamara entry piece hai.\"",
+            "\"Ek minute dijiye, main abhi aata hoon.\""
+          ]
+        },
+        {
+          "t": "chips",
+          "title": "Luxury floor ke shabd, roz ke liye",
+          "items": [
+            "Client",
+            "Entry piece",
+            "Collection",
+            "Craftsmanship",
+            "Ma'am / Sir",
+            "Naam ke saath 'ji'",
+            "Zaroor",
+            "Aaram se dekhiye",
+            "Main yahin hoon",
+            "Ek minute dijiye",
+            "Shukriya"
+          ]
+        },
+        {
+          "t": "tip",
+          "title": "Phone ka niyam",
+          "text": "Client ke saamne phone na haath mein, na kaan par. Zaroori call ho, toh pehle client se ijaazat lijiye: 'Ek minute dijiye, ma'am.'"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "02",
+          "label": "Chaar baatein",
+          "title": "Andaaz bhi service hai"
+        },
+        {
+          "t": "table",
+          "title": "Kya kijiye, kya kabhi nahi",
+          "head": [
+            "",
+            "Aise",
+            "Kabhi nahi"
+          ],
+          "rows": [
+            [
+              "Sambodhan",
+              "'Sir', 'Ma'am', ya naam ke saath 'ji': 'Meera ji'",
+              "'Bhaiya', 'Aunty', 'Boss', ya bina sambodhan"
+            ],
+            [
+              "Shabd",
+              "'Entry piece', 'Main kaise madad kar sakta hoon?'",
+              "'Sasta', 'Kya chahiye?', 'Haan ji, boliye'"
+            ],
+            [
+              "Body language",
+              "Seedhe khade, haath saamne, client se thodi doori",
+              "Phone haath mein, jaldbaazi, jeb mein haath"
+            ],
+            [
+              "Awaaz",
+              "Dheemi, saaf, garmjoshi bhari",
+              "Store mein sabse tez awaaz aapki"
+            ]
+          ]
+        },
+        {
+          "t": "annotated",
+          "title": "Ek welcome, chaar hisse",
+          "parts": [
+            {
+              "text": "Good afternoon, ma'am.",
+              "label": "Sambodhan"
+            },
+            {
+              "text": "Main Harpreet hoon.",
+              "label": "Apna naam"
+            },
+            {
+              "text": "Aaram se dekhiye,",
+              "label": "Bina pressure"
+            },
+            {
+              "text": "main yahin hoon.",
+              "label": "Saath ka bharosa"
+            }
+          ],
+          "caption": "Chaar chhote hisse, aur client ko pehle pal se lagta hai ki woh khaas hain."
+        },
+        {
+          "t": "tip",
+          "title": "Client ki bhasha, client ka comfort",
+          "text": "Client Hindi mein baat karein, English mein, ya dono mein, aap usi mein jawab dijiye. Bhasha se client ko parakhiye mat; bas unke comfort ke saath chaliye."
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "t": "h",
+          "num": "03",
+          "label": "Abhyaas",
+          "title": "Line badal kar likhiye"
+        },
+        {
+          "t": "worksheet",
+          "title": "Mass retail se luxury tak",
+          "text": "Har line ko luxury ke andaaz mein dobara likhiye. Phir kisi saathi ke saath bol kar dekhiye.",
+          "head": [
+            "Yeh line",
+            "Luxury andaaz mein"
+          ],
+          "rows": [
+            "\"Haan ji, boliye.\"",
+            "\"Yeh sasta wala dekh lo.\"",
+            "\"Ruko, main phone pe hoon.\"",
+            "\"Aur kuch?\"",
+            "\"Yeh wala lo, yeh chalta hai.\""
+          ]
+        },
+        {
+          "t": "answers",
+          "title": "Sambhavit uttar",
+          "items": [
+            "\"Good afternoon, ma'am. Main aapki kaise madad kar sakta hoon?\"",
+            "\"Yeh hamara entry piece hai. Aapko kis mauke ke liye chahiye?\"",
+            "Phone rakh dijiye: \"Maafi chahta hoon, ma'am. Bataiye.\"",
+            "\"Kya main aapko kuch aur dikhaun?\"",
+            "\"Yeh aapke outfit ke saath achha jayega. Ek baar dekh lijiye.\""
+          ]
+        },
+        {
+          "t": "rule",
+          "text": "Andaaz bhi service hai.",
+          "hl": "service",
+          "sub": "Izzat se sambodhan · sahi shabd · shaant body language · client ki bhasha"
+        }
+      ]
+    }
+  ]
+}

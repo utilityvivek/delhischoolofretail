@@ -6,104 +6,34 @@
   "lessonLabel": "Micro-lesson",
   "mode": "doc",
   "voiceover": "voiceover.mp3",
-  "voice": "Owner-generated male narrator (ElevenLabs)",
+  "voice": "Babli (ElevenLabs) · owner upload",
+  "musicVolume": 0.12,
   "lines": [
-    {
-      "id": "l1",
-      "tag": "serious",
-      "text": "Meera boutique mein aati hain. Ek associate kehta hai: 'Haan ji, boliye, kya dikhaaun?' Aur saath mein phone bhi dekh raha hai.",
-      "say": "मीरा बुटीक में आती हैं। एक एसोसिएट कहता है: 'हाँ जी, बोलिए, क्या दिखाऊँ?' और साथ में फ़ोन भी देख रहा है।",
-      "start": 0,
-      "end": 10.0
-    },
-    {
-      "id": "l2",
-      "tag": "calm",
-      "text": "Shabd galat nahi the, par andaaz luxury ka nahi tha. Meera ko laga ki woh yahan khaas nahi hain.",
-      "say": "शब्द ग़लत नहीं थे, पर अंदाज़ लग्ज़री का नहीं था। मीरा को लगा कि वो यहाँ ख़ास नहीं हैं।",
-      "start": 10.6,
-      "end": 19.24
-    },
-    {
-      "id": "l3",
-      "tag": "confident",
-      "text": "Luxury retail mein aapki bhasha aur etiquette bhi product ka hissa hain. Chaliye, chaar baatein dekhte hain.",
-      "say": "लग्ज़री रिटेल में आपकी भाषा और एटिकेट भी प्रोडक्ट का हिस्सा हैं। चलिए, चार बातें देखते हैं।",
-      "start": 19.84,
-      "end": 27.56
-    },
-    {
-      "id": "l4",
-      "tag": "warmly",
-      "text": "Pehli: sambodhan. 'Sir' ya 'Ma'am' se shuru kijiye. Client naam batayein, toh 'Meera ji' jaise, izzat ke saath naam lijiye.",
-      "say": "पहली: संबोधन। 'सर' या 'मैम' से शुरू कीजिए। क्लाइंट नाम बताएँ, तो 'मीरा जी' जैसे, इज़्ज़त के साथ नाम लीजिए।",
-      "start": 28.16,
-      "end": 37.25
-    },
-    {
-      "id": "l5",
-      "tag": "calm",
-      "text": "Doosri: shabdon ka chunaav. 'Sasta' nahi, 'entry piece'. Aur 'Kya chahiye?' ki jagah: 'Main aapki kaise madad kar sakta hoon?'",
-      "say": "दूसरी: शब्दों का चुनाव। 'सस्ता' नहीं, 'एंट्री पीस'। और 'क्या चाहिए?' की जगह: 'मैं आपकी कैसे मदद कर सकता हूँ?'",
-      "start": 37.85,
-      "end": 46.95
-    },
-    {
-      "id": "l6",
-      "tag": "calm",
-      "text": "Teesri: body language. Seedhe khade rahiye, haath saamne, aur client se thodi doori. Phone aur jaldbaazi, bilkul nahi.",
-      "say": "तीसरी: बॉडी लैंग्वेज। सीधे खड़े रहिए, हाथ सामने, और क्लाइंट से थोड़ी दूरी। फ़ोन और जल्दबाज़ी, बिल्कुल नहीं।",
-      "start": 47.55,
-      "end": 55.73
-    },
-    {
-      "id": "l7",
-      "tag": "serious",
-      "text": "Chauthi: awaaz. Dheemi, saaf aur garmjoshi bhari. Luxury store mein sabse tez awaaz kabhi associate ki nahi honi chahiye.",
-      "say": "चौथी: आवाज़। धीमी, साफ़ और गर्मजोशी भरी। लग्ज़री स्टोर में सबसे तेज़ आवाज़ कभी एसोसिएट की नहीं होनी चाहिए।",
-      "start": 56.33,
-      "end": 64.96
-    },
-    {
-      "id": "l8",
-      "tag": "confident",
-      "text": "Aur client jis bhasha mein baat karein, usi mein jawab dijiye. Hindi, English, ya dono. Client ka comfort pehle.",
-      "say": "और क्लाइंट जिस भाषा में बात करें, उसी में जवाब दीजिए। हिंदी, इंग्लिश, या दोनों। क्लाइंट का कंफ़र्ट पहले।",
-      "start": 65.56,
-      "end": 74.2
-    },
-    {
-      "id": "l9",
-      "tag": "warmly",
-      "text": "Ab Harpreet ka tareeka. 'Good afternoon, ma'am. Welcome. Main Harpreet hoon. Aaram se dekhiye, main yahin hoon.'",
-      "say": "अब हरप्रीत का तरीक़ा। 'गुड आफ़्टरनून, मैम। वेलकम। मैं हरप्रीत हूँ। आराम से देखिए, मैं यहीं हूँ।'",
-      "start": 74.8,
-      "end": 82.53
-    },
-    {
-      "id": "l10",
-      "tag": "calm",
-      "text": "Meera ek scarf ke baare mein poochhti hain. Harpreet use ek tray par rakh kar, dono haathon se dikhaate hain.",
-      "say": "मीरा एक स्कार्फ़ के बारे में पूछती हैं। हरप्रीत उसे एक ट्रे पर रख कर, दोनों हाथों से दिखाते हैं।",
-      "start": 83.13,
-      "end": 92.22
-    },
-    {
-      "id": "l11",
-      "tag": "confident",
-      "text": "Baat ke beech Harpreet ek baar bhi phone nahi dekhte, aur Meera ka naam yaad rakhte hain: 'Meera ji, yeh colour aapke outfit ke saath achha jayega.'",
-      "say": "बात के बीच हरप्रीत एक बार भी फ़ोन नहीं देखते, और मीरा का नाम याद रखते हैं: 'मीरा जी, यह कलर आपके आउटफ़िट के साथ अच्छा जाएगा।'",
-      "start": 92.82,
-      "end": 105.09
-    },
-    {
-      "id": "l12",
-      "tag": "confident",
-      "text": "Yaad rakhiye: izzat se sambodhan, sahi shabd, shaant body language, aur client ki bhasha. Andaaz bhi service hai.",
-      "say": "याद रखिए: इज़्ज़त से संबोधन, सही शब्द, शांत बॉडी लैंग्वेज, और क्लाइंट की भाषा। अंदाज़ भी सर्विस है।",
-      "start": 105.69,
-      "end": 113.87
-    }
+    {"id":"l1","tag":"serious","text":"Meera boutique mein aati hain. Ek associate kehta hai: 'Haan ji, boliye, kya dikhaaun?' Aur saath mein phone bhi dekh raha hai.","say":"मीरा बुटीक में आती हैं। एक एसोसिएट कहता है: 'हाँ जी, बोलिए, क्या दिखाऊँ?' और साथ में फ़ोन भी देख रहा है।","start":0,"end":7.431,"marks":[[0,0.293,4],[0.319,0.686,5],[0.718,0.938,3],[0.957,1.177,3],[1.196,1.49,3],[2.007,2.146,2],[2.158,2.644,7],[2.686,2.964,4],[2.988,3.197,2],[3.565,3.971,3],[4.006,4.311,2],[4.63,5.031,5],[5.514,5.712,4],[5.729,6.124,6],[6.159,6.257,2],[6.266,6.414,3],[6.427,6.575,3],[6.588,6.786,4],[6.803,6.902,2],[6.91,7.059,3],[7.071,7.22,3],[7.233,7.381,2]]},
+    {"id":"l2","tag":"calm","text":"Shabd galat nahi the, par andaaz luxury ka nahi tha. Meera ko laga ki woh yahan khaas nahi hain.","say":"शब्द ग़लत नहीं थे, पर अंदाज़ लग्ज़री का नहीं था। मीरा को लगा कि वो यहाँ ख़ास नहीं हैं।","start":8.083,"end":14.541,"marks":[[8.123,8.461,4],[8.491,8.829,4],[8.859,9.197,4],[9.226,9.48,2],[9.838,9.988,2],[10.001,10.45,6],[10.489,11.014,7],[11.059,11.209,2],[11.222,11.522,4],[11.548,11.773,2],[12.288,12.57,4],[12.595,12.736,2],[12.749,12.961,3],[12.979,13.12,2],[13.133,13.274,2],[13.286,13.569,4],[13.594,13.877,4],[13.901,14.184,4],[14.208,14.491,3]]},
+    {"id":"l3","tag":"confident","text":"Luxury retail mein aapki bhasha aur etiquette bhi product ka hissa hain. Chaliye, chaar baatein dekhte hain.","say":"लग्ज़री रिटेल में आपकी भाषा और एटिकेट भी प्रोडक्ट का हिस्सा हैं। चलिए, चार बातें देखते हैं।","start":15.131,"end":21.506,"marks":[[15.171,15.698,7],[15.744,16.121,5],[16.154,16.38,3],[16.399,16.701,4],[16.727,17.028,4],[17.054,17.205,2],[17.218,17.67,6],[17.709,17.86,2],[17.873,18.476,8],[18.528,18.679,2],[18.692,19.144,6],[19.183,19.485,3],[19.959,20.182,4],[20.5,20.658,3],[20.672,20.935,5],[20.958,21.222,5],[21.245,21.456,3]]},
+    {"id":"l4","tag":"warmly","text":"Pehli: sambodhan. 'Sir' ya 'Ma'am' se shuru kijiye. Client naam batayein, toh 'Meera ji' jaise, izzat ke saath naam lijiye.","say":"पहली: संबोधन। 'सर' या 'मैम' से शुरू कीजिए। क्लाइंट नाम बताएँ, तो 'मीरा जी' जैसे, इज़्ज़त के साथ नाम लीजिए।","start":21.976,"end":30.094,"marks":[[22.016,22.304,4],[22.716,23.287,6],[23.785,24.082,2],[24.107,24.256,2],[24.269,24.639,3],[24.671,24.819,2],[24.832,25.129,4],[25.154,25.599,5],[26.07,26.512,7],[26.55,26.74,3],[26.756,27.135,5],[27.43,27.559,2],[27.57,27.893,4],[27.921,28.115,2],[28.131,28.454,4],[28.753,29.158,7],[29.193,29.309,2],[29.319,29.493,3],[29.508,29.682,3],[29.697,30.044,5]]},
+    {"id":"l5","tag":"calm","text":"Doosri: shabdon ka chunaav. 'Sasta' nahi, 'entry piece'. Aur 'Kya chahiye?' ki jagah: 'Main aapki kaise madad kar sakta hoon?'","say":"दूसरी: शब्दों का चुनाव। 'सस्ता' नहीं, 'एंट्री पीस'। और 'क्या चाहिए?' की जगह: 'मैं आपकी कैसे मदद कर सकता हूँ?'","start":30.551,"end":39.115,"marks":[[30.591,31.013,5],[31.424,31.833,6],[31.868,32.004,2],[32.016,32.425,5],[33.043,33.477,5],[33.515,33.825,4],[34.194,34.59,6],[34.625,34.908,3],[35.319,35.475,2],[35.488,35.878,4],[35.911,36.457,5],[36.504,36.66,2],[36.673,36.985,3],[37.402,37.641,3],[37.662,37.901,4],[37.922,38.161,4],[38.181,38.361,3],[38.376,38.496,2],[38.506,38.745,4],[38.766,39.065,3]]},
+    {"id":"l6","tag":"calm","text":"Teesri: body language. Seedhe khade rahiye, haath saamne, aur client se thodi doori. Phone aur jaldbaazi, bilkul nahi.","say":"तीसरी: बॉडी लैंग्वेज। सीधे खड़े रहिए, हाथ सामने, और क्लाइंट से थोड़ी दूरी। फ़ोन और जल्दबाज़ी, बिल्कुल नहीं।","start":39.565,"end":48.059,"marks":[[39.605,39.975,5],[40.356,40.599,4],[40.62,41.166,8],[41.604,41.889,4],[41.914,42.199,4],[42.224,42.58,4],[42.888,43.117,3],[43.137,43.595,5],[43.872,44.007,2],[44.018,44.489,7],[44.53,44.665,2],[44.676,45.013,5],[45.042,45.378,4],[45.828,46.12,4],[46.145,46.291,2],[46.304,47.033,9],[47.342,47.712,7],[47.744,48.009,4]]},
+    {"id":"l7","tag":"serious","text":"Chauthi: awaaz. Dheemi, saaf aur garmjoshi bhari. Luxury store mein sabse tez awaaz kabhi associate ki nahi honi chahiye.","say":"चौथी: आवाज़। धीमी, साफ़ और गर्मजोशी भरी। लग्ज़री स्टोर में सबसे तेज़ आवाज़ कभी एसोसिएट की नहीं होनी चाहिए।","start":48.5,"end":57.861,"marks":[[48.54,48.935,4],[49.385,49.945,5],[50.453,50.954,4],[51.22,51.608,4],[51.642,51.836,2],[51.853,52.629,8],[52.696,53.084,3],[53.564,54.075,7],[54.119,54.484,5],[54.516,54.735,3],[54.754,55.046,4],[55.072,55.364,4],[55.389,55.754,5],[55.786,56.005,3],[56.024,56.535,7],[56.579,56.725,2],[56.738,57.03,4],[57.055,57.347,4],[57.373,57.811,5]]},
+    {"id":"l8","tag":"confident","text":"Aur client jis bhasha mein baat karein, usi mein jawab dijiye. Hindi, English, ya dono. Client ka comfort pehle.","say":"और क्लाइंट जिस भाषा में बात करें, उसी में जवाब दीजिए। हिंदी, इंग्लिश, या दोनों। क्लाइंट का कंफ़र्ट पहले।","start":58.271,"end":65.604,"marks":[[58.311,58.447,2],[58.459,58.936,7],[58.977,59.182,3],[59.2,59.472,4],[59.496,59.7,3],[59.718,59.922,3],[59.94,60.281,4],[60.518,60.7,3],[60.715,60.897,3],[60.912,61.154,4],[61.175,61.537,5],[61.97,62.342,5],[62.575,62.988,7],[63.186,63.306,2],[63.316,63.675,5],[64.118,64.567,7],[64.606,64.734,2],[64.745,65.194,7],[65.233,65.554,4]]},
+    {"id":"l9","tag":"warmly","text":"Ab Harpreet ka tareeka. 'Good afternoon, ma'am. Welcome. Main Harpreet hoon. Aaram se dekhiye, main yahin hoon.'","say":"अब हरप्रीत का तरीक़ा। 'गुड आफ़्टरनून, मैम। वेलकम। मैं हरप्रीत हूँ। आराम से देखिए, मैं यहीं हूँ।'","start":66.026,"end":72.585,"marks":[[66.066,66.195,2],[66.207,66.659,7],[66.699,66.828,2],[66.839,67.292,6],[67.862,68.032,3],[68.046,68.471,9],[68.508,68.666,3],[68.972,69.38,5],[69.775,69.933,3],[69.947,70.318,7],[70.35,70.562,3],[70.972,71.211,4],[71.231,71.35,2],[71.361,71.718,5],[71.993,72.122,3],[72.133,72.305,4],[72.32,72.535,3]]},
+    {"id":"l10","tag":"calm","text":"Meera ek scarf ke baare mein poochhti hain. Harpreet use ek tray par rakh kar, dono haathon se dikhaate hain.","say":"मीरा एक स्कार्फ़ के बारे में पूछती हैं। हरप्रीत उसे एक ट्रे पर रख कर, दोनों हाथों से दिखाते हैं।","start":72.957,"end":78.819,"marks":[[72.997,73.234,4],[73.255,73.373,2],[73.384,73.858,8],[73.899,74.018,2],[74.028,74.265,4],[74.286,74.464,3],[74.479,74.775,5],[74.801,75.038,3],[75.452,75.924,7],[75.965,76.167,3],[76.184,76.319,2],[76.331,76.601,4],[76.624,76.759,2],[76.77,76.905,2],[76.917,77.119,2],[77.293,77.606,5],[77.634,77.947,5],[77.974,78.099,2],[78.11,78.486,6],[78.519,78.769,3]]},
+    {"id":"l11","tag":"confident","text":"Baat ke beech Harpreet ek baar bhi phone nahi dekhte, aur Meera ka naam yaad rakhte hain: 'Meera ji, yeh colour aapke outfit ke saath achha jayega.'","say":"बात के बीच हरप्रीत एक बार भी फ़ोन नहीं देखते, और मीरा का नाम याद रखते हैं: 'मीरा जी, यह कलर आपके आउटफ़िट के साथ अच्छा जाएगा।'","start":79.133,"end":88.957,"marks":[[79.173,79.405,3],[79.426,79.581,2],[79.594,79.826,3],[79.847,80.389,7],[80.436,80.591,2],[80.605,80.837,3],[80.857,81.012,2],[81.026,81.336,4],[81.362,81.672,4],[81.699,82.164,5],[82.495,82.64,2],[82.653,82.944,4],[82.969,83.115,2],[83.127,83.345,3],[83.364,83.583,3],[83.602,83.892,4],[83.918,84.209,3],[84.662,84.934,4],[84.957,85.121,2],[85.356,85.558,2],[85.575,85.877,3],[85.903,86.306,4],[86.341,87.046,7],[87.108,87.309,2],[87.327,87.629,3],[87.655,88.159,5],[88.202,88.907,5]]},
+    {"id":"l12","tag":"confident","text":"Yaad rakhiye: izzat se sambodhan, sahi shabd, shaant body language, aur client ki bhasha. Andaaz bhi service hai.","say":"याद रखिए: इज़्ज़त से संबोधन, सही शब्द, शांत बॉडी लैंग्वेज, और क्लाइंट की भाषा। अंदाज़ भी सर्विस है।","start":89.358,"end":96.483,"marks":[[89.398,89.525,3],[89.536,89.748,4],[89.767,90.063,7],[90.089,90.174,2],[90.181,90.478,6],[90.778,91.012,3],[91.032,91.421,4],[91.817,92.085,4],[92.108,92.376,4],[92.399,93.003,8],[93.299,93.444,2],[93.457,93.965,7],[94.009,94.154,2],[94.167,94.53,4],[94.983,95.46,6],[95.502,95.661,2],[95.675,96.153,6],[96.194,96.433,2]]}
   ],
-  "scenes": []
+  "scenes": [
+    {"type":"docshot","from":"l1","push":[1,1.05],"tag":"Udaaharan","stamp":{"text":"Accessories boutique · Dopahar 3:00","delay":0.3},"visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"rohit","customer":"meera"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"right","mouth":"neutral","arms":"phone"},"customer":{"x":-150,"snap":true,"look":"right","mouth":"neutral"}},{"at":"l1","w":"मीरा","customer":{"x":880},"delay":0},{"at":"l1","w":"कहता","associate":{"look":"left","mouth":"talk"},"bubble":{"who":"associate","text":"Haan ji, boliye, kya dikhaaun?"},"delay":2.69},{"at":"l1","w":"और","associate":{"look":"right","mouth":"neutral"},"customer":{"mouth":"neutral"},"delay":6.16}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docshot","from":"l2","push":[1.04,1],"grade":"mono","tag":"Kya kami thi?","visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"rohit","customer":"meera"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"right","mouth":"neutral","arms":"phone"},"customer":{"x":880,"snap":true,"look":"right","mouth":"neutral"}}]},"freeze":{"at":"l2","w":"अंदाज़","callouts":[{"x":0.63,"y":0.42,"rx":0.76,"ry":0.44,"text":"Phone par dhyaan","tone":"red","side":"right","rside":"up","at":"l2","w":"अंदाज़","delay":1.92},{"x":0.37,"y":0.42,"rx":0.22,"ry":0.44,"text":"'Main khaas nahi?'","tone":"red","side":"left","rside":"down","at":"l2","w":"मीरा","delay":4.21}],"delay":1.92},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"stepcard","from":"l3","kicker":"Andaaz bhi product hai","steps":["Sambodhan","Shabd","Body language","Awaaz"],"reveal":[{"at":"l3","w":"चार","pad":0,"delay":5.37},{"at":"l3","w":"चार","pad":0.2,"delay":5.57},{"at":"l3","w":"चार","pad":0.4,"delay":5.77},{"at":"l3","w":"चार","pad":0.6,"delay":5.97}]},
+    {"type":"docshot","from":"l4","push":[1,1.05],"tag":"Pehli · Sambodhan","visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"neha","customer":"malini"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l4","w":"सर","associate":{"arms":"open","mouth":"talk"},"bubble":{"who":"associate","text":"Good afternoon, ma'am."},"delay":1.81},{"at":"l4","w":"मीरा","associate":{"arms":"clasp","mouth":"smile"},"bubble":{"who":"associate","text":"Malini ji, aaiye. Aaram se dekhiye."},"delay":5.59}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docredact","from":"l5","kicker":"Doosri · Shabdon ka chunaav","rows":[{"bad":"Yeh sasta wala hai.","good":"Yeh entry piece hai.","at":"l5","w":"सस्ता","fixAt":"l5","fixDelay":3.64,"delay":2.49},{"bad":"Kya chahiye?","good":"Main aapki kaise madad kar sakta hoon?","at":"l5","w":"क्या","fixAt":"l5","fixDelay":6.85,"delay":4.94}]},
+    {"type":"docsplit","from":"l6","left":{"label":"Phone · jaldbaazi","tone":"red","visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"rohit","customer":"malini"},"zoom":1.3,"focusY":480,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"right","mouth":"neutral","arms":"phone"},"customer":{"x":880,"snap":true,"look":"right","mouth":"neutral"}}]}},"right":{"label":"Seedhe · haath saamne","tone":"lime","visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"neha","customer":"malini"},"zoom":1.3,"focusY":480,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}}]}},"focus":[{"side":"right","at":"l6","w":"सीधे","delay":2.04},{"side":"left","at":"l6","w":"फ़ोन","delay":6.26}]},
+    {"type":"docshot","from":"l7","push":[1,1.05],"tag":"Chauthi · Awaaz","visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"neha","customer":"malini"},"zoom":1.1,"focusY":450,"beats":[{"camera":960,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l7","w":"धीमी","associate":{"arms":"explain","mouth":"talk"},"delay":1.95},{"at":"l7","w":"लग्ज़री","associate":{"arms":"clasp","mouth":"smile"},"delay":5.06}]},"levels":{"title":"Awaaz ka level","at":"l7","w":"धीमी","seconds":8,"rows":[{"who":"Store","color":"coral","env":[[0,0.5],[1.5,0.62],[3,0.45],[4.5,0.6],[6,0.5],[8,0.55]]},{"who":"Advisor","color":"lime","env":[[0,0.26],[2,0.32],[4,0.28],[6,0.31],[8,0.27]]}],"delay":1.95},"reel":{"zoom":0.72,"camera":1080,"focusY":640}},
+    {"type":"doccard","from":"l8","kicker":"Client jis bhasha mein baat karein","lines":[{"text":"Hindi.","at":"l8","w":"हिंदी","delay":3.7},{"text":"English.","at":"l8","w":"इंग्लिश","delay":4.3},{"text":"Ya dono.","at":"l8","w":"दोनों","delay":5.05},{"text":"Client ka comfort pehle.","at":"l8","w":"क्लाइंट","n":2,"delay":5.85}]},
+    {"type":"docshot","from":"l9","push":[1,1.05],"tag":"Sahi tareeka","stamp":{"text":"Harpreet ka tareeka","delay":0.3},"lowerThird":{"name":"Harpreet","role":"Client advisor","at":"l9","w":"हरप्रीत","n":2,"delay":3.92},"visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"harpreet","customer":"meera"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":-150,"snap":true,"look":"right","mouth":"smile"}},{"at":"l9","w":"अब","customer":{"x":880},"delay":0.04},{"at":"l9","w":"गुड","associate":{"mouth":"talk"},"bubble":{"who":"associate","text":"Good afternoon, ma'am. Welcome."},"delay":1.84},{"at":"l9","w":"मैं","bubble":{"who":"associate","text":"Main Harpreet hoon. Aaram se dekhiye, main yahin hoon."},"delay":3.75},{"at":"l9","w":"यहीं","associate":{"mouth":"smile"},"delay":6.11}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docshot","from":"l10","push":[1.02,1.08],"visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"harpreet","customer":"meera"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l10","w":"मीरा","customer":{"arms":"open"},"bubble":{"who":"customer","text":"Yeh scarf dikhayenge?"},"delay":0.04},{"at":"l10","w":"हरप्रीत","bubble":null,"customer":{"arms":"down"},"associate":{"arms":"box"},"delay":2.5}]},"notes":{"title":"Dikhane ka tareeka","items":[{"text":"Tray par rakh kar","at":"l10","w":"ट्रे","delay":3.37},{"text":"Dono haathon se","at":"l10","w":"दोनों","delay":4.34}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"docshot","from":"l11","push":[1,1.06],"visual":{"set":"plate","plate":"leather-goods","plateArt":"terracotta","cast":{"associate":"harpreet","customer":"meera"},"zoom":1.1,"focusY":450,"beats":[{"camera":1070,"associate":{"x":1260,"snap":true,"look":"left","mouth":"smile","arms":"clasp"},"customer":{"x":880,"snap":true,"look":"right","mouth":"smile"}},{"at":"l11","w":"मीरा","n":2,"associate":{"arms":"open","mouth":"talk"},"bubble":{"who":"associate","text":"Meera ji, yeh colour aapke outfit ke saath achha jayega."},"delay":5.53},{"at":"l11","w":"अच्छा","customer":{"mouth":"smile","arms":"bag"},"delay":8.52}]},"notes":{"title":"Harpreet ne kya kiya","items":[{"text":"Phone ek baar bhi nahi","at":"l11","w":"फ़ोन","delay":1.89},{"text":"Client ka naam yaad","at":"l11","w":"नाम","delay":3.99}]},"reel":{"zoom":0.72,"camera":1080,"focusY":500}},
+    {"type":"doccard","from":"l12","numbered":true,"kicker":"Yaad rakhiye · andaaz bhi service hai","lines":[{"text":"Izzat se sambodhan.","at":"l12","w":"इज़्ज़त","delay":0.41},{"text":"Sahi shabd.","at":"l12","w":"सही","delay":1.42},{"text":"Shaant body language.","at":"l12","w":"शांत","delay":2.46},{"text":"Client ki bhasha.","at":"l12","w":"क्लाइंट","delay":4.1}]}
+  ]
 }

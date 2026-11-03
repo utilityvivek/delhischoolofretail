@@ -1361,10 +1361,11 @@
           "n": 5,
           "title": "The Language and Etiquette of Luxury",
           "slug": "luxury-ki-bhasha",
-          "pdf": null,
+          "pdf": "Card: luxury ki bhasha",
           "review": false,
-          "status": "todo",
-          "titleHi": "Luxury ki bhasha aur etiquette"
+          "status": "done",
+          "titleHi": "Luxury ki bhasha aur etiquette",
+          "lessonSlug": "luxury-ki-bhasha"
         },
         {
           "n": 6,

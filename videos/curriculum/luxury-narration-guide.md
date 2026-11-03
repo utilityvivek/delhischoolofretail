@@ -1,7 +1,7 @@
 # Luxury course: narration and documentary guide
 
 How Course 12 ("Luxury Retail: Service Beyond Selling") is narrated, animated and voiced. The owner generates
-the voice in ElevenLabs with a male narrator (changed from female on 2026-11-02); Claude writes the script, then builds the video on the audio.
+the voice in ElevenLabs with a male narrator (changed from female on 2026-11-02); Claude writes the script, then builds the video on the audio. Lessons 2 and 3 use Anant; from lesson 4 the owner's takes use the ElevenLabs voice Babli.
 
 ## 1. How we teach (the audit, in short)
 
