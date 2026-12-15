@@ -1,36 +1,50 @@
 // POST /api/upload/video  { title }
-// Creates an empty video in Bunny Stream and returns a short-lived signature
-// so the browser can upload the file straight to Bunny over TUS. The Stream
-// API key never leaves the server.
-import { json, handle, requireInstructor, requireEnv, sha256Hex, hmacHex, HttpError } from '../../_lib/auth.js';
+// Creates a Mux direct upload and returns its one-time upload address, so the
+// browser sends the file straight to Mux. The Mux keys never leave the server.
+//
+// GET /api/upload/video?id=<uploadId>
+// Once Mux has the file: the lesson's video link, and a key that proves this
+// instructor uploaded it (needed to play it in their course and to delete it).
+import { json, handle, requireInstructor, requireEnv, HttpError } from '../../_lib/auth.js';
+import { MUX_ENV, muxApi, muxUrl, videoKey } from '../../_lib/mux.js';
 
 export const onRequestPost = handle(async ({ request, env }) => {
-  requireEnv(env, ['BUNNY_STREAM_LIBRARY_ID', 'BUNNY_STREAM_API_KEY']);
+  requireEnv(env, MUX_ENV);
   const { uid } = await requireInstructor(request, env);
-
   const { title } = await request.json().catch(() => ({}));
-  const cleanTitle = String(title || 'Untitled lesson').slice(0, 200);
-  const libraryId = env.BUNNY_STREAM_LIBRARY_ID;
 
-  const created = await fetch(`https://video.bunnycdn.com/library/${libraryId}/videos`, {
+  const upload = await muxApi(env, '/video/v1/uploads', {
     method: 'POST',
-    headers: { AccessKey: env.BUNNY_STREAM_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ title: cleanTitle })
+    body: JSON.stringify({
+      cors_origin: new URL(request.url).origin,
+      timeout: 6 * 60 * 60,  // enough for a large file on a slow connection
+      new_asset_settings: {
+        playback_policies: ['signed'],  // plays only with a pass from /api/media/video-token
+        video_quality: 'basic',         // free to encode
+        passthrough: uid,
+        meta: { title: String(title || 'Untitled lesson').slice(0, 200), creator_id: uid }
+      }
+    })
   });
-  if (!created.ok) throw new HttpError(502, `Bunny Stream refused the video (${created.status})`);
-  const { guid: videoId } = await created.json();
+  return json({ uploadId: upload.id, uploadUrl: upload.url });
+});
 
-  // Signature valid for 6 hours: enough for a large upload on a slow connection
-  const expires = Math.floor(Date.now() / 1000) + 6 * 60 * 60;
-  const signature = await sha256Hex(`${libraryId}${env.BUNNY_STREAM_API_KEY}${expires}${videoId}`);
+export const onRequestGet = handle(async ({ request, env }) => {
+  requireEnv(env, MUX_ENV);
+  const { uid } = await requireInstructor(request, env);
+  const id = new URL(request.url).searchParams.get('id') || '';
+  if (!/^[A-Za-z0-9]{10,64}$/.test(id)) throw new HttpError(400, 'Bad upload id');
 
-  return json({
-    libraryId,
-    videoId,
-    expires,
-    signature,
-    // Proof of ownership, stored with the lesson so the uploader can delete it later
-    deleteKey: await hmacHex(env.BUNNY_STREAM_API_KEY, `delete:${uid}:${videoId}`),
-    embedUrl: `https://iframe.mediadelivery.net/embed/${libraryId}/${videoId}`
-  });
+  const upload = await muxApi(env, `/video/v1/uploads/${id}`);
+  if (upload.new_asset_settings?.passthrough !== uid) throw new HttpError(403, 'This upload is not yours');
+  if (['errored', 'cancelled', 'timed_out'].includes(upload.status)) {
+    throw new HttpError(409, upload.error?.message || `Upload ${upload.status.replace('_', ' ')}`);
+  }
+  if (!upload.asset_id) return json({ ready: false });
+
+  const asset = await muxApi(env, `/video/v1/assets/${upload.asset_id}`);
+  if (asset.status === 'errored') throw new HttpError(422, asset.errors?.messages?.[0] || 'Mux could not read this video file');
+  const playbackId = (asset.playback_ids || []).find(p => p.policy === 'signed')?.id;
+  if (!playbackId) return json({ ready: false });
+  return json({ ready: true, url: muxUrl(playbackId), key: await videoKey(env, uid, playbackId) });
 });

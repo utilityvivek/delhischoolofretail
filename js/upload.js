@@ -1,15 +1,15 @@
 // Direct uploads for instructors.
-//  - Videos go straight from the browser to Bunny Stream over TUS, using a
-//    short-lived signature from /api/upload/video (keys stay on the server).
-//  - Images and PDFs go through /api/upload/file into Bunny Storage.
+//  - Videos go straight from the browser to Mux, to a one-time upload address
+//    from /api/upload/video (keys stay on the server).
+//  - Images and PDFs go through /api/upload/file (images to R2, PDFs to Bunny Storage).
 // Usage in markup:
 //   <input id="x"> <div data-upload="video|pdf|image" data-target="x"
 //        data-title-from="lf-title" data-duration-target="lf-duration"></div>
 import { auth } from './firebase.js?v=20261016-a';
 import { toast } from './util.js?v=20261027-a';
 
-const TUS_ENDPOINT = 'https://video.bunnycdn.com/tusupload';
-const CHUNK = 8 * 1024 * 1024;
+// Mux takes a file in pieces that are a multiple of 256 KB
+const CHUNK = 32 * 256 * 1024;  // 8 MB
 
 const ACCEPT = {
   video: 'video/*',
@@ -41,64 +41,82 @@ function xhr(method, url, { headers = {}, body, onProgress } = {}) {
   });
 }
 
-const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+const wait = (ms) => new Promise(res => setTimeout(res, ms));
 
-/** Upload a video to Bunny Stream. Returns { url, key } (key proves ownership for deletes). */
+/** Upload a video to Mux. Returns { url, key } (the key proves who uploaded it, to play and delete it). */
 export async function uploadVideo(file, title, onProgress) {
+  if (!file.size) throw new Error('That video file is empty');
   const res = await fetch('/api/upload/video', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await idToken()}` },
     body: JSON.stringify({ title })
   });
   if (!res.ok) throw await apiError(res);
-  const { libraryId, videoId, expires, signature, embedUrl, deleteKey } = await res.json();
+  const { uploadId, uploadUrl } = await res.json();
 
-  const authHeaders = {
-    AuthorizationSignature: signature,
-    AuthorizationExpire: String(expires),
-    VideoId: videoId,
-    LibraryId: String(libraryId),
-    'Tus-Resumable': '1.0.0'
-  };
-
-  // 1. Create the TUS upload
-  const create = await xhr('POST', TUS_ENDPOINT, {
-    headers: {
-      ...authHeaders,
-      'Upload-Length': String(file.size),
-      'Upload-Metadata': `filetype ${b64(file.type || 'video/mp4')},title ${b64(title || file.name)}`
-    }
-  });
-  if (create.status !== 201) throw new Error(`Bunny refused the upload (${create.status})`);
-  const location = new URL(create.getResponseHeader('Location'), TUS_ENDPOINT).toString();
-
-  // 2. Send the file in chunks; on a failed chunk, ask Bunny where it got to and retry
+  // 1. Send the file in pieces; a piece that fails on a bad connection is sent again
   let offset = 0;
   let failures = 0;
   while (offset < file.size) {
     const chunk = file.slice(offset, offset + CHUNK);
+    const end = offset + chunk.size - 1;
+    let r = null;
     try {
-      const r = await xhr('PATCH', location, {
-        headers: { ...authHeaders, 'Upload-Offset': String(offset), 'Content-Type': 'application/offset+octet-stream' },
+      r = await xhr('PUT', uploadUrl, {
+        headers: { 'Content-Type': file.type || 'video/mp4', 'Content-Range': `bytes ${offset}-${end}/${file.size}` },
         body: chunk,
         onProgress: (loaded) => onProgress?.((offset + loaded) / file.size)
       });
-      if (r.status !== 204) throw new Error(`Chunk rejected (${r.status})`);
-      offset = Number(r.getResponseHeader('Upload-Offset')) || offset + chunk.size;
-      failures = 0;
     } catch (err) {
-      if (++failures > 4) throw err;
-      await new Promise(res => setTimeout(res, 1500 * failures));
-      const head = await xhr('HEAD', location, { headers: authHeaders }).catch(() => null);
-      const serverOffset = Number(head?.getResponseHeader('Upload-Offset'));
-      if (Number.isFinite(serverOffset)) offset = serverOffset;
+      r = null;  // network error: try this piece again
     }
+    if (r && [200, 201, 202, 204, 308].includes(r.status)) {
+      // 308 means "send the next piece"; its Range header says how much arrived
+      const got = r.status === 308 && (r.getResponseHeader('Range') || '').match(/bytes=\d+-(\d+)/);
+      offset = got ? Math.min(Number(got[1]) + 1, end + 1) : end + 1;
+      failures = 0;
+      continue;
+    }
+    const retriable = !r || r.status === 408 || r.status === 429 || r.status >= 500;
+    if (!retriable || ++failures > 4) throw new Error(r ? `Mux refused the upload (${r.status})` : 'Network error during upload');
+    await wait(1500 * failures);
   }
   onProgress?.(1);
-  return { url: embedUrl, key: deleteKey || '' };
+
+  // 2. Mux makes the video's link a few seconds after the last piece arrives
+  for (let i = 0; i < 30; i++) {
+    const r = await fetch(`/api/upload/video?id=${encodeURIComponent(uploadId)}`, { headers: { Authorization: `Bearer ${await idToken()}` } });
+    if (!r.ok) throw await apiError(r);
+    const body = await r.json();
+    if (body.ready) return { url: body.url, key: body.key || '' };
+    await wait(2000);
+  }
+  throw new Error('Mux has the video but has not confirmed it yet. Upload it again in a few minutes.');
 }
 
-/** Upload an image or PDF to Bunny Storage. Returns its public URL. */
+const isMux = (url) => /^https:\/\/(player|stream)\.mux\.com\//.test(url || '');
+
+/** Open an uploaded Mux video in a new tab with a short-lived pass (Mux videos don't play without one). */
+async function previewVideo(url, key) {
+  const tab = window.open('', '_blank');  // open now, before the await, so it isn't blocked as a pop-up
+  if (tab) tab.opener = null;
+  try {
+    const res = await fetch('/api/media/video-token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await idToken()}` },
+      body: JSON.stringify({ url, key })
+    });
+    if (!res.ok) throw await apiError(res);
+    const { src } = await res.json();
+    if (tab) tab.location.href = src;
+    else window.open(src, '_blank', 'noopener');
+  } catch (err) {
+    tab?.close();
+    toast(err.message, 'error');
+  }
+}
+
+/** Upload an image (to R2) or a PDF (to Bunny Storage). Returns its public URL. */
 export async function uploadFile(file, kind, onProgress) {
   const r = await xhr('POST', `/api/upload/file?kind=${kind}&name=${encodeURIComponent(file.name)}`, {
     headers: { 'Content-Type': file.type, Authorization: `Bearer ${await idToken()}` },
@@ -124,7 +142,7 @@ function videoMinutes(file) {
   });
 }
 
-/** Delete an uploaded video or file from Bunny. Throws on failure. */
+/** Delete an uploaded video or file. Throws on failure. */
 export async function deleteMedia(url, key = '') {
   if (!url) return;
   const res = await fetch('/api/upload/delete', {
@@ -232,6 +250,8 @@ export function mountUploaders(root = document) {
         : `${picker(`Upload ${NOUN[kind]}`, 'btn-dark')}
            <div class="uploader-progress" hidden><span></span></div>
            <span class="uploader-status" role="status"></span>`;
+      const preview = slot.querySelector('.uploader-meta a');
+      if (preview && isMux(url)) preview.addEventListener('click', (e) => { e.preventDefault(); previewVideo(url, target.dataset.key || ''); });
       const name = slot.querySelector('.uploader-meta strong');
       if (name) name.textContent = fileLabel(kind, url);
       slot.querySelector('.uploader-status').textContent = statusText;
@@ -301,7 +321,7 @@ export function mountUploaders(root = document) {
         await retire(previous.url, previous.key).catch(err => console.warn('[upload] old file kept', err.message));
         busy = false;
         setValue(done.url, done.key);
-        draw(kind === 'video' ? 'Uploaded. Bunny is processing the video; it will play in a few minutes.' : '');
+        draw(kind === 'video' ? 'Uploaded. Mux is getting the video ready; it will play in a few minutes.' : '');
         toast('Upload complete', 'success');
       } catch (err) {
         console.error('[upload]', err);

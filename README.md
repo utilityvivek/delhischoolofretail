@@ -11,13 +11,13 @@ Learning for India's retail workforce, on two addresses served by **one Cloudfla
 - **Routing:** `functions/_middleware.js` sends a page asked for on the wrong address to the right one (old links and bookmarks keep working), opens the learner home at `app.delhischoolofretail.com/`, rewrites links between the two to full addresses, and keeps personal app pages out of search results. `_routes.json` keeps images, CSS and JS from going through it.
 - **Anywhere else** (your computer, `*.pages.dev` preview links) everything is served from one address, as before.
 - **Sign-in** happens only on the app. Learners signed in before the split sign in once more on the app. The app leaves a small `dsr_app` cookie (role only) on `.delhischoolofretail.com` so the website can show "Open my learning" instead of "Sign in".
-- **Firebase** handles sign-in and the database; **Bunny.net** hosts videos and files.
+- **Firebase** handles sign-in and the database; **Mux** hosts lesson videos; **Bunny.net** hosts PDFs (and videos uploaded before Mux); **Cloudflare R2** hosts course images.
 
 ### Switching on app.delhischoolofretail.com (one time)
 The split is **off** until step 4, so the live site keeps working on one address while you set this up.
 1. **Cloudflare** → Workers & Pages → this project → **Custom domains** → **Set up a custom domain** → `app.delhischoolofretail.com` → Activate. (DNS on Cloudflare: the record is created for you.)
 2. **Firebase console** → Authentication → **Settings** → **Authorized domains** → **Add domain** → `app.delhischoolofretail.com`. Without this, Google sign-in on the app fails with `auth/unauthorized-domain`.
-3. **Bunny.net** (only if you set allowed referrers/domains on the video library or storage zone): add `app.delhischoolofretail.com` there too, or lesson videos won't play on the app.
+3. **Bunny.net** (only if you set allowed referrers/domains on the storage zone or the old video library): add `app.delhischoolofretail.com` there too, or PDFs and pre-Mux videos won't load on the app. Mux needs nothing: its videos play wherever the server hands out a pass.
 4. **The switch:** Cloudflare → this project → **Settings** → **Variables and Secrets** → **Add** → type **Text**, name `APP_HOST`, value `app.delhischoolofretail.com` (Production) → Save → **Deployments** → **Retry deployment** on the latest one.
 5. Check: `delhischoolofretail.com/courses.html` should now open on `app.delhischoolofretail.com`, and `app.delhischoolofretail.com/` should open the learner home. To undo, delete the `APP_HOST` variable and retry the deployment.
 
@@ -88,30 +88,51 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ---
 
-## Instructor uploads (Bunny.net + R2)
+## Instructor uploads (Mux, Bunny.net and R2)
 
 Instructors can upload videos, PDFs and course images straight from the course editor.
 
-- **Videos** go from the browser directly to **Bunny Stream** (TUS upload, up to 4 GB). The server only hands out a 6-hour signed upload ticket.
+- **Videos** go from the browser straight to **Mux**, in 8 MB pieces (a piece that fails on a bad connection is sent again). `/api/upload/video` only hands out a one-time upload address, then returns the lesson's link (`https://player.mux.com/<playbackId>`) and a key that ties the video to the instructor who uploaded it (saved with the lesson as `videoKey`).
+- **Videos are locked.** Every Mux video is uploaded with a *signed* playback policy, so its link plays nothing on its own. The lesson page asks `/api/media/video-token` for a player link that works for 6 hours, and the server gives one only to the course's instructor or a learner enrolled in the course (who has paid or has a sponsor, if the course has a price). It also refuses a video whose key doesn't match the course's instructor, so nobody can borrow another instructor's video into their course. In the editor, **Preview** opens the instructor's own upload the same way.
+- **Playback is capped at 720p**: plenty on a phone, and cheaper to deliver. Mux stores what it is sent, so a 720p upload is stored at the 720p rate and a 1080p one at the higher 1080p rate. Ask instructors to export lessons at 720p.
+- **Viewing statistics (Mux Data)**: each play is tagged with the lesson (`courseId/lessonId`) and the learner's account id (no name or email). See them in the Mux dashboard → Data.
+- **Lessons made before Mux** keep playing from Bunny Stream (the old player), unlocked, until their video is re-uploaded. New uploads always go to Mux.
 - **PDFs** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (up to 50 MB).
 - **Images** (course hero images and company logos, up to 10 MB) go through the same endpoint into the **Cloudflare R2** bucket bound as `COURSE_IMAGES`, served from its custom domain. Until that binding exists they go to Bunny Storage like PDFs. Images uploaded earlier stay on Bunny and keep working.
-- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Bunny or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
+- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the video from Mux (or Bunny Stream) or the file from Bunny Storage or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
 - Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
-- Server code lives in `functions/` (Cloudflare Pages Functions). Bunny keys are **never** in the website code.
+- Server code lives in `functions/` (Cloudflare Pages Functions); the Mux calls and signing are in `functions/_lib/mux.js`. Mux and Bunny keys are **never** in the website code.
 
-**Setup (once):** Cloudflare dashboard → Workers & Pages → your Pages project → **Settings → Variables and Secrets** → add these for *Production* (use "Encrypt" for the two keys), then redeploy:
+**Mux setup (once):**
+
+1. Mux dashboard → **Settings → Access Tokens → Generate new token**: environment *Production*, permission **Mux Video: Read and Write**. Copy the *Token ID* and *Token Secret* (the secret is shown only once).
+2. Mux dashboard → **Settings → Signing Keys → Generate new key**, for **Video**, in the same environment. Copy the *Signing Key ID* and the *Private Key* (shown only once; paste it exactly as Mux shows it).
+3. Make up a long random text (40+ characters, e.g. from a password manager) for `VIDEO_KEY_SECRET`. **Never change it**: every Mux lesson's key is made with it, and changing it stops those videos playing until they are uploaded again.
+4. Cloudflare dashboard → Workers & Pages → your Pages project → **Settings → Variables and Secrets** → add these five for *Production* (and *Preview* if you test there), type **Secret**, then redeploy:
+
+| Name | What it is |
+|---|---|
+| `MUX_TOKEN_ID` | Access token → *Token ID* |
+| `MUX_TOKEN_SECRET` | Access token → *Token Secret* |
+| `MUX_SIGNING_KEY_ID` | Signing key → *Signing Key ID* |
+| `MUX_SIGNING_KEY` | Signing key → *Private Key* |
+| `VIDEO_KEY_SECRET` | The random text from step 3 |
+
+The video pass also reads the course and the learner's enrolment from the database, so `FIREBASE_SERVICE_ACCOUNT` (see *Progress is recorded by the server*) must be set too.
+
+**Bunny setup (PDFs, and deleting videos uploaded before Mux):** same place, use "Encrypt" for the keys:
 
 | Name | Where to find it in Bunny |
 |---|---|
-| `BUNNY_STREAM_LIBRARY_ID` | Stream → your library → API → *Video Library ID* |
-| `BUNNY_STREAM_API_KEY` *(secret)* | Stream → your library → API → *API Key* |
 | `BUNNY_STORAGE_ZONE` | Storage → your zone's name |
 | `BUNNY_STORAGE_PASSWORD` *(secret)* | Storage → your zone → FTP & API Access → *Password* |
 | `BUNNY_STORAGE_REGION` | Storage zone's main region code, e.g. `sg`, `uk`, `ny`. Leave empty for Falkenstein (DE). |
 | `BUNNY_CDN_HOST` | The Pull Zone hostname connected to the storage zone, e.g. `dsr-files.b-cdn.net` |
+| `BUNNY_STREAM_LIBRARY_ID` | Stream → your library → API → *Video Library ID*. Only needed to delete pre-Mux videos; remove once Bunny Stream is closed. |
+| `BUNNY_STREAM_API_KEY` *(secret)* | Stream → your library → API → *API Key*. Same as above. |
 | `FIREBASE_PROJECT_ID` | Optional; defaults to `retail-learning-marketplace` |
 
-If a variable is missing, the upload shows "Server is missing settings: …" naming it.
+If a variable is missing, the upload (or the lesson's player) shows "Server is missing settings: …" naming it.
 
 **Course images on R2 (once):**
 
@@ -207,7 +228,7 @@ To refresh the screenshots or icons after a redesign, regenerate the PNGs at the
 Contact (including "Pay for my team's courses"), campus hiring (`hire.html`), data requests, practice-lab waitlist and "tell me when I can buy" all post to `/api/lead` (`functions/api/lead.js`), which saves them to the `leads` collection with `status: "new"`. Read them in Firebase console → Firestore → `leads`. Browsers can't read or write that collection. The endpoint checks fields, requires the consent box, ignores bots (hidden `website` field), only accepts posts from this site, and allows 5 messages per visitor every 10 minutes (the IP is stored only as a hash in `rate/`). It needs `FIREBASE_SERVICE_ACCOUNT`; without it, forms open the visitor's email app instead.
 
 ### Paid courses
-Instructors set **Price (₹)** on a course (0 = free). Paid courses show the price on cards and the course page; "Buy" opens a sheet that, until Razorpay is live, offers "Tell me when I can buy" and "Ask my employer to pay for it", which hands the learner a ready-made message for their manager (the phone's share sheet, or copied to the clipboard) with the course link and the "Pay for my team's courses" contact form. An employer who pays gets the seat unlocked by us (the enrollment's `sponsorId`). Firestore rules stop browsers enrolling in a course with a price, and the progress server refuses lessons in a paid course unless the enrollment has `paidAt` or `sponsorId` (set only by the server, after payment or sponsorship). **Before charging for a course**, lesson videos must be locked (Bunny token authentication with short-lived signed links); today a paid course's video links are still readable from the public course data.
+Instructors set **Price (₹)** on a course (0 = free). Paid courses show the price on cards and the course page; "Buy" opens a sheet that, until Razorpay is live, offers "Tell me when I can buy" and "Ask my employer to pay for it", which hands the learner a ready-made message for their manager (the phone's share sheet, or copied to the clipboard) with the course link and the "Pay for my team's courses" contact form. An employer who pays gets the seat unlocked by us (the enrollment's `sponsorId`). Firestore rules stop browsers enrolling in a course with a price, and the progress server refuses lessons in a paid course unless the enrollment has `paidAt` or `sponsorId` (set only by the server, after payment or sponsorship). Lesson videos uploaded to Mux are locked: a priced course's videos play only for learners whose enrollment has `paidAt` or `sponsorId` (`/api/media/video-token`). **Before charging for a course**, re-upload any lesson video it still has on Bunny Stream: those links are still readable from the public course data and play for anyone.
 
 ### Practice lab (`practice.html`)
 The page for the POS, stockroom, CRM and work-email practice tools: the flow, who can use what (first task free; full lab with a paid plan or a seat paid for by your employer), and an early-access list. The tools themselves aren't built yet.
@@ -271,12 +292,11 @@ The Firestore rules prevent users from promoting themselves — role changes onl
 
 ## Lesson content URLs
 
-### Video lessons → Bunny.net Stream
+### Video lessons → Mux
 
-Paste **either** format — the player auto-converts:
+Instructors upload the video in the course editor; there is no link to paste. The lesson saves `https://player.mux.com/<playbackId>` and its `videoKey`, and plays only through `/api/media/video-token` (see *Instructor uploads*).
 
-- **Share/play URL:** `https://player.mediadelivery.net/play/<library>/<video>`
-- **Iframe embed URL:** `https://iframe.mediadelivery.net/embed/<library>/<video>`
+Lessons saved before the move keep their Bunny Stream link (`https://iframe.mediadelivery.net/embed/<library>/<video>`, or the `player.mediadelivery.net/play/...` form) and play in the Bunny player as before.
 
 ### PDF lessons
 
@@ -319,7 +339,7 @@ courses/{courseId} {
   instructorId, instructorName,
   lessons: [
     { id, type: 'video'|'pdf'|'quiz', title,
-      bunnyUrl?, duration?,
+      bunnyUrl?, videoKey?, duration?,   // bunnyUrl: the video or PDF link (named before Mux); videoKey: who uploaded the video
       quiz?: { question, optionA, optionB, correct } }
   ],
   createdAt

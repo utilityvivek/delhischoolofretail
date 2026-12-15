@@ -260,6 +260,10 @@
   border: 0;
   display: block;
 }
+/* Mux video: a dark box with a spinner while its signed link loads */
+.player-wait { display: grid; place-items: center; padding: 20px; color: #fff; text-align: center; }
+.player-wait .pdfr-spin { border-color: rgba(255,255,255,.25); border-top-color: #fff; }
+.player-wait p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; max-width: 420px; }
 .pdf-wrap {
   position: relative;
   background: var(--bg);
@@ -1163,8 +1167,9 @@ function render() {
     renderLandingView();
   }
 
-  // Wire up handlers
-  document.querySelectorAll('.lesson-item').forEach((el, i) => {
+  // Wire up handlers. The lesson list is drawn twice (mobile drawer, desktop
+  // rail), so number the lessons within each list.
+  document.querySelectorAll('.lesson-list').forEach(list => list.querySelectorAll('.lesson-item').forEach((el, i) => {
     el.addEventListener('click', () => {
       if (!isEnrolled()) { toast('Enroll first to access lessons', 'error'); return; }
       activeLessonIdx = i;
@@ -1172,7 +1177,7 @@ function render() {
       // close drawer if open (mobile)
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  });
+  }));
 
   document.getElementById('enroll-btn')?.addEventListener('click', enroll);
   document.getElementById('enroll-btn-2')?.addEventListener('click', enroll);
@@ -1239,6 +1244,10 @@ function render() {
       fallback: () => pdfFallbackHtml(lesson.bunnyUrl)
     })).catch(err => { console.warn(err); pdfEl.innerHTML = pdfFallbackHtml(lesson.bunnyUrl); });
   }
+
+  // Mux video lesson: fetch a pass from the server, then load the player
+  const muxEl = document.getElementById('mux-player');
+  if (muxEl) mountMuxPlayer(muxEl, course.lessons[activeLessonIdx]);
 
   // Drawer toggle (mobile)
   document.getElementById('drawer-toggle')?.addEventListener('click', () => {
@@ -1427,6 +1436,9 @@ function renderPlayerView() {
     playerBody = renderPdfPlayer(lesson);
   } else if (lesson.type === 'quiz') {
     playerBody = renderQuiz(lesson, done);
+  } else if (isMuxUrl(lesson.bunnyUrl)) {
+    // Mux videos play only with a short-lived pass: render() fetches it (mountMuxPlayer)
+    playerBody = `<div class="player-frame player-wait" id="mux-player"><span class="pdfr-spin" aria-label="Loading video"></span></div>`;
   } else {
     const embedUrl = normalizeBunnyUrl(lesson.bunnyUrl || '');
     playerBody = `<iframe class="player-frame" src="${escapeHtml(embedUrl)}" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="${escapeHtml(lesson.title)}"></iframe>`;
@@ -1580,6 +1592,51 @@ function pdfFallbackHtml(url) {
       <span class="pdf-fallback-text">This PDF can't be shown here.</span>
       <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="btn btn-light btn-sm">Open the PDF <span class="arrow">↗</span></a>
     </div>`;
+}
+
+function isMuxUrl(url) { return /^https:\/\/(player|stream)\.mux\.com\//.test(url || ''); }
+const muxPasses = new Map();  // lessonId → { src, expiresAt }, so a re-render doesn't ask again
+
+/**
+ * Replace the loading box with the Mux player. The server signs a link that
+ * works for a few hours, and only for learners allowed to watch the lesson
+ * (enrolled, and paid or sponsored on a priced course).
+ */
+async function mountMuxPlayer(el, lesson) {
+  try {
+    let pass = muxPasses.get(lesson.id);
+    if (!pass || pass.expiresAt * 1000 - Date.now() < 30 * 60 * 1000) {
+      const res = await fetch('/api/media/video-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await currentUser.getIdToken()}` },
+        body: JSON.stringify({ courseId, lessonId: lesson.id })
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(res.status === 404 && !body.error ? 'Videos are not set up on the server yet.'
+          : body.error === 'not-configured' ? 'Videos are not set up on the server yet.'
+          : body.error || `The video could not load (${res.status}).`);
+      }
+      pass = body;
+      muxPasses.set(lesson.id, pass);
+    }
+    if (!el.isConnected) return;  // the learner has moved to another lesson
+    const frame = document.createElement('iframe');
+    frame.className = 'player-frame';
+    frame.title = lesson.title || 'Lesson video';
+    frame.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.setAttribute('allowfullscreen', '');
+    frame.src = pass.src;
+    el.replaceWith(frame);
+  } catch (err) {
+    console.warn('[video]', err);
+    if (!el.isConnected) return;
+    el.innerHTML = `<div><p>${escapeHtml(err.message)}</p><button type="button" class="btn btn-light btn-sm">Try again</button></div>`;
+    el.querySelector('button').addEventListener('click', () => {
+      el.innerHTML = '<span class="pdfr-spin" aria-label="Loading video"></span>';
+      mountMuxPlayer(el, lesson);
+    });
+  }
 }
 
 function normalizeBunnyUrl(url) {
