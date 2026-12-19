@@ -1,7 +1,7 @@
 # Cash Handling: Count the Change Back
 
 *Note counter pe, change gin ke do*  
-Course: Billing Counter Champion · Topic 5 · Video length 1:60
+Course: Billing Counter Champion · Topic 5 · Video length 2:00
 
 ## Script (captions)
 
