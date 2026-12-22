@@ -395,10 +395,14 @@ they will need at work. Read every line for this before recording.
   sound). About 38 credits per second of music and 10 per second of effects; a 3-minute lesson costs about 7,500 in all.
 - Order music **after** the voice is laid out, one piece per part of the story, in one key with shared instruments. Bring a theme back
   when its person or feeling comes back. Leave the most important moment without music.
+- **Order everything with `python3 scripts/elevenlabs.py <slug>`** (from lesson 5). It reads `order.json` in the lesson folder (takes, sfx,
+  music), calls the ElevenLabs API directly and writes the files plus exact word times, usually within a minute or two. It never orders a file
+  that exists and never repeats a failed order. The key is a network secret for `api.elevenlabs.io` on the owner's cloud environment;
+  if calls return 401, ask for it with the credential form, never in chat. The Flows connector is the fallback; it can queue for hours.
+- **Measure every file that comes back.** One piece of music arrived completely silent. Check the level of music and effects before mixing.
 - `scripts/scores/mixkit.py` places files at line and word times (`hit`, `bed`, `tune`, `dip`), ducks music 10 dB under the voice and
   writes `mix.mp3`. In the lesson: `"mixed": true, "music": "lessons/<slug>/mix.mp3", "musicVolume": 1`. Rerun it after any timing change.
-- Finished ElevenLabs speech already carries word times (`words` in the run status). Longer takes don't: use transcription, which is
-  free **only once the recording has finished**, or spread words between the real pauses for a narrator who is never on screen.
+- Keep one take under about 500 characters; split a long narrator into `narrator`, `narrator2` and so on.
 - New film pieces: sets `kurtas` and `label`, tone `evening`, item `kurta`, overlays `call`, `timer`, `say` (the one line to learn by
   heart), `never` (answers held back, struck through), `lids` (seeing through someone's eyes), and `k`/`y` keys to come at the camera.
   Model: `first-customer`.

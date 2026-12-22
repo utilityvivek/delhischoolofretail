@@ -104,6 +104,10 @@ narr = take('narrator') if base['lines'] else np.zeros(1)
 swap = {s['line']: s for s in spec.get('swap', [])}   # narrator lines now spoken by a character
 def cut(ln):
     x = take(ln['take']); ws = ln['words']; a = ln.get('go', max(0, ws[0][1] - .05)); hard = ln.get('stop', ws[-1][2] + .1)
+    if ln.get('auto') and 'go' not in ln:   # a take's first line: speech can start a little before its marked time
+        thr = np.percentile(rms(x, .01), 90) * .06; b = a
+        while b > 0 and np.sqrt(np.mean(x[int(b * SR):int((b + .01) * SR)] ** 2)) > thr: b -= .01
+        if b < a: a = max(0, b - .02)
     seg = x[int(a * SR):int(hard * SR)]; e = rms(seg); loud = np.nonzero(e > np.percentile(e, 90) * .05)[0]
     seg = seg[:int((loud[-1] + 6) * .02 * SR)].copy(); v = seg[np.abs(seg) > .02]; seg *= .105 / np.sqrt(np.mean(v ** 2))
     f = int(.012 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f * 3:] *= np.linspace(1, 0, f * 3)

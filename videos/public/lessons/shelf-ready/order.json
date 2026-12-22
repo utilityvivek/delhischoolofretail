@@ -1,0 +1,80 @@
+{
+ "takes": {
+  "papa": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[calm] छह दिन। [pause] डेट मैंने देख ली थी। मैं देख रहा था, आप बताते हैं या नहीं। [pause] [warmly] तीस साल, शेल्फ़ मैंने भी भरी है। [pause] अब कुर्ता दिखाइए। वो, सौ परसेंट वाला।"
+  },
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] यह बिस्किट का पैकेट, छह दिन पहले एक्सपायर हो चुका है। [pause] इसे यहाँ होना ही नहीं था। [pause] [calm] यह कहानी सुबह शुरू हुई थी। [pause] चौथा दिन। रोहित को किसी का इंतज़ार था। [pause] और उसके पीछे, शेल्फ़ आधी ख़ाली थी। [pause] [confident] पहला, भरो। जहाँ जगह ख़ाली है, वहाँ स्टॉक रूम से स्टॉक लाइए। जो दिखता नहीं, वो बिकता नहीं। [pause] फ़ीफ़ो याद रखिए। पुराना आगे, नया पीछे। खाने की चीज़ हो, तो डेट देखिए। जिसकी एक्सपायरी पहले है, वो आगे। [pause] [serious] तभी एक पैकेट मिला। इसकी डेट निकल चुकी थी।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] एक्सपायर्ड या फटा हुआ पैकेट, शेल्फ़ से हटाकर सुपरवाइज़र को दीजिए। वापस कभी मत रखिए। [pause] [serious] रोहित यह जानता था। पर तभी दरवाज़ा खुला। [pause] उसने पैकेट वापस रख दिया। सिर्फ़ एक मिनट के लिए। [pause] [calm] वो नहीं आए थे। [pause] [confident] दूसरा, आगे लाओ। आइटम शेल्फ़ के किनारे तक। सीधा। लेबल कस्टमर की तरफ़। [pause] बिस्किट के बीच शैंपू? कस्टमर चीज़ें कहीं भी छोड़ देते हैं। उसे उसकी सही जगह रखिए। [pause] [serious] अब सब पैकेट आगे थे। वो वाला भी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] तीसरा, मिलाओ। शेल्फ़ का टैग और पैकेट का एम आर पी। नाम वही है? दाम एम आर पी से ज़्यादा तो नहीं? [pause] टैग पर एक सौ निन्यानवे। बोतल पर एक सौ नवासी। [pause] [calm] वो आ गए थे। [pause] [serious] और फिर, वही पैकेट। [pause] रोहित चुपचाप पैकेट बदल सकता था। किसी को पता नहीं चलता। [pause] [warmly] आज का काम: एक शेल्फ़ चुनिए। दस मिनट लगाइए। भरो, आगे लाओ, मिलाओ। और स्टोर में अलाउड हो, तो पहले और बाद की फ़ोटो अपने सीनियर को दिखाइए।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] जी नहीं, सर। [pause] सर, अगर कस्टमर आ जाए? [pause] [serious] नेहा जी, यह टैग ग़लत है। [pause] नहीं। पहले आपको बताया। [pause] जी, एक पैकेट। [pause] [warmly] नमस्ते, सर। [pause] जी, आइए। [pause] [serious] सर, रुकिए। [pause] [calm] यह एक्सपायर हो चुका है। मुझे इसे सुबह ही हटाना था। ग़लती मेरी है।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] रोहित, किसी का इंतज़ार है? [pause] [confident] तो तीन काम। भरो। आगे लाओ। मिलाओ। [pause] [calm] तो शेल्फ़ छोड़ दीजिए। पहले कस्टमर। शेल्फ़ कहीं नहीं जाएगी।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] आपने बदला तो नहीं? [pause] [warmly] बिल्कुल सही। सिस्टम चेक करके मैं बदलवाती हूँ। [pause] और कुछ मिला?"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[warmly] पापा, यही हैं। रोहित। [pause] [calm] कॉटन वाले कुर्ते दिखाएँगे?"
+  }
+ },
+ "sfx": {
+  "crinkle": {
+   "text": "Biscuit packet plastic wrapper crinkle, one hand picking it up, short, close-mic, dry",
+   "seconds": 1.5
+  },
+  "put": {
+   "text": "Small packet placed on a metal store shelf, soft light tap, single, close-mic",
+   "seconds": 1
+  },
+  "carton": {
+   "text": "Cardboard box flaps opening, short cardboard scrape and pop, close-mic",
+   "seconds": 1.5
+  },
+  "trolley": {
+   "text": "Small stock trolley rolling on smooth indoor tile floor, soft rubber wheels, slowing to a stop",
+   "seconds": 3
+  },
+  "slide": {
+   "text": "Row of small boxes sliding forward together on a smooth shelf, short soft slide, ending in a light tap",
+   "seconds": 1
+  },
+  "bottle": {
+   "text": "Full plastic shampoo bottle set down on a shelf, single soft hollow knock",
+   "seconds": 0.8
+  },
+  "tag": {
+   "text": "Plastic price tag snapping into a shelf rail, one small crisp click",
+   "seconds": 0.7
+  },
+  "drop": {
+   "text": "Light biscuit packet dropped into an empty plastic crate, single soft hollow thump",
+   "seconds": 1
+  }
+ },
+ "music": {
+  "work": {
+   "text": "Light, busy, tidy acoustic instrumental, D major, 104 bpm. Muted nylon guitar pattern, soft marimba, pizzicato strings, finger snaps and brushed hand percussion. Neat, focused and cheerful, like small careful work getting done. Starts straight away, even energy throughout, sparse melody, soft clean production that leaves room for a speaking voice. No vocals.",
+   "seconds": 78
+  },
+  "papa": {
+   "text": "Gentle, warm, dignified instrumental, D major, 76 bpm. Solo bansuri flute, breathy and simple, over soft felt piano and nylon guitar. After ten seconds warm strings join quietly. Tender and proud, a small smile in the melody, never sad or dramatic. Ends on one soft resolved chord. Room for a speaking voice. No vocals, no drums.",
+   "seconds": 40
+  }
+ }
+}
