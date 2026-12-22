@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 <title>Course | Delhi School of Retail</title>
-<meta name="description" content="A short video course for retail store teams, in Hinglish, with quizzes and a certificate employers can verify." />
+<meta name="description" content="A short Hinglish video course for retail employees in India, with a certificate employers can verify." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Delhi School of Retail" />
 <meta property="og:title" content="Course | Delhi School of Retail" />
-<meta property="og:description" content="A short video course for retail store teams, in Hinglish, with quizzes and a certificate employers can verify." />
+<meta property="og:description" content="A short Hinglish video course for retail employees in India, with a certificate employers can verify." />
 <meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -1034,12 +1034,12 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261027-a';
+  import { paintNavEarly } from './js/util.js?v=20261222-a';
   paintNavEarly({ currentPage: 'course' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261027-a';
+  import { setupNav } from './js/util.js?v=20261222-a';
   setupNav();
 </script>
 <script type="module">
@@ -1049,7 +1049,7 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261027-a';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261222-a';
 import { sendLead } from './js/forms.js?v=20261021-a';
 import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 

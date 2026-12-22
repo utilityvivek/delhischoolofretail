@@ -1,6 +1,6 @@
 # delhischoolofretail.com
 
-Learning for India's retail workforce, on two addresses served by **one Cloudflare Pages project** from this repo:
+An AI-powered learning platform built for retail employees in India, on two addresses served by **one Cloudflare Pages project** from this repo:
 
 | Address | What lives there |
 |---|---|
@@ -230,6 +230,8 @@ To add a post: copy an existing post, change the text, title, description, dates
 
 - `/sitemap.xml` (`functions/sitemap.xml.js`) lists the website pages, blog posts, Courses, Practice lab and every live course, and is linked from `robots.txt`. Submit it in Google Search Console (verify the domain there through Cloudflare DNS).
 - Website pages have a canonical link and share tags (`og:`/Twitter, image `assets/og/default.png`); the home page describes the organisation for Google. Personal pages (learner home, dashboard, resume, sign-in, instructor) are marked `noindex`.
+- **Course pages** get their own title, description, canonical link and course data from `functions/_middleware.js` (`withCourse`), read from the course itself, so search results and WhatsApp previews name the course. Lookups are kept for 5 minutes; if one takes over 1.5 seconds the page keeps its general tags. Give every course a description: it becomes the search snippet.
+- **Positioning line** ("AI-powered learning for India's retail employees"): `index.html`, `about.html`, the footer in `js/util.js`, `manifest.webmanifest`, the share image and the two home screenshots in `assets/screens/`. Change them together.
 - Favicon: `favicon.ico` (16/32/48 px) plus the SVG logo.
 - **AdSense, once approved:** in Cloudflare Pages → Settings → Variables, add `ADSENSE_CLIENT` = your publisher ID (`ca-pub-…`) and redeploy. Then the ownership tag appears on every website page, Auto ads load on the blog only (never in the app or courses), and `/ads.txt` is served automatically. The blog pages have their own, looser security policy in `_headers` so Google's ad scripts can load. The privacy policy already explains ad cookies. If visitors from Europe or the UK matter, turn on Google's consent message in AdSense → Privacy & messaging.
 

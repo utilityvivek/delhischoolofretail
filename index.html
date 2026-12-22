@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
-<title>Delhi School of Retail | Retail training for store teams</title>
-<meta name="description" content="Short Hinglish video lessons for store associates, cashiers and managers. On your phone, with a certificate." />
+<title>Delhi School of Retail | AI-powered retail training in India</title>
+<meta name="description" content="An AI-powered learning platform built for retail employees in India. Short Hinglish video lessons on your phone, with certificates employers can verify." />
 <link rel="canonical" href="https://delhischoolofretail.com/" />
 <meta property="og:url" content="https://delhischoolofretail.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Delhi School of Retail" />
-<meta property="og:title" content="Delhi School of Retail | Retail training for store teams" />
-<meta property="og:description" content="Short Hinglish video lessons for store associates, cashiers and managers. On your phone, with a certificate." />
+<meta property="og:title" content="Delhi School of Retail | AI-powered retail training in India" />
+<meta property="og:description" content="An AI-powered learning platform built for retail employees in India. Short Hinglish video lessons on your phone, with certificates employers can verify." />
 <meta property="og:image" content="https://delhischoolofretail.com/assets/og/default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"EducationalOrganization","@id":"https://delhischoolofretail.com/#org","name":"Delhi School of Retail","url":"https://delhischoolofretail.com/","logo":"https://delhischoolofretail.com/assets/icons/icon-512.png","description":"Short Hinglish video courses for India's retail store teams: customer service, billing, stock, visual merchandising and store management, with certificates employers can verify.","email":"hello@delhischoolofretail.com","areaServed":"IN"},
- {"@type":"WebSite","@id":"https://delhischoolofretail.com/#site","url":"https://delhischoolofretail.com/","name":"Delhi School of Retail","inLanguage":"en-IN","publisher":{"@id":"https://delhischoolofretail.com/#org"}}
+ {"@type":"EducationalOrganization","@id":"https://delhischoolofretail.com/#org","name":"Delhi School of Retail","url":"https://delhischoolofretail.com/","logo":"https://delhischoolofretail.com/assets/icons/icon-512.png","description":"An AI-powered learning platform built for retail employees in India. Store associates, cashiers and managers learn from short Hinglish video lessons on their phone and earn certificates employers can verify.","email":"hello@delhischoolofretail.com","areaServed":{"@type":"Country","name":"India"}},
+ {"@type":"WebSite","@id":"https://delhischoolofretail.com/#site","url":"https://delhischoolofretail.com/","name":"Delhi School of Retail","description":"AI-powered learning for retail employees in India","inLanguage":"en-IN","audience":{"@type":"EducationalAudience","educationalRole":"Retail employees"},"publisher":{"@id":"https://delhischoolofretail.com/#org"}}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,8 +232,8 @@
   <!-- ============================== HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div>
-      <h1 id="hero-title">Get better at the job you do on the floor.</h1>
-      <p class="lede">Short video lessons for store associates, cashiers and managers. In Hinglish, on your phone, finished in one break.</p>
+      <h1 id="hero-title">AI-powered learning for India’s retail employees.</h1>
+      <p class="lede">Get better at the job you do on the floor. Short video lessons for store associates, cashiers and managers, in Hinglish, on your phone, finished in one break.</p>
       <form class="hero-search" action="courses.html" method="get" role="search">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <label for="home-search" class="sr-only">Search courses</label>
@@ -333,6 +333,18 @@
     </div>
   </section>
 
+  <!-- ============================== QUESTIONS -->
+  <section aria-labelledby="faq-title">
+    <h2 class="h2" id="faq-title">Common questions</h2>
+    <div class="mk-faq">
+      <details><summary>What is Delhi School of Retail?</summary><p>An AI-powered learning platform built for retail employees in India. You learn from short video lessons on your phone and get a certificate for every course you finish.</p></details>
+      <details><summary>Who is it for?</summary><p>Store associates, cashiers, supervisors, visual merchandisers and store managers, and anyone preparing for a first job in retail.</p></details>
+      <details><summary>What language are the lessons in?</summary><p>Hinglish: the mix of Hindi and English people already speak on the shop floor.</p></details>
+      <details><summary>What does it cost?</summary><p>Some courses are free and some are paid. You see the price before you enrol, and your employer can <a href="contact.html?topic=team">pay for the whole team</a>.</p></details>
+      <details><summary>Can an employer check my certificate?</summary><p>Yes. Every certificate has an ID that anyone can enter on the <a href="verify.html">verify page</a>, with no sign-in.</p></details>
+    </div>
+  </section>
+
   </div><!-- /#marketing -->
 
   <footer class="site-footer"></footer>
@@ -343,7 +355,7 @@
 <script type="module">
   // Public website: no sign-in here. Courses are read straight from the
   // public course list, without the Firebase library.
-  import { paintNavEarly, setupNav, escapeHtml, courseCardHtml, categoriesFrom, fixLinks } from './js/util.js?v=20261027-a';
+  import { paintNavEarly, setupNav, escapeHtml, courseCardHtml, categoriesFrom, fixLinks } from './js/util.js?v=20261222-a';
   import { listCourses } from './js/public-db.js?v=20261021-a';
   paintNavEarly({ currentPage: 'landing', footer: 'full' });
   setupNav();

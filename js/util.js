@@ -471,7 +471,7 @@ function renderFooter(signedIn, { full = false, homeHref = 'index.html', isInstr
        <div class="sf-cols">
          <div class="sf-about">
            <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Delhi School of Retail</span></a>
-           <p>Practical training for India's retail teams, built by people who have worked the floor.</p>
+           <p>AI-powered learning for India's retail employees, built by people who have worked the floor.</p>
          </div>
          <div><h3>Learn</h3><ul>
            <li><a href="courses.html">All courses</a></li>

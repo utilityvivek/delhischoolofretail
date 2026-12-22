@@ -33,10 +33,10 @@ function failure(res) {
   return err;
 }
 
-/** One document as a plain object, or null if it doesn't exist. path: 'certificates/ABC123XYZ' */
-export async function getPublicDoc(path) {
+/** One document as a plain object, or null if it doesn't exist. path: 'certificates/ABC123XYZ'. init: fetch options, e.g. Cloudflare caching. */
+export async function getPublicDoc(path, init) {
   const safe = path.split('/').map(encodeURIComponent).join('/');
-  const res = await fetch(`${BASE}/${safe}?key=${KEY}`);
+  const res = await fetch(`${BASE}/${safe}?key=${KEY}`, init);
   if (res.status === 404) return null;
   if (!res.ok) throw failure(res);
   return fields((await res.json()).fields);

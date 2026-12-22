@@ -11,6 +11,8 @@
 // - Links in pages that point to the other address are rewritten to full
 //   addresses, so visitors go straight there without a redirect.
 // - Personal app pages are kept out of search results.
+// - Each course page gets its own title, description and course data, so search
+//   results and WhatsApp previews show the course and not just "Course".
 // Any other address (preview links) serves everything, unchanged.
 //
 // Google AdSense switches on with the Cloudflare variable ADSENSE_CLIENT
@@ -22,6 +24,7 @@
 // address, exactly as before, so nothing breaks while the app address is
 // being set up.
 import { pageKey, sideOf, hostSide, crossHref, PRIVATE_APP_PAGES } from '../js/sites.js';
+import { getPublicDoc } from '../js/public-db.js';
 
 function hostsFrom(env, url) {
   if (!env.APP_HOST) return null;
@@ -50,7 +53,7 @@ export async function onRequest({ request, env, next }) {
   if (url.pathname.startsWith('/.claude/')) return new Response('Not found', { status: 404 });
   const hosts = hostsFrom(env, url);
   const here = hosts && hostSide(url.hostname, hosts);
-  if (!here || url.pathname.startsWith('/api/')) return withAds(await next(), env, pageKey(url.pathname));
+  if (!here || url.pathname.startsWith('/api/')) return withAds(await withCourse(next(), url, env), env, pageKey(url.pathname));
 
   const { main, app } = hosts;
   const port = url.port ? `:${url.port}` : '';
@@ -77,8 +80,45 @@ export async function onRequest({ request, env, next }) {
     }
   }
 
-  const res = await next();
+  const res = await withCourse(next(), url, env);
   return key ? withAds(fixLinks(res, url.hostname, hosts, key), env, key) : res;
+}
+
+class SetContent {
+  constructor(value) { this.value = value; }
+  element(el) { if (el.tagName === 'title') el.setInnerContent(this.value); else el.setAttribute('content', this.value); }
+}
+/** The page and its course are fetched together; if the course can't be read in time, the page keeps its general tags. */
+async function withCourse(page, url, env) {
+  const id = pageKey(url.pathname) === 'course' && url.searchParams.get('id');
+  if (!id || !/^[\w-]{1,128}$/.test(id)) return page;
+  const [res, c] = await Promise.all([page, Promise.race([
+    getPublicDoc(`courses/${id}`, { cf: { cacheTtl: 300, cacheEverything: true } }).catch(() => null),
+    new Promise(done => setTimeout(done, 1500, null))
+  ])]);
+  const n = c?.lessons?.length;
+  if (!n || !c.title || !(res.headers.get('Content-Type') || '').includes('text/html')) return res;
+
+  const main = `https://${env.MAIN_HOST || 'delhischoolofretail.com'}`;
+  const link = `${env.APP_HOST ? `https://${env.APP_HOST}` : main}/course?id=${id}`;
+  const title = `${c.title} | Delhi School of Retail`;
+  const intro = String(c.description || '').trim().replace(/\.$/, '').slice(0, 200);
+  const description = `${intro ? `${intro}. ` : ''}${n} short Hinglish ${n === 1 ? 'lesson' : 'lessons'} for retail employees in India, with a certificate employers can verify.`;
+  const data = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Course', name: c.title, description, url: link,
+    provider: { '@type': 'EducationalOrganization', '@id': `${main}/#org`, name: 'Delhi School of Retail', url: `${main}/` },
+    offers: { '@type': 'Offer', category: c.price > 0 ? 'Paid' : 'Free', price: c.price > 0 ? c.price : 0, priceCurrency: 'INR' }
+  }).replace(/</g, '\\u003c'); // a "</script>" in a course title can't end the tag early
+  const fresh = new Response(res.body, res);
+  fresh.headers.delete('ETag'); // the tags change when the course does, not only when this file does
+  return new HTMLRewriter()
+    .on('head > title', new SetContent(title))
+    .on('meta[property="og:title"]', new SetContent(title))
+    .on('meta[name="description"], meta[property="og:description"]', new SetContent(description))
+    .on('head', { element(el) {
+      el.append(`<link rel="canonical" href="${link}"><meta property="og:url" content="${link}"><script type="application/ld+json">${data}</script>`, { html: true });
+    } })
+    .transform(fresh);
 }
 
 class AdsHead {

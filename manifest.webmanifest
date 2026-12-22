@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Delhi School of Retail",
   "short_name": "DSR",
-  "description": "Short Hinglish video lessons for store associates, cashiers and managers. Learn on your phone, earn XP, and get certificates employers can check.",
+  "description": "AI-powered learning for retail employees in India. Short Hinglish video lessons for store associates, cashiers and managers: learn on your phone, earn XP, and get certificates employers can check.",
   "lang": "en-IN",
   "dir": "ltr",
   "start_url": "/learn.html?source=pwa",
@@ -29,7 +29,7 @@
     { "src": "/assets/screens/phone-home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Short Hinglish lessons on your phone" },
     { "src": "/assets/screens/phone-learn.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Pick up your next lesson and keep your streak" },
     { "src": "/assets/screens/phone-leaderboard.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Earn XP and climb the leaderboard" },
-    { "src": "/assets/screens/wide-home.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Get better at the job you do on the floor" },
+    { "src": "/assets/screens/wide-home.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "AI-powered learning for India's retail employees" },
     { "src": "/assets/screens/wide-learn.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Your learning home" }
   ],
   "shortcuts": [
