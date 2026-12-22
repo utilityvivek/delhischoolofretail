@@ -1497,7 +1497,7 @@ export type Scene = SceneBase &
 export type ShotCue = { at?: string; w?: string; pad?: number; n?: number; end?: boolean; delay?: number };
 export type ShotItem =
   | { k: 'state'; n: string; on: ShotCue; off?: ShotCue; wipe?: number }
-  | { k: 'seq'; n: string; keys: (ShotCue & { to: number; dur?: number })[] }
+  | { k: 'seq'; n: string; layer?: boolean; away?: ShotCue; keys: (ShotCue & { to: number; dur?: number })[] }
   | { k: 'thing'; n: string; x?: number; y?: number; r?: number; d?: number; still?: boolean; under?: boolean; keys?: (ShotCue & { x?: number; y?: number; r?: number; dur?: number; spring?: boolean })[]; states?: (ShotCue & { n: string })[] }
   | { k: 'who'; n: string; as?: string; moods?: (ShotCue & { m: string })[]; seqs?: (ShotCue & { n: string; dur?: number; back?: ShotCue })[] };
 export type Shot3D = ShotCue & { shot: string; z?: [number, number]; o?: string; pan?: [number, number, number, number]; tone?: 'flash' | 'dim'; fade?: boolean; items?: ShotItem[]; over?: (ShotCue & { kind: 'term' | 'clock' | 'count' | 'chip'; text: string; sub?: string; side?: 'left' | 'right'; total?: number; every?: number; off?: ShotCue })[] };

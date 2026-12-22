@@ -31,7 +31,7 @@ export const Shots: React.FC<{ scene: S }> = ({ scene }) => {
       if (T < secs(it.on) || (it.off && T >= secs(it.off))) return null;
       const w = it.wipe ? out(c01((T - secs(it.on)) / it.wipe)) : 1; return <div key={i} style={plane(0.6)}>{part(it.n, w < 1 ? { clipPath: `inset(0 ${(1 - w) * 100}% 0 0)` } : undefined)}</div>;
     }
-    if (it.k === 'seq') { const v = track(it.keys), N = info.seqs?.[it.n] ?? 0, f = Math.round(v * N); return f > 0 ? <div key={i} style={plane(0.6)}>{part(`${it.n}${String(f).padStart(2, '0')}`)}</div> : null; }
+    if (it.k === 'seq') { const v = track(it.keys), N = info.seqs?.[it.n] ?? 0, f = Math.round(v * N); if (!f && !it.layer) return null; const m = it.away ? glide(c01((T - secs(it.away)) / 0.7)) : 0; if (m >= 1) return null; return <div key={i} style={{ ...plane(0.6), ...(m ? { translate: `${m * 1500}px ${m * 420}px` } : {}) }}>{part(`${it.n}${String(f).padStart(2, '0')}`)}</div>; }
     if (it.k === 'thing') { // a hand, a phone: slides, tilts, comes and goes
       let x = it.x ?? 0, y = it.y ?? 0, r = it.r ?? 0; for (const q of it.keys ?? []) { const s = secs(q); if (T >= s) { const e = (q.spring ? out : glide)(c01((T - s) / Math.max(0.01, q.dur ?? 0.6))); x = mix(x, q.x ?? x, e); y = mix(y, q.y ?? y, e); r = mix(r, q.r ?? r, e); } }
       const st = last(it.states), sway = it.still ? 0 : 1, f = st?.n ? `${it.n}-${st.n}` : it.n, q = info.rects[it.n];

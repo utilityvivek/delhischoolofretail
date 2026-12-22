@@ -6,14 +6,15 @@ OPS = (.14, .28, .45, .66, .92)
 def kids(o): return [o] + sum([kids(c) for c in o.children], [])
 class Shot:
     def __init__(s, slug, id, spp=14, W=1920, draft=False, bgw=1920):
-        s.id, s.draft, s.W, s.H = id, draft, W, round(W * 9 / 16); s.out = OUT + f'{slug}/{id}/'; os.makedirs(s.out, exist_ok=True); s.spp, s.bgw = spp, bgw; s.m = dict(rects={}, people={}, pts={}); s.layers = []; s.t0 = time.time(); setup(s.W, s.H, spp, True, THREADS); sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.quality = 92; s.todo = []
+        s.id, s.draft, s.W, s.H = id, draft, W, round(W * 9 / 16); s.out = OUT + f'{slug}/{id}/'; os.makedirs(s.out, exist_ok=True); s.spp, s.bgw = spp, bgw; s.m = dict(rects={}, people={}, pts={}); s.layers = []; s.gone = set(); s.t0 = time.time(); setup(s.W, s.H, spp, True, THREADS); sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.quality = 92; s.todo = []
     def all(s): return [o for o in col.objects if o.type in ('MESH', 'CURVE')]
-    def shoot(s, name, see, hold=(), crop=None, catch=(), solid=False, w=None):
+    def shoot(s, name, see, hold=(), crop=None, catch=(), solid=False, w=None, hide=(), spp=None): # hide: not there at all, not even as a shadow
         r = sc.render; see, hold, catch = set(see), set(hold), set(catch); w = w or s.W; h = round(w * 9 / 16); r.resolution_x, r.resolution_y = w, h
-        for o in s.all(): o.visible_camera = o in see or o in hold or o in catch; o.is_holdout = o in hold and o not in see; o.is_shadow_catcher = o in catch
+        hide = set(hide)
+        for o in s.all(): o.hide_render = o in hide or o in s.gone; o.visible_camera = o in see or o in hold or o in catch; o.is_holdout = o in hold and o not in see; o.is_shadow_catcher = o in catch
         r.film_transparent = not solid; r.image_settings.color_mode = 'RGB' if solid and not crop else 'RGBA'; r.use_border = bool(crop); r.use_crop_to_border = bool(crop)
         if crop: a = [max(0, int(crop[0] * w)), max(0, int(crop[1] * w)), min(w, int(crop[2] * w)), min(h, int(crop[3] * w))]; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = a[0] / w, a[2] / w, 1 - a[3] / h, 1 - a[1] / h; s.m['rects'][name] = [q / w for q in a]
-        sc.cycles.samples = 8 if solid else s.spp; r.filepath = s.out + name + '.webp'; t = time.time(); bpy.ops.render.render(write_still=True); print('DONE', s.id, name, round(time.time() - t, 1), flush=True); s.save()
+        sc.cycles.samples = spp or (8 if solid else s.spp); r.filepath = s.out + name + '.webp'; t = time.time(); bpy.ops.render.render(write_still=True); print('DONE', s.id, name, round(time.time() - t, 1), flush=True); s.save()
     def save(s): json.dump(s.m, open(s.out + 'shot.json', 'w'))
     def xy(s, p): v = wcv(sc, cam, Vector(p)); return [v.x, (1 - v.y) * 9 / 16]
     def rect(s, objs, pad=.012, more=()): # in fractions of the width
@@ -23,27 +24,33 @@ class Shot:
     def background(s, w=None, hide=()): s.layers.append(('bg', w, list(hide)))
     def person(s, p, talks=False, moods=('calm',), looks=None, seqs=None): s.layers.append(('person', p, talks, moods, seqs or {}))
     def thing(s, name, root, states=None, catch=(), full=False, sharp=False): s.layers.append(('thing', name, root, states or {}, list(catch), full, sharp)) # states: name -> function
+    def peelseq(s, name, root, n, fn, catch=()): s.layers.append(('lseq', name, root, n, fn, list(catch))) # frames of a moving thing on its own, with its shadow
     def state(s, name, objs, fn, solid=True): s.layers.append(('state', name, objs, fn))
     def seq(s, name, objs, n, fn, more=None): s.layers.append(('seq', name, objs, n, fn, more)) # frames of real movement in the background
     def run(s, only=None):
-        lay = set(); [lay.update(kids(l[1]['R'])) for l in s.layers if l[0] == 'person']; [lay.update(kids(l[2])) for l in s.layers if l[0] == 'thing']
+        lay = set(); [lay.update(kids(l[1]['R'])) for l in s.layers if l[0] == 'person']; T_ = set(); [T_.update(kids(l[2])) for l in s.layers if l[0] == 'thing']; [T_.update(l[2]) for l in s.layers if l[0] == 'lseq']; lay |= T_
         if s.draft: r = sc.render; r.film_transparent = False; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.filepath = OUT + f'draft/{s.id}.png'; t = time.time(); bpy.ops.render.render(write_still=True); print('DRAFT', s.id, round(time.time() - t, 1), 'build', round(t - s.t0, 1), flush=True); return
         world_ = lambda: [o for o in s.all() if o not in lay]
         for l in s.layers:
             k = l[0]; name = l[1] if isinstance(l[1], str) else k if k != 'person' else l[1]['who']
             if only and name not in only: continue
-            if k == 'bg': s.shoot('bg', [o for o in world_() if o not in l[2]], solid=True, w=l[1])
-            if k == 'state': l[3](); s.shoot(l[1], world_(), crop=s.rect(l[2]), solid=True)
+            if k == 'bg': s.shoot('bg', [o for o in world_() if o not in l[2]], solid=True, w=l[1], hide=T_)
+            if k == 'state': l[3](); s.shoot(l[1], world_(), crop=s.rect(l[2]), solid=True, hide=T_)
             if k == 'seq':
                 [l[4](q) for q in (0, 1)]; R0 = None
                 for i in range(l[3] + 1): l[4](i / l[3]); R1 = s.rect(l[2], .02, l[5](i / l[3]) if l[5] else ()); R0 = R1 if R0 is None else [min(R0[0], R1[0]), min(R0[1], R1[1]), max(R0[2], R1[2]), max(R0[3], R1[3])]
-                for i in range(l[3] + 1): l[4](i / l[3]); s.shoot(f'{l[1]}{i:02d}', world_(), crop=R0, solid=True)
+                for i in range(l[3] + 1): l[4](i / l[3]); s.shoot(f'{l[1]}{i:02d}', world_(), crop=R0, solid=True, hide=T_)
                 s.m.setdefault('seqs', {})[l[1]] = l[3]
             if k == 'thing':
                 dof = cam.data.dof.use_dof; cam.data.dof.use_dof = dof and not l[6]
-                R = kids(l[2]); c = None if l[5] else s.rect(R, .03 if l[4] else .012); s.shoot(l[1], kids(l[2]), hold=() if l[4] else [], catch=l[4], crop=c)
-                for n, fn in l[3].items(): fn(); s.shoot(f'{l[1]}-{n}', kids(l[2]), catch=l[4], crop=c)
+                R = kids(l[2]); c = None if l[5] else s.rect(R, .03 if l[4] else .012); H_ = [o for o in s.all() if o not in set(kids(l[2])) | set(l[4])] if l[4] else (); s.shoot(l[1], kids(l[2]), catch=l[4], crop=c, hide=H_)
+                for n, fn in l[3].items(): fn(); s.shoot(f'{l[1]}-{n}', kids(l[2]), catch=l[4], crop=c, hide=H_)
                 cam.data.dof.use_dof = dof
+            if k == 'lseq':
+                R0 = None; dof = cam.data.dof.use_dof; cam.data.dof.use_dof = False; H_ = [o for o in s.all() if o not in set(l[2]) | set(l[5])]
+                for i in range(l[3] + 1): l[4](i / l[3]); R1 = s.rect(l[2], .03); R0 = R1 if R0 is None else [min(R0[0], R1[0]), min(R0[1], R1[1]), max(R0[2], R1[2]), max(R0[3], R1[3])]
+                for i in range(l[3] + 1): l[4](i / l[3]); s.shoot(f'{l[1]}{i:02d}', l[2], catch=l[5], crop=R0, hide=H_, w=1440, spp=6)
+                cam.data.dof.use_dof = dof; s.m.setdefault('seqs', {})[l[1]] = l[3]
             if k == 'person': s.shoot_person(l[1], l[2], l[3], l[4], world_())
         s.save(); print('SHOT', s.id, round(time.time() - s.t0), flush=True)
     def shoot_person(s, p, talks, moods, seqs, wd):

@@ -10,10 +10,10 @@ hit('whoosh', W('a1', 'इस', -.3), -33); hit('paid', W('a1', 'पेमें
 # ---- that morning
 hit('rewind', S('b1', -1.0), -25); hit('whoosh', S('b2', -.45), -32); [hit('pen', W('b3', 'शीट', .06 + .30 * i), -25, .22) for i in range(6)]
 # ---- a quarter past twelve
-hit('door', S('c1', -.7), -29, 1.8, pan=-.4); hit('chime', S('c1', -.5), -25, pan=-.3); steps(S('c1', .2), 1.8, -32, .3); hit('whoosh', W('k1', 'मेरे', -.15), -33); hit('marker', W('k1', 'किसी', -.05), -26); hit('peel', W('c3', 'ऊपर', -.05), -22, 2.); hit('fold', S('h1', -.75), -28, .6)
+hit('door', S('c1', -.7), -29, 1.8, pan=-.4); hit('chime', S('c1', -.5), -25, pan=-.3); steps(S('c1', .2), 1.8, -32, .3); hit('whoosh', W('k1', 'मेरे', -.15), -33); hit('marker', W('k1', 'किसी', -.05), -26); hit('peel', W('c3', 'अपना', -.15), -22, 1.7); hit('fold', S('h1', -.75), -28, .6)
 # ---- six checks
 hit('door', S('d1', -.8), -31, 1.6, pan=.4); hit('notes', W('m4', 'काउंटर'), -26, 1.2); hit('notes', W('m4', 'रखा'), -27, 1.0); hit('coin', W('m4', 'उसे', .1), -29); hit('notes', S('m5'), -28, .8); hit('notes', W('m5', 'आप', -.1), -28, .8); hit('pen', E('m6', .66), -23, .25)
-hit('keys', W('d2', 'यूज़र', -.05), -26, 1.3); hit('tap', W('d2', 'किया', .02), -21); hit('printer', W('d3', 'एक', -.05), -25, 2.0); hit('bottle', W('d4', 'एक', .3), -30); hit('scan', W('d4', 'स्कैन', .05), -22); hit('soundbox', S('x1', -.42), -21)
+hit('keys', W('d2', 'यूज़र', -.05), -26, 1.3); hit('tap', W('d2', 'किया', .02), -21); hit('printer', W('d3', 'एक', -.05), -25, 2.0); hit('bottle', W('d4', 'एक', .3), -30); hit('scan', W('d4', 'स्कैन', .0, 2), -22); hit('soundbox', S('x1', -.42), -21)
 hit('slide', W('m7', 'ऊपर'), -31, .8); hit('whoosh', W('m7', 'फिर'), -33); hit('tap', W('m7', 'स्कैन', .25), -23); hit('marker', W('m7', 'नाम', -.15), -27); hit('pen', S('d6', -.68), -24, .5); hit('pen', W('d6', 'ने', -.03), -24, .5); hit('door', W('d6', 'और'), -27, 1.8, pan=-.4); hit('chime', W('d6', 'और', .1), -23, pan=-.3)
 # ---- nobody knows; and a true night
 hit('crinkle', S('e1', -.5), -30, .9); bed('nightst', S('f1', -.95), S('f2', -.4), -40, .5, .5); [hit('shutter', W('f1', 'एक', -.03 + .30 * i), -22, pan=(0, -.3, .3, -.6, .6)[i]) for i in range(5)]
