@@ -27,6 +27,7 @@ export const CAST: Record<string, PersonStyle> = {
   rohitin: { role: 'customer', skin: P.skin[1], top: '#A9C3DB', bottom: '#2B3445', hair: 'short', glasses: true, watch: true, outfit: 'shirt', shoes: '#15171C' },
   rohitinterview: { role: 'customer', skin: P.skin[1], top: '#ECECE5', bottom: '#2B3445', hair: 'short', glasses: true, watch: true, outfit: 'shirt', shoes: '#15171C' },
   sir: { role: 'customer', skin: P.skin[0], top: '#B9AE96', bottom: '#5A5048', hair: 'grey', mustache: true, glasses: true, outfit: 'shirt', watch: true, shoes: '#4A3428' },
+  nehafirst: { role: 'customer', female: true, skin: P.skin[1], top: '#D9A441', bottom: '#3A3D45', hair: 'ponytail', outfit: 'shirt' },
   guard: { role: 'customer', skin: P.skin[0], top: '#66758A', bottom: '#2B2F38', hair: 'short', mustache: true, outfit: 'shirt', cap: '#2F3A4A', shoes: '#15171C' },
   maa: { role: 'customer', female: true, skin: P.skin[1], top: '#8FA89A', bottom: '#E6DCCB', hair: 'bun', hairColor: '#8D8780', outfit: 'kurti', accent: '#E8C27A', dupatta: '#F1E3C8', bindi: true, earrings: true },
   // premium clients (luxury lessons, course 12): jewel tones, ivory, camel, navy; gold accents; no logos

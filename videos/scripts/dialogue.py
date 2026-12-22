@@ -28,7 +28,7 @@ takes = {}
 # lines without their own word times take the next words of their take, counted from `say` (Devanagari)
 heard = {}
 def from_take(ln):
-    if 'words' in ln or 'chorus' in ln: return ln
+    if 'words' in ln or 'chorus' in ln or 'same' in ln: return ln
     n = ln['take']
     if n not in heard:
         js = json.loads((d / 'takes' / f'{n}.words.json').read_text()); js = js['words'] if isinstance(js, dict) else js
@@ -92,6 +92,13 @@ def lips(words, x, t0):
 out, voice, words_of = [], [], {}
 shift = 0.0
 split_at_silence(spec['lines'])
+by_id = {ln['id']: ln for ln in spec['lines']}
+def reuse(ln):   # `same`: the same recording again; `first`: only its first n words, broken off
+    if 'same' not in ln: return ln
+    o = by_id[ln['same']]; ln = {**o, **ln}
+    if ln.get('first'): ln['words'] = o['words'][:ln['first']]; ln['stop'] = ln['words'][-1][2]
+    return ln
+spec['lines'] = [reuse(ln) for ln in spec['lines']]
 spec['lines'] = [ln for ln in spec['lines'] if not ln.get('drop')]   # recorded, but cut from the edit
 narr = take('narrator') if base['lines'] else np.zeros(1)
 swap = {s['line']: s for s in spec.get('swap', [])}   # narrator lines now spoken by a character
@@ -105,6 +112,9 @@ def norm(x): v = x[np.abs(x) > .02]; return x * (.105 / np.sqrt(np.mean(v ** 2))
 narr = norm(narr) if base['lines'] else narr; last_src = 0.0
 def speak(ln, start):
     a, seg = cut(ln); ws = [[w, s, min(e, a + len(seg) / SR)] for w, s, e in ln['words']]
+    if ln.get('rate'):   # this line only: faster or slower, same pitch
+        r = ln['rate']; raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af', f'rubberband=tempo={r}:pitchq=quality', '-f', 's16le', '-'], input=(np.clip(seg, -1, 1) * 32767).astype(np.int16).tobytes(), capture_output=True, check=True).stdout
+        seg = np.frombuffer(raw, np.int16).astype(np.float64) / 32768; ws = [[w, a + (s - a) / r, a + (e - a) / r] for w, s, e in ws]
     end = start + len(seg) / SR - .08; words_of[ln['id']] = [[w, s - a + start, e - a + start] for w, s, e in ws]
     return dict(id=ln['id'], text=ln['text'], who=ln['who'], **({'name': ln['name']} if ln.get('name') else {}), **({'to': ln['to']} if ln.get('to') else {}), **({'gest': ln['gest']} if ln.get('gest') else {}),
                 start=round(start, 3), end=round(end, 3), marks=[[round(s, 3), round(e, 3), len(strip(w))] for w, s, e in words_of[ln['id']]], lip=lips(ws, seg, a)), seg

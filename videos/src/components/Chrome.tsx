@@ -1,5 +1,5 @@
 import React from 'react';
-import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT, OUTRO_S } from '../brand';
 import { useLayout } from '../context';
 import { bodyStartFrame } from '../timeline';
@@ -83,8 +83,22 @@ export const Rail: React.FC<{ progress: number; y: number; color?: string }> = (
 };
 
 // Copyright line: text only, small, bottom-centre on every frame.
-export const Copyright: React.FC = () => {
-  const L = useLayout();
+/** Full-frame lessons: just the logo and name, small, on a soft pill so it reads on any picture. */
+export const FullHeader: React.FC = () => {
+  const frame = useCurrentFrame(), { fps, durationInFrames } = useVideoConfig(), a = bodyStartFrame(fps), b = durationInFrames - Math.round(OUTRO_S * fps);
+  const o = interpolate(frame, [a, a + 10, b - 6, b], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <div style={{ position: 'absolute', left: 40, top: 34, display: 'flex', alignItems: 'center', gap: 14, opacity: o, background: 'rgba(255,255,255,0.86)', borderRadius: 20, padding: '8px 22px 8px 8px', boxShadow: '0 12px 28px -18px rgba(21,23,28,0.5)' }}>
+      <Img src={staticFile('brand/logo.png')} style={{ width: 50, height: 50, display: 'block' }} />
+      <span style={{ fontFamily: FONT, fontSize: 25, fontWeight: 720, letterSpacing: '-0.02em', color: C.ink }}>Delhi School of Retail</span>
+    </div>
+  );
+};
+
+export const Copyright: React.FC<{ light?: boolean }> = ({ light }) => {
+  const L = useLayout(), frame = useCurrentFrame(), { fps, durationInFrames } = useVideoConfig();
+  const onPicture = light && frame >= bodyStartFrame(fps) && frame < durationInFrames - Math.round(OUTRO_S * fps);
+  if (onPicture) return <div style={{ position: 'absolute', left: 0, right: 0, bottom: 24, display: 'flex', justifyContent: 'center' }}><span style={{ background: 'rgba(255,255,255,0.72)', borderRadius: 999, padding: '3px 16px 5px', fontFamily: FONT, fontSize: 21, fontWeight: 560, color: C.ink }}>© Delhi School of Retail</span></div>;
   return (
     <div
       style={{

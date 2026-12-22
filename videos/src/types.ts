@@ -22,10 +22,10 @@ export type Lip = { o: string; w: string };
 
 type Cue = { at?: string; delay?: number; w?: string };
 export type FilmCue = Cue;
-export type FilmSet = 'street' | 'staff' | 'home' | 'floor' | 'shop' | 'stock' | 'exit';
+export type FilmSet = 'street' | 'staff' | 'home' | 'floor' | 'shop' | 'stock' | 'exit' | 'mart' | 'cartons' | 'diary' | 'tag' | 'pos' | 'shelf' | 'roster';
 export type FilmTone = 'day' | 'night' | 'dim' | 'flash' | 'cctv';
-export type FilmItem = 'phone' | 'shirt' | 'file' | 'slip';
-type TextCue = Cue & { icon?: IconName; text: string; no?: boolean };
+export type FilmItem = 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts';
+type TextCue = Cue & { icon?: IconName; text: string; no?: boolean; swap?: Cue & { text: string } };
 export type HuddleShot = Cue & {
   kind: 'wide' | 'cu' | 'group' | 'demo';
   who?: string; // cu / group: who the camera is on
@@ -62,15 +62,17 @@ export type Scene = SceneBase &
         quiet?: boolean; // no whoosh on cuts: the score carries the scene
         set: FilmSet;
         actors: {
-          id: string; look?: string; manager?: boolean; x: number; y?: number; k?: number; arms?: Arms; turn?: number; happy?: number; nod?: number; down?: number; item?: FilmItem; in?: FilmSet[]; only?: FilmTone[]; as?: string; behind?: boolean; // only: just in these looks (a flashback); as: whose voice moves the mouth
+          id: string; look?: string; manager?: boolean; x: number; y?: number; k?: number; arms?: Arms; turn?: number; happy?: number; nod?: number; down?: number; item?: FilmItem; in?: FilmSet[]; only?: FilmTone[]; as?: string; show?: Cue; mirror?: boolean; behind?: boolean; // only: just in these looks (a flashback); as: whose voice moves the mouth
           // in: only drawn on these sets; behind: stands behind the counter or table
           keys?: (Cue & { x?: number; dur?: number; arms?: Arms; turn?: number; happy?: number; brow?: number; nod?: number; down?: number; item?: FilmItem | ''; look?: string })[];
         }[];
         cams: (Cue & { cx: number; cy: number; vh: number; dur?: number; focus?: string[]; set?: FilmSet; tone?: FilmTone; stamp?: string })[]; // set: cut to another place; stamp: CCTV time
         // dur: eased move; without it, a cut
+        pages?: (Cue & { n?: string; word: string; hand: 'a' | 'b' | 'neha' | 'rohit'; wrong?: string; right?: string[]; mark?: Cue; strike?: Cue; live?: Cue[]; title?: boolean })[]; // set 'diary': the page open from each cue
         fx?: Record<string, (Cue & { v: number; dur?: number })[]>; // moving props: door, clock (minutes after 9), locker, phonein
         over?: (Cue & {
-          kind: 'bubble' | 'label' | 'name' | 'clock' | 'stamp' | 'chips' | 'list' | 'diary' | 'words' | 'slip';
+          kind: 'bubble' | 'label' | 'name' | 'clock' | 'stamp' | 'chips' | 'list' | 'diary' | 'words' | 'slip' | 'term' | 'jargon';
+          sub?: string; // term: what the difficult word means
           closed?: boolean; // slip: still folded
           text?: string; hl?: string; who?: string; think?: boolean; side?: 'left' | 'right'; maxW?: number; x?: number; y?: number; wide?: boolean; off?: Cue;
           items?: (TextCue & { x?: number; y?: number; drop?: Cue })[];
@@ -1499,6 +1501,8 @@ export type Lesson = {
   musicVolume?: number; // bed level when nobody is speaking (0..1)
   tail?: number; // seconds to hold after the last line before the outro
   brand?: 'tag' | 'reveal' | 'minimal'; // intro/outro style, default 'reveal'
+  full?: boolean; // the picture fills the whole frame (landscape): no card, small logo on top, hard cuts
+  subtitles?: boolean; // false: no running captions, only difficult words appear on screen
   alive?: boolean; // characters blink, breathe and lip-sync to the voice
   mode?: 'doc'; // documentary look: full-bleed shots, letterbox, grain, plain subtitles
   header?: 'brand' | 'chip' | 'rail' | 'minimal' | 'none'; // default 'brand'

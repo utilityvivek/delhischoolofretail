@@ -357,6 +357,19 @@ Course script: the owner's PDF (8 lessons, 4 quick checks). Ravi in the script i
   Lines are cut at the real silence between words. After building, transcribe `voiceover.mp3`: a doubled word means a bad cut.
 - The owner's scripts for this course end on a teaser for the next lesson, so it is kept here (elsewhere the no-teaser rule stands).
 
+### Full screen, no running subtitles (owner rules, from lesson 3 of "Your First Week in a Store")
+
+- **The animation fills the whole frame.** `"full": true` in the lesson: no card, no paper margin, hard cuts, only a small logo pill
+  on top and the © line. Tell the lesson as `film` scenes from end to end; draw boards, tags, screens and diary pages as full-frame
+  close-ups (`src/scenes/FullSets.tsx`: `mart`, `cartons`, `tag`, `pos`, `shelf`, `roster`, `diary`), not as cards on a background.
+- **No subtitles.** `"subtitles": false`. Put a word on screen only when it is difficult or long (SKU, POS, FIFO, planogram, an
+  abbreviation's full form) with the `term` overlay, for as long as it is being explained. Words that are already in the picture
+  (on the diary page, the roster, the tag) don't need one.
+- Keep faces clear of overlays and of the logo pill (top left) and clock (top right). Model: `ten-words`.
+- `dialogue.json` extras: `same` plays an earlier recording again (`first: n` breaks it off after n words), `rate` changes one line's
+  speed. `diary` pages take a `hand` (`a`, `b`, `neha`, `rohit`), so different people's writing looks different. Scores share
+  `scripts/scores/kit.py`.
+
 ### Story first (owner request, from lesson 2 of "Your First Week in a Store")
 
 The owner wants real stories that play with emotion and hold the viewer to the end, not a script with pictures.

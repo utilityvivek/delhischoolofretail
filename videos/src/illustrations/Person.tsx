@@ -11,7 +11,7 @@ import { STORE_BRANDING } from './branding';
 
 export type Look = 'forward' | 'down' | 'left' | 'right';
 export type Mouth = 'neutral' | 'smile' | 'talk';
-export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box' | 'phone' | 'show' | 'coupon' | 'raise' | 'chest' | 'invite' | 'text' | 'write' | 'reach' | 'namaste' | 'watch' | 'point' | 'carry';
+export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box' | 'phone' | 'show' | 'coupon' | 'raise' | 'chest' | 'invite' | 'text' | 'write' | 'reach' | 'namaste' | 'watch' | 'point' | 'carry' | 'hair';
 export type Variant = 'soft' | 'ink';
 export type Outfit = 'polo' | 'shirt' | 'tee' | 'kurta' | 'kurti' | 'jacket';
 export type Hair = 'bun' | 'long' | 'short' | 'ponytail' | 'curly' | 'side' | 'bob' | 'braid' | 'grey' | 'turban';
@@ -38,7 +38,7 @@ export type PersonPose = {
   t?: number; // … and are this far (0..1) to `arms`
   nod?: number; // head down (positive) a few units, for nodding along
   down?: number; // 0..1 eyes lowered: reading, folding, or not looking up
-  item?: 'phone' | 'shirt' | 'file' | 'slip'; // held: phone or slip with 'text' / 'reach', shirt or file with 'carry' / 'watch'
+  item?: 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts'; // held: phone or slip with 'text' / 'reach', shirt or file with 'carry' / 'watch'
 };
 
 export type PersonStyle = {
@@ -248,6 +248,9 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     } else if (arms === 'watch') {
       // left wrist up to read the time, the other arm still holding on
       L = place(-ax, -22, 70, 40, 56); Rt = place(ax, 14, 80, -26, 112);
+    } else if (arms === 'hair') {
+      // smoothing the hair, hand travelling over the head
+      Rt = place(ax, 44, -22, -4 + 9 * Math.sin(talkPhase * 0.2), -128 + 5 * Math.cos(talkPhase * 0.2));
     } else if (arms === 'carry') {
       L = place(-ax, -14, 80, 26, 116); Rt = place(ax, 14, 80, -26, 116);
     } else if (arms === 'point') {
@@ -693,6 +696,8 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       ) : null}
       {foldFront ? arm(L, 'al', true, arms === 'explain') : null}
       {arms === 'point' && alive ? <path d={`M${L.hx - 6} ${L.hy} L${L.hx - 32} ${L.hy - 3}`} stroke={style.skin} strokeWidth={G.handR * 0.62} strokeLinecap="round" /> : null}
+      {pose.item === 'shirts' ? <g transform={`translate(0 ${ay + 104})`}>{[0, 1, 2, 3].map((q) => <rect key={q} x={-54 + (q % 2) * 3} y={-14 - q * 21} width={106} height={20} rx={7} fill={q % 2 ? '#4A6A9A' : '#5B7FB4'} stroke="rgba(21,23,28,0.16)" strokeWidth={2} />)}</g> : null}
+      {arms === 'text' && pose.item === 'diary' ? <g transform={`translate(${(L.hx + Rt.hx) / 2} ${(L.hy + Rt.hy) / 2 - 20}) rotate(-3)`}><rect x={-46} y={-34} width={92} height={62} rx={6} fill="#6E3A2A" /><path d="M-40 -30 H0 V22 H-40 Z M0 -30 H40 V22 H0 Z" fill="#FBF3DD" /><path d="M0 -30 V22" stroke="#C9AE7E" strokeWidth={3} /></g> : null}
       {arms === 'text' && pose.item === 'slip' ? <g transform={`translate(${(L.hx + Rt.hx) / 2} ${(L.hy + Rt.hy) / 2 - 18}) rotate(-3)`}><rect x={-24} y={-26} width={48} height={50} rx={2} fill="#F8EBBE" stroke="#DCC98C" strokeWidth={2} /><path d="M-15 -12 H14 M-15 0 H8" stroke="#23406E" strokeWidth={3} strokeLinecap="round" /></g> : null}
       {arms === 'write' ? (
         <g transform={`translate(${L.hx + 34} ${L.hy - 8}) rotate(-5)`}>

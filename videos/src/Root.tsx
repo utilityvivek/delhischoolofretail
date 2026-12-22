@@ -16,6 +16,9 @@ import type { Lesson as LessonT } from './types';
 
 loadFont({ family: FONT, url: staticFile('fonts/BricolageGrotesque.ttf'), weight: '200 800' });
 loadFont({ family: 'DM Serif Display', url: staticFile('fonts/DMSerifDisplay.woff2'), weight: '400' });
+loadFont({ family: 'Kalam', url: staticFile('fonts/Kalam-Bold.woff2'), weight: '700' });
+loadFont({ family: 'Patrick Hand', url: staticFile('fonts/PatrickHand.woff2'), weight: '400' });
+loadFont({ family: 'Gochi Hand', url: staticFile('fonts/GochiHand.woff2'), weight: '400' });
 loadFont({ family: 'Caveat', url: staticFile('fonts/Caveat-Bold.woff2'), weight: '700' });
 
 const FPS = 30;

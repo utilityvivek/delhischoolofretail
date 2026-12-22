@@ -80,7 +80,7 @@ import { DocSigns } from './scenes/Signs';
 import { VoxLook, VoxPhoto, VoxTitle, VoxFold, VoxStack, VoxRail, VoxFaceout, VoxIfThen, VoxList } from './scenes/Vox';
 import { Chapter, DocAxis, DocPhone, DocWeek, DocBox, DocHourglass, DocQueue, DocReceipt, DocTally, DocRoute, DocSwitch, DocKeys, DocMatch, DocChallan, DocPlan, DocShelf, DocFifo, DocFace, DocMrp, DocCount, DocTransfer, DocWindow, DocPlano, DocZones, DocBoard, DocHours, DocEcho, DocFlow, DocHandover, DocPanel, DocRadio, DocBuild, DocCard, DocChrome, DocContact, DocInsert, DocLedger, DocMemo, DocPass, DocPodium, DocRedact, DocSop, DocStat, DocShell, DocShot, DocSplit, DocSubtitles, DocTrio, Slate, StepCard } from './scenes/Doc';
 import { Captions } from './components/Captions';
-import { Copyright, ProgressBar } from './components/Chrome';
+import { Copyright, FullHeader, ProgressBar } from './components/Chrome';
 import { BrandHeader, type HeaderVariant } from './components/BrandHeader';
 
 export type BrandStyle = 'tag' | 'reveal' | 'minimal';
@@ -293,6 +293,8 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
                   </AbsoluteFill>
                 )}
               </DocShell>
+            ) : lesson.full && scene.type === 'film' ? (
+              <SceneBody scene={scene} />
             ) : (
               <Shell>
                 <SceneBody scene={scene} />
@@ -309,11 +311,11 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
         </>
       ) : (
         <>
-          {(header ?? data.header ?? 'brand') !== 'none' ? (
+          {lesson.full ? <FullHeader /> : (header ?? data.header ?? 'brand') !== 'none' ? (
             <BrandHeader variant={(header ?? data.header ?? 'brand') as HeaderVariant} category={lesson.course} label={lesson.lessonLabel} />
           ) : null}
           {(header ?? data.header ?? 'brand') !== 'rail' ? <ProgressBar /> : null}
-          <Captions lines={lesson.lines} />
+          {lesson.subtitles === false ? null : <Captions lines={lesson.lines} />}
         </>
       )}
 
@@ -321,7 +323,7 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
         {style === 'reveal' ? <OutroReveal /> : style === 'minimal' ? <OutroMinimal /> : <Outro />}
       </Sequence>
 
-      <Copyright />
+      <Copyright light={lesson.full} />
 
       {/* audio */}
       <Html5Audio src={staticFile(lesson.music ?? 'music/bed-warm.wav')} loop volume={music} />

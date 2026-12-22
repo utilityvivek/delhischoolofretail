@@ -13,6 +13,7 @@ import type { FilmCue, FilmItem, Scene } from '../types';
 import { Store } from './Huddle';
 import { DiaryPage } from './FirstWeek';
 import { ExitWay, ShopBack, ShopTable, StockRoom } from './StoreSets';
+import { CartonRoom, DiaryCU, Mart, MartTable, MIRROR, PosCU, RosterCU, ShelfCU, TagCU } from './FullSets';
 
 // A short acted film inside the lesson card. Actors, camera and props all follow cue lists
 // (`at` a line, `w` a word), so a whole story beat is written in lesson.json without new code.
@@ -109,7 +110,7 @@ const Pill: React.FC<{ children: React.ReactNode; p: number; tone?: 'ink' | 'lim
 export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   const { frame, fps, at, startF, lesson, duration } = useScene();
   const { isReel } = useLayout();
-  const W = isReel ? 940 : 1560, H = isReel ? 940 : 650;
+  const wide = !!lesson.full && !isReel, W = wide ? 1920 : isReel ? 940 : 1560, H = wide ? 1080 : isReel ? 940 : 650; // wide: the film is the whole frame
   const T = voiceTime(startF + frame, fps);
   const cueF = (c: FilmCue) => at(c.at, 0) + Math.round((c.delay ?? 0) * fps);
   const secs = (c: FilmCue) => voiceTime(startF + cueF(c), fps);
@@ -153,8 +154,10 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   const style = (a: ActorT) => { let look = a.look ?? a.id; for (const k of a.keys ?? []) if (k.look && secs(k) <= T) look = k.look; return a.manager ? managerLook(CAST[look]) : CAST[look]; };
   const groundOf = (a: ActorT) => FLOOR + (a.y ?? 12);
   const draw = (a: A) => {
-    const { x } = place(a, T), y = groundOf(a);
-    return <g key={a.id}><ellipse cx={x} cy={y + 2} rx={70} ry={9} fill={P.ink} opacity={0.09} /><Person style={style(a)} x={x} y={y} scale={a.k ?? 1} pose={pose(a)} /></g>;
+    const { x } = place(a, T), y = groundOf(a), born = a.show ? T - secs(a.show) : 9; // `show`: comes in through a doorway, small and then full size
+    if (born <= 0) return null;
+    const grow = 0.86 + 0.14 * ease(born / 1.1);
+    return <g key={a.id} opacity={Math.min(1, born / 0.3)} transform={born < 1.1 ? `translate(${x} ${y - 26 * (1 - ease(born / 1.1))}) scale(${grow}) translate(${-x} ${-y})` : undefined}><ellipse cx={x} cy={y + 2} rx={70} ry={9} fill={P.ink} opacity={0.09} /><Person style={style(a)} x={x} y={y} scale={a.k ?? 1} pose={pose(a)} /></g>;
   };
   const ordered = [...actors].sort((a, b) => groundOf(a) - groundOf(b));
 
@@ -166,8 +169,11 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   if (cam.dur && n > 0) { const p = ease((frame - cam.f) / (cam.dur * fps)), q = cams[n - 1]; cx = q.cx + (cx - q.cx) * p; cy = q.cy + (cy - q.cy) * p; vh = q.vh * 0.965 + (vh - q.vh * 0.965) * p; }
   vh *= (isReel ? 1.32 : 1) * (1 - 0.035 * drift);
   const vw = (vh * W) / H, vb = `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`, focus = cam.focus, set = cam.set ?? scene.set, tone = cam.tone ?? 'day';
-  const setEl = set === 'street' ? <Street fx={fx} /> : set === 'staff' ? <Staff fx={fx} /> : set === 'home' ? <Home /> : set === 'shop' ? <ShopBack fx={fx} /> : set === 'stock' ? <StockRoom fx={fx} /> : set === 'exit' ? <ExitWay fx={fx} frame={frame} /> : <Shop />;
-  const here = ordered.filter((a) => (!a.in || a.in.includes(set)) && (!a.only || a.only.includes(tone)));
+  const setEl: React.ReactNode = set === 'street' ? <Street fx={fx} /> : set === 'staff' ? <Staff fx={fx} /> : set === 'home' ? <Home /> : set === 'shop' ? <ShopBack fx={fx} /> : set === 'stock' ? <StockRoom fx={fx} /> : set === 'exit' ? <ExitWay fx={fx} frame={frame} />
+    : set === 'mart' ? <Mart fx={fx} frame={frame} /> : set === 'cartons' ? <CartonRoom fx={fx} /> : set === 'tag' ? <TagCU fx={fx} frame={frame} /> : set === 'pos' ? <PosCU fx={fx} frame={frame} /> : set === 'shelf' ? <ShelfCU fx={fx} /> : set === 'roster' ? <RosterCU fx={fx} />
+    : set === 'diary' ? <DiaryCU frame={frame} pages={(scene.pages ?? []).map((p) => ({ ...p, f: cueF(p), mark: p.mark && cueF(p.mark), strike: p.strike && cueF(p.strike), live: p.live?.map(cueF) }))} /> : <Shop />;
+  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary'].includes(set); // close-ups: no people in the shot
+  const here = ordered.filter((a) => !flat && (!a.in || a.in.includes(set)) && (!a.only || a.only.includes(tone)));
   const FILTER: Record<string, string | undefined> = { night: 'brightness(0.92) saturate(0.95)', dim: 'brightness(0.66) saturate(0.82)', flash: 'sepia(0.42) saturate(0.8) brightness(1.05)', cctv: 'grayscale(1) contrast(1.22) brightness(0.86)' };
   const full: React.CSSProperties = { position: 'absolute', inset: 0 };
 
@@ -177,13 +183,15 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   const cutP = n > 0 && !cam.dur ? interpolate(frame - cam.f, [0, 8], [1.025, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
 
   return (
-    <div style={{ position: 'relative', width: W, height: H, overflow: 'hidden', background: P.wall, borderRadius: 32, border: `2px solid ${C.borderStrong}`, boxShadow: '0 40px 80px -48px rgba(21,23,28,0.35)' }}>
+    <div style={wide ? { position: 'absolute', inset: 0, overflow: 'hidden', background: '#F6F1E8' } : { position: 'relative', width: W, height: H, overflow: 'hidden', background: P.wall, borderRadius: 32, border: `2px solid ${C.borderStrong}`, boxShadow: '0 40px 80px -48px rgba(21,23,28,0.35)' }}>
       <div style={{ ...full, transform: `scale(${cutP})`, filter: FILTER[tone] }}>
         <svg width={W} height={H} viewBox={vb} style={{ ...full, filter: focus ? 'blur(6px)' : undefined, transform: focus ? 'scale(1.02)' : undefined }}>
           {setEl}
-          {here.filter((a) => a.behind && (!focus || !focus.includes(a.id))).map(draw)}
-          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : null}
-          {here.filter((a) => !a.behind && (!focus || !focus.includes(a.id))).map(draw)}
+          <defs><clipPath id="mirror"><rect x={MIRROR.x} y={MIRROR.y} width={MIRROR.w} height={MIRROR.h} rx={8} /></clipPath></defs>
+          {here.filter((a) => a.mirror).map((a) => <g key={a.id} clipPath="url(#mirror)"><g opacity={0.86}>{draw(a)}</g></g>)}
+          {here.filter((a) => a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
+          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : set === 'mart' ? <MartTable fx={fx} /> : null}
+          {here.filter((a) => !a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
         </svg>
         {over.filter((o) => o.kind === 'list').map((o, i) => <div key={i} style={{ ...full, opacity: out(o), background: isReel ? 'linear-gradient(180deg, #F6F6F2 0%, #F6F6F2 40%, rgba(246,246,242,0) 60%)' : `linear-gradient(${o.side === 'right' ? 270 : 90}deg, #F6F6F2 0%, rgba(246,246,242,0.96) 50%, rgba(246,246,242,0) 70%)` }} />)}
         {focus ? <svg width={W} height={H} viewBox={vb} style={full}>{here.filter((a) => focus.includes(a.id)).map(draw)}</svg> : null}
@@ -206,9 +214,9 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
       ) : null}
       {over.map((o, i) => {
         const p = pop(o), op = out(o);
-        if (o.kind === 'label') return <div key={i} style={{ position: 'absolute', left: 22, top: 22, opacity: op }}><Pill p={p} tone="ink" size={30}>{o.text}</Pill></div>;
-        if (o.kind === 'name') return <div key={i} style={{ position: 'absolute', left: o.x !== undefined ? `${o.x}%` : 32, bottom: 30, opacity: op }}><Pill p={p} tone="lime" size={34}>{o.text}</Pill></div>;
-        if (o.kind === 'clock') return <div key={i} style={{ position: 'absolute', ...(o.side === 'left' ? { left: 30, bottom: 28 } : { right: 30, top: 26 }), opacity: op }}><Pill p={p} size={56}><Icon name="clock" size={52} strokeWidth={2.2} />{o.text}</Pill></div>;
+        if (o.kind === 'label') return <div key={i} style={{ position: 'absolute', ...(wide ? { right: 44, top: 36 } : { left: 22, top: 22 }), opacity: op }}><Pill p={p} tone="ink" size={wide ? 38 : 30}>{o.text}</Pill></div>;
+        if (o.kind === 'name') return <div key={i} style={{ position: 'absolute', left: o.x !== undefined ? `${o.x}%` : 32, bottom: wide ? 96 : 30, opacity: op }}><Pill p={p} tone="lime" size={wide ? 42 : 34}>{o.text}</Pill></div>;
+        if (o.kind === 'clock') return <div key={i} style={{ position: 'absolute', ...(o.side === 'left' ? { left: wide ? 64 : 30, bottom: wide ? 92 : 28 } : { right: wide ? 44 : 30, top: wide ? 36 : 26 }), opacity: op }}><Pill p={p} size={56}><Icon name="clock" size={52} strokeWidth={2.2} />{o.text}</Pill></div>;
         if (o.kind === 'stamp') { const s = frame < cueF(o) ? 0 : interpolate(frame - cueF(o), [0, 6], [2.1, 1], { ...clamp, easing: Easing.in(Easing.cubic) }); return <div key={i} style={{ position: 'absolute', left: `${o.x ?? 50}%`, top: `${o.y ?? 30}%`, opacity: op * interpolate(frame - cueF(o), [0, 4], [0, 1], clamp), transform: `translate(-50%,-50%) rotate(-9deg) scale(${s})`, fontFamily: FONT, fontWeight: 800, fontSize: 96, letterSpacing: '0.02em', color: '#C2412B', border: '9px solid #C2412B', borderRadius: 20, padding: '2px 34px 10px', background: 'rgba(255,255,255,0.82)' }}>{o.text}</div>; }
         if (o.kind === 'chips') return <div key={i} style={{ position: 'absolute', left: 0, right: 0, bottom: 26, display: 'flex', justifyContent: 'center', gap: 18, opacity: op }}>{(o.items ?? []).map((it, j) => { const q = pop(it); return <div key={j} style={{ visibility: q ? 'visible' : 'hidden' }}><Pill p={q}><span style={{ width: 50, height: 50, borderRadius: 15, background: it.no ? '#F8DAD3' : C.lime, display: 'grid', placeItems: 'center', marginLeft: -10 }}><Icon name={it.icon ?? 'check'} size={32} strokeWidth={2.2} progress={q} color={it.no ? '#B5351F' : C.ink} /></span>{it.text}</Pill></div>; })}</div>;
         if (o.kind === 'list') return (
@@ -225,6 +233,19 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
           </div>
         );
         if (o.kind === 'diary') return <div key={i} style={{ position: 'absolute', right: 44, top: 34, opacity: Math.min(op, p * 1.5), transform: `translateY(${(1 - p) * 60}px) rotate(${2 - 0.5 * p}deg)` }}><DiaryPage width={o.wide ? 940 : 640} height={572} size={o.wide ? 42 : 46} title={o.text} rows={(o.items ?? []).map((it) => ({ text: it.text, p: interpolate(frame - cueF(it), [0, 16], [0, 1], clamp) }))} /></div>;
+        if (o.kind === 'term') { // the only words on screen: a difficult term and what it stands for
+          const q = pop(o, SPRING.soft);
+          return (
+            <div key={i} style={{ position: 'absolute', ...(o.side === 'right' ? { right: 64 } : { left: 64 }), bottom: 92, opacity: Math.min(op, q * 1.6), transform: `translateX(${(1 - q) * (o.side === 'right' ? 70 : -70)}px)`, background: C.ink, borderRadius: 30, padding: '20px 44px 28px 40px', borderLeft: `16px solid ${C.lime}`, boxShadow: '0 34px 60px -30px rgba(21,23,28,0.65)', fontFamily: FONT }}>
+              <div style={{ color: C.lime, fontWeight: 800, fontSize: 104, letterSpacing: '-0.035em', lineHeight: 1.02 }}>{o.text}</div>
+              {o.sub ? <div style={{ color: C.surface, fontWeight: 640, fontSize: 48, letterSpacing: '-0.02em', marginTop: 6 }}>{o.sub}</div> : null}
+            </div>
+          );
+        }
+        if (o.kind === 'jargon') return <React.Fragment key={i}>{(o.items ?? []).map((it, j) => { // words flying past: heard, not understood; or, later, understood
+          const q = pop(it, SPRING.pop), lost = it.swap && frame >= cueF(it.swap), z = lost ? interpolate(frame - cueF(it.swap!), [0, 8], [1.25, 1], clamp) : 1;
+          return <div key={j} style={{ position: 'absolute', left: `${it.x}%`, top: `${it.y}%`, opacity: op * Math.min(1, q * 1.5), transform: `translate(-50%, -50%) rotate(${[-5, 4, -3][j % 3]}deg) scale(${(0.5 + 0.5 * q) * z}) translateY(${4 * Math.sin(frame / 11 + j * 2)}px)`, background: lost ? 'rgba(255,255,255,0.92)' : it.no ? C.ink : C.lime, color: lost ? '#C2412B' : it.no ? C.surface : C.ink, borderRadius: 30, padding: '10px 42px 20px', fontFamily: FONT, fontWeight: 800, fontSize: 92, letterSpacing: '-0.04em', boxShadow: '0 30px 50px -30px rgba(21,23,28,0.6)', display: 'flex', alignItems: 'center', gap: 22 }}>{it.icon && !it.no ? <Icon name={it.icon} size={70} strokeWidth={2.6} progress={q} /> : null}{lost ? it.swap!.text : it.text}</div>;
+        })}</React.Fragment>;
         if (o.kind === 'slip') { // the note from the shirt pocket: folded, or opening to its handwriting
           const q = pop(o, SPRING.soft), open = o.closed ? 0 : interpolate(frame - cueF(o), [8, 24], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
           return (
