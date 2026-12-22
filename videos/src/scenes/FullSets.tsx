@@ -34,7 +34,7 @@ const KurtaRail: React.FC<{ x: number; width: number; cols: string[]; sign: stri
 };
 
 export const MIRROR = { x: 1858, y: FLOOR - 500, w: 190, h: 486 };
-export const Mart: React.FC<{ fx: Fx; frame: number; kurtas?: boolean; bay?: React.ReactNode; till?: boolean }> = ({ fx, frame, kurtas, bay, till = true }) => {
+export const Mart: React.FC<{ fx: Fx; frame: number; kurtas?: boolean; bay?: React.ReactNode; till?: boolean; right?: React.ReactNode }> = ({ fx, frame, kurtas, bay, till = true, right }) => {
   const eve = fx('evening'), door = fx('door'), open = kurtas ? 1 : fx('open'), X = -700, dw = 440, tidy = fx('tidy');
   return (
     <g>
@@ -58,7 +58,7 @@ export const Mart: React.FC<{ fx: Fx; frame: number; kurtas?: boolean; bay?: Rea
       {kurtas ? <KurtaRail x={1370} width={420} cols={['#C9785B', '#4B5D7C', '#7F9C8C']} sign="Kurtas" /> : <Rack x={1390} width={390} />}
       {/* long mirror */}
       <rect x={MIRROR.x - 14} y={MIRROR.y - 14} width={MIRROR.w + 28} height={MIRROR.h + 28} rx={16} fill="#A98660" /><rect x={MIRROR.x} y={MIRROR.y} width={MIRROR.w} height={MIRROR.h} rx={8} fill="#DDE7EA" /><path d={`M${MIRROR.x + 20} ${MIRROR.y + 300} L${MIRROR.x + 130} ${MIRROR.y + 20} h34 L${MIRROR.x + 54} ${MIRROR.y + 300} Z`} fill="#fff" opacity={0.45} />
-      {kurtas ? <KurtaRail x={2126} width={250} cols={['#EFE6D3', '#F8F4EA', '#E3D5BB']} sign="100% Cotton" lime /> : <Dummy x={2210} />}
+      {right ?? (kurtas ? <KurtaRail x={2126} width={250} cols={['#EFE6D3', '#F8F4EA', '#E3D5BB']} sign="100% Cotton" lime /> : <Dummy x={2210} />)}
       <TrialRooms x={2420} count={3} open={1} />
       <g opacity={0}>{frame}</g>
     </g>

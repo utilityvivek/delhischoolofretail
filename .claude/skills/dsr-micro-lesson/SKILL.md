@@ -399,6 +399,13 @@ they will need at work. Read every line for this before recording.
   music), calls the ElevenLabs API directly and writes the files plus exact word times, usually within a minute or two. It never orders a file
   that exists and never repeats a failed order. The key is a network secret for `api.elevenlabs.io` on the owner's cloud environment;
   if calls return 401, ask for it with the credential form, never in chat. The Flows connector is the fallback; it can queue for hours.
+- Priya's voice is **Tarini** `FFmp1h1BMl0iVHA0JxrI` (from lesson 7). List what the account can use directly with `GET /v2/voices`; a voice
+  found in the connector's library is not always there.
+- **A serious subject (lesson 7, harassment):** never draw the person or the act. A shadow on the floor, shaking hands and one plain sentence are
+  enough. No music while the character tells it; the warm piece starts when help arrives. End on what to do: write it down, tell someone,
+  Internal Committee, 112. Keep legal facts to the owner's script.
+- Safety sets are in `src/scenes/SafetySets.tsx` (`lift`, `ladder`, `safestore`, `stockroom`, `fire`, `rest`), `road` has a daylight look
+  (`fx.noon`), tone `alarm`, overlay `three` (three words to keep), actor key `shake` (trembling hands), items `carton` and `water`.
 - **Measure every file that comes back.** One piece of music arrived completely silent. Check the level of music and effects before mixing.
 - `scripts/scores/mixkit.py` places files at line and word times (`hit`, `bed`, `tune`, `dip`), ducks music 10 dB under the voice and
   writes `mix.mp3`. In the lesson: `"mixed": true, "music": "lessons/<slug>/mix.mp3", "musicVolume": 1`. Rerun it after any timing change.

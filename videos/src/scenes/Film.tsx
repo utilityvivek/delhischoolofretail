@@ -13,6 +13,7 @@ import type { FilmCue, FilmItem, Scene } from '../types';
 import { Store } from './Huddle';
 import { DiaryPage } from './FirstWeek';
 import { ExitWay, ShopBack, ShopTable, StockRoom } from './StoreSets';
+import { ExitSign, FireCU, LadderProps, LiftCU, RestCU, Somebody, StockDoor, WetFloor } from './SafetySets';
 import { BagsCU, BillCU, CashCU, LoginCU, MrpCU, PackingCU, ReturnCU, Road, TillCounter, UpiCU } from './CounterSets';
 import { BayCU, CrateCU, DailyBay, FifoCU, PackCU, PriceCU } from './ShelfSets';
 import { CartonRoom, DiaryCU, LabelCU, Mart, MartTable, MIRROR, PosCU, RosterCU, ShelfCU, TagCU } from './FullSets';
@@ -109,6 +110,9 @@ const Pill: React.FC<{ children: React.ReactNode; p: number; tone?: 'ink' | 'lim
   <div style={{ display: 'flex', alignItems: 'center', gap: 14, background: tone === 'ink' ? C.ink : tone === 'lime' ? C.lime : C.surface, color: tone === 'ink' ? C.surface : C.ink, borderRadius: 22, padding: `${size * 0.3}px ${size * 0.72}px ${size * 0.38}px`, fontFamily: FONT, fontSize: size, fontWeight: 690, letterSpacing: '-0.02em', whiteSpace: 'nowrap', boxShadow: '0 18px 36px -20px rgba(21,23,28,0.5)', border: tone === 'white' ? `2px solid ${C.border}` : 'none', opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * 24}px) scale(${0.9 + 0.1 * p})` }}>{children}</div>
 );
 
+/** Someone standing in the doorway, seen only as a shadow across the floor. */
+const ShadowFall: React.FC<{ v: number }> = ({ v }) => (v > 0.01 ? <g opacity={0.42 * v} fill="#15171C"><path d={`M2100 ${FLOOR + 30} L2100 ${FLOOR + 150} L${1500 - 520 * v} ${FLOOR + 132} L${1500 - 520 * v} ${FLOOR + 58} Z`} /><ellipse cx={1440 - 520 * v} cy={FLOOR + 95} rx={96} ry={42} /></g> : null);
+
 export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   const { frame, fps, at, startF, lesson, duration } = useScene();
   const { isReel } = useLayout();
@@ -144,7 +148,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
     for (const q of a.keys) { if (q.k === undefined && q.y === undefined) continue; const p = (q.dur ?? 0.8) < 0.02 ? (t >= q.t ? 1 : 0) : (t - q.t) / (q.dur ?? 0.8), e = p <= 0 ? 0 : Easing.in(Easing.quad)(Math.min(1, p)); k += ((q.k ?? k) - k) * e; y += ((q.y ?? y) - y) * e; if (q.k !== undefined && p > 0 && p < 1) going = true; }
     return { k, y, going };
   };
-  const value = (a: A, key: 'turn' | 'happy' | 'brow' | 'nod' | 'down', t: number, d: number) => { let v = (a as Partial<Record<typeof key, number>>)[key] ?? d; for (const k of a.keys) if (k.t <= t && k[key] !== undefined) v = k[key]!; return v; };
+  const value = (a: A, key: 'turn' | 'happy' | 'brow' | 'nod' | 'down' | 'shake', t: number, d: number) => { let v = (a as Partial<Record<typeof key, number>>)[key] ?? d; for (const k of a.keys) if (k.t <= t && k[key] !== undefined) v = k[key]!; return v; };
   const pose = (a: A): PersonPose => {
     const seed = hash(a.id), who = a.as ?? a.id, ln = speaking(lesson, who, T), lip = lipsAt(ln, who, T), pl = place(a, T); if (depth(a, T).going) pl.walk = T * 13;
     const list: { t: number; arms: Arms }[] = [{ t: -99, arms: a.arms ?? 'down' }, ...a.keys.filter((k) => k.arms).map((k) => ({ t: k.t, arms: k.arms! }))];
@@ -154,7 +158,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
     return {
       alive: true, mouth: lip ? 'talk' : 'neutral', open: lip?.open, wide: lip?.wide, happy: smooth((u) => value(a, 'happy', u, 0.35), T, 0.4),
       brow: smooth((u) => value(a, 'brow', u, 0), T, 0.3), nod: smooth((u) => value(a, 'nod', u, 0), T, 0.3) + 0.9 * Math.sin(T * 1.2 + seed * 7),
-      down: smooth((u) => value(a, 'down', u, 0), T, 0.24), arms: list[i].arms, ...(i > 0 ? { from: list[i - 1].arms, t: ease((T - list[i].t) / 0.42) } : {}), item: item || undefined,
+      down: smooth((u) => value(a, 'down', u, 0), T, 0.24), shake: smooth((u) => value(a, 'shake', u, 0), T, 0.5), arms: list[i].arms, ...(i > 0 ? { from: list[i - 1].arms, t: ease((T - list[i].t) / 0.42) } : {}), item: item || undefined,
       talkPhase: frame * 0.9 + seed * 20, walk: pl.walk, turn, gaze: gazeAt(T, seed), blink: blinkAt(T, seed), breathe: T * 1.9 + seed * 6,
       tilt: 1.5 * Math.sin(T * 0.55 + seed * 9), lean: pl.walk === undefined ? 0.5 * Math.sin(T * 0.75 + seed * 7) : 0,
     };
@@ -179,10 +183,11 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   const vw = (vh * W) / H, vb = `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`, focus = cam.focus, set = cam.set ?? scene.set, tone = cam.tone ?? 'day';
   const setEl: React.ReactNode = set === 'street' ? <Street fx={fx} /> : set === 'staff' ? <Staff fx={fx} /> : set === 'home' ? <Home /> : set === 'shop' ? <ShopBack fx={fx} /> : set === 'stock' ? <StockRoom fx={fx} /> : set === 'exit' ? <ExitWay fx={fx} frame={frame} />
     : set === 'mart' || set === 'kurtas' ? <Mart fx={fx} frame={frame} kurtas={set === 'kurtas'} /> : set === 'aisle' ? <Mart fx={fx} frame={frame} kurtas bay={<DailyBay fx={fx} />} /> : set === 'till' ? <Mart fx={fx} frame={frame} kurtas till={false} bay={<DailyBay fx={(n) => (n === 'fill' || n === 'front' ? 1 : 0)} />} /> : set === 'road' ? <Road fx={fx} frame={frame} />
+    : set === 'safestore' ? <g><Mart fx={fx} frame={frame} kurtas bay={<DailyBay fx={(n) => (n === 'fill' || n === 'front' ? 1 : 0)} />} right={<StockDoor fx={fx} />} /><ExitSign /></g> : set === 'stockroom' || set === 'ladder' ? <CartonRoom fx={fx} /> : set === 'lift' ? <LiftCU fx={fx} frame={frame} /> : set === 'rest' ? <RestCU fx={fx} /> : set === 'fire' ? <FireCU fx={fx} frame={frame} />
     : set === 'packing' ? <PackingCU fx={fx} /> : set === 'mrp' ? <MrpCU fx={fx} /> : set === 'upi' ? <UpiCU fx={fx} frame={frame} /> : set === 'cash' ? <CashCU fx={fx} /> : set === 'bill' ? <BillCU fx={fx} /> : set === 'return' ? <ReturnCU fx={fx} /> : set === 'login' ? <LoginCU fx={fx} /> : set === 'bags' ? <BagsCU fx={fx} />
     : set === 'label' ? <LabelCU fx={fx} /> : set === 'pack' ? <PackCU fx={fx} /> : set === 'fifo' ? <FifoCU fx={fx} /> : set === 'bay' ? <BayCU fx={fx} /> : set === 'price' ? <PriceCU fx={fx} /> : set === 'crate' ? <CrateCU fx={fx} /> : set === 'cartons' ? <CartonRoom fx={fx} /> : set === 'tag' ? <TagCU fx={fx} frame={frame} /> : set === 'pos' ? <PosCU fx={fx} frame={frame} /> : set === 'shelf' ? <ShelfCU fx={fx} /> : set === 'roster' ? <RosterCU fx={fx} />
     : set === 'diary' ? <DiaryCU frame={frame} pages={(scene.pages ?? []).map((p) => ({ ...p, f: cueF(p), mark: p.mark && cueF(p.mark), strike: p.strike && cueF(p.strike), live: p.live?.map(cueF) }))} /> : <Shop />;
-  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary', 'label', 'pack', 'fifo', 'bay', 'price', 'crate', 'packing', 'mrp', 'upi', 'cash', 'bill', 'return', 'login', 'bags'].includes(set); // close-ups: no people in the shot
+  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary', 'label', 'pack', 'fifo', 'bay', 'price', 'crate', 'packing', 'mrp', 'upi', 'cash', 'bill', 'return', 'login', 'bags', 'lift', 'rest', 'fire'].includes(set); // close-ups: no people in the shot
   const here = ordered.filter((a) => !flat && (!a.in || a.in.includes(set)) && (!a.only || a.only.includes(tone)));
   const FILTER: Record<string, string | undefined> = { night: 'brightness(0.92) saturate(0.95)', dim: 'brightness(0.66) saturate(0.82)', flash: 'sepia(0.42) saturate(0.8) brightness(1.05)', evening: 'saturate(1.06)', cctv: 'grayscale(1) contrast(1.22) brightness(0.86)' };
   const full: React.CSSProperties = { position: 'absolute', inset: 0 };
@@ -200,8 +205,9 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
           <defs><clipPath id="mirror"><rect x={MIRROR.x} y={MIRROR.y} width={MIRROR.w} height={MIRROR.h} rx={8} /></clipPath></defs>
           {here.filter((a) => a.mirror).map((a) => <g key={a.id} clipPath="url(#mirror)"><g opacity={0.86}>{draw(a)}</g></g>)}
           {here.filter((a) => a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
-          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : set === 'mart' || set === 'kurtas' ? <MartTable fx={fx} /> : set === 'till' ? <TillCounter fx={fx} frame={frame} /> : null}
+          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : set === 'mart' || set === 'kurtas' ? <MartTable fx={fx} /> : set === 'till' ? <TillCounter fx={fx} frame={frame} /> : set === 'ladder' ? <LadderProps fx={fx} frame={frame} /> : set === 'safestore' ? <Somebody fx={fx} /> : null}
           {here.filter((a) => !a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
+          {set === 'safestore' ? <WetFloor fx={fx} /> : set === 'stockroom' ? <ShadowFall v={fx('shadow')} /> : null}
         </svg>
         {over.filter((o) => o.kind === 'list').map((o, i) => <div key={i} style={{ ...full, opacity: out(o), background: isReel ? 'linear-gradient(180deg, #F6F6F2 0%, #F6F6F2 40%, rgba(246,246,242,0) 60%)' : `linear-gradient(${o.side === 'right' ? 270 : 90}deg, #F6F6F2 0%, rgba(246,246,242,0.96) 50%, rgba(246,246,242,0) 70%)` }} />)}
         {focus ? <svg width={W} height={H} viewBox={vb} style={full}>{here.filter((a) => focus.includes(a.id)).map(draw)}</svg> : null}
@@ -211,6 +217,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
       </div>
       {tone === 'night' ? <div style={{ ...full, background: 'radial-gradient(ellipse 70% 85% at 50% 46%, #C3CEF2 0%, #8D9DD2 100%)', mixBlendMode: 'multiply' }} /> : null}
       {tone === 'evening' ? <div style={{ ...full, background: 'linear-gradient(180deg, #FFD9AE 0%, #FFE7CB 45%, #F3C9A0 100%)', mixBlendMode: 'multiply', opacity: 0.42 }} /> : null}
+      {tone === 'alarm' ? <div style={{ ...full, background: 'radial-gradient(ellipse 80% 90% at 50% 40%, rgba(194,65,43,0.05) 30%, rgba(194,65,43,0.62) 100%)', opacity: 0.45 + 0.55 * Math.abs(Math.sin(frame / 9)) }} /> : null}
       {tone === 'dim' ? <div style={{ ...full, background: 'radial-gradient(ellipse 34% 58% at 50% 52%, rgba(255,240,200,0.42) 0%, rgba(20,22,30,0.06) 62%, rgba(12,14,22,0.55) 100%)' }} /> : null}
       {tone === 'flash' ? <div style={{ ...full, background: 'radial-gradient(ellipse 72% 78% at 50% 50%, rgba(255,250,236,0) 52%, rgba(255,250,236,0.94) 100%)' }} /> : null}
       {tone === 'cctv' ? (
@@ -275,6 +282,10 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
             </div>
           );
         }
+        if (o.kind === 'three') return <div key={i} style={{ position: 'absolute', left: 0, right: 0, bottom: 96, display: 'flex', justifyContent: 'center', gap: 30, opacity: op }}>{(o.items ?? []).map((it, j) => { // three calm words to keep
+          const q = pop(it, SPRING.soft);
+          return <div key={j} style={{ opacity: Math.min(1, q * 1.4), transform: `translateY(${(1 - q) * 40}px)`, background: C.surface, borderRadius: 34, padding: '20px 44px 28px 30px', display: 'flex', alignItems: 'center', gap: 24, fontFamily: FONT, fontWeight: 760, fontSize: 60, letterSpacing: '-0.035em', color: C.ink, whiteSpace: 'nowrap', boxShadow: '0 30px 56px -30px rgba(21,23,28,0.5)' }}><span style={{ width: 84, height: 84, borderRadius: 26, background: C.lime, display: 'grid', placeItems: 'center' }}><Icon name={it.icon ?? 'check'} size={50} strokeWidth={2.4} progress={q} /></span>{it.text}</div>;
+        })}</div>;
         if (o.kind === 'lids') { // opening our eyes as somebody else
           const h = interpolate(frame - cueF(o), [0, 5, 9, 14, 18, 30], [50, 50, 30, 47, 30, 0], clamp);
           return <React.Fragment key={i}>{[0, 1].map((j) => <div key={j} style={{ position: 'absolute', left: '-12%', right: '-12%', height: `${h + (h > 0 ? 9 : 0)}%`, ...(j ? { bottom: 0, borderRadius: '50% 50% 0 0 / 34% 34% 0 0' } : { top: 0, borderRadius: '0 0 50% 50% / 0 0 34% 34%' }), background: '#0E1014', filter: 'blur(6px)', opacity: h > 0.2 ? 1 : 0 }} />)}</React.Fragment>;

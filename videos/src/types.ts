@@ -22,9 +22,9 @@ export type Lip = { o: string; w: string };
 
 type Cue = { at?: string; delay?: number; w?: string };
 export type FilmCue = Cue;
-export type FilmSet = 'street' | 'staff' | 'home' | 'floor' | 'shop' | 'stock' | 'exit' | 'mart' | 'cartons' | 'diary' | 'tag' | 'pos' | 'shelf' | 'roster' | 'kurtas' | 'label' | 'aisle' | 'pack' | 'fifo' | 'bay' | 'price' | 'crate' | 'till' | 'packing' | 'mrp' | 'upi' | 'cash' | 'bill' | 'return' | 'login' | 'bags' | 'road';
-export type FilmTone = 'day' | 'night' | 'dim' | 'flash' | 'cctv' | 'evening';
-export type FilmItem = 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts' | 'kurta' | 'packet' | 'carrybag';
+export type FilmSet = 'street' | 'staff' | 'home' | 'floor' | 'shop' | 'stock' | 'exit' | 'mart' | 'cartons' | 'diary' | 'tag' | 'pos' | 'shelf' | 'roster' | 'kurtas' | 'label' | 'aisle' | 'pack' | 'fifo' | 'bay' | 'price' | 'crate' | 'till' | 'packing' | 'mrp' | 'upi' | 'cash' | 'bill' | 'return' | 'login' | 'bags' | 'road' | 'lift' | 'rest' | 'ladder' | 'safestore' | 'stockroom' | 'fire';
+export type FilmTone = 'day' | 'night' | 'dim' | 'flash' | 'cctv' | 'evening' | 'alarm';
+export type FilmItem = 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts' | 'kurta' | 'packet' | 'carrybag' | 'carton' | 'water';
 type TextCue = Cue & { icon?: IconName; text: string; no?: boolean; swap?: Cue & { text: string } };
 export type HuddleShot = Cue & {
   kind: 'wide' | 'cu' | 'group' | 'demo';
@@ -64,14 +64,14 @@ export type Scene = SceneBase &
         actors: {
           id: string; look?: string; manager?: boolean; x: number; y?: number; k?: number; arms?: Arms; turn?: number; happy?: number; nod?: number; down?: number; item?: FilmItem; in?: FilmSet[]; only?: FilmTone[]; as?: string; show?: Cue; mirror?: boolean; behind?: boolean; // only: just in these looks (a flashback); as: whose voice moves the mouth
           // in: only drawn on these sets; behind: stands behind the counter or table
-          keys?: (Cue & { x?: number; k?: number; y?: number; dur?: number; arms?: Arms; turn?: number; happy?: number; brow?: number; nod?: number; down?: number; item?: FilmItem | ''; look?: string })[];
+          keys?: (Cue & { x?: number; k?: number; y?: number; dur?: number; arms?: Arms; turn?: number; happy?: number; brow?: number; nod?: number; down?: number; shake?: number; item?: FilmItem | ''; look?: string })[];
         }[];
         cams: (Cue & { cx: number; cy: number; vh: number; dur?: number; focus?: string[]; set?: FilmSet; tone?: FilmTone; stamp?: string })[]; // set: cut to another place; stamp: CCTV time
         // dur: eased move; without it, a cut
         pages?: (Cue & { n?: string; word: string; hand: 'a' | 'b' | 'neha' | 'rohit'; wrong?: string; right?: string[]; mark?: Cue; strike?: Cue; live?: Cue[]; title?: boolean })[]; // set 'diary': the page open from each cue
         fx?: Record<string, (Cue & { v: number; dur?: number })[]>; // moving props: door, clock (minutes after 9), locker, phonein
         over?: (Cue & {
-          kind: 'bubble' | 'label' | 'name' | 'clock' | 'stamp' | 'chips' | 'list' | 'diary' | 'words' | 'slip' | 'term' | 'jargon' | 'call' | 'timer' | 'say' | 'never' | 'lids';
+          kind: 'bubble' | 'label' | 'name' | 'clock' | 'stamp' | 'chips' | 'list' | 'diary' | 'words' | 'slip' | 'term' | 'jargon' | 'call' | 'timer' | 'say' | 'never' | 'lids' | 'three';
           swap?: Cue & { text: string }; n0?: number; n1?: number; dur?: number; // call: becomes a missed call; timer: seconds from n0 to n1 in `dur`
           sub?: string; // term: what the difficult word means
           closed?: boolean; // slip: still folded

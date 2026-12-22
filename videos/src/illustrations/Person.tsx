@@ -36,9 +36,10 @@ export type PersonPose = {
   lean?: number; // whole-body lean, degrees
   from?: Arms; // arms are moving from this pose …
   t?: number; // … and are this far (0..1) to `arms`
+  shake?: number; // 0..1: hands that tremble around what they hold
   nod?: number; // head down (positive) a few units, for nodding along
   down?: number; // 0..1 eyes lowered: reading, folding, or not looking up
-  item?: 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts' | 'kurta' | 'packet' | 'carrybag'; // held: phone or slip with 'text' / 'reach', shirt or file with 'carry' / 'watch'
+  item?: 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts' | 'kurta' | 'packet' | 'carrybag' | 'carton' | 'water'; // held: phone or slip with 'text' / 'reach', shirt or file with 'carry' / 'watch'
 };
 
 export type PersonStyle = {
@@ -269,6 +270,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
     };
     L = lerp(A.L, L); Rt = lerp(A.Rt, Rt);
   }
+  if (pose.shake) { const s = pose.shake, w = (q: number) => s * (1.7 * Math.sin(talkPhase * 2.3 + q) + 0.9 * Math.sin(talkPhase * 3.7 + q * 2)); L = { ...L, hx: L.hx + w(0) * 0.5, hy: L.hy + w(0) }; Rt = { ...Rt, hx: Rt.hx + w(1) * 0.5, hy: Rt.hy + w(1) }; } // trembling hands
   const sleeve = outfit === 'polo' || outfit === 'tee' ? 0.32 : outfit === 'kurti' ? 0.78 : 1; // share of the arm in sleeve
 
   const arm = (p: Pt, key: string, withWatch = false, palm = false) => {
@@ -697,6 +699,8 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       {foldFront ? arm(L, 'al', true, arms === 'explain') : null}
       {arms === 'point' && alive ? <path d={`M${L.hx - 6} ${L.hy} L${L.hx - 32} ${L.hy - 3}`} stroke={style.skin} strokeWidth={G.handR * 0.62} strokeLinecap="round" /> : null}
       {pose.item === 'shirts' ? <g transform={`translate(0 ${ay + 104})`}>{[0, 1, 2, 3].map((q) => <rect key={q} x={-54 + (q % 2) * 3} y={-14 - q * 21} width={106} height={20} rx={7} fill={q % 2 ? '#4A6A9A' : '#5B7FB4'} stroke="rgba(21,23,28,0.16)" strokeWidth={2} />)}</g> : null}
+      {pose.item === 'carton' ? <g transform={`translate(${(L.hx + Rt.hx) / 2} ${(L.hy + Rt.hy) / 2 + 6})`}><rect x={-46} y={-62} width={92} height={62} rx={4} fill="#D3AC7E" stroke="rgba(21,23,28,0.2)" strokeWidth={2} /><rect x={-7} y={-62} width={14} height={24} fill="#A97F52" opacity={0.6} /><rect x={-34} y={-32} width={36} height={18} rx={2} fill="#FBF7EE" /></g> : null}
+      {pose.item === 'water' ? <g transform={`translate(${Rt.hx} ${Rt.hy - 14})`}><rect x={-11} y={-34} width={22} height={52} rx={7} fill="#BFE0EC" stroke="#8FB9C9" strokeWidth={2} /><rect x={-7} y={-46} width={14} height={13} rx={3} fill="#23406E" /></g> : null}
       {pose.item === 'carrybag' ? <g transform={`translate(${arms === 'text' ? (L.hx + Rt.hx) / 2 : Rt.hx} ${arms === 'text' ? (L.hy + Rt.hy) / 2 - 6 : Rt.hy + 4})${walking ? ` rotate(${swing * 9})` : ''}`}><path d="M-16 26 q0 -26 16 -26 t16 26" stroke="#8C6A4F" strokeWidth={5} fill="none" /><path d="M-40 24 H40 L43 122 H-43 Z" fill="#E3D3B5" stroke="rgba(21,23,28,0.18)" strokeWidth={2} /><path d="M22 24 H40 L43 122 H30 Z" fill="#CDB98F" opacity={0.6} /><rect x={-20} y={52} width={34} height={34} rx={8} fill={INK} /><path d="M-11 66 h16 l2 13 h-20 Z" fill="none" stroke="#C5F82A" strokeWidth={3} strokeLinejoin="round" /></g> : null}
       {pose.item === 'packet' ? <g transform={`translate(${arms === 'text' ? (L.hx + Rt.hx) / 2 : Rt.hx} ${arms === 'text' ? (L.hy + Rt.hy) / 2 - 14 : Rt.hy - 10}) rotate(-4)`}><rect x={-30} y={-46} width={60} height={82} rx={4} fill="#D9A441" stroke="rgba(21,23,28,0.2)" strokeWidth={2} /><rect x={-30} y={-46} width={60} height={8} fill="#B98629" /><rect x={-30} y={28} width={60} height={8} fill="#B98629" /><rect x={-20} y={-32} width={40} height={9} rx={3} fill="#fff" /><circle cx={0} cy={0} r={15} fill="#E9C58A" stroke="#C99A55" strokeWidth={2} /><rect x={-24} y={19} width={48} height={7} fill="#fff" /></g> : null}
       {pose.item === 'kurta' ? <g transform={`translate(${(L.hx + Rt.hx) / 2} ${(L.hy + Rt.hy) / 2 - 16})`}><path d="M-34 -30 L-13 -40 Q0 -28 13 -40 L34 -30 L62 4 L46 16 L31 -4 L38 118 H-38 L-31 -4 L-46 16 L-62 4 Z" fill="#C9785B" stroke="rgba(21,23,28,0.16)" strokeWidth={2} strokeLinejoin="round" /><path d="M0 -31 V26" stroke="#F2DFC6" strokeWidth={6} strokeLinecap="round" /><path d="M-37 104 H37" stroke="#F2DFC6" strokeWidth={5} opacity={0.7} /></g> : null}
