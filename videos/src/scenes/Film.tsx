@@ -13,7 +13,7 @@ import type { FilmCue, FilmItem, Scene } from '../types';
 import { Store } from './Huddle';
 import { DiaryPage } from './FirstWeek';
 import { ExitWay, ShopBack, ShopTable, StockRoom } from './StoreSets';
-import { CartonRoom, DiaryCU, Mart, MartTable, MIRROR, PosCU, RosterCU, ShelfCU, TagCU } from './FullSets';
+import { CartonRoom, DiaryCU, LabelCU, Mart, MartTable, MIRROR, PosCU, RosterCU, ShelfCU, TagCU } from './FullSets';
 
 // A short acted film inside the lesson card. Actors, camera and props all follow cue lists
 // (`at` a line, `w` a word), so a whole story beat is written in lesson.json without new code.
@@ -119,7 +119,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   // props that move: each name holds a list of cues with target values
   const fx: Fx = (name, start = 0) => {
     let v = start;
-    for (const k of (scene.fx?.[name] ?? []).map((q) => ({ ...q, t: secs(q) })).sort((a, b) => a.t - b.t)) if (T >= k.t) v += (k.v - v) * ease((T - k.t) / Math.max(0.01, k.dur ?? 0.6));
+    for (const k of (scene.fx?.[name] ?? []).map((q) => ({ ...q, t: secs(q) })).sort((a, b) => a.t - b.t)) if (T >= k.t) v += (k.v - v) * ((k.dur ?? 0.6) < 0.02 ? 1 : ease((T - k.t) / Math.max(0.01, k.dur ?? 0.6)));
     return v;
   };
 
@@ -130,15 +130,21 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
     let x = a.x, x0 = a.x, walk: number | undefined, dir = 0;
     for (const k of a.keys) {
       if (k.x === undefined) continue;
-      const d = k.dur ?? Math.max(0.5, Math.abs(k.x - x0) / 300), p = (t - k.t) / d;
+      const d = k.dur ?? Math.max(0.5, Math.abs(k.x - x0) / 300), p = d < 0.02 ? (t >= k.t ? 1 : 0) : (t - k.t) / d; // a jump lands on the very frame of the cut
       if (p > 0) { x = x0 + (k.x - x0) * Easing.inOut(Easing.quad)(Math.min(1, p)); dir = p < 1 ? Math.sign(k.x - x0) : 0; walk = p < 1 && Math.abs(k.x - x0) > 8 ? (Math.abs(x - x0) / 236) * Math.PI * 2 : undefined; }
       x0 = k.x;
     }
     return { x, walk, dir };
   };
+  // size and ground can move too: someone coming straight at the camera
+  const depth = (a: A, t: number) => {
+    let k = a.k ?? 1, y = a.y ?? 12, going = false;
+    for (const q of a.keys) { if (q.k === undefined && q.y === undefined) continue; const p = (q.dur ?? 0.8) < 0.02 ? (t >= q.t ? 1 : 0) : (t - q.t) / (q.dur ?? 0.8), e = p <= 0 ? 0 : Easing.in(Easing.quad)(Math.min(1, p)); k += ((q.k ?? k) - k) * e; y += ((q.y ?? y) - y) * e; if (q.k !== undefined && p > 0 && p < 1) going = true; }
+    return { k, y, going };
+  };
   const value = (a: A, key: 'turn' | 'happy' | 'brow' | 'nod' | 'down', t: number, d: number) => { let v = (a as Partial<Record<typeof key, number>>)[key] ?? d; for (const k of a.keys) if (k.t <= t && k[key] !== undefined) v = k[key]!; return v; };
   const pose = (a: A): PersonPose => {
-    const seed = hash(a.id), who = a.as ?? a.id, ln = speaking(lesson, who, T), lip = lipsAt(ln, who, T), pl = place(a, T);
+    const seed = hash(a.id), who = a.as ?? a.id, ln = speaking(lesson, who, T), lip = lipsAt(ln, who, T), pl = place(a, T); if (depth(a, T).going) pl.walk = T * 13;
     const list: { t: number; arms: Arms }[] = [{ t: -99, arms: a.arms ?? 'down' }, ...a.keys.filter((k) => k.arms).map((k) => ({ t: k.t, arms: k.arms! }))];
     let i = 0; while (i + 1 < list.length && list[i + 1].t <= T) i++;
     let item: FilmItem | '' | undefined = a.item; for (const k of a.keys) if (k.t <= T && k.item !== undefined) item = k.item;
@@ -152,12 +158,12 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
     };
   };
   const style = (a: ActorT) => { let look = a.look ?? a.id; for (const k of a.keys ?? []) if (k.look && secs(k) <= T) look = k.look; return a.manager ? managerLook(CAST[look]) : CAST[look]; };
-  const groundOf = (a: ActorT) => FLOOR + (a.y ?? 12);
+  const groundOf = (a: ActorT) => FLOOR + ((a as A).keys?.some((q) => q.y !== undefined) ? depth(a as A, T).y : a.y ?? 12);
   const draw = (a: A) => {
     const { x } = place(a, T), y = groundOf(a), born = a.show ? T - secs(a.show) : 9; // `show`: comes in through a doorway, small and then full size
     if (born <= 0) return null;
     const grow = 0.86 + 0.14 * ease(born / 1.1);
-    return <g key={a.id} opacity={Math.min(1, born / 0.3)} transform={born < 1.1 ? `translate(${x} ${y - 26 * (1 - ease(born / 1.1))}) scale(${grow}) translate(${-x} ${-y})` : undefined}><ellipse cx={x} cy={y + 2} rx={70} ry={9} fill={P.ink} opacity={0.09} /><Person style={style(a)} x={x} y={y} scale={a.k ?? 1} pose={pose(a)} /></g>;
+    return <g key={a.id} opacity={Math.min(1, born / 0.3)} transform={born < 1.1 ? `translate(${x} ${y - 26 * (1 - ease(born / 1.1))}) scale(${grow}) translate(${-x} ${-y})` : undefined}><ellipse cx={x} cy={y + 2} rx={70} ry={9} fill={P.ink} opacity={0.09} /><Person style={style(a)} x={x} y={y} scale={depth(a, T).k} pose={pose(a)} /></g>;
   };
   const ordered = [...actors].sort((a, b) => groundOf(a) - groundOf(b));
 
@@ -170,11 +176,11 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   vh *= (isReel ? 1.32 : 1) * (1 - 0.035 * drift);
   const vw = (vh * W) / H, vb = `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`, focus = cam.focus, set = cam.set ?? scene.set, tone = cam.tone ?? 'day';
   const setEl: React.ReactNode = set === 'street' ? <Street fx={fx} /> : set === 'staff' ? <Staff fx={fx} /> : set === 'home' ? <Home /> : set === 'shop' ? <ShopBack fx={fx} /> : set === 'stock' ? <StockRoom fx={fx} /> : set === 'exit' ? <ExitWay fx={fx} frame={frame} />
-    : set === 'mart' ? <Mart fx={fx} frame={frame} /> : set === 'cartons' ? <CartonRoom fx={fx} /> : set === 'tag' ? <TagCU fx={fx} frame={frame} /> : set === 'pos' ? <PosCU fx={fx} frame={frame} /> : set === 'shelf' ? <ShelfCU fx={fx} /> : set === 'roster' ? <RosterCU fx={fx} />
+    : set === 'mart' || set === 'kurtas' ? <Mart fx={fx} frame={frame} kurtas={set === 'kurtas'} /> : set === 'label' ? <LabelCU fx={fx} /> : set === 'cartons' ? <CartonRoom fx={fx} /> : set === 'tag' ? <TagCU fx={fx} frame={frame} /> : set === 'pos' ? <PosCU fx={fx} frame={frame} /> : set === 'shelf' ? <ShelfCU fx={fx} /> : set === 'roster' ? <RosterCU fx={fx} />
     : set === 'diary' ? <DiaryCU frame={frame} pages={(scene.pages ?? []).map((p) => ({ ...p, f: cueF(p), mark: p.mark && cueF(p.mark), strike: p.strike && cueF(p.strike), live: p.live?.map(cueF) }))} /> : <Shop />;
-  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary'].includes(set); // close-ups: no people in the shot
+  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary', 'label'].includes(set); // close-ups: no people in the shot
   const here = ordered.filter((a) => !flat && (!a.in || a.in.includes(set)) && (!a.only || a.only.includes(tone)));
-  const FILTER: Record<string, string | undefined> = { night: 'brightness(0.92) saturate(0.95)', dim: 'brightness(0.66) saturate(0.82)', flash: 'sepia(0.42) saturate(0.8) brightness(1.05)', cctv: 'grayscale(1) contrast(1.22) brightness(0.86)' };
+  const FILTER: Record<string, string | undefined> = { night: 'brightness(0.92) saturate(0.95)', dim: 'brightness(0.66) saturate(0.82)', flash: 'sepia(0.42) saturate(0.8) brightness(1.05)', evening: 'saturate(1.06)', cctv: 'grayscale(1) contrast(1.22) brightness(0.86)' };
   const full: React.CSSProperties = { position: 'absolute', inset: 0 };
 
   const over = (scene.over ?? []).filter((o) => frame >= cueF(o) && (!o.off || frame < cueF(o.off) + 8));
@@ -190,7 +196,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
           <defs><clipPath id="mirror"><rect x={MIRROR.x} y={MIRROR.y} width={MIRROR.w} height={MIRROR.h} rx={8} /></clipPath></defs>
           {here.filter((a) => a.mirror).map((a) => <g key={a.id} clipPath="url(#mirror)"><g opacity={0.86}>{draw(a)}</g></g>)}
           {here.filter((a) => a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
-          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : set === 'mart' ? <MartTable fx={fx} /> : null}
+          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : set === 'mart' || set === 'kurtas' ? <MartTable fx={fx} /> : null}
           {here.filter((a) => !a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
         </svg>
         {over.filter((o) => o.kind === 'list').map((o, i) => <div key={i} style={{ ...full, opacity: out(o), background: isReel ? 'linear-gradient(180deg, #F6F6F2 0%, #F6F6F2 40%, rgba(246,246,242,0) 60%)' : `linear-gradient(${o.side === 'right' ? 270 : 90}deg, #F6F6F2 0%, rgba(246,246,242,0.96) 50%, rgba(246,246,242,0) 70%)` }} />)}
@@ -200,6 +206,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
         </svg>
       </div>
       {tone === 'night' ? <div style={{ ...full, background: 'radial-gradient(ellipse 70% 85% at 50% 46%, #C3CEF2 0%, #8D9DD2 100%)', mixBlendMode: 'multiply' }} /> : null}
+      {tone === 'evening' ? <div style={{ ...full, background: 'linear-gradient(180deg, #FFD9AE 0%, #FFE7CB 45%, #F3C9A0 100%)', mixBlendMode: 'multiply', opacity: 0.42 }} /> : null}
       {tone === 'dim' ? <div style={{ ...full, background: 'radial-gradient(ellipse 34% 58% at 50% 52%, rgba(255,240,200,0.42) 0%, rgba(20,22,30,0.06) 62%, rgba(12,14,22,0.55) 100%)' }} /> : null}
       {tone === 'flash' ? <div style={{ ...full, background: 'radial-gradient(ellipse 72% 78% at 50% 50%, rgba(255,250,236,0) 52%, rgba(255,250,236,0.94) 100%)' }} /> : null}
       {tone === 'cctv' ? (
@@ -242,6 +249,40 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
             </div>
           );
         }
+        if (o.kind === 'call') { // a phone in the customer's hand
+          const q = pop(o, SPRING.soft), miss = !!o.swap && frame >= cueF(o.swap), t = (frame - cueF(o)) / fps, buzz = !miss && t % 2 < 1.15 ? 1 : 0;
+          return (
+            <svg key={i} width={W} height={H} viewBox="0 0 1920 1080" style={{ ...full, opacity: Math.min(op, q * 1.8), transform: `translate(${buzz * 5 * Math.sin(frame * 2.6)}px, ${(1 - q) * 420}px) rotate(${buzz * 0.7 * Math.sin(frame * 2.1)}deg)` }}>
+              <path d="M1180 1120 Q1330 980 1304 760 Q1290 690 1240 700 L1180 760 Z M700 1120 Q600 960 640 800 Q660 742 700 756 L760 900 Z" fill="#9C6545" /><path d="M640 1120 H1290 L1250 1000 H690 Z" fill="#B4677A" />
+              <rect x={694} y={66} width={532} height={994} rx={76} fill="rgba(21,23,28,0.25)" /><rect x={690} y={50} width={532} height={994} rx={76} fill="#1B1D23" /><rect x={712} y={72} width={488} height={950} rx={58} fill={miss ? '#F2F2EE' : '#24304E'} /><rect x={880} y={92} width={152} height={30} rx={15} fill="#0E1014" />
+              <text x={956} y={214} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={38} fill={miss ? '#C2412B' : '#C8D2EE'}>{miss ? o.swap!.text : o.sub}</text>
+              <circle cx={956} cy={420} r={128 + (miss ? 0 : 16 * ((t * 1.1) % 1))} fill={miss ? 'none' : '#5D6FA6'} opacity={0.45 * (1 - ((t * 1.1) % 1))} /><circle cx={956} cy={420} r={128} fill="#E9DFC9" /><clipPath id="papa"><circle cx={956} cy={420} r={128} /></clipPath><g clipPath="url(#papa)"><Person style={CAST.sharmaji} x={956} y={1130} scale={1.86} pose={{ alive: true, mouth: 'neutral', happy: 0.9, arms: 'down' }} /></g>
+              <text x={956} y={662} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={112} letterSpacing={-4} fill={miss ? C.ink : '#fff'}>{o.text}</text>
+              {miss ? <g><rect x={776} y={792} width={360} height={98} rx={49} fill={C.ink} opacity={0.1} /><text x={956} y={856} textAnchor="middle" fontFamily={FONT} fontWeight={680} fontSize={40} fill={C.ink}>Call back</text></g> : <g>{[[832, '#E5533B', 135], [1080, '#35B265', 0]].map(([x, col, r]) => <g key={x as number} transform={`translate(${x} 858)`}><circle r={66} fill={col as string} /><g transform={`rotate(${r})`}><path d="M-26 -22 q-6 8 0 20 q12 24 34 34 q12 5 19 -2 l6 -8 q3 -5 -2 -9 l-13 -9 q-5 -3 -9 1 l-5 5 q-12 -7 -18 -18 l5 -5 q4 -4 1 -9 l-8 -13 q-4 -5 -9 -2 Z" fill="#fff" /></g></g>)}</g>}
+            </svg>
+          );
+        }
+        if (o.kind === 'timer') { // seconds passing, on a ring
+          const q = pop(o), a0 = o.n0 ?? 0, a1 = o.n1 ?? 3, k = interpolate(frame - cueF(o), [0, (o.dur ?? a1 - a0) * fps], [0, 1], clamp), val = a0 + (a1 - a0) * k, R = 92, L = 2 * Math.PI * R;
+          return (
+            <div key={i} style={{ position: 'absolute', ...(o.x !== undefined ? { left: `${o.x}%` } : { right: 60 }), top: o.y !== undefined ? `${o.y}%` : 48, width: 240, height: 240, borderRadius: 120, background: C.surface, boxShadow: '0 30px 60px -28px rgba(21,23,28,0.55)', opacity: Math.min(op, q * 1.5), transform: `scale(${0.7 + 0.3 * q})`, display: 'grid', placeItems: 'center' }}>
+              <svg width={240} height={240} style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}><circle cx={120} cy={120} r={R} fill="none" stroke="#E7E7E1" strokeWidth={20} /><circle cx={120} cy={120} r={R} fill="none" stroke={C.lime} strokeWidth={20} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - k)} /></svg>
+              <div style={{ textAlign: 'center', fontFamily: FONT, color: C.ink, lineHeight: 0.9 }}><div style={{ fontWeight: 820, fontSize: 92, letterSpacing: '-0.05em' }}>{Math.min(a1, Math.floor(val + 0.02))}</div><div style={{ fontWeight: 660, fontSize: 28, marginTop: 8 }}>second</div></div>
+            </div>
+          );
+        }
+        if (o.kind === 'lids') { // opening our eyes as somebody else
+          const h = interpolate(frame - cueF(o), [0, 5, 9, 14, 18, 30], [50, 50, 30, 47, 30, 0], clamp);
+          return <React.Fragment key={i}>{[0, 1].map((j) => <div key={j} style={{ position: 'absolute', left: '-12%', right: '-12%', height: `${h + (h > 0 ? 9 : 0)}%`, ...(j ? { bottom: 0, borderRadius: '50% 50% 0 0 / 34% 34% 0 0' } : { top: 0, borderRadius: '0 0 50% 50% / 0 0 34% 34%' }), background: '#0E1014', filter: 'blur(6px)', opacity: h > 0.2 ? 1 : 0 }} />)}</React.Fragment>;
+        }
+        if (o.kind === 'say') { // the one line worth learning by heart
+          const q = pop(o, SPRING.soft);
+          return <div key={i} style={{ position: 'absolute', left: 0, right: 0, bottom: 88, display: 'flex', justifyContent: 'center', opacity: Math.min(op, q * 1.6), transform: `translateY(${(1 - q) * 60}px)` }}><div style={{ background: C.lime, color: C.ink, borderRadius: 34, padding: '22px 54px 32px', fontFamily: FONT, textAlign: 'center', boxShadow: '0 36px 64px -32px rgba(21,23,28,0.6)' }}>{(o.items ?? []).map((it, j) => { const r = pop(it); return <div key={j} style={{ fontWeight: 780, fontSize: j ? 78 : 62, letterSpacing: '-0.035em', lineHeight: 1.12, opacity: r, transform: `translateY(${(1 - r) * 18}px)`, whiteSpace: 'nowrap' }}>{it.text}</div>; })}</div></div>;
+        }
+        if (o.kind === 'never') return <React.Fragment key={i}>{(o.items ?? []).map((it, j) => { // an answer that nearly slipped out, struck through
+          const q = pop(it, SPRING.pop), st = it.drop ? interpolate(frame - cueF(it.drop), [0, 9], [0, 1], clamp) : 0;
+          return <div key={j} style={{ position: 'absolute', left: `${it.x ?? 50}%`, top: `${it.y ?? 14}%`, transform: `translate(-50%, 0) rotate(${[-2, 1.5, -1.5][j % 3]}deg) scale(${0.7 + 0.3 * q})`, opacity: op * Math.min(1, q * 1.5) }}><div style={{ position: 'relative', background: C.surface, border: `3px dashed ${C.borderStrong}`, borderRadius: 40, padding: '18px 50px 30px', fontFamily: FONT, fontWeight: 720, fontSize: 68, letterSpacing: '-0.03em', color: st > 0.5 ? C.muted : C.ink, whiteSpace: 'nowrap', boxShadow: '0 26px 48px -28px rgba(21,23,28,0.5)' }}>{it.text}<div style={{ position: 'absolute', left: 26, top: '52%', width: `calc((100% - 52px) * ${st})`, height: 11, borderRadius: 6, background: '#D4442C', transform: 'rotate(-1.4deg)', transformOrigin: '0 50%', opacity: st > 0 ? 1 : 0 }} /></div></div>;
+        })}</React.Fragment>;
         if (o.kind === 'jargon') return <React.Fragment key={i}>{(o.items ?? []).map((it, j) => { // words flying past: heard, not understood; or, later, understood
           const q = pop(it, SPRING.pop), lost = it.swap && frame >= cueF(it.swap), z = lost ? interpolate(frame - cueF(it.swap!), [0, 8], [1.25, 1], clamp) : 1;
           return <div key={j} style={{ position: 'absolute', left: `${it.x}%`, top: `${it.y}%`, opacity: op * Math.min(1, q * 1.5), transform: `translate(-50%, -50%) rotate(${[-5, 4, -3][j % 3]}deg) scale(${(0.5 + 0.5 * q) * z}) translateY(${4 * Math.sin(frame / 11 + j * 2)}px)`, background: lost ? 'rgba(255,255,255,0.92)' : it.no ? C.ink : C.lime, color: lost ? '#C2412B' : it.no ? C.surface : C.ink, borderRadius: 30, padding: '10px 42px 20px', fontFamily: FONT, fontWeight: 800, fontSize: 92, letterSpacing: '-0.04em', boxShadow: '0 30px 50px -30px rgba(21,23,28,0.6)', display: 'flex', alignItems: 'center', gap: 22 }}>{it.icon && !it.no ? <Icon name={it.icon} size={70} strokeWidth={2.6} progress={q} /> : null}{lost ? it.swap!.text : it.text}</div>;

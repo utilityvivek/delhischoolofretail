@@ -29,6 +29,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
   const add = (src: string, frame: number, volume: number) => cues.push({ src: `sfx-cc0/${src}.ogg`, frame: Math.max(0, Math.round(frame)), volume });
   const at = (id: string | undefined, startF: number, fallback: number) => (id ? lineFrame(lesson, id, fps) : startF + fallback);
 
+  if (lesson.mixed) return cues; // the mix brings its own effects, from the logo to the end
   // intro: rail + drop, tag lands
   add('whoosh-soft', 1, 0.35);
   add('pop', 15, 0.5);
@@ -43,6 +44,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
         if (s.highlight) add('pop-high', startF + 5 + s.text.split(/\s+/).length * 3 + 6, 0.38);
         break;
       case 'film': case 'shiftclock': case 'packbag': case 'dresscode': case 'homework': {
+        if (lesson.mixed) break;
         const q = (c?: { at?: string; delay?: number }) => at(c?.at, startF, 0) + Math.round((c?.delay ?? 0) * fps);
         if (s.type === 'film') {
           s.cams.forEach((c, j) => { if (j > 0 && !c.dur && !s.quiet) add('whoosh-soft', q(c) - 2, 0.16); });
@@ -1087,6 +1089,7 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
 // voice (fast attack, slow release), and fades out at the end.
 export function musicVolume(lesson: Lesson, fps: number, totalFrames: number) {
   const base = lesson.musicVolume ?? 0.16;
+  if (lesson.mixed) return () => base;
   const body0 = bodyStartFrame(fps);
   const spans = lesson.voiceover
     ? lesson.lines.map((l) => [body0 + l.start * fps, body0 + l.end * fps] as const)

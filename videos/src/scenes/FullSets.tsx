@@ -20,9 +20,22 @@ export const Dummy: React.FC<{ x: number; top?: string; low?: string }> = ({ x, 
   <g transform={`translate(${x} ${FLOOR + 6})`}><ellipse cx={0} cy={2} rx={64} ry={10} fill={P.ink} opacity={0.14} /><rect x={-46} y={-12} width={92} height={13} rx={6} fill="#9A9CA3" /><path d="M0 -12 V-200" stroke="#B9BBC2" strokeWidth={9} /><path d="M-46 -214 L-40 -26 L-8 -26 L0 -180 L8 -26 L40 -26 L46 -214 Z" fill={low} /><path d="M-58 -356 L-74 -226 L-54 -222 L-44 -310 Z M58 -356 L74 -226 L54 -222 L44 -310 Z" fill={top} opacity={0.88} /><path d="M-58 -366 Q-22 -388 0 -374 Q22 -388 58 -366 L48 -280 L50 -204 Q0 -194 -50 -204 L-48 -280 Z" fill={top} /><path d="M-13 -412 h26 l3 40 q-16 12 -32 0 Z" fill="#E4DACA" /><ellipse cx={0} cy={-438} rx={35} ry={42} fill="#EFE7DA" /><path d="M-22 -462 Q-8 -474 8 -470" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8} /></g>
 );
 
+/** Long kurtas on a rail under a sign, seen from the front. */
+const KurtaRail: React.FC<{ x: number; width: number; cols: string[]; sign: string; lime?: boolean }> = ({ x, width, cols, sign, lime }) => {
+  const top = FLOOR - 520, step = 62, n = Math.floor((width - 40) / step);
+  return (
+    <g>
+      <ellipse cx={x + width / 2} cy={FLOOR + 2} rx={width / 2 + 40} ry={12} fill={P.ink} opacity={0.08} />
+      {[x, x + width].map((q) => <g key={q}><path d={`M${q} ${top} V${FLOOR - 6} M${q - 40} ${FLOOR - 6} H${q + 40}`} stroke={P.steel} strokeWidth={10} strokeLinecap="round" /></g>)}<path d={`M${x - 20} ${top} H${x + width + 20}`} stroke={P.steel} strokeWidth={10} strokeLinecap="round" />
+      {Array.from({ length: n }, (_, i) => { const cx = x + 20 + step / 2 + i * step, c = cols[Math.floor((i * cols.length) / n)]; return <g key={i}><path d={`M${cx} ${top - 6} q0 18 0 24`} stroke={P.steel} strokeWidth={4} fill="none" /><path d={`M${cx - 36} ${top + 40} L${cx - 10} ${top + 20} Q${cx} ${top + 32} ${cx + 10} ${top + 20} L${cx + 36} ${top + 40} L${cx + 40} ${top + 128} L${cx + 30} ${top + 130} L${cx + 36} ${top + 366} H${cx - 36} L${cx - 30} ${top + 130} L${cx - 40} ${top + 128} Z`} fill={c} stroke="rgba(21,23,28,0.16)" strokeWidth={2} strokeLinejoin="round" /><path d={`M${cx} ${top + 30} V${top + 118}`} stroke="rgba(255,255,255,0.6)" strokeWidth={5} strokeLinecap="round" /><path d={`M${cx - 34} ${top + 350} H${cx + 34}`} stroke="rgba(255,255,255,0.45)" strokeWidth={4} /></g>; })}
+      <path d={`M${x + width / 2 - 70} ${top - 4} V${top - 34} M${x + width / 2 + 70} ${top - 4} V${top - 34}`} stroke={P.steel} strokeWidth={6} /><rect x={x + width / 2 - 130} y={top - 104} width={260} height={74} rx={14} fill={lime ? P.lime : P.ink} /><text x={x + width / 2} y={top - 54} textAnchor="middle" fontFamily={FONT} fontWeight={780} fontSize={38} letterSpacing={-0.5} fill={lime ? P.ink : '#fff'}>{sign}</text>
+    </g>
+  );
+};
+
 export const MIRROR = { x: 1858, y: FLOOR - 500, w: 190, h: 486 };
-export const Mart: React.FC<{ fx: Fx; frame: number }> = ({ fx, frame }) => {
-  const door = fx('door'), open = fx('open'), X = -700, dw = 440, tidy = fx('tidy');
+export const Mart: React.FC<{ fx: Fx; frame: number; kurtas?: boolean }> = ({ fx, frame, kurtas }) => {
+  const eve = fx('evening'), door = fx('door'), open = kurtas ? 1 : fx('open'), X = -700, dw = 440, tidy = fx('tidy');
   return (
     <g>
       <rect x={-1500} y={-500} width={5400} height={FLOOR + 500} fill="#F6F1E8" /><rect x={-1500} y={-500} width={5400} height={640} fill="#EFE8DB" /><rect x={-1500} y={134} width={5400} height={10} fill="#DDD3C1" />
@@ -33,6 +46,7 @@ export const Mart: React.FC<{ fx: Fx; frame: number }> = ({ fx, frame }) => {
       {Array.from({ length: 10 }, (_, i) => { const x = -420 + i * 420; return <g key={i}><path d={`M${x} -500 V26`} stroke="#4A4741" strokeWidth={4} /><path d={`M${x - 48} 74 Q${x - 44} 22 ${x} 22 Q${x + 44} 22 ${x + 48} 74 Z`} fill="#C9785B" /><ellipse cx={x} cy={76} rx={46} ry={8} fill="#FFF3C9" /><path d={`M${x - 46} 78 L${x + 46} 78 L${x + 230} ${FLOOR} L${x - 230} ${FLOOR} Z`} fill="#FFF7DC" opacity={0.2} /></g>; })}
       {/* the door to the mall, with the open / closed sign */}
       <rect x={X - 24} y={FLOOR - 610} width={dw + 48} height={604} rx={8} fill="#4A4741" /><rect x={X} y={FLOOR - 540} width={dw} height={530} fill="#DCEBF1" /><path d={`M${X + 40} ${FLOOR - 160} v-210 h70 v210 Z M${X + 160} ${FLOOR - 160} v-280 h90 v280 Z M${X + 310} ${FLOOR - 160} v-190 h80 v190 Z`} fill="#fff" opacity={0.6} /><rect x={X} y={FLOOR - 160} width={dw} height={150} fill="#CFDDE2" />
+      {eve > 0.01 ? <g opacity={eve}><rect x={X} y={FLOOR - 540} width={dw} height={530} fill="#33406B" /><path d={`M${X} ${FLOOR - 250} H${X + dw} V${FLOOR - 10} H${X} Z`} fill="#D98A5B" opacity={0.35} /><path d={`M${X + 30} ${FLOOR - 160} v-230 h90 v230 Z M${X + 160} ${FLOOR - 160} v-300 h100 v300 Z M${X + 310} ${FLOOR - 160} v-200 h90 v200 Z`} fill="#222C4D" />{Array.from({ length: 18 }, (_, i) => <rect key={i} x={X + 42 + (i % 6) * 62 + (i % 3) * 5} y={FLOOR - 372 + Math.floor(i / 6) * 56} width={16} height={22} fill="#FFD98A" opacity={i % 4 === 0 ? 0.25 : 0.9} />)}<rect x={X} y={FLOOR - 160} width={dw} height={150} fill="#2B3557" />{[70, 190, 330].map((q, i) => <g key={q}><circle cx={X + q} cy={FLOOR - 96} r={9} fill={i % 2 ? '#FF8C6B' : '#FFE9B0'} /><circle cx={X + q + 34} cy={FLOOR - 96} r={9} fill={i % 2 ? '#FF8C6B' : '#FFE9B0'} /></g>)}</g> : null}
       {[0, 1].map((i) => { const w = dw / 2, x = i ? X + w + door * (w - 26) : X - door * (w - 26); return <g key={i}><rect x={x} y={FLOOR - 540} width={w} height={530} fill="#E9F2F5" opacity={0.66} /><path d={`M${x + 40} ${FLOOR - 500} h44 l-34 250 h-40 Z`} fill="#fff" opacity={0.55} /><rect x={x} y={FLOOR - 540} width={w} height={530} fill="none" stroke="#4A4741" strokeWidth={9} /><rect x={i ? x + 18 : x + w - 28} y={FLOOR - 300} width={10} height={96} rx={5} fill="#4A4741" /></g>; })}
       <text x={X + dw / 2} y={FLOOR - 562} textAnchor="middle" fontFamily={FONT} fontWeight={760} fontSize={34} letterSpacing={3} fill={P.lime}>WELCOME</text>
       <g transform={`translate(${X + dw / 2 - 98 - door * 190} ${FLOOR - 400}) scale(${Math.abs(Math.cos(open * Math.PI))} 1)`}><path d="M-46 -46 L0 -84 L46 -46" stroke="#4A4741" strokeWidth={4} fill="none" /><rect x={-66} y={-46} width={132} height={62} rx={9} fill={open > 0.5 ? P.lime : '#C2412B'} /><text y={-3} textAnchor="middle" fontFamily={FONT} fontWeight={780} fontSize={34} fill={open > 0.5 ? P.ink : '#fff'}>{open > 0.5 ? 'OPEN' : 'CLOSED'}</text></g>
@@ -41,10 +55,10 @@ export const Mart: React.FC<{ fx: Fx; frame: number }> = ({ fx, frame }) => {
       <BrandPoster x={590} y={FLOOR - 600} w={170} />
       {/* the blue-shirt shelf */}
       <rect x={826} y={FLOOR - 610} width={452} height={420} rx={10} fill="#D9CBB4" />{[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => { const x = 838 + c * 108, y = FLOOR - 598 + r * 134, col = r === 0 ? '#E9E2D2' : r === 1 ? BLUE : '#C9785B', gap = r === 1 && c === 2 && tidy < 0.5; return <g key={`${r}${c}`}><rect x={x} y={y} width={104} height={122} fill="#F4EDE0" />{gap ? null : <Stack x={x + 11} y={y + 120} w={82} n={[4, 5, 3, 4][(c + r) % 4]} c={col} tilt={r === 1 ? (1 - tidy) * [-7, 5, 0, -5][c] : 0} />}</g>; }))}
-      <Rack x={1390} width={390} />
+      {kurtas ? <KurtaRail x={1370} width={420} cols={['#C9785B', '#4B5D7C', '#7F9C8C']} sign="Kurtas" /> : <Rack x={1390} width={390} />}
       {/* long mirror */}
       <rect x={MIRROR.x - 14} y={MIRROR.y - 14} width={MIRROR.w + 28} height={MIRROR.h + 28} rx={16} fill="#A98660" /><rect x={MIRROR.x} y={MIRROR.y} width={MIRROR.w} height={MIRROR.h} rx={8} fill="#DDE7EA" /><path d={`M${MIRROR.x + 20} ${MIRROR.y + 300} L${MIRROR.x + 130} ${MIRROR.y + 20} h34 L${MIRROR.x + 54} ${MIRROR.y + 300} Z`} fill="#fff" opacity={0.45} />
-      <Dummy x={2210} />
+      {kurtas ? <KurtaRail x={2126} width={250} cols={['#EFE6D3', '#F8F4EA', '#E3D5BB']} sign="100% Cotton" lime /> : <Dummy x={2210} />}
       <TrialRooms x={2420} count={3} open={1} />
       <g opacity={0}>{frame}</g>
     </g>
@@ -145,6 +159,23 @@ export const RosterCU: React.FC<{ fx: Fx }> = ({ fx }) => {
       {days.map((d, i) => <text key={d} x={392 + i * 194 + 97} y={322} textAnchor="middle" fontFamily={FONT} fontWeight={i === 2 ? 800 : 660} fontSize={38} fill={i === 2 ? P.ink : P.inkSoft}>{d}</text>)}
       {rows.map(([n, v], r) => <g key={n}><path d={`M160 ${356 + r * 182} H1750`} stroke="#DDD5C4" strokeWidth={3} /><text x={184} y={462 + r * 182} fontFamily={FONT} fontWeight={740} fontSize={44} fill={P.ink}>{n}</text>{v.map((t, i) => { const me = r === 0 && i === 2, q = t.split(', '); return <g key={i} opacity={me ? 1 : 1 - 0.55 * hot}>{q.map((w, j) => <text key={j} x={392 + i * 194 + 97} y={462 + r * 182 + (j - (q.length - 1) / 2) * 46} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={me ? 58 + 22 * hot : 48} fill="#23406E">{w}</text>)}</g>; })}</g>)}
       {hot > 0.02 ? <path d="M786 400 Q870 356 970 398 Q1004 456 956 502 Q860 530 790 494 Q756 446 812 392" fill="none" stroke="#C2412B" strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - hot} /> : null}
+    </g>
+  );
+};
+
+// ---------- the label sewn inside the kurta: what it is really made of
+export const LabelCU: React.FC<{ fx: Fx }> = ({ fx }) => {
+  const hot = fx('sixty'), said = fx('said'), cut = fx('cut'), RUST = '#C9785B';
+  return (
+    <g>
+      <rect x={-400} y={-300} width={2800} height={1800} fill={RUST} />{Array.from({ length: 60 }, (_, i) => <path key={i} d={`M${-400 + i * 48} -300 q14 900 0 1800`} stroke="#B8694D" strokeWidth={3} opacity={0.35} fill="none" />)}{Array.from({ length: 34 }, (_, i) => <path key={i} d={`M-400 ${-300 + i * 54} H2400`} stroke="#D68A6D" strokeWidth={2} opacity={0.35} />)}
+      <path d="M-400 -300 H2400 V96 Q1300 190 960 176 Q600 190 -400 90 Z" fill="#B8694D" /><path d="M-400 74 Q600 172 960 158 Q1300 172 2400 78" stroke="#F2DFC6" strokeWidth={7} strokeDasharray="26 16" fill="none" opacity={0.85} />
+      <rect x={556} y={150} width={830} height={800} rx={14} fill={P.ink} opacity={0.2} /><path d="M540 128 H1370 V930 Q1368 938 1360 938 H550 Q542 938 540 930 Z" fill="#FFFDF7" /><path d="M560 158 H1350" stroke={RUST} strokeWidth={5} strokeDasharray="22 14" />
+      <text x={600} y={258} fontFamily={FONT} fontWeight={760} fontSize={50} fill={P.ink}>Kurta</text><text x={1310} y={258} textAnchor="end" fontFamily={FONT} fontWeight={640} fontSize={42} fill={P.muted}>Size M</text><path d="M600 296 H1310" stroke="#E4DDD0" strokeWidth={4} />
+      <rect x={576} y={338} width={760 * hot} height={166} rx={24} fill={P.lime} /><text x={606} y={470} fontFamily={FONT} fontWeight={820} fontSize={146} letterSpacing={-6} fill={P.ink}>60%</text><text x={930} y={466} fontFamily={FONT} fontWeight={760} fontSize={92} letterSpacing={-3} fill={P.ink}>Cotton</text>
+      <text x={606} y={622} fontFamily={FONT} fontWeight={700} fontSize={84} letterSpacing={-3} fill={P.inkSoft}>40%</text><text x={930} y={620} fontFamily={FONT} fontWeight={640} fontSize={66} letterSpacing={-2} fill={P.inkSoft}>Polyester</text><path d="M600 686 H1310" stroke="#E4DDD0" strokeWidth={4} />
+      <g stroke={P.inkSoft} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M610 748 l16 90 h118 l16 -90 M606 760 q20 -16 40 0 t40 0 t40 0 t38 0" /><path d="M850 838 L914 744 L978 838 Z M866 826 L968 760 M860 760 L962 826" /><path d="M1070 838 V800 Q1072 764 1112 764 H1196 L1210 838 Z" /></g><circle cx={1140} cy={808} r={8} fill={P.inkSoft} /><rect x={1254} y={752} width={78} height={86} rx={8} fill="none" stroke={P.inkSoft} strokeWidth={8} /><circle cx={1293} cy={795} r={24} fill="none" stroke={P.inkSoft} strokeWidth={8} />
+      {said > 0.01 ? <g transform="translate(1590 330) rotate(7)" opacity={Math.min(1, said * 1.6)}><g transform={`scale(${1.5 - 0.5 * said})`}><rect x={-170} y={-92} width={340} height={176} rx={34} fill={P.ink} /><path d="M-90 78 L-128 146 L-20 80 Z" fill={P.ink} /><text y={40} textAnchor="middle" fontFamily={FONT} fontWeight={820} fontSize={118} letterSpacing={-5} fill="#fff">100%</text>{cut > 0.01 ? <path d="M-150 34 Q0 -34 152 -26" stroke="#E5533B" strokeWidth={16} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - cut} /> : null}</g></g> : null}
     </g>
   );
 };

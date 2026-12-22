@@ -1,0 +1,2756 @@
+{
+ "tempo": {
+  "narrator": 0.97
+ },
+ "lesson": {
+  "title": "Your First Customer",
+  "course": "Customer handling",
+  "lessonLabel": "Your First Week in a Store",
+  "tail": 1.9,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/first-customer/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj FmBhnvP58BK0vz65OOj7",
+  "Rohit": "Niraj e7ZLhtmSbbkWc2nP51X6",
+  "Neha": "Pooja Kst5kC1XP2R4S1YqEtCL",
+  "Customer": "Kavita EPxOXSi3HI8SSCmHimu3",
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तीसरा दिन। पहली बार, फ़्लोर पर रोहित अकेला है।",
+   "text": "Teesra din. Pehli baar, floor par Rohit akela hai.",
+   "gap": 1.0
+  },
+  {
+   "id": "k1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "यस मैम! क्या चाहिए?",
+   "text": "Yes ma'am! Kya chahiye?",
+   "gap": 2.1,
+   "name": "Rohit"
+  },
+  {
+   "id": "c1",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "बस, देख रही हूँ।",
+   "text": "Bas, dekh rahi hoon.",
+   "gap": 0.7,
+   "name": "Customer"
+  },
+  {
+   "id": "c2",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "इसमें कॉटन कितना है?",
+   "text": "Isme cotton kitna hai?",
+   "gap": 2.4,
+   "name": "Customer"
+  },
+  {
+   "id": "k2",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "सौ परसेंट, मैम!",
+   "text": "100 percent, ma'am!",
+   "gap": 0.22,
+   "name": "Rohit"
+  },
+  {
+   "id": "n2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित को लगा, उसने सब सही किया।",
+   "text": "Rohit ko laga, usne sab sahi kiya.",
+   "gap": 2.0
+  },
+  {
+   "id": "n3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अब यही कुछ सेकंड, कस्टमर की आँखों से।",
+   "text": "Ab yahi kuch second, customer ki aankhon se.",
+   "gap": 1.3
+  },
+  {
+   "id": "k1x",
+   "same": "k1",
+   "gap": 1.25,
+   "rate": 0.9
+  },
+  {
+   "id": "n4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "वो जहाँ गईं, रोहित पीछे गया।",
+   "text": "Woh jahan gayin, Rohit peeche gaya.",
+   "gap": 1.2
+  },
+  {
+   "id": "n5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पापा का फ़ोन था। उन्होंने उठाया नहीं।",
+   "text": "Papa ka phone tha. Unhone uthaya nahi.",
+   "gap": 2.3
+  },
+  {
+   "id": "c2x",
+   "same": "c2",
+   "gap": 1.7
+  },
+  {
+   "id": "k2x",
+   "same": "k2",
+   "gap": 0.22
+  },
+  {
+   "id": "n6",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित को पता नहीं था। उसने अंदाज़ा लगाया।",
+   "text": "Rohit ko pata nahi tha. Usne andaaza lagaya.",
+   "gap": 0.9
+  },
+  {
+   "id": "n7",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "लेबल पर साठ लिखा था।",
+   "text": "Label par saath likha tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "n8",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "वो कुछ नहीं बोलीं। बस चली गईं।",
+   "text": "Woh kuch nahi bolin. Bas chali gayin.",
+   "gap": 1.5
+  },
+  {
+   "id": "m1",
+   "who": "neha",
+   "take": "neha",
+   "say": "अब आप कस्टमर हैं। मैं रोहित।",
+   "text": "Ab aap customer hain. Main Rohit.",
+   "gap": 2.6,
+   "name": "Neha"
+  },
+  {
+   "id": "m2",
+   "who": "neha",
+   "take": "neha",
+   "say": "यस सर! क्या चाहिए?",
+   "text": "Yes sir! Kya chahiye?",
+   "gap": 1.35,
+   "name": "Neha"
+  },
+  {
+   "id": "k3",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "बस, देख रहा हूँ।",
+   "text": "Bas, dekh raha hoon.",
+   "gap": 0.9,
+   "name": "Rohit"
+  },
+  {
+   "id": "n9",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पहले तीन सेकंड। देखिए, मुस्कुराइए, और बस इतना कहिए।",
+   "text": "Pehle teen second. Dekhiye, muskuraiye, aur bas itna kahiye.",
+   "gap": 2.6
+  },
+  {
+   "id": "m3",
+   "who": "neha",
+   "take": "neha",
+   "say": "नमस्ते।",
+   "text": "Namaste.",
+   "gap": 0.4,
+   "name": "Neha"
+  },
+  {
+   "id": "n10",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तीन से पंद्रह सेकंड। थोड़ा टाइम दीजिए। पास में अपना काम कीजिए। पीछे मत घूमिए।",
+   "text": "Teen se pandrah second. Thoda time dijiye. Paas mein apna kaam kijiye. Peeche mat ghoomiye.",
+   "gap": 1.0
+  },
+  {
+   "id": "n11",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फिर इशारा देखिए। कस्टमर रुक गए। कुछ उठाया। इधर-उधर देखा। यह मदद का टाइम है।",
+   "text": "Phir ishaara dekhiye. Customer ruk gaye. Kuch uthaya. Idhar-udhar dekha. Yeh madad ka time hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "m4",
+   "who": "neha",
+   "take": "neha",
+   "say": "यह कुर्ता तीन कलर में है। कौन सा साइज़ देखना चाहेंगे?",
+   "text": "Yeh kurta teen colour mein hai. Kaun sa size dekhna chahenge?",
+   "gap": 0.6,
+   "name": "Neha"
+  },
+  {
+   "id": "k4",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "इसमें कॉटन कितना है?",
+   "text": "Isme cotton kitna hai?",
+   "gap": 0.9,
+   "name": "Rohit"
+  },
+  {
+   "id": "m5",
+   "who": "neha",
+   "take": "neha",
+   "say": "अच्छा सवाल है। अभी पता करके बताते हैं। दो मिनट दीजिए।",
+   "text": "Achha sawaal hai. Abhi pata karke batate hain. Do minute dijiye.",
+   "gap": 1.2,
+   "name": "Neha"
+  },
+  {
+   "id": "k5",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "आपको भी नहीं पता?",
+   "text": "Aapko bhi nahi pata?",
+   "gap": 1.3,
+   "name": "Rohit"
+  },
+  {
+   "id": "m6",
+   "who": "neha",
+   "take": "neha",
+   "say": "नहीं।",
+   "text": "Nahi.",
+   "gap": 0.8,
+   "name": "Neha"
+  },
+  {
+   "id": "n12",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस दिन तीन जवाब रोहित की ज़ुबान तक आए। और वहीं रुक गए।",
+   "text": "Us din teen jawaab Rohit ki zubaan tak aaye. Aur wahin ruk gaye.",
+   "gap": 1.9
+  },
+  {
+   "id": "k6",
+   "who": "mind",
+   "take": "rohit",
+   "say": "मुझे नहीं पता।",
+   "text": "Mujhe nahi pata.",
+   "gap": 0.9
+  },
+  {
+   "id": "k7",
+   "who": "mind",
+   "take": "rohit",
+   "say": "यह मेरा सेक्शन नहीं है।",
+   "text": "Yeh mera section nahi hai.",
+   "gap": 1.15
+  },
+  {
+   "id": "k8",
+   "who": "mind",
+   "take": "rohit",
+   "say": "वहीं पड़ा होगा, देख लो।",
+   "text": "Wahin pada hoga, dekh lo.",
+   "gap": 1.15
+  },
+  {
+   "id": "n13",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शाम के छह बजकर चालीस मिनट। दरवाज़ा खुला।",
+   "text": "Shaam ke 6 bajkar 40 minute. Darwaza khula.",
+   "gap": 2.6
+  },
+  {
+   "id": "n14",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "वही कस्टमर।",
+   "text": "Wahi customer.",
+   "gap": 1.7
+  },
+  {
+   "id": "k9",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "नमस्ते।",
+   "text": "Namaste.",
+   "gap": 2.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "n15",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पंद्रह सेकंड इतने लंबे कभी नहीं लगे थे।",
+   "text": "Pandrah second itne lambe kabhi nahi lage the.",
+   "gap": 1.6
+  },
+  {
+   "id": "k10",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "यह कुर्ता तीन कलर में है। कौन सा साइज़ देखना चाहेंगी?",
+   "text": "Yeh kurta teen colour mein hai. Kaun sa size dekhna chahengi?",
+   "gap": 3.4,
+   "name": "Rohit"
+  },
+  {
+   "id": "c2y",
+   "same": "c2",
+   "gap": 1.5
+  },
+  {
+   "id": "n16",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "सुबह उन्हें सौ परसेंट बताया था।",
+   "text": "Subah unhe 100 percent bataya tha.",
+   "gap": 1.3
+  },
+  {
+   "id": "k11",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "अच्छा सवाल है। अभी पता करके बताते हैं। दो मिनट दीजिए।",
+   "text": "Achha sawaal hai. Abhi pata karke batate hain. Do minute dijiye.",
+   "gap": 2.3,
+   "name": "Rohit"
+  },
+  {
+   "id": "k12",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "साठ परसेंट, मैम। पूरा कॉटन उधर है। आइए।",
+   "text": "60 percent, ma'am. Poora cotton udhar hai. Aaiye.",
+   "gap": 3.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "c3",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "पापा के लिए चाहिए। उनकी स्किन अभी ठीक नहीं हुई। सिर्फ़ कॉटन पहन सकते हैं।",
+   "text": "Papa ke liye chahiye. Unki skin abhi theek nahi hui. Sirf cotton pehan sakte hain.",
+   "gap": 2.7,
+   "name": "Customer"
+  },
+  {
+   "id": "c4",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "कल पापा को साथ लाऊँगी।",
+   "text": "Kal papa ko saath laungi.",
+   "gap": 2.2,
+   "name": "Customer"
+  },
+  {
+   "id": "m7",
+   "who": "neha",
+   "take": "neha",
+   "say": "कुछ लिया उन्होंने?",
+   "text": "Kuch liya unhone?",
+   "gap": 5.2,
+   "name": "Neha"
+  },
+  {
+   "id": "k13",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "नहीं।",
+   "text": "Nahi.",
+   "gap": 0.8,
+   "name": "Rohit"
+  },
+  {
+   "id": "k14",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "पर जाते हुए, मेरा नाम पूछा।",
+   "text": "Par jaate hue, mera naam poocha.",
+   "gap": 1.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "n17",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज का काम: पाँच कस्टमर्स को सिर्फ़ नमस्ते, और एक स्माइल दीजिए। बेचना नहीं है। बस शुरुआत करनी है।",
+   "text": "Aaj ka kaam: paanch customers ko sirf Namaste, aur ek smile dijiye. Bechna nahi hai. Bas shuruaat karni hai.",
+   "gap": 3.0
+  }
+ ],
+ "scenes": [
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n1",
+   "set": "kurtas",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1330,
+     "y": 34,
+     "turn": 0,
+     "happy": 0.6,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "n1",
+       "w": "तीसरा",
+       "pad": 0,
+       "turn": -0.7
+      },
+      {
+       "at": "n1",
+       "w": "फ़्लोर",
+       "pad": 0,
+       "turn": 0.6
+      },
+      {
+       "at": "n1",
+       "w": "अकेला",
+       "pad": 0,
+       "turn": -0.3,
+       "happy": 0.85
+      },
+      {
+       "at": "n1",
+       "w": "$end",
+       "pad": 0.25,
+       "turn": -0.9,
+       "happy": 1
+      },
+      {
+       "at": "n1",
+       "w": "$end",
+       "pad": 0.55,
+       "dur": 0.01,
+       "x": 820
+      },
+      {
+       "at": "n1",
+       "w": "$end",
+       "pad": 1.0,
+       "x": 212,
+       "dur": 0.75
+      },
+      {
+       "at": "k1",
+       "arms": "emphasis",
+       "happy": 1.1,
+       "nod": 6
+      },
+      {
+       "at": "k1",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0,
+       "arms": "clasp"
+      },
+      {
+       "at": "c1",
+       "w": "$end",
+       "pad": 0.42,
+       "dur": 0.01,
+       "x": 1090
+      },
+      {
+       "at": "c1",
+       "w": "$end",
+       "pad": 0.6,
+       "x": 1330,
+       "dur": 1.15,
+       "arms": "down"
+      },
+      {
+       "at": "c2",
+       "delay": -0.1,
+       "happy": 0.8
+      },
+      {
+       "at": "k2",
+       "delay": -0.1,
+       "arms": "emphasis",
+       "happy": 1.1,
+       "nod": 7
+      },
+      {
+       "at": "k2",
+       "w": "$end",
+       "pad": 0.1,
+       "nod": 0,
+       "arms": "down"
+      },
+      {
+       "at": "n2",
+       "delay": -0.5,
+       "turn": 0.1
+      },
+      {
+       "at": "n2",
+       "w": "सब",
+       "pad": 0,
+       "happy": 1.1,
+       "nod": 5,
+       "arms": "chest"
+      }
+     ]
+    },
+    {
+     "id": "kavita",
+     "x": -480,
+     "y": 18,
+     "show": {
+      "at": "n1",
+      "w": "$end",
+      "pad": 0.45
+     },
+     "turn": 0.7,
+     "happy": 0.5,
+     "arms": "bag",
+     "keys": [
+      {
+       "at": "n1",
+       "w": "$end",
+       "pad": 0.45,
+       "x": 52,
+       "dur": 1.3
+      },
+      {
+       "at": "k1",
+       "delay": -0.3,
+       "happy": -0.1,
+       "brow": 4
+      },
+      {
+       "at": "c1",
+       "happy": 0.1,
+       "brow": 0
+      },
+      {
+       "at": "c1",
+       "w": "देख",
+       "pad": 0,
+       "turn": 0.2
+      },
+      {
+       "at": "c1",
+       "w": "$end",
+       "pad": 0.42,
+       "dur": 0.01,
+       "x": 1260
+      },
+      {
+       "at": "c1",
+       "w": "$end",
+       "pad": 0.42,
+       "x": 1500,
+       "dur": 1.2
+      },
+      {
+       "at": "c1",
+       "w": "$end",
+       "pad": 1.55,
+       "turn": 0.5,
+       "arms": "reach"
+      },
+      {
+       "at": "c1",
+       "w": "$end",
+       "pad": 2.1,
+       "arms": "text",
+       "item": "kurta",
+       "down": 0.8
+      },
+      {
+       "at": "c2",
+       "turn": -0.75,
+       "down": 0,
+       "happy": 0.35
+      },
+      {
+       "at": "k2",
+       "w": "$end",
+       "pad": 0.35,
+       "turn": 0.1,
+       "down": 1,
+       "happy": 0
+      },
+      {
+       "at": "k2",
+       "w": "$end",
+       "pad": 1.0,
+       "down": 0,
+       "arms": "down",
+       "item": "",
+       "turn": -0.5
+      },
+      {
+       "at": "k2",
+       "w": "$end",
+       "pad": 1.2,
+       "x": 900,
+       "dur": 1.9
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "door": [
+     {
+      "at": "n1",
+      "w": "$end",
+      "pad": 0.3,
+      "v": 1,
+      "dur": 0.7
+     },
+     {
+      "at": "c1",
+      "w": "$end",
+      "pad": 0.5,
+      "dur": 0.01,
+      "v": 0
+     }
+    ],
+    "tidy": [
+     {
+      "at": "n1",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 1140,
+     "cy": 470,
+     "vh": 960
+    },
+    {
+     "at": "n1",
+     "w": "$end",
+     "pad": 0.25,
+     "cx": -140,
+     "cy": 500,
+     "vh": 740
+    },
+    {
+     "at": "k1",
+     "cx": 132,
+     "cy": 480,
+     "vh": 520,
+     "delay": -0.25
+    },
+    {
+     "at": "c1",
+     "cx": 60,
+     "cy": 455,
+     "vh": 390,
+     "delay": -0.1,
+     "focus": [
+      "kavita"
+     ]
+    },
+    {
+     "at": "c1",
+     "w": "$end",
+     "pad": 0.42,
+     "cx": 1430,
+     "cy": 490,
+     "vh": 640
+    },
+    {
+     "at": "c2",
+     "cx": 1430,
+     "cy": 470,
+     "vh": 500,
+     "delay": -0.15
+    },
+    {
+     "at": "k2",
+     "cx": 1330,
+     "cy": 455,
+     "vh": 380,
+     "delay": -0.05
+    },
+    {
+     "at": "k2",
+     "w": "$end",
+     "pad": 0.3,
+     "cx": 1430,
+     "cy": 470,
+     "vh": 520
+    },
+    {
+     "at": "n2",
+     "cx": 1330,
+     "cy": 450,
+     "vh": 390,
+     "delay": -0.35
+    }
+   ],
+   "over": []
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n3",
+   "lead": 0.8,
+   "set": "kurtas",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 500,
+     "y": -60,
+     "k": 0.62,
+     "turn": 0,
+     "happy": 1,
+     "arms": "down",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "k1x",
+       "delay": -0.95,
+       "k": 4.1,
+       "y": 1240,
+       "dur": 0.85
+      },
+      {
+       "at": "k1x",
+       "delay": -0.05,
+       "arms": "emphasis",
+       "happy": 1.3,
+       "nod": 8
+      },
+      {
+       "at": "k1x",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0
+      },
+      {
+       "at": "n4",
+       "dur": 0.01,
+       "delay": -0.55,
+       "x": 560,
+       "k": 1,
+       "y": 34,
+       "arms": "down",
+       "turn": 0.8
+      },
+      {
+       "at": "n4",
+       "delay": -0.5,
+       "x": 870,
+       "dur": 1.15
+      },
+      {
+       "at": "n4",
+       "w": "रोहित",
+       "pad": 0.1,
+       "x": 1330,
+       "dur": 1.5
+      },
+      {
+       "at": "n4",
+       "w": "$end",
+       "pad": 0.35,
+       "turn": 0.55,
+       "happy": 0.9
+      },
+      {
+       "at": "n5",
+       "happy": 1,
+       "turn": 0.45
+      },
+      {
+       "at": "c2x",
+       "delay": -0.5,
+       "turn": 0.75
+      },
+      {
+       "at": "k2x",
+       "delay": -0.1,
+       "arms": "emphasis",
+       "happy": 1.1,
+       "nod": 7
+      },
+      {
+       "at": "k2x",
+       "w": "$end",
+       "pad": 0.05,
+       "nod": 0,
+       "arms": "down"
+      },
+      {
+       "at": "n6",
+       "w": "पता",
+       "pad": 0,
+       "happy": 0.2,
+       "turn": -0.3,
+       "brow": 2
+      },
+      {
+       "at": "n6",
+       "w": "अंदाज़ा",
+       "pad": 0,
+       "down": 0.7,
+       "happy": -0.25
+      },
+      {
+       "at": "n8",
+       "w": "बस",
+       "pad": 0,
+       "delay": 0,
+       "happy": 1,
+       "turn": -0.8,
+       "down": 0,
+       "brow": 0,
+       "arms": "wave"
+      }
+     ]
+    },
+    {
+     "id": "kavita",
+     "x": 3600,
+     "y": 18,
+     "turn": 0.8,
+     "happy": 0.2,
+     "arms": "bag",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "n4",
+       "dur": 0.01,
+       "delay": -0.55,
+       "x": 740
+      },
+      {
+       "at": "n4",
+       "delay": -0.5,
+       "x": 1040,
+       "dur": 1.1
+      },
+      {
+       "at": "n4",
+       "w": "गईं",
+       "pad": 0.35,
+       "turn": -1,
+       "happy": -0.15,
+       "brow": 3
+      },
+      {
+       "at": "n4",
+       "w": "रोहित",
+       "pad": 0.05,
+       "turn": 0.9,
+       "x": 1500,
+       "dur": 1.45,
+       "brow": 0
+      },
+      {
+       "at": "n4",
+       "w": "$end",
+       "pad": 0.4,
+       "arms": "text",
+       "item": "phone",
+       "down": 1,
+       "turn": 0.2
+      },
+      {
+       "at": "n5",
+       "w": "उठाया",
+       "pad": 0.5,
+       "happy": -0.4
+      },
+      {
+       "at": "n5",
+       "w": "$end",
+       "pad": 0.5,
+       "arms": "text",
+       "item": "kurta",
+       "down": 0.8,
+       "happy": 0.1
+      },
+      {
+       "at": "c2x",
+       "turn": -0.75,
+       "down": 0,
+       "happy": 0.35
+      },
+      {
+       "at": "k2x",
+       "w": "$end",
+       "pad": 0.2,
+       "down": 1,
+       "turn": 0.1,
+       "happy": 0
+      },
+      {
+       "at": "n8",
+       "delay": -0.4,
+       "happy": -0.35,
+       "down": 0.9
+      },
+      {
+       "at": "n8",
+       "w": "नहीं",
+       "pad": 0,
+       "down": 0,
+       "turn": -0.7
+      },
+      {
+       "at": "n8",
+       "w": "बोलीं",
+       "pad": 0.35,
+       "arms": "down",
+       "item": ""
+      },
+      {
+       "at": "n8",
+       "w": "चली",
+       "pad": -0.35,
+       "dur": 0.01,
+       "x": -120
+      },
+      {
+       "at": "n8",
+       "w": "चली",
+       "pad": -0.3,
+       "x": -520,
+       "dur": 1.7
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "tidy": [
+     {
+      "at": "n3",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "door": [
+     {
+      "at": "n8",
+      "w": "चली",
+      "pad": -0.3,
+      "v": 1,
+      "dur": 0.5
+     }
+    ],
+    "said": [
+     {
+      "at": "n7",
+      "dur": 0.01,
+      "delay": -1,
+      "v": 1
+     }
+    ],
+    "sixty": [
+     {
+      "at": "n7",
+      "w": "साठ",
+      "pad": 0,
+      "v": 1,
+      "dur": 0.45
+     }
+    ],
+    "cut": [
+     {
+      "at": "n7",
+      "w": "साठ",
+      "pad": 0.55,
+      "v": 1,
+      "dur": 0.35
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 500,
+     "cy": 480,
+     "vh": 980
+    },
+    {
+     "at": "n4",
+     "cx": 780,
+     "cy": 490,
+     "vh": 640,
+     "delay": -0.55
+    },
+    {
+     "at": "n4",
+     "w": "गईं",
+     "pad": 0.1,
+     "cx": 1180,
+     "cy": 490,
+     "vh": 640,
+     "dur": 1.9
+    },
+    {
+     "at": "n4",
+     "w": "$end",
+     "pad": 0.42,
+     "cx": 1510,
+     "cy": 440,
+     "vh": 430,
+     "focus": []
+    },
+    {
+     "at": "c2x",
+     "cx": 1430,
+     "cy": 470,
+     "vh": 500,
+     "delay": -0.4
+    },
+    {
+     "at": "k2x",
+     "cx": 1330,
+     "cy": 452,
+     "vh": 360,
+     "delay": -0.05
+    },
+    {
+     "at": "n7",
+     "cx": 1000,
+     "cy": 540,
+     "vh": 1000,
+     "delay": -0.3,
+     "set": "label"
+    },
+    {
+     "at": "n8",
+     "cx": 1500,
+     "cy": 455,
+     "vh": 400,
+     "delay": -0.45,
+     "focus": [
+      "kavita"
+     ]
+    },
+    {
+     "at": "n8",
+     "w": "चली",
+     "pad": -0.35,
+     "cx": -230,
+     "cy": 480,
+     "vh": 900
+    }
+   ],
+   "over": [
+    {
+     "at": "n3",
+     "w": "कस्टमर",
+     "pad": 0.1,
+     "kind": "lids"
+    },
+    {
+     "at": "n4",
+     "w": "$end",
+     "pad": 0.55,
+     "kind": "call",
+     "text": "Papa",
+     "sub": "Incoming call",
+     "swap": {
+      "at": "n5",
+      "w": "नहीं",
+      "pad": 0.15,
+      "text": "Missed call"
+     },
+     "off": {
+      "at": "c2x",
+      "delay": -0.62
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "m1",
+   "lead": 1.0,
+   "set": "kurtas",
+   "actors": [
+    {
+     "id": "neha",
+     "x": 1440,
+     "y": 18,
+     "turn": 0.75,
+     "happy": 0.5,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "m1",
+       "w": "मैं",
+       "pad": 0,
+       "arms": "chest",
+       "happy": 0.9
+      },
+      {
+       "at": "m1",
+       "w": "$end",
+       "pad": 0.12,
+       "x": 1130,
+       "dur": 0.55,
+       "arms": "down"
+      },
+      {
+       "at": "m1",
+       "w": "$end",
+       "pad": 0.82,
+       "x": 1600,
+       "dur": 0.42,
+       "turn": 0.85
+      },
+      {
+       "at": "m2",
+       "delay": -0.05,
+       "arms": "emphasis",
+       "happy": 1.1,
+       "nod": 8
+      },
+      {
+       "at": "m2",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0,
+       "arms": "down"
+      },
+      {
+       "at": "k3",
+       "w": "$end",
+       "pad": 0.3,
+       "happy": 0.35
+      },
+      {
+       "at": "n9",
+       "dur": 0.01,
+       "delay": -0.75,
+       "x": 1370,
+       "y": 18,
+       "turn": -0.6
+      },
+      {
+       "at": "n9",
+       "w": "देखिए",
+       "pad": 0,
+       "turn": -0.85,
+       "happy": 0.4
+      },
+      {
+       "at": "n9",
+       "w": "मुस्कुराइए",
+       "pad": 0,
+       "happy": 1.05
+      },
+      {
+       "at": "m3",
+       "delay": -0.2,
+       "arms": "namaste",
+       "nod": 5
+      },
+      {
+       "at": "m3",
+       "w": "$end",
+       "pad": 0.35,
+       "arms": "down",
+       "nod": 0
+      },
+      {
+       "at": "n10",
+       "w": "थोड़ा",
+       "pad": 0,
+       "arms": "carry",
+       "item": "shirts",
+       "down": 0.8,
+       "turn": -0.35,
+       "happy": 0.6
+      },
+      {
+       "at": "n10",
+       "w": "पीछे",
+       "pad": 0,
+       "down": 0,
+       "turn": 0.7
+      },
+      {
+       "at": "n10",
+       "w": "घूमिए",
+       "pad": 0,
+       "down": 0.8,
+       "turn": -0.35
+      },
+      {
+       "at": "n11",
+       "w": "इधर",
+       "pad": 0,
+       "down": 0,
+       "turn": 0.8
+      },
+      {
+       "at": "n11",
+       "w": "मदद",
+       "pad": -0.1,
+       "item": "",
+       "arms": "down",
+       "happy": 0.9
+      },
+      {
+       "at": "m4",
+       "w": "तीन",
+       "pad": 0,
+       "arms": "invite"
+      },
+      {
+       "at": "m4",
+       "w": "कौन",
+       "pad": 0,
+       "arms": "clasp"
+      },
+      {
+       "at": "k4",
+       "delay": 0.2,
+       "happy": 0.55
+      },
+      {
+       "at": "m5",
+       "delay": -0.1,
+       "happy": 0.9,
+       "arms": "clasp"
+      },
+      {
+       "at": "m5",
+       "w": "अभी",
+       "pad": 0,
+       "arms": "emphasis"
+      },
+      {
+       "at": "m5",
+       "w": "$end",
+       "pad": 0.1,
+       "arms": "down"
+      },
+      {
+       "at": "m6",
+       "delay": -0.4,
+       "happy": 0.6
+      },
+      {
+       "at": "m6",
+       "happy": 1.1
+      }
+     ]
+    },
+    {
+     "id": "rohit",
+     "x": 1700,
+     "y": 26,
+     "turn": -0.7,
+     "happy": 0.6,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "m1",
+       "w": "कस्टमर",
+       "pad": 0,
+       "brow": 3
+      },
+      {
+       "at": "m1",
+       "w": "$end",
+       "pad": 0.9,
+       "brow": 5,
+       "happy": -0.2
+      },
+      {
+       "at": "m2",
+       "delay": -0.05,
+       "x": 1762,
+       "dur": 0.3
+      },
+      {
+       "at": "k3",
+       "delay": -0.25,
+       "turn": 0.55,
+       "happy": -0.1,
+       "brow": 1
+      },
+      {
+       "at": "k3",
+       "w": "$end",
+       "pad": 0.35,
+       "turn": -0.1,
+       "down": 0.9,
+       "happy": -0.7
+      },
+      {
+       "at": "n9",
+       "dur": 0.01,
+       "delay": -0.75,
+       "x": 700,
+       "y": 44,
+       "turn": 0.8,
+       "down": 0,
+       "happy": 0.4,
+       "brow": 0
+      },
+      {
+       "at": "n9",
+       "delay": -0.7,
+       "x": 1000,
+       "dur": 2.0
+      },
+      {
+       "at": "m3",
+       "w": "$end",
+       "pad": -0.1,
+       "happy": 0.9,
+       "nod": 5
+      },
+      {
+       "at": "m3",
+       "w": "$end",
+       "pad": 0.5,
+       "nod": 0
+      },
+      {
+       "at": "n10",
+       "w": "तीन",
+       "pad": 0.2,
+       "x": 1590,
+       "dur": 3.2
+      },
+      {
+       "at": "n10",
+       "w": "पास",
+       "pad": 0.3,
+       "turn": 0.4
+      },
+      {
+       "at": "n11",
+       "w": "रुक",
+       "pad": -0.1,
+       "turn": 0.1,
+       "arms": "reach"
+      },
+      {
+       "at": "n11",
+       "w": "उठाया",
+       "pad": -0.15,
+       "arms": "text",
+       "item": "kurta",
+       "down": 0.8
+      },
+      {
+       "at": "n11",
+       "w": "इधर",
+       "pad": 0,
+       "turn": 1,
+       "down": 0
+      },
+      {
+       "at": "n11",
+       "w": "देखा",
+       "pad": 0,
+       "turn": -0.9
+      },
+      {
+       "at": "k4",
+       "delay": -0.25,
+       "happy": 1.1,
+       "turn": -0.8
+      },
+      {
+       "at": "m5",
+       "w": "पता",
+       "pad": 0.1,
+       "happy": 0.1,
+       "brow": 4
+      },
+      {
+       "at": "k5",
+       "delay": -0.1,
+       "brow": 4,
+       "happy": 0.1
+      },
+      {
+       "at": "m6",
+       "w": "$end",
+       "pad": 0.1,
+       "brow": 1,
+       "happy": 0.9
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "tidy": [
+     {
+      "at": "m1",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 1575,
+     "cy": 490,
+     "vh": 560
+    },
+    {
+     "at": "m1",
+     "w": "$end",
+     "pad": 0.1,
+     "cx": 1490,
+     "cy": 490,
+     "vh": 640,
+     "dur": 0.5
+    },
+    {
+     "at": "m2",
+     "cx": 1690,
+     "cy": 455,
+     "vh": 430,
+     "delay": -0.08,
+     "dur": 0.35
+    },
+    {
+     "at": "k3",
+     "cx": 1762,
+     "cy": 452,
+     "vh": 390,
+     "delay": -0.3,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "k3",
+     "w": "$end",
+     "pad": 0.5,
+     "cx": 1762,
+     "cy": 455,
+     "vh": 340,
+     "dur": 1.8,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "n9",
+     "cx": 1190,
+     "cy": 490,
+     "vh": 680,
+     "delay": -0.75
+    },
+    {
+     "at": "n9",
+     "w": "मुस्कुराइए",
+     "pad": -0.25,
+     "cx": 1370,
+     "cy": 450,
+     "vh": 390
+    },
+    {
+     "at": "m3",
+     "cx": 1190,
+     "cy": 480,
+     "vh": 600,
+     "delay": -0.25
+    },
+    {
+     "at": "n10",
+     "cx": 1370,
+     "cy": 490,
+     "vh": 760,
+     "delay": -0.2,
+     "dur": 1.6
+    },
+    {
+     "at": "n11",
+     "cx": 1590,
+     "cy": 465,
+     "vh": 480,
+     "delay": -0.3
+    },
+    {
+     "at": "m4",
+     "cx": 1480,
+     "cy": 475,
+     "vh": 540,
+     "delay": -0.2
+    },
+    {
+     "at": "k4",
+     "cx": 1590,
+     "cy": 455,
+     "vh": 390,
+     "delay": -0.15
+    },
+    {
+     "at": "m5",
+     "cx": 1370,
+     "cy": 472,
+     "vh": 460,
+     "delay": -0.3
+    },
+    {
+     "at": "k5",
+     "cx": 1590,
+     "cy": 455,
+     "vh": 390,
+     "delay": -0.35
+    },
+    {
+     "at": "m6",
+     "cx": 1370,
+     "cy": 450,
+     "vh": 370,
+     "delay": -0.4
+    }
+   ],
+   "over": [
+    {
+     "at": "n9",
+     "delay": 0,
+     "kind": "timer",
+     "n0": 0,
+     "n1": 3,
+     "dur": 3.0,
+     "x": 57,
+     "y": 4,
+     "off": {
+      "at": "n9",
+      "w": "मुस्कुराइए",
+      "pad": -0.3
+     }
+    },
+    {
+     "at": "n10",
+     "delay": -0.05,
+     "kind": "timer",
+     "n0": 3,
+     "n1": 15,
+     "dur": 6.2,
+     "off": {
+      "at": "n11",
+      "delay": -0.35
+     }
+    },
+    {
+     "at": "m5",
+     "w": "अभी",
+     "pad": -0.15,
+     "kind": "say",
+     "off": {
+      "at": "k5",
+      "delay": -0.4
+     },
+     "items": [
+      {
+       "at": "m5",
+       "w": "अभी",
+       "pad": -0.1,
+       "text": "“Abhi pata karke batate hain."
+      },
+      {
+       "at": "m5",
+       "w": "दो",
+       "pad": -0.1,
+       "text": "Do minute dijiye.”"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n12",
+   "lead": 0.7,
+   "set": "kurtas",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 930,
+     "y": 24,
+     "turn": 0.75,
+     "happy": 0.4,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "n12",
+       "w": "ज़ुबान",
+       "pad": 0,
+       "brow": 3,
+       "happy": -0.1
+      },
+      {
+       "at": "k6",
+       "delay": -0.2,
+       "happy": -0.3
+      },
+      {
+       "at": "k6",
+       "w": "$end",
+       "pad": 0.35,
+       "happy": 0.9,
+       "brow": 0,
+       "nod": 5,
+       "arms": "invite"
+      },
+      {
+       "at": "k7",
+       "dur": 0.01,
+       "delay": -0.55,
+       "x": 1470,
+       "arms": "down",
+       "nod": 0,
+       "happy": -0.2
+      },
+      {
+       "at": "k7",
+       "w": "$end",
+       "pad": 0.35,
+       "happy": 0.9,
+       "nod": 5,
+       "arms": "invite"
+      },
+      {
+       "at": "k8",
+       "dur": 0.01,
+       "delay": -0.55,
+       "x": 2070,
+       "arms": "down",
+       "nod": 0,
+       "happy": -0.2
+      },
+      {
+       "at": "k8",
+       "w": "$end",
+       "pad": 0.4,
+       "happy": 0.95,
+       "arms": "invite"
+      },
+      {
+       "at": "k8",
+       "w": "$end",
+       "pad": 0.75,
+       "x": 2470,
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "id": "nikhil",
+     "x": 1122,
+     "y": 30,
+     "turn": -0.7,
+     "happy": 0.1,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "n12",
+       "delay": 0.3,
+       "arms": "raise"
+      },
+      {
+       "at": "n12",
+       "w": "तीन",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "k6",
+       "w": "$end",
+       "pad": 0.7,
+       "happy": 0.8
+      }
+     ]
+    },
+    {
+     "id": "meera",
+     "x": 1665,
+     "y": 30,
+     "turn": -0.7,
+     "happy": 0.15,
+     "arms": "bag",
+     "keys": [
+      {
+       "at": "k7",
+       "w": "$end",
+       "pad": 0.6,
+       "happy": 0.85
+      }
+     ]
+    },
+    {
+     "id": "arjun",
+     "x": 2262,
+     "y": 30,
+     "turn": -0.7,
+     "happy": 0.1,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "k8",
+       "w": "$end",
+       "pad": 0.5,
+       "happy": 0.8
+      },
+      {
+       "at": "k8",
+       "w": "$end",
+       "pad": 0.8,
+       "x": 2650,
+       "dur": 1.8
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "tidy": [
+     {
+      "at": "n12",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 1026,
+     "cy": 480,
+     "vh": 640
+    },
+    {
+     "at": "k6",
+     "cx": 1026,
+     "cy": 470,
+     "vh": 430,
+     "delay": -0.35
+    },
+    {
+     "at": "k7",
+     "cx": 1567,
+     "cy": 470,
+     "vh": 430,
+     "delay": -0.55
+    },
+    {
+     "at": "k8",
+     "cx": 2166,
+     "cy": 470,
+     "vh": 430,
+     "delay": -0.55
+    },
+    {
+     "at": "k8",
+     "w": "$end",
+     "pad": 0.7,
+     "cx": 2430,
+     "cy": 480,
+     "vh": 640,
+     "dur": 1.6
+    }
+   ],
+   "over": [
+    {
+     "at": "k6",
+     "delay": -0.1,
+     "kind": "never",
+     "off": {
+      "at": "k7",
+      "delay": -0.6
+     },
+     "items": [
+      {
+       "at": "k6",
+       "delay": 0,
+       "text": "Mujhe nahi pata.",
+       "x": 50,
+       "y": 5,
+       "drop": {
+        "at": "k6",
+        "w": "$end",
+        "pad": 0.12
+       }
+      }
+     ]
+    },
+    {
+     "at": "k7",
+     "delay": -0.1,
+     "kind": "never",
+     "off": {
+      "at": "k8",
+      "delay": -0.6
+     },
+     "items": [
+      {
+       "at": "k7",
+       "delay": 0,
+       "text": "Yeh mera section nahi hai.",
+       "x": 50,
+       "y": 5,
+       "drop": {
+        "at": "k7",
+        "w": "$end",
+        "pad": 0.12
+       }
+      }
+     ]
+    },
+    {
+     "at": "k8",
+     "delay": -0.1,
+     "kind": "never",
+     "off": {
+      "at": "k8",
+      "w": "$end",
+      "pad": 0.85
+     },
+     "items": [
+      {
+       "at": "k8",
+       "delay": 0,
+       "text": "Wahin pada hoga, dekh lo.",
+       "x": 50,
+       "y": 5,
+       "drop": {
+        "at": "k8",
+        "w": "$end",
+        "pad": 0.12
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n13",
+   "lead": 1.0,
+   "set": "kurtas",
+   "actors": [
+    {
+     "id": "kavita",
+     "x": -480,
+     "y": 18,
+     "show": {
+      "at": "n13",
+      "w": "दरवाज़ा",
+      "pad": 0.3
+     },
+     "turn": 0.7,
+     "happy": 0.1,
+     "arms": "bag",
+     "only": [
+      "evening"
+     ],
+     "keys": [
+      {
+       "at": "n13",
+       "w": "दरवाज़ा",
+       "pad": 0.35,
+       "x": -120,
+       "dur": 1.9
+      },
+      {
+       "at": "n14",
+       "w": "$end",
+       "pad": 0.35,
+       "dur": 0.01,
+       "x": 230
+      },
+      {
+       "at": "n14",
+       "w": "$end",
+       "pad": 1.1,
+       "x": 560,
+       "dur": 1.2
+      },
+      {
+       "at": "k9",
+       "w": "नमस्ते",
+       "pad": 0.2,
+       "happy": 0.5,
+       "brow": 3
+      },
+      {
+       "at": "k9",
+       "w": "$end",
+       "pad": 0.45,
+       "brow": 0,
+       "x": 1500,
+       "dur": 4.2
+      },
+      {
+       "at": "n15",
+       "w": "$end",
+       "pad": 0.35,
+       "arms": "reach",
+       "turn": 0.2
+      },
+      {
+       "at": "n15",
+       "w": "$end",
+       "pad": 0.9,
+       "arms": "text",
+       "item": "kurta",
+       "down": 0.8
+      },
+      {
+       "at": "n15",
+       "w": "$end",
+       "pad": 1.6,
+       "down": 0,
+       "turn": 0.9
+      },
+      {
+       "at": "n15",
+       "w": "$end",
+       "pad": 2.1,
+       "turn": -0.8
+      },
+      {
+       "at": "k10",
+       "w": "कौन",
+       "pad": 0,
+       "happy": 0.45
+      },
+      {
+       "at": "c2y",
+       "delay": -0.1,
+       "happy": 0.1,
+       "turn": -0.8
+      },
+      {
+       "at": "n16",
+       "turn": -0.75,
+       "happy": 0
+      },
+      {
+       "at": "k11",
+       "w": "अभी",
+       "pad": 0,
+       "brow": 3
+      },
+      {
+       "at": "k11",
+       "w": "$end",
+       "pad": 0.3,
+       "brow": 0,
+       "happy": 0.35
+      },
+      {
+       "at": "k12",
+       "delay": -0.2,
+       "turn": -0.75,
+       "happy": 0.3,
+       "arms": "down",
+       "item": ""
+      },
+      {
+       "at": "k12",
+       "w": "मैम",
+       "pad": 0.1,
+       "happy": 0.9
+      },
+      {
+       "at": "k12",
+       "w": "आइए",
+       "pad": -0.1,
+       "x": 2210,
+       "dur": 2.3
+      },
+      {
+       "at": "c3",
+       "delay": -0.5,
+       "turn": 0.3,
+       "arms": "reach"
+      },
+      {
+       "at": "c3",
+       "turn": 0.1,
+       "arms": "text",
+       "item": "",
+       "down": 0.6,
+       "happy": 0.2
+      },
+      {
+       "at": "c3",
+       "w": "सिर्फ़",
+       "pad": 0,
+       "down": 0,
+       "turn": -0.75
+      },
+      {
+       "at": "c3",
+       "w": "$end",
+       "pad": 0.5,
+       "happy": 0.5
+      },
+      {
+       "at": "c4",
+       "delay": -0.2,
+       "arms": "down",
+       "happy": 1
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 0.35,
+       "x": 1760,
+       "dur": 1.3
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 1.5,
+       "dur": 0.01,
+       "x": 120
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 1.5,
+       "x": -240,
+       "dur": 1.2
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 2.75,
+       "turn": 0.85,
+       "happy": 0.9,
+       "arms": "invite"
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 3.8,
+       "arms": "bag",
+       "nod": 6
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 4.2,
+       "nod": 0,
+       "x": -520,
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "id": "rohit",
+     "x": 830,
+     "y": 26,
+     "turn": 0,
+     "happy": 0.3,
+     "arms": "carry",
+     "item": "shirts",
+     "only": [
+      "evening"
+     ],
+     "keys": [
+      {
+       "at": "n13",
+       "w": "$end",
+       "pad": 0.2,
+       "turn": -0.7
+      },
+      {
+       "at": "n14",
+       "w": "$end",
+       "pad": 0.4,
+       "happy": -0.55,
+       "brow": 4
+      },
+      {
+       "at": "k9",
+       "delay": -0.75,
+       "item": "",
+       "arms": "down",
+       "happy": 0.2,
+       "brow": 1
+      },
+      {
+       "at": "k9",
+       "delay": -0.25,
+       "arms": "namaste",
+       "happy": 0.95,
+       "brow": 0
+      },
+      {
+       "at": "k9",
+       "w": "$end",
+       "pad": 0.5,
+       "arms": "carry",
+       "item": "shirts",
+       "down": 0.6,
+       "turn": 0.2,
+       "happy": 0.1
+      },
+      {
+       "at": "n15",
+       "w": "इतने",
+       "pad": 0,
+       "down": 0,
+       "turn": 0.9,
+       "brow": 2
+      },
+      {
+       "at": "n15",
+       "w": "कभी",
+       "pad": 0,
+       "down": 0.7,
+       "turn": 0.1
+      },
+      {
+       "at": "n15",
+       "w": "$end",
+       "pad": 0.9,
+       "turn": 0.9,
+       "down": 0
+      },
+      {
+       "at": "n15",
+       "w": "$end",
+       "pad": 1.75,
+       "x": 1310,
+       "dur": 1.6,
+       "item": "",
+       "arms": "down",
+       "happy": 0.6,
+       "brow": 0
+      },
+      {
+       "at": "k10",
+       "w": "तीन",
+       "pad": 0,
+       "arms": "invite"
+      },
+      {
+       "at": "k10",
+       "w": "कौन",
+       "pad": 0,
+       "arms": "clasp"
+      },
+      {
+       "at": "c2y",
+       "w": "$end",
+       "pad": 0.1,
+       "happy": -0.35,
+       "brow": 4
+      },
+      {
+       "at": "n16",
+       "delay": -0.1,
+       "turn": 0,
+       "down": 0.8,
+       "happy": -0.75
+      },
+      {
+       "at": "k11",
+       "delay": -1.1,
+       "down": 0,
+       "turn": 0.75,
+       "happy": -0.1
+      },
+      {
+       "at": "k11",
+       "delay": -0.1,
+       "happy": 0.75,
+       "brow": 0,
+       "arms": "clasp"
+      },
+      {
+       "at": "k11",
+       "w": "अभी",
+       "pad": 0,
+       "arms": "emphasis"
+      },
+      {
+       "at": "k11",
+       "w": "$end",
+       "pad": 0.15,
+       "arms": "down"
+      },
+      {
+       "at": "k12",
+       "delay": -0.2,
+       "happy": 0.55,
+       "turn": 0.75,
+       "arms": "clasp"
+      },
+      {
+       "at": "k12",
+       "w": "उधर",
+       "pad": -0.15,
+       "arms": "invite"
+      },
+      {
+       "at": "k12",
+       "w": "आइए",
+       "pad": 0.05,
+       "x": 2020,
+       "dur": 2.4,
+       "arms": "down",
+       "happy": 0.9
+      },
+      {
+       "at": "c3",
+       "delay": -0.2,
+       "turn": 0.7,
+       "happy": 0.4
+      },
+      {
+       "at": "c3",
+       "w": "सिर्फ़",
+       "pad": 0,
+       "happy": -0.1,
+       "down": 0.3
+      },
+      {
+       "at": "c3",
+       "w": "$end",
+       "pad": 0.3,
+       "down": 0,
+       "happy": 0.25,
+       "turn": 0.6
+      },
+      {
+       "at": "c4",
+       "w": "साथ",
+       "pad": 0,
+       "happy": 0.95
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 1.5,
+       "dur": 0.01,
+       "x": 430
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 1.5,
+       "turn": -0.8
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 3.0,
+       "arms": "chest",
+       "happy": 1.05
+      },
+      {
+       "at": "c4",
+       "w": "$end",
+       "pad": 4.3,
+       "arms": "down"
+      },
+      {
+       "at": "m7",
+       "dur": 0.01,
+       "delay": -0.62,
+       "x": 1560
+      },
+      {
+       "at": "m7",
+       "turn": -0.75,
+       "happy": 0.6
+      },
+      {
+       "at": "k13",
+       "nod": 0,
+       "happy": 0.7
+      },
+      {
+       "at": "k13",
+       "w": "$end",
+       "pad": 0.5,
+       "turn": -0.35,
+       "down": 0.25
+      },
+      {
+       "at": "k14",
+       "delay": -0.1,
+       "arms": "chest",
+       "down": 0,
+       "turn": -0.6,
+       "happy": 1
+      },
+      {
+       "at": "k14",
+       "w": "$end",
+       "pad": 0.2,
+       "happy": 1.15
+      }
+     ]
+    },
+    {
+     "id": "neha",
+     "x": 1010,
+     "y": 14,
+     "turn": 0.8,
+     "happy": 0.3,
+     "arms": "down",
+     "show": {
+      "at": "m7",
+      "delay": -0.75
+     },
+     "only": [
+      "evening"
+     ],
+     "keys": [
+      {
+       "at": "m7",
+       "delay": -0.6,
+       "x": 1370,
+       "dur": 0.8
+      },
+      {
+       "at": "m7",
+       "w": "लिया",
+       "pad": 0,
+       "arms": "open"
+      },
+      {
+       "at": "m7",
+       "w": "$end",
+       "pad": 0.1,
+       "arms": "down"
+      },
+      {
+       "at": "k14",
+       "w": "$end",
+       "pad": -0.2,
+       "happy": 1
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "evening": [
+     {
+      "at": "n13",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "tidy": [
+     {
+      "at": "n13",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "door": [
+     {
+      "at": "n13",
+      "w": "दरवाज़ा",
+      "pad": 0.1,
+      "v": 1,
+      "dur": 0.7
+     },
+     {
+      "at": "n14",
+      "w": "$end",
+      "pad": 0.4,
+      "v": 0,
+      "dur": 0.6
+     },
+     {
+      "at": "c4",
+      "w": "$end",
+      "pad": 2.0,
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "sixty": [
+     {
+      "at": "k11",
+      "w": "$end",
+      "pad": 1.75,
+      "v": 1,
+      "dur": 0.45
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": -350,
+     "cy": 490,
+     "vh": 780,
+     "tone": "evening"
+    },
+    {
+     "at": "n14",
+     "cx": -130,
+     "cy": 455,
+     "vh": 420,
+     "delay": -0.2,
+     "tone": "evening"
+    },
+    {
+     "at": "n14",
+     "w": "$end",
+     "pad": 0.35,
+     "cx": 830,
+     "cy": 455,
+     "vh": 380,
+     "tone": "evening",
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "k9",
+     "cx": 690,
+     "cy": 480,
+     "vh": 560,
+     "delay": -0.65,
+     "tone": "evening"
+    },
+    {
+     "at": "k9",
+     "w": "$end",
+     "pad": 0.9,
+     "cx": 1170,
+     "cy": 490,
+     "vh": 740,
+     "dur": 2.6,
+     "tone": "evening"
+    },
+    {
+     "at": "n15",
+     "w": "कभी",
+     "pad": -0.1,
+     "cx": 830,
+     "cy": 452,
+     "vh": 400,
+     "tone": "evening",
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "n15",
+     "w": "$end",
+     "pad": 0.3,
+     "cx": 1500,
+     "cy": 465,
+     "vh": 480,
+     "tone": "evening"
+    },
+    {
+     "at": "n15",
+     "w": "$end",
+     "pad": 2.3,
+     "cx": 1410,
+     "cy": 475,
+     "vh": 540,
+     "tone": "evening",
+     "dur": 0.9
+    },
+    {
+     "at": "c2y",
+     "cx": 1500,
+     "cy": 455,
+     "vh": 390,
+     "delay": -0.2,
+     "tone": "evening",
+     "focus": [
+      "kavita"
+     ]
+    },
+    {
+     "at": "n16",
+     "cx": 1310,
+     "cy": 450,
+     "vh": 370,
+     "delay": -0.4,
+     "tone": "evening",
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "k11",
+     "cx": 1410,
+     "cy": 475,
+     "vh": 520,
+     "delay": -0.55,
+     "tone": "evening"
+    },
+    {
+     "at": "k11",
+     "w": "$end",
+     "pad": 0.75,
+     "cx": 1000,
+     "cy": 540,
+     "vh": 1040,
+     "set": "label",
+     "tone": "evening"
+    },
+    {
+     "at": "k11",
+     "w": "$end",
+     "pad": 1.9,
+     "cx": 980,
+     "cy": 440,
+     "vh": 760,
+     "set": "label",
+     "tone": "evening",
+     "dur": 1.4
+    },
+    {
+     "at": "k12",
+     "cx": 1410,
+     "cy": 470,
+     "vh": 490,
+     "delay": -0.45,
+     "tone": "evening"
+    },
+    {
+     "at": "k12",
+     "w": "आइए",
+     "pad": -0.05,
+     "cx": 2110,
+     "cy": 480,
+     "vh": 600,
+     "tone": "evening",
+     "dur": 2.2
+    },
+    {
+     "at": "c3",
+     "cx": 2210,
+     "cy": 455,
+     "vh": 400,
+     "delay": -0.25,
+     "tone": "evening"
+    },
+    {
+     "at": "c3",
+     "w": "उनकी",
+     "pad": -0.1,
+     "cx": 2400,
+     "cy": 440,
+     "vh": 430,
+     "tone": "flash",
+     "focus": []
+    },
+    {
+     "at": "c3",
+     "w": "सिर्फ़",
+     "pad": -0.12,
+     "cx": 2210,
+     "cy": 455,
+     "vh": 380,
+     "tone": "evening",
+     "focus": [
+      "kavita"
+     ]
+    },
+    {
+     "at": "c3",
+     "w": "$end",
+     "pad": 0.25,
+     "cx": 2020,
+     "cy": 450,
+     "vh": 370,
+     "tone": "evening",
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "c4",
+     "cx": 2115,
+     "cy": 470,
+     "vh": 500,
+     "delay": -0.25,
+     "tone": "evening"
+    },
+    {
+     "at": "c4",
+     "w": "$end",
+     "pad": 1.5,
+     "cx": 60,
+     "cy": 480,
+     "vh": 840,
+     "tone": "evening"
+    },
+    {
+     "at": "m7",
+     "cx": 1465,
+     "cy": 475,
+     "vh": 540,
+     "delay": -0.62,
+     "tone": "evening"
+    },
+    {
+     "at": "k14",
+     "cx": 1560,
+     "cy": 450,
+     "vh": 380,
+     "delay": -0.45,
+     "tone": "evening",
+     "focus": [
+      "rohit"
+     ]
+    }
+   ],
+   "over": [
+    {
+     "at": "n13",
+     "delay": -0.5,
+     "kind": "clock",
+     "text": "6:40",
+     "off": {
+      "at": "n14",
+      "delay": -0.35
+     }
+    },
+    {
+     "at": "n15",
+     "delay": -0.75,
+     "kind": "timer",
+     "n0": 3,
+     "n1": 15,
+     "dur": 4.4,
+     "x": 57,
+     "y": 4,
+     "off": {
+      "at": "n15",
+      "w": "$end",
+      "pad": 0.75
+     }
+    },
+    {
+     "at": "c3",
+     "w": "उनकी",
+     "pad": -0.12,
+     "kind": "call",
+     "text": "Papa",
+     "sub": "Incoming call",
+     "swap": {
+      "at": "c3",
+      "w": "उनकी",
+      "pad": -0.13,
+      "text": "Missed call"
+     },
+     "off": {
+      "at": "c3",
+      "w": "सिर्फ़",
+      "pad": -0.38
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n17",
+   "lead": 0.7,
+   "set": "diary",
+   "actors": [],
+   "pages": [
+    {
+     "at": "n17",
+     "delay": -6,
+     "word": "Aaj ka kaam",
+     "hand": "rohit",
+     "title": true,
+     "right": [
+      "5 customers",
+      "Namaste + smile",
+      "Bechna nahi hai"
+     ],
+     "live": [
+      {
+       "at": "n17",
+       "delay": -0.1
+      },
+      {
+       "at": "n17"
+      },
+      {
+       "at": "n17",
+       "w": "पाँच",
+       "pad": 0
+      },
+      {
+       "at": "n17",
+       "w": "नमस्ते",
+       "pad": 0
+      },
+      {
+       "at": "n17",
+       "w": "बेचना",
+       "pad": 0
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1000,
+     "cy": 540,
+     "vh": 1060
+    },
+    {
+     "at": "n17",
+     "w": "पाँच",
+     "pad": -0.3,
+     "cx": 1250,
+     "cy": 520,
+     "vh": 900,
+     "set": "diary",
+     "dur": 1.6
+    }
+   ]
+  }
+ ]
+}

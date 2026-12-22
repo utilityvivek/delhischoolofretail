@@ -38,7 +38,7 @@ export type PersonPose = {
   t?: number; // … and are this far (0..1) to `arms`
   nod?: number; // head down (positive) a few units, for nodding along
   down?: number; // 0..1 eyes lowered: reading, folding, or not looking up
-  item?: 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts'; // held: phone or slip with 'text' / 'reach', shirt or file with 'carry' / 'watch'
+  item?: 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts' | 'kurta'; // held: phone or slip with 'text' / 'reach', shirt or file with 'carry' / 'watch'
 };
 
 export type PersonStyle = {
@@ -697,6 +697,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
       {foldFront ? arm(L, 'al', true, arms === 'explain') : null}
       {arms === 'point' && alive ? <path d={`M${L.hx - 6} ${L.hy} L${L.hx - 32} ${L.hy - 3}`} stroke={style.skin} strokeWidth={G.handR * 0.62} strokeLinecap="round" /> : null}
       {pose.item === 'shirts' ? <g transform={`translate(0 ${ay + 104})`}>{[0, 1, 2, 3].map((q) => <rect key={q} x={-54 + (q % 2) * 3} y={-14 - q * 21} width={106} height={20} rx={7} fill={q % 2 ? '#4A6A9A' : '#5B7FB4'} stroke="rgba(21,23,28,0.16)" strokeWidth={2} />)}</g> : null}
+      {pose.item === 'kurta' ? <g transform={`translate(${(L.hx + Rt.hx) / 2} ${(L.hy + Rt.hy) / 2 - 16})`}><path d="M-34 -30 L-13 -40 Q0 -28 13 -40 L34 -30 L62 4 L46 16 L31 -4 L38 118 H-38 L-31 -4 L-46 16 L-62 4 Z" fill="#C9785B" stroke="rgba(21,23,28,0.16)" strokeWidth={2} strokeLinejoin="round" /><path d="M0 -31 V26" stroke="#F2DFC6" strokeWidth={6} strokeLinecap="round" /><path d="M-37 104 H37" stroke="#F2DFC6" strokeWidth={5} opacity={0.7} /></g> : null}
       {arms === 'text' && pose.item === 'diary' ? <g transform={`translate(${(L.hx + Rt.hx) / 2} ${(L.hy + Rt.hy) / 2 - 20}) rotate(-3)`}><rect x={-46} y={-34} width={92} height={62} rx={6} fill="#6E3A2A" /><path d="M-40 -30 H0 V22 H-40 Z M0 -30 H40 V22 H0 Z" fill="#FBF3DD" /><path d="M0 -30 V22" stroke="#C9AE7E" strokeWidth={3} /></g> : null}
       {arms === 'text' && pose.item === 'slip' ? <g transform={`translate(${(L.hx + Rt.hx) / 2} ${(L.hy + Rt.hy) / 2 - 18}) rotate(-3)`}><rect x={-24} y={-26} width={48} height={50} rx={2} fill="#F8EBBE" stroke="#DCC98C" strokeWidth={2} /><path d="M-15 -12 H14 M-15 0 H8" stroke="#23406E" strokeWidth={3} strokeLinecap="round" /></g> : null}
       {arms === 'write' ? (

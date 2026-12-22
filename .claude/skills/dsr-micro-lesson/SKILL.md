@@ -370,6 +370,21 @@ Course script: the owner's PDF (8 lessons, 4 quick checks). Ravi in the script i
   speed. `diary` pages take a `hand` (`a`, `b`, `neha`, `rohit`), so different people's writing looks different. Scores share
   `scripts/scores/kit.py`.
 
+### Real music and sound effects (owner request, from lesson 4)
+
+- Lessons use **ElevenLabs music and effects**, not the code-made score. Music `eleven_music_v2_5` (`duration_seconds`,
+  `lyrics_type: instrumental`), effects `eleven_text_to_sound_v3` (one clear sound per prompt, `generations_count: 1`, `loop` for room
+  sound). About 38 credits per second of music and 10 per second of effects; a 3-minute lesson costs about 7,500 in all.
+- Order music **after** the voice is laid out, one piece per part of the story, in one key with shared instruments. Bring a theme back
+  when its person or feeling comes back. Leave the most important moment without music.
+- `scripts/scores/mixkit.py` places files at line and word times (`hit`, `bed`, `tune`, `dip`), ducks music 10 dB under the voice and
+  writes `mix.mp3`. In the lesson: `"mixed": true, "music": "lessons/<slug>/mix.mp3", "musicVolume": 1`. Rerun it after any timing change.
+- Finished ElevenLabs speech already carries word times (`words` in the run status). Longer takes don't: use transcription, which is
+  free **only once the recording has finished**, or spread words between the real pauses for a narrator who is never on screen.
+- New film pieces: sets `kurtas` and `label`, tone `evening`, item `kurta`, overlays `call`, `timer`, `say` (the one line to learn by
+  heart), `never` (answers held back, struck through), `lids` (seeing through someone's eyes), and `k`/`y` keys to come at the camera.
+  Model: `first-customer`.
+
 ### Story first (owner request, from lesson 2 of "Your First Week in a Store")
 
 The owner wants real stories that play with emotion and hold the viewer to the end, not a script with pictures.
