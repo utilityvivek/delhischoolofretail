@@ -154,7 +154,7 @@
       onSignOut: async () => { await signOut(auth); location.href = 'index.html'; }
     });
 
-    let enrollments = [], courses = [];
+    let enrollments = [], courses = [], gotCourses = true;
     try {
       const snap = await getDocs(query(collection(db, 'enrollments'), where('userId', '==', user.uid)));
       enrollments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -163,8 +163,10 @@
       const snap = await getDocs(query(collection(db, 'courses'), orderBy('createdAt', 'desc')));
       courses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     } catch {
-      try { courses = (await getDocs(collection(db, 'courses'))).docs.map(d => ({ id: d.id, ...d.data() })); } catch {}
+      try { courses = (await getDocs(collection(db, 'courses'))).docs.map(d => ({ id: d.id, ...d.data() })); } catch { gotCourses = false; }
     }
+    // Unfinished courses that have been deleted since: nothing left to continue
+    if (gotCourses) enrollments = enrollments.filter(e => e.completed || courses.some(c => c.id === e.courseId));
     render(user, userData, loaded.game, enrollments, courses);
   });
 

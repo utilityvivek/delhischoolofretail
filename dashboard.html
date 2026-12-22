@@ -405,9 +405,13 @@ async function loadAll() {
           const c = cs.data();
           e._lessonCount = (c.lessons || []).length;
           e._category = c.category || '';
+        } else {
+          e._gone = true;
         }
       } catch {}
     }));
+    // Course deleted since: nothing to continue, but a finished one keeps its certificate
+    enrollments = enrollments.filter(e => !e._gone || e.completed);
 
     // Fetch recommended courses (live courses the user hasn't enrolled in)
     try {
@@ -638,7 +642,7 @@ function renderEnrollCard(e, idx, mode) {
   const completedClass = e.completed ? 'complete' : '';
 
   return `
-    <a href="course.html?id=${encodeURIComponent(e.courseId)}" class="enroll-card">
+    <a href="${e._gone && e.certId ? `verify.html?id=${encodeURIComponent(e.certId)}` : `course.html?id=${encodeURIComponent(e.courseId)}`}" class="enroll-card">
       <div class="enroll-thumb ${tv}" aria-hidden="true"></div>
       <div class="enroll-body ${completedClass}">
         <div class="ttl">${escapeHtml(e.courseTitle || 'Course')}</div>
