@@ -12,15 +12,14 @@ An AI-powered learning platform built for retail employees in India, on two addr
 - **Routing:** `functions/_middleware.js` sends a page asked for on the wrong address to the right one (old links and bookmarks keep working), opens the learner home at `app.delhischoolofretail.com/`, rewrites links between the two to full addresses, and keeps personal app pages out of search results. `_routes.json` keeps images, CSS and JS from going through it.
 - **Anywhere else** (your computer, `*.pages.dev` preview links) everything is served from one address, as before.
 - **Sign-in** happens only on the app. Learners signed in before the split sign in once more on the app. The app leaves a small `dsr_app` cookie (role only) on `.delhischoolofretail.com` so the website can show "Open my learning" instead of "Sign in".
-- **Firebase** handles sign-in and the database; **Mux** hosts videos; **Bunny.net** hosts PDFs.
+- **Firebase** handles sign-in and the database; **Mux** hosts videos; **Cloudflare R2** hosts images and PDFs.
 
 ### Switching on app.delhischoolofretail.com (one time)
-The split is **off** until step 4, so the live site keeps working on one address while you set this up.
+The split is **off** until step 3, so the live site keeps working on one address while you set this up.
 1. **Cloudflare** → Workers & Pages → this project → **Custom domains** → **Set up a custom domain** → `app.delhischoolofretail.com` → Activate. (DNS on Cloudflare: the record is created for you.)
 2. **Firebase console** → Authentication → **Settings** → **Authorized domains** → **Add domain** → `app.delhischoolofretail.com`. Without this, Google sign-in on the app fails with `auth/unauthorized-domain`.
-3. **Bunny.net** (only if you set allowed referrers/domains on the storage zone): add `app.delhischoolofretail.com` there too, or PDFs won't open on the app.
-4. **The switch:** Cloudflare → this project → **Settings** → **Variables and Secrets** → **Add** → type **Text**, name `APP_HOST`, value `app.delhischoolofretail.com` (Production) → Save → **Deployments** → **Retry deployment** on the latest one.
-5. Check: `delhischoolofretail.com/courses.html` should now open on `app.delhischoolofretail.com`, and `app.delhischoolofretail.com/` should open the learner home. To undo, delete the `APP_HOST` variable and retry the deployment.
+3. **The switch:** Cloudflare → this project → **Settings** → **Variables and Secrets** → **Add** → type **Text**, name `APP_HOST`, value `app.delhischoolofretail.com` (Production) → Save → **Deployments** → **Retry deployment** on the latest one.
+4. Check: `delhischoolofretail.com/courses.html` should now open on `app.delhischoolofretail.com`, and `app.delhischoolofretail.com/` should open the learner home. To undo, delete the `APP_HOST` variable and retry the deployment.
 
 ## Folder structure
 
@@ -89,16 +88,15 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ---
 
-## Instructor uploads (Mux + Bunny.net + R2)
+## Instructor uploads (Mux + Cloudflare R2)
 
 Instructors can upload videos, PDFs and course images straight from the course editor.
 
 - **Videos** go from the browser directly to **Mux** (sent in chunks, up to 4 GB). The server only hands out a one-time upload address that works for 6 hours. The lesson stores `mux:<asset ID>`, which plays nothing by itself.
-- **PDFs** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (up to 50 MB).
-- **Images** (course hero images and company logos, up to 10 MB) go through the same endpoint into the **Cloudflare R2** bucket bound as `COURSE_IMAGES`, served from its custom domain. Until that binding exists they go to Bunny Storage like PDFs. Images uploaded earlier stay on Bunny and keep working.
-- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Mux, Bunny or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
+- **PDFs** (up to 50 MB) and **images** (course hero images and company logos, up to 10 MB) go through `/api/upload/file` into the **Cloudflare R2** bucket bound as `COURSE_IMAGES`, in the folders `pdfs/` and `course-images/`. They are served from the bucket's custom domain.
+- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Mux or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
 - Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
-- Server code lives in `functions/` (Cloudflare Pages Functions). Mux and Bunny keys are **never** in the website code.
+- Server code lives in `functions/` (Cloudflare Pages Functions). The Mux keys are **never** in the website code.
 
 **Setup (once):** Cloudflare dashboard → Workers & Pages → your Pages project → **Settings → Variables and Secrets** → add these for *Production* and *Preview* (use "Encrypt" for the ones marked secret), then redeploy:
 
@@ -108,15 +106,11 @@ Instructors can upload videos, PDFs and course images straight from the course e
 | `MUX_TOKEN_SECRET` *(secret)* | Shown once, with the token ID |
 | `MUX_SIGNING_KEY` | Mux → Settings → **Signing Keys** → Generate new key, for Video, in the same Mux environment as the token. This is the key's ID |
 | `MUX_PRIVATE_KEY` *(secret)* | Shown once, with the signing key. Paste all of it (the long base64 text, or the contents of the `.pem` file) |
-| `BUNNY_STORAGE_ZONE` | Bunny → Storage → your zone's name |
-| `BUNNY_STORAGE_PASSWORD` *(secret)* | Bunny → Storage → your zone → FTP & API Access → *Password* |
-| `BUNNY_STORAGE_REGION` | Storage zone's main region code, e.g. `sg`, `uk`, `ny`. Leave empty for Falkenstein (DE). |
-| `BUNNY_CDN_HOST` | The Pull Zone hostname connected to the storage zone, e.g. `dsr-files.b-cdn.net` |
 | `FIREBASE_PROJECT_ID` | Optional; defaults to `retail-learning-marketplace` |
 
 If a variable is missing, the upload shows "Server is missing settings: …" naming it.
 
-**Course images on R2 (once):**
+**Images and PDFs on R2 (once):**
 
 1. Cloudflare dashboard → **R2 Object Storage** → **Create bucket**, e.g. `dsr-course-images` (location: Automatic).
 2. The bucket → **Settings → Custom Domains → Add**: `images.delhischoolofretail.com`. Cloudflare adds the DNS record; wait until it shows *Active*. Don't use the `r2.dev` link: it is rate-limited and meant for testing.
@@ -210,7 +204,7 @@ To refresh the screenshots or icons after a redesign, regenerate the PNGs at the
 Contact (including "Pay for my team's courses"), campus hiring (`hire.html`), data requests, practice-lab waitlist and "tell me when I can buy" all post to `/api/lead` (`functions/api/lead.js`), which saves them to the `leads` collection with `status: "new"`. Read them in Firebase console → Firestore → `leads`. Browsers can't read or write that collection. The endpoint checks fields, requires the consent box, ignores bots (hidden `website` field), only accepts posts from this site, and allows 5 messages per visitor every 10 minutes (the IP is stored only as a hash in `rate/`). It needs `FIREBASE_SERVICE_ACCOUNT`; without it, forms open the visitor's email app instead.
 
 ### Paid courses
-Instructors set **Price (₹)** on a course (0 = free). Paid courses show the price on cards and the course page; "Buy" opens a sheet that, until Razorpay is live, offers "Tell me when I can buy" and "Ask my employer to pay for it", which hands the learner a ready-made message for their manager (the phone's share sheet, or copied to the clipboard) with the course link and the "Pay for my team's courses" contact form. An employer who pays gets the seat unlocked by us (the enrollment's `sponsorId`). Firestore rules stop browsers enrolling in a course with a price, and the progress server refuses lessons in a paid course unless the enrollment has `paidAt` or `sponsorId` (set only by the server, after payment or sponsorship). **Before charging for a course**, lesson videos must be locked (Bunny token authentication with short-lived signed links); today a paid course's video links are still readable from the public course data.
+Instructors set **Price (₹)** on a course (0 = free). Paid courses show the price on cards and the course page; "Buy" opens a sheet that, until Razorpay is live, offers "Tell me when I can buy" and "Ask my employer to pay for it", which hands the learner a ready-made message for their manager (the phone's share sheet, or copied to the clipboard) with the course link and the "Pay for my team's courses" contact form. An employer who pays gets the seat unlocked by us (the enrollment's `sponsorId`). Firestore rules stop browsers enrolling in a course with a price, and the progress server refuses lessons in a paid course unless the enrollment has `paidAt` or `sponsorId` (set only by the server, after payment or sponsorship). Lesson videos are locked (see *Video lessons → Mux*); a paid course's PDF links are still readable from the public course data.
 
 ### Practice lab (`practice.html`)
 The page for the POS, stockroom, CRM and work-email practice tools: the flow, who can use what (first task free; full lab with a paid plan or a seat paid for by your employer), and an early-access list. The tools themselves aren't built yet.
@@ -291,7 +285,7 @@ Upload them in the course editor. Videos are **private**: when a learner opens a
 Learners read PDFs as swipe cards inside the lesson: one page per screen, progress bars on top, tap / swipe / arrow keys to turn, page pictures down the side on wide screens, and a "Handout done!" screen that marks the lesson done (+XP) and opens the next lesson. Pages are drawn by PDF.js (`js/vendor/pdfjs`, Apache-2.0) in `js/pdf-reader.js`, so there's no download button and no outside viewer. If a PDF can't be opened in the page, an "Open the PDF" link is shown instead.
 
 Where the PDF can live:
-- **Uploaded by instructors (Bunny Storage):** works once Bunny sends CORS headers. In Bunny → your Pull Zone → Headers, turn on **Add CORS headers** and make sure `pdf` is in the extension list. Without it, learners get the "Open the PDF" link.
+- **Uploaded by instructors:** works with no setup. The file is in R2, and the reader gets it through this site (`functions/pdfs/[uid]/[file].js`), so the bucket needs no CORS rules. Anyone with a PDF's link can open it, unlike videos.
 - **This repo:** put the file in `pdfs/`, push, and use its URL (Cloudflare Pages limit: 25 MB per file). Works on both addresses with no setup.
 ```
 https://delhischoolofretail.com/pdfs/your-document.pdf
@@ -327,7 +321,7 @@ courses/{courseId} {
   instructorId, instructorName,
   lessons: [
     { id, type: 'video'|'pdf'|'quiz', title,
-      bunnyUrl?, duration?,       // video: mux:<asset ID>; pdf: file URL (the name is from when videos were on Bunny)
+      bunnyUrl?, duration?,       // video: mux:<asset ID>; pdf: file URL (the name is from when files were on Bunny)
       quiz?: { question, optionA, optionB, correct } }
   ],
   createdAt

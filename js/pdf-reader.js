@@ -1,8 +1,8 @@
 // PDF lessons as swipe cards: one page per screen, progress bars on top, tap,
 // swipe or arrow keys to turn, and a "done" screen at the end. Pages are drawn
 // with PDF.js (js/vendor/pdfjs, Apache-2.0), so nothing is downloaded or handed
-// to another viewer. The PDF must come from this site or from a host that sends
-// CORS headers (Bunny: Pull Zone → "Add CORS headers", with pdf in the list).
+// to another viewer. The PDF must come from this site (uploads do, through
+// functions/pdfs) or from a host that sends CORS headers.
 const LIB = '/js/vendor/pdfjs/';
 let pdfjs = null;
 async function lib() {

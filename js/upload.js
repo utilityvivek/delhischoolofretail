@@ -1,7 +1,7 @@
 // Direct uploads for instructors.
 //  - Videos go straight from the browser to Mux, using a one-time address
 //    from /api/upload/video (keys stay on the server).
-//  - Images and PDFs go through /api/upload/file into Bunny Storage.
+//  - Images and PDFs go through /api/upload/file into Cloudflare R2.
 // Usage in markup:
 //   <input id="x"> <div data-upload="video|pdf|image" data-target="x"
 //        data-title-from="lf-title" data-duration-target="lf-duration"></div>
@@ -92,7 +92,7 @@ export async function uploadVideo(file, title, onProgress) {
   throw new Error('Mux is taking too long to accept the video. Try uploading it again.');
 }
 
-/** Upload an image or PDF to Bunny Storage. Returns its public URL. */
+/** Upload an image or PDF. Returns its public URL. */
 export async function uploadFile(file, kind, onProgress) {
   const r = await xhr('POST', `/api/upload/file?kind=${kind}&name=${encodeURIComponent(file.name)}`, {
     headers: { 'Content-Type': file.type, Authorization: `Bearer ${await idToken()}` },

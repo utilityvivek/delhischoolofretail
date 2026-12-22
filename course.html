@@ -1230,7 +1230,8 @@ function render() {
     const lesson = course.lessons[activeLessonIdx];
     const done = completedLessons().has(lesson.id);
     const next = course.lessons[activeLessonIdx + 1];
-    // PDFs kept in this repo are on both of our addresses: read them from this one
+    // Uploaded PDFs (functions/pdfs) and those kept in this repo open on every one
+    // of our addresses: read them from this one, as browsers block the others
     let src = lesson.bunnyUrl;
     try { const u = new URL(src, location.href); if (/(^|\.)delhischoolofretail\.com$/.test(u.hostname)) src = u.pathname + u.search; } catch {}
     import('./js/pdf-reader.js?v=20261026-a').then(m => m.mountPdfReader(pdfEl, {
