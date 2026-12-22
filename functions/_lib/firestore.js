@@ -8,7 +8,7 @@
 import { HttpError } from './auth.js';
 
 const SCOPE = 'https://www.googleapis.com/auth/datastore';
-let tokenCache = { token: '', exp: 0, email: '' };
+const tokens = new Map();  // scope → { token, exp, email }
 
 export function adminConfigured(env) {
   return !!(env.FIRESTORE_EMULATOR_HOST || env.FIREBASE_SERVICE_ACCOUNT);
@@ -50,24 +50,26 @@ export async function signJwt(claims, pem) {
 }
 
 /** Signed JWT for the service account (exported for tests). */
-export function signServiceJwt(sa, now = Math.floor(Date.now() / 1000)) {
-  return signJwt({ iss: sa.client_email, scope: SCOPE, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }, sa.private_key);
+export function signServiceJwt(sa, now = Math.floor(Date.now() / 1000), scope = SCOPE) {
+  return signJwt({ iss: sa.client_email, scope, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }, sa.private_key);
 }
 
-async function accessToken(env) {
+/** Google access token for the service account. */
+export async function accessToken(env, scope = SCOPE) {
   if (env.FIRESTORE_EMULATOR_HOST) return 'owner';
   const sa = serviceAccount(env);
   const now = Math.floor(Date.now() / 1000);
-  if (tokenCache.token && tokenCache.email === sa.client_email && tokenCache.exp - 120 > now) return tokenCache.token;
+  const saved = tokens.get(scope);
+  if (saved?.email === sa.client_email && saved.exp - 120 > now) return saved.token;
   const res = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: await signServiceJwt(sa, now) })
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: await signServiceJwt(sa, now, scope) })
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || !body.access_token) throw new HttpError(500, 'Google refused the service account key. Check FIREBASE_SERVICE_ACCOUNT on Cloudflare.');
-  tokenCache = { token: body.access_token, exp: now + (body.expires_in || 3600), email: sa.client_email };
-  return tokenCache.token;
+  tokens.set(scope, { token: body.access_token, exp: now + (body.expires_in || 3600), email: sa.client_email });
+  return body.access_token;
 }
 
 /* ---------------------------------------------------------- value encoding */

@@ -67,14 +67,13 @@ No cache-busting step is needed: `_headers` makes browsers revalidate HTML/CSS/J
 
 ### Firestore rules → Firebase
 
-Cloudflare doesn't deploy these — the static site won't work until they're deployed to Firebase. Do this once (and again whenever `firestore.rules` changes):
+Cloudflare doesn't deploy these. After a change to `firestore.rules` is live on the site, publish it:
 
 ```bash
-npm install -g firebase-tools
-firebase login
-cd delhischoolofretail
-firebase deploy --only firestore:rules --project retail-learning-marketplace
+curl -X POST https://app.delhischoolofretail.com/api/rules
 ```
+
+The server (`functions/api/rules.js`) sends the live site's `firestore.rules` to Firebase, using the `FIREBASE_SERVICE_ACCOUNT` key. Google refuses rules with mistakes in them, so the working ones stay. Opening that address in a browser only reports whether the published rules match (`"same": true`). To go back to older rules: Firebase console → Firestore → Rules → history. Claude does this after every rules change (see `CLAUDE.md`).
 
 If you skip this step, you'll see "missing or insufficient permissions" errors everywhere — even for things that should work like signing up. **This is the most common cause of the permission error.**
 
@@ -146,12 +145,12 @@ Rules live in `js/game-rules.js`, shared by the browser and the server.
 Once set up, only the server writes lesson progress, quiz scores, XP, streaks, badges, certificates and leaderboard rows (`functions/api/progress/lesson.js`, `functions/api/game/sync.js`, `functions/api/certificate/issue.js`). It checks the learner is enrolled, grades quizzes itself, counts each lesson once (in a transaction, so a double tap can't count twice), and refuses a lesson finished within 10 seconds of the previous one. The Firestore rules block browsers from writing any of this.
 
 **One-time setup (about 5 minutes):**
-1. Google Cloud console → project **retail-learning-marketplace** → **IAM & Admin → Service accounts → Create service account**. Name it `dsr-progress`, give it the role **Cloud Datastore User** (nothing else), finish.
+1. Google Cloud console → project **retail-learning-marketplace** → **IAM & Admin → Service accounts → Create service account**. Name it `dsr-progress`, give it the roles **Cloud Datastore User** and **Firebase Rules Admin** (nothing else), finish. (A key from Firebase console → Project settings → Service accounts works too, but can do much more.)
 2. Open it → **Keys → Add key → Create new key → JSON**. A `.json` file downloads.
 3. Open the file in Notepad/TextEdit, select all, copy.
 4. Cloudflare → Workers & Pages → the project → **Settings → Variables and Secrets → Add**: type **Secret**, name `FIREBASE_SERVICE_ACCOUNT`, paste, save. Then **Deployments → Retry deployment** on the latest one.
 5. Open `https://delhischoolofretail.com/api/status`. It should say **Server progress is on**.
-6. Publish the updated `firestore.rules` in Firebase (Firestore → Rules → Publish).
+6. Publish the rules: see *Firestore rules → Firebase* above.
 7. Delete the downloaded `.json` file. The key now lives only in Cloudflare.
 
 Until step 4, the server answers "not-configured" and the site saves progress the older, in-browser way, so nothing breaks during the switch. If the key ever leaks, delete it under Service accounts → Keys and create a new one.
