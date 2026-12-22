@@ -15,270 +15,58 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261223-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-.dash-hero {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 32px 28px 16px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
+.me { max-width: 960px; margin: 0 auto; padding: 14px 28px 48px; }
+.me-home { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.me-home > section { margin: 0; padding: 0; }
+.me-who { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.me-av { flex: none; width: 60px; height: 60px; border-radius: 50%; background: #C5F82A; color: #15171C; display: grid; place-items: center; font-size: 26px; font-weight: 700; overflow: hidden; }
+.me-av img { width: 100%; height: 100%; object-fit: cover; }
+.me h1 { font-size: 26px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.me-who p { font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+/* Always dark, in both themes */
+.me-level { margin-top: 14px; padding: 16px; border-radius: 16px; background: #15171C; color: #fff; display: flex; flex-direction: column; gap: 10px; }
+:root[data-theme="dark"] .me-level { background: #262931; }
+.me-level > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.me-level b { font-size: 20px; font-weight: 700; }
+.me-level span { font-size: 16px; font-weight: 600; }
+.me-level p { font-size: 15px; color: #C4C6CD; }
+.me-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; }
+.me-bar i { display: block; height: 100%; border-radius: 4px; background: #C5F82A; }
+.me-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.me-stat { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 10px; }
+.me-stat span { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); }
+.me-stat b { font-size: 20px; line-height: 1.15; font-weight: 700; color: var(--ink); }
+.me-list { list-style: none; border-bottom: 1px solid var(--border); }
+.me-list > li { border-top: 1px solid var(--border); }
+.me-row { min-height: 56px; padding: 6px 0; display: flex; align-items: center; gap: 14px; }
+.me-row > svg { flex: none; }
+.me-row > span { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.me-row > span small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+.me-row > em { font-style: normal; font-size: 15px; color: var(--muted); }
+.me-top { display: flex; align-items: center; gap: 2px; margin: 0 0 8px -12px; }
+.me-sub { max-width: 620px; margin: 0 auto; }
+.cert-pic { flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; overflow: hidden; }
+.cert-list .me-row { min-height: 76px; }
+.me-empty { padding: 32px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; font-size: 17px; }
+.bs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; margin-top: 12px; }
+.bs li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: 14px; line-height: 1.3; color: var(--muted); }
+.bs b { font-size: 15px; font-weight: 700; color: var(--ink); }
+.set { display: flex; flex-direction: column; gap: 4px; }
+.set .field { margin-bottom: 12px; }
+.set h2 { font-size: 18px; font-weight: 700; margin: 24px 0 10px; }
+.check-row { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 16px; }
+.check-row input { width: 22px; height: 22px; flex: none; accent-color: var(--ink); }
+@media (max-width: 880px) {
+  .me { padding: 16px 16px 24px; }
+  .me-home { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
-@media (max-width: 700px) { .dash-hero { padding: 24px 20px 12px; } }
-.dash-hero .greeting-block { flex: 1; min-width: 220px; }
-.dash-hero .eyebrow { display: inline-block; margin-bottom: 10px; }
-.dash-hero h1 {
-  font-weight: 700;
-  font-size: clamp(28px, 4.6vw, 44px);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  margin-bottom: 6px;
-}
-.dash-hero h1 .hl { padding: 0 0.18em; }
-.dash-hero p { font-size: 15px; color: var(--muted); max-width: 56ch; }
-.dash-hero-stats {
-  display: flex;
-  gap: 28px;
-  align-items: center;
-}
-@media (max-width: 700px) { .dash-hero-stats { width: 100%; justify-content: space-between; gap: 16px; } }
-.dash-hero-stats .s {
-  text-align: center;
-  min-width: 60px;
-}
-.dash-hero-stats .s .num {
-  font-weight: 800;
-  font-size: 28px;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-.dash-hero-stats .s .lbl {
-  font-size: 13px;
-  color: var(--muted);
-  
-  margin-top: 4px;
-}
-
-.section-block {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 32px 28px 16px;
-}
-@media (max-width: 700px) { .section-block { padding: 28px 20px 12px; } }
-.section-block h2 {
-  font-weight: 800;
-  font-size: clamp(22px, 3vw, 28px);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  display: flex; align-items: baseline; justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.section-block h2 .count {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-  
-}
-.section-block .sub {
-  font-size: 14px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-
-/* TABS */
-.tabs-bar {
-  display: flex; gap: 6px;
-  max-width: var(--max-w);
-  margin: 16px auto 0;
-  padding: 0 28px;
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.tabs-bar::-webkit-scrollbar { display: none; }
-@media (max-width: 700px) { .tabs-bar { padding: 0 20px; margin-top: 8px; } }
-.tab {
-  padding: 14px 22px 16px;
-  font-size: 14px; font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  white-space: nowrap;
-  background: transparent;
-}
-.tab.active { color: var(--ink); border-color: var(--ink); }
-
-.tab-content {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 16px 28px 32px;
-}
-@media (max-width: 700px) { .tab-content { padding: 16px 20px 24px; } }
-
-.enrolled-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-@media (max-width: 760px) { .enrolled-grid { grid-template-columns: 1fr; } }
-
-.enroll-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 14px;
-  overflow: hidden;
-  padding: 16px 18px 16px 0;
-  display: flex; gap: 16px;
-  transition: transform .25s, box-shadow .25s;
-  text-decoration: none;
-  color: inherit;
-}
-.enroll-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-
-.enroll-thumb {
-  width: 12px;
-  margin: -16px 0;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-.enroll-thumb.dark { background: var(--ink); }
-.enroll-thumb.light { background: var(--sunken); }
-
-.enroll-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.enroll-body .ttl {
-  font-weight: 650;
-  font-size: 16px;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-  margin-bottom: 4px;
-}
-.enroll-body .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-.enroll-body .progress-bar { height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
-.enroll-body .progress-fill { height: 100%; background: var(--ink); border-radius: 999px; transition: width .4s; }
-.enroll-body.complete .progress-fill { background: var(--accent); }
-.enroll-body .progress-text {
-  font-size: 13px;
-  color: var(--muted);
-  
-}
-
-.profile-strip {
-  max-width: var(--max-w);
-  margin: 24px auto 32px;
-  padding: 0 28px;
-}
-@media (max-width: 700px) { .profile-strip { padding: 0 20px; } }
-.profile-toggle {
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 18px 22px;
-  display: flex; align-items: center; justify-content: space-between;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--ink);
-}
-.profile-toggle:hover { border-color: var(--ink); }
-.profile-toggle .chev { transition: transform .2s; color: var(--muted); }
-.profile-toggle.open .chev { transform: rotate(180deg); }
-.profile-toggle .id-line {
-  display: flex; align-items: center; gap: 12px;
-}
-.profile-toggle .avatar {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: var(--accent);
-  display: grid; place-items: center;
-  font-weight: 800;
-}
-.profile-body {
-  display: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 0;
-  border-radius: 0 0 var(--radius-card) var(--radius-card);
-  margin-top: -1px;
-  padding: 24px 26px 28px;
-}
-.profile-body.open { display: block; }
-
-/* EMPTY STATE for new users */
-.welcome-empty {
-  max-width: var(--max-w);
-  margin: 16px auto 0;
-  padding: 0 28px;
-}
-@media (max-width: 700px) { .welcome-empty { padding: 0 20px; } }
-.welcome-card {
-  background: var(--accent);
-  border-radius: var(--radius-card);
-  padding: 32px;
-  display: flex; gap: 28px; align-items: center;
-}
-@media (max-width: 700px) { .welcome-card { padding: 24px; flex-direction: column; align-items: flex-start; } }
-.welcome-card h3 {
-  font-weight: 800;
-  font-size: clamp(22px, 3vw, 28px);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  margin-bottom: 8px;
-}
-.welcome-card p {
-  font-size: 14px;
-  color: var(--ink);
-  opacity: 0.75;
-  max-width: 40ch;
-}
-.welcome-card .welcome-art {
-  font-size: 64px;
-  flex-shrink: 0;
-}
-.welcome-card .btn { margin-top: 14px; }
-/* ---- progress panel + badges */
-.game-panel { max-width: var(--max-w); margin: 0 auto; padding: 4px 28px 8px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
-.gp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
-.gp-card b { font-size: 24px; font-weight: 750; letter-spacing: -.03em; }
-.gp-card p { font-size: 13px; color: var(--muted); }
-.gp-k { font-size: 12px; font-weight: 650; color: var(--muted); }
-.gp-level { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.gp-level .gp-k, .gp-level p { color: rgba(255,255,255,.65); }
-.gp-level .lvl-bar { background: rgba(255,255,255,.14); margin: 4px 0 2px; }
-.gp-level .lvl-bar span { background: var(--accent); }
-.gp-link:hover { border-color: var(--ink); }
-.badge-shelf { max-width: var(--max-w); margin: 0 auto; padding: 22px 28px 8px; }
-.bs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-.bs-head h2 { font-size: 20px; letter-spacing: -.02em; }
-.bs-head .count { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
-.bs-head p { font-size: 13px; color: var(--ink-soft); }
-.badge-shelf ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.badge-shelf li { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-.badge-shelf li b { font-size: 14px; font-weight: 650; margin-top: 8px; }
-.badge-shelf li > span:last-child { font-size: 12px; color: var(--muted); line-height: 1.35; }
-.badge-shelf li:not(.is-earned) b { color: var(--muted); }
-.check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 4px 0 14px; cursor: pointer; }
-.check-row input { margin-top: 3px; accent-color: var(--ink); width: 16px; height: 16px; }
-.resume-cta { max-width: calc(var(--max-w) - 56px); margin: 18px auto 0; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 20px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.resume-cta b { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-.resume-cta p { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
-@media (max-width: 700px) { .resume-cta { margin: 16px 20px 0; } .resume-cta .btn { width: 100%; justify-content: center; } }
-@media (max-width: 860px) { .game-panel { grid-template-columns: 1fr 1fr; } .gp-level { grid-column: 1 / -1; } }
-@media (max-width: 700px) { .game-panel, .badge-shelf { padding-left: 20px; padding-right: 20px; } .badge-shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Dark theme: ink and lime panels keep their light-theme colours */
-:root[data-theme="dark"] :is(.enroll-thumb, .enroll-thumb.dark, .profile-toggle .avatar, .welcome-card, .gp-level) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
-<body>
+<body class="app">
 
 <div class="page">
   <nav class="nav">
@@ -312,12 +100,12 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261222-b';
+  import { paintNavEarly } from './js/util.js?v=20261223-a';
   paintNavEarly({ currentPage: 'dashboard' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261222-b';
+  import { setupNav } from './js/util.js?v=20261223-a';
   setupNav();
 </script>
 <script type="module">
@@ -326,47 +114,43 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, countUp, courseCardHtml, activeStreak, freezesAvailable, weekKey } from './js/util.js?v=20261222-b';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, activeStreak, freezesAvailable, weekKey, icon, themeSeg } from './js/util.js?v=20261223-a';
 import { loadGame, levelFor, BADGES, badgeHtml, nextBadgeHint, syncLeaderboard } from './js/game.js?v=20261021-a';
+import { courseLook, coursePictureHtml } from './js/course-look.js?v=20261223-a';
 
 setupNav();
 
 let user = null;
 let userDoc = null;
-let enrollments = [];
-let recommended = [];
-let activeTab = new URLSearchParams(location.search).get('tab') === 'completed' ? 'completed' : 'in-progress';
+let certs = [];       // finished courses, newest first
+let nextUp = null;    // a course in progress, for the empty certificates screen
+
+// ?tab=completed (certificates), badges or settings; anything else is the main screen
+function currentView() {
+  const tab = new URLSearchParams(location.search).get('tab');
+  if (location.hash === '#profile') return 'settings';
+  return { completed: 'certificates', badges: 'badges', settings: 'settings' }[tab] || 'me';
+}
 
 async function doSignOut() {
   await signOut(auth);
   window.location.href = 'index.html';
 }
 
+function drawNav() {
+  applyAuthToNav(user, {
+    role: userDoc?.role || 'learner',
+    streak: userDoc?.streak,
+    game: userDoc?.game,
+    currentPage: currentView() === 'certificates' ? 'certificates' : 'dashboard',
+    onSignOut: doSignOut
+  });
+}
+
 onAuthStateChanged(auth, async (u) => {
   if (!u) { window.location.href = 'login.html'; return; }
   user = u;
-
-  // Try to load role to render the right nav. If user doc doesn't exist
-  // yet, default to learner.
-  let role = 'learner';
-  let streak = null;
-  let game = null;
-  try {
-    const snap = await getDoc(doc(db, 'users', u.uid));
-    if (snap.exists() && snap.data().role) role = snap.data().role;
-    if (snap.exists()) { streak = snap.data().streak || null; game = snap.data().game || null; }
-  } catch (err) {
-    console.warn('[dash role]', err.code);
-  }
-
-  applyAuthToNav(u, {
-    role,
-    streak,
-    game,
-    currentPage: 'dashboard',
-    onSignOut: doSignOut
-  });
-
+  drawNav();
   await loadAll();
 });
 
@@ -375,13 +159,7 @@ async function loadAll() {
     // loadGame also gives existing learners XP for what they already finished
     let loaded = null;
     try { loaded = await loadGame(user.uid); } catch (err) { console.warn('[game]', err.code || err.message); }
-    if (loaded?.user && Object.keys(loaded.user).length) {
-      userDoc = loaded.user;
-      // First visit after the XP launch: show the freshly counted XP in the nav
-      if (!document.querySelector('.xp-chip') && userDoc.game?.xp) {
-        applyAuthToNav(user, { role: userDoc.role || 'learner', streak: userDoc.streak, game: userDoc.game, currentPage: 'dashboard', onSignOut: doSignOut });
-      }
-    }
+    if (loaded?.user && Object.keys(loaded.user).length) userDoc = loaded.user;
     else {
       const userSnap = await getDoc(doc(db, 'users', user.uid));
       userDoc = userSnap.exists() ? userSnap.data() : { email: user.email, phone: '', city: '', role: 'learner' };
@@ -393,281 +171,143 @@ async function loadAll() {
       return;
     }
 
-    const eq = query(collection(db, 'enrollments'), where('userId', '==', user.uid));
-    const eSnap = await getDocs(eq);
-    enrollments = eSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-
-    // Hydrate each enrollment with course data (for lesson count)
+    const eSnap = await getDocs(query(collection(db, 'enrollments'), where('userId', '==', user.uid)));
+    const enrollments = eSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    // The course itself, for its picture. Missing: deleted since, but the certificate still counts
     await Promise.all(enrollments.map(async (e) => {
       try {
         const cs = await getDoc(doc(db, 'courses', e.courseId));
-        if (cs.exists()) {
-          const c = cs.data();
-          e._lessonCount = (c.lessons || []).length;
-          e._category = c.category || '';
-        } else {
-          e._gone = true;
-        }
+        if (cs.exists()) e.course = cs.data(); else e.gone = true;
       } catch {}
     }));
-    // Course deleted since: nothing to continue, but a finished one keeps its certificate
-    enrollments = enrollments.filter(e => !e._gone || e.completed);
+    const when = (e) => e.completedAt?.seconds || 0;
+    certs = enrollments.filter(e => e.completed).sort((a, b) => when(b) - when(a));
+    nextUp = enrollments.find(e => !e.completed && !e.gone) || null;
 
-    // Fetch recommended courses (live courses the user hasn't enrolled in)
-    try {
-      const allSnap = await getDocs(collection(db, 'courses'));
-      const enrolledIds = new Set(enrollments.map(e => e.courseId));
-      const all = allSnap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
-        .filter(c => !enrolledIds.has(c.id) && Array.isArray(c.lessons) && c.lessons.length > 0);
-      // Shuffle and take up to 3
-      recommended = all.sort(() => Math.random() - 0.5).slice(0, 3);
-    } catch (err) {
-      console.warn('[recommendations]', err.code);
-      recommended = [];
-    }
-
+    drawNav();
     render();
   } catch (err) {
-    console.error('[dashboard load]', err.code, err.message, err);
-    const isPerm = err.code === 'permission-denied' || /insufficient permissions/i.test(err.message || '');
-    document.getElementById('root').innerHTML = `<div style="padding:40px"><div class="empty"><h3>Couldn't load dashboard</h3><p>${escapeHtml(err.message)}</p>${isPerm ? `<p style="margin-top:12px;font-size:13px;">This usually means the Firestore rules haven't been deployed. Run <code style="background:var(--bg);padding:2px 6px;border-radius:4px;">firebase deploy --only firestore:rules</code> from the project folder.</p>` : ''}</div></div>`;
+    console.error('[me]', err.code, err.message, err);
+    document.getElementById('root').innerHTML = `<div class="me"><div class="empty"><h3>Couldn't load this page</h3><p>${escapeHtml(err.message)}</p></div></div>`;
   }
 }
 
-// "Profile & settings" links point at dashboard.html#profile
-function openProfileFromHash() {
-  if (location.hash !== '#profile') return;
-  const toggle = document.getElementById('profile-toggle');
-  const body = document.getElementById('profile-body');
-  if (!toggle || !body) return;
-  toggle.classList.add('open');
-  body.classList.add('open');
-  toggle.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-window.addEventListener('hashchange', openProfileFromHash);
+// Links between this page's own screens switch without loading the page again
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a || !userDoc || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
+  const to = new URL(a.href, location.href);
+  const page = (p) => p.replace(/\.html$/, '');
+  if (to.origin !== location.origin || page(to.pathname) !== page(location.pathname)) return;
+  e.preventDefault();
+  history.pushState(null, '', to);
+  go();
+});
+window.addEventListener('popstate', () => { if (userDoc) go(); });
+function go() { drawNav(); render(); window.scrollTo(0, 0); }
 
 function render() {
-  const inProgress = enrollments.filter(e => !e.completed);
-  const completed = enrollments.filter(e => e.completed);
-  const total = enrollments.length;
-
-
-  const isNewUser = total === 0;
-
-  document.getElementById('root').innerHTML = `
-    <section class="dash-hero">
-      <div class="greeting-block">
-        <h1>My learning</h1>
-        <p>${isNewUser ? 'Pick your first course to get started.' : 'Your courses, progress and certificates.'}</p>
-      </div>
-      <div class="dash-hero-stats">
-        <div class="s"><div class="num" data-target="${total}">0</div><div class="lbl">Enrolled</div></div>
-        <div class="s"><div class="num" data-target="${inProgress.length}">0</div><div class="lbl">In progress</div></div>
-        <div class="s"><div class="num" data-target="${completed.length}">0</div><div class="lbl">Done</div></div>
-        ${renderStreakStat()}
-      </div>
-    </section>
-
-
-    ${renderProgressPanel()}
-
-    ${isNewUser ? `
-      <div class="welcome-empty">
-        <div class="welcome-card">
-          <div>
-            <h3>Welcome to Delhi School of Retail</h3>
-            <p>You haven't enrolled in any courses yet. Browse the catalogue and pick something practical to start with.</p>
-            <a href="courses.html" class="btn btn-dark">Browse courses</a>
-          </div>
-        </div>
-      </div>
-    ` : ''}
-
-    <div class="tabs-bar">
-      <button class="tab ${activeTab==='in-progress'?'active':''}" data-tab="in-progress">In progress${inProgress.length ? ` (${inProgress.length})` : ''}</button>
-      <button class="tab ${activeTab==='completed'?'active':''}" data-tab="completed">Completed${completed.length ? ` (${completed.length})` : ''}</button>
-    </div>
-
-    <div class="tab-content">
-      ${
-        activeTab === 'in-progress' ? renderEnrollList(inProgress, 'in-progress') :
-        renderEnrollList(completed, 'completed')
-      }
-    </div>
-
-    ${recommended.length ? `
-      <div class="section-block">
-        <h2>
-          ${isNewUser ? 'Try one of these' : 'Recommended for you'}
-          <span class="count">${recommended.length} ${recommended.length === 1 ? 'course' : 'courses'}</span>
-        </h2>
-        <p class="sub">${isNewUser ? 'Popular starter courses for retail teams.' : "New courses you haven't tried yet."}</p>
-      </div>
-      <div class="tab-content" style="padding-top:0;">
-        <div class="card-grid">
-          ${recommended.map(c => courseCardHtml(c)).join('')}
-        </div>
-      </div>
-    ` : ''}
-
-    <div class="profile-strip">
-      <button id="profile-toggle" class="profile-toggle">
-        <span class="id-line">
-          <span class="avatar">${escapeHtml((firstName()[0] || '?').toUpperCase())}</span>
-          <span>
-            <span style="display:block;">${escapeHtml(userDoc.email || user.email || '')}</span>
-            <span style="display:block; font-weight: 400; font-size: 13px; color: var(--muted);">${userDoc.city || 'Add your city'}${userDoc.phone ? ` · ${escapeHtml(userDoc.phone)}` : ''}</span>
-          </span>
-        </span>
-        <span class="chev">▾</span>
-      </button>
-      <div id="profile-body" class="profile-body">
-        ${renderProfileForm()}
-      </div>
-    </div>
-  `;
-
-  document.querySelectorAll('.tab').forEach(t => {
-    t.addEventListener('click', () => { activeTab = t.dataset.tab; render(); });
-  });
-
-  openProfileFromHash();
-
-  document.getElementById('profile-toggle')?.addEventListener('click', () => {
-    document.getElementById('profile-toggle').classList.toggle('open');
-    document.getElementById('profile-body').classList.toggle('open');
-  });
-
+  const view = currentView();
+  document.getElementById('root').innerHTML = `<main class="me">${{ me: meHtml, certificates: certificatesHtml, badges: badgesHtml, settings: settingsHtml }[view]()}</main>`;
   document.getElementById('save-profile')?.addEventListener('click', saveProfile);
-
-  // Animate the stat numbers from 0 to target
-  document.querySelectorAll('.dash-hero-stats .num[data-target]').forEach(el => {
-    const target = parseInt(el.dataset.target, 10) || 0;
-    countUp(el, target, 700);
-  });
+  document.getElementById('sign-out')?.addEventListener('click', doSignOut);
 }
 
-function renderStreakStat() {
-  const days = activeStreak(userDoc?.streak, userDoc?.game);
-  if (!days) return '';
-  return `<div class="s streak"><div class="num" data-target="${days}">0</div><div class="lbl">Day streak</div></div>`;
-}
+const row = (href, ic, label, value = '') => `<li><a class="me-row" href="${href}">${icon(ic, 24)}<span>${label}</span>${value ? `<em>${escapeHtml(value)}</em>` : ''}${icon('next', 18)}</a></li>`;
+const subHead = (title) => `<div class="me-top"><a href="dashboard.html" class="back-btn" aria-label="Back">${icon('back')}</a><h1>${title}</h1></div>`;
 
-/** Level, streak freezes, weekly XP and the badge shelf. */
-function renderProgressPanel() {
-  const game = userDoc?.game || {};
+function meHtml() {
+  const game = userDoc.game || {};
   const lvl = levelFor(game.xp || 0);
-  const days = activeStreak(userDoc?.streak, game);
+  const days = activeStreak(userDoc.streak, game);
   const freezes = freezesAvailable(game);
   const weekXp = game.weekKey === weekKey() ? game.weekXp || 0 : 0;
-  const earned = game.badges || {};
-  const hint = nextBadgeHint(game, days);
+  const name = user.displayName || (user.email || 'Learner').split('@')[0];
+  const initial = escapeHtml((name[0] || '?').toUpperCase());
+  const sub = userDoc.store || userDoc.city || user.email || '';
   return `
-    <section class="game-panel" aria-label="Your progress">
-      <div class="gp-card gp-level">
-        <span class="gp-k">Level ${lvl.n}</span>
-        <b>${escapeHtml(lvl.name)}</b>
-        <div class="lvl-bar"><span style="width:${Math.round(lvl.progress * 100)}%"></span></div>
-        <p>${game.xp || 0} XP${lvl.next ? ` · ${lvl.toNext} to ${escapeHtml(lvl.next.name)}` : ' · top level'}</p>
-      </div>
-      <div class="gp-card">
-        <span class="gp-k">Streak</span>
-        <b>${days} day${days === 1 ? '' : 's'}</b>
-        <p>${freezes ? `${freezes} streak freeze${freezes === 1 ? '' : 's'} ready. If you miss a day, a freeze keeps your streak alive.` : 'No freezes left. You get a new one every Monday.'}</p>
-      </div>
-      <a class="gp-card gp-link" href="leaderboard.html">
-        <span class="gp-k">This week</span>
-        <b>${weekXp} XP</b>
-        <p>See where you rank on the leaderboard</p>
-      </a>
-    </section>
-    <section class="badge-shelf" aria-label="Badges">
-      <div class="bs-head"><h2>Badges <span class="count">${Object.keys(earned).length} of ${BADGES.length}</span></h2>${hint ? `<p>${escapeHtml(hint)}</p>` : ''}</div>
-      <ul>
-        ${BADGES.map(b => `<li class="${earned[b.id] ? 'is-earned' : ''}" title="${escapeHtml(b.desc)}">
-          ${earned[b.id] ? badgeHtml(b.id) : `<span class="gbadge is-locked"><span>${escapeHtml(b.code)}</span></span>`}
-          <b>${escapeHtml(b.name)}</b><span>${escapeHtml(b.desc)}</span></li>`).join('')}
+    <div class="me-home">
+      <section aria-label="Your progress">
+        <div class="me-who">
+          <span class="me-av" aria-hidden="true">${user.photoURL ? `<img src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith('${initial}')">` : initial}</span>
+          <div style="min-width:0"><h1>${escapeHtml(name)}</h1><p>${escapeHtml(sub)}</p></div>
+        </div>
+        <div class="me-level">
+          <div><b>${escapeHtml(lvl.name)}</b><span>${Math.round(game.xp || 0)} XP</span></div>
+          <div class="me-bar" aria-hidden="true"><i style="width:${Math.round(lvl.progress * 100)}%"></i></div>
+          <p>${lvl.next ? `${lvl.toNext} XP more to become a ${escapeHtml(lvl.next.name)}` : 'You are at the top level'}</p>
+        </div>
+        <div class="me-stats">
+          <div class="me-stat" title="${freezes ? `${freezes} streak freeze${freezes === 1 ? '' : 's'} ready: a missed day won't break your streak` : 'You get a streak freeze every Monday'}">${icon('flame', 26)}<span><b>${days}</b>day streak</span></div>
+          <a class="me-stat" href="dashboard.html?tab=completed">${icon('cert', 26)}<span><b>${certs.length}</b>certificate${certs.length === 1 ? '' : 's'}</span></a>
+        </div>
+      </section>
+      <ul class="me-list" aria-label="More">
+        ${row('resume.html', 'pen', 'My resume', userDoc.resumeId ? '' : 'Create')}
+        ${row('leaderboard.html', 'trophy', 'Leaderboard', weekXp ? `${weekXp} XP this week` : '')}
+        ${row('dashboard.html?tab=badges', 'grid', 'Badges', `${Object.keys(game.badges || {}).length} of ${BADGES.length}`)}
+        ${row('practice.html', 'flask', 'Practice lab')}
+        ${row('dashboard.html?tab=settings', 'gear', 'Settings')}
+        ${row('contact.html', 'help', 'Help')}
       </ul>
-    </section>
-    ${resumeCta()}`;
+    </div>`;
 }
 
-function resumeCta() {
-  const certs = enrollments.filter(e => e.completed).length;
-  return `
-    <section class="resume-cta" aria-label="Resume">
-      <div>
-        <b>${userDoc?.resumeId ? 'Your resume' : 'Turn your certificates into a resume'}</b>
-        <p>${certs ? `${certs} certificate${certs === 1 ? '' : 's'} added for you.` : 'Your certificates are added as you finish courses.'} Employers can verify it with your Resume ID.</p>
-      </div>
-      <a class="btn btn-dark" href="resume.html">${userDoc?.resumeId ? 'Edit my resume' : 'Build my resume'}</a>
-    </section>`;
-}
-
-
-function firstName() {
-  if (userDoc?.email) {
-    const local = userDoc.email.split('@')[0];
-    const cleaned = local.replace(/[._-]/g, ' ').replace(/\d+/g, '').trim();
-    if (cleaned) return cleaned.split(' ')[0].charAt(0).toUpperCase() + cleaned.split(' ')[0].slice(1);
+function certificatesHtml() {
+  if (!certs.length) {
+    return `<div class="me-sub"><h1>Certificates</h1>
+      <div class="me-empty"><p>Finish a course to earn your first certificate. Employers can check it online.</p>
+      ${nextUp ? `<a class="btn btn-dark btn-lg" href="course.html?id=${encodeURIComponent(nextUp.courseId)}">Continue ${escapeHtml(nextUp.courseTitle || 'your course')}</a>` : '<a class="btn btn-dark btn-lg" href="courses.html">See courses</a>'}</div></div>`;
   }
-  return 'there';
+  return `<div class="me-sub"><h1>Certificates</h1>
+    <ul class="me-list cert-list" style="margin-top:12px">
+      ${certs.map(e => {
+        const course = e.course || { category: e.courseCategory };
+        // A deleted course has no page any more: open the certificate check instead
+        const to = e.gone && e.certId ? `verify.html?id=${encodeURIComponent(e.certId)}` : `course.html?id=${encodeURIComponent(e.courseId)}`;
+        return `<li><a class="me-row" href="${to}"><i class="cert-pic" aria-hidden="true" style="background:${courseLook(course.category).color}">${coursePictureHtml(course, course.heroImageUrl ? 56 : 38)}</i>
+          <span>${escapeHtml(e.courseTitle || 'Course')}<small>${e.completedAt ? `Finished ${formatDate(e.completedAt)}` : 'Finished'}</small></span>${icon('next', 18)}</a></li>`;
+      }).join('')}
+      ${row('resume.html', 'pen', userDoc.resumeId ? 'Your resume lists these certificates' : 'Put these on a resume')}
+    </ul></div>`;
 }
 
-function renderEnrollList(list, mode) {
-  if (!list.length) {
-    return `
-      <div class="empty">
-        <h3>${mode === 'completed' ? 'Nothing finished yet' : 'No courses in progress'}</h3>
-        <p>${mode === 'completed' ? 'Complete a course to see it here.' : "Browse the catalogue and enroll in something."}</p>
-        <a href="courses.html" class="btn btn-dark" style="margin-top: 18px;">Browse courses</a>
-      </div>
-    `;
-  }
-  return `
-    <div class="enrolled-grid">
-      ${list.map((e, i) => renderEnrollCard(e, i, mode)).join('')}
-    </div>
-  `;
+function badgesHtml() {
+  const game = userDoc.game || {};
+  const earned = game.badges || {};
+  const hint = nextBadgeHint(game, activeStreak(userDoc.streak, game));
+  return `<div class="me-sub">${subHead('Badges')}
+    ${hint ? `<p>${escapeHtml(hint)}</p>` : ''}
+    <ul class="bs">
+      ${BADGES.map(b => `<li>${earned[b.id] ? badgeHtml(b.id) : `<span class="gbadge is-locked"><span>${escapeHtml(b.code)}</span></span>`}
+        <b>${escapeHtml(b.name)}</b><span>${escapeHtml(b.desc)}${earned[b.id] ? '<span class="sr-only">, earned</span>' : ''}</span></li>`).join('')}
+    </ul></div>`;
 }
 
-function renderEnrollCard(e, idx, mode) {
-  const lessonCount = e._lessonCount || 0;
-  const doneCount = (e.completedLessons || []).length;
-  const pct = lessonCount ? Math.round((doneCount / lessonCount) * 100) : 0;
-  const thumbVariants = ['', 'dark', 'light'];
-  const tv = thumbVariants[idx % 3];
-  const emoji = e.courseEmoji || '📚';
-  const completedClass = e.completed ? 'complete' : '';
-
-  return `
-    <a href="${e._gone && e.certId ? `verify.html?id=${encodeURIComponent(e.certId)}` : `course.html?id=${encodeURIComponent(e.courseId)}`}" class="enroll-card">
-      <div class="enroll-thumb ${tv}" aria-hidden="true"></div>
-      <div class="enroll-body ${completedClass}">
-        <div class="ttl">${escapeHtml(e.courseTitle || 'Course')}</div>
-        <div class="meta">${escapeHtml(e.courseCategory || e._category || '')}${lessonCount ? `, ${lessonCount} lessons` : ''}</div>
-        <div class="progress-bar"><div class="progress-fill" style="width: ${e.completed ? 100 : pct}%;"></div></div>
-        <div class="progress-text">${e.completed ? `Completed ${formatDate(e.completedAt)}` : `${pct}% complete`}</div>
-      </div>
-    </a>
-  `;
+function settingsHtml() {
+  return `<div class="me-sub">${subHead('Settings')}
+    <div class="set">
+      ${renderProfileForm()}
+      <h2>Appearance</h2>
+      ${themeSeg()}
+      <h2>Account</h2>
+      <div><button type="button" id="sign-out" class="btn btn-light btn-lg">Sign out</button></div>
+    </div></div>`;
 }
-
 
 function renderProfileForm() {
   return `
     <div class="field">
-      <label>Email</label>
+      <label for="p-email">Email</label>
       <input class="input" type="email" id="p-email" value="${escapeHtml(userDoc.email || user.email || '')}" disabled />
       <span class="hint">Email can't be changed here.</span>
     </div>
     <div class="field">
-      <label>Phone</label>
+      <label for="p-phone">Phone</label>
       <input class="input" type="tel" id="p-phone" value="${escapeHtml(userDoc.phone || '')}" placeholder="98XXXXXXXX" />
     </div>
     <div class="field">
-      <label>City</label>
+      <label for="p-city">City</label>
       <input class="input" type="text" id="p-city" value="${escapeHtml(userDoc.city || '')}" placeholder="Bengaluru" />
     </div>
     <div class="field">

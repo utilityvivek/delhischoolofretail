@@ -38,6 +38,7 @@ export async function mountVideo(box, what, title = 'Video') {
     return;
   }
 
+  box.classList.toggle('is-tall', !!data.tall);  // filmed upright: a taller box
   const frame = document.createElement('iframe');
   frame.src = data.src;
   frame.title = title;

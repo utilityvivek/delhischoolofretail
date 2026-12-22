@@ -5,11 +5,11 @@ An AI-powered learning platform built for retail employees in India, on two addr
 | Address | What lives there |
 |---|---|
 | **delhischoolofretail.com** (the website) | Home, about, contact, campus hiring, blog, policies, certificate and resume verification. No sign-in and no Firebase library: it reads public course and certificate data directly. |
-| **app.delhischoolofretail.com** (the app) | Sign-in, courses and lessons, learner home, My learning, leaderboard, resume builder, practice lab, instructor portal. The installable app (PWA) lives here. |
+| **app.delhischoolofretail.com** (the app) | Sign-in, courses and lessons, certificates, the learner's Me page, leaderboard, resume builder, practice lab, instructor portal. The installable app (PWA) lives here. |
 
 - **Which page lives where:** `js/sites.js` (one list, used by the browser and the server).
 - **The app never sends people to the website.** Help, about, campus hiring, policies and certificate or resume checks (`SHARED_PAGES` in `js/sites.js`) open on both addresses, each with that address's own menu and footer; their canonical link names the website, so Google keeps one copy. Only the website's home page and the blog are website-only, and the app doesn't link to them: `index.html` on the app is the app's own front door. The links learners send to employers (certificate and resume checks) still use the website address.
-- **Routing:** `functions/_middleware.js` sends a page asked for on the wrong address to the right one (old links and bookmarks keep working), opens the learner home at `app.delhischoolofretail.com/`, rewrites links between the two to full addresses, and keeps personal app pages out of search results. `_routes.json` keeps images, CSS and JS from going through it.
+- **Routing:** `functions/_middleware.js` sends a page asked for on the wrong address to the right one (old links and bookmarks keep working), opens the courses at `app.delhischoolofretail.com/`, rewrites links between the two to full addresses, and keeps personal app pages out of search results. `_routes.json` keeps images, CSS and JS from going through it.
 - **Anywhere else** (your computer, `*.pages.dev` preview links) everything is served from one address, as before.
 - **Sign-in** happens only on the app. Learners signed in before the split sign in once more on the app. The app leaves a small `dsr_app` cookie (role only) on `.delhischoolofretail.com` so the website can show "Open my learning" instead of "Sign in".
 - **Firebase** handles sign-in and the database; **Mux** hosts videos; **Cloudflare R2** hosts images and PDFs.
@@ -19,7 +19,7 @@ The split is **off** until step 3, so the live site keeps working on one address
 1. **Cloudflare** → Workers & Pages → this project → **Custom domains** → **Set up a custom domain** → `app.delhischoolofretail.com` → Activate. (DNS on Cloudflare: the record is created for you.)
 2. **Firebase console** → Authentication → **Settings** → **Authorized domains** → **Add domain** → `app.delhischoolofretail.com`. Without this, Google sign-in on the app fails with `auth/unauthorized-domain`.
 3. **The switch:** Cloudflare → this project → **Settings** → **Variables and Secrets** → **Add** → type **Text**, name `APP_HOST`, value `app.delhischoolofretail.com` (Production) → Save → **Deployments** → **Retry deployment** on the latest one.
-4. Check: `delhischoolofretail.com/courses.html` should now open on `app.delhischoolofretail.com`, and `app.delhischoolofretail.com/` should open the learner home. To undo, delete the `APP_HOST` variable and retry the deployment.
+4. Check: `delhischoolofretail.com/courses.html` should now open on `app.delhischoolofretail.com`, and `app.delhischoolofretail.com/` should open the courses. To undo, delete the `APP_HOST` variable and retry the deployment.
 
 ## Folder structure
 
@@ -135,7 +135,7 @@ Code: `js/game.js`. Learners earn XP the first time they finish something:
 - **Levels:** Trainee (0), Floor Pro (200), Store Star (600), Shift Lead (1200), Store Captain (2000), Retail Legend (3500).
 - **Badges:** First step, Certified, Hat-trick, Five star, Sharp shooter, Week warrior, Month master, Specialist, Path finisher.
 - **Streak freezes:** one is added every Monday (up to 2 banked). A missed day uses one automatically.
-- **Leaderboards** (`leaderboard.html`): people and stores, this week (resets Monday) or all time. Learners set their store in My learning → Profile, and can hide themselves.
+- **Leaderboards** (`leaderboard.html`): people and stores, this week (resets Monday) or all time. Learners set their store in Me → Settings, and can hide themselves.
 - Learners who joined before XP existed get 10 XP per finished lesson and 100 per finished course the first time they open the site.
 
 Rules live in `js/game-rules.js`, shared by the browser and the server.
@@ -167,10 +167,10 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 | Who | Home | Logo, "Home" link and app start go to |
 |---|---|---|
 | Visitor (signed out) | `index.html` on the website; `courses.html` at `app.delhischoolofretail.com/` | `index.html` on the website; `courses.html` in the app |
-| Learner | `learn.html`: next lesson, streak, level, shortcuts, next courses | `learn.html` |
+| Learner | `courses.html`: courses in progress first, then new ones | `courses.html` |
 | Instructor | `instructor.html`: numbers, getting-started checklist, courses with Live/Draft status | `instructor.html` |
 
-`index.html` (the website) looks the same for everyone and has no sign-in. On the app, `login.html` sends learners to `learn.html` and instructors to `instructor.html` after sign-in (or back to the page they came from); `app.delhischoolofretail.com/` opens the Courses page (with Sign in and Join free in the menu) for new visitors, `learn.html` for learners and `instructor.html` for instructors. It tells them apart by the `dsr_app` cookie set at sign-in; each page still checks sign-in itself.
+`index.html` (the website) looks the same for everyone and has no sign-in. On the app, `login.html` sends learners to `courses.html` and instructors to `instructor.html` after sign-in (or back to the page they came from); `app.delhischoolofretail.com/` opens the Courses page (with Sign in and Join free in the menu) for visitors and learners, and `instructor.html` for instructors. It tells them apart by the `dsr_app` cookie set at sign-in; each page still checks sign-in itself.
 
 The website shows the full footer. The app shows a one-line footer to everyone, and its own short menu (Courses, Practice lab, Help) to people who aren't signed in (`IN_APP` in `js/util.js`). To avoid the menu switching a moment after each page loads, pages draw it from a small note in the browser (`dsr-nav` in localStorage: name, email, photo, role, streak and XP) that's saved when someone signs in and cleared when they sign out. The menu stays hidden until it's drawn, and is corrected if sign-in turns out to have changed.
 
@@ -178,9 +178,9 @@ Courses with no lessons are drafts: they're hidden from the Courses page and fro
 
 ## Installable app (PWA) and app stores
 
-- `manifest.webmanifest`: name, colours, start page (`/learn.html`), icons (`assets/icons/`, including maskable ones for Android), screenshots (`assets/screens/`) and shortcuts.
+- `manifest.webmanifest`: name, colours, start page (`/courses.html`), icons (`assets/icons/`, including maskable ones for Android), screenshots (`assets/screens/`) and shortcuts.
 - `sw.js`: pages load from the network first and fall back to the last saved copy or `offline.html`; our CSS, JS and images load from the saved copy and refresh in the background. It never touches other websites (Firebase, videos, payments) or `/api/`. Bump `VERSION` in `sw.js` to clear old saved files.
-- App pages link the manifest and set the iPhone home-screen tags; the website has none, and removes any service worker left from before the split. The learner home shows an "Install" card when the browser offers it (on iPhone it explains Share → Add to Home Screen).
+- App pages link the manifest and set the iPhone home-screen tags; the website has none, and removes any service worker left from before the split. The Courses page shows signed-in learners an "Install" strip when the browser offers it (on iPhone it explains Share → Add to Home Screen).
 
 **Making store apps with PWABuilder**
 1. Open [pwabuilder.com](https://www.pwabuilder.com), enter `https://app.delhischoolofretail.com` (the app, not the website) and start. The manifest, service worker and security checks should all pass.
@@ -208,6 +208,15 @@ Instructors set **Price (₹)** on a course (0 = free). Paid courses show the pr
 ### Practice lab (`practice.html`)
 The page for the POS, stockroom, CRM and work-email practice tools: the flow, who can use what (first task free; full lab with a paid plan or a seat paid for by your employer), and an early-access list. The tools themselves aren't built yet.
 
+## The learner app
+
+Three tabs: **Courses**, **Certificates** and **Me**. On a phone each screen fits without scrolling where it can, and has one main button at the thumb (`.dock` in `assets/style.css`).
+
+- **Courses** (`courses.html`): the course cards. `learn.html`, the old home, only forwards here.
+- **A course** (`course.html`): the *journey* (every lesson as one line of steps, ending in the certificate), then the *lesson* (`&lesson=<id>`: video, PDF or quick check), then the *results* with the certificate. Back goes from a lesson to the journey.
+- **Certificates and Me** (`dashboard.html`, with `?tab=completed`, `badges` or `settings`): level, streak, badges, resume, leaderboard, practice lab, settings and sign out.
+- **Course colours and pictures** come from the category (`js/course-look.js`). To add one, add a line to `LOOKS`. An instructor's course image replaces the picture.
+
 ## Menu, dark mode and motion
 
 - **Menu:** desktop shows the links with the current page in a soft pill, a moon/sun button, and (signed in) a profile menu with Light / Dark / Auto. Phones get a full-screen menu (☰) with the same choice, Sign in next to ☰ for visitors, and a bottom tab bar when signed in. All drawn by `applyAuthToNav` in `js/util.js`.
@@ -227,7 +236,7 @@ To add a post: copy an existing post, change the text, title, description, dates
 ## SEO, AdSense and the favicon
 
 - `/sitemap.xml` (`functions/sitemap.xml.js`) lists the website pages, blog posts, Courses, Practice lab and every live course, and is linked from `robots.txt`. Submit it in Google Search Console (verify the domain there through Cloudflare DNS).
-- Website pages have a canonical link and share tags (`og:`/Twitter, image `assets/og/default.png`); the home page describes the organisation for Google. Personal pages (learner home, dashboard, resume, sign-in, instructor) are marked `noindex`.
+- Website pages have a canonical link and share tags (`og:`/Twitter, image `assets/og/default.png`); the home page describes the organisation for Google. Personal pages (dashboard, resume, sign-in, instructor) are marked `noindex`.
 - **Course pages** get their own title, description, canonical link and course data from `functions/_middleware.js` (`withCourse`), read from the course itself, so search results and WhatsApp previews name the course. Lookups are kept for 5 minutes; if one takes over 1.5 seconds the page keeps its general tags. Give every course a description: it becomes the search snippet.
 - **Positioning line** ("AI-powered learning for India's retail employees"): `index.html`, `about.html`, the footer in `js/util.js`, `manifest.webmanifest`, the share image and the two home screenshots in `assets/screens/`. Change them together.
 - Favicon: `favicon.ico` (16/32/48 px) plus the SVG logo.

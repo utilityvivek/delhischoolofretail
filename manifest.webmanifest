@@ -5,7 +5,7 @@
   "description": "AI-powered learning for retail employees in India. Short Hinglish video lessons for store associates, cashiers and managers: learn on your phone, earn XP, and get certificates employers can check.",
   "lang": "en-IN",
   "dir": "ltr",
-  "start_url": "/learn.html?source=pwa",
+  "start_url": "/courses.html?source=pwa",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
@@ -33,7 +33,7 @@
     { "src": "/assets/screens/wide-learn.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Your learning home" }
   ],
   "shortcuts": [
-    { "name": "Continue learning", "short_name": "Continue", "url": "/learn.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Continue learning", "short_name": "Continue", "url": "/courses.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
     { "name": "Browse courses", "short_name": "Courses", "url": "/courses.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
     { "name": "My certificates", "short_name": "Certificates", "url": "/dashboard.html?tab=completed&source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] },
     { "name": "Leaderboard", "short_name": "Leaderboard", "url": "/leaderboard.html?source=shortcut", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" }] }

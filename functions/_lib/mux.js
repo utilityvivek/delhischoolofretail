@@ -33,6 +33,12 @@ export async function mux(env, path, method = 'GET', body) {
 // a class opening the same lesson doesn't use up Mux's API rate limit.
 const ready = new Map();
 
+/** True for videos filmed upright, like "9:16". */
+function isTall(ratio) {
+  const [w, h] = String(ratio || '').split(':').map(Number);
+  return h > w;
+}
+
 /** Player address for a video that `owner` uploaded, or null while Mux is still processing it. */
 export async function playerUrl(env, assetId, owner) {
   let video = ready.get(assetId);
@@ -40,7 +46,7 @@ export async function playerUrl(env, assetId, owner) {
     const asset = await mux(env, `assets/${assetId}`);
     if (!asset) throw new HttpError(404, 'Video not found');
     if (asset.status === 'errored') throw new HttpError(422, 'Mux could not process this video. Upload it again.');
-    video = { owner: asset.passthrough, playbackId: asset.playback_ids?.find(p => p.policy === 'signed')?.id, ready: asset.status === 'ready' };
+    video = { owner: asset.passthrough, playbackId: asset.playback_ids?.find(p => p.policy === 'signed')?.id, ready: asset.status === 'ready', tall: isTall(asset.aspect_ratio) };
     if (video.ready && video.playbackId) ready.set(assetId, video);
   }
   // Stops an instructor from showing someone else's video by copying its ID
@@ -58,6 +64,6 @@ export async function playerUrl(env, assetId, owner) {
   } catch {
     throw new HttpError(500, 'MUX_PRIVATE_KEY is not a valid key. Paste the whole private key from Mux.');
   }
-  const q = new URLSearchParams({ 'playback-token': tokens[0], 'thumbnail-token': tokens[1], 'storyboard-token': tokens[2] });
-  return { src: `https://player.mux.com/${video.playbackId}?${q}`, expires: exp * 1000 };
+  const q = new URLSearchParams({ 'playback-token': tokens[0], 'thumbnail-token': tokens[1], 'storyboard-token': tokens[2], 'accent-color': '#C5F82A' });
+  return { src: `https://player.mux.com/${video.playbackId}?${q}`, expires: exp * 1000, tall: video.tall };
 }

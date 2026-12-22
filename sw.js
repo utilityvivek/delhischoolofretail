@@ -10,7 +10,7 @@
 //   videos, payments) and our /api/ server calls.
 //
 // Bump VERSION to throw away everything saved by an older version.
-const VERSION = 'dsr-2026-10-25b';
+const VERSION = 'dsr-2026-12-23a';
 const PAGES = `${VERSION}-pages`;
 const FILES = `${VERSION}-files`;
 const OFFLINE = '/offline.html';

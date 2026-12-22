@@ -7,8 +7,8 @@
 // - A page asked for on the wrong address is sent to the right one, so old
 //   links and bookmarks keep working. Help, policies and certificate checks
 //   (SHARED_PAGES) open on both, so the app never sends people to the website.
-// - app.delhischoolofretail.com/ opens the course catalogue for new visitors,
-//   and My learning or the instructor portal for people signed in.
+// - app.delhischoolofretail.com/ opens the courses, or the instructor portal
+//   for signed-in instructors.
 // - Links in pages that point to the other address are rewritten to full
 //   addresses, so visitors go straight there without a redirect.
 // - Personal app pages are kept out of search results.
@@ -71,7 +71,7 @@ export async function onRequest({ request, env, next }) {
     // each page still checks sign-in itself.
     if (here === 'app' && url.pathname === '/') {
       const role = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)dsr_app=(learner|instructor)/)?.[1];
-      const home = role === 'instructor' ? 'instructor' : role ? 'learn' : 'courses';
+      const home = role === 'instructor' ? 'instructor' : 'courses';
       return fixLinks(await env.ASSETS.fetch(new Request(new URL('/' + home, url), request)), url.hostname, hosts, home);
     }
     // The app's own front door, not the website's home page

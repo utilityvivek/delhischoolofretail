@@ -168,14 +168,22 @@ export function freezesAvailable(game) {
 export function daysBetweenKeys(a, b) { return daysBetween(a, b); }
 
 const ICONS = {
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  check: '<path d="M5 12.500l4.500 4.500L19 7.500" stroke-width="3"/>',
+  play: '<path d="M7 5v14l12-7z" fill="currentColor"/>',
+  doc: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
   home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4v2a3 3 0 0 0 4 3M16 5h4v2a3 3 0 0 1-4 3M12 13v4M8 20h8"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 3 2 3 4"/>',
   chevron: '<path d="M6 9l6 6 6-6"/>',
   next: '<path d="M9 6l6 6-6 6"/>',
-  cert: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l2-4h4l2 4"/>',
+  cert: '<circle cx="12" cy="9" r="5"/><path d="M9 13.500L8 21l4-2 4 2-1-7.500"/>',
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
   flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',
@@ -183,7 +191,7 @@ const ICONS = {
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
-const icon = (name, size = 20) =>
+export const icon = (name, size = 20) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
 // js/theme.js does the switching for anything with data-theme-toggle
@@ -191,7 +199,7 @@ const themeToggle = () =>
   `<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="${document.documentElement.dataset.theme === 'dark'}" aria-label="Dark mode">${icon('moon', 20).replace('<svg', '<svg class="i-moon"')}${icon('sun', 20).replace('<svg', '<svg class="i-sun"')}</button>`;
 
 // Light / Dark / Auto (follows the device); js/theme.js handles the clicks
-function themeSeg() {
+export function themeSeg() {
   let choice = 'auto';
   try { choice = localStorage.getItem('dsr-theme') || 'auto'; } catch {}
   return `<div class="theme-seg" role="group" aria-label="Appearance">${[['light', 'sun', 'Light'], ['dark', 'moon', 'Dark'], ['auto', '', 'Auto']]
@@ -292,6 +300,10 @@ export function paintNavEarly(options = {}) {
   }).catch(() => {});
 }
 
+// Pages that light up the Courses and Me tabs
+const COURSE_PAGES = ['courses', 'course'];
+const ME_PAGES = ['dashboard', 'resume', 'leaderboard', 'practice', 'contact'];
+
 export function applyAuthToNav(user, options = {}) {
   const { role = 'learner', currentPage, streak, game, early = false, footer: footerMode } = options;
   // Signing out also forgets the menu note
@@ -300,7 +312,7 @@ export function applyAuthToNav(user, options = {}) {
   const isInstructor = role === 'instructor';
   const cur = (page) => ([].concat(page).includes(currentPage) ? ' class="is-current"' : '');
   // Each role has its own home: the public page (all courses in the app), the learner home, or the instructor portal
-  const homeHref = !user ? (IN_APP ? 'courses.html' : 'index.html') : isInstructor ? 'instructor.html' : 'learn.html';
+  const homeHref = !user ? (IN_APP ? 'courses.html' : 'index.html') : isInstructor ? 'instructor.html' : 'courses.html';
   document.querySelectorAll('.nav .brand').forEach(a => a.setAttribute('href', href(homeHref)));
   const displayName = user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'You')) : '';
 
@@ -312,11 +324,9 @@ export function applyAuthToNav(user, options = {}) {
          <li><a href="courses.html"${cur('courses')}>Course catalogue</a></li>
          <li><a href="contact.html?topic=instructor"${cur('contact')}>Help</a></li>`
       : user
-      ? `<li><a href="learn.html"${cur('home')}>Home</a></li>
-         <li><a href="courses.html"${cur('courses')}>Courses</a></li>
-         <li><a href="dashboard.html"${cur('dashboard')}>My learning</a></li>
-         <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
-         <li><a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a></li>`
+      ? `<li><a href="courses.html"${cur(COURSE_PAGES)}>Courses</a></li>
+         <li><a href="dashboard.html?tab=completed"${cur('certificates')}>Certificates</a></li>
+         <li><a href="dashboard.html"${cur(ME_PAGES)}>Me</a></li>`
       : IN_APP
       ? `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
          <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
@@ -357,7 +367,7 @@ export function applyAuthToNav(user, options = {}) {
          </div>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
       : appCookieRole() && SIDE === 'site'
-      ? `<a href="${appCookieRole() === 'instructor' ? 'instructor.html' : 'learn.html'}" class="btn btn-dark">${appCookieRole() === 'instructor' ? 'Open the instructor portal' : 'Open my learning'}</a>
+      ? `<a href="${appCookieRole() === 'instructor' ? 'instructor.html' : 'courses.html'}" class="btn btn-dark">${appCookieRole() === 'instructor' ? 'Open the instructor portal' : 'Open my learning'}</a>
          <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>`
       : `<a href="login.html" class="btn btn-ghost nav-signin">Sign in</a>
          <a href="login.html?signup=1" class="btn btn-dark">Sign up</a>
@@ -382,8 +392,8 @@ export function applyAuthToNav(user, options = {}) {
 
     const row = (h, page, label) => `<a href="${h}"${page ? cur(page) : ''}>${label}${icon('next', 18)}</a>`;
     const linksHtml = `<div class="mobile-links">${user
-      ? row(homeHref, isInstructor ? 'instructor' : 'home', 'Home') + row('courses.html', 'courses', isInstructor ? 'Course catalogue' : 'Courses') + (isInstructor ? '' :
-        row('dashboard.html', 'dashboard', 'My learning') + row('dashboard.html?tab=completed', '', 'My certificates') + row('resume.html', 'resume', 'My resume') +
+      ? (isInstructor ? row(homeHref, 'instructor', 'Home') : '') + row('courses.html', COURSE_PAGES, isInstructor ? 'Course catalogue' : 'Courses') + (isInstructor ? '' :
+        row('dashboard.html?tab=completed', 'certificates', 'Certificates') + row('dashboard.html', 'dashboard', 'Me') + row('resume.html', 'resume', 'My resume') +
         row('practice.html', 'practice', 'Practice lab') + row('leaderboard.html', 'leaderboard', 'Leaderboard'))
       : row('courses.html', 'courses', 'Courses') + row('practice.html', 'practice', 'Practice lab') +
         (IN_APP ? '' : row('blog.html', 'blog', 'Blog') + row('hire.html', 'hire', 'For companies')) +
@@ -436,13 +446,11 @@ export function applyAuthToNav(user, options = {}) {
     }
     const tab = (href, ic, label, active) =>
       `<a href="${href}" class="tab-item${active ? ' is-current' : ''}"${active ? ' aria-current="page"' : ''}><span class="tab-icon">${icon(ic)}</span>${label}</a>`;
-    tabbar.innerHTML = `
-      ${tab(homeHref, 'home', 'Home', currentPage === (isInstructor ? 'instructor' : 'home'))}
-      ${tab('courses.html', 'search', 'Courses', currentPage === 'courses')}
-      ${isInstructor
-        ? tab('contact.html?topic=instructor', 'book', 'Help', currentPage === 'contact')
-        : tab('dashboard.html', 'book', 'My learning', currentPage === 'dashboard') + tab('practice.html', 'flask', 'Practice', currentPage === 'practice')}
-      <button class="tab-item" data-open-menu><span class="tab-icon">${icon('user')}</span>Profile</button>`;
+    const on = (pages) => pages.includes(currentPage);
+    tabbar.innerHTML = isInstructor
+      ? tab(homeHref, 'home', 'Home', on(['instructor'])) + tab('courses.html', 'search', 'Courses', on(COURSE_PAGES)) + tab('contact.html?topic=instructor', 'book', 'Help', on(['contact'])) +
+        `<button class="tab-item" data-open-menu><span class="tab-icon">${icon('user')}</span>Profile</button>`
+      : tab('courses.html', 'grid', 'Courses', on(COURSE_PAGES)) + tab('dashboard.html?tab=completed', 'cert', 'Certificates', on(['certificates'])) + tab('dashboard.html', 'user', 'Me', on(ME_PAGES));
     document.body.classList.add('has-tabbar');
   } else {
     tabbar?.remove();

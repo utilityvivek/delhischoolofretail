@@ -23,243 +23,148 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="stylesheet" href="assets/style.css?v=20261025-b" />
+<link rel="stylesheet" href="assets/style.css?v=20261223-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 /* ==========================================================
-   COURSE PAGE — two screens
-   1. Landing (not enrolled) — emphasizes hero, enroll CTA, curriculum preview
-   2. Player (enrolled) — emphasizes video, sticky lesson list, sticky action bar
+   COURSE PAGE, three screens
+   1. Journey: the course as one line of steps (before and after enrolling)
+   2. Lesson: video, PDF or quick check
+   3. Results and certificate, once the course is finished
    ========================================================== */
 
-/* ---------- Shared course header (used on landing only) ---------- */
-.course-hero {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 28px;
+/* ---------- 1. Journey ---------- */
+.cj {
+  max-width: 1080px; margin: 0 auto; padding: 12px 28px 48px;
+  display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 32px; align-items: start;
 }
-@media (max-width: 700px) { .course-hero { padding: 0 16px; } }
+/* The coloured head keeps its colours in dark mode */
+.cj-head { background: var(--look); color: #15171C; border-radius: 22px; padding: 14px 22px 22px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; }
+.cj-head .back-btn { margin-left: -12px; color: #15171C; }
+.cj-title { display: flex; align-items: center; gap: 14px; }
+.cj-title h1 { flex: 1; min-width: 0; font-size: 30px; line-height: 1.06; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.cj-desc { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.cj-facts { font-size: 15px; font-weight: 600; }
+.cj-prog { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
+.cj-prog > span { flex: 1; height: 8px; border-radius: 4px; background: rgba(21,23,28,.18); overflow: hidden; }
+.cj-prog i { display: block; height: 100%; border-radius: 4px; background: #15171C; }
+.cj-head .dock .btn { background: #15171C; border-color: #15171C; color: #fff; }
 
-.course-hero-card {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 40px 40px 36px;
-  position: relative;
-  overflow: hidden;
+.steps { list-style: none; display: flex; flex-direction: column; }
+.step { position: relative; }
+/* The line between steps: dark up to where the learner is */
+.step::before, .step::after { content: ""; position: absolute; left: 26.5px; width: 3px; background: var(--border-strong); }
+.step::before { top: 0; height: 50%; }
+.step::after { top: 50%; bottom: 0; }
+.step:first-child::before, .step:last-child::after { display: none; }
+.step.is-past::before, .step.is-past::after, .step.is-now::before { background: var(--ink); }
+.step-row {
+  position: relative; width: 100%; min-height: 60px; padding: 8px 12px; border-radius: 14px;
+  display: flex; align-items: center; gap: 14px; text-align: left; color: inherit;
 }
-.course-hero-card.has-hero {
-  color: var(--surface);
-  border-color: transparent;
-  background-image:
-    linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.55) 100%),
-    var(--hero-img, none);
-  background-size: cover;
-  background-position: center;
-  min-height: 320px;
-  display: flex; flex-direction: column; justify-content: flex-end;
+button.step-row:hover .step-name { text-decoration: underline; text-underline-offset: 3px; }
+.step.is-now > .step-row, .step.is-open > .step-row { background: var(--surface); box-shadow: 0 0 0 1px var(--border-strong); }
+.step.is-now::before, .step.is-now::after, .step.is-open::before, .step.is-open::after { z-index: 1; }
+.step-dot {
+  position: relative; z-index: 2; flex: none; width: 32px; height: 32px; border-radius: 50%;
+  border: 2.5px solid var(--muted-soft); background: var(--bg); color: var(--ink-soft);
+  display: grid; place-items: center; font-size: 15px; font-weight: 700;
 }
-@media (max-width: 700px) {
-  .course-hero-card { padding: 28px 22px; border-radius: 20px; }
-  .course-hero-card.has-hero { min-height: 240px; }
-}
+.step.is-now .step-dot { border-color: var(--ink); background: #C5F82A; color: #15171C; }
+.step.is-done .step-dot { border-color: #15171C; background: #15171C; color: #C5F82A; }
+:root[data-theme="dark"] .step.is-done .step-dot { border-color: #C5F82A; }
+.step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.step-name { font-size: 17px; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
+.step.is-now .step-name, .step.is-open .step-name { font-weight: 700; }
+.step-note { font-size: 14px; color: var(--muted); }
 
-.course-hero-card .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-.course-hero-card h1 {
-  color: inherit;
-  font-weight: 700;
-  font-size: clamp(30px, 4.6vw, 52px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-bottom: 14px;
-  max-width: 22ch;
-}
-.course-hero-card .lede { color: var(--ink-soft); max-width: 60ch; font-size: 17px; }
-.course-hero-card.has-hero .lede { color: rgba(255,255,255,0.85); }
-.course-hero-card .stats {
-  display: flex; gap: 24px; flex-wrap: wrap;
-  margin-top: 24px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  color: var(--muted);
-}
-.course-hero-card.has-hero .stats { color: rgba(255,255,255,0.75); }
-.course-hero-card.has-hero .stats .stat-num { color: var(--surface); }
-.course-hero-card .stats .stat-num {
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 26px;
-  font-family: var(--font-body);
-  letter-spacing: -0.02em;
-  display: block;
-  text-transform: none;
-}
+/* ---------- 2. Lesson ---------- */
+.lp { max-width: var(--max-w); margin: 0 auto; padding: 4px 28px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+.lp-top { display: flex; align-items: center; gap: 2px; margin-left: -12px; min-height: 48px; font-size: 16px; font-weight: 600; }
+.lp-top span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-stage { border-radius: 18px; overflow: hidden; background: var(--surface); }
+.player-frame { width: 100%; aspect-ratio: 16/9; max-height: 60vh; background: #15171C; border: 0; display: block; }
+.player-frame.is-tall { aspect-ratio: auto; height: min(60vh, 640px); }  /* filmed upright */
+.lp-info { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 18px; }
+.lp-info p { font-size: 15px; color: var(--muted); }
+.lp-info h1 { font-size: 28px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lp-done { background: var(--accent); border-color: var(--accent); color: #15171C; }
+.lp-rows { list-style: none; margin-top: 18px; border-bottom: 1px solid var(--border); }
+.lp-rows > li { border-top: 1px solid var(--border); }
+.lp-row { width: 100%; min-height: 60px; padding: 8px 0; display: flex; align-items: center; gap: 14px; text-align: left; }
+.lp-row > svg { flex: none; }
+.lp-row > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lp-row small { font-size: 14px; color: var(--muted); }
+.lp-row b { font-size: 17px; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
+.lp-side { padding-top: 4px; }
+.lp-side h2 { font-size: 18px; line-height: 1.2; font-weight: 700; }
+.lp-side > p { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+.lp-side .step-row { min-height: 54px; }
+.lp-side .step-name { font-size: 16px; }
 
-.course-hero-actions {
-  margin-top: 28px;
-  display: flex; gap: 12px; flex-wrap: wrap;
+/* ---------- Quick check ---------- */
+.qz { padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.qz-bars { display: flex; gap: 4px; }
+.qz-bars i { flex: 1; height: 8px; border-radius: 4px; background: var(--sunken); }
+.qz-bars i.is-past { background: var(--ink); }
+.qz-bars i.is-now { background: #C5F82A; box-shadow: inset 0 0 0 1px rgba(21,23,28,.18); }
+.qz-count { font-size: 16px; font-weight: 600; }
+.qz h1 { font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.qz-opt {
+  min-height: 96px; padding: 16px; border: 2px solid var(--ink); border-radius: 16px; background: var(--surface);
+  display: flex; align-items: center; gap: 14px; text-align: left; transition: transform .12s;
 }
-.course-hero-actions .btn { height: 54px; padding: 0 28px; font-size: 16px; }
+.qz-opt:active:not(:disabled) { transform: scale(.98); }
+.qz-opt:disabled { cursor: default; color: inherit; }
+.qz-opt > i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-style: normal; font-size: 20px; font-weight: 700; }
+.qz-opt b { display: block; font-size: 19px; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
+.qz-opt small { font-size: 15px; font-weight: 600; }
+.qz-opt.is-right { background: #C5F82A; border-color: #15171C; color: #15171C; }
+.qz-opt.is-wrong { background: #FFA594; border-color: #15171C; color: #15171C; }
+.qz-opt.is-right > i, .qz-opt.is-wrong > i { background: #15171C; color: #fff; }
+.qz .dock { display: flex; justify-content: flex-end; }
+.qz .dock .btn { min-width: 220px; justify-content: center; }
 
-/* ---------- Landing: curriculum preview ---------- */
-.curriculum {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 32px 28px 64px;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 28px;
-  align-items: start;
-}
-@media (max-width: 880px) { .curriculum { grid-template-columns: 1fr; padding: 24px 16px 48px; } }
+/* ---------- "Lesson done" sheet ---------- */
+.done-sheet { width: min(420px, 100vw); margin: auto; border: 0; border-radius: 22px; padding: 28px 20px 20px; background: var(--bg); color: var(--ink); text-align: center; }
+.done-sheet::backdrop { background: rgba(21,23,28,.6); }
+.done-sheet[open] { animation: done-in .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes done-in { from { transform: translateY(40px); opacity: 0; } }
+.done-tick { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: #C5F82A; color: #15171C; display: grid; place-items: center; }
+.done-sheet h2 { font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+.done-sheet p { font-size: 17px; color: var(--ink-soft); margin-top: 6px; }
+.done-sheet .qz-bars { margin: 18px 0; }
+.done-sheet .btn { width: 100%; justify-content: center; white-space: normal; min-height: 54px; height: auto; }
+.done-sheet .done-back { margin-top: 4px; min-height: 46px; background: none; border: 0; }
 
-.curriculum-section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 28px;
-}
-.curriculum-section h2 {
-  font-weight: 800;
-  font-size: 24px;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
-}
-
-.curr-list { list-style: none; display: flex; flex-direction: column; }
-.curr-item {
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-.curr-item:last-child { border-bottom: 0; }
-.curr-num {
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  display: grid; place-items: center;
-  font-size: 13px; font-weight: 700;
-  flex-shrink: 0;
-}
-.curr-info { flex: 1; min-width: 0; }
-.curr-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
-.curr-type {
-  font-family: var(--font-mono); font-size: 11px;
-  color: var(--muted);
-  
-  margin-top: 2px;
-}
-.curr-icon { color: var(--muted-soft); font-size: 16px; flex-shrink: 0; }
-
-.about-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 28px;
-}
-.about-card h3 {
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.015em;
-  margin-bottom: 12px;
-}
-.about-card .instructor-row {
-  display: flex; align-items: center; gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-.about-card .instructor-avatar {
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  background: var(--accent);
-  display: grid; place-items: center;
-  font-weight: 800;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-.about-card .instructor-name { font-weight: 600; font-size: 15px; }
-.about-card .instructor-role { font-size: 12px; color: var(--muted); }
-
-/* ===========================================================
-   PLAYER VIEW (enrolled)
-   =========================================================== */
-
-/* Top bar above player — shows on enrolled view, replaces big hero */
-.player-topbar {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 16px 28px 8px;
-  display: flex; align-items: center; gap: 14px;
-}
-@media (max-width: 700px) {
-  .player-topbar { padding: 12px 16px 4px; gap: 10px; }
-}
-.player-topbar .back-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 500;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.player-topbar .back-link:hover { color: var(--ink); }
-.player-topbar .course-title-mini {
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex: 1;
-  min-width: 0;
-}
-.player-topbar .lesson-counter {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-  
-  white-space: nowrap;
-}
-
-/* Layout: video + side rail on desktop, video + collapsible list on mobile */
-.player-layout {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 8px 28px 120px;  /* extra bottom padding for sticky bar on mobile */
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 24px;
-  align-items: start;
-}
 @media (max-width: 980px) {
-  .player-layout {
-    grid-template-columns: 1fr;
-    padding: 8px 16px 120px;
-    gap: 16px;
-  }
+  .lp { grid-template-columns: minmax(0, 1fr); }
+  .lp-side { display: none; }  /* the journey is one tap back */
 }
-@media (min-width: 981px) {
-  .player-layout { padding-bottom: 64px; }  /* no need for sticky-bar room on desktop */
+@media (max-width: 880px) {
+  .cj { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 0 24px; }
+  .cj-head { position: static; border-radius: 0; padding: 6px 16px 18px; gap: 8px; }
+  .cj-title h1 { font-size: 28px; }
+  /* On a phone this button sits on the page, not on the coloured head */
+  :root[data-theme="dark"] .cj-head .dock .btn { background: #C5F82A; border-color: #C5F82A; color: #15171C; }
+  .cj-desc { -webkit-line-clamp: 2; }
+  .steps { padding: 0 8px; }
+  .lp { padding: 0 0 24px; }
+  .lp-top { margin: 0; padding: 0 16px 0 6px; }
+  .lp-stage { border-radius: 0; }
+  /* The PDF reader has its own button at the thumb, so ours sits under the title */
+  .app .lp.is-pdf .dock { position: static; padding: 0; border: 0; }
+  .lp.is-pdf .lp-info { flex-direction: column; align-items: stretch; }
+  .lp-info, .lp-rows { margin-left: 16px; margin-right: 16px; }
+  .qz { padding: 8px 16px 20px; background: var(--bg); min-height: calc(100dvh - 150px); }
+  .qz-opts { grid-template-columns: 1fr; margin-top: auto; }
+  .qz .dock { display: block; }
+  .done-sheet { margin-bottom: 0; width: 100vw; max-width: 100vw; border-radius: 22px 22px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
 
-.player-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  display: flex; flex-direction: column;
-}
-.player-frame {
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: #000;
-  border: 0;
-  display: block;
-}
+/* ---------- PDF lessons ---------- */
 .pdf-wrap {
   position: relative;
   background: var(--bg);
@@ -376,345 +281,9 @@ body.no-scroll { overflow: hidden; }
   .pdf-wrap:fullscreen .pdfr-stage, .pdf-fake-fullscreen .pdfr-stage { height: calc(100vh - 150px); }
 }
 
-.player-meta {
-  padding: 22px 26px;
-}
-@media (max-width: 700px) { .player-meta { padding: 18px 20px; } }
-.lesson-steps { display: flex; gap: 4px; margin-bottom: 16px; }
-.lesson-steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--border-strong); }
-.lesson-steps i.d { background: var(--ink); }
-.lesson-steps i.c { background: var(--accent); box-shadow: inset 0 0 0 1px rgba(21,23,28,0.15); }
-.player-meta .lesson-h {
-  font-weight: 700;
-  font-size: clamp(22px, 2.8vw, 30px);
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-  margin-bottom: 6px;
-}
-.player-meta .lesson-sub {
-  font-size: 14px;
-  color: var(--muted);
-  
-  margin-bottom: 16px;
-}
-
-/* Desktop action row inside player-card */
-.player-actions-desktop {
-  display: flex; gap: 10px; flex-wrap: wrap;
-}
-@media (max-width: 980px) { .player-actions-desktop { display: none; } }
-
-/* ---------- Sidebar (desktop) ---------- */
-.lesson-rail {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 22px;
-  position: sticky; top: 16px;
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-}
-@media (max-width: 980px) { .lesson-rail { position: static; max-height: none; } }
-
-.lesson-rail h4 {
-  font-size: 12px;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-
-/* progress strip in rail */
-.rail-progress {
-  margin-bottom: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
-}
-.progress-bar {
-  height: 8px;
-  background: var(--bg);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-.progress-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-  transition: width .4s ease;
-}
-.progress-text {
-  font-size: 12px; color: var(--muted);
-  font-family: var(--font-mono);
-  
-}
-
-.lesson-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.lesson-item {
-  display: flex; align-items: flex-start; gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background .12s;
-  border: 1px solid transparent;
-}
-.lesson-item:hover { background: var(--bg); }
-.lesson-item.active { background: var(--bg); border-color: var(--ink); }
-.lesson-item.done .lesson-marker { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-.lesson-marker {
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  display: grid; place-items: center;
-  font-size: 11px; font-weight: 700;
-  background: var(--surface);
-  flex-shrink: 0;
-}
-.lesson-info { flex: 1; min-width: 0; }
-.lesson-title {
-  font-size: 14px; font-weight: 600;
-  line-height: 1.3;
-  margin-bottom: 2px;
-}
-.lesson-type {
-  font-family: var(--font-mono); font-size: 10px;
-  color: var(--muted);
-  
-}
-
-/* ---------- Mobile collapsible lesson drawer ---------- */
-.lesson-drawer {
-  display: none;  /* mobile only via media */
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-}
-@media (max-width: 980px) { .lesson-drawer { display: block; } .lesson-rail { display: none; } }
-
-.drawer-toggle {
-  width: 100%;
-  background: var(--surface);
-  border: 0;
-  padding: 16px 20px;
-  display: flex; align-items: center; justify-content: space-between;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 15px;
-}
-.drawer-toggle .chev { transition: transform .2s; }
-.drawer-toggle.open .chev { transform: rotate(180deg); }
-.drawer-body {
-  display: none;
-  padding: 0 16px 16px;
-  border-top: 1px solid var(--border);
-}
-.drawer-body.open { display: block; }
-.drawer-body .rail-progress { margin: 16px 0; padding-bottom: 16px; }
-
-/* ---------- Sticky action bar (mobile only) ---------- */
-.action-bar {
-  display: none;  /* mobile only */
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 12px 16px;
-  z-index: 50;
-  box-shadow: 0 -4px 16px -8px rgba(0,0,0,0.12);
-  gap: 10px;
-}
-@media (max-width: 980px) { .action-bar { display: flex; } }
-/* Lesson player is a focus view: the action bar replaces the app tab bar */
-.action-bar { z-index: 95; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
-body:has(.action-bar) .tabbar { display: none; }
-
-.action-bar .btn {
-  flex: 1;
-  justify-content: center;
-  padding: 14px 16px;
-  font-size: 15px;
-}
-.action-bar .btn-mark {
-  background: var(--ink);
-  color: var(--surface);
-}
-.action-bar .btn-mark.done {
-  background: var(--accent);
-  color: var(--ink);
-}
-.action-bar .btn-next {
-  background: var(--bg);
-  color: var(--ink);
-  border: 1px solid var(--border);
-}
-.action-bar .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* ---------- Quiz ---------- */
-.quiz-card {
-  padding: 32px 26px;
-}
-@media (max-width: 700px) { .quiz-card { padding: 24px 20px; } }
-
-.quiz-head {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-.quiz-status-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(197, 248, 42, 0.2);
-  color: var(--accent-deep);
-  border: 1px solid var(--accent);
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: -0.01em;
-}
-.quiz-status-icon {
-  display: inline-grid; place-items: center;
-  width: 16px; height: 16px;
-  background: var(--accent); color: var(--ink);
-  border-radius: 50%; font-size: 10px; font-weight: 800;
-}
-
-.quiz-question {
-  font-weight: 700;
-  font-size: clamp(20px, 2.4vw, 26px);
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  margin-bottom: 8px;
-}
-.quiz-hint {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin-bottom: 22px;
-}
-.quiz-options { display: flex; flex-direction: column; gap: 10px; }
-.quiz-opt {
-  text-align: left;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 16px 20px;
-  font-size: 15px; font-weight: 500;
-  cursor: pointer;
-  display: flex; align-items: center; gap: 14px;
-  transition: all .15s;
-}
-.quiz-opt:disabled { cursor: default; }
-.quiz-opt:not(:disabled):hover { border-color: var(--ink); }
-.quiz-opt.selected { border-color: var(--ink); background: var(--bg); }
-.quiz-opt.correct { border-color: var(--accent); background: rgba(197, 248, 42, 0.22); }
-.quiz-opt.wrong { border-color: var(--danger); background: rgba(232, 74, 42, 0.08); }
-.quiz-opt-text { flex: 1; line-height: 1.4; }
-.quiz-opt-marker {
-  width: 26px; height: 26px;
-  border-radius: 50%;
-  background: var(--bg);
-  display: grid; place-items: center;
-  font-weight: 700; font-size: 12px;
-  flex-shrink: 0;
-  transition: background .2s, color .2s;
-}
-.quiz-opt.correct .quiz-opt-marker { background: var(--accent); }
-.quiz-opt.wrong .quiz-opt-marker { background: var(--danger); color: var(--surface); }
-
-/* Inline feedback message after answering */
-.quiz-feedback {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  font-size: 14px;
-  line-height: 1.45;
-  animation: quizFadeIn .25s ease;
-}
-.quiz-feedback strong {
-  display: block;
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 2px;
-}
-.quiz-feedback-sub {
-  display: block;
-  font-size: 13px;
-  opacity: 0.78;
-  margin-top: 2px;
-}
-.quiz-feedback.correct {
-  background: rgba(197, 248, 42, 0.18);
-  color: var(--ink);
-  border: 1px solid var(--accent);
-}
-.quiz-feedback.wrong {
-  background: rgba(232, 74, 42, 0.08);
-  color: var(--ink);
-  border: 1px solid rgba(232, 74, 42, 0.4);
-}
-.quiz-feedback-icon {
-  display: inline-grid; place-items: center;
-  width: 26px; height: 26px;
-  border-radius: 50%;
-  font-weight: 800;
-  font-size: 13px;
-  flex-shrink: 0;
-}
-.quiz-feedback.correct .quiz-feedback-icon { background: var(--accent); color: var(--ink); }
-.quiz-feedback.wrong .quiz-feedback-icon { background: var(--danger); color: var(--surface); }
-
-@keyframes quizFadeIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.quiz-retry-row {
-  display: flex;
-  margin-top: 14px;
-}
-.quiz-retry-row .btn { flex: 0 0 auto; }
-
-/* multi-question progress indicator */
-.quiz-progress-row {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; margin-bottom: 18px;
-  flex-wrap: wrap;
-}
-.quiz-progress-text {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  
-}
-.quiz-progress-dots {
-  display: flex; gap: 6px;
-}
-.q-dot {
-  width: 24px; height: 4px;
-  border-radius: 2px;
-  background: var(--border);
-  transition: background .2s;
-}
-.q-dot.answered { background: var(--accent); }
-.q-dot.active { background: var(--ink); }
-
-/* quiz nav row — try again + next question */
-.quiz-nav-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-.quiz-nav-row .btn { flex: 0 0 auto; }
-
 /* ---------- Completion scoreboard ---------- */
 .scoreboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.scoreboard > section { margin: 0; }
 .sb-score {
   background: var(--ink); color: var(--surface);
   border-radius: 24px; padding: 30px;
@@ -756,9 +325,7 @@ body:has(.action-bar) .tabbar { display: none; }
   .sb-cert { padding: 16px; }
 }
 
-/* ---------- Completion card ---------- */
-
-/* Completed-only view: shown when course is done and user hasn't entered review mode */
+/* ---------- 3. Results ---------- */
 .completed-only-wrap {
   max-width: var(--max-w);
   margin: 0 auto;
@@ -771,192 +338,6 @@ body:has(.action-bar) .tabbar { display: none; }
   justify-content: center;
 }
 
-/* Review-mode banner: shown when re-entering the player after completion */
-.review-banner {
-  background: rgba(197, 248, 42, 0.18);
-  border: 1px solid var(--accent);
-  color: var(--ink);
-  border-radius: 14px;
-  padding: 12px 18px;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 14px;
-}
-.review-banner strong { font-weight: 700; }
-.completion-card {
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: var(--radius-card);
-  padding: 0;
-  margin-bottom: 20px;
-  overflow: hidden;
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  align-items: stretch;
-}
-@media (max-width: 760px) {
-  .completion-card { grid-template-columns: 1fr; }
-}
-
-.completion-text {
-  padding: 32px 36px;
-  display: flex; flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-}
-@media (max-width: 760px) { .completion-text { padding: 28px 24px 20px; } }
-.completion-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-.completion-eyebrow .dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent);
-}
-.completion-card h3 {
-  font-weight: 800;
-  font-size: clamp(24px, 3.2vw, 30px);
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  margin-bottom: 8px;
-}
-.completion-card .completion-sub {
-  font-size: 14px;
-  color: rgba(255,255,255,0.72);
-  line-height: 1.5;
-  margin-bottom: 18px;
-  max-width: 36ch;
-}
-
-.cert-id-chip {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.14);
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  
-  margin-bottom: 18px;
-  width: fit-content;
-}
-.cert-id-chip .cert-id-label {
-  color: rgba(255,255,255,0.55);
-}
-.cert-id-chip strong {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.completion-actions {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  margin-top: 4px;
-}
-.completion-actions .btn { padding: 12px 20px; font-size: 14px; }
-.completion-actions .btn-primary {
-  background: var(--accent);
-  color: var(--ink);
-  border: 0;
-}
-.completion-actions .btn-primary:hover { background: var(--accent-deep); }
-.completion-actions .btn-secondary {
-  background: transparent;
-  color: var(--surface);
-  border: 1px solid rgba(255,255,255,0.2);
-}
-.completion-actions .btn-secondary:hover { background: rgba(255,255,255,0.08); }
-
-/* Visual side — preview of the cert */
-.completion-preview {
-  background: var(--accent);
-  color: var(--ink);
-  padding: 28px 24px;
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  position: relative;
-  overflow: hidden;
-  min-height: 220px;
-}
-@media (max-width: 760px) {
-  .completion-preview { min-height: 180px; padding: 24px 22px; }
-}
-/* dot pattern */
-.completion-preview::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(10,10,10,0.18) 1px, transparent 1px);
-  background-size: 14px 14px;
-  opacity: 0.5;
-}
-.cert-mini-card {
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 18px 20px;
-  width: 100%;
-  max-width: 240px;
-  position: relative;
-  z-index: 1;
-  box-shadow: 0 6px 24px -8px rgba(0,0,0,0.18);
-  transform: rotate(-2deg);
-  transition: transform .25s;
-}
-.cert-mini-card:hover { transform: rotate(0deg) translateY(-2px); }
-.cert-mini-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  
-  color: var(--muted);
-  margin-bottom: 10px;
-  text-align: center;
-}
-.cert-mini-line {
-  width: 38px; height: 1px; background: var(--ink);
-  margin: 0 auto 10px;
-}
-.cert-mini-name {
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: -0.015em;
-  text-align: center;
-  margin-bottom: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cert-mini-name-bg {
-  display: inline-block;
-  background: var(--accent);
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-.cert-mini-course {
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-bottom: 12px;
-}
-.cert-mini-foot {
-  display: flex; justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  color: var(--muted);
-  
-  border-top: 1px solid var(--border);
-  padding-top: 8px;
-}
-
 .empty-state-card {
   padding: 56px 24px;
   text-align: center;
@@ -965,42 +346,11 @@ body:has(.action-bar) .tabbar { display: none; }
 .empty-state-card h3 { font-weight: 700; font-size: 22px; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.02em; }
 
 /* ---- Completion card: light, matches the certificate ---- */
-.completion-card { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--border); border-radius: 24px !important; }
-.completion-eyebrow { color: var(--ink-soft) !important; font-size: 14px !important; font-weight: 600; }
-.completion-eyebrow .dot { width: 10px !important; height: 10px !important; background: var(--accent) !important; box-shadow: 0 0 0 1px rgba(21,23,28,0.2); }
-.completion-card h3 { font-weight: 700 !important; }
-.completion-card .completion-sub { color: var(--ink-soft) !important; font-size: 15px !important; }
-.cert-id-chip { background: var(--bg) !important; border-color: var(--border) !important; border-radius: 10px !important; font-size: 14px !important; }
-.cert-id-chip .cert-id-label { color: var(--muted) !important; }
-.cert-id-chip strong { color: var(--ink) !important; font-family: ui-monospace, monospace; letter-spacing: .04em; }
-.completion-actions .btn { height: 46px; padding: 0 18px !important; font-size: 15px !important; }
-.completion-actions .btn-primary { background: var(--ink) !important; color: var(--surface) !important; }
-.completion-actions .btn-primary:hover { background: #2A2D35 !important; }
-.completion-actions .btn-secondary { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--border-strong) !important; }
-.completion-preview { background: var(--bg) !important; border-left: 1px solid var(--border); }
-@media (max-width: 760px) { .completion-preview { border-left: 0; border-top: 1px solid var(--border); } }
-.completion-preview::before { display: none; }
-.cert-mini {
-  position: relative; width: 100%; max-width: 320px; aspect-ratio: 1600 / 1131;
-  background: #FAFAF7; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden;
-  padding: 14px 16px 18px; display: flex; flex-direction: column;
-  box-shadow: var(--shadow-lift); transform: rotate(-1.5deg);
-}
-.cm-top { display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; }
-.cm-logo { display: inline-flex; align-items: center; gap: 4px; }
-.cm-logo span { width: 14px; height: 14px; border-radius: 4px; background: var(--ink); color: var(--accent); display: grid; place-items: center; font-size: 8px; }
-.cm-badge { background: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 8px; font-weight: 650; }
-.cm-label { margin-top: auto; font-size: 8px; color: var(--muted); }
-.cm-name { font-size: 26px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cm-course { margin-top: 6px; padding-left: 7px; border-left: 3px solid var(--accent); font-size: 11px; font-weight: 600; color: var(--ink-soft); }
-.cm-foot { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border-strong); display: flex; justify-content: space-between; align-items: flex-end; font-size: 8px; font-family: ui-monospace, monospace; }
-.cm-qr { width: 22px; height: 22px; background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 6px 6px; border-radius: 2px; }
-.cm-band { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); }
 /* Dark theme: ink and lime panels keep their light-theme colours */
-:root[data-theme="dark"] :is(.about-card .instructor-avatar, .pdf-fake-fullscreen, .lesson-item.done .lesson-marker, .action-bar .btn-mark, .action-bar .btn-mark.done, .quiz-status-icon, .quiz-opt.correct .quiz-opt-marker, .quiz-feedback.correct .quiz-feedback-icon, .sb-score, .completion-card, .completion-eyebrow .dot, .completion-preview, .cert-mini-line, .cert-mini-name-bg, .cm-logo span, .cm-badge, .cm-band) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
+:root[data-theme="dark"] :is(.pdf-fake-fullscreen, .sb-score) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
-<body>
+<body class="app">
 
 <div class="page">
   <nav class="nav">
@@ -1034,12 +384,12 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261222-b';
+  import { paintNavEarly } from './js/util.js?v=20261223-a';
   paintNavEarly({ currentPage: 'course' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261222-b';
+  import { setupNav } from './js/util.js?v=20261223-a';
   setupNav();
 </script>
 <script type="module">
@@ -1049,9 +399,10 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261222-b';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr, icon } from './js/util.js?v=20261223-a';
 import { sendLead } from './js/forms.js?v=20261021-a';
-import { mountVideo } from './js/video.js?v=20261222-c';
+import { mountVideo } from './js/video.js?v=20261223-b';
+import { courseLook, coursePictureHtml } from './js/course-look.js?v=20261223-a';
 import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 
 setupNav();
@@ -1062,8 +413,9 @@ const root = document.getElementById('root');
 let currentUser = null;
 let course = null;
 let enrollment = null;
+let view = 'journey';        // 'journey' or 'lesson'
 let activeLessonIdx = 0;
-let reviewMode = false;  // when course is complete, set to true to re-show the lesson player for review
+let reviewMode = false;      // course finished, but looking at its lessons again
 let gameReady = Promise.resolve(null);  // { user, game } once loaded
 let gameState = null;
 let lastCompletion = null;  // XP, level-up and badges from the moment the course was finished
@@ -1128,6 +480,7 @@ async function loadCourse() {
           const next = course.lessons.findIndex(l => !done.has(l.id));
           if (next > 0) activeLessonIdx = next;
         }
+        readAddress();
       } catch (err) {
         console.warn('[enrollment fetch]', err.code, err.message);
         enrollment = null;
@@ -1155,36 +508,55 @@ function progress() {
   return Math.round((done / course.lessons.length) * 100);
 }
 
+/** Index of the first lesson still to do, or -1. */
+function nextIdx() {
+  const done = completedLessons();
+  return course.lessons.findIndex(l => !done.has(l.id));
+}
+
+// Each lesson has its own address, so the phone's Back button goes from a
+// lesson to the journey instead of leaving the course.
+const address = (lesson) => `course.html?id=${encodeURIComponent(courseId)}${lesson ? `&lesson=${encodeURIComponent(lesson.id)}` : ''}`;
+function readAddress() {
+  const i = isEnrolled() ? course.lessons.findIndex(l => l.id === getQueryParam('lesson')) : -1;
+  view = i >= 0 ? 'lesson' : 'journey';
+  if (i >= 0) { activeLessonIdx = i; reviewMode = !!enrollment.completed; }
+}
+window.addEventListener('popstate', () => { if (course) { closeDoneSheet(); readAddress(); show(); } });
+
+function show() {
+  render();
+  window.scrollTo(0, 0);
+}
+function openLesson(i) {
+  // Lesson to lesson replaces the address: Back always means "the journey"
+  if (view === 'lesson') history.replaceState(history.state, '', address(course.lessons[i]));
+  else history.pushState({ fromJourney: true }, '', address(course.lessons[i]));
+  view = 'lesson';
+  activeLessonIdx = i;
+  show();
+}
+function openJourney() {
+  if (history.state?.fromJourney) { history.back(); return; }  // popstate draws it
+  history.replaceState(null, '', address());
+  view = 'journey';
+  show();
+}
+
 function render() {
   if (!course) return;
 
-  if (isEnrolled()) {
-    renderPlayerView();
-  } else {
-    renderLandingView();
-  }
+  if (isEnrolled() && enrollment.completed && !reviewMode) renderResults();
+  else if (view === 'lesson') renderLesson();
+  else renderJourney();
 
   // Wire up handlers
-  document.querySelectorAll('.lesson-item').forEach((el, i) => {
-    el.addEventListener('click', () => {
-      if (!isEnrolled()) { toast('Enroll first to access lessons', 'error'); return; }
-      activeLessonIdx = i % course.lessons.length;  // the list is on the page twice: phone drawer, then side rail
-      render();
-      // close drawer if open (mobile)
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-
+  root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openLesson(Number(b.dataset.open))));
+  root.querySelectorAll('[data-journey]').forEach(b => b.addEventListener('click', openJourney));
+  root.querySelectorAll('[data-results]').forEach(b => b.addEventListener('click', () => { reviewMode = false; history.replaceState(null, '', address()); show(); }));
   document.getElementById('enroll-btn')?.addEventListener('click', enroll);
-  document.getElementById('enroll-btn-2')?.addEventListener('click', enroll);
-  document.querySelectorAll('[id^="mark-done-btn"]').forEach(b => b.addEventListener('click', markCurrentLessonDone));
-  document.querySelectorAll('[id^="next-lesson-btn"]').forEach(b => b.addEventListener('click', goToNextLesson));
-  document.getElementById('download-cert-btn')?.addEventListener('click', generateCertificate);
-  document.getElementById('exit-review-btn')?.addEventListener('click', () => {
-    reviewMode = false;
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  document.getElementById('mark-done-btn')?.addEventListener('click', () => markLessonDone(course.lessons[activeLessonIdx].id));
+  if (document.getElementById('qz')) wireQuiz();
 
   // PDF fullscreen toggle
   const fsBtn = document.getElementById('pdf-fullscreen-btn');
@@ -1237,7 +609,7 @@ function render() {
     import('./js/pdf-reader.js?v=20261026-a').then(m => m.mountPdfReader(pdfEl, {
       url: src, title: lesson.title || 'PDF', done, xp: XP.lesson,
       doneLabel: done ? 'Next lesson' : !next ? 'Done · finish the course' : next.type === 'quiz' ? 'Done · start the quick check' : 'Done · next lesson',
-      onDone: done ? (next ? goToNextLesson : null) : markCurrentLessonDone,
+      onDone: !done ? () => markLessonDone(lesson.id, { sheet: false }) : next ? () => openLesson(activeLessonIdx + 1) : null,
       fallback: () => pdfFallbackHtml(lesson.bunnyUrl)
     })).catch(err => { console.warn(err); pdfEl.innerHTML = pdfFallbackHtml(lesson.bunnyUrl); });
   }
@@ -1248,304 +620,133 @@ function render() {
     mountVideo(muxEl, { courseId, lessonId: lesson.id }, lesson.title);
   }
 
-  // Drawer toggle (mobile)
-  document.getElementById('drawer-toggle')?.addEventListener('click', () => {
-    const t = document.getElementById('drawer-toggle');
-    const b = document.getElementById('drawer-body');
-    t.classList.toggle('open');
-    b.classList.toggle('open');
-  });
-
-  // Quiz handlers
-  document.querySelectorAll('.quiz-opt').forEach(btn => {
-    btn.addEventListener('click', () => handleQuizAnswer(btn));
-  });
-
-  // Auto-scroll active lesson into view in desktop rail
-  const activeEl = document.querySelector('.lesson-rail .lesson-item.active');
-  activeEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 /* ======================================================
-   LANDING VIEW — for unenrolled users (and signed-out)
+   JOURNEY: the whole course as one line of steps
    ====================================================== */
-function renderLandingView() {
-  const lessonCount = course.lessons.length;
-  const totalMin = course.lessons.reduce((s, l) => s + (Number(l.duration) || 0), 0);
+const KIND = { video: 'Video', pdf: 'Reading', quiz: 'Quick check' };
 
-  const hasHero = !!course.heroImageUrl;
-  const heroStyle = hasHero
-    ? `style="--hero-img: url('${escapeHtml(course.heroImageUrl)}');"`
-    : '';
+/** One step per lesson, then the certificate. `openIdx` is the lesson on screen, if any. */
+function stepsHtml(openIdx = -1) {
+  const done = completedLessons();
+  const now = isEnrolled() ? nextIdx() : -1;
+  const steps = course.lessons.map((l, i) => {
+    const isDone = done.has(l.id);
+    const type = l.type || 'video';
+    const n = type === 'quiz' ? getQuizQuestions(l).length : 0;
+    const note = i === openIdx ? 'You are here'
+      : n ? `${n} question${n === 1 ? '' : 's'}`
+      : `${KIND[type] || 'Lesson'}${l.duration ? `, ${l.duration} min` : ''}`;
+    const inner = `<span class="step-dot" aria-hidden="true">${isDone ? icon('check', 18) : i === now ? icon('play', 16) : type === 'quiz' ? '?' : i + 1}</span>
+      <span class="step-text"><span class="step-name">${escapeHtml(l.title || 'Untitled lesson')}</span>${isDone && i !== openIdx ? '<span class="sr-only">Done</span>' : `<span class="step-note">${note}</span>`}</span>`;
+    const cls = [isDone && 'is-done', (now < 0 ? isDone : i < now) && 'is-past', i === now && 'is-now', i === openIdx && 'is-open'].filter(Boolean).join(' ');
+    return `<li class="step ${cls}">${isEnrolled()
+      ? `<button type="button" class="step-row" data-open="${i}"${i === openIdx ? ' aria-current="step"' : ''}>${inner}</button>`
+      : `<div class="step-row">${inner}</div>`}</li>`;
+  });
+  const finished = !!enrollment?.completed;
+  const cert = `<span class="step-dot" aria-hidden="true">${icon('cert', 18)}</span>
+    <span class="step-text"><span class="step-name">Certificate</span><span class="step-note">${finished ? 'Ready to download' : course.lessons.length === 1 ? 'After this lesson' : `After all ${course.lessons.length} lessons`}</span></span>`;
+  steps.push(`<li class="step${finished ? ' is-done is-past' : ''}">${finished ? `<button type="button" class="step-row" data-results>${cert}</button>` : `<div class="step-row">${cert}</div>`}</li>`);
+  return `<ol class="steps">${steps.join('')}</ol>`;
+}
 
+function renderJourney() {
+  const total = course.lessons.length;
   const price = coursePrice(course);
-  const enrollBtn = !currentUser
-    ? `<a href="login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&${price ? 'buy' : 'enroll'}=1`)}" class="btn btn-accent">${price ? `Sign up to buy · ${formatInr(price)}` : 'Sign up to enroll'} <span class="arrow">→</span></a>`
-    : `<button id="enroll-btn" class="btn btn-accent">${price ? `Buy for ${formatInr(price)}` : 'Enroll free'} <span class="arrow">→</span></button>`;
+  const mins = courseMinutes(course);
+  const doneCount = course.lessons.filter(l => completedLessons().has(l.id)).length;
+  const now = nextIdx();
+
+  let action = '';
+  if (isEnrolled()) {
+    if (enrollment.completed) action = '<button type="button" class="btn btn-dark btn-lg" data-results>See my certificate</button>';
+    else if (now >= 0) action = `<button type="button" class="btn btn-dark btn-lg" data-open="${now}">${icon('play', 20)}Start lesson ${now + 1}</button>`;
+  } else if (total && !currentUser) {
+    action = `<a href="login.html?signup=1&next=${encodeURIComponent(`course.html?id=${courseId}&${price ? 'buy' : 'enroll'}=1`)}" class="btn btn-dark btn-lg">${price ? `Sign up to buy for ${formatInr(price)}` : 'Sign up free to start'}</a>`;
+  } else if (total) {
+    action = `<button type="button" id="enroll-btn" class="btn btn-dark btn-lg">${price ? `Buy for ${formatInr(price)}` : 'Enroll free'}</button>`;
+  }
+  const facts = [`${total} lesson${total === 1 ? '' : 's'}`, mins ? `${mins} min` : '', price ? `${formatInr(price)}, paid once` : 'free'].filter(Boolean).join(', ');
 
   root.innerHTML = `
-    <section class="course-hero">
-      <header class="course-hero-card ${hasHero ? 'has-hero' : ''} fade-up" ${heroStyle}>
-        <div class="meta">
-          <span class="tag-pill" style="background: var(--accent); color: var(--ink);">${escapeHtml(course.category || 'General')}</span>
-          ${course.instructorName ? `<span class="tag-pill" style="background: rgba(255,255,255,0.1); color: var(--surface); border:1px solid rgba(255,255,255,0.18);">By ${escapeHtml(course.instructorName)}</span>` : ''}
-        </div>
-        <h1>${escapeHtml(course.title)}</h1>
-        <p class="lede">${escapeHtml(course.description || '')}</p>
-        <div class="stats">
-          <div><span class="stat-num">${lessonCount}</span>Lessons</div>
-          ${totalMin ? `<div><span class="stat-num">${totalMin}</span>Minutes</div>` : ''}
-          ${price ? `<div><span class="stat-num">${formatInr(price)}</span>One-time payment</div>` : '<div><span class="stat-num">₹0</span>Free course</div>'}
-        </div>
-        <div class="course-hero-actions">
-          ${enrollBtn}
-        </div>
+    <div class="cj">
+      <header class="cj-head" style="--look:${courseLook(course.category).color}">
+        <a href="courses.html" class="back-btn" aria-label="Back to courses">${icon('back')}</a>
+        <div class="cj-title"><h1>${escapeHtml(course.title || 'Untitled course')}</h1>${coursePictureHtml(course)}</div>
+        ${isEnrolled()
+          ? `<div class="cj-prog"><span aria-hidden="true"><i style="width:${progress()}%"></i></span>${doneCount} of ${total} done</div>`
+          : `${course.description ? `<p class="cj-desc">${escapeHtml(course.description)}</p>` : ''}<p class="cj-facts">${facts}</p>`}
+        ${action ? `<div class="dock">${action}</div>` : ''}
       </header>
-    </section>
-
-    <section class="curriculum">
-      <div class="curriculum-section fade-up delay-1">
-        <h2>What you'll learn</h2>
-        ${lessonCount === 0
-          ? `<p class="text-muted">The instructor hasn't added lessons yet. Check back soon.</p>`
-          : `<ol class="curr-list">${course.lessons.map((l, i) => renderCurriculumItem(l, i)).join('')}</ol>`
-        }
-        <div style="margin-top: 22px;">
-          ${enrollBtn.replace('id="enroll-btn"', 'id="enroll-btn-2"')}
-        </div>
-      </div>
-
-      <aside class="about-card fade-up delay-2">
-        <h3>About this course</h3>
-        <p style="font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 18px;">
-          ${escapeHtml(course.description || 'A practical course built for India\'s retail teams.')}
-        </p>
-        ${course.instructorName ? `
-          <div class="instructor-row" style="border-bottom: 0; padding-top: 0;">
-            <div class="instructor-avatar">${escapeHtml((course.instructorName[0] || 'I').toUpperCase())}</div>
-            <div>
-              <div class="instructor-name">${escapeHtml(course.instructorName)}</div>
-              <div class="instructor-role">Instructor</div>
-            </div>
-          </div>
-        ` : ''}
-      </aside>
-    </section>
-  `;
-}
-
-function renderCurriculumItem(lesson, idx) {
-  const typeLabel = ({video:'Video',pdf:'Reading',quiz:'Quiz'}[lesson.type || 'video'] || 'Lesson');
-  const icon = lesson.type === 'quiz' ? '◇' : (lesson.type === 'pdf' ? '▦' : '▶');
-  return `
-    <li class="curr-item">
-      <div class="curr-num">${idx + 1}</div>
-      <div class="curr-info">
-        <div class="curr-title">${escapeHtml(lesson.title || 'Untitled lesson')}</div>
-        <div class="curr-type">${typeLabel}${lesson.duration ? `, ${lesson.duration} min` : ''}</div>
-      </div>
-      <span class="curr-icon">${icon}</span>
-    </li>
-  `;
+      ${total ? stepsHtml() : `<div class="empty-state-card"><h3>No lessons yet</h3><p>The instructor hasn't added lessons. Check back soon.</p></div>`}
+    </div>`;
 }
 
 /* ======================================================
-   PLAYER VIEW — for enrolled users
+   LESSON: video, PDF or quick check
    ====================================================== */
-/** Links and PDFs the instructor attached to a lesson. */
+/** Links and PDFs the instructor attached to a lesson, as rows. */
 function lessonResourcesHtml(lesson) {
-  const items = (lesson.resources || []).filter(r => /^https?:\/\//i.test(r?.url || ''));
-  if (!items.length) return '';
-  return `
-    <section class="lesson-resources" aria-label="Lesson resources">
-      <h3>Resources</h3>
-      <ul>
-        ${items.map(r => {
-          let where = r.type === 'pdf' ? 'PDF' : '';
-          if (!where) { try { where = new URL(r.url).hostname.replace(/^www\./, ''); } catch {} }
-          return `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
-            <span class="res-icon">${r.type === 'pdf' ? 'PDF' : 'Link'}</span>
-            <span class="res-meta"><strong>${escapeHtml(r.title || where)}</strong><span>${escapeHtml(where)}</span></span>
-            <span class="res-go" aria-hidden="true">↗</span>
-          </a></li>`;
-        }).join('')}
-      </ul>
-    </section>`;
+  return (lesson.resources || []).filter(r => /^https?:\/\//i.test(r?.url || '')).map(r => {
+    let where = r.type === 'pdf' ? 'PDF' : '';
+    if (!where) { try { where = new URL(r.url).hostname.replace(/^www\./, ''); } catch {} }
+    return `<li><a class="lp-row" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${icon(r.type === 'pdf' ? 'doc' : 'link', 26)}
+      <span><small>${escapeHtml(where)}</small><b>${escapeHtml(r.title || where)}</b></span>${icon('next', 20)}</a></li>`;
+  }).join('');
 }
 
-function renderPlayerView() {
-  const lessonCount = course.lessons.length;
-
-  if (lessonCount === 0) {
-    root.innerHTML = `
-      <section class="curriculum" style="grid-template-columns: 1fr;">
-        <div class="curriculum-section">
-          <div class="empty-state-card">
-            <h3>No lessons yet</h3>
-            <p>The instructor hasn't added lessons. Check back soon.</p>
-            <div style="margin-top: 18px;">
-              <a href="courses.html" class="btn btn-dark">Browse other courses <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </div>
-      </section>
-    `;
-    return;
-  }
-
-  // ============================================================
-  // Course completed — show only the completion card. Hide the
-  // lesson player, sidebar, drawer, and action bar entirely.
-  // The user can click "Review lessons" to go back into the player.
-  // ============================================================
-  if (enrollment?.completed && !reviewMode) {
-    root.innerHTML = `
-      <div class="player-topbar">
-        <a href="courses.html" class="back-link">←</a>
-        <span class="course-title-mini">${escapeHtml(course.title)}</span>
-        <span class="lesson-counter">Completed</span>
-      </div>
-      <div class="completed-only-wrap">
-        ${renderScoreboard()}
-        <div class="completed-review-row">
-          <button id="review-lessons-btn" class="btn btn-light btn-sm">Review lessons</button>
-          <a href="courses.html" class="btn btn-light btn-sm">Browse more courses</a>
-        </div>
-      </div>
-    `;
-
-    document.getElementById('download-cert-btn')?.addEventListener('click', generateCertificate);
-    hydrateScoreboard();
-    document.getElementById('review-lessons-btn')?.addEventListener('click', () => {
-      reviewMode = true;
-      activeLessonIdx = 0;  // start review from the first lesson
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    return;
-  }
-
+function renderLesson() {
   const lesson = course.lessons[activeLessonIdx];
   const done = completedLessons().has(lesson.id);
-  const pct = progress();
-  const doneCount = course.lessons.filter(l => completedLessons().has(l.id)).length;
+  const next = course.lessons[activeLessonIdx + 1];
+  const total = course.lessons.length;
+  const isQuiz = lesson.type === 'quiz';
+  const stage = isQuiz ? renderQuiz(lesson, done)
+    : lesson.type === 'pdf' ? renderPdfPlayer(lesson)
+    : '<div class="player-frame" id="mux-video"></div>';  // filled in by mountVideo
 
-  let playerBody = '';
-  if (lesson.type === 'pdf') {
-    playerBody = renderPdfPlayer(lesson);
-  } else if (lesson.type === 'quiz') {
-    playerBody = renderQuiz(lesson, done);
-  } else {
-    playerBody = `<div class="player-frame" id="mux-video"></div>`;  // filled in by mountVideo
-  }
-
-  const lessonsListHtml = course.lessons.map((l, i) => renderLessonItem(l, i)).join('');
-  const progressBlock = `
-    <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%;"></div></div>
-    <div class="progress-text">${doneCount} of ${lessonCount} done · ${pct}%</div>
-  `;
-
-  const hasNextLesson = activeLessonIdx < lessonCount - 1;
+  const action = !done ? `<button type="button" id="mark-done-btn" class="btn btn-lg lp-done">${icon('check', 22)}Mark as done</button>`
+    : next ? `<button type="button" class="btn btn-dark btn-lg" data-open="${activeLessonIdx + 1}">Next lesson</button>`
+    : '<button type="button" class="btn btn-dark btn-lg" data-journey>Back to the course</button>';
+  const rows = lessonResourcesHtml(lesson) + (next && !done && !isQuiz
+    ? `<li><button type="button" class="lp-row" data-open="${activeLessonIdx + 1}">${icon('play', 24)}<span><small>Up next</small><b>${escapeHtml(next.title || 'Untitled lesson')}</b></span>${icon('next', 20)}</button></li>` : '');
 
   root.innerHTML = `
-    <div class="player-topbar">
-      <a href="courses.html" class="back-link">←</a>
-      <span class="course-title-mini">${escapeHtml(course.title)}</span>
-      <span class="lesson-counter">${activeLessonIdx + 1}/${lessonCount}</span>
-    </div>
-
-    <div class="player-layout">
+    <div class="lp${lesson.type === 'pdf' ? ' is-pdf' : ''}">
       <main>
-        ${enrollment?.completed && reviewMode ? `
-          <div class="review-banner">
-            <span><strong>Review mode</strong> — you've already completed this course. Browse any lesson freely.</span>
-            <button id="exit-review-btn" class="btn btn-light btn-sm">↩ Back to completion</button>
-          </div>
-        ` : ''}
-
-        <div class="player-card">
-          ${playerBody}
-          <div class="player-meta">
-            <div class="lesson-steps" aria-hidden="true">${course.lessons.map((l, i) => `<i class="${i === activeLessonIdx ? 'c' : (completedLessons().has(l.id) ? 'd' : '')}"></i>`).join('')}</div>
-            <div class="lesson-sub" style="margin-bottom:4px">Lesson ${activeLessonIdx + 1} of ${course.lessons.length}</div>
-            <div class="lesson-h">${escapeHtml(lesson.title)}</div>
-            <div class="lesson-sub">${({video:'Video',pdf:'Reading',quiz:'Quiz'}[lesson.type || 'video'] || 'Lesson')}${lesson.duration ? `, ${lesson.duration} min` : ''}</div>
-
-            <div class="player-actions-desktop">
-              ${lesson.type !== 'quiz' ? `
-                <button id="mark-done-btn-d" class="btn ${done ? 'btn-light' : 'btn-dark'}" ${done ? 'disabled' : ''}>
-                  ${done ? '✓ Completed' : 'Mark as done'}
-                </button>
-              ` : ''}
-              <button id="next-lesson-btn-d" class="btn btn-light" ${!hasNextLesson ? 'disabled' : ''}>
-                Next lesson <span class="arrow">→</span>
-              </button>
-            </div>
-            ${lessonResourcesHtml(lesson)}
-          </div>
-        </div>
-
-        <!-- mobile lesson drawer -->
-        <div class="lesson-drawer" style="margin-top: 12px;">
-          <button id="drawer-toggle" class="drawer-toggle" aria-expanded="false">
-            <span>Lessons (${doneCount}/${lessonCount})</span>
-            <span class="chev">▾</span>
-          </button>
-          <div id="drawer-body" class="drawer-body">
-            <div class="rail-progress">${progressBlock}</div>
-            <ul class="lesson-list">${lessonsListHtml}</ul>
-          </div>
-        </div>
+        <div class="lp-top"><button type="button" class="back-btn" data-journey aria-label="Back to the course">${icon('back')}</button><span>${escapeHtml(isQuiz ? lesson.title || 'Quick check' : course.title || '')}</span></div>
+        <div class="lp-stage">${stage}</div>
+        ${isQuiz ? '' : `<div class="lp-info">
+          <div><p>Lesson ${activeLessonIdx + 1} of ${total}${done ? ', done' : ''}</p><h1>${escapeHtml(lesson.title || 'Untitled lesson')}</h1></div>
+          <div class="dock">${action}</div>
+        </div>`}
+        ${rows ? `<ul class="lp-rows">${rows}</ul>` : ''}
       </main>
-
-      <!-- desktop sidebar -->
-      <aside class="lesson-rail">
-        <div class="rail-progress">
-          <h4>Your progress</h4>
-          ${progressBlock}
-        </div>
-        <h4>Lessons</h4>
-        <ul class="lesson-list">${lessonsListHtml}</ul>
+      <aside class="lp-side" aria-label="Lessons in this course">
+        <h2>${escapeHtml(course.title || '')}</h2>
+        <p>${course.lessons.filter(l => completedLessons().has(l.id)).length} of ${total} done</p>
+        ${stepsHtml(activeLessonIdx)}
       </aside>
-    </div>
-
-    <!-- sticky bottom action bar (mobile only) -->
-    <div class="action-bar">
-      ${lesson.type !== 'quiz' ? `
-        <button id="mark-done-btn-m" class="btn btn-mark ${done ? 'done' : ''}" ${done ? 'disabled' : ''}>
-          ${done ? '✓ Done' : 'Mark complete'}
-        </button>
-      ` : `
-        <button class="btn btn-mark" disabled>${done ? '✓ Quiz answered' : 'Answer quiz above'}</button>
-      `}
-      <button id="next-lesson-btn-m" class="btn btn-next" ${!hasNextLesson ? 'disabled' : ''}>
-        Next
-      </button>
-    </div>
-  `;
+    </div>`;
 }
 
-function goToNextLesson() {
-  if (activeLessonIdx < course.lessons.length - 1) {
-    activeLessonIdx++;
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-}
-
-function renderLessonItem(lesson, idx) {
-  const done = completedLessons().has(lesson.id);
-  const active = idx === activeLessonIdx && isEnrolled();
-  const typeLabel = ({video:'Video',pdf:'Reading',quiz:'Quiz'}[lesson.type || 'video'] || 'Lesson');
-  return `
-    <li class="lesson-item ${active ? 'active' : ''} ${done ? 'done' : ''}">
-      <div class="lesson-marker">${done ? '✓' : (idx + 1)}</div>
-      <div class="lesson-info">
-        <div class="lesson-title">${escapeHtml(lesson.title || 'Untitled lesson')}</div>
-        <div class="lesson-type">${typeLabel}${lesson.duration ? `, ${lesson.duration} min` : ''}</div>
+/* ======================================================
+   RESULTS: score, badge and certificate of a finished course
+   ====================================================== */
+function renderResults() {
+  root.innerHTML = `
+    <div class="completed-only-wrap">
+      <div class="lp-top"><a href="courses.html" class="back-btn" aria-label="Back to courses">${icon('back')}</a><span>${escapeHtml(course.title || '')}</span></div>
+      ${renderScoreboard()}
+      <div class="completed-review-row">
+        <button id="review-lessons-btn" class="btn btn-light">See the lessons again</button>
       </div>
-    </li>
-  `;
+    </div>`;
+  document.getElementById('download-cert-btn')?.addEventListener('click', generateCertificate);
+  document.getElementById('review-lessons-btn')?.addEventListener('click', () => { reviewMode = true; view = 'journey'; show(); });
+  hydrateScoreboard();
 }
 
 /* ============================================================
@@ -1590,14 +791,11 @@ function pdfFallbackHtml(url) {
 }
 
 /* ============================================================
-   Quiz rendering — supports multiple questions per lesson.
-   Questions are shown one at a time with a progress indicator.
-   Lesson is marked done when ALL questions have been answered
-   (right or wrong, consistent with the completion-only model).
-   Migration: if lesson.quiz has the old single-question shape
-   (top-level question/optionA/optionB/correct), wrap it in an
-   array of one for rendering.
+   Quick check: one question at a time. The first answer picked for
+   each question is what the server grades; right or wrong, the
+   lesson is done once every question has been answered.
    ============================================================ */
+/** Quiz questions, in the current and the older single-question format. */
 function getQuizQuestions(lesson) {
   const quiz = lesson.quiz || {};
   if (Array.isArray(quiz.questions) && quiz.questions.length) return quiz.questions;
@@ -1613,85 +811,68 @@ function getQuizQuestions(lesson) {
   return [];
 }
 
-// Per-render quiz state. Reset every time the lesson is rendered.
+// Starts again every time the lesson is opened
 let quizState = null;
 
 function renderQuiz(lesson, done) {
   const questions = getQuizQuestions(lesson);
-  if (!questions.length) {
-    return `
-      <div class="quiz-card">
-        <div class="empty-state-card" style="padding: 36px 12px;">
-          <h3>No quiz set</h3>
-          <p>The instructor hasn't added quiz questions yet.</p>
-        </div>
-      </div>
-    `;
-  }
-
-  // Initialize/reset state for this lesson render
-  quizState = {
-    lessonId: lesson.id,
-    questions,
-    currentIdx: 0,
-    answeredInSession: new Set(),  // tracks indices answered in current session
-    firstPick: new Map(),          // index -> first option picked (graded on the server)
-    wasAlreadyDone: done
-  };
-
-  return `
-    <div class="quiz-card">
-      <div class="quiz-head">
-        <span class="tag-pill">Quick check</span>
-        ${done ? `<span class="quiz-status-pill"><span class="quiz-status-icon">✓</span> Completed</span>` : ''}
-      </div>
-      <div class="quiz-progress" id="quiz-progress">
-        ${renderQuizProgress(0, questions.length)}
-      </div>
-      <div id="quiz-question-area">
-        ${renderQuestionContent(questions[0], 0, questions.length, done)}
-      </div>
-    </div>
-  `;
+  if (!questions.length) return `<div class="empty-state-card"><h3>No questions yet</h3><p>The instructor hasn't added questions to this quick check.</p></div>`;
+  quizState = { lessonId: lesson.id, questions, idx: 0, firstPick: new Map(), wasAlreadyDone: done };
+  return `<div class="qz" id="qz">${questionHtml()}</div>`;
 }
 
-function renderQuizProgress(currentIdx, total) {
-  if (total === 1) return ''; // no progress indicator for single-question
-  const dots = [];
-  for (let i = 0; i < total; i++) {
-    let cls = 'q-dot';
-    if (i === currentIdx) cls += ' active';
-    if (quizState && quizState.answeredInSession.has(i)) cls += ' answered';
-    dots.push(`<span class="${cls}"></span>`);
-  }
+const barsHtml = (total, past, now) => `<div class="qz-bars" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${past(i) ? 'is-past' : i === now ? 'is-now' : ''}"></i>`).join('')}</div>`;
+
+function questionHtml() {
+  const { questions, idx } = quizState;
+  const q = questions[idx];
   return `
-    <div class="quiz-progress-row">
-      <span class="quiz-progress-text">Question ${currentIdx + 1} of ${total}</span>
-      <div class="quiz-progress-dots">${dots.join('')}</div>
+    ${questions.length > 1 ? barsHtml(questions.length, i => i < idx, idx) : ''}
+    <p class="qz-count">${questions.length > 1 ? `Question ${idx + 1} of ${questions.length}` : 'Quick check'}</p>
+    <h1>${escapeHtml(q.question || 'No question')}</h1>
+    <div class="qz-opts">
+      ${['A', 'B'].map(o => `<button type="button" class="qz-opt" data-opt="${o}"><i aria-hidden="true">${o}</i><span><b>${escapeHtml(q[`option${o}`] || '')}</b><small></small></span></button>`).join('')}
     </div>
-  `;
+    <p class="sr-only" role="status" id="qz-say"></p>
+    <div class="dock"><button type="button" class="btn btn-dark btn-lg" id="qz-next" disabled>Pick one</button></div>`;
 }
 
-function renderQuestionContent(q, idx, total, done) {
-  const hint = done
-    ? "You've already finished this quiz — try as many times as you like."
-    : (idx === 0 ? "Pick the answer you think is right. You'll see the correct answer after picking." : "Keep going — pick your answer.");
-  return `
-    <h2 class="quiz-question">${escapeHtml(q.question || 'No question')}</h2>
-    <p class="quiz-hint">${hint}</p>
-    <div class="quiz-options" id="quiz-options" data-q-idx="${idx}">
-      <button class="quiz-opt" data-opt="A">
-        <span class="quiz-opt-marker">A</span>
-        <span class="quiz-opt-text">${escapeHtml(q.optionA || '')}</span>
-      </button>
-      <button class="quiz-opt" data-opt="B">
-        <span class="quiz-opt-marker">B</span>
-        <span class="quiz-opt-text">${escapeHtml(q.optionB || '')}</span>
-      </button>
-    </div>
-    <div id="quiz-feedback" class="quiz-feedback" style="display: none;"></div>
-    <div id="quiz-nav-row" class="quiz-nav-row" style="display: none;"></div>
-  `;
+function wireQuiz() {
+  document.querySelectorAll('.qz-opt').forEach(b => b.addEventListener('click', () => pickAnswer(b.dataset.opt)));
+  document.getElementById('qz-next').addEventListener('click', afterAnswer);
+}
+
+function pickAnswer(picked) {
+  const { questions, idx, firstPick, wasAlreadyDone } = quizState;
+  const right = String(questions[idx].correct || 'A').toUpperCase();
+  if (!firstPick.has(idx)) firstPick.set(idx, picked);
+  document.querySelectorAll('.qz-opt').forEach(b => {
+    const o = b.dataset.opt;
+    b.disabled = true;
+    if (o === right) { b.classList.add('is-right'); b.querySelector('small').textContent = 'Right answer'; }
+    else if (o === picked) { b.classList.add('is-wrong'); b.querySelector('small').textContent = 'Not this one'; }
+  });
+  document.getElementById('qz-say').textContent = picked === right ? 'Right answer' : `Not this one. The right answer is ${right}.`;
+  const next = document.getElementById('qz-next');
+  next.disabled = false;
+  next.textContent = idx < questions.length - 1 ? 'Next question' : wasAlreadyDone ? 'Back to the course' : 'Finish quick check';
+  next.focus({ preventScroll: true });
+}
+
+async function afterAnswer() {
+  if (quizState.idx < quizState.questions.length - 1) {
+    quizState.idx++;
+    document.getElementById('qz').innerHTML = questionHtml();
+    wireQuiz();
+    window.scrollTo(0, 0);
+  } else if (quizState.wasAlreadyDone) {
+    openJourney();
+  } else {
+    const btn = document.getElementById('qz-next');
+    btn.disabled = true;
+    await markLessonDone(quizState.lessonId);
+    if (btn.isConnected) btn.disabled = false;  // couldn't be saved: let them try again
+  }
 }
 
 /** XP this course earned: lessons, quiz answers and the completion bonus. */
@@ -2244,19 +1425,17 @@ async function enroll() {
   } catch (err) {
     toast(err.message, 'error');
     btn.disabled = false;
-    btn.textContent = 'Enroll for free';
+    btn.textContent = 'Enroll free';
   }
 }
 
-async function markCurrentLessonDone() {
-  const lesson = course.lessons[activeLessonIdx];
-  await markLessonDone(lesson.id);
-}
-
-async function markLessonDone(lessonId) {
+async function markLessonDone(lessonId, { sheet = true } = {}) {
   if (!currentUser || !enrollment) return;
   if (completedLessons().has(lessonId) || markingLesson) return;
   markingLesson = true;
+  const btn = document.getElementById('mark-done-btn');
+  if (btn) btn.disabled = true;
+  const wasCompleted = !!enrollment.completed;
   try {
     await gameReady;
     const lesson = course.lessons.find(l => l.id === lessonId);
@@ -2283,29 +1462,66 @@ async function markLessonDone(lessonId) {
       if (streakChip?.lastChild && result.streak) streakChip.lastChild.textContent = ` ${result.streak.current} day${result.streak.current === 1 ? '' : 's'}`;
     }
 
-    if (enrollment.completed) {
+    if (enrollment.completed && !wasCompleted) {
       lastCompletion = result;
       try { confettiBurst(); } catch {}
       if (result?.gained) showXpPop(result.gained);
-    } else {
-      if (result?.gained) {
-        showXpPop(result.gained);
-        if (result.levelUp) toast(`Level up! You're now a ${result.levelUp.name}`, 'success');
-        else if (result.newBadges?.length) toast(`Badge unlocked: ${result.newBadges[0].name}`, 'success');
-        else if (result.usedFreezes) toast(`Streak saved with a freeze. ${result.streak.current} days and counting`, 'success');
-        else toast('Lesson marked done', 'success');
-      } else {
-        toast('Lesson marked done', 'success');
-      }
-      if (activeLessonIdx < course.lessons.length - 1) activeLessonIdx++;
+      if (view === 'lesson') { view = 'journey'; history.replaceState(null, '', address()); }
+      show();
+      return;
     }
-    render();
+    const i = course.lessons.findIndex(l => l.id === lessonId);
+    // The lesson after this one, or else the first one skipped earlier
+    const after = course.lessons.findIndex((l, n) => n > i && !completedLessons().has(l.id));
+    const next = after >= 0 ? after : nextIdx();
+    if (sheet || next < 0) { render(); openDoneSheet(i, next, result); }
+    else {
+      // The PDF reader has shown its own "done" page: go straight on
+      if (result?.gained) showXpPop(result.gained);
+      openLesson(next);
+    }
   } catch (err) {
     toast(err.code === 'permission-denied' ? "Progress can't be saved right now. Please try again in a little while." : err.message, 'error');
   } finally {
     markingLesson = false;
+    if (btn?.isConnected) btn.disabled = false;
   }
 }
+
+/** After a lesson: what it earned, how far along the course is, and what's next. */
+function openDoneSheet(i, next, result) {
+  let dlg = document.getElementById('done-sheet');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'done-sheet';
+    dlg.className = 'done-sheet';
+    dlg.setAttribute('aria-labelledby', 'done-title');
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) { dlg.close(); return; }
+      const b = e.target.closest('button');
+      if (!b) return;
+      dlg.close();
+      if (b.dataset.next) openLesson(Number(b.dataset.next)); else openJourney();
+    });
+  }
+  const done = completedLessons();
+  const left = course.lessons.filter(l => !done.has(l.id)).length;
+  const quiz = result?.quiz;
+  const extra = result?.levelUp ? `Level up! You're now a ${result.levelUp.name}.`
+    : result?.newBadges?.length ? `Badge unlocked: ${result.newBadges[0].name}.`
+    : result?.usedFreezes ? `Streak saved with a freeze. ${result.streak.current} days and counting.` : '';
+  dlg.innerHTML = `
+    <div class="done-tick" aria-hidden="true">${icon('check', 40)}</div>
+    <h2 id="done-title">Lesson ${i + 1} done</h2>
+    <p>${[quiz?.total ? `${quiz.correct} of ${quiz.total} right.` : '', result?.gained ? `You earned ${result.gained} XP.` : '', left ? `${left} lesson${left === 1 ? '' : 's'} to go.` : ''].filter(Boolean).join(' ')}</p>
+    ${extra ? `<p><b>${escapeHtml(extra)}</b></p>` : ''}
+    ${barsHtml(course.lessons.length, n => done.has(course.lessons[n].id), next)}
+    ${next >= 0 ? `<button type="button" class="btn btn-dark" data-next="${next}">${icon('play', 20)}Next: ${escapeHtml(course.lessons[next].title || `lesson ${next + 1}`)}</button>` : ''}
+    <button type="button" class="btn done-back">Back to the course</button>`;
+  dlg.showModal();
+}
+function closeDoneSheet() { document.getElementById('done-sheet')?.close(); }
 
 /** Before the server key is set up: save progress from the browser (older path). */
 async function legacyMarkLessonDone(lessonId, answers) {
@@ -2424,174 +1640,6 @@ async function finishesAPath() {
   }
 }
 
-async function handleQuizAnswer(btn) {
-  if (btn.disabled || !quizState) return;
-  const lesson = course.lessons[activeLessonIdx];
-  if (!lesson || lesson.id !== quizState.lessonId) return;
-
-  const q = quizState.questions[quizState.currentIdx];
-  if (!q) return;
-
-  const chosen = btn.dataset.opt;
-  const correct = (q.correct || 'A').toUpperCase();
-  const isCorrect = chosen === correct;
-
-  // Disable buttons during this attempt
-  document.querySelectorAll('#quiz-options .quiz-opt').forEach(b => b.disabled = true);
-
-  // Visual highlighting
-  if (isCorrect) {
-    btn.classList.add('correct');
-  } else {
-    btn.classList.add('wrong');
-    document.querySelector(`#quiz-options .quiz-opt[data-opt="${correct}"]`)?.classList.add('correct');
-  }
-
-  // Mark this question as answered in the current session
-  quizState.answeredInSession.add(quizState.currentIdx);
-  if (!quizState.firstPick.has(quizState.currentIdx)) quizState.firstPick.set(quizState.currentIdx, chosen);
-
-  // Update progress dots
-  const progressEl = document.getElementById('quiz-progress');
-  if (progressEl) progressEl.innerHTML = renderQuizProgress(quizState.currentIdx, quizState.questions.length);
-
-  // Determine if there are more unanswered questions
-  const isLastQuestion = quizState.currentIdx >= quizState.questions.length - 1;
-  const allAnswered = quizState.answeredInSession.size >= quizState.questions.length;
-  // Is this the final lesson of the course? If yes, the "all answered" moment
-  // is a course-completion moment, not just a lesson moment — give the user
-  // explicit control instead of auto-marking complete.
-  const isFinalLesson = activeLessonIdx >= course.lessons.length - 1;
-  const isCourseAlreadyCompleted = !!enrollment?.completed;
-
-  // Feedback message
-  const feedback = document.getElementById('quiz-feedback');
-  if (feedback) {
-    feedback.style.display = 'flex';
-    if (isCorrect) {
-      feedback.className = 'quiz-feedback correct';
-      feedback.innerHTML = `
-        <span class="quiz-feedback-icon">✓</span>
-        <div>
-          <strong>Correct!</strong>
-          <span class="quiz-feedback-sub">${
-            allAnswered
-              ? (isFinalLesson
-                  ? (isCourseAlreadyCompleted
-                      ? "You've finished the quiz. Retry any time."
-                      : "You've answered every question. Ready to wrap up the course?")
-                  : 'All questions answered. Marking the lesson complete…')
-              : 'Tap "Next question" to continue.'
-          }</span>
-        </div>
-      `;
-    } else {
-      feedback.className = 'quiz-feedback wrong';
-      feedback.innerHTML = `
-        <span class="quiz-feedback-icon">✕</span>
-        <div>
-          <strong>Not quite.</strong>
-          <span class="quiz-feedback-sub">The correct answer is highlighted${
-            allAnswered
-              ? (isFinalLesson
-                  ? (isCourseAlreadyCompleted
-                      ? '. Retry any time.'
-                      : '. Retry the quiz or mark the course complete when ready.')
-                  : '. We\'ll mark the lesson complete so you can keep going.')
-              : '. Tap "Try again" to retry this question or "Next question" to move on.'
-          }</span>
-        </div>
-      `;
-    }
-  }
-
-  // Build the nav row
-  const navRow = document.getElementById('quiz-nav-row');
-  if (navRow) {
-    let buttons = '';
-
-    if (allAnswered && isFinalLesson) {
-      // FINAL LESSON, ALL ANSWERED — explicit two-button choice.
-      // Don't auto-mark complete. User decides.
-      buttons += '<button id="quiz-restart-btn" class="btn btn-light">↻ Retry quiz</button>';
-      if (isCourseAlreadyCompleted) {
-        buttons += '<a href="dashboard.html" class="btn btn-dark">Back to dashboard</a>';
-      } else {
-        buttons += '<button id="quiz-finish-course-btn" class="btn btn-dark">✓ Mark course completed</button>';
-      }
-    } else if (allAnswered && !isFinalLesson) {
-      // Not the last lesson — old behavior: auto-advance handled below
-      buttons += '<button id="quiz-retry-btn" class="btn btn-light">Try this question again</button>';
-    } else {
-      // Mid-quiz: per-question retry + next button
-      buttons += '<button id="quiz-retry-btn" class="btn btn-light">Try this question again</button>';
-      if (!isLastQuestion) {
-        buttons += '<button id="quiz-next-btn" class="btn btn-dark">Next question</button>';
-      }
-    }
-
-    navRow.style.display = 'flex';
-    navRow.innerHTML = buttons;
-    document.getElementById('quiz-retry-btn')?.addEventListener('click', resetQuestionUi);
-    document.getElementById('quiz-next-btn')?.addEventListener('click', goToNextQuestion);
-    document.getElementById('quiz-restart-btn')?.addEventListener('click', restartQuiz);
-    document.getElementById('quiz-finish-course-btn')?.addEventListener('click', () => {
-      const lessonId = course.lessons[activeLessonIdx].id;
-      markLessonDone(lessonId);
-    });
-  }
-
-  // Mark lesson done automatically — but ONLY when:
-  //   - all questions answered
-  //   - first time through
-  //   - and this is NOT the final lesson (final-lesson completion is explicit via the button)
-  if (allAnswered && !quizState.wasAlreadyDone && !isFinalLesson) {
-    const delay = isCorrect ? 1100 : 2200;
-    setTimeout(() => markLessonDone(lesson.id), delay);
-  }
-}
-
-function resetQuestionUi() {
-  // Reset just the current question's visuals — don't change which question is active
-  document.querySelectorAll('#quiz-options .quiz-opt').forEach(b => {
-    b.disabled = false;
-    b.classList.remove('correct', 'wrong', 'selected');
-  });
-  const navRow = document.getElementById('quiz-nav-row');
-  if (navRow) { navRow.style.display = 'none'; navRow.innerHTML = ''; }
-  const feedback = document.getElementById('quiz-feedback');
-  if (feedback) feedback.style.display = 'none';
-}
-
-function goToNextQuestion() {
-  if (!quizState) return;
-  if (quizState.currentIdx >= quizState.questions.length - 1) return;
-  quizState.currentIdx++;
-  redrawQuizArea();
-}
-
-function restartQuiz() {
-  if (!quizState) return;
-  quizState.currentIdx = 0;
-  quizState.answeredInSession = new Set();
-  redrawQuizArea();
-}
-
-function redrawQuizArea() {
-  const lesson = course.lessons[activeLessonIdx];
-  const q = quizState.questions[quizState.currentIdx];
-  const progressEl = document.getElementById('quiz-progress');
-  const areaEl = document.getElementById('quiz-question-area');
-  if (progressEl) progressEl.innerHTML = renderQuizProgress(quizState.currentIdx, quizState.questions.length);
-  if (areaEl) areaEl.innerHTML = renderQuestionContent(q, quizState.currentIdx, quizState.questions.length, quizState.wasAlreadyDone);
-  // Re-bind option clicks on the new buttons
-  document.querySelectorAll('#quiz-options .quiz-opt').forEach(btn => {
-    btn.addEventListener('click', () => handleQuizAnswer(btn));
-  });
-}
-
-// Old name for back-compat with the resetQuizUi spot — keep as alias
-function resetQuizUi() { resetQuestionUi(); }
 </script>
 
 </body>
