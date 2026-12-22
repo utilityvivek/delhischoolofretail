@@ -9,6 +9,7 @@ import { CourseThumb, type CourseThumbProps } from './CourseThumb';
 import { CastChart, PremiumChart, type CastChartProps } from './CastChart';
 import { Plate, PlateSheet, type PlateProps } from './PlateSheet';
 import { GestureOptions } from './GestureOptions';
+import { PeopleSheet, type PeopleSheetProps } from './PeopleSheet';
 import { KpiHero, type KpiHeroProps } from './KpiHero';
 import { SocialCover, SOCIAL, type SocialCoverProps } from './SocialCover';
 import { SocialPost, type SocialPostProps } from './SocialPost';
@@ -29,6 +30,7 @@ const calculateMetadata: CalculateMetadataFunction<LessonProps> = async ({ props
   if (!res.ok) throw new Error(`No lesson at public/lessons/${props.lesson}/lesson.json`);
   const data = (await res.json()) as LessonT;
   data.slug = props.lesson;
+  if ((props as { people?: 'detailed' }).people) data.people = (props as { people?: 'detailed' }).people;
   return { durationInFrames: totalFrames(data, FPS), props: { ...props, data } };
 };
 
@@ -42,6 +44,7 @@ export const Root: React.FC = () => (
       defaultProps={{ visual: { set: 'store', beats: [] } } as CourseHeroProps} />
     <Composition id="CourseThumb" component={CourseThumb} width={1132} height={640} fps={FPS} durationInFrames={1}
       defaultProps={{ title: 'Course title', category: 'Category', variant: 'ink' } as CourseThumbProps} />
+    <Composition id="PeopleSheet" component={PeopleSheet} width={1920} height={1080} fps={FPS} durationInFrames={1} defaultProps={{ view: 'compare' } as PeopleSheetProps} />
     <Composition id="GestureOptions" component={GestureOptions} width={1920} height={1080} fps={FPS} durationInFrames={300} defaultProps={{ who: 'neha' }} />
     <Composition id="Plate" component={Plate} width={1920} height={1080} fps={FPS} durationInFrames={1}
       defaultProps={{ id: 'pharmacy' } as PlateProps} />

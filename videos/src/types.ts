@@ -1503,6 +1503,7 @@ export type Lesson = {
   tail?: number; // seconds to hold after the last line before the outro
   brand?: 'tag' | 'reveal' | 'minimal'; // intro/outro style, default 'reveal'
   full?: boolean; // the picture fills the whole frame (landscape): no card, small logo on top, hard cuts
+  people?: 'detailed'; // characters with real hands, hairstyles, cloth and walk (PersonRich)
   subtitles?: boolean; // false: no running captions, only difficult words appear on screen
   mixed?: boolean; // the music file is a finished mix (music, effects, room sound) already ducked under the voice
   alive?: boolean; // characters blink, breathe and lip-sync to the voice

@@ -423,6 +423,20 @@ they will need at work. Read every line for this before recording.
   heart), `never` (answers held back, struck through), `lids` (seeing through someone's eyes), and `k`/`y` keys to come at the camera.
   Model: `first-customer`.
 
+### Detailed characters (owner request, after lesson 8 of "Your First Week in a Store")
+
+`"people": "detailed"` in lesson.json draws everyone with `src/illustrations/PersonRich.tsx` instead of the simple figure in `Person.tsx`.
+Lessons without it keep the simple drawing, pixel for pixel.
+
+- **Face and hair stay as they were from the front (owner rule).** Extra detail appears only when someone turns to the side: ear, jaw, nose,
+  the hair behind the ear, the arm of the glasses, a ponytail that trails. Don't add clips, flowers, strands or new eyes.
+- Sloping shoulders; hands with fingers, thumbs and nails; cloth with folds, collars, prints, borders, bangles, watches; name on the ID card.
+  Per person extras go in `rich: { … }` in `cast.ts`, which the simple drawing ignores.
+- Walk: the feet stay planted (stride follows the distance covered), knees bend, arms swing against the legs, cloth and hair follow.
+  Above about 345 units a second it becomes a run.
+- New `arms`: `count1`, `count2`, `count3`, `thumb`, `stop`, `think`, `welcome`, `hips`. Use them on the word that calls for them.
+- `PeopleSheet` (views `compare`, `cast`, `gestures`, `turn`, `walk`) shows every character; look at it after any change to the drawing.
+
 ### Complete sentences, no double meaning (owner rule, from lesson 8 of "Your First Week in a Store")
 
 Students must not be able to hear a second meaning in any line. For every line, spoken or on screen:

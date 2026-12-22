@@ -2,6 +2,10 @@ import React from 'react';
 import { staticFile } from 'remotion';
 import { P } from './palette';
 import { STORE_BRANDING } from './branding';
+import { PersonRich } from './PersonRich';
+
+/** true: people are drawn by PersonRich ("people": "detailed" in lesson.json) */
+export const RichPeople = React.createContext(false);
 
 // A person drawn around their feet at (0, 0), facing the viewer, about 450
 // units tall. Poses are plain data so scenes can blend them. Two drawing
@@ -11,7 +15,8 @@ import { STORE_BRANDING } from './branding';
 
 export type Look = 'forward' | 'down' | 'left' | 'right';
 export type Mouth = 'neutral' | 'smile' | 'talk';
-export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box' | 'phone' | 'show' | 'coupon' | 'raise' | 'chest' | 'invite' | 'text' | 'write' | 'reach' | 'namaste' | 'watch' | 'point' | 'carry' | 'hair';
+export type Arms = 'down' | 'fold' | 'wave' | 'open' | 'bag' | 'bill' | 'explain' | 'emphasis' | 'clasp' | 'box' | 'phone' | 'show' | 'coupon' | 'raise' | 'chest' | 'invite' | 'text' | 'write' | 'reach' | 'namaste' | 'watch' | 'point' | 'carry' | 'hair'
+  | 'count1' | 'count2' | 'count3' | 'thumb' | 'stop' | 'think' | 'welcome' | 'hips'; // detailed people only
 export type Variant = 'soft' | 'ink';
 export type Outfit = 'polo' | 'shirt' | 'tee' | 'kurta' | 'kurti' | 'jacket';
 export type Hair = 'bun' | 'long' | 'short' | 'ponytail' | 'curly' | 'side' | 'bob' | 'braid' | 'grey' | 'turban';
@@ -36,6 +41,10 @@ export type PersonPose = {
   lean?: number; // whole-body lean, degrees
   from?: Arms; // arms are moving from this pose …
   t?: number; // … and are this far (0..1) to `arms`
+  dir?: number; // detailed people: walking left (-1) or right (1) …
+  walkAmt?: number; // … how far into the walk (0 standing, 1 full stride) …
+  gait?: number; // … 0 walking, 1 running …
+  stride?: number; // … and the ground covered in one full cycle
   shake?: number; // 0..1: hands that tremble around what they hold
   nod?: number; // head down (positive) a few units, for nodding along
   down?: number; // 0..1 eyes lowered: reading, folding, or not looking up
@@ -70,6 +79,10 @@ export type PersonStyle = {
   collar?: boolean; // legacy: same as outfit 'shirt'
   backpack?: string; // colour of a backpack worn on both shoulders
   cap?: string; // colour of a peaked security cap
+  rich?: Partial<PersonStyle>; // extra or changed details, used only by the detailed drawing
+  name?: string; // on the ID card
+  print?: 'stripe' | 'check' | 'buti' | 'melange'; printColor?: string; tipping?: string; pen?: boolean; belt?: string; jeans?: boolean;
+  bangles?: string[]; kada?: boolean; watchStrap?: string; nails?: string;
   retired?: boolean; // kept only so older lessons still render; never cast again
 };
 
@@ -106,7 +119,7 @@ const seg = (p: Pt, t0: number, t1: number) => {
 
 // The speaking mouth. `open` follows the loudness of the voice and `wide` the vowel, so
 // it closes on m / b / p, rounds on o / u and stretches on e / i.
-const LiveMouth: React.FC<{ open: number; wide: number; happy: number; down: boolean }> = ({ open, wide, happy, down }) => {
+export const LiveMouth: React.FC<{ open: number; wide: number; happy: number; down: boolean }> = ({ open, wide, happy, down }) => {
   const y = 25 - 1.5 * happy;
   if (open < 0.07) {
     // closed: a soft line that curls into a smile; a big smile shows teeth
@@ -153,7 +166,10 @@ const Hand: React.FC<{ p: Pt; skin: string; open: boolean; r: number }> = ({ p, 
   );
 };
 
-export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number; y: number; scale?: number; flip?: boolean; variant?: Variant }> = ({
+type PersonProps = { style: PersonStyle; pose: PersonPose; x: number; y: number; scale?: number; flip?: boolean; variant?: Variant };
+export const Person: React.FC<PersonProps> = (p) => (React.useContext(RichPeople) && p.variant !== 'ink' ? <PersonRich {...p} /> : <PersonSimple {...p} />);
+
+const PersonSimple: React.FC<PersonProps> = ({
   style, pose, x, y, scale = 1, flip = false, variant = 'soft',
 }) => {
   const ink = variant === 'ink';

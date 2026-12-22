@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon';
 import { KineticText } from '../components/KineticText';
 import { useLayout, useScene } from '../context';
 import { BrandPoster, Bubble, FLOOR, Room, WallClock } from '../illustrations/Fixtures';
-import { Person, type Arms, type PersonPose } from '../illustrations/Person';
+import { Person, RichPeople, type Arms, type PersonPose } from '../illustrations/Person';
 import { CAST, managerLook } from '../illustrations/cast';
 import { P } from '../illustrations/palette';
 import { blinkAt, ease, gazeAt, hash, lipsAt, smooth, speaking, voiceTime } from '../illustrations/alive';
@@ -114,9 +114,11 @@ const Pill: React.FC<{ children: React.ReactNode; p: number; tone?: 'ink' | 'lim
 /** Someone standing in the doorway, seen only as a shadow across the floor. */
 const ShadowFall: React.FC<{ v: number }> = ({ v }) => (v > 0.01 ? <g opacity={0.42 * v} fill="#15171C"><path d={`M2100 ${FLOOR + 30} L2100 ${FLOOR + 150} L${1500 - 520 * v} ${FLOOR + 132} L${1500 - 520 * v} ${FLOOR + 58} Z`} /><ellipse cx={1440 - 520 * v} cy={FLOOR + 95} rx={96} ry={42} /></g> : null);
 
-export const Film: React.FC<{ scene: S }> = ({ scene }) => {
+export const Film: React.FC<{ scene: S }> = ({ scene }) => <RichPeople.Provider value={useScene().lesson.people === 'detailed'}><FilmScene scene={scene} /></RichPeople.Provider>;
+
+const FilmScene: React.FC<{ scene: S }> = ({ scene }) => {
   const { frame, fps, at, startF, lesson, duration } = useScene();
-  const { isReel } = useLayout();
+  const { isReel } = useLayout(), rich = lesson.people === 'detailed';
   const wide = !!lesson.full && !isReel, W = wide ? 1920 : isReel ? 940 : 1560, H = wide ? 1080 : isReel ? 940 : 650; // wide: the film is the whole frame
   const T = voiceTime(startF + frame, fps);
   const cueF = (c: FilmCue) => at(c.at, 0) + Math.round((c.delay ?? 0) * fps);
@@ -134,14 +136,15 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   const actors = scene.actors.map((a) => ({ ...a, keys: (a.keys ?? []).map((k) => ({ ...k, t: secs(k) })).sort((p, q) => p.t - q.t) }));
   type A = (typeof actors)[number];
   const place = (a: A, t: number) => {
-    let x = a.x, x0 = a.x, walk: number | undefined, dir = 0;
+    let x = a.x, x0 = a.x, walk: number | undefined, dir = 0, amt = 0, gait = 0, stride = 0;
     for (const k of a.keys) {
       if (k.x === undefined) continue;
       const d = k.dur ?? Math.max(0.5, Math.abs(k.x - x0) / 300), p = d < 0.02 ? (t >= k.t ? 1 : 0) : (t - k.t) / d; // a jump lands on the very frame of the cut
-      if (p > 0) { x = x0 + (k.x - x0) * Easing.inOut(Easing.quad)(Math.min(1, p)); dir = p < 1 ? Math.sign(k.x - x0) : 0; walk = p < 1 && Math.abs(k.x - x0) > 8 ? (Math.abs(x - x0) / 236) * Math.PI * 2 : undefined; }
+      if (p > 0) { x = x0 + (k.x - x0) * Easing.inOut(Easing.quad)(Math.min(1, p)); dir = p < 1 ? Math.sign(k.x - x0) : 0; walk = p < 1 && Math.abs(k.x - x0) > 8 ? (Math.abs(x - x0) / 236) * Math.PI * 2 : undefined;
+        if (rich && walk !== undefined) { const v = Math.abs(k.x - x0) / d; gait = Math.max(0, Math.min(1, (v - 345) / 65)); stride = Math.max(150, Math.min(250, 140 + v * 0.32)) * (1 - gait) + 430 * gait; walk = (Math.abs(x - x0) / stride + 0.28) * Math.PI * 2; amt = ease(Math.min(1, Math.min(Math.abs(x - x0), Math.abs(k.x - x)) / 46)); } }
       x0 = k.x;
     }
-    return { x, walk, dir };
+    return { x, walk, dir, amt, gait, stride };
   };
   // size and ground can move too: someone coming straight at the camera
   const depth = (a: A, t: number) => {
@@ -160,7 +163,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
       alive: true, mouth: lip ? 'talk' : 'neutral', open: lip?.open, wide: lip?.wide, happy: smooth((u) => value(a, 'happy', u, 0.35), T, 0.4),
       brow: smooth((u) => value(a, 'brow', u, 0), T, 0.3), nod: smooth((u) => value(a, 'nod', u, 0), T, 0.3) + 0.9 * Math.sin(T * 1.2 + seed * 7),
       down: smooth((u) => value(a, 'down', u, 0), T, 0.24), shake: smooth((u) => value(a, 'shake', u, 0), T, 0.5), arms: list[i].arms, ...(i > 0 ? { from: list[i - 1].arms, t: ease((T - list[i].t) / 0.42) } : {}), item: item || undefined,
-      talkPhase: frame * 0.9 + seed * 20, walk: pl.walk, turn, gaze: gazeAt(T, seed), blink: blinkAt(T, seed), breathe: T * 1.9 + seed * 6,
+      talkPhase: frame * 0.9 + seed * 20, walk: pl.walk, ...(rich && pl.walk !== undefined ? { dir: pl.dir, walkAmt: pl.dir ? pl.amt : 1, gait: pl.gait, stride: pl.stride || 205 } : {}), turn, gaze: gazeAt(T, seed), blink: blinkAt(T, seed), breathe: T * 1.9 + seed * 6,
       tilt: 1.5 * Math.sin(T * 0.55 + seed * 9), lean: pl.walk === undefined ? 0.5 * Math.sin(T * 0.75 + seed * 7) : 0,
     };
   };
