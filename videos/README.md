@@ -122,6 +122,11 @@ lesson 1 is in `voiceover.elevenlabs-prompt.txt`: Devanagari text with audio
 tags and a `[pause]` after every script line. Fine-tune `start`/`end` by hand if a
 caption feels early or late.
 
+### Option C: several voices (team Q&A)
+
+`python3 scripts/dialogue.py <slug>` joins one take per speaker into a conversation and lip-syncs the characters
+to it. See "Team Q&A ending" in `.claude/skills/dsr-micro-lesson/SKILL.md`; the model is `pehle-10-second-sawaal`.
+
 ## Scene types
 
 | type | use it for | key fields |

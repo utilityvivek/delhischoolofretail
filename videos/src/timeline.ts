@@ -30,9 +30,10 @@ export function sceneWindows(lesson: Lesson, fps: number): Timed[] {
   const body0 = bodyStartFrame(fps);
   const bodyEnd = body0 + Math.round(bodySeconds(lesson) * fps);
   return lesson.scenes.map((s, i) => {
-    const startF = i === 0 ? body0 : lineFrame(lesson, s.from, fps);
+    const start = (x: typeof s) => lineFrame(lesson, x.from, fps) - Math.round((x.lead ?? 0) * fps);
+    const startF = i === 0 ? body0 : start(s);
     const next = lesson.scenes[i + 1];
-    const endF = next ? lineFrame(lesson, next.from, fps) : bodyEnd;
+    const endF = next ? start(next) : bodyEnd;
     return { startF, endF };
   });
 }

@@ -37,11 +37,61 @@ export function sfxCues(lesson: Lesson, fps: number, totalFrames: number): Cue[]
   const wins = sceneWindows(lesson, fps);
   lesson.scenes.forEach((s, i) => {
     const { startF, endF } = wins[i];
-    if (i > 0 && lesson.mode !== 'doc') add('whoosh-soft', startF - 5, 0.32);
+    if (i > 0 && lesson.mode !== 'doc' && !(s.type === 'film' && s.quiet)) add('whoosh-soft', startF - 5, 0.32);
     switch (s.type) {
       case 'hook':
         if (s.highlight) add('pop-high', startF + 5 + s.text.split(/\s+/).length * 3 + 6, 0.38);
         break;
+      case 'film': case 'shiftclock': case 'packbag': case 'dresscode': case 'homework': {
+        const q = (c?: { at?: string; delay?: number }) => at(c?.at, startF, 0) + Math.round((c?.delay ?? 0) * fps);
+        if (s.type === 'film') {
+          s.cams.forEach((c, j) => { if (j > 0 && !c.dur && !s.quiet) add('whoosh-soft', q(c) - 2, 0.16); });
+          s.over?.forEach((o) => {
+            if (o.kind === 'stamp') add('click', q(o) + 5, 0.7);
+            else if (o.kind === 'bubble' || o.kind === 'diary') add('pop', q(o), 0.36);
+            else if (o.kind === 'name' || o.kind === 'clock') add('pop-high', q(o), 0.3);
+            o.items?.forEach((it) => add(o.kind === 'words' ? 'pop-high' : 'pop', q(it), o.kind === 'words' ? 0.2 : 0.38));
+          });
+          Object.entries(s.fx ?? {}).forEach(([k, v]) => v.forEach((c) => { if (k === 'locker') add('click', q(c) + (c.v ? 0 : 14), 0.5); if (k === 'door' && c.v) add('whoosh-soft', q(c), 0.26); if (k === 'phonein' && c.v) add('tick', q(c) + 6, 0.5); }));
+        } else if (s.type === 'shiftclock') {
+          add('pop', q(s.rightAt), 0.45); s.tasks.forEach((t) => { add('pop', q(t), 0.4); [0, 4, 8].forEach((d) => add('tick', q(t) + d, 0.22)); });
+          add('whoosh', q(s.rewind), 0.4); [6, 11, 16, 21].forEach((d) => add('tick', q(s.rewind) + d, 0.26)); add('chime', q(s.ready), 0.3);
+        } else if (s.type === 'packbag') {
+          s.items.forEach((t) => { add('whoosh-soft', q(t), 0.24); add('pop', q(t) + 22, 0.42); }); add('whoosh', q(s.phone), 0.3);
+          for (let k = q(s.typing); k < q(s.ask) - 4; k += 4) add('tick', k, 0.14); add('pop-high', q(s.ask), 0.5);
+        } else if (s.type === 'dresscode') {
+          add('pop', q(s.noteAt), 0.36); s.items.forEach((t) => add('pop', q(t), 0.42)); add('whoosh', q(s.shoesAt), 0.32); add('pop', q(s.fresh), 0.36); add('click', q(s.crossAt) + 4, 0.7);
+        } else s.rows.forEach((r) => { add('whoosh-soft', q(r), 0.16); add('pop-high', q(r) + 22, 0.4); });
+        break;
+      }
+      case 'storemap': {
+        const q = (c?: { at?: string; delay?: number }) => at(c?.at, startF, 0) + Math.round((c?.delay ?? 0) * fps);
+        if (!s.still) s.stops.forEach((p) => add('pop', q(p), 0.34));
+        if (s.manager) add('pop-high', q(s.manager), 0.3);
+        if (s.alert) add('click', q(s.alert) + 4, 0.6);
+        if (s.slip) add('click', q(s.slip) + 8, 0.4);
+        break;
+      }
+      case 'tenseconds': {
+        const f0 = at(s.start.at, startF, 0) + Math.round((s.start.delay ?? 0) * fps), n = s.seconds ?? 10;
+        for (let k = 0; k < n; k++) add('tick', f0 + k * fps, k >= n - 3 ? 0.7 : 0.45);
+        add('chime', f0 + n * fps, 0.45);
+        break;
+      }
+      case 'huddle': {
+        const cueF = (c: { at?: string; delay?: number }) => at(c.at, startF, 0) + Math.round((c.delay ?? 0) * fps);
+        s.shots.forEach((sh, j) => {
+          const f = cueF(sh);
+          if (sh.title) add('pop', f + 14, 0.42);
+          if (sh.kind === 'demo') add('whoosh-soft', f - 2, 0.3);
+          else if (j > 0 && s.shots[j - 1].kind === 'demo') add('whoosh-soft', f - 2, 0.22);
+          if (sh.q) add('pop-high', f + 8, 0.36);
+          if (sh.a) add('pop', f + 8, 0.34);
+          [...(sh.a?.items ?? []), ...(sh.chips ?? [])].forEach((c) => add('click', cueF(c) + 2, 0.42));
+          sh.words?.forEach((c) => add('pop', cueF(c) + 2, 0.46));
+        });
+        break;
+      }
       case 'tag':
         add('pop', startF + 8, 0.5);
         break;

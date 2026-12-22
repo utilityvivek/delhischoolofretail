@@ -1,0 +1,1946 @@
+{
+ "tempo": {
+  "narrator": 0.98,
+  "rohit": 0.97
+ },
+ "lesson": {
+  "title": "Know Your Store in 10 Minutes",
+  "course": "Operations",
+  "lessonLabel": "Your First Week in a Store",
+  "tail": 1.5,
+  "music": "lessons/know-your-store/score.mp3",
+  "musicVolume": 0.21
+ },
+ "voices": {
+  "narrator": "Viraj FmBhnvP58BK0vz65OOj7",
+  "Rohit": "Niraj e7ZLhtmSbbkWc2nP51X6",
+  "Harpreet": "Jiten jY0hmAM0C7rB85PzKWFO",
+  "customer": "Sanjay PboFIQ6kckfADmG3UQYF",
+  "Ritu": "Shivani u85ZUJcrmMUUrog2JcvZ",
+  "guard": "Girish puSx6jKmsrGQMNOlBw1X",
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह शर्ट स्टॉक रूम में मिली। एक कार्टन के ऊपर।",
+   "text": "Yeh shirt stock room mein mili. Ek carton ke upar.",
+   "gap": 0.8
+  },
+  {
+   "id": "n2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इसकी जेब में एक पर्ची थी। उस पर क्या लिखा था, थोड़ी देर में।",
+   "text": "Iski jeb mein ek parchi thi. Us par kya likha tha, thodi der mein.",
+   "gap": 0.55
+  },
+  {
+   "id": "n3x",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पहले यह जान लीजिए।",
+   "text": "",
+   "gap": 0.5,
+   "drop": true
+  },
+  {
+   "id": "n3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह शर्ट यहाँ रोहित की वजह से है।",
+   "text": "Yeh shirt yahan Rohit ki wajah se hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "n4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दूसरा दिन। दोपहर के दो बजकर दस मिनट।",
+   "text": "Doosra din. Dopahar ke 2 bajkar 10 minute.",
+   "gap": 1.3
+  },
+  {
+   "id": "s1",
+   "who": "sir",
+   "take": "sir",
+   "say": "बेटा, ट्रायल रूम कहाँ है?",
+   "text": "Beta, trial room kahan hai?",
+   "gap": 0.6,
+   "name": "Customer"
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "वहाँ, लेफ़्ट में।",
+   "text": "Wahan, left mein.",
+   "gap": 0.35,
+   "name": "Rohit"
+  },
+  {
+   "id": "n5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित ने ऊपर देखा भी नहीं।",
+   "text": "Rohit ne upar dekha bhi nahi.",
+   "gap": 0.4
+  },
+  {
+   "id": "n6",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उन्होंने घड़ी देखी। रोहित को लगा, गुस्से में हैं।",
+   "text": "Unhone ghadi dekhi. Rohit ko laga, gusse mein hain.",
+   "gap": 0.6
+  },
+  {
+   "id": "n7",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "लेफ़्ट में स्टॉक रूम था।",
+   "text": "Left mein stock room tha.",
+   "gap": 0.75
+  },
+  {
+   "id": "w1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "सर, यहाँ आना अलाउड नहीं है।",
+   "text": "Sir, yahan aana allowed nahi hai.",
+   "gap": 1.5,
+   "name": "Ritu"
+  },
+  {
+   "id": "s2",
+   "who": "sir",
+   "take": "sir",
+   "say": "माफ़ कीजिए।",
+   "text": "Maaf kijiye.",
+   "gap": 0.6,
+   "name": "Customer"
+  },
+  {
+   "id": "n8",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "ग़लती स्टोर की थी। माफ़ी कस्टमर ने माँगी।",
+   "text": "Galti store ki thi. Maafi customer ne maangi.",
+   "gap": 0.9
+  },
+  {
+   "id": "n9",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दो मिनट तक वो ट्रायल रूम ढूँढते रहे। फिर ख़ाली हाथ चले गए।",
+   "text": "Do minute tak woh trial room dhoondhte rahe. Phir khaali haath chale gaye.",
+   "gap": 0.9
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "रोहित, एक कस्टमर स्टॉक रूम तक कैसे पहुँचे? किसने भेजा?",
+   "text": "Rohit, ek customer stock room tak kaise pahunche? Kisne bheja?",
+   "gap": 1.7,
+   "name": "Harpreet"
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "पता नहीं, सर।",
+   "text": "Pata nahi, sir.",
+   "gap": 0.9,
+   "name": "Rohit"
+  },
+  {
+   "id": "n10",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित को पता था। पर वो डर गया। नौकरी का दूसरा ही दिन था।",
+   "text": "Rohit ko pata tha. Par woh darr gaya. Naukri ka doosra hi din tha.",
+   "gap": 0.7
+  },
+  {
+   "id": "n11",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शर्ट वापस टाँगते हुए, रोहित को वो पर्ची मिली।",
+   "text": "Shirt wapas taangte hue, Rohit ko woh parchi mili.",
+   "gap": 1.2
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "इंटरव्यू। आज, तीन बजे।",
+   "text": "Interview. Aaj, teen baje.",
+   "gap": 1.1,
+   "name": "Rohit"
+  },
+  {
+   "id": "n12",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इसलिए वो बार-बार घड़ी देख रहे थे।",
+   "text": "Isliye woh baar baar ghadi dekh rahe the.",
+   "gap": 1.2
+  },
+  {
+   "id": "n13",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पाँच दिन पहले, इसी स्टोर के बाहर, रोहित भी रास्ता ढूँढ रहा था। उस दिन उसका इंटरव्यू था।",
+   "text": "Paanch din pehle, isi store ke bahar, Rohit bhi raasta dhoondh raha tha. Us din uska interview tha.",
+   "gap": 2.4
+  },
+  {
+   "id": "g1",
+   "who": "guard",
+   "take": "guard",
+   "say": "इंटरव्यू के लिए आए हैं? आइए, मैं साथ चलता हूँ।",
+   "text": "Interview ke liye aaye hain? Aaiye, main saath chalta hoon.",
+   "gap": 0.6,
+   "name": "Guard"
+  },
+  {
+   "id": "n14",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "गार्ड दरवाज़े तक साथ चले। दो मिनट लगे थे।",
+   "text": "Guard darwaze tak saath chale. Do minute lage the.",
+   "gap": 0.7
+  },
+  {
+   "id": "n15",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस शाम शिफ़्ट ख़त्म हुई, पर रोहित घर नहीं गया।",
+   "text": "Us shaam shift khatam hui, par Rohit ghar nahi gaya.",
+   "gap": 1.7
+  },
+  {
+   "id": "n15b",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उसने डायरी खोली, और एंट्रेंस से चलना शुरू किया।",
+   "text": "Usne diary kholi, aur entrance se chalna shuru kiya.",
+   "gap": 0.55
+  },
+  {
+   "id": "n16",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फ़्लोर के सेक्शन। यहाँ स्टोर असोसिएट मिलेंगे।",
+   "text": "Floor ke section. Yahan store associate milenge.",
+   "gap": 0.45
+  },
+  {
+   "id": "n17",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "ट्रायल रूम, राइट में।",
+   "text": "Trial room, right mein.",
+   "gap": 0.5
+  },
+  {
+   "id": "n18",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "बिलिंग काउंटर, यहाँ कैशियर। डिस्प्ले, यहाँ विज़ुअल मर्चेंडाइज़र।",
+   "text": "Billing counter, yahan cashier. Display, yahan visual merchandiser.",
+   "gap": 0.5
+  },
+  {
+   "id": "n19",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "स्टॉक रूम, यानी बैक। कस्टमर को यहाँ कभी नहीं भेजना है।",
+   "text": "Stock room, yaani back. Customer ko yahan kabhi nahi bhejna hai.",
+   "gap": 0.5
+  },
+  {
+   "id": "n20",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "स्टाफ़ वॉशरूम। और आख़िर में, फ़ायर एग्ज़िट।",
+   "text": "Staff washroom. Aur aakhir mein, fire exit.",
+   "gap": 0.45
+  },
+  {
+   "id": "n21",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उसके सामने कार्टन रखे थे। आग लगे, तो सब यहीं से निकलेंगे। और रास्ता बंद था।",
+   "text": "Uske saamne carton rakhe the. Aag lage, toh sab yahin se niklenge. Aur raasta band tha.",
+   "gap": 1.5
+  },
+  {
+   "id": "n22",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "डायरी में लिखा था, किस बात के लिए किसके पास जाना है। प्राइस टैग ग़लत हो, तो सुपरवाइज़र। बिल में गड़बड़ हो, तो कैशियर, फिर सुपरवाइज़र। कस्टमर बहुत नाराज़ हो, तो सुपरवाइज़र, तुरंत।",
+   "text": "Diary mein likha tha, kis baat ke liye kiske paas jaana hai. Price tag galat ho, toh supervisor. Bill mein gadbad ho, toh cashier, phir supervisor. Customer bahut naaraaz ho, toh supervisor, turant.",
+   "gap": 0.8
+  },
+  {
+   "id": "n23",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रास्ता बंद हो, तो भी सुपरवाइज़र। वही सुपरवाइज़र, जिनसे रोहित ने दोपहर में झूठ बोला था।",
+   "text": "Raasta band ho, toh bhi supervisor. Wahi supervisor, jinse Rohit ne dopahar mein jhooth bola tha.",
+   "gap": 0.6
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "सर, फ़ायर एग्ज़िट पर कार्टन रखे हैं।",
+   "text": "Sir, fire exit par carton rakhe hain.",
+   "gap": 1.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "h2",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "अच्छा किया, बता दिया। अभी हटवाता हूँ।",
+   "text": "Achha kiya, bata diya. Abhi hatwata hoon.",
+   "gap": 0.4,
+   "name": "Harpreet"
+  },
+  {
+   "id": "n24",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "बात यहीं ख़त्म हो सकती थी।",
+   "text": "Baat yahin khatam ho sakti thi.",
+   "gap": 0.7
+  },
+  {
+   "id": "r5",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "सर, उस कस्टमर को स्टॉक रूम मैंने भेजा था।",
+   "text": "Sir, us customer ko stock room maine bheja tha.",
+   "gap": 1.3,
+   "name": "Rohit"
+  },
+  {
+   "id": "h3",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "मुझे पता है। कैमरे में देखा था।",
+   "text": "Mujhe pata hai. Camera mein dekha tha.",
+   "gap": 1.7,
+   "name": "Harpreet"
+  },
+  {
+   "id": "h4",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "मैं सोच रहा था, आप बताएँगे या नहीं।",
+   "text": "Main soch raha tha, aap bataenge ya nahi.",
+   "gap": 0.9,
+   "name": "Harpreet"
+  },
+  {
+   "id": "h5",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "अब बताइए, ट्रायल रूम कहाँ है?",
+   "text": "Ab bataiye, trial room kahan hai?",
+   "gap": 1.0,
+   "name": "Harpreet"
+  },
+  {
+   "id": "r6",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "राइट में, सर। आइए, मैं साथ चलता हूँ।",
+   "text": "Right mein, sir. Aaiye, main saath chalta hoon.",
+   "gap": 0.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "n25",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "वो कस्टमर वापस नहीं आए। उनका इंटरव्यू कैसा रहा, रोहित को नहीं पता।",
+   "text": "Woh customer wapas nahi aaye. Unka interview kaisa raha, Rohit ko nahi pata.",
+   "gap": 2.2
+  },
+  {
+   "id": "n26",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पर्ची अब भी उसकी डायरी में रखी है।",
+   "text": "Parchi ab bhi uski diary mein rakhi hai.",
+   "gap": 1.0
+  },
+  {
+   "id": "n27",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अब आप बताइए। आपके स्टोर में ट्रायल रूम कहाँ है? फ़ायर एग्ज़िट कहाँ है?",
+   "text": "Ab aap bataiye. Aapke store mein trial room kahan hai? Fire exit kahan hai?",
+   "gap": 1.9
+  },
+  {
+   "id": "n28",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज का काम: अपने स्टोर का नक्शा बनाइए। फिर किसी सीनियर से कहिए, पाँच जगह का नाम बोलिए। हर जगह दस सेकंड में बताइए।",
+   "text": "Aaj ka kaam: apne store ka naksha banaiye. Phir kisi senior se kahiye, paanch jagah ka naam boliye. Har jagah 10 second mein bataiye.",
+   "gap": 7.0
+  }
+ ],
+ "scenes": [
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n1",
+   "set": "stock",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1830,
+     "y": 16,
+     "turn": -0.75,
+     "happy": -0.7,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "n3",
+       "delay": -0.1,
+       "x": 1415,
+       "dur": 1.7
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1010,
+     "cy": 610,
+     "vh": 470,
+     "tone": "dim"
+    },
+    {
+     "at": "n2",
+     "cx": 1040,
+     "cy": 592,
+     "vh": 230,
+     "dur": 2.0,
+     "tone": "dim"
+    },
+    {
+     "at": "n3",
+     "w": "यह",
+     "pad": -0.1,
+     "cx": 1110,
+     "cy": 520,
+     "vh": 740,
+     "dur": 2.2,
+     "tone": "dim"
+    }
+   ],
+   "over": [
+    {
+     "at": "n2",
+     "w": "पर्ची",
+     "pad": 0.2,
+     "kind": "slip",
+     "closed": true,
+     "x": 72,
+     "off": {
+      "at": "n3",
+      "delay": -0.2
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n4",
+   "lead": 0.6,
+   "set": "shop",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1110,
+     "y": -4,
+     "behind": true,
+     "arms": "fold",
+     "turn": 0,
+     "happy": 0.3,
+     "nod": 0,
+     "in": [
+      "shop"
+     ],
+     "keys": [
+      {
+       "at": "n4",
+       "delay": -3,
+       "nod": 9,
+       "down": 1
+      },
+      {
+       "at": "r1",
+       "delay": -0.15,
+       "arms": "point"
+      },
+      {
+       "at": "r1",
+       "w": "$end",
+       "pad": 0.5,
+       "arms": "fold"
+      }
+     ]
+    },
+    {
+     "id": "sir",
+     "x": 2020,
+     "y": 26,
+     "item": "shirt",
+     "arms": "carry",
+     "turn": -0.8,
+     "happy": 0.55,
+     "in": [
+      "shop"
+     ],
+     "keys": [
+      {
+       "at": "n4",
+       "delay": -0.7,
+       "x": 1420,
+       "dur": 3.0
+      },
+      {
+       "at": "n6",
+       "w": "घड़ी",
+       "pad": -0.35,
+       "arms": "watch",
+       "nod": 9,
+       "down": 1,
+       "happy": -0.35,
+       "turn": -0.2
+      },
+      {
+       "at": "n6",
+       "w": "रोहित",
+       "pad": 0.5,
+       "arms": "carry",
+       "nod": 0,
+       "down": 0,
+       "turn": -0.8
+      },
+      {
+       "at": "n7",
+       "delay": -0.35,
+       "x": 240,
+       "dur": 3.6
+      },
+      {
+       "at": "n8",
+       "delay": 0,
+       "item": "",
+       "arms": "down"
+      },
+      {
+       "at": "n9",
+       "delay": -0.6,
+       "x": 700,
+       "dur": 1.9
+      },
+      {
+       "at": "n9",
+       "w": "ट्रायल",
+       "pad": 0,
+       "turn": 0.85,
+       "happy": -0.6
+      },
+      {
+       "at": "n9",
+       "w": "ढूँढते",
+       "pad": 0.2,
+       "turn": -0.85
+      },
+      {
+       "at": "n9",
+       "w": "रहे",
+       "pad": -0.1,
+       "x": 520,
+       "dur": 0.9
+      },
+      {
+       "at": "n9",
+       "w": "ख़ाली",
+       "pad": -0.3,
+       "x": -420,
+       "dur": 3.4
+      }
+     ]
+    },
+    {
+     "id": "sir2",
+     "look": "sir",
+     "as": "sir",
+     "x": 1470,
+     "y": 24,
+     "item": "shirt",
+     "arms": "carry",
+     "turn": -0.8,
+     "happy": 0.3,
+     "in": [
+      "stock"
+     ],
+     "keys": [
+      {
+       "at": "w1",
+       "delay": -1.1,
+       "x": 1215,
+       "dur": 1.2
+      },
+      {
+       "at": "w1",
+       "w": "अलाउड",
+       "pad": 0,
+       "happy": -0.6
+      },
+      {
+       "at": "s2",
+       "delay": -0.1,
+       "nod": 10,
+       "down": 1,
+       "arms": "chest"
+      },
+      {
+       "at": "s2",
+       "w": "$end",
+       "pad": 0.3,
+       "nod": 2,
+       "arms": "carry"
+      },
+      {
+       "at": "n8",
+       "w": "माफ़ी",
+       "pad": -0.1,
+       "item": "",
+       "arms": "down",
+       "nod": 8,
+       "down": 1
+      }
+     ]
+    },
+    {
+     "id": "ritu",
+     "x": 800,
+     "y": 14,
+     "turn": 0.8,
+     "happy": 0.15,
+     "arms": "clasp",
+     "in": [
+      "stock"
+     ],
+     "keys": [
+      {
+       "at": "w1",
+       "delay": -0.1,
+       "arms": "emphasis"
+      },
+      {
+       "at": "w1",
+       "w": "$end",
+       "pad": 0.1,
+       "arms": "clasp"
+      },
+      {
+       "at": "s2",
+       "w": "$end",
+       "pad": 0.2,
+       "happy": -0.4
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "folding": [
+     {
+      "at": "n4",
+      "delay": -6,
+      "v": 1,
+      "dur": 0.01
+     },
+     {
+      "at": "n7",
+      "delay": -0.2,
+      "v": 0,
+      "dur": 0.1
+     }
+    ],
+    "stockdoor": [
+     {
+      "at": "n4",
+      "delay": -6,
+      "v": 0,
+      "dur": 0.01
+     },
+     {
+      "at": "n7",
+      "delay": 1.6,
+      "v": 1,
+      "dur": 0.8
+     }
+    ],
+    "shirt": [
+     {
+      "at": "n4",
+      "delay": -6,
+      "v": 0,
+      "dur": 0.01
+     },
+     {
+      "at": "n8",
+      "w": "माफ़ी",
+      "pad": -0.1,
+      "v": 1,
+      "dur": 0.2
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 1330,
+     "cy": 500,
+     "vh": 780
+    },
+    {
+     "at": "s1",
+     "cx": 1270,
+     "cy": 475,
+     "vh": 560,
+     "dur": 1.2
+    },
+    {
+     "at": "r1",
+     "cx": 1095,
+     "cy": 470,
+     "vh": 400
+    },
+    {
+     "at": "n6",
+     "cx": 1420,
+     "cy": 430,
+     "vh": 370
+    },
+    {
+     "at": "n7",
+     "cx": 690,
+     "cy": 500,
+     "vh": 800
+    },
+    {
+     "at": "w1",
+     "cx": 1030,
+     "cy": 500,
+     "vh": 640,
+     "set": "stock"
+    },
+    {
+     "at": "s2",
+     "cx": 1215,
+     "cy": 450,
+     "vh": 400,
+     "set": "stock"
+    },
+    {
+     "at": "n8",
+     "w": "माफ़ी",
+     "pad": -0.1,
+     "cx": 1130,
+     "cy": 540,
+     "vh": 520,
+     "set": "stock",
+     "dur": 1.4
+    },
+    {
+     "at": "n9",
+     "cx": 760,
+     "cy": 500,
+     "vh": 800,
+     "set": "shop"
+    },
+    {
+     "at": "n9",
+     "w": "फिर",
+     "pad": 0.1,
+     "cx": 2040,
+     "cy": 500,
+     "vh": 780,
+     "set": "shop",
+     "dur": 2.6
+    }
+   ],
+   "over": [
+    {
+     "at": "n4",
+     "w": "दोपहर",
+     "pad": 0,
+     "kind": "clock",
+     "text": "Din 2 · 2:10 PM",
+     "off": {
+      "at": "s1"
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "h1",
+   "lead": 0.7,
+   "set": "shop",
+   "actors": [
+    {
+     "id": "harpreet",
+     "manager": true,
+     "x": 1450,
+     "y": 22,
+     "item": "shirt",
+     "arms": "carry",
+     "turn": -0.75,
+     "happy": 0.1,
+     "keys": [
+      {
+       "at": "h1",
+       "w": "किसने",
+       "pad": 0,
+       "nod": 4
+      }
+     ]
+    },
+    {
+     "id": "rohit",
+     "x": 1175,
+     "y": 28,
+     "turn": 0.75,
+     "happy": 0.3,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "h1",
+       "w": "स्टॉक",
+       "pad": 0,
+       "happy": -0.4,
+       "brow": 2
+      },
+      {
+       "at": "r2",
+       "delay": -0.25,
+       "turn": -0.45,
+       "nod": 6,
+       "down": 1
+      },
+      {
+       "at": "n10",
+       "w": "डर",
+       "pad": -0.1,
+       "nod": 9,
+       "turn": -0.15,
+       "happy": -0.85
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1310,
+     "cy": 480,
+     "vh": 560
+    },
+    {
+     "at": "r2",
+     "cx": 1215,
+     "cy": 450,
+     "vh": 400
+    },
+    {
+     "at": "n10",
+     "cx": 1175,
+     "cy": 430,
+     "vh": 330,
+     "focus": [
+      "rohit"
+     ],
+     "dur": 2.4
+    }
+   ],
+   "over": [
+    {
+     "at": "h1",
+     "delay": 0.1,
+     "kind": "name",
+     "text": "Harpreet · Supervisor",
+     "off": {
+      "at": "h1",
+      "w": "किसने",
+      "pad": 0
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n11",
+   "lead": 0.6,
+   "set": "shop",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1330,
+     "y": 26,
+     "turn": 0.6,
+     "happy": 0.1,
+     "item": "shirt",
+     "arms": "carry",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "n11",
+       "delay": -0.4,
+       "x": 1540,
+       "dur": 1.4
+      },
+      {
+       "at": "n11",
+       "w": "टाँगते",
+       "pad": 0,
+       "item": "",
+       "arms": "raise"
+      },
+      {
+       "at": "n11",
+       "w": "वो",
+       "pad": 0,
+       "item": "slip",
+       "arms": "text",
+       "turn": 0.15,
+       "nod": 7,
+       "down": 1
+      },
+      {
+       "at": "n12",
+       "w": "$end",
+       "pad": 0.25,
+       "nod": 2,
+       "down": 0,
+       "happy": -0.8,
+       "turn": -0.3
+      }
+     ]
+    },
+    {
+     "id": "sir",
+     "x": 1420,
+     "y": 26,
+     "item": "shirt",
+     "arms": "watch",
+     "turn": -0.2,
+     "happy": -0.45,
+     "nod": 9,
+     "down": 1,
+     "only": [
+      "flash"
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1540,
+     "cy": 480,
+     "vh": 580
+    },
+    {
+     "at": "n11",
+     "w": "वो",
+     "pad": 0,
+     "cx": 1745,
+     "cy": 460,
+     "vh": 410,
+     "dur": 1.1
+    },
+    {
+     "at": "n12",
+     "cx": 1420,
+     "cy": 425,
+     "vh": 340,
+     "tone": "flash",
+     "dur": 0
+    },
+    {
+     "at": "n12",
+     "w": "$end",
+     "pad": 0,
+     "cx": 1540,
+     "cy": 430,
+     "vh": 330
+    }
+   ],
+   "over": [
+    {
+     "at": "n11",
+     "w": "$end",
+     "pad": 0.2,
+     "kind": "slip",
+     "x": 69,
+     "items": [
+      {
+       "at": "r3",
+       "w": "इंटरव्यू",
+       "pad": 0,
+       "text": "Interview"
+      },
+      {
+       "at": "r3",
+       "w": "आज",
+       "pad": 0,
+       "text": "Aaj, 3:00 baje"
+      }
+     ],
+     "off": {
+      "at": "n12",
+      "delay": -0.2
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n13",
+   "lead": 0.7,
+   "set": "street",
+   "actors": [
+    {
+     "id": "rohit",
+     "look": "rohitinterview",
+     "x": 240,
+     "y": 36,
+     "item": "file",
+     "arms": "carry",
+     "turn": 0.7,
+     "happy": -0.35,
+     "keys": [
+      {
+       "at": "n13",
+       "delay": -1.1,
+       "x": 800,
+       "dur": 3.4
+      },
+      {
+       "at": "n13",
+       "w": "रोहित",
+       "pad": 0,
+       "turn": -0.8,
+       "happy": -0.5
+      },
+      {
+       "at": "n13",
+       "w": "ढूँढ",
+       "pad": 0,
+       "turn": 0.8
+      },
+      {
+       "at": "g1",
+       "delay": -0.2,
+       "turn": 0.75,
+       "happy": 0.3
+      },
+      {
+       "at": "g1",
+       "w": "आइए",
+       "pad": 0,
+       "happy": 0.75,
+       "brow": 0
+      },
+      {
+       "at": "n14",
+       "delay": -0.2,
+       "x": 1320,
+       "dur": 3.0
+      }
+     ]
+    },
+    {
+     "id": "guard",
+     "x": 1660,
+     "y": 22,
+     "arms": "down",
+     "turn": -0.7,
+     "happy": 0.5,
+     "keys": [
+      {
+       "at": "g1",
+       "delay": -1.7,
+       "x": 1060,
+       "dur": 1.8
+      },
+      {
+       "at": "g1",
+       "delay": 0,
+       "turn": -0.8,
+       "happy": 0.9
+      },
+      {
+       "at": "g1",
+       "w": "आइए",
+       "pad": 0,
+       "arms": "explain"
+      },
+      {
+       "at": "n14",
+       "delay": -0.2,
+       "x": 1490,
+       "dur": 2.8,
+       "arms": "down"
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "clock": [
+     {
+      "at": "n13",
+      "delay": -6,
+      "v": 115,
+      "dur": 0.01
+     }
+    ],
+    "door": [
+     {
+      "at": "n14",
+      "w": "साथ",
+      "pad": 0,
+      "v": 1,
+      "dur": 0.8
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 820,
+     "cy": 500,
+     "vh": 820,
+     "tone": "flash"
+    },
+    {
+     "at": "g1",
+     "cx": 935,
+     "cy": 470,
+     "vh": 540,
+     "tone": "flash"
+    },
+    {
+     "at": "n14",
+     "cx": 1300,
+     "cy": 500,
+     "vh": 800,
+     "tone": "flash",
+     "dur": 1.6
+    }
+   ],
+   "over": [
+    {
+     "at": "n13",
+     "delay": -0.5,
+     "kind": "label",
+     "text": "5 din pehle"
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n15",
+   "lead": 0.7,
+   "set": "shop",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1330,
+     "y": 26,
+     "turn": -0.2,
+     "happy": 0.1,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "n15",
+       "w": "रोहित",
+       "pad": 0,
+       "turn": -0.8
+      },
+      {
+       "at": "n15",
+       "w": "नहीं",
+       "pad": 0,
+       "turn": 0.6
+      },
+      {
+       "at": "n15",
+       "w": "$end",
+       "pad": -0.2,
+       "arms": "write",
+       "nod": 6,
+       "down": 1
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1500,
+     "cy": 500,
+     "vh": 800,
+     "tone": "night"
+    },
+    {
+     "at": "n15",
+     "w": "रोहित",
+     "pad": -0.2,
+     "cx": 1360,
+     "cy": 470,
+     "vh": 520,
+     "tone": "night",
+     "dur": 1.6
+    }
+   ],
+   "over": [
+    {
+     "at": "n15",
+     "delay": 0.1,
+     "kind": "clock",
+     "text": "8:10 PM"
+    }
+   ]
+  },
+  {
+   "type": "storemap",
+   "from": "n15b",
+   "lead": 0.05,
+   "stops": [
+    {
+     "at": "n15b",
+     "w": "एंट्रेंस",
+     "pad": 0,
+     "place": "entrance",
+     "label": "Entrance"
+    },
+    {
+     "at": "n16",
+     "w": "सेक्शन",
+     "pad": 0,
+     "place": "sections",
+     "label": "Floor sections",
+     "who": "Store associate"
+    },
+    {
+     "at": "n17",
+     "place": "trial",
+     "label": "Trial room"
+    },
+    {
+     "at": "n18",
+     "w": "बिलिंग",
+     "pad": 0,
+     "place": "billing",
+     "label": "Billing counter",
+     "who": "Cashier"
+    },
+    {
+     "at": "n18",
+     "w": "डिस्प्ले",
+     "pad": 0,
+     "place": "display",
+     "label": "Display",
+     "who": "Visual merchandiser"
+    },
+    {
+     "at": "n19",
+     "w": "स्टॉक",
+     "pad": 0,
+     "place": "stock",
+     "label": "Stock room",
+     "who": "Staff only"
+    },
+    {
+     "at": "n20",
+     "w": "स्टाफ़",
+     "pad": 0,
+     "place": "washroom",
+     "label": "Staff washroom"
+    },
+    {
+     "at": "n20",
+     "w": "फ़ायर",
+     "pad": 0,
+     "place": "exit",
+     "label": "Fire exit"
+    }
+   ],
+   "manager": {
+    "at": "n18",
+    "w": "$end",
+    "pad": 0.1,
+    "text": "Store manager: poora store"
+   },
+   "alert": {
+    "at": "n20",
+    "w": "$end",
+    "pad": 0.25
+   }
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n21",
+   "lead": 0.6,
+   "set": "exit",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 250,
+     "y": 34,
+     "turn": 0.7,
+     "happy": 0.2,
+     "arms": "down",
+     "in": [
+      "exit"
+     ],
+     "keys": [
+      {
+       "at": "n21",
+       "delay": -0.6,
+       "x": 470,
+       "dur": 1.3
+      },
+      {
+       "at": "n21",
+       "w": "कार्टन",
+       "pad": 0,
+       "happy": -0.5
+      },
+      {
+       "at": "n22",
+       "delay": -0.1,
+       "arms": "write",
+       "nod": 6,
+       "down": 1,
+       "turn": 0.35
+      },
+      {
+       "at": "n23",
+       "w": "वही",
+       "pad": -0.2,
+       "nod": 0,
+       "down": 0,
+       "happy": -0.8
+      }
+     ]
+    },
+    {
+     "id": "harpreet",
+     "manager": true,
+     "x": 1450,
+     "y": 22,
+     "item": "shirt",
+     "arms": "carry",
+     "turn": -0.6,
+     "happy": 0,
+     "in": [
+      "shop"
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 780,
+     "cy": 490,
+     "vh": 780,
+     "tone": "night"
+    },
+    {
+     "at": "n21",
+     "w": "आग",
+     "pad": -0.1,
+     "cx": 800,
+     "cy": 370,
+     "vh": 470,
+     "tone": "night",
+     "dur": 1.5
+    },
+    {
+     "at": "n21",
+     "w": "और",
+     "pad": -0.1,
+     "cx": 800,
+     "cy": 700,
+     "vh": 420,
+     "tone": "night"
+    },
+    {
+     "at": "n22",
+     "cx": 850,
+     "cy": 490,
+     "vh": 510,
+     "tone": "night"
+    },
+    {
+     "at": "n23",
+     "w": "वही",
+     "pad": -0.1,
+     "cx": 1450,
+     "cy": 430,
+     "vh": 350,
+     "tone": "flash",
+     "set": "shop"
+    }
+   ],
+   "over": [
+    {
+     "at": "n22",
+     "delay": 0.2,
+     "kind": "diary",
+     "wide": true,
+     "text": "Kiske paas jaana hai?",
+     "off": {
+      "at": "n23",
+      "w": "वही",
+      "pad": -0.25
+     },
+     "items": [
+      {
+       "at": "n22",
+       "w": "प्राइस",
+       "pad": 0,
+       "text": "Price tag galat: supervisor"
+      },
+      {
+       "at": "n22",
+       "w": "बिल",
+       "pad": 0,
+       "text": "Bill mein gadbad: cashier, supervisor"
+      },
+      {
+       "at": "n22",
+       "w": "कस्टमर",
+       "pad": 0,
+       "text": "Customer bahut naaraaz: supervisor"
+      },
+      {
+       "at": "n23",
+       "w": "रास्ता",
+       "pad": 0,
+       "text": "Raasta band: supervisor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "r4",
+   "lead": 0.9,
+   "set": "exit",
+   "actors": [
+    {
+     "id": "harpreet",
+     "manager": true,
+     "x": 60,
+     "y": 30,
+     "turn": 0.8,
+     "happy": 0.25,
+     "arms": "down",
+     "in": [
+      "exit"
+     ],
+     "keys": [
+      {
+       "at": "r4",
+       "delay": -0.9,
+       "x": 270,
+       "dur": 0.9
+      },
+      {
+       "at": "h2",
+       "delay": -0.1,
+       "happy": 0.6,
+       "nod": 8
+      },
+      {
+       "at": "h2",
+       "w": "अभी",
+       "pad": 0,
+       "arms": "explain",
+       "nod": 0
+      },
+      {
+       "at": "n24",
+       "delay": -0.2,
+       "arms": "down",
+       "x": 90,
+       "dur": 1.6
+      },
+      {
+       "at": "r5",
+       "w": "मैंने",
+       "pad": 0,
+       "turn": -0.8
+      },
+      {
+       "at": "r5",
+       "w": "$end",
+       "pad": 0.55,
+       "turn": 0.8,
+       "happy": 0.05
+      },
+      {
+       "at": "h3",
+       "w": "$end",
+       "pad": 0.5,
+       "x": 270,
+       "dur": 0.9
+      },
+      {
+       "at": "h5",
+       "delay": -0.2,
+       "happy": 0.75
+      },
+      {
+       "at": "r6",
+       "w": "साथ",
+       "pad": 0,
+       "happy": 1
+      },
+      {
+       "at": "r6",
+       "w": "$end",
+       "pad": 0.1,
+       "x": 760,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "rohit",
+     "x": 545,
+     "y": 36,
+     "turn": -0.75,
+     "happy": 0.2,
+     "arms": "down",
+     "in": [
+      "exit"
+     ],
+     "keys": [
+      {
+       "at": "r4",
+       "delay": -0.1,
+       "arms": "invite"
+      },
+      {
+       "at": "h2",
+       "arms": "down"
+      },
+      {
+       "at": "n24",
+       "turn": -0.2,
+       "nod": 8,
+       "down": 1,
+       "happy": -0.8
+      },
+      {
+       "at": "r5",
+       "delay": -0.3,
+       "turn": -0.75,
+       "nod": 0,
+       "down": 0,
+       "arms": "chest"
+      },
+      {
+       "at": "r5",
+       "w": "$end",
+       "pad": 0.2,
+       "arms": "down",
+       "nod": 9,
+       "down": 1
+      },
+      {
+       "at": "h4",
+       "delay": -0.1,
+       "nod": 2,
+       "down": 0,
+       "happy": -0.5
+      },
+      {
+       "at": "h5",
+       "w": "$end",
+       "pad": -0.1,
+       "brow": 0,
+       "happy": 0.75
+      },
+      {
+       "at": "r6",
+       "delay": -0.1,
+       "arms": "invite",
+       "happy": 0.95,
+       "nod": 0
+      },
+      {
+       "at": "r6",
+       "w": "$end",
+       "pad": 0.1,
+       "x": 1080,
+       "dur": 2.4,
+       "arms": "down"
+      }
+     ]
+    },
+    {
+     "id": "rohitc",
+     "look": "rohit",
+     "x": 1110,
+     "y": -4,
+     "behind": true,
+     "arms": "point",
+     "nod": 9,
+     "down": 1,
+     "turn": 0,
+     "in": [
+      "shop"
+     ]
+    },
+    {
+     "id": "sirc",
+     "look": "sir",
+     "x": 1420,
+     "y": 26,
+     "item": "shirt",
+     "arms": "carry",
+     "turn": -0.8,
+     "in": [
+      "shop"
+     ],
+     "keys": [
+      {
+       "at": "h3",
+       "w": "देखा",
+       "pad": 0.1,
+       "x": 1180,
+       "dur": 2.2
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 430,
+     "cy": 480,
+     "vh": 580,
+     "tone": "night"
+    },
+    {
+     "at": "n24",
+     "cx": 545,
+     "cy": 425,
+     "vh": 350,
+     "tone": "night",
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "r5",
+     "w": "$end",
+     "pad": 0.25,
+     "cx": 400,
+     "cy": 470,
+     "vh": 560,
+     "tone": "night"
+    },
+    {
+     "at": "h3",
+     "w": "कैमरे",
+     "pad": -0.05,
+     "cx": 1230,
+     "cy": 480,
+     "vh": 740,
+     "tone": "cctv",
+     "set": "shop",
+     "stamp": "14:10:32"
+    },
+    {
+     "at": "h4",
+     "cx": 270,
+     "cy": 425,
+     "vh": 350,
+     "tone": "night",
+     "focus": [
+      "harpreet"
+     ]
+    },
+    {
+     "at": "h5",
+     "cx": 410,
+     "cy": 465,
+     "vh": 520,
+     "tone": "night"
+    },
+    {
+     "at": "r6",
+     "w": "$end",
+     "pad": 0.05,
+     "cx": 640,
+     "cy": 480,
+     "vh": 700,
+     "tone": "night",
+     "dur": 1.6
+    }
+   ],
+   "fx": {
+    "clear": [
+     {
+      "at": "h5",
+      "delay": -4,
+      "v": 1,
+      "dur": 0.01
+     }
+    ]
+   }
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n25",
+   "lead": 1.0,
+   "set": "shop",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1360,
+     "y": 28,
+     "turn": 0.6,
+     "happy": 0.8,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "n25",
+       "delay": -1.0,
+       "x": 1980,
+       "dur": 4.6
+      },
+      {
+       "at": "n25",
+       "w": "इंटरव्यू",
+       "pad": 0,
+       "arms": "invite",
+       "turn": 0.5
+      },
+      {
+       "at": "n25",
+       "w": "रोहित",
+       "pad": 0,
+       "arms": "down",
+       "turn": -0.5,
+       "happy": -0.3
+      }
+     ]
+    },
+    {
+     "id": "meera",
+     "x": 1190,
+     "y": 34,
+     "turn": 0.8,
+     "happy": 0.8,
+     "arms": "bag",
+     "keys": [
+      {
+       "at": "n25",
+       "delay": -1.0,
+       "x": 1800,
+       "dur": 4.8
+      },
+      {
+       "at": "n25",
+       "w": "रोहित",
+       "pad": -0.3,
+       "x": 2290,
+       "dur": 2.0
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1450,
+     "cy": 500,
+     "vh": 780
+    },
+    {
+     "at": "n25",
+     "cx": 1980,
+     "cy": 495,
+     "vh": 720,
+     "dur": 4.4
+    }
+   ],
+   "over": [
+    {
+     "at": "n25",
+     "delay": -0.6,
+     "kind": "label",
+     "text": "Agle din"
+    }
+   ]
+  },
+  {
+   "type": "storemap",
+   "from": "n26",
+   "lead": 0.55,
+   "still": true,
+   "stops": [
+    {
+     "place": "entrance",
+     "label": "Entrance"
+    },
+    {
+     "place": "sections",
+     "label": "Floor sections",
+     "who": "Store associate"
+    },
+    {
+     "place": "trial",
+     "label": "Trial room"
+    },
+    {
+     "place": "billing",
+     "label": "Billing counter",
+     "who": "Cashier"
+    },
+    {
+     "place": "display",
+     "label": "Display",
+     "who": "Visual merchandiser"
+    },
+    {
+     "place": "stock",
+     "label": "Stock room",
+     "who": "Staff only"
+    },
+    {
+     "place": "washroom",
+     "label": "Staff washroom"
+    },
+    {
+     "place": "exit",
+     "label": "Fire exit"
+    }
+   ],
+   "slip": {
+    "at": "n26",
+    "delay": -0.1,
+    "lines": [
+     "Interview",
+     "Aaj, 3:00 baje"
+    ]
+   }
+  },
+  {
+   "type": "tenseconds",
+   "from": "n27",
+   "lead": 0.7,
+   "kicker": "10 second",
+   "start": {
+    "at": "n27",
+    "w": "ट्रायल",
+    "pad": 0
+   },
+   "asks": [
+    {
+     "at": "n27",
+     "text": "Ab aap bataiye",
+     "hl": "aap"
+    },
+    {
+     "at": "n27",
+     "w": "ट्रायल",
+     "pad": 0,
+     "text": "Trial room kahan hai?",
+     "hl": "Trial room"
+    },
+    {
+     "at": "n27",
+     "w": "फ़ायर",
+     "pad": 0,
+     "text": "Fire exit kahan hai?",
+     "hl": "Fire exit"
+    },
+    {
+     "at": "n27",
+     "w": "ट्रायल",
+     "pad": 5.4,
+     "text": "Stock room kahan hai?",
+     "hl": "Stock room"
+    },
+    {
+     "at": "n27",
+     "w": "ट्रायल",
+     "pad": 7.7,
+     "text": "Billing counter?",
+     "hl": "Billing counter"
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "from": "n28",
+   "lead": 0.5,
+   "kicker": "Day 2",
+   "title": "Aaj ka kaam",
+   "hl": "kaam",
+   "rows": [
+    {
+     "at": "n28",
+     "w": "नक्शा",
+     "pad": 0,
+     "text": "Store ka naksha"
+    },
+    {
+     "at": "n28",
+     "w": "पाँच",
+     "pad": 0,
+     "text": "Senior ke saath 5 jagah"
+    },
+    {
+     "at": "n28",
+     "w": "दस",
+     "pad": 0,
+     "text": "Har jagah: 10 second"
+    }
+   ],
+   "noteAt": {
+    "at": "n28",
+    "w": "$end",
+    "pad": -1.2
+   },
+   "note": "Store khulne se pehle 10 minute lijiye."
+  }
+ ]
+}

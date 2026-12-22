@@ -1,0 +1,1680 @@
+{
+ "tempo": {
+  "narrator": 0.92,
+  "rohit": 0.96
+ },
+ "lesson": {
+  "title": "Day 1: Walk In Ready",
+  "course": "Operations",
+  "lessonLabel": "Your First Week in a Store",
+  "tail": 1.3
+ },
+ "voices": {
+  "narrator": "Viraj FmBhnvP58BK0vz65OOj7",
+  "Rohit": "Niraj e7ZLhtmSbbkWc2nP51X6",
+  "Neha": "Pooja Kst5kC1XP2R4S1YqEtCL",
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित का आज पहला दिन है।",
+   "text": "Rohit ka aaj pehla din hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शिफ़्ट दस बजे की है।",
+   "text": "Shift 10 baje ki hai.",
+   "gap": 0.56
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित ठीक दस बजे पहुँचा।",
+   "text": "Rohit theek 10 baje pahuncha.",
+   "gap": 0.61
+  },
+  {
+   "id": "a4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और फिर भी लेट हो गया।",
+   "text": "Aur phir bhi late ho gaya.",
+   "gap": 0.71
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "क्यों?",
+   "text": "Kyun?",
+   "gap": 0.91
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "क्योंकि दस बजे की शिफ़्ट का मतलब है, दस बजे फ़्लोर पर तैयार खड़े होना।",
+   "text": "Kyunki 10 baje ki shift ka matlab hai, 10 baje floor par taiyaar khade hona.",
+   "gap": 0.76
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अटेंडेंस लगानी है, बैग रखना है, यूनिफ़ॉर्म ठीक करनी है।",
+   "text": "Attendance lagani hai, bag rakhna hai, uniform theek karni hai.",
+   "gap": 1.01
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इसमें पंद्रह मिनट लगते हैं।",
+   "text": "Isme 15 minute lagte hain.",
+   "gap": 0.56
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तो पहला रूल: शिफ़्ट से पंद्रह मिनट पहले पहुँचिए।",
+   "text": "Toh pehla rule: shift se 15 minute pehle pahunchiye.",
+   "gap": 0.86
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रात को ही बैग तैयार कर लीजिए।",
+   "text": "Raat ko hi bag taiyaar kar lijiye.",
+   "gap": 1.76
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आधार और पैन की कॉपी, बैंक पासबुक की कॉपी, दो पासपोर्ट फ़ोटो, और ऑफ़र लेटर।",
+   "text": "Aadhaar aur PAN ki copy, bank passbook ki copy, do passport photo, aur offer letter.",
+   "gap": 0.76
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "हर स्टोर की लिस्ट थोड़ी अलग होती है।",
+   "text": "Har store ki list thodi alag hoti hai.",
+   "gap": 0.96
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "एक दिन पहले व्हाट्सऐप पर पूछ लीजिए।",
+   "text": "Ek din pehle WhatsApp par pooch lijiye:",
+   "gap": 0.56
+  },
+  {
+   "id": "c5",
+   "who": "rohit",
+   "name": "Rohit",
+   "take": "rohit",
+   "say": "कल क्या-क्या लाना है?",
+   "text": "Kal kya kya laana hai?",
+   "gap": 0.71
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कपड़े वही जो ड्रेस कोड में बताए गए हैं।",
+   "text": "Kapde wahi jo dress code mein bataye gaye hain.",
+   "gap": 1.86
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कुछ नहीं बताया?",
+   "text": "Kuch nahi bataya?",
+   "gap": 0.61
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तो साफ़ शर्ट, डार्क पैंट, और बंद जूते।",
+   "text": "Toh saaf shirt, dark pant, aur band joote.",
+   "gap": 0.56
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "जूते सबसे ज़रूरी हैं।",
+   "text": "Joote sabse zaroori hain.",
+   "gap": 1.01
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आप दिन भर पैरों पर रहेंगे।",
+   "text": "Aap din bhar pairon par rahenge.",
+   "gap": 0.56
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "बिल्कुल नए जूते पहले दिन मत पहनिए।",
+   "text": "Bilkul naye joote pehle din mat pehniye.",
+   "gap": 0.66
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अंदर जाते ही क्या बोलना है?",
+   "text": "Andar jaate hi kya bolna hai?",
+   "gap": 1.46
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "बस इतना।",
+   "text": "Bas itna:",
+   "gap": 0.51
+  },
+  {
+   "id": "e3",
+   "who": "rohit",
+   "name": "Rohit",
+   "take": "rohit",
+   "say": "नमस्ते, मैं रोहित।",
+   "text": "Namaste, main Rohit.",
+   "gap": 0.61
+  },
+  {
+   "id": "e3b",
+   "who": "rohit",
+   "name": "Rohit",
+   "take": "rohit",
+   "say": "आज मेरा पहला दिन है।",
+   "text": "Aaj mera pehla din hai.",
+   "gap": 0.32
+  },
+  {
+   "id": "e3c",
+   "who": "rohit",
+   "name": "Rohit",
+   "take": "rohit",
+   "say": "मुझे नेहा जी से मिलना है।",
+   "text": "Mujhe Neha ji se milna hai.",
+   "gap": 0.32
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यानी नाम पहले से पता होना चाहिए।",
+   "text": "Yaani naam pehle se pata hona chahiye.",
+   "gap": 1.06
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "नेहा स्टोर की सीनियर हैं।",
+   "text": "Neha store ki senior hain.",
+   "gap": 1.36
+  },
+  {
+   "id": "f2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उन्होंने रोहित को लॉकर दिखाया।",
+   "text": "Unhone Rohit ko locker dikhaya.",
+   "gap": 0.56
+  },
+  {
+   "id": "f3",
+   "who": "neha",
+   "name": "Neha",
+   "take": "neha",
+   "say": "आइए रोहित, ये आपका लॉकर है।",
+   "text": "Aaiye Rohit, yeh aapka locker hai.",
+   "gap": 0.66
+  },
+  {
+   "id": "f3b",
+   "who": "neha",
+   "name": "Neha",
+   "take": "neha",
+   "say": "फ़ोन यहीं रहेगा।",
+   "text": "Phone yahin rahega.",
+   "gap": 0.37
+  },
+  {
+   "id": "f4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फ़्लोर पर हाथ में फ़ोन हो, तो कस्टमर को लगता है आप बिज़ी हैं।",
+   "text": "Floor par haath mein phone ho, toh customer ko lagta hai aap busy hain.",
+   "gap": 2.26
+  },
+  {
+   "id": "f5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "घर पर बता दीजिए कि आप ब्रेक में कॉल करेंगे।",
+   "text": "Ghar par bata dijiye ki aap break mein call karenge.",
+   "gap": 1.26
+  },
+  {
+   "id": "f6",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इमरजेंसी के लिए स्टोर का नंबर दे दीजिए।",
+   "text": "Emergency ke liye store ka number de dijiye.",
+   "gap": 0.61
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पहले दिन तीन सवाल ज़रूर पूछिए।",
+   "text": "Pehle din teen sawaal zaroor poochiye.",
+   "gap": 1.46
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "एक।",
+   "text": "Ek:",
+   "gap": 0.66
+  },
+  {
+   "id": "g3",
+   "who": "rohit",
+   "name": "Rohit",
+   "take": "rohit",
+   "say": "मेरा ब्रेक कब है?",
+   "text": "Mera break kab hai?",
+   "gap": 0.32
+  },
+  {
+   "id": "g4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दो।",
+   "text": "Do:",
+   "gap": 0.76
+  },
+  {
+   "id": "g5",
+   "who": "rohit",
+   "name": "Rohit",
+   "take": "rohit",
+   "say": "कुछ समझ न आए, तो किससे पूछूँ?",
+   "text": "Kuch samajh na aaye, toh kisse poochun?",
+   "gap": 0.32
+  },
+  {
+   "id": "g6",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तीन।",
+   "text": "Teen:",
+   "gap": 0.76
+  },
+  {
+   "id": "g7",
+   "who": "rohit",
+   "name": "Rohit",
+   "take": "rohit",
+   "say": "आज मेरा काम क्या है?",
+   "text": "Aaj mera kaam kya hai?",
+   "gap": 0.32
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और एक छोटी डायरी रखिए।",
+   "text": "Aur ek chhoti diary rakhiye.",
+   "gap": 1.56
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज बहुत सारे नाम और बातें सुनेंगे।",
+   "text": "Aaj bahut saare naam aur baatein sunenge.",
+   "gap": 0.56
+  },
+  {
+   "id": "h3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "सब याद नहीं रहेगा। किसी को नहीं रहता।",
+   "text": "Sab yaad nahi rahega. Kisi ko nahi rehta.",
+   "gap": 0.76
+  },
+  {
+   "id": "h4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "लिख लीजिए।",
+   "text": "Likh lijiye.",
+   "gap": 0.61
+  },
+  {
+   "id": "i1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज का काम: शिफ़्ट का टाइम, सीनियर का नाम, और स्टोर का फ़ोन नंबर, तीनों डायरी में लिखिए।",
+   "text": "Aaj ka kaam: shift ka time, senior ka naam, aur store ka phone number, teeno diary mein likhiye.",
+   "gap": 2.56
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अगले लेसन में रोहित स्टोर घूमेगा, और एक कस्टमर को ग़लत जगह भेज देगा।",
+   "text": "Agle lesson mein Rohit store ghoomega, aur ek customer ko galat jagah bhej dega.",
+   "gap": 1.76
+  }
+ ],
+ "scenes": [
+  {
+   "type": "film",
+   "from": "a1",
+   "set": "street",
+   "actors": [
+    {
+     "id": "rohit",
+     "look": "rohitday1",
+     "x": -120,
+     "y": 34,
+     "happy": 0.8,
+     "keys": [
+      {
+       "at": "a1",
+       "delay": -0.7,
+       "x": 1130,
+       "dur": 6.2
+      },
+      {
+       "at": "a3",
+       "w": "पहुँचा",
+       "pad": 0,
+       "happy": 0.9,
+       "turn": 0.5
+      },
+      {
+       "at": "a3",
+       "w": "पहुँचा",
+       "pad": 0.45,
+       "turn": -0.55
+      },
+      {
+       "at": "a4",
+       "w": "लेट",
+       "pad": 0.1,
+       "happy": 0,
+       "brow": 4,
+       "turn": 0
+      },
+      {
+       "at": "b1",
+       "delay": -0.1,
+       "arms": "chest",
+       "brow": 5
+      }
+     ]
+    },
+    {
+     "id": "guard",
+     "x": 1690,
+     "y": 14,
+     "arms": "clasp",
+     "turn": -0.6,
+     "happy": 0.4
+    }
+   ],
+   "cams": [
+    {
+     "cx": 640,
+     "cy": 500,
+     "vh": 820
+    },
+    {
+     "at": "a2",
+     "delay": -0.5,
+     "cx": 1060,
+     "cy": 500,
+     "vh": 820,
+     "dur": 3.4
+    },
+    {
+     "at": "a4",
+     "delay": -0.12,
+     "cx": 905,
+     "cy": 478,
+     "vh": 500
+    }
+   ],
+   "fx": {
+    "clock": [
+     {
+      "at": "a1",
+      "delay": -6,
+      "v": 56,
+      "dur": 0.01
+     },
+     {
+      "at": "a2",
+      "w": "दस",
+      "pad": 0,
+      "v": 58,
+      "dur": 0.6
+     },
+     {
+      "at": "a3",
+      "w": "दस",
+      "pad": 0,
+      "v": 60,
+      "dur": 0.5
+     }
+    ]
+   },
+   "over": [
+    {
+     "at": "a2",
+     "w": "दस",
+     "pad": 0,
+     "kind": "clock",
+     "text": "Shift: 10:00",
+     "side": "left",
+     "off": {
+      "at": "a4"
+     }
+    },
+    {
+     "at": "a4",
+     "w": "लेट",
+     "pad": 0,
+     "kind": "stamp",
+     "text": "LATE",
+     "x": 66,
+     "y": 27
+    }
+   ]
+  },
+  {
+   "type": "shiftclock",
+   "from": "b2",
+   "lead": 0.2,
+   "left": "Shift 10 baje",
+   "leftAt": {
+    "at": "b2",
+    "w": "दस",
+    "pad": 0
+   },
+   "right": "floor par 10 baje",
+   "rightAt": {
+    "at": "b2",
+    "w": "दस",
+    "pad": -0.1,
+    "n": 2
+   },
+   "tasksAt": {
+    "at": "b3",
+    "delay": -0.55
+   },
+   "tasks": [
+    {
+     "at": "b3",
+     "w": "अटेंडेंस",
+     "pad": 0,
+     "icon": "finger",
+     "text": "Attendance lagana"
+    },
+    {
+     "at": "b3",
+     "w": "बैग",
+     "pad": 0,
+     "icon": "bag",
+     "text": "Bag rakhna"
+    },
+    {
+     "at": "b3",
+     "w": "यूनिफ़ॉर्म",
+     "pad": 0,
+     "icon": "shirt",
+     "text": "Uniform theek karna"
+    }
+   ],
+   "total": {
+    "at": "b4",
+    "w": "पंद्रह",
+    "pad": 0
+   },
+   "totalText": "= 15 minute",
+   "rewind": {
+    "at": "b5",
+    "w": "पहला",
+    "pad": -0.1
+   },
+   "ruleHead": "Pehla rule",
+   "ruleAt": {
+    "at": "b5",
+    "w": "शिफ़्ट",
+    "pad": 0
+   },
+   "rule": "15 minute pehle pahunchiye",
+   "ruleHl": "15 minute pehle",
+   "ready": {
+    "at": "b5",
+    "w": "$end",
+    "pad": 0.1
+   },
+   "readyText": "9:45 par store, 10:00 par floor"
+  },
+  {
+   "type": "packbag",
+   "from": "c1",
+   "lead": 0.45,
+   "title": "Raat ko hi bag mein",
+   "listAt": {
+    "at": "c1",
+    "w": "बैग",
+    "pad": -0.2
+   },
+   "items": [
+    {
+     "at": "c2",
+     "w": "आधार",
+     "pad": -0.15,
+     "kind": "aadhaar",
+     "text": "Aadhaar ki copy"
+    },
+    {
+     "at": "c2",
+     "w": "पैन",
+     "pad": -0.1,
+     "kind": "pan",
+     "text": "PAN ki copy"
+    },
+    {
+     "at": "c2",
+     "w": "बैंक",
+     "pad": -0.1,
+     "kind": "passbook",
+     "text": "Bank passbook ki copy"
+    },
+    {
+     "at": "c2",
+     "w": "दो",
+     "pad": -0.1,
+     "kind": "photo",
+     "text": "2 passport photo"
+    },
+    {
+     "at": "c2",
+     "w": "ऑफ़र",
+     "pad": -0.1,
+     "kind": "letter",
+     "text": "Offer letter"
+    }
+   ],
+   "vary": {
+    "at": "c3",
+    "w": "थोड़ी",
+    "pad": 0,
+    "text": "Har store ki alag"
+   },
+   "phone": {
+    "at": "c4",
+    "delay": -0.1
+   },
+   "contact": "Neha ji",
+   "contactSub": "Store senior",
+   "day": "Ek din pehle",
+   "typing": {
+    "at": "c5",
+    "delay": -0.1
+   },
+   "ask": {
+    "at": "c5",
+    "w": "$end",
+    "pad": 0.05
+   },
+   "askText": "Kal kya kya laana hai?"
+  },
+  {
+   "type": "dresscode",
+   "from": "d1",
+   "lead": 0.4,
+   "noteAt": {
+    "at": "d1",
+    "w": "वही",
+    "pad": -0.3
+   },
+   "unknownAt": {
+    "at": "d2",
+    "w": "कुछ",
+    "pad": 0
+   },
+   "items": [
+    {
+     "at": "d3",
+     "w": "साफ़",
+     "pad": 0,
+     "text": "Saaf shirt"
+    },
+    {
+     "at": "d3",
+     "w": "डार्क",
+     "pad": 0,
+     "text": "Dark pant"
+    },
+    {
+     "at": "d3",
+     "w": "बंद",
+     "pad": 0,
+     "text": "Band joote"
+    }
+   ],
+   "shoesAt": {
+    "at": "d4",
+    "delay": -0.25
+   },
+   "stand": {
+    "at": "d5",
+    "w": "दिन",
+    "pad": -0.2
+   },
+   "standText": "Din bhar pairon par",
+   "fresh": {
+    "at": "d6",
+    "w": "बिल्कुल",
+    "pad": 0
+   },
+   "freshText": "Bilkul naye? Pehle din nahi",
+   "tickAt": {
+    "at": "d5",
+    "w": "$end",
+    "pad": 0
+   },
+   "crossAt": {
+    "at": "d6",
+    "w": "मत",
+    "pad": 0
+   }
+  },
+  {
+   "type": "film",
+   "from": "e1",
+   "lead": 0.5,
+   "set": "street",
+   "actors": [
+    {
+     "id": "rohit",
+     "look": "rohitday1",
+     "x": 980,
+     "y": 36,
+     "happy": 0.6,
+     "turn": 0.6,
+     "keys": [
+      {
+       "at": "e1",
+       "delay": -0.5,
+       "x": 1350,
+       "dur": 1.9
+      },
+      {
+       "at": "e3",
+       "delay": -0.1,
+       "arms": "namaste",
+       "happy": 0.9
+      },
+      {
+       "at": "e3",
+       "w": "रोहित",
+       "pad": 0.1,
+       "arms": "chest"
+      },
+      {
+       "at": "e3b",
+       "arms": "emphasis"
+      },
+      {
+       "at": "e3c",
+       "w": "$end",
+       "pad": 0.1,
+       "arms": "down"
+      },
+      {
+       "at": "e4",
+       "w": "पता",
+       "pad": 0,
+       "turn": 0,
+       "happy": 0.9
+      }
+     ]
+    },
+    {
+     "id": "guard",
+     "x": 1660,
+     "y": 18,
+     "arms": "clasp",
+     "turn": -0.7,
+     "happy": 0.35,
+     "keys": [
+      {
+       "at": "e3",
+       "w": "नमस्ते",
+       "pad": 0.3,
+       "happy": 0.9,
+       "nod": 8
+      },
+      {
+       "at": "e3",
+       "w": "रोहित",
+       "pad": 0,
+       "nod": 0
+      },
+      {
+       "at": "e3c",
+       "w": "$end",
+       "pad": -0.1,
+       "nod": 9
+      },
+      {
+       "at": "e3c",
+       "w": "$end",
+       "pad": 0.3,
+       "nod": 0
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1400,
+     "cy": 500,
+     "vh": 820
+    },
+    {
+     "at": "e2",
+     "delay": -0.05,
+     "cx": 1490,
+     "cy": 555,
+     "vh": 520,
+     "dur": 1.0
+    }
+   ],
+   "fx": {
+    "clock": [
+     {
+      "at": "e1",
+      "delay": -6,
+      "v": 45,
+      "dur": 0.01
+     }
+    ],
+    "door": [
+     {
+      "at": "e3c",
+      "w": "नेहा",
+      "pad": 0,
+      "v": 1,
+      "dur": 0.8
+     }
+    ]
+   },
+   "over": [
+    {
+     "at": "e1",
+     "w": "अंदर",
+     "pad": 0,
+     "kind": "clock",
+     "text": "9:45",
+     "off": {
+      "at": "e2"
+     }
+    },
+    {
+     "at": "e4",
+     "kind": "chips",
+     "items": [
+      {
+       "at": "e4",
+       "w": "नाम",
+       "pad": 0,
+       "icon": "user",
+       "text": "Senior ka naam: Neha ji"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "from": "f1",
+   "lead": 0.45,
+   "set": "staff",
+   "actors": [
+    {
+     "id": "neha",
+     "x": 1190,
+     "y": 14,
+     "arms": "clasp",
+     "turn": -0.7,
+     "happy": 0.8,
+     "keys": [
+      {
+       "at": "f2",
+       "w": "लॉकर",
+       "pad": 0,
+       "arms": "explain"
+      },
+      {
+       "at": "f3b",
+       "w": "$end",
+       "pad": 0,
+       "arms": "clasp"
+      }
+     ]
+    },
+    {
+     "id": "rohit",
+     "look": "rohitday1",
+     "x": 420,
+     "y": 22,
+     "happy": 0.6,
+     "turn": 0.7,
+     "keys": [
+      {
+       "at": "f1",
+       "delay": -0.2,
+       "x": 796,
+       "dur": 2.6
+      },
+      {
+       "at": "f3",
+       "delay": -0.1,
+       "arms": "text",
+       "item": "phone"
+      },
+      {
+       "at": "f3b",
+       "w": "फ़ोन",
+       "pad": 0.1,
+       "arms": "reach"
+      },
+      {
+       "at": "f3b",
+       "w": "$end",
+       "pad": 0.55,
+       "arms": "down",
+       "item": ""
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 850,
+     "cy": 520,
+     "vh": 740
+    },
+    {
+     "at": "f2",
+     "delay": -0.1,
+     "cx": 990,
+     "cy": 505,
+     "vh": 610,
+     "dur": 1.8
+    },
+    {
+     "at": "f3b",
+     "w": "फ़ोन",
+     "pad": -0.1,
+     "cx": 930,
+     "cy": 405,
+     "vh": 430,
+     "dur": 0.9
+    }
+   ],
+   "fx": {
+    "locker": [
+     {
+      "at": "f2",
+      "w": "लॉकर",
+      "pad": 0,
+      "v": 1,
+      "dur": 0.8
+     },
+     {
+      "at": "f3b",
+      "w": "$end",
+      "pad": 1.1,
+      "v": 0,
+      "dur": 0.6
+     }
+    ],
+    "phonein": [
+     {
+      "at": "f3b",
+      "w": "$end",
+      "pad": 0.45,
+      "v": 1,
+      "dur": 0.15
+     }
+    ]
+   },
+   "over": [
+    {
+     "at": "f1",
+     "w": "नेहा",
+     "pad": 0,
+     "kind": "name",
+     "text": "Neha · Store ki senior",
+     "off": {
+      "at": "f2",
+      "w": "रोहित",
+      "pad": 0
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "from": "f4",
+   "lead": 0.35,
+   "set": "floor",
+   "actors": [
+    {
+     "id": "rohit",
+     "look": "rohitin",
+     "x": 900,
+     "y": 18,
+     "arms": "text",
+     "item": "phone",
+     "turn": -0.05,
+     "happy": 0.35,
+     "keys": [
+      {
+       "at": "f4",
+       "delay": -6,
+       "nod": 10
+      }
+     ]
+    },
+    {
+     "id": "meera",
+     "x": 120,
+     "y": 26,
+     "arms": "bag",
+     "turn": 0.8,
+     "happy": 0.5,
+     "keys": [
+      {
+       "at": "f4",
+       "delay": -0.35,
+       "x": 560,
+       "dur": 1.9
+      },
+      {
+       "at": "f4",
+       "w": "लगता",
+       "pad": 0,
+       "happy": 0,
+       "brow": 3
+      },
+      {
+       "at": "f4",
+       "w": "$end",
+       "pad": -0.1,
+       "x": 60,
+       "dur": 2.4
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 690,
+     "cy": 520,
+     "vh": 740
+    },
+    {
+     "at": "f4",
+     "w": "कस्टमर",
+     "pad": -0.1,
+     "cx": 730,
+     "cy": 525,
+     "vh": 600,
+     "dur": 1.0
+    }
+   ],
+   "over": [
+    {
+     "at": "f4",
+     "w": "लगता",
+     "pad": 0,
+     "kind": "bubble",
+     "who": "meera",
+     "think": true,
+     "text": "Yeh toh busy hain…",
+     "side": "left"
+    },
+    {
+     "at": "f4",
+     "w": "फ़ोन",
+     "pad": 0,
+     "kind": "chips",
+     "off": {
+      "at": "f4",
+      "w": "कस्टमर",
+      "pad": 0
+     },
+     "items": [
+      {
+       "at": "f4",
+       "w": "फ़ोन",
+       "pad": 0,
+       "icon": "phone",
+       "text": "Haath mein phone",
+       "no": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "from": "f5",
+   "lead": 0.4,
+   "set": "home",
+   "actors": [
+    {
+     "id": "rohit",
+     "look": "rohitday1",
+     "x": 640,
+     "y": 20,
+     "turn": 0.75,
+     "happy": 0.8,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "f5",
+       "w": "बता",
+       "pad": 0,
+       "arms": "explain"
+      },
+      {
+       "at": "f6",
+       "w": "स्टोर",
+       "pad": 0,
+       "arms": "emphasis"
+      },
+      {
+       "at": "f6",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      }
+     ]
+    },
+    {
+     "id": "maa",
+     "x": 985,
+     "y": 20,
+     "turn": -0.7,
+     "happy": 0.8,
+     "arms": "clasp",
+     "keys": [
+      {
+       "at": "f5",
+       "w": "करेंगे",
+       "pad": 0,
+       "nod": 8
+      },
+      {
+       "at": "f5",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0
+      },
+      {
+       "at": "f6",
+       "w": "नंबर",
+       "pad": 0,
+       "nod": 8
+      },
+      {
+       "at": "f6",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 800,
+     "cy": 515,
+     "vh": 720
+    },
+    {
+     "at": "f6",
+     "delay": -0.1,
+     "cx": 815,
+     "cy": 525,
+     "vh": 600,
+     "dur": 1.2
+    }
+   ],
+   "over": [
+    {
+     "at": "f5",
+     "kind": "chips",
+     "items": [
+      {
+       "at": "f5",
+       "w": "ब्रेक",
+       "pad": 0,
+       "icon": "phone",
+       "text": "Break mein call"
+      },
+      {
+       "at": "f6",
+       "w": "स्टोर",
+       "pad": 0,
+       "icon": "store",
+       "text": "Emergency: store ka number"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "from": "g1",
+   "lead": 0.4,
+   "set": "floor",
+   "actors": [
+    {
+     "id": "rohit",
+     "look": "rohitin",
+     "x": 1165,
+     "y": 26,
+     "turn": 0.7,
+     "happy": 0.7,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "g3",
+       "delay": -0.15,
+       "arms": "emphasis"
+      },
+      {
+       "at": "g3",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "g5",
+       "delay": -0.15,
+       "arms": "explain"
+      },
+      {
+       "at": "g5",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "g7",
+       "delay": -0.15,
+       "arms": "emphasis"
+      },
+      {
+       "at": "g7",
+       "w": "$end",
+       "pad": 0,
+       "arms": "clasp"
+      }
+     ]
+    },
+    {
+     "id": "neha",
+     "x": 1425,
+     "y": 26,
+     "turn": -0.7,
+     "happy": 0.75,
+     "arms": "clasp",
+     "keys": [
+      {
+       "at": "g3",
+       "w": "$end",
+       "pad": -0.1,
+       "nod": 9
+      },
+      {
+       "at": "g3",
+       "w": "$end",
+       "pad": 0.3,
+       "nod": 0
+      },
+      {
+       "at": "g5",
+       "w": "$end",
+       "pad": -0.1,
+       "nod": 9
+      },
+      {
+       "at": "g5",
+       "w": "$end",
+       "pad": 0.3,
+       "nod": 0
+      },
+      {
+       "at": "g7",
+       "w": "$end",
+       "pad": -0.1,
+       "nod": 9,
+       "happy": 1
+      },
+      {
+       "at": "g7",
+       "w": "$end",
+       "pad": 0.3,
+       "nod": 0
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1040,
+     "cy": 545,
+     "vh": 470,
+     "focus": [
+      "rohit",
+      "neha"
+     ]
+    }
+   ],
+   "over": [
+    {
+     "at": "g1",
+     "delay": -0.2,
+     "kind": "list",
+     "text": "Pehle din, 3 sawaal",
+     "hl": "3 sawaal",
+     "items": [
+      {
+       "at": "g3",
+       "delay": -0.05,
+       "text": "Mera break kab hai?"
+      },
+      {
+       "at": "g5",
+       "delay": -0.05,
+       "text": "Kuch samajh na aaye, toh kisse poochun?"
+      },
+      {
+       "at": "g7",
+       "delay": -0.05,
+       "text": "Aaj mera kaam kya hai?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "from": "h1",
+   "lead": 0.4,
+   "set": "floor",
+   "actors": [
+    {
+     "id": "rohit",
+     "look": "rohitin",
+     "x": 700,
+     "y": 26,
+     "turn": 0.15,
+     "happy": 0.6,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "h1",
+       "w": "डायरी",
+       "pad": -0.2,
+       "arms": "write"
+      },
+      {
+       "at": "h2",
+       "w": "नाम",
+       "pad": -0.2,
+       "arms": "clasp",
+       "turn": 0.4,
+       "brow": 3
+      },
+      {
+       "at": "h3",
+       "w": "याद",
+       "pad": 0,
+       "happy": 0,
+       "brow": 5
+      },
+      {
+       "at": "h3",
+       "w": "किसी",
+       "pad": 0,
+       "happy": 0.6,
+       "brow": 0,
+       "arms": "write",
+       "nod": 7,
+       "turn": 0.25
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 740,
+     "cy": 540,
+     "vh": 520,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "h2",
+     "delay": -0.1,
+     "cx": 700,
+     "cy": 505,
+     "vh": 560,
+     "focus": [
+      "rohit"
+     ],
+     "dur": 0.9
+    },
+    {
+     "at": "h3",
+     "w": "किसी",
+     "pad": -0.1,
+     "cx": 985,
+     "cy": 525,
+     "vh": 500,
+     "focus": [
+      "rohit"
+     ],
+     "dur": 0.8
+    }
+   ],
+   "over": [
+    {
+     "at": "h2",
+     "kind": "words",
+     "items": [
+      {
+       "at": "h2",
+       "w": "बहुत",
+       "pad": -0.1,
+       "text": "Neha ji",
+       "x": 22,
+       "y": 30,
+       "drop": {
+        "at": "h3",
+        "w": "याद",
+        "pad": 0
+       }
+      },
+      {
+       "at": "h2",
+       "w": "सारे",
+       "pad": -0.1,
+       "text": "Ritu",
+       "x": 79,
+       "y": 22,
+       "drop": {
+        "at": "h3",
+        "w": "याद",
+        "pad": 0.1
+       }
+      },
+      {
+       "at": "h2",
+       "w": "नाम",
+       "pad": 0,
+       "text": "Harpreet",
+       "x": 16,
+       "y": 58,
+       "drop": {
+        "at": "h3",
+        "w": "याद",
+        "pad": 0.05
+       }
+      },
+      {
+       "at": "h2",
+       "w": "बातें",
+       "pad": -0.1,
+       "text": "Billing",
+       "x": 82,
+       "y": 48,
+       "drop": {
+        "at": "h3",
+        "w": "याद",
+        "pad": 0.15
+       }
+      },
+      {
+       "at": "h2",
+       "w": "बातें",
+       "pad": 0.12,
+       "text": "Stock room",
+       "x": 25,
+       "y": 80,
+       "drop": {
+        "at": "h3",
+        "w": "याद",
+        "pad": 0.2
+       }
+      },
+      {
+       "at": "h2",
+       "w": "सुनेंगे",
+       "pad": 0,
+       "text": "Trial room",
+       "x": 78,
+       "y": 74,
+       "drop": {
+        "at": "h3",
+        "w": "याद",
+        "pad": 0.1
+       }
+      },
+      {
+       "at": "h2",
+       "w": "सुनेंगे",
+       "pad": 0.2,
+       "text": "Fire exit",
+       "x": 34,
+       "y": 13,
+       "drop": {
+        "at": "h3",
+        "w": "याद",
+        "pad": 0.18
+       }
+      }
+     ]
+    },
+    {
+     "at": "h3",
+     "w": "किसी",
+     "pad": 0.15,
+     "kind": "diary",
+     "text": "Day 1",
+     "items": [
+      {
+       "at": "h3",
+       "w": "किसी",
+       "pad": 0.5,
+       "text": "Senior: Neha ji"
+      },
+      {
+       "at": "h4",
+       "delay": 0.1,
+       "text": "Break ka time?"
+      },
+      {
+       "at": "h4",
+       "delay": 0.8,
+       "text": "Doubt? Neha ji se"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "from": "i1",
+   "lead": 0.5,
+   "kicker": "Day 1",
+   "title": "Aaj ka kaam",
+   "hl": "kaam",
+   "rows": [
+    {
+     "at": "i1",
+     "w": "शिफ़्ट",
+     "pad": 0,
+     "text": "Shift ka time"
+    },
+    {
+     "at": "i1",
+     "w": "सीनियर",
+     "pad": 0,
+     "text": "Senior ka naam"
+    },
+    {
+     "at": "i1",
+     "w": "स्टोर",
+     "pad": 0,
+     "text": "Store ka phone number"
+    }
+   ],
+   "noteAt": {
+    "at": "i1",
+    "w": "तीनों",
+    "pad": 0
+   },
+   "note": "Teeno apni diary mein likhiye."
+  },
+  {
+   "type": "film",
+   "from": "j1",
+   "lead": 0.5,
+   "set": "floor",
+   "actors": [
+    {
+     "id": "anjali",
+     "x": 1010,
+     "y": 20,
+     "turn": -0.7,
+     "happy": 0.6,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "j1",
+       "w": "ग़लत",
+       "pad": -0.1,
+       "x": 1560,
+       "dur": 2.6
+      }
+     ]
+    },
+    {
+     "id": "rohit",
+     "look": "rohitin",
+     "x": 420,
+     "y": 28,
+     "turn": 0.8,
+     "happy": 0.7,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "j1",
+       "delay": -0.3,
+       "x": 740,
+       "dur": 1.9
+      },
+      {
+       "at": "j1",
+       "w": "कस्टमर",
+       "pad": -0.2,
+       "arms": "invite"
+      },
+      {
+       "at": "j1",
+       "w": "भेज",
+       "pad": 0.1,
+       "brow": 4,
+       "happy": 0.2
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 840,
+     "cy": 515,
+     "vh": 740
+    },
+    {
+     "at": "j1",
+     "w": "कस्टमर",
+     "pad": -0.2,
+     "cx": 930,
+     "cy": 530,
+     "vh": 640,
+     "dur": 1.4
+    }
+   ],
+   "over": [
+    {
+     "at": "j1",
+     "delay": -0.1,
+     "kind": "label",
+     "text": "Agla lesson"
+    },
+    {
+     "at": "j1",
+     "w": "ग़लत",
+     "pad": 0,
+     "kind": "bubble",
+     "who": "rohit",
+     "text": "Wahan, us taraf!",
+     "side": "right"
+    }
+   ]
+  }
+ ]
+}

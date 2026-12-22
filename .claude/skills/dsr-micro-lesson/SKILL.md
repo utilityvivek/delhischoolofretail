@@ -327,6 +327,56 @@ not stock clip-art. Use `"snap": true` on an actor's first beat to place them
 without a walk-in. Any `visual` can take `reel: {zoom, camera, focusY}`, a framing override used only for
 square and portrait frames (the reel), so a wide set can be framed separately for 9:16.
 
+### Team Q&A ending (multi-voice, lip-synced)
+
+`huddle` (`src/scenes/Huddle.tsx`) is a staff Q&A in the store: a trainer (a cast member in a blazer) and up to four
+associates, each with their own voice, with cuts between a wide, close-ups (`cu` with `q` for the question or `a` for
+the answer), a `group` shot and `demo` inserts (any `visual`, plus ticking `chips`). Model: `pehle-10-second-sawaal`.
+
+1. Write `public/lessons/<slug>/dialogue.json`: `base` (an existing lesson the Q&A is added to), `lines` (`who`, `take`,
+   `text`, `gap`, `to`, `gest`, and `words` = the service's word times), `swap` (a narrator line now spoken by a
+   character), `scenes`, and `fix` for small corrections to the base scenes.
+2. One ElevenLabs take per speaker in `takes/<name>.mp3` (`narrator.mp3` = the base lesson's voiceover).
+3. `python3 scripts/dialogue.py <slug>` (needs numpy) builds `voiceover.mp3` and `lesson.json`: timing, captions, cues and mouth shapes.
+   No paid lip-sync: shapes come from the spoken vowels and the loudness of the voice.
+
+`"alive": true` in lesson.json makes every character blink, breathe, turn and lip-sync; lessons without it render as before.
+Extra gestures for it: `raise` (hand up), `chest` (hand on chest), `invite` (open hand to the group).
+
+### Acted lessons ("Your First Week in a Store")
+
+Course script: the owner's PDF (8 lessons, 4 quick checks). Ravi in the script is **Rohit**; Neha is the senior. Model: `day-1-walk-in-ready`.
+
+- `film` (`src/scenes/Film.tsx`): actors, camera, moving props and overlays on cue lists. Sets `street` (outside the store,
+  sliding door, wall clock), `staff` (lockers), `home`, `floor`. Overlays: `bubble`, `chips`, `list` (numbered questions),
+  `diary`, `words`, `stamp`, `clock`, `name`, `label`.
+- `src/scenes/FirstWeek.tsx`: `shiftclock`, `packbag`, `dresscode`, and `homework` (the "Aaj ka kaam" end card, a diary page).
+- Arms added for it: `namaste`, `text` / `reach` with `item: "phone"`, `write` (diary and pen). Styles: `rohitday1`, `rohitin`, `guard`, `maa`.
+- `dialogue.json` without `base` is a whole lesson. Give each line `say` (Devanagari, word for word as voiced) and put the word
+  times in `takes/<name>.words.json`; `tempo` slows a take without changing pitch (0.92 for the narrator, as the owner's notes ask).
+  Lines are cut at the real silence between words. After building, transcribe `voiceover.mp3`: a doubled word means a bad cut.
+- The owner's scripts for this course end on a teaser for the next lesson, so it is kept here (elsewhere the no-teaser rule stands).
+
+### Story first (owner request, from lesson 2 of "Your First Week in a Store")
+
+The owner wants real stories that play with emotion and hold the viewer to the end, not a script with pictures.
+Method: the StoryScope paper (arXiv 2604.03136, 61,608 stories) on what human stories do that AI stories don't.
+Model: `know-your-store`. For every acted lesson:
+
+1. **Open out of order**, on an object or a moment that makes no sense yet (a shirt on a carton). Say that something is being held back.
+2. **One reveal that changes an earlier scene** (he looked at his watch: not angry, late). Two is better (the supervisor already knew).
+3. **A flawed hero.** Rohit does something wrong and hides it; the lesson is what he does next. No villains.
+4. **A second small story that mirrors the first** (someone once walked with him).
+5. **Dialogue over narration**, each speaker in their own voice. Name feelings plainly ("woh darr gaya"); no throbbing hearts or sweat.
+6. **Raise the stakes every 20 to 30 seconds.** Flat escalation is the known weakness to fight.
+7. **Never state the moral.** End on an image, with something left unknown. Then speak to the viewer directly and give the task.
+8. The teaching points live inside the plot: the hero needs each fact at the moment it is given.
+
+Tools: `film` cams can cut to another `set` and take a `tone` (`flash` for the past, `night`, `dim`, `cctv`); `quiet: true` drops cut
+whooshes; actors have `only` / `in`, `down` (eyes lowered) and `happy` from -1 (worried) to 1; `slip` is a note that unfolds;
+`storemap` draws the store in a diary; `tenseconds` is a real countdown. Write a score to the story (`scripts/scores/<slug>.py`,
+rerun after any timing change) and leave true silence at the hardest line.
+
 ### Vox style (explainer collage)
 
 When the owner asks for a "Vox-style" video, keep `mode: "doc"` (same header, karaoke captions and ©) and

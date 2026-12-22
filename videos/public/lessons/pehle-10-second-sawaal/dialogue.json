@@ -1,0 +1,1788 @@
+{
+ "base": "pehle-10-second",
+ "fix": {
+  "7.visual.beats.0.customer.snap": true
+ },
+ "lesson": {
+  "title": "The First 10 Seconds: Welcoming the Customer",
+  "tail": 1.3
+ },
+ "voices": {
+  "narrator / Vikram (trainer)": "Viraj FmBhnvP58BK0vz65OOj7",
+  "Rohit": "Niraj e7ZLhtmSbbkWc2nP51X6",
+  "Neha": "Pooja Kst5kC1XP2R4S1YqEtCL",
+  "Harpreet": "Jiten jY0hmAM0C7rB85PzKWFO",
+  "Ritu": "Shivani u85ZUJcrmMUUrog2JcvZ",
+  "model": "eleven_v4, one take each"
+ },
+ "swap": [
+  {
+   "line": "l15",
+   "who": "ritu",
+   "name": "Ritu",
+   "take": "ritu",
+   "words": [
+    [
+     "गुड",
+     0.133,
+     0.2
+    ],
+    [
+     "ईवनिंग,",
+     0.24,
+     1.04
+    ],
+    [
+     "वेलकम!",
+     1.12,
+     2.08
+    ],
+    [
+     "आराम",
+     2.16,
+     2.48
+    ],
+    [
+     "से",
+     2.56,
+     2.64
+    ],
+    [
+     "देखिए,",
+     2.72,
+     3.44
+    ],
+    [
+     "मैं",
+     3.48,
+     3.6
+    ],
+    [
+     "यहीं",
+     3.68,
+     3.96
+    ],
+    [
+     "हूँ।",
+     4.0,
+     4.4
+    ]
+   ],
+   "gap": 0.5
+  }
+ ],
+ "lines": [
+  {
+   "id": "t1",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Chaliye, ab aapke sawaal. Kisi ko kuch poochna hai?",
+   "gap": 1.15,
+   "name": "Vikram",
+   "words": [
+    [
+     "चलिए,",
+     0.144,
+     0.6
+    ],
+    [
+     "अब",
+     0.8,
+     1.04
+    ],
+    [
+     "आपके",
+     1.12,
+     1.4
+    ],
+    [
+     "सवाल।",
+     1.44,
+     2.16
+    ],
+    [
+     "किसी",
+     2.2,
+     2.4
+    ],
+    [
+     "को",
+     2.44,
+     2.52
+    ],
+    [
+     "कुछ",
+     2.56,
+     2.72
+    ],
+    [
+     "पूछना",
+     2.76,
+     3.04
+    ],
+    [
+     "है?",
+     3.08,
+     3.5
+    ]
+   ],
+   "gest": "invite"
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "text": "Sir, ek doubt hai. Agar main pehle se ek customer ke saath hoon, aur doosra customer andar aa jaaye, toh kya karun?",
+   "gap": 0.6,
+   "name": "Rohit",
+   "words": [
+    [
+     "सर,",
+     0.24,
+     0.72
+    ],
+    [
+     "एक",
+     0.88,
+     1.12
+    ],
+    [
+     "डाउट",
+     1.2,
+     1.44
+    ],
+    [
+     "है।",
+     1.52,
+     2.24
+    ],
+    [
+     "अगर",
+     2.28,
+     2.48
+    ],
+    [
+     "मैं",
+     2.52,
+     2.72
+    ],
+    [
+     "पहले",
+     2.76,
+     3.04
+    ],
+    [
+     "से",
+     3.12,
+     3.36
+    ],
+    [
+     "एक",
+     3.44,
+     3.6
+    ],
+    [
+     "कस्टमर",
+     3.68,
+     4.08
+    ],
+    [
+     "के",
+     4.12,
+     4.24
+    ],
+    [
+     "साथ",
+     4.32,
+     4.56
+    ],
+    [
+     "हूँ,",
+     4.6,
+     5.12
+    ],
+    [
+     "और",
+     5.2,
+     5.36
+    ],
+    [
+     "दूसरा",
+     5.44,
+     5.76
+    ],
+    [
+     "कस्टमर",
+     5.84,
+     6.32
+    ],
+    [
+     "अंदर",
+     6.373,
+     6.6
+    ],
+    [
+     "आ",
+     6.64,
+     6.72
+    ],
+    [
+     "जाए,",
+     6.8,
+     7.36
+    ],
+    [
+     "तो",
+     7.4,
+     7.52
+    ],
+    [
+     "क्या",
+     7.54,
+     7.68
+    ],
+    [
+     "करूँ?",
+     7.76,
+     8.5
+    ]
+   ],
+   "to": "vikram",
+   "gest": "emphasis"
+  },
+  {
+   "id": "t2",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Achha sawaal, Rohit. Apne customer ko chhodna nahi hai.",
+   "gap": 0.3,
+   "name": "Vikram",
+   "words": [
+    [
+     "अच्छा",
+     5.16,
+     5.36
+    ],
+    [
+     "सवाल,",
+     5.44,
+     5.787
+    ],
+    [
+     "रोहित।",
+     5.813,
+     6.56
+    ],
+    [
+     "अपने",
+     6.6,
+     6.88
+    ],
+    [
+     "कस्टमर",
+     6.92,
+     7.28
+    ],
+    [
+     "को",
+     7.36,
+     7.52
+    ],
+    [
+     "छोड़ना",
+     7.6,
+     8.0
+    ],
+    [
+     "नहीं",
+     8.08,
+     8.28
+    ],
+    [
+     "है।",
+     8.32,
+     8.9
+    ]
+   ],
+   "to": "rohit",
+   "gest": "explain"
+  },
+  {
+   "id": "t3",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Aane wale se nazar milaiye, smile kijiye, aur itna kahiye:",
+   "gap": 0.3,
+   "name": "Vikram",
+   "words": [
+    [
+     "आने",
+     9.28,
+     9.48
+    ],
+    [
+     "वाले",
+     9.52,
+     9.72
+    ],
+    [
+     "से",
+     9.76,
+     9.84
+    ],
+    [
+     "नज़र",
+     9.92,
+     10.12
+    ],
+    [
+     "मिलाइए,",
+     10.16,
+     10.88
+    ],
+    [
+     "स्माइल",
+     10.96,
+     11.28
+    ],
+    [
+     "कीजिए,",
+     11.36,
+     11.92
+    ],
+    [
+     "और",
+     12.0,
+     12.16
+    ],
+    [
+     "इतना",
+     12.24,
+     12.48
+    ],
+    [
+     "कहिए।",
+     12.56,
+     13.4
+    ]
+   ],
+   "to": "rohit"
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit",
+   "text": "Welcome sir! Main do minute mein aata hoon.",
+   "gap": 0.35,
+   "name": "Rohit",
+   "words": [
+    [
+     "वेलकम",
+     10.48,
+     10.8
+    ],
+    [
+     "सर!",
+     10.88,
+     11.52
+    ],
+    [
+     "मैं",
+     11.56,
+     11.76
+    ],
+    [
+     "दो",
+     11.8,
+     11.88
+    ],
+    [
+     "मिनट",
+     11.92,
+     12.16
+    ],
+    [
+     "में",
+     12.2,
+     12.293
+    ],
+    [
+     "आता",
+     12.32,
+     12.52
+    ],
+    [
+     "हूँ।",
+     12.56,
+     13.2
+    ]
+   ]
+  },
+  {
+   "id": "t4",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Customer ko pata chal gaya ki aapne unhe dekha hai. Ab woh aaram se wait karenge.",
+   "gap": 0.4,
+   "name": "Vikram",
+   "words": [
+    [
+     "कस्टमर",
+     14.153,
+     14.44
+    ],
+    [
+     "को",
+     14.48,
+     14.64
+    ],
+    [
+     "पता",
+     14.72,
+     14.88
+    ],
+    [
+     "चल",
+     14.96,
+     15.12
+    ],
+    [
+     "गया",
+     15.16,
+     15.36
+    ],
+    [
+     "कि",
+     15.44,
+     15.6
+    ],
+    [
+     "आपने",
+     15.68,
+     16.0
+    ],
+    [
+     "उन्हें",
+     16.04,
+     16.32
+    ],
+    [
+     "देखा",
+     16.36,
+     16.64
+    ],
+    [
+     "है।",
+     16.72,
+     17.28
+    ],
+    [
+     "अब",
+     17.32,
+     17.44
+    ],
+    [
+     "वो",
+     17.48,
+     17.68
+    ],
+    [
+     "आराम",
+     17.76,
+     18.04
+    ],
+    [
+     "से",
+     18.08,
+     18.2
+    ],
+    [
+     "वेट",
+     18.24,
+     18.4
+    ],
+    [
+     "करेंगे।",
+     18.44,
+     19.3
+    ]
+   ],
+   "to": "rohit"
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit",
+   "text": "Ji sir, samajh gaya.",
+   "gap": 0.25,
+   "name": "Rohit",
+   "words": [
+    [
+     "जी",
+     15.2,
+     15.28
+    ],
+    [
+     "सर,",
+     15.36,
+     15.84
+    ],
+    [
+     "समझ",
+     15.92,
+     16.16
+    ],
+    [
+     "गया।",
+     16.24,
+     16.9
+    ]
+   ],
+   "to": "vikram",
+   "gest": "down"
+  },
+  {
+   "id": "n1",
+   "who": "neha",
+   "take": "neha",
+   "text": "Aur sir, agar customer phone par baat karte hue andar aaye? Tab bhi bolna hai?",
+   "gap": 0.45,
+   "name": "Neha",
+   "words": [
+    [
+     "और",
+     0.08,
+     0.24
+    ],
+    [
+     "सर,",
+     0.32,
+     0.88
+    ],
+    [
+     "अगर",
+     0.92,
+     1.12
+    ],
+    [
+     "कस्टमर",
+     1.28,
+     1.76
+    ],
+    [
+     "फ़ोन",
+     1.92,
+     2.08
+    ],
+    [
+     "पर",
+     2.16,
+     2.32
+    ],
+    [
+     "बात",
+     2.373,
+     2.56
+    ],
+    [
+     "करते",
+     2.64,
+     2.88
+    ],
+    [
+     "हुए",
+     2.92,
+     3.12
+    ],
+    [
+     "अंदर",
+     3.173,
+     3.44
+    ],
+    [
+     "आए?",
+     3.48,
+     4.08
+    ],
+    [
+     "तब",
+     4.12,
+     4.24
+    ],
+    [
+     "भी",
+     4.28,
+     4.4
+    ],
+    [
+     "बोलना",
+     4.453,
+     4.72
+    ],
+    [
+     "है?",
+     4.76,
+     5.1
+    ]
+   ],
+   "to": "vikram",
+   "gest": "emphasis"
+  },
+  {
+   "id": "t5",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Nahi Neha, tab bolna nahi hai. Sirf nazar, aur halki si smile. Jab call khatam ho, tab welcome kahiye.",
+   "gap": 0.35,
+   "name": "Vikram",
+   "words": [
+    [
+     "नहीं",
+     19.833,
+     20.04
+    ],
+    [
+     "नेहा,",
+     20.08,
+     20.56
+    ],
+    [
+     "तब",
+     20.6,
+     20.8
+    ],
+    [
+     "बोलना",
+     20.853,
+     21.093
+    ],
+    [
+     "नहीं",
+     21.12,
+     21.4
+    ],
+    [
+     "है।",
+     21.44,
+     22.0
+    ],
+    [
+     "सिर्फ़",
+     22.04,
+     22.3
+    ],
+    [
+     "नज़र,",
+     22.32,
+     22.96
+    ],
+    [
+     "और",
+     23.0,
+     23.2
+    ],
+    [
+     "हल्की",
+     23.24,
+     23.56
+    ],
+    [
+     "सी",
+     23.6,
+     23.68
+    ],
+    [
+     "स्माइल।",
+     23.76,
+     24.56
+    ],
+    [
+     "जब",
+     24.64,
+     24.8
+    ],
+    [
+     "कॉल",
+     24.84,
+     25.04
+    ],
+    [
+     "ख़त्म",
+     25.08,
+     25.28
+    ],
+    [
+     "हो,",
+     25.36,
+     25.84
+    ],
+    [
+     "तब",
+     25.88,
+     26.0
+    ],
+    [
+     "वेलकम",
+     26.04,
+     26.32
+    ],
+    [
+     "कहिए।",
+     26.4,
+     27.2
+    ]
+   ],
+   "to": "neha",
+   "gest": "explain"
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "text": "Sir, sach bataun? Main welcome kehta hoon, par kai customer jawaab hi nahi dete. Thoda ajeeb lagta hai.",
+   "gap": 0.6,
+   "name": "Harpreet",
+   "words": [
+    [
+     "सर,",
+     0.24,
+     0.84
+    ],
+    [
+     "सच",
+     1.12,
+     1.28
+    ],
+    [
+     "बताऊँ?",
+     1.32,
+     1.96
+    ],
+    [
+     "मैं",
+     2.24,
+     2.4
+    ],
+    [
+     "वेलकम",
+     2.48,
+     2.8
+    ],
+    [
+     "कहता",
+     2.88,
+     3.2
+    ],
+    [
+     "हूँ,",
+     3.24,
+     3.72
+    ],
+    [
+     "पर",
+     3.84,
+     4.08
+    ],
+    [
+     "कई",
+     4.12,
+     4.32
+    ],
+    [
+     "कस्टमर",
+     4.36,
+     4.8
+    ],
+    [
+     "जवाब",
+     4.88,
+     5.12
+    ],
+    [
+     "ही",
+     5.2,
+     5.253
+    ],
+    [
+     "नहीं",
+     5.28,
+     5.44
+    ],
+    [
+     "देते।",
+     5.48,
+     6.2
+    ],
+    [
+     "थोड़ा",
+     6.24,
+     6.64
+    ],
+    [
+     "अजीब",
+     6.72,
+     6.96
+    ],
+    [
+     "लगता",
+     7.04,
+     7.32
+    ],
+    [
+     "है।",
+     7.36,
+     8.0
+    ]
+   ],
+   "to": "vikram",
+   "gest": "chest"
+  },
+  {
+   "id": "t6",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Yeh sabke saath hota hai, Harpreet. Isko personal mat lijiye. Aapka kaam welcome karna hai, jawaab lena nahi.",
+   "gap": 0.55,
+   "name": "Vikram",
+   "words": [
+    [
+     "ये",
+     27.6,
+     27.76
+    ],
+    [
+     "सबके",
+     27.84,
+     28.16
+    ],
+    [
+     "साथ",
+     28.2,
+     28.4
+    ],
+    [
+     "होता",
+     28.44,
+     28.667
+    ],
+    [
+     "है,",
+     28.693,
+     28.78
+    ],
+    [
+     "हरप्रीत।",
+     28.8,
+     29.52
+    ],
+    [
+     "इसको",
+     29.56,
+     29.84
+    ],
+    [
+     "पर्सनल",
+     29.88,
+     30.2
+    ],
+    [
+     "मत",
+     30.24,
+     30.32
+    ],
+    [
+     "लीजिए।",
+     30.4,
+     31.16
+    ],
+    [
+     "आपका",
+     31.2,
+     31.52
+    ],
+    [
+     "काम",
+     31.6,
+     31.92
+    ],
+    [
+     "वेलकम",
+     31.96,
+     32.32
+    ],
+    [
+     "करना",
+     32.36,
+     32.56
+    ],
+    [
+     "है,",
+     32.64,
+     33.08
+    ],
+    [
+     "जवाब",
+     33.12,
+     33.4
+    ],
+    [
+     "लेना",
+     33.44,
+     33.64
+    ],
+    [
+     "नहीं।",
+     33.68,
+     34.4
+    ]
+   ],
+   "to": "harpreet",
+   "gest": "explain"
+  },
+  {
+   "id": "u1",
+   "who": "ritu",
+   "take": "ritu",
+   "text": "Mere saath bhi hua tha, sir. Ek customer ne kuch nahi kaha. Phir paanch minute baad woh khud mere paas aayin, size poochne.",
+   "gap": 0.35,
+   "name": "Ritu",
+   "words": [
+    [
+     "मेरे",
+     6.387,
+     6.56
+    ],
+    [
+     "साथ",
+     6.64,
+     6.8
+    ],
+    [
+     "भी",
+     6.88,
+     6.96
+    ],
+    [
+     "हुआ",
+     7.04,
+     7.2
+    ],
+    [
+     "था,",
+     7.24,
+     7.4
+    ],
+    [
+     "सर।",
+     7.44,
+     8.08
+    ],
+    [
+     "एक",
+     8.12,
+     8.24
+    ],
+    [
+     "कस्टमर",
+     8.32,
+     8.72
+    ],
+    [
+     "ने",
+     8.76,
+     8.96
+    ],
+    [
+     "कुछ",
+     9.0,
+     9.2
+    ],
+    [
+     "नहीं",
+     9.24,
+     9.44
+    ],
+    [
+     "कहा।",
+     9.48,
+     10.16
+    ],
+    [
+     "फिर",
+     10.2,
+     10.4
+    ],
+    [
+     "पाँच",
+     10.44,
+     10.64
+    ],
+    [
+     "मिनट",
+     10.72,
+     11.04
+    ],
+    [
+     "बाद",
+     11.08,
+     11.36
+    ],
+    [
+     "वो",
+     11.4,
+     11.6
+    ],
+    [
+     "ख़ुद",
+     11.64,
+     11.84
+    ],
+    [
+     "मेरे",
+     11.88,
+     12.08
+    ],
+    [
+     "पास",
+     12.16,
+     12.32
+    ],
+    [
+     "आईं,",
+     12.4,
+     12.8
+    ],
+    [
+     "साइज़",
+     12.84,
+     13.12
+    ],
+    [
+     "पूछने।",
+     13.2,
+     13.8
+    ]
+   ],
+   "to": "vikram",
+   "gest": "emphasis"
+  },
+  {
+   "id": "t7",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Dekha aapne? Unhone sab suna tha.",
+   "gap": 0.4,
+   "name": "Vikram",
+   "words": [
+    [
+     "देखा",
+     34.8,
+     35.04
+    ],
+    [
+     "आपने?",
+     35.08,
+     35.8
+    ],
+    [
+     "उन्होंने",
+     35.84,
+     36.32
+    ],
+    [
+     "सब",
+     36.4,
+     36.56
+    ],
+    [
+     "सुना",
+     36.64,
+     36.84
+    ],
+    [
+     "था।",
+     36.88,
+     37.6
+    ]
+   ],
+   "gest": "explain"
+  },
+  {
+   "id": "t8",
+   "who": "vikram",
+   "take": "trainer",
+   "text": "Toh aaj floor par yaad rakhiye: nazar, smile, welcome.",
+   "gap": 0.55,
+   "name": "Vikram",
+   "words": [
+    [
+     "तो",
+     37.994,
+     38.08
+    ],
+    [
+     "आज",
+     38.16,
+     38.32
+    ],
+    [
+     "फ़्लोर",
+     38.4,
+     38.6
+    ],
+    [
+     "पर",
+     38.64,
+     38.88
+    ],
+    [
+     "याद",
+     38.92,
+     39.12
+    ],
+    [
+     "रखिए:",
+     39.16,
+     39.96
+    ],
+    [
+     "नज़र,",
+     40.0,
+     40.72
+    ],
+    [
+     "स्माइल,",
+     40.76,
+     41.6
+    ],
+    [
+     "वेलकम।",
+     41.64,
+     42.1
+    ]
+   ],
+   "gest": "explain"
+  },
+  {
+   "id": "ys",
+   "text": "Yes sir!",
+   "gap": 0.25,
+   "name": "Team",
+   "chorus": [
+    {
+     "who": "rohit",
+     "take": "rohit",
+     "words": [
+      [
+       "यस",
+       18.8,
+       19.0
+      ],
+      [
+       "सर!",
+       19.04,
+       19.5
+      ]
+     ]
+    },
+    {
+     "who": "ritu",
+     "take": "ritu",
+     "words": [
+      [
+       "यस",
+       15.093,
+       15.2
+      ],
+      [
+       "सर!",
+       15.28,
+       15.85
+      ]
+     ],
+     "lag": 0.03
+    },
+    {
+     "who": "neha",
+     "take": "neha",
+     "words": [
+      [
+       "यस",
+       6.933,
+       7.04
+      ],
+      [
+       "सर!",
+       7.12,
+       7.6
+      ]
+     ],
+     "lag": 0.07
+    },
+    {
+     "who": "harpreet",
+     "take": "harpreet",
+     "words": [
+      [
+       "यस",
+       10.297,
+       10.4
+      ],
+      [
+       "सर!",
+       10.4,
+       10.75
+      ]
+     ],
+     "lag": 0.1
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "huddle",
+   "from": "t1",
+   "lead": 0.75,
+   "trainer": {
+    "id": "vikram",
+    "role": "Store trainer"
+   },
+   "team": [
+    {
+     "id": "ritu"
+    },
+    {
+     "id": "rohit"
+    },
+    {
+     "id": "neha"
+    },
+    {
+     "id": "harpreet"
+    }
+   ],
+   "acts": [
+    {
+     "who": "rohit",
+     "at": "t1",
+     "w": "पूछना",
+     "pad": -0.1,
+     "arms": "raise"
+    },
+    {
+     "who": "neha",
+     "at": "r3",
+     "w": "समझ",
+     "arms": "raise"
+    },
+    {
+     "who": "vikram",
+     "at": "n1",
+     "delay": -0.35,
+     "arms": "invite"
+    },
+    {
+     "who": "vikram",
+     "at": "n1",
+     "delay": 1.0,
+     "arms": "clasp"
+    }
+   ],
+   "moods": [
+    {
+     "who": "all",
+     "at": "h1",
+     "w": "अजीब",
+     "pad": 0.25,
+     "hold": 1.7,
+     "happy": 1
+    },
+    {
+     "who": "all",
+     "at": "t7",
+     "w": "सब",
+     "hold": 2.4,
+     "happy": 1
+    },
+    {
+     "who": "all",
+     "at": "t8",
+     "w": "$end",
+     "pad": -0.3,
+     "hold": 4,
+     "happy": 1
+    },
+    {
+     "who": "harpreet",
+     "at": "h1",
+     "w": "जवाब",
+     "hold": 1.3,
+     "happy": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": "t1",
+     "delay": -0.75,
+     "kind": "wide",
+     "high": true,
+     "label": "Team huddle",
+     "title": "Ab aapke sawaal"
+    },
+    {
+     "at": "r1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "rohit",
+     "q": {
+      "n": 1,
+      "text": "Ek customer ke saath hoon. Doosra aa jaaye toh?",
+      "hl": "Doosra aa jaaye toh?"
+     }
+    },
+    {
+     "at": "t2",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Apne customer ko mat chhodiye.",
+      "items": []
+     }
+    },
+    {
+     "at": "t3",
+     "delay": -0.05,
+     "kind": "demo",
+     "label": "Rohit busy hai",
+     "chips": [
+      {
+       "icon": "eye",
+       "text": "Nazar",
+       "at": "t3",
+       "w": "नज़र"
+      },
+      {
+       "icon": "smile",
+       "text": "Smile",
+       "at": "t3",
+       "w": "स्माइल"
+      },
+      {
+       "icon": "chat",
+       "text": "\"Do minute mein aata hoon\"",
+       "at": "r2",
+       "w": "मैं"
+      }
+     ],
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "rohit",
+       "customer": "sneha",
+       "manager": "nikhil"
+      },
+      "plainManager": true,
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 1010,
+         "snap": true,
+         "look": "right",
+         "mouth": "smile",
+         "arms": "explain"
+        },
+        "customer": {
+         "x": 1200,
+         "snap": true,
+         "look": "left",
+         "mouth": "smile"
+        },
+        "manager": {
+         "x": -160,
+         "snap": true,
+         "look": "right"
+        },
+        "camera": 720
+       },
+       {
+        "at": "t3",
+        "delay": 0.1,
+        "manager": {
+         "x": 380,
+         "look": "right"
+        }
+       },
+       {
+        "at": "t3",
+        "w": "नज़र",
+        "associate": {
+         "look": "left",
+         "arms": "down"
+        }
+       },
+       {
+        "at": "t3",
+        "w": "स्माइल",
+        "associate": {
+         "mouth": "smile"
+        }
+       },
+       {
+        "at": "r2",
+        "associate": {
+         "arms": "raise"
+        },
+        "bubble": {
+         "who": "associate",
+         "text": "Do minute mein aata hoon."
+        }
+       },
+       {
+        "at": "r2",
+        "w": "मिनट",
+        "manager": {
+         "mouth": "smile"
+        }
+       },
+       {
+        "at": "t4",
+        "delay": 0.1,
+        "bubble": null,
+        "associate": {
+         "look": "right",
+         "arms": "explain"
+        }
+       },
+       {
+        "at": "t4",
+        "w": "अब",
+        "manager": {
+         "x": 470,
+         "look": "right",
+         "mouth": "smile",
+         "arms": "clasp"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "at": "r3",
+     "delay": -0.08,
+     "kind": "group",
+     "who": "rohit"
+    },
+    {
+     "at": "n1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "neha",
+     "q": {
+      "n": 2,
+      "text": "Customer phone par ho. Tab bhi bolna hai?",
+      "hl": "Tab bhi bolna hai?"
+     }
+    },
+    {
+     "at": "t5",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Tab bolna nahi hai.",
+      "items": []
+     }
+    },
+    {
+     "at": "t5",
+     "w": "सिर्फ़",
+     "pad": -0.1,
+     "kind": "demo",
+     "label": "Customer call par hai",
+     "chips": [
+      {
+       "icon": "eye",
+       "text": "Nazar",
+       "at": "t5",
+       "w": "नज़र"
+      },
+      {
+       "icon": "smile",
+       "text": "Halki si smile",
+       "at": "t5",
+       "w": "स्माइल"
+      },
+      {
+       "icon": "wave",
+       "text": "Call ke baad: welcome",
+       "at": "t5",
+       "w": "तब",
+       "n": 2
+      }
+     ],
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "neha",
+       "customer": "arjun"
+      },
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 740,
+         "snap": true,
+         "look": "down",
+         "arms": "fold"
+        },
+        "customer": {
+         "x": 180,
+         "snap": true,
+         "look": "right",
+         "arms": "phone",
+         "mouth": "talk"
+        },
+        "camera": 640
+       },
+       {
+        "at": "t5",
+        "w": "सिर्फ़",
+        "pad": -0.1,
+        "customer": {
+         "x": 420,
+         "look": "right"
+        }
+       },
+       {
+        "at": "t5",
+        "w": "नज़र",
+        "associate": {
+         "look": "left",
+         "arms": "down"
+        }
+       },
+       {
+        "at": "t5",
+        "w": "स्माइल",
+        "associate": {
+         "mouth": "smile"
+        }
+       },
+       {
+        "at": "t5",
+        "w": "कॉल",
+        "customer": {
+         "mouth": "smile",
+         "arms": "down"
+        }
+       },
+       {
+        "at": "t5",
+        "w": "वेलकम",
+        "associate": {
+         "arms": "invite"
+        },
+        "bubble": {
+         "who": "associate",
+         "text": "Welcome sir!"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "at": "h1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "harpreet",
+     "q": {
+      "n": 3,
+      "text": "Kai customer jawaab hi nahi dete.",
+      "hl": "jawaab hi nahi dete"
+     }
+    },
+    {
+     "at": "h1",
+     "w": "$end",
+     "pad": 0.02,
+     "kind": "wide"
+    },
+    {
+     "at": "t6",
+     "w": "इसको",
+     "pad": -0.15,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Isko personal mat lijiye.",
+      "items": [
+       {
+        "icon": "check",
+        "text": "Aapka kaam: welcome karna",
+        "at": "t6",
+        "w": "वेलकम"
+       },
+       {
+        "icon": "cross",
+        "text": "Jawaab lena nahi",
+        "at": "t6",
+        "w": "जवाब"
+       }
+      ]
+     }
+    },
+    {
+     "at": "u1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "ritu"
+    },
+    {
+     "at": "u1",
+     "w": "एक",
+     "pad": -0.08,
+     "kind": "demo",
+     "label": "Ritu ke saath kya hua",
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "ritu",
+       "customer": "kavita"
+      },
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 740,
+         "snap": true,
+         "look": "left",
+         "mouth": "smile"
+        },
+        "customer": {
+         "x": 330,
+         "snap": true,
+         "look": "right"
+        },
+        "camera": 820
+       },
+       {
+        "at": "u1",
+        "w": "कस्टमर",
+        "customer": {
+         "x": 1130,
+         "look": "right"
+        }
+       },
+       {
+        "at": "u1",
+        "w": "नहीं",
+        "associate": {
+         "look": "right",
+         "mouth": "neutral"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "at": "u1",
+     "w": "फिर",
+     "pad": -0.05,
+     "kind": "demo",
+     "label": "5 minute baad",
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "ritu",
+       "customer": "kavita"
+      },
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 740,
+         "snap": true,
+         "look": "right"
+        },
+        "customer": {
+         "x": 1200,
+         "snap": true,
+         "look": "right"
+        },
+        "camera": 860
+       },
+       {
+        "at": "u1",
+        "w": "बाद",
+        "customer": {
+         "x": 980,
+         "look": "left",
+         "mouth": "smile"
+        }
+       },
+       {
+        "at": "u1",
+        "w": "आईं",
+        "associate": {
+         "mouth": "smile"
+        },
+        "bubble": {
+         "who": "customer",
+         "text": "Isme medium size milega?"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "at": "t7",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Unhone sab suna tha.",
+      "hl": "sab suna tha",
+      "items": []
+     }
+    },
+    {
+     "at": "t8",
+     "delay": -0.05,
+     "kind": "wide",
+     "high": true,
+     "words": [
+      {
+       "icon": "eye",
+       "text": "Nazar",
+       "at": "t8",
+       "w": "नज़र"
+      },
+      {
+       "icon": "smile",
+       "text": "Smile",
+       "at": "t8",
+       "w": "स्माइल"
+      },
+      {
+       "icon": "wave",
+       "text": "Welcome",
+       "at": "t8",
+       "w": "वेलकम"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -3,10 +3,11 @@ import { Easing, Img, interpolate, spring, staticFile } from 'remotion';
 import { C, FONT, SPRING } from '../brand';
 import { useScene } from '../context';
 import { P } from './palette';
-import { Person, type Arms, type Look, type Mouth } from './Person';
+import { Person, type Arms, type Look, type Mouth, type PersonPose } from './Person';
 import { CAST, DEFAULT_CAST, PERSON_VARIANT, managerLook } from './cast';
 import { PlateLayer, plateAssocX, plateTheme } from './Plates';
 import { STORE_BRANDING } from './branding';
+import { blinkAt, ease, gazeAt, hash, lipsAt, smooth, speaking, voiceTime } from './alive';
 import { TeeTable, SaleCounter, type SaleScreen, CrockeryWall, PendantLamp, TillDesk, HeadphoneWall, LoadedTrolley, ScanCounter, AlertPill, BagShelf, CashDesk, WallClock, cashDeskSpots, EyeTestCorner, OrderDesk, PickupShelf, CheckoutLane, ImpulseRack, QueueLine, BeautyCounter, BeautyWall, TesterTable, VitrineWall, DisplayCounter, SeatingCorner, BoxShelf, FittingPouf, SneakerWall, StockDoor, AisleShelf, AlterationCounter, BrandBanner, BrandPoster, CounterDecal, Cubbies, PolicyBoard, DeliveryBoard, DeliveryDesk, Fridge, WashingMachine, ApplianceWall, BillingCounter, GarmentRail, HangSign, Mannequin, Sofa, Bubble, CompareCounter, DemoTable, FrameWall, HelpDesk, OpticalCounter, QueueFigures, ReturnsShelf, Entrance, FLOOR, FoldTable, Gondola, LuggagePlinth, LuggageWall, Rack, Room, ShoeWall, Storefront, TrialBench, TrialRooms, Trolley, TvWall, ShopFront, Backroom } from './Fixtures';
 
 // A small scene engine: a fixed set (store or mall) plus two actors whose
@@ -28,6 +29,7 @@ export type SetName = 'store' | 'mall' | 'footwear' | 'supermarket' | 'electroni
 export type Visual = {
   set: SetName;
   cast?: { associate?: string; customer?: string; manager?: string }; // names from cast.ts
+  plainManager?: boolean; // the third person is another customer or associate, not a manager in a blazer
   wall?: string; // override the set's wall tint
   beats: Beat[];
   label?: string; // small pill in the corner, e.g. "Pehli baar"
@@ -35,6 +37,7 @@ export type Visual = {
   boutique?: 'watches' | 'leather'; // boutique stock: watches (default) or leather goods
   plate?: string; // set 'plate': which store plate (ids in Plates.tsx, e.g. 'pharmacy', 'bakery')
   plateArt?: string; // set B art direction: 'auto' (the plate's own) or noir, industrial, terracotta, fresh, pastel, tech, nordic, heritage, bold
+  clearTop?: boolean; // the corner label is out of the way: speech bubbles may use the full height
   measure?: { x1: number; x2: number; text: string; at?: string; y?: number }; // y: world height of the line (default below the feet)
   zoom?: number;
   trialOpen?: number; // trialroom set: which cubicle's curtain is open
@@ -162,7 +165,7 @@ function resolveActor(key: 'associate' | 'customer' | 'manager', beats: { f: num
 }
 
 export const Illustration: React.FC<{ visual: Visual; width: number; height: number; delay?: number; bare?: boolean }> = ({ visual, width, height, delay = 0, bare = false }) => {
-  const { frame, fps, at } = useScene();
+  const { frame, fps, at, lesson, startF } = useScene();
   const worldW = WORLD[visual.set];
   const beats = visual.beats
     .map((b) => ({ f: at(b.at, 0) + Math.round((b.delay ?? 0) * fps), b }))
@@ -178,8 +181,10 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const assoc = resolveActor('associate', beats, frame, fps, assocInit);
   const cust = resolveActor('customer', beats, frame, fps, custInit);
   const hasMgr = beats.some(({ b }) => b.manager);
-  const mgr = resolveActor('manager', beats, frame, fps, { x: worldW + 200, look: 'left', mouth: 'neutral', arms: 'down', visible: hasMgr });
-  const mgrStyle = managerLook(CAST[visual.cast?.manager ?? 'harpreet'] ?? CAST.harpreet);
+  const mgrInit: Resolved = { x: worldW + 200, look: 'left', mouth: 'neutral', arms: 'down', visible: hasMgr };
+  const mgr = resolveActor('manager', beats, frame, fps, mgrInit);
+  const mgrBase = CAST[visual.cast?.manager ?? 'harpreet'] ?? CAST.harpreet;
+  const mgrStyle = visual.plainManager ? mgrBase : managerLook(mgrBase);
 
   let folding = false;
   let bubble: Beat['bubble'] = null;
@@ -217,18 +222,37 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
   const enter = spring({ frame: frame - delay, fps, config: SPRING.soft });
   const label = spring({ frame: frame - delay - 6, fps, config: SPRING.snappy });
 
+  // lessons marked `alive`: blinking, breathing, blended moves and a mouth that follows the voice
+  const living = (key: 'associate' | 'customer' | 'manager', who: string, init: Resolved, now: Resolved, mouth: Mouth): Partial<PersonPose> => {
+    if (!lesson.alive) return {};
+    const t = voiceTime(startF + frame, fps), seed = hash(who);
+    const line = speaking(lesson, who, t), lip = lipsAt(line, who, t);
+    const past = (k: number) => resolveActor(key, beats, frame - k, fps, init);
+    let from: Arms | undefined, k = 1;
+    for (; k <= 11; k++) { const a = past(k).arms; if (a !== now.arms) { from = a; break; } }
+    const dir = (l: Look) => (l === 'left' ? -1 : l === 'right' ? 1 : 0);
+    return {
+      alive: true, mouth: lip ? 'talk' : mouth === 'talk' && line ? 'neutral' : mouth,
+      open: lip ? lip.open : 0.12 + 0.45 * Math.abs(Math.sin(frame * 0.42 + seed * 6)) * Math.abs(Math.sin(frame * 0.11)), wide: lip?.wide ?? Math.sin(frame * 0.2) * 0.5,
+      blink: folding && key === 'associate' ? 0 : blinkAt(t, seed), gaze: gazeAt(t, seed),
+      turn: smooth((u) => dir(past(Math.round((t - u) * fps)).look), t, 0.3), happy: smooth((u) => (past(Math.round((t - u) * fps)).mouth === 'smile' ? 1 : 0.25), t, 0.3),
+      breathe: t * 1.9 + seed * 6, lean: now.walk === undefined ? 0.5 * Math.sin(t * 0.8 + seed * 6) : 0,
+      ...(from !== undefined ? { from, t: ease(k / 11) } : {}),
+    };
+  };
+  const castId = { associate: visual.cast?.associate ?? DEFAULT_CAST.associate, customer: visual.cast?.customer ?? DEFAULT_CAST.customer, manager: visual.cast?.manager ?? 'harpreet' };
   const assocEl = assoc.visible ? (
     <Person variant={PERSON_VARIANT} style={assocStyle} x={assoc.x} y={FLOOR}
-      pose={{ look: folding ? 'down' : assoc.look, mouth: talk('associate') ?? assoc.mouth, arms: folding ? 'fold' : assoc.arms, walk: assoc.walk, talkPhase: frame * 0.9 }} />
+      pose={{ look: folding ? 'down' : assoc.look, mouth: talk('associate') ?? assoc.mouth, arms: folding ? 'fold' : assoc.arms, walk: assoc.walk, talkPhase: frame * 0.9, ...living('associate', castId.associate, assocInit, { ...assoc, arms: assoc.arms }, talk('associate') ?? assoc.mouth), ...(folding ? { from: undefined, t: 1 } : {}) }} />
   ) : null;
   const custEl = cust.visible ? (
     <Person variant={PERSON_VARIANT} style={custStyle} x={cust.x} y={FLOOR}
-      pose={{ look: cust.look, mouth: talk('customer') ?? cust.mouth, arms: cust.arms, walk: cust.walk, talkPhase: frame * 0.9 }} />
+      pose={{ look: cust.look, mouth: talk('customer') ?? cust.mouth, arms: cust.arms, walk: cust.walk, talkPhase: frame * 0.9, ...living('customer', castId.customer, custInit, cust, talk('customer') ?? cust.mouth) }} />
   ) : null;
 
   const mgrEl = hasMgr && mgr.visible ? (
     <Person variant={PERSON_VARIANT} style={mgrStyle} x={mgr.x} y={FLOOR}
-      pose={{ look: mgr.look, mouth: talk('manager') ?? mgr.mouth, arms: mgr.arms, walk: mgr.walk, talkPhase: frame * 0.9 + 3 }} />
+      pose={{ look: mgr.look, mouth: talk('manager') ?? mgr.mouth, arms: mgr.arms, walk: mgr.walk, talkPhase: frame * 0.9 + 3, ...living('manager', castId.manager, mgrInit, mgr, talk('manager') ?? mgr.mouth) }} />
   ) : null;
 
   let measureEl: React.ReactNode = null;
@@ -595,7 +619,7 @@ export const Illustration: React.FC<{ visual: Visual; width: number; height: num
         )}
         {bubble && speaker ? (
           <Bubble x={speaker.x + (bubble.who === 'associate' ? 40 : -40)} y={FLOOR - 470} text={bubble.text} p={bubbleP}
-            side={speaker.x > cx ? 'left' : 'right'} maxW={Math.min(620, vw * 0.62)} minY={vy + (visual.label ? 90 : 24) * (vh / height)}
+            side={speaker.x > cx ? 'left' : 'right'} maxW={Math.min(620, vw * 0.62)} minY={vy + (visual.clearTop ? 12 : visual.label ? 90 : 24) * (vh / height)}
             minX={cx - vw / 2 + 24 * (vh / height)} maxX={cx + vw / 2 - 24 * (vh / height)} />
         ) : null}
       </svg>

@@ -22,6 +22,13 @@ export const CAST: Record<string, PersonStyle> = {
   nikhil: { role: 'customer', skin: P.skin[2], top: '#9DB4CF', bottom: '#4A4D57', hair: 'side', glasses: true, outfit: 'shirt', watch: true },
   arjun: { role: 'customer', skin: P.skin[0], top: '#6E8B7A', bottom: P.denim[2], hair: 'short', hairColor: '#241B17', outfit: 'jacket', accent: '#F2F0EA' },
   sharmaji: { role: 'customer', skin: P.skin[0], top: '#E2D6C3', bottom: '#EDE7DB', hair: 'grey', mustache: true, glasses: true, outfit: 'kurta', shoes: '#6E4A3A' },
+  // "Your First Week in a Store": Rohit as he arrives (own clothes, backpack, no badge yet), and people around him
+  rohitday1: { role: 'customer', skin: P.skin[1], top: '#A9C3DB', bottom: '#2B3445', hair: 'short', glasses: true, watch: true, outfit: 'shirt', backpack: '#7E2D3A', shoes: '#15171C' },
+  rohitin: { role: 'customer', skin: P.skin[1], top: '#A9C3DB', bottom: '#2B3445', hair: 'short', glasses: true, watch: true, outfit: 'shirt', shoes: '#15171C' },
+  rohitinterview: { role: 'customer', skin: P.skin[1], top: '#ECECE5', bottom: '#2B3445', hair: 'short', glasses: true, watch: true, outfit: 'shirt', shoes: '#15171C' },
+  sir: { role: 'customer', skin: P.skin[0], top: '#B9AE96', bottom: '#5A5048', hair: 'grey', mustache: true, glasses: true, outfit: 'shirt', watch: true, shoes: '#4A3428' },
+  guard: { role: 'customer', skin: P.skin[0], top: '#66758A', bottom: '#2B2F38', hair: 'short', mustache: true, outfit: 'shirt', cap: '#2F3A4A', shoes: '#15171C' },
+  maa: { role: 'customer', female: true, skin: P.skin[1], top: '#8FA89A', bottom: '#E6DCCB', hair: 'bun', hairColor: '#8D8780', outfit: 'kurti', accent: '#E8C27A', dupatta: '#F1E3C8', bindi: true, earrings: true },
   // premium clients (luxury lessons, course 12): jewel tones, ivory, camel, navy; gold accents; no logos
   malini: { role: 'customer', premium: true, female: true, skin: P.skin[1], top: '#1F5C4A', bottom: '#E8DCC6', hair: 'bun', hairColor: '#A39C93', outfit: 'kurti', accent: '#C9A24B', dupatta: '#D8B46A', bindi: true, earrings: true, necklace: '#F2EEE6', handbag: '#7A4A2A', shoes: '#5A3A2A' },
   tanvi: { role: 'customer', premium: true, female: true, skin: P.skin[0], top: '#B98E62', bottom: '#2B2F38', hair: 'bob', hairColor: '#2A1F1A', outfit: 'jacket', accent: '#F4EFE6', earrings: true, watch: true, necklace: '#C9A24B', handbag: '#15171C', shoes: '#15171C' },

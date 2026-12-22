@@ -1,0 +1,2232 @@
+{
+ "title": "The First 10 Seconds: Welcoming the Customer",
+ "course": "Customer service",
+ "lessonLabel": "Micro-lesson",
+ "voice": {
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "voice_id": "FmBhnvP58BK0vz65OOj7",
+  "name": "Viraj - Energetic & Clear Hindi Narrator"
+ },
+ "titleHi": "Pehle 10 second: customer ka welcome",
+ "tail": 1.3,
+ "alive": true,
+ "voiceover": "voiceover.mp3",
+ "voices": {
+  "narrator / Vikram (trainer)": "Viraj FmBhnvP58BK0vz65OOj7",
+  "Rohit": "Niraj e7ZLhtmSbbkWc2nP51X6",
+  "Neha": "Pooja Kst5kC1XP2R4S1YqEtCL",
+  "Harpreet": "Jiten jY0hmAM0C7rB85PzKWFO",
+  "Ritu": "Shivani u85ZUJcrmMUUrog2JcvZ",
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Customer store mein aaya… aur aapne dekha tak nahi?",
+   "start": 0.0,
+   "end": 3.457
+  },
+  {
+   "id": "l2",
+   "text": "Mall mein agla store sirf das kadam door hai.",
+   "start": 4.2,
+   "end": 6.564
+  },
+  {
+   "id": "l3",
+   "text": "Pehle 10 second mein customer ko feel ho jaata hai…",
+   "start": 7.55,
+   "end": 10.236
+  },
+  {
+   "id": "l4",
+   "text": "yahan mera welcome hai, ya nahi.",
+   "start": 10.925,
+   "end": 13.001
+  },
+  {
+   "id": "l5",
+   "text": "Toh in 10 second mein, sirf teen kaam karne hain.",
+   "start": 13.638,
+   "end": 16.921
+  },
+  {
+   "id": "l6",
+   "text": "Ek: kaam rok ke, nazar uthao.",
+   "start": 17.348,
+   "end": 19.669
+  },
+  {
+   "id": "l7",
+   "text": "Do: ek asli si smile.",
+   "start": 20.101,
+   "end": 21.252
+  },
+  {
+   "id": "l8",
+   "text": "Teen: greet karo. Good evening, welcome!",
+   "start": 21.757,
+   "end": 24.704
+  },
+  {
+   "id": "l9",
+   "text": "Ek example dekhte hain.",
+   "start": 25.349,
+   "end": 26.292
+  },
+  {
+   "id": "l10",
+   "text": "Saturday shaam, mall ka fashion store. Ritu entrance ke paas denim fold kar rahi hai.",
+   "start": 26.92,
+   "end": 31.831
+  },
+  {
+   "id": "l11",
+   "text": "Ek customer andar aati hain, idhar-udhar dekhti hain…",
+   "start": 32.454,
+   "end": 35.747
+  },
+  {
+   "id": "l12",
+   "text": "aur chupchaap agle store mein chali jaati hain.",
+   "start": 36.39,
+   "end": 38.769
+  },
+  {
+   "id": "l13",
+   "text": "Ab wahi scene, doosri baar.",
+   "start": 39.654,
+   "end": 41.253
+  },
+  {
+   "id": "l14",
+   "text": "Ritu denim rakhti hai, nazar uthati hai, aur smile karke kehti hai:",
+   "start": 41.749,
+   "end": 45.774
+  },
+  {
+   "id": "l15",
+   "text": "Good evening, welcome! Aaram se dekhiye, main yahin hoon.",
+   "who": "ritu",
+   "name": "Ritu",
+   "start": 46.165,
+   "end": 50.325,
+   "marks": [
+    [
+     46.215,
+     46.282,
+     3
+    ],
+    [
+     46.322,
+     47.122,
+     6
+    ],
+    [
+     47.202,
+     48.162,
+     5
+    ],
+    [
+     48.242,
+     48.562,
+     4
+    ],
+    [
+     48.642,
+     48.722,
+     2
+    ],
+    [
+     48.802,
+     49.522,
+     5
+    ],
+    [
+     49.562,
+     49.682,
+     3
+    ],
+    [
+     49.762,
+     50.042,
+     4
+    ],
+    [
+     50.082,
+     50.405,
+     3
+    ]
+   ],
+   "lip": {
+    "o": "01113444223322322211100000000001224421254211222100000000000000166468752000121001232112111111100000000013410124423433111111110000",
+    "w": "44567788887765444445667766544444556677766554444444444444444444444444444445555545566776656667777777665555555444567777654321000122"
+   }
+  },
+  {
+   "id": "l16",
+   "text": "Customer ruk jaati hain, aur collection dekhne lagti hain.",
+   "start": 50.825,
+   "end": 53.469
+  },
+  {
+   "id": "l17",
+   "text": "Aur haan, greet karke peeche mat pado. Thodi space do.",
+   "start": 54.026,
+   "end": 57.111
+  },
+  {
+   "id": "l18",
+   "text": "Toh yaad rakho: pehle 10 second mein, nazar, smile, welcome.",
+   "start": 57.719,
+   "end": 62.826
+  },
+  {
+   "id": "l19",
+   "text": "Baaki sab, uske baad.",
+   "start": 63.268,
+   "end": 64.624
+  },
+  {
+   "id": "t1",
+   "text": "Chaliye, ab aapke sawaal. Kisi ko kuch poochna hai?",
+   "who": "vikram",
+   "name": "Vikram",
+   "gest": "invite",
+   "start": 65.774,
+   "end": 68.894,
+   "marks": [
+    [
+     65.824,
+     66.28,
+     4
+    ],
+    [
+     66.48,
+     66.72,
+     2
+    ],
+    [
+     66.8,
+     67.08,
+     4
+    ],
+    [
+     67.12,
+     67.84,
+     4
+    ],
+    [
+     67.88,
+     68.08,
+     4
+    ],
+    [
+     68.12,
+     68.2,
+     2
+    ],
+    [
+     68.24,
+     68.4,
+     3
+    ],
+    [
+     68.44,
+     68.72,
+     5
+    ],
+    [
+     68.76,
+     68.974,
+     2
+    ]
+   ],
+   "lip": {
+    "o": "0133331100000000000014531000018982002421112232200000000000000000122221121113210023223278212431000",
+    "w": "4444455677777665544444444444444444556665544444444454444444544455667775444333333322234444455666655"
+   }
+  },
+  {
+   "id": "r1",
+   "text": "Sir, ek doubt hai. Agar main pehle se ek customer ke saath hoon, aur doosra customer andar aa jaaye, toh kya karun?",
+   "who": "rohit",
+   "name": "Rohit",
+   "to": "vikram",
+   "gest": "emphasis",
+   "start": 69.494,
+   "end": 77.254,
+   "marks": [
+    [
+     69.544,
+     70.024,
+     2
+    ],
+    [
+     70.184,
+     70.424,
+     2
+    ],
+    [
+     70.504,
+     70.744,
+     4
+    ],
+    [
+     70.824,
+     71.544,
+     2
+    ],
+    [
+     71.584,
+     71.784,
+     3
+    ],
+    [
+     71.824,
+     72.024,
+     3
+    ],
+    [
+     72.064,
+     72.344,
+     4
+    ],
+    [
+     72.424,
+     72.664,
+     2
+    ],
+    [
+     72.744,
+     72.904,
+     2
+    ],
+    [
+     72.984,
+     73.384,
+     6
+    ],
+    [
+     73.424,
+     73.544,
+     2
+    ],
+    [
+     73.624,
+     73.864,
+     3
+    ],
+    [
+     73.904,
+     74.424,
+     3
+    ],
+    [
+     74.504,
+     74.664,
+     2
+    ],
+    [
+     74.744,
+     75.064,
+     5
+    ],
+    [
+     75.144,
+     75.624,
+     6
+    ],
+    [
+     75.677,
+     75.904,
+     4
+    ],
+    [
+     75.944,
+     76.024,
+     1
+    ],
+    [
+     76.104,
+     76.664,
+     3
+    ],
+    [
+     76.704,
+     76.824,
+     2
+    ],
+    [
+     76.844,
+     76.984,
+     4
+    ],
+    [
+     77.064,
+     77.334,
+     4
+    ]
+   ],
+   "lip": {
+    "o": "01112455543100000000036531100025764310011111110000000000000000232242001672000122233541012266542003553100034111131242001531002567500001122200000000000146421000232222686201442102431133001321144225520011257751100000000004411377200232110000",
+    "w": "44444444444444444455667665544444433334444556666666655444444444444444455566554444455555555667766666665544444444444444556665544444444444321000001223444333334433222344444444444444444444444444444444444444544444556677766533334444444443321122"
+   }
+  },
+  {
+   "id": "t2",
+   "text": "Achha sawaal, Rohit. Apne customer ko chhodna nahi hai.",
+   "who": "vikram",
+   "name": "Vikram",
+   "to": "rohit",
+   "gest": "explain",
+   "start": 77.554,
+   "end": 80.934,
+   "marks": [
+    [
+     77.604,
+     77.804,
+     5
+    ],
+    [
+     77.884,
+     78.231,
+     4
+    ],
+    [
+     78.257,
+     79.004,
+     5
+    ],
+    [
+     79.044,
+     79.324,
+     4
+    ],
+    [
+     79.364,
+     79.724,
+     6
+    ],
+    [
+     79.804,
+     79.964,
+     2
+    ],
+    [
+     80.044,
+     80.444,
+     6
+    ],
+    [
+     80.524,
+     80.724,
+     4
+    ],
+    [
+     80.764,
+     81.014,
+     2
+    ]
+   ],
+   "lip": {
+    "o": "01212772011442489731011124431110000000000000042112452024311111342001464100122222432476200222332112221100",
+    "w": "44444444444444444444444322111122346677766544444455666554444444444443221233322234444444444456777665666655"
+   }
+  },
+  {
+   "id": "t3",
+   "text": "Aane wale se nazar milaiye, smile kijiye, aur itna kahiye:",
+   "who": "vikram",
+   "name": "Vikram",
+   "to": "rohit",
+   "start": 81.234,
+   "end": 84.794,
+   "marks": [
+    [
+     81.284,
+     81.484,
+     3
+    ],
+    [
+     81.524,
+     81.724,
+     4
+    ],
+    [
+     81.764,
+     81.844,
+     2
+    ],
+    [
+     81.924,
+     82.124,
+     4
+    ],
+    [
+     82.164,
+     82.884,
+     6
+    ],
+    [
+     82.964,
+     83.284,
+     6
+    ],
+    [
+     83.364,
+     83.924,
+     5
+    ],
+    [
+     84.004,
+     84.164,
+     2
+    ],
+    [
+     84.244,
+     84.484,
+     4
+    ],
+    [
+     84.564,
+     84.874,
+     4
+    ]
+   ],
+   "lip": {
+    "o": "16873341388354113410132132000023212356752000000000011146764310001222223222100000001573100021143772012221111100",
+    "w": "44455555545555665555444444445566665444456677777665544444566555456778877777777766543333345555544444444455677665"
+   }
+  },
+  {
+   "id": "r2",
+   "text": "Welcome sir! Main do minute mein aata hoon.",
+   "who": "rohit",
+   "name": "Rohit",
+   "start": 85.144,
+   "end": 87.404,
+   "marks": [
+    [
+     85.194,
+     85.514,
+     5
+    ],
+    [
+     85.594,
+     86.234,
+     2
+    ],
+    [
+     86.274,
+     86.474,
+     3
+    ],
+    [
+     86.514,
+     86.594,
+     2
+    ],
+    [
+     86.634,
+     86.874,
+     4
+    ],
+    [
+     86.914,
+     87.007,
+     3
+    ],
+    [
+     87.034,
+     87.234,
+     3
+    ],
+    [
+     87.274,
+     87.484,
+     3
+    ]
+   ],
+   "lip": {
+    "o": "02443423310001222221100000000000001565411441002334100132573045100110000",
+    "w": "55555544444444454444444444444444445566543333455554445555544444443210122"
+   }
+  },
+  {
+   "id": "t4",
+   "text": "Customer ko pata chal gaya ki aapne unhe dekha hai. Ab woh aaram se wait karenge.",
+   "who": "vikram",
+   "name": "Vikram",
+   "to": "rohit",
+   "start": 87.804,
+   "end": 92.464,
+   "marks": [
+    [
+     87.854,
+     88.141,
+     6
+    ],
+    [
+     88.181,
+     88.341,
+     2
+    ],
+    [
+     88.421,
+     88.581,
+     3
+    ],
+    [
+     88.661,
+     88.821,
+     2
+    ],
+    [
+     88.861,
+     89.061,
+     3
+    ],
+    [
+     89.141,
+     89.301,
+     2
+    ],
+    [
+     89.381,
+     89.701,
+     4
+    ],
+    [
+     89.741,
+     90.021,
+     6
+    ],
+    [
+     90.061,
+     90.341,
+     4
+    ],
+    [
+     90.421,
+     90.981,
+     2
+    ],
+    [
+     91.021,
+     91.141,
+     2
+    ],
+    [
+     91.181,
+     91.381,
+     2
+    ],
+    [
+     91.461,
+     91.741,
+     4
+    ],
+    [
+     91.781,
+     91.901,
+     2
+    ],
+    [
+     91.941,
+     92.101,
+     3
+    ],
+    [
+     92.141,
+     92.544,
+     6
+    ]
+   ],
+   "lip": {
+    "o": "02211222420125410013178201243201444872000232001686210233102211131111443235862011000000000000000023100125531127964787200133102431001433333111000",
+    "w": "44444444444322123344444444444444444444455666554444445555433334566666666554444444556666666655444444444432212344444444445555555555544455666666665"
+   }
+  },
+  {
+   "id": "r3",
+   "text": "Ji sir, samajh gaya.",
+   "who": "rohit",
+   "name": "Rohit",
+   "to": "vikram",
+   "gest": "down",
+   "start": 92.714,
+   "end": 94.014,
+   "marks": [
+    [
+     92.764,
+     92.844,
+     2
+    ],
+    [
+     92.924,
+     93.404,
+     2
+    ],
+    [
+     93.484,
+     93.724,
+     3
+    ],
+    [
+     93.804,
+     94.094,
+     3
+    ]
+   ],
+   "lip": {
+    "o": "022100112211100000000001431441001232132100",
+    "w": "555554444444444444444444444444444444444444"
+   }
+  },
+  {
+   "id": "n1",
+   "text": "Aur sir, agar customer phone par baat karte hue andar aaye? Tab bhi bolna hai?",
+   "who": "neha",
+   "name": "Neha",
+   "to": "vikram",
+   "gest": "emphasis",
+   "start": 94.464,
+   "end": 99.364,
+   "marks": [
+    [
+     94.514,
+     94.674,
+     2
+    ],
+    [
+     94.754,
+     95.314,
+     2
+    ],
+    [
+     95.354,
+     95.554,
+     3
+    ],
+    [
+     95.714,
+     96.194,
+     6
+    ],
+    [
+     96.354,
+     96.514,
+     4
+    ],
+    [
+     96.594,
+     96.754,
+     2
+    ],
+    [
+     96.807,
+     96.994,
+     3
+    ],
+    [
+     97.074,
+     97.314,
+     4
+    ],
+    [
+     97.354,
+     97.554,
+     3
+    ],
+    [
+     97.607,
+     97.874,
+     4
+    ],
+    [
+     97.914,
+     98.514,
+     2
+    ],
+    [
+     98.554,
+     98.674,
+     2
+    ],
+    [
+     98.714,
+     98.834,
+     2
+    ],
+    [
+     98.887,
+     99.154,
+     5
+    ],
+    [
+     99.194,
+     99.444,
+     2
+    ]
+   ],
+   "lip": {
+    "o": "006621001112244422200000000432320000014421112311342000000244200003410028982000132102411223431122112421256432100000000000000440002330134223651112221000",
+    "w": "333334444454444444444454444444444444444444444444444444433222334444444444444444444555553344565544444444444444556677665544444444566665433344444455666655"
+   }
+  },
+  {
+   "id": "t5",
+   "text": "Nahi Neha, tab bolna nahi hai. Sirf nazar, aur halki si smile. Jab call khatam ho, tab welcome kahiye.",
+   "who": "vikram",
+   "name": "Vikram",
+   "to": "neha",
+   "gest": "explain",
+   "start": 99.714,
+   "end": 106.554,
+   "marks": [
+    [
+     99.764,
+     99.971,
+     4
+    ],
+    [
+     100.011,
+     100.491,
+     4
+    ],
+    [
+     100.531,
+     100.731,
+     2
+    ],
+    [
+     100.784,
+     101.024,
+     5
+    ],
+    [
+     101.051,
+     101.331,
+     4
+    ],
+    [
+     101.371,
+     101.931,
+     2
+    ],
+    [
+     101.971,
+     102.231,
+     6
+    ],
+    [
+     102.251,
+     102.891,
+     4
+    ],
+    [
+     102.931,
+     103.131,
+     2
+    ],
+    [
+     103.171,
+     103.491,
+     5
+    ],
+    [
+     103.531,
+     103.611,
+     2
+    ],
+    [
+     103.691,
+     104.491,
+     6
+    ],
+    [
+     104.571,
+     104.731,
+     2
+    ],
+    [
+     104.771,
+     104.971,
+     3
+    ],
+    [
+     105.011,
+     105.211,
+     5
+    ],
+    [
+     105.291,
+     105.771,
+     2
+    ],
+    [
+     105.811,
+     105.931,
+     2
+    ],
+    [
+     105.971,
+     106.251,
+     5
+    ],
+    [
+     106.331,
+     106.634,
+     4
+    ]
+   ],
+   "lip": {
+    "o": "0233232112444332366521001341000145333772143223321111121100000000000113311000112333442111000000003553100113321112211110010100012211000000000000000143000137862001440000012242000000000024400155221331001321111100",
+    "w": "4445666665667665544444444444443333344444445677776545566666666554444566665444444444444444444444433233344444456777776555444444444444444566777665444444444444434444444444444322111111233444445555554444444455677665"
+   }
+  },
+  {
+   "id": "h1",
+   "text": "Sir, sach bataun? Main welcome kehta hoon, par kai customer jawaab hi nahi dete. Thoda ajeeb lagta hai.",
+   "who": "harpreet",
+   "name": "Harpreet",
+   "to": "vikram",
+   "gest": "chest",
+   "start": 107.154,
+   "end": 114.454,
+   "marks": [
+    [
+     107.204,
+     107.804,
+     2
+    ],
+    [
+     108.084,
+     108.244,
+     2
+    ],
+    [
+     108.284,
+     108.924,
+     5
+    ],
+    [
+     109.204,
+     109.364,
+     3
+    ],
+    [
+     109.444,
+     109.764,
+     5
+    ],
+    [
+     109.844,
+     110.164,
+     4
+    ],
+    [
+     110.204,
+     110.684,
+     3
+    ],
+    [
+     110.804,
+     111.044,
+     2
+    ],
+    [
+     111.084,
+     111.284,
+     2
+    ],
+    [
+     111.324,
+     111.764,
+     6
+    ],
+    [
+     111.844,
+     112.084,
+     4
+    ],
+    [
+     112.164,
+     112.217,
+     2
+    ],
+    [
+     112.244,
+     112.404,
+     4
+    ],
+    [
+     112.444,
+     113.164,
+     4
+    ],
+    [
+     113.204,
+     113.604,
+     5
+    ],
+    [
+     113.684,
+     113.924,
+     4
+    ],
+    [
+     114.004,
+     114.284,
+     4
+    ],
+    [
+     114.324,
+     114.534,
+     2
+    ]
+   ],
+   "lip": {
+    "o": "011223443222211000000000000014410001323236654311010100000000002565101554321341001343311697211222211111110000001331000012343002421113323321002433772001211333211111123211100011111111001133212442110321232100011111144101221110",
+    "w": "444544444444444444444444444444444444444444444432100122344444445555555666554444444444444444444321000000122344444444444567776654444444444444444444444455555566665556677776655566777766543222234444444456776654444444444455666655"
+   }
+  },
+  {
+   "id": "t6",
+   "text": "Yeh sabke saath hota hai, Harpreet. Isko personal mat lijiye. Aapka kaam welcome karna hai, jawaab lena nahi.",
+   "who": "vikram",
+   "name": "Vikram",
+   "to": "harpreet",
+   "gest": "explain",
+   "start": 115.004,
+   "end": 121.384,
+   "marks": [
+    [
+     115.054,
+     115.214,
+     2
+    ],
+    [
+     115.294,
+     115.614,
+     4
+    ],
+    [
+     115.654,
+     115.854,
+     3
+    ],
+    [
+     115.894,
+     116.121,
+     4
+    ],
+    [
+     116.147,
+     116.234,
+     2
+    ],
+    [
+     116.254,
+     116.974,
+     7
+    ],
+    [
+     117.014,
+     117.294,
+     4
+    ],
+    [
+     117.334,
+     117.654,
+     6
+    ],
+    [
+     117.694,
+     117.774,
+     2
+    ],
+    [
+     117.854,
+     118.614,
+     5
+    ],
+    [
+     118.654,
+     118.974,
+     4
+    ],
+    [
+     119.054,
+     119.374,
+     3
+    ],
+    [
+     119.414,
+     119.774,
+     5
+    ],
+    [
+     119.814,
+     120.014,
+     4
+    ],
+    [
+     120.094,
+     120.534,
+     2
+    ],
+    [
+     120.574,
+     120.854,
+     4
+    ],
+    [
+     120.894,
+     121.094,
+     4
+    ],
+    [
+     121.134,
+     121.464,
+     4
+    ]
+   ],
+   "lip": {
+    "o": "01343210144110026412799810133149722311222101221000000000000011212420001321212320131001121222210000000000000016872101797101368754100014431123210034224510010000000000210121389820244367212221111000",
+    "w": "55666655444445566655444444333344455555444444444445677887766665643222334444444444444444567788877666777777776655444444444444444444444556665544444444444444445566666666555444444445555554444445677766"
+   }
+  },
+  {
+   "id": "u1",
+   "text": "Mere saath bhi hua tha, sir. Ek customer ne kuch nahi kaha. Phir paanch minute baad woh khud mere paas aayin, size poochne.",
+   "who": "ritu",
+   "name": "Ritu",
+   "to": "vikram",
+   "gest": "emphasis",
+   "start": 121.734,
+   "end": 129.074,
+   "marks": [
+    [
+     121.784,
+     121.957,
+     4
+    ],
+    [
+     122.037,
+     122.197,
+     3
+    ],
+    [
+     122.277,
+     122.357,
+     2
+    ],
+    [
+     122.437,
+     122.597,
+     3
+    ],
+    [
+     122.637,
+     122.797,
+     2
+    ],
+    [
+     122.837,
+     123.477,
+     2
+    ],
+    [
+     123.517,
+     123.637,
+     2
+    ],
+    [
+     123.717,
+     124.117,
+     6
+    ],
+    [
+     124.157,
+     124.357,
+     2
+    ],
+    [
+     124.397,
+     124.597,
+     3
+    ],
+    [
+     124.637,
+     124.837,
+     4
+    ],
+    [
+     124.877,
+     125.557,
+     3
+    ],
+    [
+     125.597,
+     125.797,
+     3
+    ],
+    [
+     125.837,
+     126.037,
+     4
+    ],
+    [
+     126.117,
+     126.437,
+     4
+    ],
+    [
+     126.477,
+     126.757,
+     3
+    ],
+    [
+     126.797,
+     126.997,
+     2
+    ],
+    [
+     127.037,
+     127.237,
+     4
+    ],
+    [
+     127.277,
+     127.477,
+     4
+    ],
+    [
+     127.557,
+     127.717,
+     3
+    ],
+    [
+     127.797,
+     128.197,
+     3
+    ],
+    [
+     128.237,
+     128.517,
+     5
+    ],
+    [
+     128.597,
+     129.154,
+     5
+    ]
+   ],
+   "lip": {
+    "o": "0145541001873000121002476201365100111331100000000000035300024310021123211133100013111001333321011222211000000000010003420002787310000121232110026886210024511000133200134344001675100454433210000001588743100001211110221111000",
+    "w": "5566665544444445555534444444444444444444444444454445566655444444444444445566665432223444567776544444444454444444444556665544444444455566544444444444444432212333222345556665554444444444456778876654445665554322101233445566665"
+   }
+  },
+  {
+   "id": "t7",
+   "text": "Dekha aapne? Unhone sab suna tha.",
+   "who": "vikram",
+   "name": "Vikram",
+   "gest": "explain",
+   "start": 129.474,
+   "end": 131.814,
+   "marks": [
+    [
+     129.524,
+     129.764,
+     4
+    ],
+    [
+     129.804,
+     130.524,
+     4
+    ],
+    [
+     130.564,
+     131.044,
+     8
+    ],
+    [
+     131.124,
+     131.284,
+     2
+    ],
+    [
+     131.364,
+     131.564,
+     4
+    ],
+    [
+     131.604,
+     131.894,
+     2
+    ]
+   ],
+   "lip": {
+    "o": "0133325848932565100000000000000012211233322333210144100012327720126632100",
+    "w": "5555554444444444444444455667765432233322245666655444444333334444454444444"
+   }
+  },
+  {
+   "id": "t8",
+   "text": "Toh aaj floor par yaad rakhiye: nazar, smile, welcome.",
+   "who": "vikram",
+   "name": "Vikram",
+   "gest": "explain",
+   "start": 132.364,
+   "end": 136.404,
+   "marks": [
+    [
+     132.414,
+     132.5,
+     2
+    ],
+    [
+     132.58,
+     132.74,
+     2
+    ],
+    [
+     132.82,
+     133.02,
+     6
+    ],
+    [
+     133.06,
+     133.3,
+     2
+    ],
+    [
+     133.34,
+     133.54,
+     3
+    ],
+    [
+     133.58,
+     134.38,
+     4
+    ],
+    [
+     134.42,
+     135.14,
+     4
+    ],
+    [
+     135.18,
+     136.02,
+     6
+    ],
+    [
+     136.06,
+     136.484,
+     5
+    ]
+   ],
+   "lip": {
+    "o": "0144126951100012442000144211027972101101122100000000000000221112124554110000000000001100000267854310000000001013542112111000",
+    "w": "3333344444444443333344444444444444444444444445667777777777665544444444444444444444444444444444444445667776654455666554444444"
+   }
+  },
+  {
+   "id": "ys",
+   "text": "Yes sir!",
+   "who": "all",
+   "start": 136.654,
+   "end": 137.224,
+   "marks": [
+    [
+     136.704,
+     136.904,
+     2
+    ],
+    [
+     136.944,
+     137.294,
+     2
+    ]
+   ],
+   "lip": {
+    "o": "01244211112443210000",
+    "w": "44444444444444444444"
+   },
+   "name": "Team",
+   "chorus": {
+    "rohit": {
+     "o": "01244211112443210000",
+     "w": "44444444444444444444"
+    },
+    "ritu": {
+     "o": "0231000022332210000",
+     "w": "4444444444444444444"
+    },
+    "neha": {
+     "o": "023100001232210000",
+     "w": "444444444444444444"
+    },
+    "harpreet": {
+     "o": "023211343210000",
+     "w": "444444444444444"
+    }
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "from": "l1",
+   "kicker": "Socho zara",
+   "text": "Customer aaya. Aapne dekha hi nahi.",
+   "highlight": "dekha hi nahi",
+   "visual": {
+    "set": "store",
+    "beats": [
+     {
+      "folding": true
+     },
+     {
+      "at": "l1",
+      "delay": 0.3,
+      "customer": {
+       "x": 330,
+       "look": "right"
+      }
+     },
+     {
+      "at": "l1",
+      "delay": 2.4,
+      "customer": {
+       "look": "left"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "story",
+   "from": "l2",
+   "visual": {
+    "set": "mall",
+    "label": "Mall",
+    "measure": {
+     "x1": 400,
+     "x2": 1200,
+     "text": "10 kadam",
+     "at": "l2"
+    },
+    "beats": [
+     {
+      "customer": {
+       "x": 400
+      },
+      "camera": 800
+     },
+     {
+      "at": "l2",
+      "delay": 0.3,
+      "customer": {
+       "x": 1200,
+       "look": "right"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "bigNumber",
+   "from": "l3",
+   "value": "10",
+   "unit": "second",
+   "countdown": true,
+   "caption": "Welcome hai, ya nahi?",
+   "icon": "eye"
+  },
+  {
+   "type": "tag",
+   "from": "l5",
+   "head": "Pehle 10 second",
+   "title": "Sirf 3 kaam",
+   "price": "3",
+   "unit": "kaam",
+   "meta": "Har customer, har baar"
+  },
+  {
+   "type": "points",
+   "from": "l6",
+   "title": "Pehle 10 second",
+   "items": [
+    {
+     "icon": "eye",
+     "text": "Kaam roko, nazar uthao",
+     "at": "l6"
+    },
+    {
+     "icon": "smile",
+     "text": "Ek asli smile",
+     "at": "l7"
+    },
+    {
+     "icon": "wave",
+     "text": "\"Good evening, welcome!\"",
+     "at": "l8"
+    }
+   ],
+   "visual": {
+    "set": "store",
+    "beats": [
+     {
+      "folding": true,
+      "customer": {
+       "x": 330,
+       "look": "right"
+      }
+     },
+     {
+      "at": "l6",
+      "delay": 0.3,
+      "folding": false,
+      "associate": {
+       "look": "left"
+      }
+     },
+     {
+      "at": "l7",
+      "associate": {
+       "mouth": "smile"
+      },
+      "customer": {
+       "mouth": "smile"
+      }
+     },
+     {
+      "at": "l8",
+      "associate": {
+       "arms": "wave"
+      },
+      "bubble": {
+       "who": "associate",
+       "text": "Good evening, welcome!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "story",
+   "from": "l9",
+   "visual": {
+    "set": "store",
+    "label": "Pehli baar",
+    "beats": [
+     {
+      "folding": true
+     },
+     {
+      "at": "l11",
+      "customer": {
+       "x": 330,
+       "look": "right"
+      }
+     },
+     {
+      "at": "l11",
+      "delay": 1.6,
+      "customer": {
+       "look": "left"
+      }
+     },
+     {
+      "at": "l12",
+      "delay": 0.2,
+      "customer": {
+       "x": -260,
+       "look": "left"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "story",
+   "from": "l13",
+   "visual": {
+    "set": "store",
+    "label": "Doosri baar",
+    "beats": [
+     {
+      "folding": true
+     },
+     {
+      "at": "l13",
+      "delay": 0.4,
+      "customer": {
+       "x": 330,
+       "look": "right"
+      }
+     },
+     {
+      "at": "l14",
+      "delay": 0.6,
+      "folding": false,
+      "associate": {
+       "look": "left",
+       "mouth": "smile"
+      }
+     },
+     {
+      "at": "l15",
+      "associate": {
+       "arms": "open"
+      },
+      "bubble": {
+       "who": "associate",
+       "text": "Good evening, welcome! Aaram se dekhiye, main yahin hoon."
+      }
+     },
+     {
+      "at": "l16",
+      "bubble": null,
+      "associate": {
+       "arms": "down"
+      },
+      "customer": {
+       "x": 1250,
+       "mouth": "smile",
+       "look": "right"
+      }
+     },
+     {
+      "at": "l16",
+      "delay": 2,
+      "associate": {
+       "look": "right"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "hook",
+   "from": "l17",
+   "kicker": "Ek aur baat",
+   "text": "Greet karo. Phir thodi space do.",
+   "highlight": "thodi space do",
+   "visual": {
+    "set": "store",
+    "beats": [
+     {
+      "associate": {
+       "mouth": "smile",
+       "look": "right"
+      },
+      "customer": {
+       "x": 1250,
+       "look": "right",
+       "snap": true
+      }
+     },
+     {
+      "at": "l17",
+      "delay": 1.6,
+      "associate": {
+       "x": 640
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "recap",
+   "from": "l18",
+   "head": "Yaad rakho",
+   "text": "Pehle 10 second: nazar, smile, welcome.",
+   "highlight": "nazar, smile, welcome"
+  },
+  {
+   "type": "huddle",
+   "from": "t1",
+   "lead": 0.75,
+   "trainer": {
+    "id": "vikram",
+    "role": "Store trainer"
+   },
+   "team": [
+    {
+     "id": "ritu"
+    },
+    {
+     "id": "rohit"
+    },
+    {
+     "id": "neha"
+    },
+    {
+     "id": "harpreet"
+    }
+   ],
+   "acts": [
+    {
+     "who": "rohit",
+     "at": "t1",
+     "w": "पूछना",
+     "pad": -0.1,
+     "arms": "raise",
+     "delay": 2.57
+    },
+    {
+     "who": "neha",
+     "at": "r3",
+     "w": "समझ",
+     "arms": "raise",
+     "delay": 0.77
+    },
+    {
+     "who": "vikram",
+     "at": "n1",
+     "delay": -0.35,
+     "arms": "invite"
+    },
+    {
+     "who": "vikram",
+     "at": "n1",
+     "delay": 1.0,
+     "arms": "clasp"
+    }
+   ],
+   "moods": [
+    {
+     "who": "all",
+     "at": "h1",
+     "w": "अजीब",
+     "pad": 0.25,
+     "hold": 1.7,
+     "happy": 1,
+     "delay": 6.78
+    },
+    {
+     "who": "all",
+     "at": "t7",
+     "w": "सब",
+     "hold": 2.4,
+     "happy": 1,
+     "delay": 1.65
+    },
+    {
+     "who": "all",
+     "at": "t8",
+     "w": "$end",
+     "pad": -0.3,
+     "hold": 4,
+     "happy": 1,
+     "delay": 3.82
+    },
+    {
+     "who": "harpreet",
+     "at": "h1",
+     "w": "जवाब",
+     "hold": 1.3,
+     "happy": 0,
+     "delay": 4.69
+    }
+   ],
+   "shots": [
+    {
+     "at": "t1",
+     "delay": -0.75,
+     "kind": "wide",
+     "high": true,
+     "label": "Team huddle",
+     "title": "Ab aapke sawaal"
+    },
+    {
+     "at": "r1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "rohit",
+     "q": {
+      "n": 1,
+      "text": "Ek customer ke saath hoon. Doosra aa jaaye toh?",
+      "hl": "Doosra aa jaaye toh?"
+     }
+    },
+    {
+     "at": "t2",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Apne customer ko mat chhodiye.",
+      "items": []
+     }
+    },
+    {
+     "at": "t3",
+     "delay": -0.05,
+     "kind": "demo",
+     "label": "Rohit busy hai",
+     "chips": [
+      {
+       "icon": "eye",
+       "text": "Nazar",
+       "at": "t3",
+       "w": "नज़र",
+       "delay": 0.69
+      },
+      {
+       "icon": "smile",
+       "text": "Smile",
+       "at": "t3",
+       "w": "स्माइल",
+       "delay": 1.73
+      },
+      {
+       "icon": "chat",
+       "text": "\"Do minute mein aata hoon\"",
+       "at": "r2",
+       "w": "मैं",
+       "delay": 1.13
+      }
+     ],
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "rohit",
+       "customer": "sneha",
+       "manager": "nikhil"
+      },
+      "plainManager": true,
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 1010,
+         "snap": true,
+         "look": "right",
+         "mouth": "smile",
+         "arms": "explain"
+        },
+        "customer": {
+         "x": 1200,
+         "snap": true,
+         "look": "left",
+         "mouth": "smile"
+        },
+        "manager": {
+         "x": -160,
+         "snap": true,
+         "look": "right"
+        },
+        "camera": 720
+       },
+       {
+        "at": "t3",
+        "delay": 0.1,
+        "manager": {
+         "x": 380,
+         "look": "right"
+        }
+       },
+       {
+        "at": "t3",
+        "w": "नज़र",
+        "associate": {
+         "look": "left",
+         "arms": "down"
+        },
+        "delay": 0.69
+       },
+       {
+        "at": "t3",
+        "w": "स्माइल",
+        "associate": {
+         "mouth": "smile"
+        },
+        "delay": 1.73
+       },
+       {
+        "at": "r2",
+        "associate": {
+         "arms": "raise"
+        },
+        "bubble": {
+         "who": "associate",
+         "text": "Do minute mein aata hoon."
+        }
+       },
+       {
+        "at": "r2",
+        "w": "मिनट",
+        "manager": {
+         "mouth": "smile"
+        },
+        "delay": 1.49
+       },
+       {
+        "at": "t4",
+        "delay": 0.1,
+        "bubble": null,
+        "associate": {
+         "look": "right",
+         "arms": "explain"
+        }
+       },
+       {
+        "at": "t4",
+        "w": "अब",
+        "manager": {
+         "x": 470,
+         "look": "right",
+         "mouth": "smile",
+         "arms": "clasp"
+        },
+        "delay": 3.22
+       }
+      ]
+     }
+    },
+    {
+     "at": "r3",
+     "delay": -0.08,
+     "kind": "group",
+     "who": "rohit"
+    },
+    {
+     "at": "n1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "neha",
+     "q": {
+      "n": 2,
+      "text": "Customer phone par ho. Tab bhi bolna hai?",
+      "hl": "Tab bhi bolna hai?"
+     }
+    },
+    {
+     "at": "t5",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Tab bolna nahi hai.",
+      "items": []
+     }
+    },
+    {
+     "at": "t5",
+     "w": "सिर्फ़",
+     "pad": -0.1,
+     "kind": "demo",
+     "label": "Customer call par hai",
+     "chips": [
+      {
+       "icon": "eye",
+       "text": "Nazar",
+       "at": "t5",
+       "w": "नज़र",
+       "delay": 2.54
+      },
+      {
+       "icon": "smile",
+       "text": "Halki si smile",
+       "at": "t5",
+       "w": "स्माइल",
+       "delay": 3.98
+      },
+      {
+       "icon": "wave",
+       "text": "Call ke baad: welcome",
+       "at": "t5",
+       "w": "तब",
+       "n": 2,
+       "delay": 6.1
+      }
+     ],
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "neha",
+       "customer": "arjun"
+      },
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 740,
+         "snap": true,
+         "look": "down",
+         "arms": "fold"
+        },
+        "customer": {
+         "x": 180,
+         "snap": true,
+         "look": "right",
+         "arms": "phone",
+         "mouth": "talk"
+        },
+        "camera": 640
+       },
+       {
+        "at": "t5",
+        "w": "सिर्फ़",
+        "pad": -0.1,
+        "customer": {
+         "x": 420,
+         "look": "right"
+        },
+        "delay": 2.16
+       },
+       {
+        "at": "t5",
+        "w": "नज़र",
+        "associate": {
+         "look": "left",
+         "arms": "down"
+        },
+        "delay": 2.54
+       },
+       {
+        "at": "t5",
+        "w": "स्माइल",
+        "associate": {
+         "mouth": "smile"
+        },
+        "delay": 3.98
+       },
+       {
+        "at": "t5",
+        "w": "कॉल",
+        "customer": {
+         "mouth": "smile",
+         "arms": "down"
+        },
+        "delay": 5.06
+       },
+       {
+        "at": "t5",
+        "w": "वेलकम",
+        "associate": {
+         "arms": "invite"
+        },
+        "bubble": {
+         "who": "associate",
+         "text": "Welcome sir!"
+        },
+        "delay": 6.26
+       }
+      ]
+     },
+     "delay": 2.16
+    },
+    {
+     "at": "h1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "harpreet",
+     "q": {
+      "n": 3,
+      "text": "Kai customer jawaab hi nahi dete.",
+      "hl": "jawaab hi nahi dete"
+     }
+    },
+    {
+     "at": "h1",
+     "w": "$end",
+     "pad": 0.02,
+     "kind": "wide",
+     "delay": 7.4
+    },
+    {
+     "at": "t6",
+     "w": "इसको",
+     "pad": -0.15,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Isko personal mat lijiye.",
+      "items": [
+       {
+        "icon": "check",
+        "text": "Aapka kaam: welcome karna",
+        "at": "t6",
+        "w": "वेलकम",
+        "delay": 4.41
+       },
+       {
+        "icon": "cross",
+        "text": "Jawaab lena nahi",
+        "at": "t6",
+        "w": "जवाब",
+        "delay": 5.57
+       }
+      ]
+     },
+     "delay": 1.86
+    },
+    {
+     "at": "u1",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "ritu"
+    },
+    {
+     "at": "u1",
+     "w": "एक",
+     "pad": -0.08,
+     "kind": "demo",
+     "label": "Ritu ke saath kya hua",
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "ritu",
+       "customer": "kavita"
+      },
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 740,
+         "snap": true,
+         "look": "left",
+         "mouth": "smile"
+        },
+        "customer": {
+         "x": 330,
+         "snap": true,
+         "look": "right"
+        },
+        "camera": 820
+       },
+       {
+        "at": "u1",
+        "w": "कस्टमर",
+        "customer": {
+         "x": 1130,
+         "look": "right"
+        },
+        "delay": 1.98
+       },
+       {
+        "at": "u1",
+        "w": "नहीं",
+        "associate": {
+         "look": "right",
+         "mouth": "neutral"
+        },
+        "delay": 2.9
+       }
+      ]
+     },
+     "delay": 1.7
+    },
+    {
+     "at": "u1",
+     "w": "फिर",
+     "pad": -0.05,
+     "kind": "demo",
+     "label": "5 minute baad",
+     "visual": {
+      "set": "store",
+      "cast": {
+       "associate": "ritu",
+       "customer": "kavita"
+      },
+      "zoom": 1.216,
+      "focusY": 535,
+      "clearTop": true,
+      "beats": [
+       {
+        "associate": {
+         "x": 740,
+         "snap": true,
+         "look": "right"
+        },
+        "customer": {
+         "x": 1200,
+         "snap": true,
+         "look": "right"
+        },
+        "camera": 860
+       },
+       {
+        "at": "u1",
+        "w": "बाद",
+        "customer": {
+         "x": 980,
+         "look": "left",
+         "mouth": "smile"
+        },
+        "delay": 4.74
+       },
+       {
+        "at": "u1",
+        "w": "आईं",
+        "associate": {
+         "mouth": "smile"
+        },
+        "bubble": {
+         "who": "customer",
+         "text": "Isme medium size milega?"
+        },
+        "delay": 6.06
+       }
+      ]
+     },
+     "delay": 3.81
+    },
+    {
+     "at": "t7",
+     "delay": -0.05,
+     "kind": "cu",
+     "who": "vikram",
+     "a": {
+      "head": "Unhone sab suna tha.",
+      "hl": "sab suna tha",
+      "items": []
+     }
+    },
+    {
+     "at": "t8",
+     "delay": -0.05,
+     "kind": "wide",
+     "high": true,
+     "words": [
+      {
+       "icon": "eye",
+       "text": "Nazar",
+       "at": "t8",
+       "w": "नज़र",
+       "delay": 2.06
+      },
+      {
+       "icon": "smile",
+       "text": "Smile",
+       "at": "t8",
+       "w": "स्माइल",
+       "delay": 2.82
+      },
+      {
+       "icon": "wave",
+       "text": "Welcome",
+       "at": "t8",
+       "w": "वेलकम",
+       "delay": 3.7
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

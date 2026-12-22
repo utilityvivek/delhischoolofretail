@@ -1,5 +1,6 @@
 import type { IconName } from './components/Icon';
 import type { Visual } from './illustrations/Illustration';
+import type { Arms } from './illustrations/Person';
 
 // A spoken line of the script. Times are seconds from the start of the
 // voiceover file (the lesson body starts right after the branded intro).
@@ -9,17 +10,93 @@ export type Line = {
   start: number;
   end: number;
   marks?: [number, number, number][]; // spoken words: start, end, letters (set by align)
+  // multi-voice lessons (scripts/dialogue.py)
+  who?: string; // cast id of the character speaking; absent = the narrator
+  name?: string; // shown before the caption
+  to?: string; // who they are talking to
+  gest?: Arms; // gesture while speaking
+  lip?: Lip; // mouth shapes, 30 a second
+  chorus?: Record<string, Lip>; // several people saying the same words
+};
+export type Lip = { o: string; w: string };
+
+type Cue = { at?: string; delay?: number; w?: string };
+export type FilmCue = Cue;
+export type FilmSet = 'street' | 'staff' | 'home' | 'floor' | 'shop' | 'stock' | 'exit';
+export type FilmTone = 'day' | 'night' | 'dim' | 'flash' | 'cctv';
+export type FilmItem = 'phone' | 'shirt' | 'file' | 'slip';
+type TextCue = Cue & { icon?: IconName; text: string; no?: boolean };
+export type HuddleShot = Cue & {
+  kind: 'wide' | 'cu' | 'group' | 'demo';
+  who?: string; // cu / group: who the camera is on
+  label?: string; title?: string; // wide: corner pill and big title
+  q?: { n: number; text: string; hl?: string }; // the question, beside the person asking
+  a?: { head: string; hl?: string; items: (Cue & { icon: IconName; text: string })[] }; // the answer, beside the trainer
+  visual?: Visual; // demo: what it looks like on the floor
+  chips?: (Cue & { icon: IconName; text: string })[]; // demo: steps ticked as they are said
+  words?: (Cue & { icon: IconName; text: string })[]; // wide: closing words over the team
+  high?: boolean; // wide: leave room above for `words`
 };
 
 type SceneBase = {
   // the line id this scene starts on; it runs until the next scene starts
   from: string;
+  lead?: number; // seconds the scene comes in before that line, so people are in place when they speak
 };
 
 export type Scene = SceneBase &
   (
     | { type: 'hook'; text: string; highlight?: string; kicker?: string; visual?: Visual }
     | { type: 'story'; visual: Visual }
+    | {
+        type: 'huddle'; // team Q&A: a trainer and staff talking, with its own cuts
+        trainer: { id: string; role: string };
+        team: { id: string; role?: string }[];
+        shots: HuddleShot[];
+        acts?: (Cue & { who: string; arms: Arms })[]; // extra gestures
+        moods?: (Cue & { who: string; hold: number; happy: number })[];
+      }
+    | {
+        // a short acted film: actors, camera and props follow cue lists (src/scenes/Film.tsx)
+        type: 'film';
+        quiet?: boolean; // no whoosh on cuts: the score carries the scene
+        set: FilmSet;
+        actors: {
+          id: string; look?: string; manager?: boolean; x: number; y?: number; k?: number; arms?: Arms; turn?: number; happy?: number; nod?: number; down?: number; item?: FilmItem; in?: FilmSet[]; only?: FilmTone[]; as?: string; behind?: boolean; // only: just in these looks (a flashback); as: whose voice moves the mouth
+          // in: only drawn on these sets; behind: stands behind the counter or table
+          keys?: (Cue & { x?: number; dur?: number; arms?: Arms; turn?: number; happy?: number; brow?: number; nod?: number; down?: number; item?: FilmItem | ''; look?: string })[];
+        }[];
+        cams: (Cue & { cx: number; cy: number; vh: number; dur?: number; focus?: string[]; set?: FilmSet; tone?: FilmTone; stamp?: string })[]; // set: cut to another place; stamp: CCTV time
+        // dur: eased move; without it, a cut
+        fx?: Record<string, (Cue & { v: number; dur?: number })[]>; // moving props: door, clock (minutes after 9), locker, phonein
+        over?: (Cue & {
+          kind: 'bubble' | 'label' | 'name' | 'clock' | 'stamp' | 'chips' | 'list' | 'diary' | 'words' | 'slip';
+          closed?: boolean; // slip: still folded
+          text?: string; hl?: string; who?: string; think?: boolean; side?: 'left' | 'right'; maxW?: number; x?: number; y?: number; wide?: boolean; off?: Cue;
+          items?: (TextCue & { x?: number; y?: number; drop?: Cue })[];
+        })[];
+      }
+    | {
+        type: 'shiftclock'; // shift time = on the floor and ready; three jobs fill 15 minutes; the clock goes back
+        left: string; leftAt: Cue; right: string; rightAt: Cue; tasksAt: Cue; tasks: (Cue & { icon: IconName; text: string })[];
+        total: Cue; totalText: string; rewind: Cue; ruleHead: string; ruleAt?: Cue; rule: string; ruleHl?: string; ready: Cue; readyText: string;
+      }
+    | {
+        type: 'packbag'; // papers drop into a backpack and tick off a list, then a message to the store
+        title: string; listAt: Cue; items: (Cue & { kind: 'aadhaar' | 'pan' | 'passbook' | 'photo' | 'letter'; text: string })[];
+        vary?: Cue & { text: string }; phone: Cue; contact: string; contactSub: string; day: string; typing: Cue; ask: Cue; askText: string;
+      }
+    | {
+        type: 'dresscode'; // the notice, then shirt, trousers, shoes; close-up on worn-in vs brand-new shoes
+        noteAt: Cue; unknownAt: Cue; items: (Cue & { text: string })[]; shoesAt: Cue; stand: Cue; standText: string; fresh: Cue; freshText: string; crossAt: Cue; tickAt?: Cue;
+      }
+    | {
+        type: 'storemap'; // the store drawn in a diary: a line walks from place to place, people are named on the way
+        stops: (Cue & { place: 'entrance' | 'sections' | 'trial' | 'billing' | 'display' | 'stock' | 'washroom' | 'exit'; label: string; who?: string })[];
+        manager?: Cue & { text: string }; alert?: Cue; slip?: Cue & { lines: string[] }; still?: boolean;
+      }
+    | { type: 'tenseconds'; kicker: string; asks: (Cue & { text: string; hl?: string })[]; start: Cue; seconds?: number }
+    | { type: 'homework'; kicker: string; title: string; hl?: string; rows: (Cue & { text: string })[]; noteAt: Cue; note: string }
     | { type: 'tag'; head: string; title: string; price: string; unit?: string; meta?: string }
     | { type: 'bigNumber'; value: string; unit: string; caption?: string; icon?: IconName; countdown?: boolean }
     | { type: 'points'; title?: string; items: { icon: IconName; text: string; at?: string; delay?: number }[]; visual?: Visual }
@@ -1422,6 +1499,7 @@ export type Lesson = {
   musicVolume?: number; // bed level when nobody is speaking (0..1)
   tail?: number; // seconds to hold after the last line before the outro
   brand?: 'tag' | 'reveal' | 'minimal'; // intro/outro style, default 'reveal'
+  alive?: boolean; // characters blink, breathe and lip-sync to the voice
   mode?: 'doc'; // documentary look: full-bleed shots, letterbox, grain, plain subtitles
   header?: 'brand' | 'chip' | 'rail' | 'minimal' | 'none'; // default 'brand'
   lines: Line[];

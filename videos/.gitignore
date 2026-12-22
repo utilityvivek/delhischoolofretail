@@ -6,3 +6,7 @@ public/music/
 public/lessons/*/.voice-cache/
 public/lessons/*/takes/
 public/lessons/*/take*.mp3
+# multi-voice lessons are rebuilt from their takes (scripts/dialogue.py), so these are source
+!public/lessons/pehle-10-second-sawaal/takes/
+!public/lessons/day-1-walk-in-ready/takes/
+!public/lessons/know-your-store/takes/
