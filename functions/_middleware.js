@@ -5,7 +5,8 @@
 //   app.delhischoolofretail.com  the app (sign-in, courses, learning, instructors)
 //
 // - A page asked for on the wrong address is sent to the right one, so old
-//   links and bookmarks keep working.
+//   links and bookmarks keep working. Help, policies and certificate checks
+//   (SHARED_PAGES) open on both, so the app never sends people to the website.
 // - app.delhischoolofretail.com/ opens the course catalogue for new visitors,
 //   and My learning or the instructor portal for people signed in.
 // - Links in pages that point to the other address are rewritten to full
@@ -23,7 +24,7 @@
 // app.delhischoolofretail.com). Until then the whole site stays on one
 // address, exactly as before, so nothing breaks while the app address is
 // being set up.
-import { pageKey, sideOf, hostSide, crossHref, PRIVATE_APP_PAGES } from '../js/sites.js';
+import { pageKey, sideOf, hostSide, crossHref, SHARED_PAGES, PRIVATE_APP_PAGES } from '../js/sites.js';
 import { getPublicDoc } from '../js/public-db.js';
 
 function hostsFrom(env, url) {
@@ -73,15 +74,19 @@ export async function onRequest({ request, env, next }) {
       const home = role === 'instructor' ? 'instructor' : role ? 'learn' : 'courses';
       return fixLinks(await env.ASSETS.fetch(new Request(new URL('/' + home, url), request)), url.hostname, hosts, home);
     }
+    // The app's own front door, not the website's home page
+    if (here === 'app' && key === 'index') return Response.redirect(`${url.protocol}//${app}${port}/`, 302);
     const side = sideOf(key);
-    if (side !== here) {
+    if (side !== here && !SHARED_PAGES.includes(key)) {
       const target = `${url.protocol}//${side === 'app' ? app : main}${port}${url.pathname}${url.search}`;
       return Response.redirect(target, 302);
     }
   }
 
   const res = await withCourse(next(), url, env);
-  return key ? withAds(fixLinks(res, url.hostname, hosts, key), env, key) : res;
+  if (!key) return res;
+  const page = fixLinks(res, url.hostname, hosts, key);
+  return here === 'app' ? page : withAds(page, env, key); // no ads in the app, shared pages included
 }
 
 class SetContent {

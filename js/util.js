@@ -1,7 +1,7 @@
 // Shared UI utilities
 
 import { BUSINESS } from './business.js?v=20261016-a';
-import { crossHref, hostSide } from './sites.js?v=20261021-a';
+import { crossHref, hostSide, pageKey, sideOf } from './sites.js?v=20261222-b';
 
 // Website and app on separate addresses? The server says so with a
 // <meta name="dsr-hosts"> tag once the split is switched on. Without it (or
@@ -13,6 +13,9 @@ const HOSTS = (() => {
 })();
 // 'site' on the website, 'app' on the app, null when it's all one address
 const SIDE = HOSTS ? hostSide(location.hostname, HOSTS) : null;
+// The app has its own menu and footer, with no way out to the website. Where
+// it's all one address, the page decides.
+const IN_APP = (SIDE || (typeof location !== 'undefined' && sideOf(pageKey(location.pathname)))) === 'app';
 
 /** A page link that works from here: relative, or the full address on the other side. */
 export function href(path) {
@@ -296,8 +299,8 @@ export function applyAuthToNav(user, options = {}) {
   if (!early) writeNavHint(user, role, streak, game);
   const isInstructor = role === 'instructor';
   const cur = (page) => ([].concat(page).includes(currentPage) ? ' class="is-current"' : '');
-  // Each role has its own home: the public page, the learner home, or the instructor portal
-  const homeHref = !user ? 'index.html' : isInstructor ? 'instructor.html' : 'learn.html';
+  // Each role has its own home: the public page (all courses in the app), the learner home, or the instructor portal
+  const homeHref = !user ? (IN_APP ? 'courses.html' : 'index.html') : isInstructor ? 'instructor.html' : 'learn.html';
   document.querySelectorAll('.nav .brand').forEach(a => a.setAttribute('href', href(homeHref)));
   const displayName = user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'You')) : '';
 
@@ -314,6 +317,10 @@ export function applyAuthToNav(user, options = {}) {
          <li><a href="dashboard.html"${cur('dashboard')}>My learning</a></li>
          <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
          <li><a href="leaderboard.html"${cur('leaderboard')}>Leaderboard</a></li>`
+      : IN_APP
+      ? `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
+         <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
+         <li><a href="contact.html"${cur('contact')}>Help</a></li>`
       : `<li><a href="courses.html"${cur('courses')}>Courses</a></li>
          <li><a href="practice.html"${cur('practice')}>Practice lab</a></li>
          <li><a href="blog.html"${cur('blog')}>Blog</a></li>
@@ -378,20 +385,21 @@ export function applyAuthToNav(user, options = {}) {
       ? row(homeHref, isInstructor ? 'instructor' : 'home', 'Home') + row('courses.html', 'courses', isInstructor ? 'Course catalogue' : 'Courses') + (isInstructor ? '' :
         row('dashboard.html', 'dashboard', 'My learning') + row('dashboard.html?tab=completed', '', 'My certificates') + row('resume.html', 'resume', 'My resume') +
         row('practice.html', 'practice', 'Practice lab') + row('leaderboard.html', 'leaderboard', 'Leaderboard'))
-      : row('courses.html', 'courses', 'Courses') + row('practice.html', 'practice', 'Practice lab') + row('blog.html', 'blog', 'Blog') +
-        row('hire.html', 'hire', 'For companies') + row('verify.html', 'verify', 'Verify a certificate')}</div>`;
+      : row('courses.html', 'courses', 'Courses') + row('practice.html', 'practice', 'Practice lab') +
+        (IN_APP ? '' : row('blog.html', 'blog', 'Blog') + row('hire.html', 'hire', 'For companies')) +
+        row('verify.html', 'verify', 'Verify a certificate') + (IN_APP ? row('contact.html', 'contact', 'Help and contact') : '')}</div>`;
 
     const secondaryHtml = user
       ? `<div class="mobile-secondary">
           <a href="verify.html"${cur('verify')}>Verify a certificate</a>
           <a href="contact.html"${cur('contact')}>Help and contact</a>
         </div>`
-      : `<div class="mobile-secondary">
+      : IN_APP ? '' : `<div class="mobile-secondary">
           <a href="about.html"${cur('about')}>About</a>
           <a href="contact.html"${cur('contact')}>Contact</a>
         </div>`;
-    const legalHtml = user
-      ? '<div class="mobile-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="shipping.html">Shipping</a><a href="data-protection.html">Your data</a></div>'
+    const legalHtml = user || IN_APP
+      ? `<div class="mobile-legal">${POLICY_LINKS}</div>`
       : '';
 
     const actionsHtml = user
@@ -449,16 +457,19 @@ export function applyAuthToNav(user, options = {}) {
   setupNav();
 }
 
-/** Signed out: the full ink footer with a sign-up prompt. Signed in: one slim line. */
+const POLICY_LINKS = '<a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="shipping.html">Delivery</a><a href="data-protection.html">Your data</a>';
+
+/** Website: the full ink footer with a sign-up prompt. App, or signed in: one slim line. */
 function renderFooter(signedIn, { full = false, homeHref = 'index.html', isInstructor = false } = {}) {
   const footer = document.querySelector('footer.site-footer');
   if (!footer) return;
   const year = new Date().getFullYear();
-  const slim = signedIn && !full;
+  const slim = IN_APP || (signedIn && !full);
+  const owner = BUSINESS.legalName ? `${escapeHtml(BUSINESS.legalName)}. ` : '';
   footer.classList.toggle('is-slim', slim);
   footer.innerHTML = slim
-    ? `<span>© ${year} Delhi School of Retail</span>
-       <span class="site-footer-slim-links"><a href="contact.html">Help</a><a href="verify.html">Verify a certificate</a><a href="terms.html">Policies</a></span>`
+    ? `<span>© ${year} ${owner}Delhi School of Retail</span>
+       <span class="site-footer-slim-links"><a href="contact.html">Help</a><a href="verify.html">Verify a certificate</a>${POLICY_LINKS}</span>`
     : `<div class="sf-top">
          <h2 class="sf-title">Your next shift starts <span>smarter.</span></h2>
          <div class="sf-cta">
@@ -489,7 +500,7 @@ function renderFooter(signedIn, { full = false, homeHref = 'index.html', isInstr
            <li><a href="contact.html">Contact us</a></li></ul></div>
        </div>
        <div class="sf-bot">
-         <span>© ${year} ${BUSINESS.legalName ? `${escapeHtml(BUSINESS.legalName)}. ` : ''}Delhi School of Retail. Made in India, for India's stores.</span>
+         <span>© ${year} ${owner}Delhi School of Retail. Made in India, for India's stores.</span>
          <span class="sf-legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="shipping.html">Shipping</a><a href="data-protection.html">Data protection</a></span>
        </div>`;
 }

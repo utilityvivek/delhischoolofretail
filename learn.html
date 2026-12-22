@@ -111,12 +111,12 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261222-a';
+  import { paintNavEarly } from './js/util.js?v=20261222-b';
   paintNavEarly({ currentPage: 'home' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, collection, getDocs, query, where, orderBy } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, coursePrice } from './js/util.js?v=20261222-a';
+  import { setupNav, applyAuthToNav, escapeHtml, activeStreak, courseCardHtml, coursePrice } from './js/util.js?v=20261222-b';
   import { loadGame, levelFor } from './js/game.js?v=20261021-a';
   import { istDay } from './js/game-rules.js?v=20261016-a';
 

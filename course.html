@@ -1034,12 +1034,12 @@ body:has(.action-bar) .tabbar { display: none; }
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261222-a';
+  import { paintNavEarly } from './js/util.js?v=20261222-b';
   paintNavEarly({ currentPage: 'course' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261222-a';
+  import { setupNav } from './js/util.js?v=20261222-b';
   setupNav();
 </script>
 <script type="module">
@@ -1049,7 +1049,7 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261222-a';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261222-b';
 import { sendLead } from './js/forms.js?v=20261021-a';
 import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 

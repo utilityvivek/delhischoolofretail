@@ -113,12 +113,12 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { paintNavEarly } from './js/util.js?v=20261222-a';
+  import { paintNavEarly } from './js/util.js?v=20261222-b';
   paintNavEarly({ currentPage: 'leaderboard' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261222-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261222-b';
   import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261021-a';
 
   setupNav();

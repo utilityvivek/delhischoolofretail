@@ -4,6 +4,10 @@
 //   delhischoolofretail.com      the public website
 //   app.delhischoolofretail.com  the app: sign-in, courses, learning, instructors
 //
+// The app never sends people to the website: help, policies and certificate
+// checks (SHARED_PAGES) open on both addresses, each with its own menu and
+// footer. Only the website's home page and blog are website-only.
+//
 // Anywhere else (your computer, Cloudflare preview links) everything is
 // served from one address, so links stay relative and work as before.
 
@@ -18,6 +22,12 @@ export const SITE_PAGES = [
 export const APP_PAGES = [
   'learn', 'login', 'instructor-login', 'courses', 'course', 'dashboard',
   'leaderboard', 'resume', 'instructor', 'practice', 'offline'
+];
+// Website pages that also open inside the app. Their canonical link names the
+// website, so search engines keep one copy.
+export const SHARED_PAGES = [
+  'about', 'contact', 'hire', 'verify', 'resume-view',
+  'terms', 'privacy', 'refund', 'shipping', 'data-protection'
 ];
 // App pages that are personal or sign-in only: kept out of search results
 export const PRIVATE_APP_PAGES = ['learn', 'login', 'instructor-login', 'dashboard', 'leaderboard', 'resume', 'instructor', 'offline'];
@@ -48,8 +58,8 @@ export function hostSide(host, hosts = {}) {
 
 /**
  * A link written for one address ("course.html?id=1"), made to work from the
- * current page: unchanged if the page lives here, otherwise the full address
- * on the other side.
+ * current page: unchanged if the page opens here, otherwise the full address
+ * on the other side. "index.html" is each address's own front door.
  */
 export function crossHref(href, host, hosts = {}) {
   if (!href || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return href; // full URLs, mailto:, tel:, #anchors
@@ -58,7 +68,8 @@ export function crossHref(href, host, hosts = {}) {
   const path = href.replace(/^\.?\//, '');
   const key = pageKey('/' + path.split(/[?#]/)[0]);
   const side = key && sideOf(key);
-  if (!side || side === here) return href;
+  if (here === 'app' && key === 'index') return '/';
+  if (!side || side === here || SHARED_PAGES.includes(key)) return href;
   const protocol = hosts.protocol || 'https:';
   const port = hosts.port ? `:${hosts.port}` : '';
   return `${protocol}//${side === 'app' ? (hosts.app || APP_HOST) : (hosts.main || MAIN_HOST)}${port}/${path}`;

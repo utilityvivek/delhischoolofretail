@@ -209,15 +209,15 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261222-a';
+  import { paintNavEarly } from './js/util.js?v=20261222-b';
   paintNavEarly({ currentPage: 'practice' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav } from './js/util.js?v=20261222-a';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261222-b';
   import { fillBusiness } from './js/business.js?v=20261016-a';
   import { sendLead } from './js/forms.js?v=20261021-a';
-  import { toast, getQueryParam } from './js/util.js?v=20261222-a';
+  import { toast, getQueryParam } from './js/util.js?v=20261222-b';
   setupNav();
   fillBusiness();
 

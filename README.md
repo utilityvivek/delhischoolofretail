@@ -8,6 +8,7 @@ An AI-powered learning platform built for retail employees in India, on two addr
 | **app.delhischoolofretail.com** (the app) | Sign-in, courses and lessons, learner home, My learning, leaderboard, resume builder, practice lab, instructor portal. The installable app (PWA) lives here. |
 
 - **Which page lives where:** `js/sites.js` (one list, used by the browser and the server).
+- **The app never sends people to the website.** Help, about, campus hiring, policies and certificate or resume checks (`SHARED_PAGES` in `js/sites.js`) open on both addresses, each with that address's own menu and footer; their canonical link names the website, so Google keeps one copy. Only the website's home page and the blog are website-only, and the app doesn't link to them: `index.html` on the app is the app's own front door. The links learners send to employers (certificate and resume checks) still use the website address.
 - **Routing:** `functions/_middleware.js` sends a page asked for on the wrong address to the right one (old links and bookmarks keep working), opens the learner home at `app.delhischoolofretail.com/`, rewrites links between the two to full addresses, and keeps personal app pages out of search results. `_routes.json` keeps images, CSS and JS from going through it.
 - **Anywhere else** (your computer, `*.pages.dev` preview links) everything is served from one address, as before.
 - **Sign-in** happens only on the app. Learners signed in before the split sign in once more on the app. The app leaves a small `dsr_app` cookie (role only) on `.delhischoolofretail.com` so the website can show "Open my learning" instead of "Sign in".
@@ -170,13 +171,13 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 
 | Who | Home | Logo, "Home" link and app start go to |
 |---|---|---|
-| Visitor (signed out) | `index.html` on the website; `courses.html` at `app.delhischoolofretail.com/` | `index.html` |
+| Visitor (signed out) | `index.html` on the website; `courses.html` at `app.delhischoolofretail.com/` | `index.html` on the website; `courses.html` in the app |
 | Learner | `learn.html`: next lesson, streak, level, shortcuts, next courses | `learn.html` |
 | Instructor | `instructor.html`: numbers, getting-started checklist, courses with Live/Draft status | `instructor.html` |
 
 `index.html` (the website) looks the same for everyone and has no sign-in. On the app, `login.html` sends learners to `learn.html` and instructors to `instructor.html` after sign-in (or back to the page they came from); `app.delhischoolofretail.com/` opens the Courses page (with Sign in and Join free in the menu) for new visitors, `learn.html` for learners and `instructor.html` for instructors. It tells them apart by the `dsr_app` cookie set at sign-in; each page still checks sign-in itself.
 
-The website always shows the full footer; app pages show a slim footer to signed-in people. To avoid the menu switching a moment after each page loads, pages draw it from a small note in the browser (`dsr-nav` in localStorage: name, email, photo, role, streak and XP) that's saved when someone signs in and cleared when they sign out. The menu stays hidden until it's drawn, and is corrected if sign-in turns out to have changed.
+The website shows the full footer. The app shows a one-line footer to everyone, and its own short menu (Courses, Practice lab, Help) to people who aren't signed in (`IN_APP` in `js/util.js`). To avoid the menu switching a moment after each page loads, pages draw it from a small note in the browser (`dsr-nav` in localStorage: name, email, photo, role, streak and XP) that's saved when someone signs in and cleared when they sign out. The menu stays hidden until it's drawn, and is corrected if sign-in turns out to have changed.
 
 Courses with no lessons are drafts: they're hidden from the Courses page and from paths until a lesson is added. Instructor numbers (learners and certificates per course) come from `/api/instructor/stats`, which returns counts only.
 
