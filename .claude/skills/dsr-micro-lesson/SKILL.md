@@ -423,6 +423,12 @@ they will need at work. Read every line for this before recording.
   heart), `never` (answers held back, struck through), `lids` (seeing through someone's eyes), and `k`/`y` keys to come at the camera.
   Model: `first-customer`.
 
+### Style decisions so far
+
+- A painted, angular character style was tried and rejected by the owner ("looks terrible"). Don't bring it back.
+- The owner wants the videos to feel **premium** to retail employees. Audit of lessons 3 to 8: about two thirds of the screen time shows people
+  and one third shows the work itself (tag, slip, shelf, bill). The object close-ups are the best-looking shots.
+
 ### Detailed characters (owner request, after lesson 8 of "Your First Week in a Store")
 
 `"people": "detailed"` in lesson.json draws everyone with `src/illustrations/PersonRich.tsx` instead of the simple figure in `Person.tsx`.
