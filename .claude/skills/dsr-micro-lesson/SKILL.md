@@ -404,6 +404,7 @@ they will need at work. Read every line for this before recording.
 - **A serious subject (lesson 7, harassment):** never draw the person or the act. A shadow on the floor, shaking hands and one plain sentence are
   enough. No music while the character tells it; the warm piece starts when help arrives. End on what to do: write it down, tell someone,
   Internal Committee, 112. Keep legal facts to the owner's script.
+  Keep a clear gap between people in these scenes: nobody reaches over, behind or towards the person's face or body.
 - Safety sets are in `src/scenes/SafetySets.tsx` (`lift`, `ladder`, `safestore`, `stockroom`, `fire`, `rest`), `road` has a daylight look
   (`fx.noon`), tone `alarm`, overlay `three` (three words to keep), actor key `shake` (trembling hands), items `carton` and `water`.
 - **Measure every file that comes back.** One piece of music arrived completely silent. Check the level of music and effects before mixing.
