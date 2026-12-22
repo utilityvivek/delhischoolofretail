@@ -1167,7 +1167,7 @@ function render() {
   document.querySelectorAll('.lesson-item').forEach((el, i) => {
     el.addEventListener('click', () => {
       if (!isEnrolled()) { toast('Enroll first to access lessons', 'error'); return; }
-      activeLessonIdx = i;
+      activeLessonIdx = i % course.lessons.length;  // the list is on the page twice: phone drawer, then side rail
       render();
       // close drawer if open (mobile)
       window.scrollTo({ top: 0, behavior: 'smooth' });
