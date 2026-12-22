@@ -176,8 +176,8 @@ HP = {
 HANDS = {}
 def lerpH(a, b, k):
     A, B = (HP[q] if isinstance(q, str) else q for q in (a, b)); m = lambda x, y: tuple(p + (q - p) * k for p, q in zip(x, y)); return (tuple(m(x, y) for x, y in zip(A[0], B[0])), m(A[1], B[1]), tuple(m(x, y) for x, y in zip(A[2], B[2])))
-def hand(p, step=.0095):
-    p = HP[p] if isinstance(p, str) else p; key = (tuple(round(float(q)) for c in p[0] for q in c), tuple(round(float(q)) for q in p[1]), tuple(round(float(q), 2) for t in p[2] for q in t), step)
+def hand(p, step=.0095, stub=(-.16, 0, 0)): # stub: where the wrist goes on, so hand and arm join smoothly
+    p = HP[p] if isinstance(p, str) else p; key = (tuple(round(float(q)) for c in p[0] for q in c), tuple(round(float(q)) for q in p[1]), tuple(round(float(q), 2) for t in p[2] for q in t), step, tuple(round(float(q), 2) for q in stub))
     if key in HANDS: return HANDS[key]
     first, rest, nails = [], [], []
     for (x, y, l, r), cu, sp in zip(FB, p[0], p[1]):
@@ -185,16 +185,16 @@ def hand(p, step=.0095):
         for c, w in zip(cu, (.44, .31, .25)): a += c; t = math.radians(a); d = np.array((math.cos(t) * math.cos(yaw), math.cos(t) * math.sin(yaw), -math.sin(t))); q = q + d * l * w; pts.append(q)
         n = np.array((math.sin(t) * math.cos(yaw), math.sin(t) * math.sin(yaw), math.cos(t))); nails.append((q - d * .014 + n * r * .74, n, d, r / .034)); first.append((pts[0], pts[1], r * 1.08, r * 1.04)); first.append((pts[1], pts[2], r * 1.04, r)); rest += [[(pts[2], pts[3], r, r * .96), (pts[3], pts[4], r * .96, r * .86)]]
     t0, t1, t2 = np.array((.045, .060, -.012)), *[np.array(q, float) for q in p[2]]; d = unit(t2 - t1); out = unit(np.cross(np.cross(d, (0, -.35, 1.)), d)); nails.append((t2 - d * .012 + out * .028, out, d, 1.12)); palm = [((.0, 0, 0), (.05, 0, 0), .070, .078), ((.05, .035, 0), (.19, .050, .004), .070, .058), ((.05, -.035, 0), (.17, -.048, .004), .068, .052)]
-    allp = np.array([q for s in first for q in s[:2]] + [q for g in rest for s in g for q in s[:2]] + [t0, t1, t2, (-.16, 0, 0)])
+    allp = np.array([q for s in first for q in s[:2]] + [q for g in rest for s in g for q in s[:2]] + [t0, t1, t2, stub])
     def fn(P):
         d = None
         for q in palm: e = cone(P, *q); d = e if d is None else smin(d, e, .05)
         for q in first: d = smin(d, cone(P, *q), .016)
         for g in rest: d = smin(d, np.minimum(cone(P, *g[0]), cone(P, *g[1])), .007)
-        d = smin(d, cone(P, t0, t1, .054, .044), .045); d = smin(d, cone(P, t1, t2, .044, .035), .010); return smin(d, cone(P, (-.16, 0, 0), (0, 0, 0), .080, .070), .05)
+        d = smin(d, cone(P, t0, t1, .054, .044), .045); d = smin(d, cone(P, t1, t2, .044, .035), .010); return smin(d, cone(P, stub, (0, 0, 0), .080, .070), .05)
     HANDS[key] = (*iso(fn, tuple(allp.min(0) - .10), tuple(allp.max(0) + .10), step), nails); return HANDS[key]
-def put_hand(p, at, x, n, side, skin, nailm, parent, step=.0095): # x: where the fingers go, n: where the back of the hand looks; side +1 left hand, -1 right hand
-    x = unit(x); n = np.array(n, float); n = unit(n - x * (n @ x)); y = np.cross(n, x) * (-side); m = np.stack([x, y, n], 1); v, f, nails = hand(p, step); o = soft(mesh('hand', v @ m.T + np.array(at), f if np.linalg.det(m) > 0 else f[:, ::-1], skin, parent), 2, .4); out = [o]
+def put_hand(p, at, x, n, side, skin, nailm, parent, step=.0095, along=None): # x: where the fingers go, n: where the back of the hand looks; side +1 left hand, -1 right hand
+    x = unit(x); n = np.array(n, float); n = unit(n - x * (n @ x)); y = np.cross(n, x) * (-side); m = np.stack([x, y, n], 1); v, f, nails = hand(p, step, (-.16, 0, 0) if along is None else tuple(.16 * unit(along) @ m)); o = soft(mesh('hand', v @ m.T + np.array(at), f if np.linalg.det(m) > 0 else f[:, ::-1], skin, parent), 2, .4); out = [o]
     for c, nn, d, k in nails: b = blob(tuple(np.array(c) @ m.T + np.array(at)), (.027 * k, .0205 * k, .0085), nailm, parent, seg=24, rings=12); zz, xx = Vector(nn @ m.T), Vector(d @ m.T); yy = zz.cross(xx); from_ = __import__('mathutils').Matrix((xx, yy, zz)).transposed(); b.rotation_mode = 'QUATERNION'; b.rotation_quaternion = from_.to_quaternion(); out.append(b)
     return out
 # ---------------------------------------------------------------- arms: wrist, fingers, back of the hand, shape (written for the arm on the viewer's right; the other side is mirrored)
@@ -214,7 +214,7 @@ def arm(R, s, L, p0, p1=None, k=0.):
     else:
         c = sh + u * .60; fn = lambda P: smax(cone(P, sh, c, .195, .180), (P - c) @ u, .015); q = np.array((sh, c)); v, t = iso(fn, tuple(q.min(0) - .24), tuple(q.max(0) + .24), .018); soft(mesh('sleeve', v * (s, 1, 1), flip(t), CL, R), 3); tube([X(sh + u * .40), X(sh + u * .62), X(sh + u * .71), X(e), X(e + fu * .10), X(e + fu * .42), X(wr)], [.135, .130, .118, .114, .110, .092, .074], SKP, R)
         if L['fit'] == 'polo': cuff(R, X(c - u * .035), Vector((s * u[0], u[1], u[2])), .186, .022, LIME if L['trim'] == '#30333C' else cloth(L['trim']), .008)
-    put_hand(hp, wr * (s, 1, 1), x * (s, 1, 1), n * (s, 1, 1), s, SKP, nail_(L), R); ax = Vector((s * fu[0], fu[1], fu[2])); base = X(wr - fu * (.055 if not long_ else .03))
+    put_hand(hp, wr * (s, 1, 1), x * (s, 1, 1), n * (s, 1, 1), s, SKP, nail_(L), R, along=-fu * (s, 1, 1)); ax = Vector((s * fu[0], fu[1], fu[2])); base = X(wr - fu * (.055 if not long_ else .03))
     if L.get('watch') and s < 0:
         cuff(R, base, ax, .084, .050, STRAP, .010); o = unit(np.array((0, -1., .55)) - fu * (np.array((0, -1., .55)) @ fu)); o = Vector((s * o[0], o[1], o[2])); disc(R, base + o * .086, o, .062, .022, GOLD); disc(R, base + o * .1075, o, .052, .003, DIAL)
     if L.get('kada') and s < 0: cuff(R, base, ax, .088, .026, STEEL, .012)

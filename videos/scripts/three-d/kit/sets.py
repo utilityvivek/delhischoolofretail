@@ -99,7 +99,7 @@ def forearm(rig, L, x, bend=(0, 0, 0), length=1.3, side=-1): # the arm behind a 
     if L.get('bangles'): [cuff(rig, tuple(A * (at + .034 * i)), ax, .089, .018, M('bg' + c, c, .25, metal=.7 if c == '#D9A441' else 0, coat=.4), .012) for i, c in enumerate(L['bangles'])]
     return at, A
 def handrig(who, shape, x, n, side=-1, bend=(0, 0, 0), step=.0072, length=1.3): # a hand on its own, for close-ups: move the empty it returns
-    L = LOOK[who]; g = empty('hr'); put_hand(shape, (0, 0, 0), x, n, side, skin2(L), nail_(L), g, step); r = forearm(g, L, x, bend, length, side)
+    L = LOOK[who]; g = empty('hr'); put_hand(shape, (0, 0, 0), x, n, side, skin2(L), nail_(L), g, step, along=-unit(np.array(unit(x)) + np.array(bend))); r = forearm(g, L, x, bend, length, side)
     if L.get('watch') and side < 0: at, A = r; o = unit(np.array(n, float) - A * (np.array(n, float) @ A)); disc(g, tuple(A * at + o * .088), tuple(o), .064, .022, GOLD); disc(g, tuple(A * at + o * .1095), tuple(o), .054, .003, DIAL)
     return g
 def studio(c=(0, 0, 1.3), k=1.): area((c[0] - 2.6, c[1] - 4.2, c[2] + 2.1), c, 2.6, 225 * k, '#FFF0DC'); area((c[0] + 3.6, c[1] - 3.6, c[2] + .2), c, 2.8, 62 * k, '#DCE8FF'); area((c[0] + 3.0, c[1] + 2.6, c[2] + 1.9), c, 1.4, 90 * k, '#FFE3BC'); area((c[0] - 3.4, c[1] + 2.2, c[2] + 1.1), c, 1.4, 40 * k, '#FFF3E0')

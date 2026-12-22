@@ -6,7 +6,7 @@ OPS = (.14, .28, .45, .66, .92)
 def kids(o): return [o] + sum([kids(c) for c in o.children], [])
 class Shot:
     def __init__(s, slug, id, spp=14, W=1920, draft=False, bgw=1920):
-        s.id, s.draft, s.W, s.H = id, draft, W, round(W * 9 / 16); s.out = OUT + f'{slug}/{id}/'; os.makedirs(s.out, exist_ok=True); s.spp, s.bgw = spp, bgw; s.m = dict(rects={}, people={}, pts={}); s.layers = []; s.gone = set(); s.t0 = time.time(); setup(s.W, s.H, spp, True, THREADS); sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.quality = 92; s.todo = []
+        s.id, s.draft, s.W, s.H = id, draft, W, round(W * 9 / 16); s.out = OUT + f'{slug}/{id}/'; os.makedirs(s.out, exist_ok=True); s.spp, s.bgw = spp, bgw; s.m = dict(rects={}, people={}, pts={}); globals().get('ONLY') and os.path.exists(s.out + 'shot.json') and s.m.update(json.load(open(s.out + 'shot.json'))); s.layers = []; s.gone = set(); s.t0 = time.time(); setup(s.W, s.H, spp, True, THREADS); sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.quality = 92; s.todo = []
     def all(s): return [o for o in col.objects if o.type in ('MESH', 'CURVE')]
     def shoot(s, name, see, hold=(), crop=None, catch=(), solid=False, w=None, hide=(), spp=None): # hide: not there at all, not even as a shadow
         r = sc.render; see, hold, catch = set(see), set(hold), set(catch); w = w or s.W; h = round(w * 9 / 16); r.resolution_x, r.resolution_y = w, h
