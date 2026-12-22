@@ -92,6 +92,8 @@
 .k-row em { flex: none; font-style: normal; font-size: 14px; color: var(--muted); }
 
 /* ---- menus */
-.kit .brand { font-size: 16px; font-weight: 600; }
+.kit .brand { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.kit .nav-cta .btn-ghost { background: none; border-color: transparent; }
+@media (max-width: 880px) { .kit .nav { padding: 0 16px; } .kit .brand { gap: 8px; font-size: 15px; } .kit .nav-cta { gap: 2px; } .kit .nav-cta .nav-signin { padding: 0 6px; } }
 .kit .tab-item.is-current .tab-icon { color: #15171C; }
 .kit[data-theme] .tabbar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
