@@ -9,6 +9,7 @@ import { CourseThumb, type CourseThumbProps } from './CourseThumb';
 import { CastChart, PremiumChart, type CastChartProps } from './CastChart';
 import { Plate, PlateSheet, type PlateProps } from './PlateSheet';
 import { GestureOptions } from './GestureOptions';
+import { PaintedScene, type PaintedProps } from './painted/Painted';
 import { PeopleSheet, type PeopleSheetProps } from './PeopleSheet';
 import { KpiHero, type KpiHeroProps } from './KpiHero';
 import { SocialCover, SOCIAL, type SocialCoverProps } from './SocialCover';
@@ -44,6 +45,8 @@ export const Root: React.FC = () => (
       defaultProps={{ visual: { set: 'store', beats: [] } } as CourseHeroProps} />
     <Composition id="CourseThumb" component={CourseThumb} width={1132} height={640} fps={FPS} durationInFrames={1}
       defaultProps={{ title: 'Course title', category: 'Category', variant: 'ink' } as CourseThumbProps} />
+    <Composition id="PaintedScene" component={PaintedScene} width={1920} height={1080} fps={FPS} durationInFrames={400} defaultProps={{ lesson: 'pay-slip', from: 57 } as PaintedProps}
+      calculateMetadata={async ({ props }) => ({ props: { ...props, data: (await (await fetch(staticFile(`lessons/${props.lesson}/lesson.json`))).json()) as LessonT } })} />
     <Composition id="PeopleSheet" component={PeopleSheet} width={1920} height={1080} fps={FPS} durationInFrames={1} defaultProps={{ view: 'compare' } as PeopleSheetProps} />
     <Composition id="GestureOptions" component={GestureOptions} width={1920} height={1080} fps={FPS} durationInFrames={300} defaultProps={{ who: 'neha' }} />
     <Composition id="Plate" component={Plate} width={1920} height={1080} fps={FPS} durationInFrames={1}
