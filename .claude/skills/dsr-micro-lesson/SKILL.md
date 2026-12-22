@@ -370,6 +370,24 @@ Course script: the owner's PDF (8 lessons, 4 quick checks). Ravi in the script i
   speed. `diary` pages take a `hand` (`a`, `b`, `neha`, `rohit`), so different people's writing looks different. Scores share
   `scripts/scores/kit.py`.
 
+### Good vocabulary (owner rule, from lesson 6 of "Your First Week in a Store")
+
+Use the correct, professional retail word, even where the owner's course PDF is more casual. The learner should pick up the word
+they will need at work. Read every line for this before recording.
+
+| Don't say | Say |
+|---|---|
+| back, peeche se | stock room |
+| line | queue |
+| maal, cheez, saamaan | stock, product, item |
+| help karo | assist kijiye, sahayata |
+| paisa aa gaya, atak gaya | payment confirm hua, payment pending hai |
+| saboot | pramaan |
+| jhagda | vivaad |
+| daam | price, MRP |
+| khud se haan mat bolo | apni ore se haan ya na mat kahiye |
+| wo aadmi, wo aurat | customer (with "the", "thin": respectful form) |
+
 ### Real music and sound effects (owner request, from lesson 4)
 
 - Lessons use **ElevenLabs music and effects**, not the code-made score. Music `eleven_music_v2_5` (`duration_seconds`,

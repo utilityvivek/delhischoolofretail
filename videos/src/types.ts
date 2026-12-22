@@ -22,9 +22,9 @@ export type Lip = { o: string; w: string };
 
 type Cue = { at?: string; delay?: number; w?: string };
 export type FilmCue = Cue;
-export type FilmSet = 'street' | 'staff' | 'home' | 'floor' | 'shop' | 'stock' | 'exit' | 'mart' | 'cartons' | 'diary' | 'tag' | 'pos' | 'shelf' | 'roster' | 'kurtas' | 'label';
+export type FilmSet = 'street' | 'staff' | 'home' | 'floor' | 'shop' | 'stock' | 'exit' | 'mart' | 'cartons' | 'diary' | 'tag' | 'pos' | 'shelf' | 'roster' | 'kurtas' | 'label' | 'aisle' | 'pack' | 'fifo' | 'bay' | 'price' | 'crate' | 'till' | 'packing' | 'mrp' | 'upi' | 'cash' | 'bill' | 'return' | 'login' | 'bags' | 'road';
 export type FilmTone = 'day' | 'night' | 'dim' | 'flash' | 'cctv' | 'evening';
-export type FilmItem = 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts' | 'kurta';
+export type FilmItem = 'phone' | 'shirt' | 'file' | 'slip' | 'diary' | 'shirts' | 'kurta' | 'packet' | 'carrybag';
 type TextCue = Cue & { icon?: IconName; text: string; no?: boolean; swap?: Cue & { text: string } };
 export type HuddleShot = Cue & {
   kind: 'wide' | 'cu' | 'group' | 'demo';

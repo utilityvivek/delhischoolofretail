@@ -13,6 +13,8 @@ import type { FilmCue, FilmItem, Scene } from '../types';
 import { Store } from './Huddle';
 import { DiaryPage } from './FirstWeek';
 import { ExitWay, ShopBack, ShopTable, StockRoom } from './StoreSets';
+import { BagsCU, BillCU, CashCU, LoginCU, MrpCU, PackingCU, ReturnCU, Road, TillCounter, UpiCU } from './CounterSets';
+import { BayCU, CrateCU, DailyBay, FifoCU, PackCU, PriceCU } from './ShelfSets';
 import { CartonRoom, DiaryCU, LabelCU, Mart, MartTable, MIRROR, PosCU, RosterCU, ShelfCU, TagCU } from './FullSets';
 
 // A short acted film inside the lesson card. Actors, camera and props all follow cue lists
@@ -176,9 +178,11 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   vh *= (isReel ? 1.32 : 1) * (1 - 0.035 * drift);
   const vw = (vh * W) / H, vb = `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`, focus = cam.focus, set = cam.set ?? scene.set, tone = cam.tone ?? 'day';
   const setEl: React.ReactNode = set === 'street' ? <Street fx={fx} /> : set === 'staff' ? <Staff fx={fx} /> : set === 'home' ? <Home /> : set === 'shop' ? <ShopBack fx={fx} /> : set === 'stock' ? <StockRoom fx={fx} /> : set === 'exit' ? <ExitWay fx={fx} frame={frame} />
-    : set === 'mart' || set === 'kurtas' ? <Mart fx={fx} frame={frame} kurtas={set === 'kurtas'} /> : set === 'label' ? <LabelCU fx={fx} /> : set === 'cartons' ? <CartonRoom fx={fx} /> : set === 'tag' ? <TagCU fx={fx} frame={frame} /> : set === 'pos' ? <PosCU fx={fx} frame={frame} /> : set === 'shelf' ? <ShelfCU fx={fx} /> : set === 'roster' ? <RosterCU fx={fx} />
+    : set === 'mart' || set === 'kurtas' ? <Mart fx={fx} frame={frame} kurtas={set === 'kurtas'} /> : set === 'aisle' ? <Mart fx={fx} frame={frame} kurtas bay={<DailyBay fx={fx} />} /> : set === 'till' ? <Mart fx={fx} frame={frame} kurtas till={false} bay={<DailyBay fx={(n) => (n === 'fill' || n === 'front' ? 1 : 0)} />} /> : set === 'road' ? <Road fx={fx} frame={frame} />
+    : set === 'packing' ? <PackingCU fx={fx} /> : set === 'mrp' ? <MrpCU fx={fx} /> : set === 'upi' ? <UpiCU fx={fx} frame={frame} /> : set === 'cash' ? <CashCU fx={fx} /> : set === 'bill' ? <BillCU fx={fx} /> : set === 'return' ? <ReturnCU fx={fx} /> : set === 'login' ? <LoginCU fx={fx} /> : set === 'bags' ? <BagsCU fx={fx} />
+    : set === 'label' ? <LabelCU fx={fx} /> : set === 'pack' ? <PackCU fx={fx} /> : set === 'fifo' ? <FifoCU fx={fx} /> : set === 'bay' ? <BayCU fx={fx} /> : set === 'price' ? <PriceCU fx={fx} /> : set === 'crate' ? <CrateCU fx={fx} /> : set === 'cartons' ? <CartonRoom fx={fx} /> : set === 'tag' ? <TagCU fx={fx} frame={frame} /> : set === 'pos' ? <PosCU fx={fx} frame={frame} /> : set === 'shelf' ? <ShelfCU fx={fx} /> : set === 'roster' ? <RosterCU fx={fx} />
     : set === 'diary' ? <DiaryCU frame={frame} pages={(scene.pages ?? []).map((p) => ({ ...p, f: cueF(p), mark: p.mark && cueF(p.mark), strike: p.strike && cueF(p.strike), live: p.live?.map(cueF) }))} /> : <Shop />;
-  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary', 'label'].includes(set); // close-ups: no people in the shot
+  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary', 'label', 'pack', 'fifo', 'bay', 'price', 'crate', 'packing', 'mrp', 'upi', 'cash', 'bill', 'return', 'login', 'bags'].includes(set); // close-ups: no people in the shot
   const here = ordered.filter((a) => !flat && (!a.in || a.in.includes(set)) && (!a.only || a.only.includes(tone)));
   const FILTER: Record<string, string | undefined> = { night: 'brightness(0.92) saturate(0.95)', dim: 'brightness(0.66) saturate(0.82)', flash: 'sepia(0.42) saturate(0.8) brightness(1.05)', evening: 'saturate(1.06)', cctv: 'grayscale(1) contrast(1.22) brightness(0.86)' };
   const full: React.CSSProperties = { position: 'absolute', inset: 0 };
@@ -196,7 +200,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
           <defs><clipPath id="mirror"><rect x={MIRROR.x} y={MIRROR.y} width={MIRROR.w} height={MIRROR.h} rx={8} /></clipPath></defs>
           {here.filter((a) => a.mirror).map((a) => <g key={a.id} clipPath="url(#mirror)"><g opacity={0.86}>{draw(a)}</g></g>)}
           {here.filter((a) => a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
-          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : set === 'mart' || set === 'kurtas' ? <MartTable fx={fx} /> : null}
+          {set === 'shop' ? <ShopTable fx={fx} frame={frame} /> : set === 'mart' || set === 'kurtas' ? <MartTable fx={fx} /> : set === 'till' ? <TillCounter fx={fx} frame={frame} /> : null}
           {here.filter((a) => !a.behind && !a.mirror && (!focus || !focus.includes(a.id))).map(draw)}
         </svg>
         {over.filter((o) => o.kind === 'list').map((o, i) => <div key={i} style={{ ...full, opacity: out(o), background: isReel ? 'linear-gradient(180deg, #F6F6F2 0%, #F6F6F2 40%, rgba(246,246,242,0) 60%)' : `linear-gradient(${o.side === 'right' ? 270 : 90}deg, #F6F6F2 0%, rgba(246,246,242,0.96) 50%, rgba(246,246,242,0) 70%)` }} />)}
@@ -243,7 +247,7 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
         if (o.kind === 'term') { // the only words on screen: a difficult term and what it stands for
           const q = pop(o, SPRING.soft);
           return (
-            <div key={i} style={{ position: 'absolute', ...(o.side === 'right' ? { right: 64 } : { left: 64 }), bottom: 92, opacity: Math.min(op, q * 1.6), transform: `translateX(${(1 - q) * (o.side === 'right' ? 70 : -70)}px)`, background: C.ink, borderRadius: 30, padding: '20px 44px 28px 40px', borderLeft: `16px solid ${C.lime}`, boxShadow: '0 34px 60px -30px rgba(21,23,28,0.65)', fontFamily: FONT }}>
+            <div key={i} style={{ position: 'absolute', ...(o.side === 'right' ? { right: 64 } : { left: 64 }), ...(o.y !== undefined ? { top: `${o.y}%` } : { bottom: 92 }), opacity: Math.min(op, q * 1.6), transform: `translateX(${(1 - q) * (o.side === 'right' ? 70 : -70)}px)`, background: C.ink, borderRadius: 30, padding: '20px 44px 28px 40px', borderLeft: `16px solid ${C.lime}`, boxShadow: '0 34px 60px -30px rgba(21,23,28,0.65)', fontFamily: FONT }}>
               <div style={{ color: C.lime, fontWeight: 800, fontSize: 104, letterSpacing: '-0.035em', lineHeight: 1.02 }}>{o.text}</div>
               {o.sub ? <div style={{ color: C.surface, fontWeight: 640, fontSize: 48, letterSpacing: '-0.02em', marginTop: 6 }}>{o.sub}</div> : null}
             </div>

@@ -9,8 +9,8 @@ clean = lambda s: re.sub(r"[।,:;?'‘’\"“”.!]", '', s)
 db = lambda v: 10 ** (v / 20)
 
 class Mix:
-    def __init__(self, slug, tail, intro=2.5, outro=2.8):
-        self.d = Path(__file__).resolve().parents[2] / 'public/lessons' / slug
+    def __init__(self, slug, tail, intro=2.5, outro=2.8, shared=('first-customer', 'shelf-ready')):
+        self.d = Path(__file__).resolve().parents[2] / 'public/lessons' / slug; self.libs = [self.d] + [self.d.parent / x for x in shared]   # sounds not in the lesson's own folder come from earlier lessons
         self.lines = {l['id']: l for l in json.loads((self.d / 'lesson.json').read_text())['lines']}
         say = {l['id']: l for l in json.loads((self.d / 'dialogue.json').read_text())['lines']}
         self.say = {i: (l.get('say') or say[l['same']]['say']).split() for i, l in say.items()}
@@ -22,9 +22,10 @@ class Mix:
     def W(self, i, w, d=0, n=1):
         k = [j for j, t in enumerate(self.say[i]) if clean(t).startswith(w)][n - 1]; return self.lines[i]['marks'][k][0] + self.intro + d
     # ---- sound files
+    def find(self, f): return next((d / f for d in self.libs if (d / f).exists()), None)
     def load(self, f):
         if f not in self.cache:
-            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(self.d / f), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(self.find(f)), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
             x = np.frombuffer(raw, np.float32).reshape(-1, 2).T.astype(float); n = SR // 100; e = np.sqrt((x.mean(0)[:x.shape[1] // n * n].reshape(-1, n) ** 2).mean(1))
             self.cache[f] = x, e.max() + 1e-9, float(np.nonzero(e > e.max() * .06)[0][0]) / 100, np.sqrt((x ** 2).mean()) + 1e-9
         return self.cache[f]

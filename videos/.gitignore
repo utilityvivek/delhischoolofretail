@@ -12,4 +12,6 @@ public/lessons/*/take*.mp3
 !public/lessons/know-your-store/takes/
 !public/lessons/ten-words/takes/
 !public/lessons/first-customer/takes/
+!public/lessons/shelf-ready/takes/
+!public/lessons/billing-counter/takes/
 __pycache__/

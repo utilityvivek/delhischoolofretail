@@ -34,7 +34,7 @@ const KurtaRail: React.FC<{ x: number; width: number; cols: string[]; sign: stri
 };
 
 export const MIRROR = { x: 1858, y: FLOOR - 500, w: 190, h: 486 };
-export const Mart: React.FC<{ fx: Fx; frame: number; kurtas?: boolean }> = ({ fx, frame, kurtas }) => {
+export const Mart: React.FC<{ fx: Fx; frame: number; kurtas?: boolean; bay?: React.ReactNode; till?: boolean }> = ({ fx, frame, kurtas, bay, till = true }) => {
   const eve = fx('evening'), door = fx('door'), open = kurtas ? 1 : fx('open'), X = -700, dw = 440, tidy = fx('tidy');
   return (
     <g>
@@ -51,10 +51,10 @@ export const Mart: React.FC<{ fx: Fx; frame: number; kurtas?: boolean }> = ({ fx
       <text x={X + dw / 2} y={FLOOR - 562} textAnchor="middle" fontFamily={FONT} fontWeight={760} fontSize={34} letterSpacing={3} fill={P.lime}>WELCOME</text>
       <g transform={`translate(${X + dw / 2 - 98 - door * 190} ${FLOOR - 400}) scale(${Math.abs(Math.cos(open * Math.PI))} 1)`}><path d="M-46 -46 L0 -84 L46 -46" stroke="#4A4741" strokeWidth={4} fill="none" /><rect x={-66} y={-46} width={132} height={62} rx={9} fill={open > 0.5 ? P.lime : '#C2412B'} /><text y={-3} textAnchor="middle" fontFamily={FONT} fontWeight={780} fontSize={34} fill={open > 0.5 ? P.ink : '#fff'}>{open > 0.5 ? 'OPEN' : 'CLOSED'}</text></g>
       <Plant x={-160} />
-      <BillingCounter x={20} width={470} />
+      {till ? <BillingCounter x={20} width={470} /> : null}
       <BrandPoster x={590} y={FLOOR - 600} w={170} />
       {/* the blue-shirt shelf */}
-      <rect x={826} y={FLOOR - 610} width={452} height={420} rx={10} fill="#D9CBB4" />{[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => { const x = 838 + c * 108, y = FLOOR - 598 + r * 134, col = r === 0 ? '#E9E2D2' : r === 1 ? BLUE : '#C9785B', gap = r === 1 && c === 2 && tidy < 0.5; return <g key={`${r}${c}`}><rect x={x} y={y} width={104} height={122} fill="#F4EDE0" />{gap ? null : <Stack x={x + 11} y={y + 120} w={82} n={[4, 5, 3, 4][(c + r) % 4]} c={col} tilt={r === 1 ? (1 - tidy) * [-7, 5, 0, -5][c] : 0} />}</g>; }))}
+      {bay ?? <g><rect x={826} y={FLOOR - 610} width={452} height={420} rx={10} fill="#D9CBB4" />{[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => { const x = 838 + c * 108, y = FLOOR - 598 + r * 134, col = r === 0 ? '#E9E2D2' : r === 1 ? BLUE : '#C9785B', gap = r === 1 && c === 2 && tidy < 0.5; return <g key={`${r}${c}`}><rect x={x} y={y} width={104} height={122} fill="#F4EDE0" />{gap ? null : <Stack x={x + 11} y={y + 120} w={82} n={[4, 5, 3, 4][(c + r) % 4]} c={col} tilt={r === 1 ? (1 - tidy) * [-7, 5, 0, -5][c] : 0} />}</g>; }))}</g>}
       {kurtas ? <KurtaRail x={1370} width={420} cols={['#C9785B', '#4B5D7C', '#7F9C8C']} sign="Kurtas" /> : <Rack x={1390} width={390} />}
       {/* long mirror */}
       <rect x={MIRROR.x - 14} y={MIRROR.y - 14} width={MIRROR.w + 28} height={MIRROR.h + 28} rx={16} fill="#A98660" /><rect x={MIRROR.x} y={MIRROR.y} width={MIRROR.w} height={MIRROR.h} rx={8} fill="#DDE7EA" /><path d={`M${MIRROR.x + 20} ${MIRROR.y + 300} L${MIRROR.x + 130} ${MIRROR.y + 20} h34 L${MIRROR.x + 54} ${MIRROR.y + 300} Z`} fill="#fff" opacity={0.45} />
