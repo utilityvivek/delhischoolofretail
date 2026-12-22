@@ -10,9 +10,9 @@ hit('whoosh', .1, -27); hit('whoosh', 2.25, -27)
 # ---- a light carton
 hit('put', S('a1', -.2), -32); hit('creak', W('a2', 'तीसरी', .1), -28, pan=.4)
 # ---- Safety Day
-steps(S('a3', .2), 1.7, -30, .3); hit('carton', S('h1', -.55), -25); hit('thud', W('a4', 'यहीं', -.05), -23)
-hit('carton', W('a5', 'हिलाकर', .15), -27, 1.0); hit('trolley', W('a5', 'ट्रॉली', -.5), -26, 1.3, pan=.3); hit('tag', W('a6', 'कमर'), -26); hit('carton', W('a6', 'कार्टन', .0), -28, .9)
-hit('wobble', S('a7', .3), -26); hit('wobble', W('a7', 'स्टूल', .1), -24); hit('ladder', W('a7', 'स्टेप', -.18), -26); steps(W('a7', 'स्टेप', .2), 1.4, -33, .3); hit('tag', W('a7', 'पकड़े', .05), -26)
+steps(S('a3', .2), 1.7, -30, .3); hit('carton', S('h1', -.55), -25); hit('thud', W('a4', 'कमर', -.3), -23)
+hit('carton', W('a5', 'वज़न', -.05), -27, 1.0); hit('trolley', W('a5', 'ट्रॉली', -.5), -26, 1.3, pan=.3); hit('tag', W('a6', 'कमर'), -26); hit('carton', W('a6', 'कार्टन', .0, 2), -28, .9)
+hit('wobble', S('a7', .3), -26); hit('wobble', W('a7', 'स्टूल', .1), -24); hit('ladder', W('a7', 'स्टेप', -.18), -26); steps(W('a7', 'स्टेप', .2), 1.4, -33, .3); hit('tag', W('a7', 'सँभाले', .05), -26)
 hit('splash', S('b1', -.3), -25); steps(W('b1', 'हाउसकीपिंग', .3), 2.0, -33, -.3); hit('put', W('b1', 'तब', -.05), -26); steps(E('b1', -.1), .9, -34, -.4); steps(S('p2', -.4), .8, -31, -.1); hit('creak', W('b2', 'कुछ', .1), -30, pan=.4)
 # ---- the alarm, then the drill is over
 bed('alarm', ring, S('b3', -.1), -25, .02, .2); bed('alarm', S('b3', -.3), S('b5', -.25), -36, .2, .2); bed('alarm', S('b5', -.4), S('b6', -.2), -47, .2, .3); bed('alarm', S('b6', -.4), E('b6', .3), -39, .2, .15)
@@ -32,7 +32,7 @@ hit('fold', S('e4', -.7), -33, .7); [hit('marker', W('e4', w, 0, k), -33) for w,
 # ---- music
 tune('question', .15, S('a3', -.6), -26, 0., fin=.4, fout=.9)
 tune('safety', S('a3', -.9), ring, -28, 0., fin=.6, fout=.06)
-tune('safety', S('c3', -.6), S('c4', -.4), -29, 55., fin=.6, fout=1.0)
+tune('safety', S('c3', -.6), S('c4', -.4), -29, 53.5, fin=.6, fout=1.0)
 tune('question', S('c4', -.5), S('r3', -.8), -27, 8., fin=.8, fout=1.4)
 a = S('m1', -2.2); tune('care', a, m.total - .1, -26, max(0., 64. - (m.total - .1 - a)), fin=1.6, fout=.8)
 print('peak', m.write(), 'dB; length', round(m.total, 2), 's;', len(m.log), 'sounds')

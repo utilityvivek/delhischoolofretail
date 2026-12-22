@@ -411,6 +411,9 @@ they will need at work. Read every line for this before recording.
   `jar`, `hospital`, `certificate`). Rohit wears `rohitin` at home; Nikhil's first-day look is `nikhilday1`; `fx.newname` puts a second
   name on the lockers.
 - A line that was recorded but isn't wanted stays in `lines` with `"unused": true`, so the rest of its take still matches.
+- If Sarvam answers "No credits available", check with ElevenLabs instead: `POST /v1/speech-to-text`, `model_id=scribe_v2`,
+  `language_code=hi`. It takes the whole lesson in one file.
+- To change a few lines of a finished lesson, record only the new sentences in one small extra take and mark the old lines `unused`.
 - Transcribe single short lines too: "Ji Maa" was heard as "Ji waah". Change the wording and record only that line in its own small take.
 - **Measure every file that comes back.** One piece of music arrived completely silent. Check the level of music and effects before mixing.
 - `scripts/scores/mixkit.py` places files at line and word times (`hit`, `bed`, `tune`, `dip`), ducks music 10 dB under the voice and

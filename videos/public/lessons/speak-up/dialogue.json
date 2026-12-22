@@ -78,35 +78,71 @@
    "name": "Harpreet"
   },
   {
-   "id": "a4",
+   "id": "a4x",
    "who": "narrator",
    "take": "narrator",
    "say": "भारी कार्टन। यहीं लोग अपनी कमर को चोट पहुँचाते हैं।",
    "text": "Bhaari carton. Yahin log apni kamar ko chot pahunchaate hain.",
+   "gap": 0.5,
+   "unused": true
+  },
+  {
+   "id": "a4",
+   "who": "narrator",
+   "take": "narrator6",
+   "say": "रोहित एक भारी कार्टन ग़लत तरीक़े से उठा रहा था। इसी तरह लोगों की कमर में चोट लगती है।",
+   "text": "Rohit ek bhaari carton galat tareeke se utha raha tha. Isi tarah logon ki kamar mein chot lagti hai.",
    "gap": 0.5
   },
   {
-   "id": "a5",
+   "id": "a5x",
    "who": "narrator",
    "take": "narrator",
    "say": "पहले हिलाकर देखिए, कितना भारी है। ज़्यादा भारी हो, तो साथी को बुलाइए, या ट्रॉली लाइए।",
    "text": "Pehle hilaakar dekhiye, kitna bhaari hai. Zyada bhaari ho, toh saathi ko bulaaiye, ya trolley laaiye.",
+   "gap": 0.5,
+   "unused": true
+  },
+  {
+   "id": "a5",
+   "who": "narrator",
+   "take": "narrator6",
+   "say": "कार्टन उठाने से पहले उसका वज़न जाँचिए। अगर कार्टन ज़्यादा भारी है, तो किसी साथी को बुलाइए या ट्रॉली लाइए।",
+   "text": "Carton uthaane se pehle uska wazan jaanchiye. Agar carton zyada bhaari hai, toh kisi saathi ko bulaaiye ya trolley laaiye.",
    "gap": 0.5
   },
   {
-   "id": "a6",
+   "id": "a6x",
    "who": "narrator",
    "take": "narrator",
    "say": "घुटने मोड़िए। कमर सीधी। कार्टन शरीर के पास।",
    "text": "Ghutne modiye. Kamar seedhi. Carton shareer ke paas.",
+   "gap": 0.5,
+   "unused": true
+  },
+  {
+   "id": "a6",
+   "who": "narrator",
+   "take": "narrator6",
+   "say": "कार्टन उठाते समय अपने घुटने मोड़िए और अपनी कमर सीधी रखिए। कार्टन को अपने शरीर के पास रखिए।",
+   "text": "Carton uthaate samay apne ghutne modiye aur apni kamar seedhi rakhiye. Carton ko apne shareer ke paas rakhiye.",
    "gap": 0.5
   },
   {
-   "id": "a7",
+   "id": "a7x",
    "who": "narrator",
    "take": "narrator",
    "say": "ऊपर से कुछ उतारना हो, तो स्टूल पर नहीं। स्टेप लैडर लीजिए। और एक साथी, जो उसे पकड़े।",
    "text": "Upar se kuch utaarna ho, toh stool par nahi. Step ladder lijiye. Aur ek saathi, jo use pakde.",
+   "gap": 0.7,
+   "unused": true
+  },
+  {
+   "id": "a7",
+   "who": "narrator",
+   "take": "narrator6",
+   "say": "अगर ऊपर की शेल्फ़ से सामान उतारना है, तो स्टूल का इस्तेमाल मत कीजिए। उसकी जगह स्टेप लैडर का इस्तेमाल कीजिए। अपने एक साथी से कहिए कि वो लैडर को सँभाले।",
+   "text": "Agar upar ki shelf se saamaan utaarna hai, toh stool ka istemaal mat kijiye. Uski jagah step ladder ka istemaal kijiye. Apne ek saathi se kahiye ki woh ladder ko sambhaale.",
    "gap": 0.7
   },
   {
@@ -201,11 +237,20 @@
    "name": "Harpreet"
   },
   {
-   "id": "c3",
+   "id": "c3x",
    "who": "narrator",
    "take": "narrator3",
    "say": "कोई शॉपलिफ़्टिंग करता दिखे, तो पकड़ने मत जाइए। सुपरवाइज़र या गार्ड को चुपचाप बताइए। कोई भी प्रोडक्ट, आपकी जान से बड़ा नहीं है।",
    "text": "Koi shoplifting karta dikhe, toh pakadne mat jaaiye. Supervisor ya guard ko chupchaap bataaiye. Koi bhi product, aapki jaan se bada nahi hai.",
+   "gap": 2.9,
+   "unused": true
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator6",
+   "say": "अगर कोई शॉपलिफ़्टिंग करता दिखे, तो आप उसे ख़ुद रोकने मत जाइए। सुपरवाइज़र या गार्ड को चुपचाप बताइए। कोई भी प्रोडक्ट आपकी जान से बड़ा नहीं है।",
+   "text": "Agar koi shoplifting karta dikhe, toh aap use khud rokne mat jaaiye. Supervisor ya guard ko chupchaap bataaiye. Koi bhi product aapki jaan se bada nahi hai.",
    "gap": 2.9
   },
   {
@@ -717,8 +762,8 @@
     "hurt": [
      {
       "at": "a4",
-      "w": "यहीं",
-      "pad": -0.1,
+      "w": "कमर",
+      "pad": -0.35,
       "v": 1,
       "dur": 0.4
      },
@@ -732,8 +777,7 @@
     "knees": [
      {
       "at": "a5",
-      "w": "पहले",
-      "pad": 0.25,
+      "delay": 0.35,
       "v": 0.8,
       "dur": 0.6
      },
@@ -754,8 +798,8 @@
     "shake": [
      {
       "at": "a5",
-      "w": "हिलाकर",
-      "pad": 0.1,
+      "w": "वज़न",
+      "pad": -0.1,
       "v": 1,
       "dur": 1.5
      }
@@ -789,6 +833,7 @@
       "at": "a6",
       "w": "कार्टन",
       "pad": -0.1,
+      "n": 2,
       "v": 1,
       "dur": 0.8
      }
@@ -811,8 +856,8 @@
     "no": [
      {
       "at": "a7",
-      "w": "नहीं",
-      "pad": -0.05,
+      "w": "मत",
+      "pad": -0.15,
       "v": 1,
       "dur": 0.3
      },
@@ -836,7 +881,7 @@
     "yes": [
      {
       "at": "a7",
-      "w": "पकड़े",
+      "w": "सँभाले",
       "pad": 0,
       "v": 1,
       "dur": 0.35
@@ -867,11 +912,10 @@
     },
     {
      "at": "a6",
-     "w": "घुटने",
-     "pad": -0.2,
      "cx": 1000,
      "cy": 560,
      "vh": 940,
+     "delay": -0.2,
      "dur": 0.9
     },
     {
@@ -1553,7 +1597,7 @@
       },
       {
        "at": "c3",
-       "w": "पकड़ने",
+       "w": "ख़ुद",
        "pad": -0.15,
        "x": 1300,
        "dur": 0.5
@@ -2291,7 +2335,7 @@
      ],
      "off": {
       "at": "d3",
-      "delay": -0.35
+      "delay": -0.6
      }
     },
     {
