@@ -434,6 +434,10 @@ they will need at work. Read every line for this before recording.
   Sources: `videos/scripts/three-d/` (Blender as a Python package) and `videos/src/premium/Premium.tsx` (composition `PremiumSample`, 25 fps).
   Slow shots are layers (background, hand with product, marked version) that drift at different speeds; only real movement is rendered frame by frame.
   Hands must never pass through products or shelves: leave a gap beside the item and bring the arm from the viewer's side. 3D faces looked like dolls: don't.
+- **Characters and store in 3D (10-second sample made, waiting for the owner's verdict):** `people3d.py` sculpts Rohit and Neha from their original
+  drawings; `store3d.py` is the store with the framed DSR poster; `talk3d.py` renders a talking shot as parts (body, head, 10 open mouths, 2 closed
+  smiles, eyes and brows, gesture frames) and `src/premium/Talk3D.tsx` (`Talk3DSample`) lets the voice pick the mouth, so a longer line in the same shot
+  needs no new rendering. A closed mouth always smiles a little: a flat line looks cold. Only Rohit and Neha exist in 3D; no walking yet.
 - The next course is "Billing Without Losses" (8 lessons, about 29 min; owner's outline, scripts still to be written). Not started; the owner says when.
 
 ### Detailed characters (owner request, after lesson 8 of "Your First Week in a Store")

@@ -11,6 +11,7 @@ import { Plate, PlateSheet, type PlateProps } from './PlateSheet';
 import { GestureOptions } from './GestureOptions';
 import { PeopleSheet, type PeopleSheetProps } from './PeopleSheet';
 import { Premium, type PremiumProps } from './premium/Premium';
+import { Talk3D, type Talk3DProps } from './premium/Talk3D';
 import { KpiHero, type KpiHeroProps } from './KpiHero';
 import { SocialCover, SOCIAL, type SocialCoverProps } from './SocialCover';
 import { SocialPost, type SocialPostProps } from './SocialPost';
@@ -47,6 +48,8 @@ export const Root: React.FC = () => (
       defaultProps={{ title: 'Course title', category: 'Category', variant: 'ink' } as CourseThumbProps} />
     <Composition id="PremiumSample" component={Premium} width={1920} height={1080} fps={25} durationInFrames={530} defaultProps={{ from: 92.25 } as PremiumProps}
       calculateMetadata={async ({ props }) => ({ props: { ...props, data: (await (await fetch(staticFile('lessons/shelf-ready/lesson.json'))).json()) as LessonT, rects: await fetch(staticFile('premium/rects.json')).then((r) => r.json() as Promise<Record<string, number[]>>).catch(() => ({})) } })} />
+    <Composition id="Talk3DSample" component={Talk3D} width={1920} height={1080} fps={25} durationInFrames={255} defaultProps={{ from: 102.97 } as Talk3DProps}
+      calculateMetadata={async ({ props }) => { const j = async (f: string) => (await fetch(staticFile(f))).json(); return { props: { ...props, data: (await j('lessons/shelf-ready/lesson.json')) as LessonT, r: { two: await j('premium/talk/two/rects.json'), neha: await j('premium/talk/neha/rects.json'), tag: await j('premium/rects.json') } } }; }} />
     <Composition id="PeopleSheet" component={PeopleSheet} width={1920} height={1080} fps={FPS} durationInFrames={1} defaultProps={{ view: 'compare' } as PeopleSheetProps} />
     <Composition id="GestureOptions" component={GestureOptions} width={1920} height={1080} fps={FPS} durationInFrames={300} defaultProps={{ who: 'neha' }} />
     <Composition id="Plate" component={Plate} width={1920} height={1080} fps={FPS} durationInFrames={1}
