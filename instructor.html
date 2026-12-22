@@ -466,7 +466,7 @@ import {
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261016-a';
 import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261222-b';
-import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261222-c';
+import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261223-a';
 
 // Upload buttons are declared as [data-upload] slots in the rendered forms;
 // mount them whenever the editor re-renders.
@@ -932,7 +932,7 @@ async function deleteCourse(id) {
     const course = snap.exists() ? snap.data() : {};
     await deleteDoc(doc(db, 'courses', id));
     (course.lessons || []).forEach(l => {
-      if (l.bunnyUrl) deleteMediaQuietly(l.bunnyUrl, l.videoKey);
+      if (l.bunnyUrl) deleteMediaQuietly(l.bunnyUrl);
       (l.resources || []).filter(r => r.type === 'pdf').forEach(r => deleteMediaQuietly(r.url));
     });
     if (course.heroImageUrl) deleteMediaQuietly(course.heroImageUrl);
@@ -1121,7 +1121,6 @@ function editLesson(idx) {
     }
   } else {
     document.getElementById('lf-url').value = lesson.bunnyUrl || '';
-    document.getElementById('lf-url').dataset.key = lesson.videoKey || '';
     lessonResources = (lesson.resources || []).map(r => ({ ...r }));
     savedResourceUrls = new Set(lessonResources.filter(r => r.type === 'pdf').map(r => r.url));
     drawResources();
@@ -1191,8 +1190,6 @@ async function saveEditedLesson() {
     const url = urlEl.value.trim();
     if (!url) { toast(`Upload a ${activeType === 'pdf' ? 'PDF' : 'video'} first`, 'error'); return; }
     updated.bunnyUrl = url;
-    if (urlEl.dataset.key) updated.videoKey = urlEl.dataset.key;
-    else delete updated.videoKey;
     if (lessonResources.length) updated.resources = lessonResources.map(r => ({ ...r }));
     else delete updated.resources;
     const dur = document.getElementById('lf-duration').value;
@@ -1518,7 +1515,6 @@ async function addLesson() {
     const url = urlEl.value.trim();
     if (!url) { toast(`Upload a ${activeType === 'pdf' ? 'PDF' : 'video'} first`, 'error'); return; }
     lesson.bunnyUrl = url;
-    if (urlEl.dataset.key) lesson.videoKey = urlEl.dataset.key;
     if (lessonResources.length) lesson.resources = lessonResources.map(r => ({ ...r }));
     const dur = document.getElementById('lf-duration').value;
     if (dur) lesson.duration = Number(dur);
@@ -1533,7 +1529,7 @@ async function deleteLesson(idx) {
   if (!confirm('Delete this lesson? Its uploaded video or PDF is deleted too.')) return;
   const newLessons = editingCourse.lessons.filter((_, i) => i !== idx);
   if (await persistLessons(newLessons, 'Lesson deleted') && lesson) {
-    if (lesson.bunnyUrl) deleteMediaQuietly(lesson.bunnyUrl, lesson.videoKey);
+    if (lesson.bunnyUrl) deleteMediaQuietly(lesson.bunnyUrl);
     (lesson.resources || []).filter(r => r.type === 'pdf').forEach(r => deleteMediaQuietly(r.url));
   }
 }

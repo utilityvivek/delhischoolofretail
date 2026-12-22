@@ -1,16 +1,13 @@
-// POST /api/upload/delete  { url, key }
+// POST /api/upload/delete  { url }
 // Deletes a video from Mux, a course image from R2 or a file from Bunny
 // Storage. Instructors can only delete what they uploaded: files live under a
-// folder named after their uid, and Mux videos carry their uid. Videos from
-// before the move to Mux are on Bunny Stream, with a key signed for their uid.
-import { json, handle, requireInstructor, requireEnv, hmacHex, HttpError } from '../../_lib/auth.js';
+// folder named after their uid, and Mux videos carry their uid.
+import { json, handle, requireInstructor, requireEnv, HttpError } from '../../_lib/auth.js';
 import { MUX_KEYS, mux, muxId } from '../../_lib/mux.js';
-
-const VIDEO_RE = /^https:\/\/iframe\.mediadelivery\.net\/(?:embed|play)\/(\d+)\/([0-9a-f-]{36})/i;
 
 export const onRequestPost = handle(async ({ request, env }) => {
   const { uid } = await requireInstructor(request, env);
-  const { url = '', key = '' } = await request.json().catch(() => ({}));
+  const { url = '' } = await request.json().catch(() => ({}));
 
   const assetId = muxId(url);
   if (assetId) {
@@ -18,22 +15,6 @@ export const onRequestPost = handle(async ({ request, env }) => {
     const asset = await mux(env, `assets/${assetId}`);
     if (asset && asset.passthrough !== uid) throw new HttpError(403, 'You can only delete videos you uploaded');
     if (asset) await mux(env, `assets/${assetId}`, 'DELETE');
-    return json({ deleted: true });
-  }
-
-  const video = String(url).match(VIDEO_RE);
-  if (video) {
-    const [, libraryId, videoId] = video;
-    if (!env.BUNNY_STREAM_API_KEY || libraryId !== String(env.BUNNY_STREAM_LIBRARY_ID)) {
-      throw new HttpError(403, 'This video is not in your library');
-    }
-    const expected = await hmacHex(env.BUNNY_STREAM_API_KEY, `delete:${uid}:${videoId}`);
-    if (key !== expected) throw new HttpError(403, 'You can only delete videos you uploaded');
-    const res = await fetch(`https://video.bunnycdn.com/library/${libraryId}/videos/${videoId}`, {
-      method: 'DELETE',
-      headers: { AccessKey: env.BUNNY_STREAM_API_KEY, Accept: 'application/json' }
-    });
-    if (!res.ok && res.status !== 404) throw new HttpError(502, `Bunny Stream refused the delete (${res.status})`);
     return json({ deleted: true });
   }
 

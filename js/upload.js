@@ -119,19 +119,19 @@ function videoMinutes(file) {
 }
 
 /** Delete an uploaded video or file. Throws on failure. */
-export async function deleteMedia(url, key = '') {
+export async function deleteMedia(url) {
   if (!url) return;
   const res = await fetch('/api/upload/delete', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await idToken()}` },
-    body: JSON.stringify({ url, key })
+    body: JSON.stringify({ url })
   });
   if (!res.ok) throw await apiError(res);
 }
 
 /** Best-effort delete for clean-up paths (lesson or course deleted). */
-export function deleteMediaQuietly(url, key) {
-  return deleteMedia(url, key).catch(err => console.warn('[upload] could not delete', url, err.message));
+export function deleteMediaQuietly(url) {
+  return deleteMedia(url).catch(err => console.warn('[upload] could not delete', url, err.message));
 }
 
 // Each slot remembers the file that is saved in the database. Saved files the
@@ -150,7 +150,7 @@ function slotsIn(root) {
 /** Call after a form is saved: deletes the media it replaced and marks its current files as saved. */
 export function commitMediaChanges(root = document) {
   slotsIn(root).forEach((s) => {
-    s.pending.forEach(({ url, key }) => deleteMediaQuietly(url, key));
+    s.pending.forEach(url => deleteMediaQuietly(url));
     s.pending = [];
     s.savedUrl = s.target.value;
   });
@@ -159,7 +159,7 @@ export function commitMediaChanges(root = document) {
 /** Call before throwing a form away unsaved: deletes uploads in it that were never saved. */
 export function discardMediaChanges(root = document) {
   slotsIn(root).forEach((s) => {
-    if (s.target.value && s.target.value !== s.savedUrl) deleteMediaQuietly(s.target.value, s.target.dataset.key);
+    if (s.target.value && s.target.value !== s.savedUrl) deleteMediaQuietly(s.target.value);
     slots.delete(s);
   });
 }
@@ -185,18 +185,17 @@ export function mountUploaders(root = document) {
 
     let busy = false;
 
-    const setValue = (url, key = '') => {
+    const setValue = (url) => {
       target.value = url;
-      target.dataset.key = key;
       target.dispatchEvent(new Event('input', { bubbles: true }));
       draw();
     };
 
     // Old file is going away: delete now if it was never saved, otherwise after Save
-    const retire = async (url, key) => {
+    const retire = async (url) => {
       if (!url) return;
-      if (url === state.savedUrl) state.pending.push({ url, key });
-      else await deleteMedia(url, key);
+      if (url === state.savedUrl) state.pending.push(url);
+      else await deleteMedia(url);
     };
 
     function draw(statusText = '') {
@@ -248,13 +247,12 @@ export function mountUploaders(root = document) {
     async function onDelete() {
       if (busy) return;
       const url = target.value;
-      const key = target.dataset.key || '';
       const wasSaved = url === state.savedUrl;
       if (!confirm(`Delete this ${NOUN[kind]}?${wasSaved ? ' It will be removed for good when you save.' : ''}`)) return;
       busy = true;
       slot.classList.add('is-busy');
       try {
-        await retire(url, key);
+        await retire(url);
         setValue('');
         draw(wasSaved ? `Removed. Upload a new ${NOUN[kind]} or save to confirm.` : `${NOUN[kind][0].toUpperCase() + NOUN[kind].slice(1)} deleted`);
       } catch (err) {
@@ -274,7 +272,7 @@ export function mountUploaders(root = document) {
         toast(`That file is over ${LIMIT_MB[kind] >= 1024 ? LIMIT_MB[kind] / 1024 + ' GB' : LIMIT_MB[kind] + ' MB'}`, 'error');
         return;
       }
-      const previous = { url: target.value, key: target.dataset.key || '' };
+      const previous = target.value;
       const bar = slot.querySelector('.uploader-progress');
       const fill = bar.querySelector('span');
       const status = slot.querySelector('.uploader-status');
@@ -298,15 +296,15 @@ export function mountUploaders(root = document) {
           const titleEl = document.getElementById(slot.dataset.titleFrom || '');
           const title = titleEl?.value.trim() || file.name.replace(/\.[^.]+$/, '');
           const [uploaded, minutes] = await Promise.all([uploadVideo(file, title, setProgress), videoMinutes(file)]);
-          done = { url: uploaded, key: '' };
+          done = uploaded;
           const dur = document.getElementById(slot.dataset.durationTarget || '');
           if (dur && minutes) dur.value = minutes;
         } else {
-          done = { url: await uploadFile(file, kind, setProgress), key: '' };
+          done = await uploadFile(file, kind, setProgress);
         }
-        await retire(previous.url, previous.key).catch(err => console.warn('[upload] old file kept', err.message));
+        await retire(previous).catch(err => console.warn('[upload] old file kept', err.message));
         busy = false;
-        setValue(done.url, done.key);
+        setValue(done);
         draw(kind === 'video' ? 'Uploaded. The video is being prepared; it will play in a few minutes.' : '');
         toast('Upload complete', 'success');
       } catch (err) {

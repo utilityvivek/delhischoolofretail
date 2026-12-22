@@ -1051,7 +1051,7 @@ import {
 } from './js/firebase.js?v=20261016-a';
 import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261222-b';
 import { sendLead } from './js/forms.js?v=20261021-a';
-import { isMux, mountVideo } from './js/video.js?v=20261222-c';
+import { mountVideo } from './js/video.js?v=20261222-c';
 import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 
 setupNav();
@@ -1434,11 +1434,8 @@ function renderPlayerView() {
     playerBody = renderPdfPlayer(lesson);
   } else if (lesson.type === 'quiz') {
     playerBody = renderQuiz(lesson, done);
-  } else if (isMux(lesson.bunnyUrl)) {
-    playerBody = `<div class="player-frame" id="mux-video"></div>`;  // filled in by mountVideo
   } else {
-    const embedUrl = normalizeBunnyUrl(lesson.bunnyUrl || '');
-    playerBody = `<iframe class="player-frame" src="${escapeHtml(embedUrl)}" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="${escapeHtml(lesson.title)}"></iframe>`;
+    playerBody = `<div class="player-frame" id="mux-video"></div>`;  // filled in by mountVideo
   }
 
   const lessonsListHtml = course.lessons.map((l, i) => renderLessonItem(l, i)).join('');
@@ -1589,15 +1586,6 @@ function pdfFallbackHtml(url) {
       <span class="pdf-fallback-text">This PDF can't be shown here.</span>
       <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="btn btn-light btn-sm">Open the PDF <span class="arrow">↗</span></a>
     </div>`;
-}
-
-function normalizeBunnyUrl(url) {
-  if (!url) return '';
-  const playMatch = url.match(/^https?:\/\/(?:iframe\.|player\.)?mediadelivery\.net\/(?:play|embed)\/(\d+)\/([a-zA-Z0-9-]+)/);
-  if (playMatch) {
-    return `https://iframe.mediadelivery.net/embed/${playMatch[1]}/${playMatch[2]}`;
-  }
-  return url;
 }
 
 /* ============================================================

@@ -285,7 +285,6 @@ Upload them in the course editor. Videos are **private**: when a learner opens a
 - **Who owns a video** is stored on Mux (the asset's *passthrough* field holds the uploader's uid), so an instructor can't show or delete someone else's.
 - **Video quality** follows your Mux account's default: *basic* on new accounts, which is free to upload. Change it in Mux → Settings.
 - **Making a new signing key?** Update both `MUX_SIGNING_KEY` and `MUX_PRIVATE_KEY` and redeploy before deleting the old one, or videos stop playing.
-- **Lessons from before the move** hold a Bunny Stream link (`https://iframe.mediadelivery.net/embed/<library>/<video>`) and still use Bunny's player. Those links are public. Replace each one from the course editor. Once none are left, remove the Bunny branch in `course.html` (`normalizeBunnyUrl`) and `functions/api/upload/delete.js`, `iframe.mediadelivery.net` in `_headers`, and the `BUNNY_STREAM_*` settings.
 
 ### PDF lessons
 
@@ -328,7 +327,7 @@ courses/{courseId} {
   instructorId, instructorName,
   lessons: [
     { id, type: 'video'|'pdf'|'quiz', title,
-      bunnyUrl?, duration?,       // video: mux:<asset ID> (older ones: a Bunny link); pdf: file URL
+      bunnyUrl?, duration?,       // video: mux:<asset ID>; pdf: file URL (the name is from when videos were on Bunny)
       quiz?: { question, optionA, optionB, correct } }
   ],
   createdAt
