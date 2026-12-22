@@ -107,8 +107,9 @@ export function handle(fn) {
       return await fn(context);
     } catch (err) {
       const status = err instanceof HttpError ? err.status : 500;
-      if (status === 500) console.error(err);
-      return json({ error: err.message || 'Upload failed' }, status);
+      if (status >= 500) console.error(err);
+      // Cloudflare swaps a 502 or 504 for its own error page, which hides our message
+      return json({ error: err.message || 'Upload failed' }, status === 502 || status === 504 ? 500 : status);
     }
   };
 }
