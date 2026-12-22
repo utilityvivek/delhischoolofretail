@@ -10,6 +10,7 @@ import { CastChart, PremiumChart, type CastChartProps } from './CastChart';
 import { Plate, PlateSheet, type PlateProps } from './PlateSheet';
 import { GestureOptions } from './GestureOptions';
 import { PeopleSheet, type PeopleSheetProps } from './PeopleSheet';
+import { Premium, type PremiumProps } from './premium/Premium';
 import { KpiHero, type KpiHeroProps } from './KpiHero';
 import { SocialCover, SOCIAL, type SocialCoverProps } from './SocialCover';
 import { SocialPost, type SocialPostProps } from './SocialPost';
@@ -44,6 +45,8 @@ export const Root: React.FC = () => (
       defaultProps={{ visual: { set: 'store', beats: [] } } as CourseHeroProps} />
     <Composition id="CourseThumb" component={CourseThumb} width={1132} height={640} fps={FPS} durationInFrames={1}
       defaultProps={{ title: 'Course title', category: 'Category', variant: 'ink' } as CourseThumbProps} />
+    <Composition id="PremiumSample" component={Premium} width={1920} height={1080} fps={25} durationInFrames={530} defaultProps={{ from: 92.25 } as PremiumProps}
+      calculateMetadata={async ({ props }) => ({ props: { ...props, data: (await (await fetch(staticFile('lessons/shelf-ready/lesson.json'))).json()) as LessonT, rects: await fetch(staticFile('premium/rects.json')).then((r) => r.json() as Promise<Record<string, number[]>>).catch(() => ({})) } })} />
     <Composition id="PeopleSheet" component={PeopleSheet} width={1920} height={1080} fps={FPS} durationInFrames={1} defaultProps={{ view: 'compare' } as PeopleSheetProps} />
     <Composition id="GestureOptions" component={GestureOptions} width={1920} height={1080} fps={FPS} durationInFrames={300} defaultProps={{ who: 'neha' }} />
     <Composition id="Plate" component={Plate} width={1920} height={1080} fps={FPS} durationInFrames={1}

@@ -429,6 +429,13 @@ they will need at work. Read every line for this before recording.
 - The owner wants the videos to feel **premium** to retail employees. Audit of lessons 3 to 8: about two thirds of the screen time shows people
   and one third shows the work itself (tag, slip, shelf, bill). The object close-ups are the best-looking shots.
 
+- **Premium direction (sample made, waiting for the owner's verdict; don't remake lessons yet):** the work itself in 3D (hands, products, tags, seen
+  through the employee's eyes), the original simple faces for the story in front of a softly blurred 3D store, lime only as a thin marker line.
+  Sources: `videos/scripts/three-d/` (Blender as a Python package) and `videos/src/premium/Premium.tsx` (composition `PremiumSample`, 25 fps).
+  Slow shots are layers (background, hand with product, marked version) that drift at different speeds; only real movement is rendered frame by frame.
+  Hands must never pass through products or shelves: leave a gap beside the item and bring the arm from the viewer's side. 3D faces looked like dolls: don't.
+- The next course is "Billing Without Losses" (8 lessons, about 29 min; owner's outline, scripts still to be written). Not started; the owner says when.
+
 ### Detailed characters (owner request, after lesson 8 of "Your First Week in a Store")
 
 `"people": "detailed"` in lesson.json draws everyone with `src/illustrations/PersonRich.tsx` instead of the simple figure in `Person.tsx`.

@@ -17,3 +17,6 @@ public/lessons/*/take*.mp3
 !public/lessons/speak-up/takes/
 !public/lessons/pay-slip/takes/
 __pycache__/
+
+# 3D layers of the premium sample: rendered by scripts/three-d, too big for git
+public/premium/
