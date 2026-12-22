@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="kit">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
@@ -17,6 +17,8 @@
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261223-a" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="assets/kit.css?v=20261224-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -113,12 +115,12 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { paintNavEarly } from './js/util.js?v=20261223-a';
+  import { paintNavEarly } from './js/util.js?v=20261224-a';
   paintNavEarly({ currentPage: 'leaderboard' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261223-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261224-a';
   import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261021-a';
 
   setupNav();

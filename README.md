@@ -30,7 +30,7 @@ delhischoolofretail/
 ├── verify.html, resume-view.html, 404.html                           # website (public checks)
 ├── learn.html, login.html, instructor-login.html, courses.html, course.html,
 ├── dashboard.html, leaderboard.html, resume.html, practice.html, instructor.html, offline.html   # app
-├── assets/  (style.css, blog.css, icons/, screens/, blog/ covers, og/ share image)
+├── assets/  (style.css, kit.css, blog.css, icons/, screens/, blog/ covers, og/ share image)
 ├── js/      (sites.js, util.js, theme.js, pdf-reader.js, vendor/pdfjs/, firebase.js, public-db.js, game.js, forms.js, business.js, blog-posts.js, ...)
 ├── functions/  (_middleware.js router, api/ server code, sitemap.xml.js, ads.txt.js)
 ├── _headers, _redirects, _routes.json, manifest.webmanifest, sw.js, robots.txt, favicon.ico
@@ -212,10 +212,11 @@ The page for the POS, stockroom, CRM and work-email practice tools: the flow, wh
 
 Three tabs: **Courses**, **Certificates** and **Me**. On a phone each screen fits without scrolling where it can, and has one main button at the thumb (`.dock` in `assets/style.css`).
 
-- **Courses** (`courses.html`): the course cards. `learn.html`, the old home, only forwards here.
+- **The look** is `assets/kit.css`: SolarDraft's app layout (Poppins, number tiles, picture cards, rows, one solid main button) in our own colours, from the tokens in `assets/style.css`. Lime marks where the learner is or what to press next. A page uses it with `<html class="kit">` and the two extra stylesheet links. The website and blog use `assets/style.css` alone.
+- **Courses** (`courses.html`): numbers, filters, and cards or a compact list (remembered on the device). The square button carries on with the next lesson. `learn.html`, the old home, only forwards here.
 - **A course** (`course.html`): the *journey* (every lesson as one line of steps, ending in the certificate), then the *lesson* (`&lesson=<id>`: video, PDF or quick check), then the *results* with the certificate. Back goes from a lesson to the journey.
 - **Certificates and Me** (`dashboard.html`, with `?tab=completed`, `badges` or `settings`): level, streak, badges, resume, leaderboard, practice lab, settings and sign out.
-- **Course colours and pictures** come from the category (`js/course-look.js`). To add one, add a line to `LOOKS`. An instructor's course image replaces the picture.
+- **Course pictures** come from the category (`js/course-look.js`): lime on ink, and the other way round for the course in progress. To add one, add a line to `LOOKS`. An instructor's course image replaces the picture.
 
 ## Menu, dark mode and motion
 

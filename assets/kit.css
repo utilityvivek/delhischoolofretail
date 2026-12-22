@@ -1,0 +1,97 @@
+/* =========================================================
+   The app's layout kit. The parts (number tiles, picture cards, rows, text
+   filters, one solid main button) and the Poppins face follow SolarDraft's
+   app; every colour is our own, from the tokens in style.css: paper, ink and
+   lime. Lime marks one thing: where the learner is, or what to press next.
+   Used by pages with <html class="kit">, after style.css.
+   ========================================================= */
+.kit {
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --fill: var(--ink);                          /* progress: ink on paper, lime on dark */
+  --done: #15171C; --done-ink: #C5F82A;        /* finished steps */
+  --bad: #FBE6E1; --bad-ink: #A92E1A;
+  --edge: 0 0 0 1px var(--border);
+}
+.kit[data-theme="dark"] {
+  --fill: #C5F82A;
+  --done: #26300C; --done-ink: #C5F82A;
+  --bad: #3A1D17; --bad-ink: #FF9A87;
+}
+.kit :is(h1, h2, h3) { letter-spacing: -.02em; }
+
+/* ---- buttons, fields */
+.kit .btn { border-radius: 12px; font-weight: 600; font-size: 14.5px; }
+.kit .btn-lg { font-size: 16px; border-radius: 14px; }
+.kit .btn-dark { color: var(--bg); }
+.kit .btn-accent, .kit .btn-accent:hover { background: #C5F82A; border-color: #C5F82A; color: #15171C; }
+@media (hover: hover) { .kit .btn-accent:hover { background: #B6EC1F; border-color: #B6EC1F; } }
+.kit :is(.btn-light, .btn-ghost) { background: var(--bg); border-color: var(--border-strong); color: var(--ink); }
+.kit .btn:disabled { background: var(--sunken); border-color: transparent; color: var(--muted); opacity: 1; }
+.kit .search { height: 48px; }
+
+/* ---- header: title on the left, round search, square main action */
+.k-top { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.k-top h1 { flex: 1; min-width: 0; font-size: 28px; line-height: 1.15; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-ic, .k-go { flex: none; width: 46px; height: 46px; display: grid; place-items: center; }
+.k-ic { border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.k-go { border-radius: 14px; background: #C5F82A; color: #15171C; }
+
+/* ---- number tiles */
+.k-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.k-tile { display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 14px 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--edge); }
+.k-tile b { font-size: 30px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.k-tile span { min-width: 0; font-size: 14px; line-height: 1.3; color: var(--ink-soft); }
+
+/* ---- list heading, grid/list switch, text filters */
+.k-lh { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.k-lh h2, .k-lh select { font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.k-pick { position: relative; display: inline-flex; align-items: center; min-width: 0; }
+.k-pick select { -webkit-appearance: none; appearance: none; min-height: 44px; max-width: 100%; padding: 0 28px 0 0; border: 0; background: none; color: var(--ink); cursor: pointer; text-overflow: ellipsis; field-sizing: content; }
+.k-pick option { font-size: 16px; font-weight: 400; background: var(--bg); color: var(--ink); }
+.k-pick svg { position: absolute; right: 2px; pointer-events: none; }
+.k-tog { flex: none; display: flex; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
+.k-tog button { width: 44px; height: 40px; display: grid; place-items: center; color: var(--muted); }
+.k-tog button[aria-pressed="true"] { background: var(--sunken); color: var(--ink); }
+.k-tabs { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+.k-tabs::-webkit-scrollbar { display: none; }
+.k-tabs button { flex: none; min-height: 44px; font-size: 15px; color: var(--muted); white-space: nowrap; }
+.k-tabs button[aria-pressed="true"] { font-weight: 600; color: var(--ink); }
+
+/* ---- picture card */
+.k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.k-card { position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); }
+.k-img { display: grid; place-items: center; height: 172px; border-radius: 14px; background: center / cover no-repeat; overflow: hidden; }
+.k-chip { display: inline-flex; align-items: center; flex: none; height: 26px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 13px; background: var(--bg); color: var(--ink); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.k-chip.dk { border-color: transparent; background: #FFFFFF; color: #15171C; }
+.k-chip.gr { border-color: transparent; background: var(--done); color: var(--done-ink); }
+.k-img + .k-chip { position: absolute; left: 20px; top: 20px; }
+.k-body { flex: 1; display: flex; flex-direction: column; padding: 12px 4px 2px; }
+.k-name { font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.k-name a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }  /* the whole card opens the course */
+.k-meta { margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.k-meta b { font-weight: 600; color: var(--ink); }
+.k-two { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 12px; }
+.k-two .btn { height: 46px; padding: 0 10px; }
+.k-bar { display: block; height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; }
+.k-bar i { display: block; height: 100%; border-radius: 4px; background: var(--fill); }
+
+/* ---- course picture: a lime drawing on ink, like the logo; the course in progress is the other way round */
+.kit .look { background-color: #15171C; color: #C5F82A; --pic: #15171C; }
+.kit[data-theme="dark"] .look { background-color: #0A0B0E; --pic: #0A0B0E; }
+.kit .look.is-now, .kit[data-theme="dark"] .look.is-now { background-color: #C5F82A; color: #15171C; --pic: #FFFFFF; }
+
+/* ---- rows */
+.k-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.k-row { width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 18px; background: var(--surface); box-shadow: var(--edge); display: flex; align-items: center; gap: 14px; text-align: left; }
+@media (hover: hover) { .k-row:hover { box-shadow: 0 0 0 1px var(--border-strong); } }
+.k-row > svg { flex: none; }
+.k-av { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--sunken) center / cover no-repeat; display: grid; place-items: center; overflow: hidden; }
+.k-rt { flex: 1; min-width: 0; }
+.k-rt > b { display: block; font-size: 16px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.k-rt small { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.k-row em { flex: none; font-style: normal; font-size: 14px; color: var(--muted); }
+
+/* ---- menus */
+.kit .brand { font-size: 16px; font-weight: 600; }
+.kit .tab-item.is-current .tab-icon { color: #15171C; }
+.kit[data-theme] .tabbar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }

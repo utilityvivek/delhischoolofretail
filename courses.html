@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="kit">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
@@ -26,34 +26,23 @@
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261223-a" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="assets/kit.css?v=20261224-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-.c-head { max-width: var(--max-w); margin: 0 auto; padding: 14px 28px 14px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
-.c-head h1 { font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
-.c-head .search { margin-left: auto; width: 280px; max-width: none; }
-.c-role { position: relative; display: inline-flex; align-items: center; }
-.c-role select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 34px 0 14px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 600; cursor: pointer; }
-.c-role svg { position: absolute; right: 10px; pointer-events: none; }
-.c-lede { flex-basis: 100%; font-size: 16px; color: var(--ink-soft); }
-.c-note { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 12px; font-size: 15px; color: var(--ink-soft); }
-.c-note button { min-height: 44px; padding: 0 8px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.c { max-width: var(--max-w); margin: 0 auto; padding: 12px 28px 48px; display: flex; flex-direction: column; gap: 16px; }
+.c-lede { margin-top: -8px; font-size: 16px; color: var(--ink-soft); }
+.c .search { max-width: none; }
+.c .k-tiles { max-width: 560px; }
+.c .k-tabs { margin-top: -10px; }
 /* Install strip: signed-in learners, when the browser offers it */
-.install { max-width: calc(var(--max-w) - 56px); margin: 0 auto 14px; padding: 8px 8px 8px 12px; border-radius: 14px; background: var(--accent-soft); display: flex; align-items: center; gap: 10px; }
-.install img { width: 36px; height: 36px; border-radius: 9px; }
+.install { padding: 8px 8px 8px 12px; border-radius: 18px; background: var(--accent-soft); display: flex; align-items: center; gap: 12px; }
+.install img { width: 40px; height: 40px; border-radius: 10px; }
 .install p { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
-.install .btn { flex: none; min-height: 44px; }
-.install .install-no { width: 44px; height: 44px; flex: none; font-size: 20px; }
-@media (max-width: 1256px) { .install { margin-left: 28px; margin-right: 28px; } }
-@media (max-width: 700px) { .install { margin-left: 16px; margin-right: 16px; } }
-.grid-wrap { max-width: var(--max-w); margin: 0 auto; padding: 4px 28px 48px; }
-.empty-state { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 64px; }
-@media (max-width: 700px) {
-  .c-head, .c-note, .grid-wrap, .empty-state { padding-left: 16px; padding-right: 16px; }
-  .c-head { justify-content: space-between; }
-  .c-head h1 { font-size: 26px; }
-  .c-head .search { order: 3; width: 100%; margin: 0; }
-}
+.install .install-no { width: 44px; height: 44px; flex: none; font-size: 18px; color: var(--muted); }
+#install-slot:empty { display: none; }
+@media (max-width: 700px) { .c { padding: 14px 16px 24px; gap: 14px; } }
 </style>
 </head>
 <body class="app">
@@ -70,26 +59,37 @@
   </nav>
   <div class="mobile-menu"></div>
 
-  <header class="c-head">
-    <h1>Courses</h1>
+  <main class="c">
+    <header class="k-top">
+      <h1>Courses</h1>
+      <button type="button" class="k-ic" id="search-btn" aria-label="Search courses" aria-expanded="false" aria-controls="search-box"></button>
+      <a class="k-go" id="go-btn" hidden></a>
+    </header>
+    <p class="c-lede" id="lede" hidden>Short lessons in Hinglish for the shop floor. Each course ends with a certificate.</p>
     <div class="search" id="search-box" hidden>
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20L17 17"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20L17 17"/></svg>
       <label for="search-input" class="sr-only">Search courses</label>
       <input id="search-input" type="search" placeholder="Search courses" />
     </div>
-    <div class="c-role" id="role-box" hidden>
-      <label for="role-select" class="sr-only">Show courses for</label>
-      <select id="role-select"></select>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    <div id="install-slot"></div>
+    <div class="k-tiles" id="tiles" hidden></div>
+    <div class="k-lh">
+      <h2 id="list-title">All courses</h2>
+      <div class="k-pick" id="role-box" hidden>
+        <label for="role-select" class="sr-only">Show courses for</label>
+        <select id="role-select"></select>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="k-tog" id="view-tog" role="group" aria-label="Show courses as">
+        <button type="button" data-view="grid" aria-label="Cards"></button>
+        <button type="button" data-view="list" aria-label="List"></button>
+      </div>
     </div>
-    <p class="c-lede" id="lede" hidden>Short lessons in Hinglish for the shop floor. Each course ends with a certificate.</p>
-  </header>
-  <div id="install-slot"></div>
-  <p class="c-note" id="cat-note" hidden></p>
-
-  <div id="grid-area">
-    <div class="page-loader"><span class="spinner"></span></div>
-  </div>
+    <div class="k-tabs" id="tabs" role="group" aria-label="Filter courses" hidden></div>
+    <div id="grid-area">
+      <div class="page-loader"><span class="spinner"></span></div>
+    </div>
+  </main>
 
   <footer class="site-footer"></footer>
 </div>
@@ -99,12 +99,14 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { paintNavEarly } from './js/util.js?v=20261223-a';
+  import { paintNavEarly } from './js/util.js?v=20261224-a';
   paintNavEarly({ currentPage: 'courses' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, where, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, courseCardHtml, categoriesFrom, ROLES } from './js/util.js?v=20261223-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, categoriesFrom, courseMinutes, coursePrice, formatInr, icon, ROLES } from './js/util.js?v=20261224-a';
+
+  import { courseLook } from './js/course-look.js?v=20261223-b';
 
   setupNav();
 
@@ -121,6 +123,10 @@
   let allCourses = [];
   let searchTerm = '';
   let category = '';
+  let filter = 'all';     // all, now, new, done, or 'cat' for a category link from the home page
+  const VIEW_KEY = 'dsr-course-view';
+  let layout = 'grid';
+  try { if (localStorage.getItem(VIEW_KEY) === 'list') layout = 'list'; } catch {}
   let enrollmentsByCourse = new Map();
 
   // ---------- role: '' shows every course, a role shows its path in order
@@ -135,7 +141,8 @@
     const roles = ROLES.filter(r => inRole(r.id).length);
     if (!roles.some(r => r.id === activeRole)) activeRole = '';
     document.getElementById('role-box').hidden = !roles.length;
-    document.getElementById('role-select').innerHTML = [{ id: '', label: 'All roles' }, ...roles]
+    document.getElementById('list-title').hidden = !!roles.length;
+    document.getElementById('role-select').innerHTML = [{ id: '', label: 'All courses' }, ...roles]
       .map(r => `<option value="${r.id}"${r.id === activeRole ? ' selected' : ''}>${escapeHtml(r.label)}</option>`).join('');
   }
   document.getElementById('role-select').addEventListener('change', (e) => {
@@ -213,37 +220,117 @@
 
 
   // Started courses first, then new ones, finished ones last
-  const rank = (c) => { const e = enrollmentsByCourse.get(c.id); return !e ? 1 : e.completed ? 2 : 0; };
+  const stateOf = (c) => { const e = enrollmentsByCourse.get(c.id); return !e ? 'new' : e.completed ? 'done' : 'now'; };
+  const RANK = { now: 0, new: 1, done: 2 };
+  const at = (c, lesson) => `course.html?id=${encodeURIComponent(c.id)}${lesson ? `&lesson=${encodeURIComponent(lesson.id)}` : ''}`;
+  const isDemo = (c) => String(c.id).startsWith('demo-');
+
+  /** Everything a card or row says about a course. */
+  function facts(c) {
+    const state = stateOf(c);
+    const price = coursePrice(c);
+    const total = c.lessons.length;
+    const done = new Set(enrollmentsByCourse.get(c.id)?.completedLessons || []);
+    const doneCount = c.lessons.filter(l => done.has(l.id)).length;
+    const mins = courseMinutes(c);
+    const lessons = `${total} lesson${total === 1 ? '' : 's'}`;
+    return {
+      state, total, doneCount,
+      next: c.lessons.find(l => !done.has(l.id)),
+      href: isDemo(c) ? 'login.html?signup=1' : at(c),
+      price,
+      chip: state === 'now' ? ['dk', 'In progress'] : state === 'done' ? ['gr', 'Finished'] : ['', price ? formatInr(price) : 'Free'],
+      meta: [state === 'now' ? `<b>${doneCount} of ${total} done</b>` : `<b>${lessons}</b>`, mins ? `${mins} min` : ''].filter(Boolean).join(' · ')
+    };
+  }
+  const chipHtml = ([cls, label]) => `<span class="k-chip ${cls}">${label}</span>`;
+  function cardHtml(c) {
+    const f = facts(c);
+    const [main, second] = f.state === 'now' ? [[at(c, f.next), 'Continue'], [f.href, 'Lessons']]
+      : f.state === 'done' ? [[f.href, 'Certificate'], [at(c, c.lessons[0]), 'Lessons']]
+      : [[isDemo(c) ? f.href : `${f.href}&${f.price ? 'buy' : 'enroll'}=1`, f.price ? `Buy ${formatInr(f.price)}` : 'Enroll free'], [f.href, 'Preview']];
+    const look = courseLook(c, { size: 104, now: f.state === 'now' });
+    return `<article class="k-card">
+      <div class="k-img ${look.cls}" ${look.attrs} aria-hidden="true">${look.html}</div>${chipHtml(f.chip)}
+      <div class="k-body">
+        <h3 class="k-name"><a href="${f.href}">${escapeHtml(c.title || 'Untitled course')}</a></h3>
+        <p class="k-meta">${f.meta}${c.category ? ` · ${escapeHtml(c.category)}` : ''}</p>
+        ${f.state === 'now' ? `<span class="k-bar" style="margin-top:10px" aria-hidden="true"><i style="width:${Math.round(f.doneCount / f.total * 100)}%"></i></span>` : ''}
+        <div class="k-two"><a class="btn ${f.state === 'now' ? 'btn-accent' : 'btn-dark'}" href="${main[0]}">${main[1]}</a><a class="btn btn-light" href="${second[0]}">${second[1]}</a></div>
+      </div></article>`;
+  }
+
+  function rowHtml(c) {
+    const f = facts(c);
+    const look = courseLook(c, { size: 34, now: f.state === 'now' });
+    return `<li><a class="k-row" href="${f.href}"><span class="k-av ${look.cls}" ${look.attrs} aria-hidden="true">${look.html}</span>
+      <span class="k-rt"><b>${escapeHtml(c.title || 'Untitled course')}</b><small>${f.meta}</small></span>${f.state === 'now' ? '' : chipHtml(f.chip)}${icon('next', 18)}</a></li>`;
+  }
 
   function render() {
-    let courses = [...(activeRole ? inRole(activeRole) : allCourses)];
-    if (activeRole) courses.sort((a, b) => (Number(a.level) || 1) - (Number(b.level) || 1) || (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
-    if (category) courses = courses.filter(c => (c.category || '').toLowerCase() === category.toLowerCase());
+    const base = [...(activeRole ? inRole(activeRole) : allCourses)];
+    if (activeRole) base.sort((a, b) => (Number(a.level) || 1) - (Number(b.level) || 1) || (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+    base.sort((a, b) => RANK[stateOf(a)] - RANK[stateOf(b)]);
+    const inCat = (c) => (c.category || '').toLowerCase() === category.toLowerCase();
+    const count = (s) => base.filter(c => stateOf(c) === s).length;
+
+    // Filters: only the ones that would show something, and none at all when there's nothing to choose
+    const tabs = [['all', 'All', base.length], ['now', 'In progress', count('now')], ['new', 'New', count('new')], ['done', 'Finished', count('done')], ['cat', category, category ? base.filter(inCat).length : 0]]
+      .filter(([id, , n]) => id === 'all' || (n && (id === 'cat' || n < base.length)));
+    if (!tabs.some(([id]) => id === filter)) filter = 'all';
+    const box = document.getElementById('tabs');
+    box.hidden = tabs.length < 2;
+    box.innerHTML = tabs.map(([id, label, n]) => `<button type="button" data-filter="${id}" aria-pressed="${id === filter}">${escapeHtml(label)} ${n}</button>`).join('');
+
+    let courses = base.filter(c => filter === 'all' || (filter === 'cat' ? inCat(c) : stateOf(c) === filter));
     if (searchTerm) {
       const t = searchTerm.toLowerCase();
       courses = courses.filter(c => [c.title, c.description, c.category].some(x => (x || '').toLowerCase().includes(t)));
     }
-    courses.sort((a, b) => rank(a) - rank(b));
+    document.querySelectorAll('#view-tog button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === layout)));
+    document.getElementById('grid-area').innerHTML = !courses.length ? '<div class="empty"><h3>No courses match</h3><p>Try another word or filter.</p></div>'
+      : layout === 'list' ? `<ul class="k-list">${courses.map(rowHtml).join('')}</ul>`
+      : `<div class="k-grid">${courses.map(cardHtml).join('')}</div>`;
 
-    const note = document.getElementById('cat-note');
-    note.hidden = !category;
-    if (category) note.innerHTML = `Showing ${escapeHtml(category)} <button type="button">Show all</button>`;
-
-    document.getElementById('grid-area').innerHTML = courses.length
-      ? `<div class="grid-wrap"><div class="card-grid">${courses.map(c => courseCardHtml(c, {
-          demo: String(c.id).startsWith('demo-'),
-          enrollment: enrollmentsByCourse.get(c.id) || null
-        })).join('')}</div></div>`
-      : `<div class="empty-state"><div class="empty"><h3>No courses match</h3><p>Try another word or role.</p></div></div>`;
+    // Numbers and the "carry on" button: for learners who have started something, whatever the filter
+    const mine = allCourses.filter(c => enrollmentsByCourse.has(c.id));
+    const now = mine.filter(c => stateOf(c) === 'now');
+    const certs = [...enrollmentsByCourse.values()].filter(e => e.completed).length;
+    const tiles = document.getElementById('tiles');
+    tiles.hidden = !now.length && !certs;
+    tiles.innerHTML = `<div class="k-tile"><b>${now.length}</b><span>In progress</span></div>
+      <a class="k-tile" href="dashboard.html?tab=completed"><b>${certs}</b><span>Certificate${certs === 1 ? '' : 's'}</span></a>`;
+    const go = document.getElementById('go-btn');
+    go.hidden = !now.length;
+    if (now.length) { go.href = at(now[0], facts(now[0]).next); go.setAttribute('aria-label', `Continue ${now[0].title || 'your course'}`); }
   }
 
-  document.getElementById('cat-note').addEventListener('click', (e) => {
-    if (e.target.closest('button')) { category = ''; render(); }
-  });
-  document.getElementById('search-input').addEventListener('input', (e) => {
-    searchTerm = e.target.value.trim();
+  document.getElementById('search-btn').innerHTML = icon('search', 20);
+  document.getElementById('go-btn').innerHTML = icon('play', 22);
+  document.querySelector('[data-view="grid"]').innerHTML = icon('grid', 20);
+  document.querySelector('[data-view="list"]').innerHTML = icon('list', 20);
+  document.getElementById('view-tog').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-view]');
+    if (!b) return;
+    layout = b.dataset.view;
+    try { localStorage.setItem(VIEW_KEY, layout); } catch {}
     render();
   });
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-filter]');
+    if (b) { filter = b.dataset.filter; render(); }
+  });
+  const searchBox = document.getElementById('search-box'), searchInput = document.getElementById('search-input');
+  function openSearch(open) {
+    searchBox.hidden = !open;
+    document.getElementById('search-btn').setAttribute('aria-expanded', String(open));
+  }
+  document.getElementById('search-btn').addEventListener('click', () => {
+    openSearch(searchBox.hidden);
+    if (!searchBox.hidden) searchInput.focus();
+    else if (searchTerm) { searchTerm = searchInput.value = ''; render(); }
+  });
+  searchInput.addEventListener('input', () => { searchTerm = searchInput.value.trim(); render(); });
 
   // boot
   (async () => {
@@ -251,11 +338,11 @@
     const live = (await loadCourses()).filter(c => Array.isArray(c.lessons) && c.lessons.length > 0);
     allCourses = live.length ? live : SEED_COURSES;
     // Deep links from the home page: courses.html?q=billing or ?cat=Operations
-    searchTerm = (params.get('q') || '').trim();
-    document.getElementById('search-input').value = searchTerm;
+    searchTerm = searchInput.value = (params.get('q') || '').trim();
+    if (searchTerm) openSearch(true);
     const wanted = (params.get('cat') || '').toLowerCase();
     category = (wanted && categoriesFrom(allCourses).find(x => x.toLowerCase() === wanted)) || '';
-    document.getElementById('search-box').hidden = allCourses.length < 7 && !searchTerm;  // a short list needs no search
+    if (category) filter = 'cat';
     renderRoles();
     render();
   })();

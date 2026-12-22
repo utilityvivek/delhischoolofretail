@@ -168,6 +168,7 @@ export function freezesAvailable(game) {
 export function daysBetweenKeys(a, b) { return daysBetween(a, b); }
 
 const ICONS = {
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
   check: '<path d="M5 12.500l4.500 4.500L19 7.500" stroke-width="3"/>',
   play: '<path d="M7 5v14l12-7z" fill="currentColor"/>',
