@@ -404,7 +404,7 @@ export const POSTS = [
   "slug": "retail-salary-pf-esi-explained",
   "title": "Understanding your retail salary slip: fixed pay, incentives, PF and ESI explained simply",
   "date": "2026-08-12",
-  "updated": "2026-09-17",
+  "updated": "2026-12-22",
   "category": "Careers",
   "lang": "en"
  },
