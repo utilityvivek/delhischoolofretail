@@ -362,7 +362,7 @@ export const PersonRich: React.FC<{ style: PersonStyle; pose: PersonPose; x: num
       <g transform={`translate(0 ${n1(drop)}) rotate(0)`}>
         {/* legs are planted on the floor, so they are drawn before the body leans */}
         <g transform={`translate(0 ${n1(-0)})`}>{leg(farSide)}{leg(near as 'l' | 'r')}</g>
-        <g transform={`rotate(${n1(lean)} 0 ${hipY}) translate(0 ${n1(1.6 * Math.sin(pose.breathe ?? 0))})`}>
+        <g transform={`rotate(${n1(lean)} 0 ${hipY}) translate(0 ${(0.7 * Math.sin((pose.breathe ?? 0) * 0.8)).toFixed(2)})`}>
           {W1 ? A(farSide, true) : !foldFront ? A('l') : null}
           {arms === 'bag' && !(W1 && near === 'l') ? bagEl : null}
           {behind ? <g transform={headT}>{hairBack}</g> : null}
