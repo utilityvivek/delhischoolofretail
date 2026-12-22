@@ -14,6 +14,7 @@ import { Store } from './Huddle';
 import { DiaryPage } from './FirstWeek';
 import { ExitWay, ShopBack, ShopTable, StockRoom } from './StoreSets';
 import { ExitSign, FireCU, LadderProps, LiftCU, RestCU, Somebody, StockDoor, WetFloor } from './SafetySets';
+import { CertCU, Hospital, JarCU, SalaryMsgCU, SlipCU, SumCU } from './PaySets';
 import { BagsCU, BillCU, CashCU, LoginCU, MrpCU, PackingCU, ReturnCU, Road, TillCounter, UpiCU } from './CounterSets';
 import { BayCU, CrateCU, DailyBay, FifoCU, PackCU, PriceCU } from './ShelfSets';
 import { CartonRoom, DiaryCU, LabelCU, Mart, MartTable, MIRROR, PosCU, RosterCU, ShelfCU, TagCU } from './FullSets';
@@ -66,7 +67,7 @@ const Street: React.FC<{ fx: Fx }> = ({ fx }) => {
 
 const LX = 900, LW = 124, LT = FLOOR - 640;
 const Staff: React.FC<{ fx: Fx }> = ({ fx }) => {
-  const o = fx('locker'), phone = fx('phonein');
+  const o = fx('locker'), phone = fx('phonein'), second = fx('newname'); // newname: a second name goes up on locker 02
   return (
     <g>
       <Room width={1900} wall="#EEF1F2" floor="#DDE0E0" />
@@ -80,7 +81,7 @@ const Staff: React.FC<{ fx: Fx }> = ({ fx }) => {
           <g key={i}>
             <rect x={cx + 5} y={cy + 4} width={LW - 10} height={292} rx={6} fill={mine ? '#3A424C' : '#B8C2CC'} />
             {mine ? <g><rect x={cx + 5} y={cy + 196} width={LW - 10} height={9} fill="#5F6B78" /><g opacity={phone} transform={`translate(${cx + 58} ${cy + 164})`}><rect x={-19} y={-34} width={38} height={66} rx={7} fill={P.ink} /><rect x={-15} y={-28} width={30} height={52} rx={3} fill="#4B5D7C" /></g></g> : (
-              <g>{[0, 1, 2].map((k) => <rect key={k} x={cx + 34} y={cy + 30 + k * 14} width={LW - 68} height={5} rx={2.5} fill="#98A4B0" />)}<rect x={cx + 40} y={cy + 88} width={44} height={26} rx={5} fill={P.surface} /><text x={cx + 62} y={cy + 108} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={20} fill={P.inkSoft}>{String(i + 1).padStart(2, '0')}</text><circle cx={cx + LW - 24} cy={cy + 160} r={7} fill="#6F7C89" /></g>
+              <g>{[0, 1, 2].map((k) => <rect key={k} x={cx + 34} y={cy + 30 + k * 14} width={LW - 68} height={5} rx={2.5} fill="#98A4B0" />)}<rect x={cx + 40} y={cy + 88} width={44} height={26} rx={5} fill={P.surface} /><text x={cx + 62} y={cy + 108} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={20} fill={P.inkSoft}>{String(i + 1).padStart(2, '0')}</text>{i === 1 && second > 0.01 ? <g><rect x={cx + 5} y={cy + 4} width={LW - 10} height={292} rx={6} fill="#C5F82A" stroke="#7C8894" strokeWidth={3} opacity={Math.min(1, second * 3)} /><rect x={cx + 14} y={cy + 78} width={LW - 28} height={50} rx={6} fill={P.surface} opacity={Math.min(1, second * 3)} /><text x={cx + LW / 2} y={cy + 112} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={32} fill={P.ink} style={{ clipPath: `inset(-40% ${(1 - Math.max(0, second * 1.5 - 0.5)) * 104 - 4}% -40% -4%)` }}>Nikhil</text><circle cx={cx + 21} cy={cy + 164} r={7} fill={P.ink} /></g> : null}<circle cx={cx + LW - 24} cy={cy + 160} r={7} fill="#6F7C89" /></g>
             )}
           </g>
         );
@@ -184,10 +185,11 @@ export const Film: React.FC<{ scene: S }> = ({ scene }) => {
   const setEl: React.ReactNode = set === 'street' ? <Street fx={fx} /> : set === 'staff' ? <Staff fx={fx} /> : set === 'home' ? <Home /> : set === 'shop' ? <ShopBack fx={fx} /> : set === 'stock' ? <StockRoom fx={fx} /> : set === 'exit' ? <ExitWay fx={fx} frame={frame} />
     : set === 'mart' || set === 'kurtas' ? <Mart fx={fx} frame={frame} kurtas={set === 'kurtas'} /> : set === 'aisle' ? <Mart fx={fx} frame={frame} kurtas bay={<DailyBay fx={fx} />} /> : set === 'till' ? <Mart fx={fx} frame={frame} kurtas till={false} bay={<DailyBay fx={(n) => (n === 'fill' || n === 'front' ? 1 : 0)} />} /> : set === 'road' ? <Road fx={fx} frame={frame} />
     : set === 'safestore' ? <g><Mart fx={fx} frame={frame} kurtas bay={<DailyBay fx={(n) => (n === 'fill' || n === 'front' ? 1 : 0)} />} right={<StockDoor fx={fx} />} /><ExitSign /></g> : set === 'stockroom' || set === 'ladder' ? <CartonRoom fx={fx} /> : set === 'lift' ? <LiftCU fx={fx} frame={frame} /> : set === 'rest' ? <RestCU fx={fx} /> : set === 'fire' ? <FireCU fx={fx} frame={frame} />
+    : set === 'sum' ? <SumCU fx={fx} /> : set === 'salary' ? <SalaryMsgCU fx={fx} /> : set === 'slip' ? <SlipCU fx={fx} /> : set === 'jar' ? <JarCU fx={fx} /> : set === 'hospital' ? <Hospital fx={fx} /> : set === 'certificate' ? <CertCU fx={fx} />
     : set === 'packing' ? <PackingCU fx={fx} /> : set === 'mrp' ? <MrpCU fx={fx} /> : set === 'upi' ? <UpiCU fx={fx} frame={frame} /> : set === 'cash' ? <CashCU fx={fx} /> : set === 'bill' ? <BillCU fx={fx} /> : set === 'return' ? <ReturnCU fx={fx} /> : set === 'login' ? <LoginCU fx={fx} /> : set === 'bags' ? <BagsCU fx={fx} />
     : set === 'label' ? <LabelCU fx={fx} /> : set === 'pack' ? <PackCU fx={fx} /> : set === 'fifo' ? <FifoCU fx={fx} /> : set === 'bay' ? <BayCU fx={fx} /> : set === 'price' ? <PriceCU fx={fx} /> : set === 'crate' ? <CrateCU fx={fx} /> : set === 'cartons' ? <CartonRoom fx={fx} /> : set === 'tag' ? <TagCU fx={fx} frame={frame} /> : set === 'pos' ? <PosCU fx={fx} frame={frame} /> : set === 'shelf' ? <ShelfCU fx={fx} /> : set === 'roster' ? <RosterCU fx={fx} />
     : set === 'diary' ? <DiaryCU frame={frame} pages={(scene.pages ?? []).map((p) => ({ ...p, f: cueF(p), mark: p.mark && cueF(p.mark), strike: p.strike && cueF(p.strike), live: p.live?.map(cueF) }))} /> : <Shop />;
-  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary', 'label', 'pack', 'fifo', 'bay', 'price', 'crate', 'packing', 'mrp', 'upi', 'cash', 'bill', 'return', 'login', 'bags', 'lift', 'rest', 'fire'].includes(set); // close-ups: no people in the shot
+  const flat = ['tag', 'pos', 'shelf', 'roster', 'diary', 'label', 'pack', 'fifo', 'bay', 'price', 'crate', 'packing', 'mrp', 'upi', 'cash', 'bill', 'return', 'login', 'bags', 'lift', 'rest', 'fire', 'sum', 'salary', 'slip', 'jar', 'certificate'].includes(set); // close-ups: no people in the shot
   const here = ordered.filter((a) => !flat && (!a.in || a.in.includes(set)) && (!a.only || a.only.includes(tone)));
   const FILTER: Record<string, string | undefined> = { night: 'brightness(0.92) saturate(0.95)', dim: 'brightness(0.66) saturate(0.82)', flash: 'sepia(0.42) saturate(0.8) brightness(1.05)', evening: 'saturate(1.06)', cctv: 'grayscale(1) contrast(1.22) brightness(0.86)' };
   const full: React.CSSProperties = { position: 'absolute', inset: 0 };

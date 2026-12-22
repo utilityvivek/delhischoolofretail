@@ -407,6 +407,11 @@ they will need at work. Read every line for this before recording.
   Keep a clear gap between people in these scenes: nobody reaches over, behind or towards the person's face or body.
 - Safety sets are in `src/scenes/SafetySets.tsx` (`lift`, `ladder`, `safestore`, `stockroom`, `fire`, `rest`), `road` has a daylight look
   (`fx.noon`), tone `alarm`, overlay `three` (three words to keep), actor key `shake` (trembling hands), items `carton` and `water`.
+- Maa's voice is **Usha** `0ZjDCKQAZkSKq2ixUh7h`; Nikhil's is Dishant. Pay sets are in `src/scenes/PaySets.tsx` (`sum`, `salary`, `slip`,
+  `jar`, `hospital`, `certificate`). Rohit wears `rohitin` at home; Nikhil's first-day look is `nikhilday1`; `fx.newname` puts a second
+  name on the lockers.
+- A line that was recorded but isn't wanted stays in `lines` with `"unused": true`, so the rest of its take still matches.
+- Transcribe single short lines too: "Ji Maa" was heard as "Ji waah". Change the wording and record only that line in its own small take.
 - **Measure every file that comes back.** One piece of music arrived completely silent. Check the level of music and effects before mixing.
 - `scripts/scores/mixkit.py` places files at line and word times (`hit`, `bed`, `tune`, `dip`), ducks music 10 dB under the voice and
   writes `mix.mp3`. In the lesson: `"mixed": true, "music": "lessons/<slug>/mix.mp3", "musicVolume": 1`. Rerun it after any timing change.
@@ -414,6 +419,17 @@ they will need at work. Read every line for this before recording.
 - New film pieces: sets `kurtas` and `label`, tone `evening`, item `kurta`, overlays `call`, `timer`, `say` (the one line to learn by
   heart), `never` (answers held back, struck through), `lids` (seeing through someone's eyes), and `k`/`y` keys to come at the camera.
   Model: `first-customer`.
+
+### Complete sentences, no double meaning (owner rule, from lesson 8 of "Your First Week in a Store")
+
+Students must not be able to hear a second meaning in any line. For every line, spoken or on screen:
+
+- **Say the whole sentence**: who does it, to what, and the verb. No bare commands and no clipped replies. "Hilaakar dekhiye" becomes
+  "Carton uthaane se pehle uska wazan jaanchiye." "Aur paise?" becomes "Aur ilaaj ke paise kahan se aayenge?"
+- **Avoid verbs that are often twisted when they stand alone**: hilaana, daalna, nikaalna, pakadna, dabaana, ghusna, kholna, lena, dena,
+  karna. Use a precise word (jaanchna, jama karna, rakhna, sambhaalna) and always name the object.
+- Read the finished script once only for this, as a joking student would, before ordering voices. Headings, labels and lists on screen may
+  stay short, but must be clear by themselves.
 
 ### Story first (owner request, from lesson 2 of "Your First Week in a Store")
 

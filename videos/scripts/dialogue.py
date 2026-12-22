@@ -133,6 +133,7 @@ for i, l in enumerate(base['lines']):
 if base['lines']: voice.append((last_src + shift, narr[int(last_src * SR):int((base['lines'][-1]['end'] + .12) * SR)]))
 t = out[-1]['end'] if out else 0.0
 for ln in spec['lines']:
+    if ln.get('unused'): continue   # recorded, then left out of the lesson
     st = t + ln.get('gap', .35)
     if ln.get('chorus'):
         parts = [speak({**c, 'id': ln['id'], 'text': ln['text'], 'who': c['who']}, st + c.get('lag', 0)) for c in ln['chorus']]

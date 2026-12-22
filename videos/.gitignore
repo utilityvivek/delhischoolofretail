@@ -15,4 +15,5 @@ public/lessons/*/take*.mp3
 !public/lessons/shelf-ready/takes/
 !public/lessons/billing-counter/takes/
 !public/lessons/speak-up/takes/
+!public/lessons/pay-slip/takes/
 __pycache__/

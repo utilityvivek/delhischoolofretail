@@ -51,6 +51,7 @@ export type PersonStyle = {
   hairColor?: string;
   female?: boolean; // narrower shoulders, smaller shoes
   outfit?: Outfit; // default: polo for associates, tee for customers
+  tie?: string; // over a shirt
   accent?: string; // second colour: tee under a jacket, kurti embroidery
   turban?: string; // colour, with hair: 'turban'
   dupatta?: string; // colour of a dupatta draped over the shoulder
@@ -359,6 +360,7 @@ export const Person: React.FC<{ style: PersonStyle; pose: PersonPose; x: number;
             <path d={`M-26 ${topY - 2} L0 ${topY + 26} L-30 ${topY + 22} Z`} fill={tint(t, 0.5)} {...ol} />
             <path d={`M26 ${topY - 2} L0 ${topY + 26} L30 ${topY + 22} Z`} fill={tint(t, 0.5)} {...ol} />
             <rect x={-ww + 2} y={hipY + 2} width={(ww - 2) * 2} height={10} rx={3} fill={shade(style.bottom, 0.35)} />
+            {style.tie ? <path d={`M-9 ${topY + 20} L9 ${topY + 20} L6 ${topY + 36} L15 ${topY + 122} L0 ${topY + 142} L-15 ${topY + 122} L-6 ${topY + 36} Z`} fill={style.tie} /> : null}
           </g>
         );
       case 'tee':

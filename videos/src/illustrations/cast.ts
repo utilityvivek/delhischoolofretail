@@ -30,6 +30,7 @@ export const CAST: Record<string, PersonStyle> = {
   nehafirst: { role: 'customer', female: true, skin: P.skin[1], top: '#D9A441', bottom: '#3A3D45', hair: 'ponytail', outfit: 'shirt' },
   guard: { role: 'customer', skin: P.skin[0], top: '#66758A', bottom: '#2B2F38', hair: 'short', mustache: true, outfit: 'shirt', cap: '#2F3A4A', shoes: '#15171C' },
   maa: { role: 'customer', female: true, skin: P.skin[1], top: '#8FA89A', bottom: '#E6DCCB', hair: 'bun', hairColor: '#8D8780', outfit: 'kurti', accent: '#E8C27A', dupatta: '#F1E3C8', bindi: true, earrings: true },
+  nikhilday1: { role: 'customer', skin: P.skin[2], top: '#F4F4EE', bottom: '#2B3445', hair: 'side', glasses: true, outfit: 'shirt', watch: true, tie: '#33507A', shoes: '#15171C' }, // the shirt and tie from lesson 6
   // premium clients (luxury lessons, course 12): jewel tones, ivory, camel, navy; gold accents; no logos
   malini: { role: 'customer', premium: true, female: true, skin: P.skin[1], top: '#1F5C4A', bottom: '#E8DCC6', hair: 'bun', hairColor: '#A39C93', outfit: 'kurti', accent: '#C9A24B', dupatta: '#D8B46A', bindi: true, earrings: true, necklace: '#F2EEE6', handbag: '#7A4A2A', shoes: '#5A3A2A' },
   tanvi: { role: 'customer', premium: true, female: true, skin: P.skin[0], top: '#B98E62', bottom: '#2B2F38', hair: 'bob', hairColor: '#2A1F1A', outfit: 'jacket', accent: '#F4EFE6', earrings: true, watch: true, necklace: '#C9A24B', handbag: '#15171C', shoes: '#15171C' },
