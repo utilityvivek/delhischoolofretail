@@ -162,7 +162,7 @@ const FilmScene: React.FC<{ scene: S }> = ({ scene }) => {
     return {
       alive: true, mouth: lip ? 'talk' : 'neutral', open: lip?.open, wide: lip?.wide, happy: smooth((u) => value(a, 'happy', u, 0.35), T, 0.4),
       brow: smooth((u) => value(a, 'brow', u, 0), T, 0.3), nod: smooth((u) => value(a, 'nod', u, 0), T, 0.3) + 0.9 * Math.sin(T * 1.2 + seed * 7),
-      down: smooth((u) => value(a, 'down', u, 0), T, 0.24), shake: smooth((u) => value(a, 'shake', u, 0), T, 0.5), arms: list[i].arms, ...(i > 0 ? { from: list[i - 1].arms, t: ease((T - list[i].t) / 0.42) } : {}), item: item || undefined,
+      down: smooth((u) => value(a, 'down', u, 0), T, 0.24), shake: smooth((u) => value(a, 'shake', u, 0), T, 0.5), ...(rich ? { talkAmt: smooth((u) => (speaking(lesson, who, u) ? 1 : 0), T, 0.7) } : {}), arms: list[i].arms, ...(i > 0 ? { from: list[i - 1].arms, t: ease((T - list[i].t) / 0.42) } : {}), item: item || undefined,
       talkPhase: frame * 0.9 + seed * 20, walk: pl.walk, ...(rich && pl.walk !== undefined ? { dir: pl.dir, walkAmt: pl.dir ? pl.amt : 1, gait: pl.gait, stride: pl.stride || 205 } : {}), turn, gaze: gazeAt(T, seed), blink: blinkAt(T, seed), breathe: T * 1.9 + seed * 6,
       tilt: 1.5 * Math.sin(T * 0.55 + seed * 9), lean: pl.walk === undefined ? 0.5 * Math.sin(T * 0.75 + seed * 7) : 0,
     };

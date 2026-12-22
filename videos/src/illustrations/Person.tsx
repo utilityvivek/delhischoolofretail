@@ -45,6 +45,7 @@ export type PersonPose = {
   walkAmt?: number; // … how far into the walk (0 standing, 1 full stride) …
   gait?: number; // … 0 walking, 1 running …
   stride?: number; // … and the ground covered in one full cycle
+  talkAmt?: number; // detailed people: eases in and out around a spoken line, so the head never jumps
   shake?: number; // 0..1: hands that tremble around what they hold
   nod?: number; // head down (positive) a few units, for nodding along
   down?: number; // 0..1 eyes lowered: reading, folding, or not looking up

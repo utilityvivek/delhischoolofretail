@@ -430,6 +430,8 @@ Lessons without it keep the simple drawing, pixel for pixel.
 
 - **Face and hair stay as they were from the front (owner rule).** Extra detail appears only when someone turns to the side: ear, jaw, nose,
   the hair behind the ear, the arm of the glasses, a ponytail that trails. Don't add clips, flowers, strands or new eyes.
+- **The head stays calm while talking (owner rule).** Nod at most ±0.4 units, tilt at most ±0.7°, slower than once a second, easing in and
+  out with the line (`talkAmt`). Life comes from the mouth, eyes and hands, not from the head.
 - Sloping shoulders; hands with fingers, thumbs and nails; cloth with folds, collars, prints, borders, bangles, watches; name on the ID card.
   Per person extras go in `rich: { … }` in `cast.ts`, which the simple drawing ignores.
 - Walk: the feet stay planted (stride follows the distance covered), knees bend, arms swing against the legs, cloth and hair follow.
