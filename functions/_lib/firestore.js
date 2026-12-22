@@ -27,16 +27,31 @@ const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-'
 
 function pemToDer(pem) {
   const b64 = pem.replace(/-----[^-]+-----/g, '').replace(/\\n/g, '').replace(/\s+/g, '');
-  return Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+  const der = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  return pem.includes('BEGIN RSA PRIVATE KEY') ? pkcs1ToPkcs8(der) : der;
+}
+
+// importKey only reads PKCS#8. Google's keys are; Mux's are PKCS#1, the same
+// key without the wrapper that says "this is RSA", so add it.
+function pkcs1ToPkcs8(der) {
+  const len = (n) => [0x82, n >> 8, n & 255];
+  const rsa = [0x02, 1, 0, 0x30, 13, 0x06, 9, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 1, 1, 0x05, 0];
+  const body = [...rsa, 0x04, ...len(der.length), ...der];
+  return Uint8Array.from([0x30, ...len(body.length), ...body]);
+}
+
+/** JWT signed with a PEM private key (RS256). */
+export async function signJwt(claims, pem) {
+  const enc = (o) => b64url(new TextEncoder().encode(JSON.stringify(o)));
+  const unsigned = `${enc({ alg: 'RS256', typ: 'JWT' })}.${enc(claims)}`;
+  const key = await crypto.subtle.importKey('pkcs8', pemToDer(pem), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(unsigned));
+  return `${unsigned}.${b64url(new Uint8Array(sig))}`;
 }
 
 /** Signed JWT for the service account (exported for tests). */
-export async function signServiceJwt(sa, now = Math.floor(Date.now() / 1000)) {
-  const enc = (o) => b64url(new TextEncoder().encode(JSON.stringify(o)));
-  const unsigned = `${enc({ alg: 'RS256', typ: 'JWT' })}.${enc({ iss: sa.client_email, scope: SCOPE, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
-  const key = await crypto.subtle.importKey('pkcs8', pemToDer(sa.private_key), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(unsigned));
-  return `${unsigned}.${b64url(new Uint8Array(sig))}`;
+export function signServiceJwt(sa, now = Math.floor(Date.now() / 1000)) {
+  return signJwt({ iss: sa.client_email, scope: SCOPE, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }, sa.private_key);
 }
 
 async function accessToken(env) {
@@ -88,6 +103,15 @@ export function fromFields(fields) {
   const out = {};
   for (const [k, v] of Object.entries(fields || {})) out[k] = fromValue(v);
   return out;
+}
+
+/** Read one doc with a signed-in person's own token, so the security rules apply. Null if missing. */
+export async function readAs(env, token, path) {
+  const projectId = env.FIREBASE_PROJECT_ID || 'retail-learning-marketplace';
+  const res = await fetch(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${path}`, { headers: { Authorization: `Bearer ${token}` } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new HttpError(502, `Database error (${res.status})`);
+  return fromFields((await res.json()).fields);
 }
 
 /* ---------------------------------------------------------- client */

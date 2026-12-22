@@ -5,7 +5,7 @@
 // All in one transaction, so a double tap can never count twice.
 import { json, handle, requireUser, HttpError } from '../../_lib/auth.js';
 import { firestore, adminConfigured, inTransaction } from '../../_lib/firestore.js';
-import { newCertId, certName, gradeQuiz, cleanId, finishesAPath, certificateDoc } from '../../_lib/progress.js';
+import { newCertId, certName, gradeQuiz, cleanId, needsPayment, finishesAPath, certificateDoc } from '../../_lib/progress.js';
 import { applyEvent, backfillGame, boardRow, LEVELS } from '../../../js/game-rules.js';
 
 const MIN_GAP_MS = 10_000;  // a lesson can't be finished within 10 seconds of the last one
@@ -34,8 +34,7 @@ export const onRequestPost = handle(async ({ request, env }) => {
   await inTransaction(db, async (tx) => {
     const enrollment = await db.get(enrollPath, tx);
     if (!enrollment || enrollment.userId !== user.uid) throw new HttpError(403, 'Enroll in the course first');
-    // Paid courses count only once a payment or a sponsor has unlocked them
-    if (Math.round(Number(course.price) || 0) > 0 && !enrollment.paidAt && !enrollment.sponsorId) throw new HttpError(403, 'This is a paid course. Buy it or use a sponsor link first.');
+    if (needsPayment(course, enrollment)) throw new HttpError(403, 'This is a paid course. Buy it or use a sponsor link first.');
     const userDoc = (await db.get(`users/${user.uid}`, tx)) || {};
 
     const done = new Set(enrollment.completedLessons || []);

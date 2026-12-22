@@ -12,13 +12,13 @@ An AI-powered learning platform built for retail employees in India, on two addr
 - **Routing:** `functions/_middleware.js` sends a page asked for on the wrong address to the right one (old links and bookmarks keep working), opens the learner home at `app.delhischoolofretail.com/`, rewrites links between the two to full addresses, and keeps personal app pages out of search results. `_routes.json` keeps images, CSS and JS from going through it.
 - **Anywhere else** (your computer, `*.pages.dev` preview links) everything is served from one address, as before.
 - **Sign-in** happens only on the app. Learners signed in before the split sign in once more on the app. The app leaves a small `dsr_app` cookie (role only) on `.delhischoolofretail.com` so the website can show "Open my learning" instead of "Sign in".
-- **Firebase** handles sign-in and the database; **Bunny.net** hosts videos and files.
+- **Firebase** handles sign-in and the database; **Mux** hosts videos; **Bunny.net** hosts PDFs.
 
 ### Switching on app.delhischoolofretail.com (one time)
 The split is **off** until step 4, so the live site keeps working on one address while you set this up.
 1. **Cloudflare** → Workers & Pages → this project → **Custom domains** → **Set up a custom domain** → `app.delhischoolofretail.com` → Activate. (DNS on Cloudflare: the record is created for you.)
 2. **Firebase console** → Authentication → **Settings** → **Authorized domains** → **Add domain** → `app.delhischoolofretail.com`. Without this, Google sign-in on the app fails with `auth/unauthorized-domain`.
-3. **Bunny.net** (only if you set allowed referrers/domains on the video library or storage zone): add `app.delhischoolofretail.com` there too, or lesson videos won't play on the app.
+3. **Bunny.net** (only if you set allowed referrers/domains on the storage zone): add `app.delhischoolofretail.com` there too, or PDFs won't open on the app.
 4. **The switch:** Cloudflare → this project → **Settings** → **Variables and Secrets** → **Add** → type **Text**, name `APP_HOST`, value `app.delhischoolofretail.com` (Production) → Save → **Deployments** → **Retry deployment** on the latest one.
 5. Check: `delhischoolofretail.com/courses.html` should now open on `app.delhischoolofretail.com`, and `app.delhischoolofretail.com/` should open the learner home. To undo, delete the `APP_HOST` variable and retry the deployment.
 
@@ -89,25 +89,27 @@ If you skip this step, you'll see "missing or insufficient permissions" errors e
 
 ---
 
-## Instructor uploads (Bunny.net + R2)
+## Instructor uploads (Mux + Bunny.net + R2)
 
 Instructors can upload videos, PDFs and course images straight from the course editor.
 
-- **Videos** go from the browser directly to **Bunny Stream** (TUS upload, up to 4 GB). The server only hands out a 6-hour signed upload ticket.
+- **Videos** go from the browser directly to **Mux** (sent in chunks, up to 4 GB). The server only hands out a one-time upload address that works for 6 hours. The lesson stores `mux:<asset ID>`, which plays nothing by itself.
 - **PDFs** go through `/api/upload/file` into a **Bunny Storage** zone and are served from its Pull Zone (up to 50 MB).
 - **Images** (course hero images and company logos, up to 10 MB) go through the same endpoint into the **Cloudflare R2** bucket bound as `COURSE_IMAGES`, served from its custom domain. Until that binding exists they go to Bunny Storage like PDFs. Images uploaded earlier stay on Bunny and keep working.
-- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Bunny or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
+- **Deleting**: instructors can delete or replace what they uploaded. `/api/upload/delete` removes the file from Mux, Bunny or R2, and only for files the same instructor uploaded. Saved files are deleted only after the change is saved; deleting a lesson or course deletes its media too.
 - Every upload checks the caller's Firebase sign-in **and** that `users/{uid}.role == "instructor"`.
-- Server code lives in `functions/` (Cloudflare Pages Functions). Bunny keys are **never** in the website code.
+- Server code lives in `functions/` (Cloudflare Pages Functions). Mux and Bunny keys are **never** in the website code.
 
-**Setup (once):** Cloudflare dashboard → Workers & Pages → your Pages project → **Settings → Variables and Secrets** → add these for *Production* (use "Encrypt" for the two keys), then redeploy:
+**Setup (once):** Cloudflare dashboard → Workers & Pages → your Pages project → **Settings → Variables and Secrets** → add these for *Production* and *Preview* (use "Encrypt" for the ones marked secret), then redeploy:
 
-| Name | Where to find it in Bunny |
+| Name | Where to find it |
 |---|---|
-| `BUNNY_STREAM_LIBRARY_ID` | Stream → your library → API → *Video Library ID* |
-| `BUNNY_STREAM_API_KEY` *(secret)* | Stream → your library → API → *API Key* |
-| `BUNNY_STORAGE_ZONE` | Storage → your zone's name |
-| `BUNNY_STORAGE_PASSWORD` *(secret)* | Storage → your zone → FTP & API Access → *Password* |
+| `MUX_TOKEN_ID` | Mux → Settings → **Access Tokens** → Generate new token, with Mux Video **Read** and **Write** |
+| `MUX_TOKEN_SECRET` *(secret)* | Shown once, with the token ID |
+| `MUX_SIGNING_KEY` | Mux → Settings → **Signing Keys** → Generate new key, for Video, in the same Mux environment as the token. This is the key's ID |
+| `MUX_PRIVATE_KEY` *(secret)* | Shown once, with the signing key. Paste all of it (the long base64 text, or the contents of the `.pem` file) |
+| `BUNNY_STORAGE_ZONE` | Bunny → Storage → your zone's name |
+| `BUNNY_STORAGE_PASSWORD` *(secret)* | Bunny → Storage → your zone → FTP & API Access → *Password* |
 | `BUNNY_STORAGE_REGION` | Storage zone's main region code, e.g. `sg`, `uk`, `ny`. Leave empty for Falkenstein (DE). |
 | `BUNNY_CDN_HOST` | The Pull Zone hostname connected to the storage zone, e.g. `dsr-files.b-cdn.net` |
 | `FIREBASE_PROJECT_ID` | Optional; defaults to `retail-learning-marketplace` |
@@ -276,12 +278,14 @@ The Firestore rules prevent users from promoting themselves — role changes onl
 
 ## Lesson content URLs
 
-### Video lessons → Bunny.net Stream
+### Video lessons → Mux
 
-Paste **either** format — the player auto-converts:
+Upload them in the course editor. Videos are **private**: when a learner opens a lesson, `/api/video/play` checks they are enrolled (and have paid, if the course has a price) and returns a player address that works for 6 hours. Instructors can watch their own videos without enrolling. The access rules are in that file and `functions/_lib/mux.js`.
 
-- **Share/play URL:** `https://player.mediadelivery.net/play/<library>/<video>`
-- **Iframe embed URL:** `https://iframe.mediadelivery.net/embed/<library>/<video>`
+- **Who owns a video** is stored on Mux (the asset's *passthrough* field holds the uploader's uid), so an instructor can't show or delete someone else's.
+- **Video quality** follows your Mux account's default: *basic* on new accounts, which is free to upload. Change it in Mux → Settings.
+- **Making a new signing key?** Update both `MUX_SIGNING_KEY` and `MUX_PRIVATE_KEY` and redeploy before deleting the old one, or videos stop playing.
+- **Lessons from before the move** hold a Bunny Stream link (`https://iframe.mediadelivery.net/embed/<library>/<video>`) and still use Bunny's player. Those links are public. Replace each one from the course editor. Once none are left, remove the Bunny branch in `course.html` (`normalizeBunnyUrl`) and `functions/api/upload/delete.js`, `iframe.mediadelivery.net` in `_headers`, and the `BUNNY_STREAM_*` settings.
 
 ### PDF lessons
 
@@ -324,7 +328,7 @@ courses/{courseId} {
   instructorId, instructorName,
   lessons: [
     { id, type: 'video'|'pdf'|'quiz', title,
-      bunnyUrl?, duration?,
+      bunnyUrl?, duration?,       // video: mux:<asset ID> (older ones: a Bunny link); pdf: file URL
       quiz?: { question, optionA, optionB, correct } }
   ],
   createdAt

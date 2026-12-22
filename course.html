@@ -1051,6 +1051,7 @@ import {
 } from './js/firebase.js?v=20261016-a';
 import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr } from './js/util.js?v=20261222-b';
 import { sendLead } from './js/forms.js?v=20261021-a';
+import { isMux, mountVideo } from './js/video.js?v=20261222-c';
 import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 
 setupNav();
@@ -1240,6 +1241,12 @@ function render() {
     })).catch(err => { console.warn(err); pdfEl.innerHTML = pdfFallbackHtml(lesson.bunnyUrl); });
   }
 
+  const muxEl = document.getElementById('mux-video');
+  if (muxEl) {
+    const lesson = course.lessons[activeLessonIdx];
+    mountVideo(muxEl, { courseId, lessonId: lesson.id }, lesson.title);
+  }
+
   // Drawer toggle (mobile)
   document.getElementById('drawer-toggle')?.addEventListener('click', () => {
     const t = document.getElementById('drawer-toggle');
@@ -1427,6 +1434,8 @@ function renderPlayerView() {
     playerBody = renderPdfPlayer(lesson);
   } else if (lesson.type === 'quiz') {
     playerBody = renderQuiz(lesson, done);
+  } else if (isMux(lesson.bunnyUrl)) {
+    playerBody = `<div class="player-frame" id="mux-video"></div>`;  // filled in by mountVideo
   } else {
     const embedUrl = normalizeBunnyUrl(lesson.bunnyUrl || '');
     playerBody = `<iframe class="player-frame" src="${escapeHtml(embedUrl)}" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="${escapeHtml(lesson.title)}"></iframe>`;

@@ -38,6 +38,11 @@ export function cleanId(v, label) {
   return s;
 }
 
+/** Paid courses open only once a payment or a sponsor has unlocked them. */
+export function needsPayment(course, enrollment) {
+  return Math.round(Number(course.price) || 0) > 0 && !enrollment.paidAt && !enrollment.sponsorId;
+}
+
 /** True when finishing `course` completes every course in one of its role paths. */
 export async function finishesAPath(db, uid, course, courseId, enrollments) {
   const roles = Array.isArray(course.roles) ? course.roles : [];

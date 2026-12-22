@@ -1,15 +1,25 @@
 // POST /api/upload/delete  { url, key }
-// Deletes a video from Bunny Stream, a course image from R2 or a file from
-// Bunny Storage. Instructors can only delete what they uploaded: files live
-// under a folder named after their uid, and videos carry a key signed for
-// their uid at upload time.
-import { json, handle, requireInstructor, hmacHex, HttpError } from '../../_lib/auth.js';
+// Deletes a video from Mux, a course image from R2 or a file from Bunny
+// Storage. Instructors can only delete what they uploaded: files live under a
+// folder named after their uid, and Mux videos carry their uid. Videos from
+// before the move to Mux are on Bunny Stream, with a key signed for their uid.
+import { json, handle, requireInstructor, requireEnv, hmacHex, HttpError } from '../../_lib/auth.js';
+import { MUX_KEYS, mux, muxId } from '../../_lib/mux.js';
 
 const VIDEO_RE = /^https:\/\/iframe\.mediadelivery\.net\/(?:embed|play)\/(\d+)\/([0-9a-f-]{36})/i;
 
 export const onRequestPost = handle(async ({ request, env }) => {
   const { uid } = await requireInstructor(request, env);
   const { url = '', key = '' } = await request.json().catch(() => ({}));
+
+  const assetId = muxId(url);
+  if (assetId) {
+    requireEnv(env, MUX_KEYS);
+    const asset = await mux(env, `assets/${assetId}`);
+    if (asset && asset.passthrough !== uid) throw new HttpError(403, 'You can only delete videos you uploaded');
+    if (asset) await mux(env, `assets/${assetId}`, 'DELETE');
+    return json({ deleted: true });
+  }
 
   const video = String(url).match(VIDEO_RE);
   if (video) {

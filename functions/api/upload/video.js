@@ -1,36 +1,32 @@
-// POST /api/upload/video  { title }
-// Creates an empty video in Bunny Stream and returns a short-lived signature
-// so the browser can upload the file straight to Bunny over TUS. The Stream
-// API key never leaves the server.
-import { json, handle, requireInstructor, requireEnv, sha256Hex, hmacHex, HttpError } from '../../_lib/auth.js';
+// POST /api/upload/video  { title }     → { uploadId, uploadUrl }
+// POST /api/upload/video  { uploadId }  → { url } once Mux has the file, else { pending: true }
+// The browser sends the file straight to Mux using uploadUrl, a one-time
+// address that works for 6 hours. The Mux keys never leave the server.
+import { json, handle, requireInstructor, requireEnv, HttpError } from '../../_lib/auth.js';
+import { MUX_KEYS, mux } from '../../_lib/mux.js';
 
 export const onRequestPost = handle(async ({ request, env }) => {
-  requireEnv(env, ['BUNNY_STREAM_LIBRARY_ID', 'BUNNY_STREAM_API_KEY']);
+  requireEnv(env, MUX_KEYS);
   const { uid } = await requireInstructor(request, env);
+  const { title, uploadId } = await request.json().catch(() => ({}));
 
-  const { title } = await request.json().catch(() => ({}));
-  const cleanTitle = String(title || 'Untitled lesson').slice(0, 200);
-  const libraryId = env.BUNNY_STREAM_LIBRARY_ID;
+  if (uploadId) {
+    if (!/^[A-Za-z0-9]{1,128}$/.test(uploadId)) throw new HttpError(400, 'Bad upload');
+    const upload = await mux(env, `uploads/${uploadId}`);
+    if (!upload || upload.new_asset_settings?.passthrough !== uid) throw new HttpError(404, 'Upload not found');
+    if (upload.asset_id) return json({ url: `mux:${upload.asset_id}` });
+    if (upload.status !== 'waiting') throw new HttpError(502, `Mux could not use this file${upload.error?.message ? `: ${upload.error.message}` : ''}`);
+    return json({ pending: true });
+  }
 
-  const created = await fetch(`https://video.bunnycdn.com/library/${libraryId}/videos`, {
-    method: 'POST',
-    headers: { AccessKey: env.BUNNY_STREAM_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ title: cleanTitle })
+  const upload = await mux(env, 'uploads', 'POST', {
+    cors_origin: new URL(request.url).origin,
+    timeout: 6 * 60 * 60,  // enough for a large upload on a slow connection
+    new_asset_settings: {
+      playback_policies: ['signed'],
+      passthrough: uid,
+      meta: { title: String(title || 'Untitled lesson').slice(0, 200) }
+    }
   });
-  if (!created.ok) throw new HttpError(502, `Bunny Stream refused the video (${created.status})`);
-  const { guid: videoId } = await created.json();
-
-  // Signature valid for 6 hours: enough for a large upload on a slow connection
-  const expires = Math.floor(Date.now() / 1000) + 6 * 60 * 60;
-  const signature = await sha256Hex(`${libraryId}${env.BUNNY_STREAM_API_KEY}${expires}${videoId}`);
-
-  return json({
-    libraryId,
-    videoId,
-    expires,
-    signature,
-    // Proof of ownership, stored with the lesson so the uploader can delete it later
-    deleteKey: await hmacHex(env.BUNNY_STREAM_API_KEY, `delete:${uid}:${videoId}`),
-    embedUrl: `https://iframe.mediadelivery.net/embed/${libraryId}/${videoId}`
-  });
+  return json({ uploadId: upload.id, uploadUrl: upload.url });
 });
