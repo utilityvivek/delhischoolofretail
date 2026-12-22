@@ -33,7 +33,7 @@ export const Premium: React.FC<PremiumProps> = ({ data, from, rects = {} }) => {
   </g>;
   return (
     <AbsoluteFill style={{ background: C.ink, fontFamily: FONT, overflow: 'hidden' }}>
-      {shot === 0 && <Drift k={glide(c01((t + 0.4) / 5.4))} z={[1.0, 1.085]} o="47% 62%"><Pic n="A" />{f >= 57 && <Pic n={`pick/${String(Math.min(116, f)).padStart(3, '0')}`} style={{ maskImage: 'linear-gradient(90deg, transparent 36.4%, #000 39%)' }} />}</Drift>}
+      {shot === 0 && <Drift k={glide(c01((t + 0.4) / 5.4))} z={[1.0, 1.085]} o="47% 62%"><Pic n="A" />{f >= 57 && <Pic n={`pick/${String(Math.min(116, f)).padStart(3, '0')}`} style={{ maskImage: 'linear-gradient(90deg, transparent 36.4%, #000 39%)', opacity: c01((f - 56) / 5) }} />}</Drift>}
       {shot === 1 && <><Drift k={k} z={[1.0, 1.035]} o="38% 60%"><Pic n="B.bg" /><Mark n="B.tag" r={rects['B.tag']} k={wipe(5.03)} /></Drift>
         <Drift k={k} z={[1.02, 1.09]} x={[26, 0]} y={[14 * (1 - wipe(4.64, 0.7)), 0]} o="85% 60%"><Pic n="B.fg" /><Mark n="B.lab" r={rects['B.lab']} k={wipe(5.4)} /></Drift></>}
       {shot === 2 && <Drift k={k} z={[1.0, 1.06]} o="42% 55%"><Pic n="C.bg" /><Mark n="C.tag" r={rects['C.tag']} k={wipe(9.6)} /></Drift>}
