@@ -227,6 +227,8 @@ Some posts are in Hindi: their page says `lang="hi"`, they show in the **हि�
 
 To add a post: copy an existing post, change the text, title, description, dates, sources and cover, then add a card to `blog.html` (keep its `data-cat` topic), a line to `js/blog-posts.js` and an item to `blog/feed.xml`. Link to two or three related posts and get two older posts to link back. Give every post its own publish date. (Or ask Claude to generate it the same way the others were.)
 
+**Story posts** (the first three: `right-to-sit-shop-workers-india`, `big-bazaar-messy-on-purpose`, `toffee-instead-of-change-india`) tell one true story instead of explaining a topic. No contents box, no summary at the end. Use named people and places, real quotes, jumps in time, and say so when the facts are mixed or unknown. Never invent a person, a quote or a visit: every fact needs a source in the list.
+
 ## SEO, AdSense and the favicon
 
 - `/sitemap.xml` (`functions/sitemap.xml.js`) lists the website pages, blog posts, Courses, Practice lab and every live course, and is linked from `robots.txt`. Submit it in Google Search Console (verify the domain there through Cloudflare DNS).

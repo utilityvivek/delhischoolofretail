@@ -64,6 +64,7 @@
 .post-byline { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--muted); margin: 16px 0 22px; }
 .post-cover { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: #15171C; }
 .post-cover img { width: 100%; height: auto; }
+.post-cover + .prose { margin-top: 28px; } /* story posts have no contents box in between */
 .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; margin: 26px 0 6px; }
 .toc b { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .toc ol { margin: 8px 0 0 20px; display: grid; gap: 5px; font-size: 15.5px; color: var(--ink-soft); }

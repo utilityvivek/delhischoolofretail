@@ -1,6 +1,30 @@
 // Blog posts (made by the blog generator). Used by /sitemap.xml.
 export const POSTS = [
  {
+  "slug": "right-to-sit-shop-workers-india",
+  "title": "The right to sit: how Kerala’s saleswomen won a stool, and why many still stand",
+  "date": "2026-12-22",
+  "updated": "2026-12-22",
+  "category": "Careers",
+  "lang": "en"
+ },
+ {
+  "slug": "big-bazaar-messy-on-purpose",
+  "title": "Why Big Bazaar’s stores were messy on purpose, and what the mess couldn’t save",
+  "date": "2026-12-21",
+  "updated": "2026-12-22",
+  "category": "Visual merchandising",
+  "lang": "en"
+ },
+ {
+  "slug": "toffee-instead-of-change-india",
+  "title": "Toffee instead of change: why Indian shops did it, and whether UPI really ended it",
+  "date": "2026-12-20",
+  "updated": "2026-12-22",
+  "category": "Billing",
+  "lang": "en"
+ },
+ {
   "slug": "indian-retail-industry-overview",
   "title": "The Indian retail industry in 2026: market size, jobs, formats and the trends to watch",
   "date": "2026-10-27",
