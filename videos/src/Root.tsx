@@ -33,6 +33,8 @@ const calculateMetadata: CalculateMetadataFunction<LessonProps> = async ({ props
   const data = (await res.json()) as LessonT;
   data.slug = props.lesson;
   if ((props as { people?: 'detailed' }).people) data.people = (props as { people?: 'detailed' }).people;
+  const used = [...new Set(data.scenes.flatMap((q) => (q.type === 'shots' ? q.shots.map((x) => x.shot) : [])))]; // 3D lessons: where every part of a shot sits
+  if (used.length) data.shots3d = Object.fromEntries(await Promise.all(used.map(async (id) => [id, await fetch(staticFile(`lessons/${props.lesson}/3d/${id}/shot.json`)).then((r) => r.json()).catch(() => undefined)])));
   return { durationInFrames: totalFrames(data, FPS), props: { ...props, data } };
 };
 

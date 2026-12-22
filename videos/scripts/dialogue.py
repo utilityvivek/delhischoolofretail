@@ -110,6 +110,8 @@ def cut(ln):
         if b < a: a = max(0, b - .02)
     seg = x[int(a * SR):int(hard * SR)]; e = rms(seg); loud = np.nonzero(e > np.percentile(e, 90) * .05)[0]
     seg = seg[:int((loud[-1] + 6) * .02 * SR)].copy(); v = seg[np.abs(seg) > .02]; seg *= .105 / np.sqrt(np.mean(v ** 2))
+    if ln.get('radio'):   # a voice from a small speaker: only the middle of the sound, a little rough
+        q = np.fft.rfft(seg); hz = np.fft.rfftfreq(len(seg), 1 / SR); q *= np.clip((hz - 350) / 250, 0, 1) * np.clip((4200 - hz) / 900, 0, 1); seg = np.tanh(np.fft.irfft(q, len(seg)) * 14) * .16; seg *= .105 / np.sqrt(np.mean(seg[np.abs(seg) > .02] ** 2))
     f = int(.012 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f * 3:] *= np.linspace(1, 0, f * 3)
     return a, seg
 def norm(x): v = x[np.abs(x) > .02]; return x * (.105 / np.sqrt(np.mean(v ** 2)))
@@ -156,8 +158,9 @@ def walk(o, frm):
         if o['w'] == '$end': tt = ws[-1][2]
         else:
             hit = [x for x in ws if strip(x[0]).startswith(strip(o['w']))]
-            if len(hit) < o.get('n', 1): sys.exit(f"cue word {o['w']} not in {lid}: {[x[0] for x in ws]}")
-            tt = hit[o.get('n', 1) - 1][2 if o.get('end') else 1]
+            nth = o['n'] if isinstance(o.get('n'), int) else 1   # in 3D shots `n` can also be a part's name
+            if len(hit) < nth: sys.exit(f"cue word {o['w']} not in {lid}: {[x[0] for x in ws]}")
+            tt = hit[nth - 1][2 if o.get('end') else 1]
         o['delay'] = round(max(0, tt - start[lid] + o.get('pad', 0)), 2); cues += 1
     for v in o.values(): walk(v, frm)
 scenes = [json.loads(json.dumps(s)) for s in base['scenes']] + spec['scenes']

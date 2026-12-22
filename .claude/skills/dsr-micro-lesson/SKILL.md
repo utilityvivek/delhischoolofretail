@@ -429,16 +429,26 @@ they will need at work. Read every line for this before recording.
 - The owner wants the videos to feel **premium** to retail employees. Audit of lessons 3 to 8: about two thirds of the screen time shows people
   and one third shows the work itself (tag, slip, shelf, bill). The object close-ups are the best-looking shots.
 
-- **Premium direction (sample made, waiting for the owner's verdict; don't remake lessons yet):** the work itself in 3D (hands, products, tags, seen
-  through the employee's eyes), the original simple faces for the story in front of a softly blurred 3D store, lime only as a thin marker line.
-  Sources: `videos/scripts/three-d/` (Blender as a Python package) and `videos/src/premium/Premium.tsx` (composition `PremiumSample`, 25 fps).
-  Slow shots are layers (background, hand with product, marked version) that drift at different speeds; only real movement is rendered frame by frame.
-  Hands must never pass through products or shelves: leave a gap beside the item and bring the arm from the viewer's side. 3D faces looked like dolls: don't.
-- **Characters and store in 3D (10-second sample made, waiting for the owner's verdict):** `people3d.py` sculpts Rohit and Neha from their original
-  drawings; `store3d.py` is the store with the framed DSR poster; `talk3d.py` renders a talking shot as parts (body, head, 10 open mouths, 2 closed
-  smiles, eyes and brows, gesture frames) and `src/premium/Talk3D.tsx` (`Talk3DSample`) lets the voice pick the mouth, so a longer line in the same shot
-  needs no new rendering. A closed mouth always smiles a little: a flat line looks cold. Only Rohit and Neha exist in 3D; no walking yet.
-- The next course is "Billing Without Losses" (8 lessons, about 29 min; owner's outline, scripts still to be written). Not started; the owner says when.
+- **3D is the style (owner approved after two samples: "Go ahead build the full suite and then build 1st video").** See the next section.
+- The course being made is "Billing Without Losses" (8 lessons, about 29 min; owner's outline, the scripts are ours). Lesson 1: `open-the-counter`.
+
+### 3D lessons (owner approved; from lesson 1 of "Billing Without Losses")
+
+Everything on screen is 3D: products and hands close up, the store, and the cast sculpted from their original drawings. Model: `open-the-counter`.
+
+1. **Voices first**, as always: `dialogue.json`, `order.json`, `scripts/elevenlabs.py`, `scripts/dialogue.py`. `"radio": true` on a line makes a small speaker's voice.
+2. **Pictures the camera reads** (sheet, screens, phone, QR): one `kit/tex-<slug>.mjs` per lesson. First `node labels.mjs; node poster.mjs; node kit/tex-cast.mjs`.
+   QR codes are samples that say so; notes are plain drawings, never copies of real ones; no logos of real payment apps.
+3. **Shots**: one function per camera set-up in `kit/<lesson>.py` (model `open_counter.py`), using `kit/people.py` (14 people, hair, clothes, `POSE`, hand
+   shapes `HP`, `aim`, `inhand`), `kit/sets.py` (`behind`, `storefloor`, `counter`, `qr_stand`, `sound_box`, `pos`, `printer`, `scanner`, `notes`, `phone`,
+   `pen`, `handrig`) and `kit/camera.py` (`Shot`: `background`, `person`, `thing`, `state`, `seq`; `MOOD`). Needs Python 3.13 with `bpy` and `scikit-image` in its own venv.
+   Always run `draft` for every shot first (about 15 s each, four at a time), look at all of them, then `full` in the background: about 1 hour for 22 set-ups.
+4. **Edit**: a `shots` scene in `dialogue.json` (`src/scenes/Shots.tsx`): cuts, taps, ticks, moods and gestures each hang on a word. A set-up can be used many times.
+   Copy the finished shot folders to `public/lessons/<slug>/3d/` (not in git) before rendering.
+5. About 60% of the time shows the job through the employee's eyes, the rest shows faces. Lime only marks where to look.
+
+Learned the hard way: nothing may pass through anything (leave a gap, bring the arm from the viewer's side); things held up to the camera are rendered sharp
+(`sharp=True`); a closed mouth always has a mood, never a flat line; the hair's inner layer must stay clear of the mouth; the © line must not touch a price tag.
 
 ### Detailed characters (owner request, after lesson 8 of "Your First Week in a Store")
 

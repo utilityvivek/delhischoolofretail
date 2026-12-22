@@ -19,6 +19,7 @@ import { Recap } from './scenes/Recap';
 import { Story } from './scenes/Story';
 import { Huddle } from './scenes/Huddle';
 import { Film } from './scenes/Film';
+import { Shots } from './scenes/Shots';
 import { DressCode, Homework, PackBag, ShiftClock } from './scenes/FirstWeek';
 import { StoreMap, TenSeconds } from './scenes/StoreMap';
 import { Report } from './scenes/Report';
@@ -98,6 +99,7 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
     case 'story': return <Story scene={scene} />;
     case 'huddle': return <Huddle scene={scene} />;
     case 'film': return <Film scene={scene} />;
+    case 'shots': return <Shots scene={scene} />;
     case 'shiftclock': return <ShiftClock scene={scene} />;
     case 'packbag': return <PackBag scene={scene} />;
     case 'dresscode': return <DressCode scene={scene} />;
@@ -293,7 +295,7 @@ export const Lesson: React.FC<LessonProps> = ({ data, header, brand }) => {
                   </AbsoluteFill>
                 )}
               </DocShell>
-            ) : lesson.full && scene.type === 'film' ? (
+            ) : lesson.full && (scene.type === 'film' || scene.type === 'shots') ? (
               <SceneBody scene={scene} />
             ) : (
               <Shell>

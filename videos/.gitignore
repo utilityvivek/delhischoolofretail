@@ -20,3 +20,6 @@ __pycache__/
 
 # 3D layers of the premium sample: rendered by scripts/three-d, too big for git
 public/premium/
+
+# 3D lessons: the parts of every shot, rendered by scripts/three-d/kit
+public/lessons/*/3d/

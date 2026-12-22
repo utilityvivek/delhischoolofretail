@@ -1,0 +1,3 @@
+import sys; src=open(__import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '/open_counter.py').read(); sid=sys.argv[1]; sys.argv=['x','draft','1',sid]
+src=src.replace("os.path.dirname(os.path.abspath(__file__))",repr(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))).replace("\nDRAFT = sys","\n_r = Shot.run\ndef run(s, only=None):\n    bpy.context.view_layer.update(); print('PTS', json.dumps({k:[round(a*1920) for a in v] for k,v in s.m['pts'].items()})); [print('RECT', l[1], [round(a*1920) for a in s.rect(kids(l[2]) if l[0]=='thing' else l[2])]) for l in s.layers if l[0] in ('thing','state')]\nShot.run = run\nDRAFT = sys")
+exec(src)

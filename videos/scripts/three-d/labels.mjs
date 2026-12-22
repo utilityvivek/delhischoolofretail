@@ -1,5 +1,5 @@
 import {createRequire} from 'module'; import fs from 'fs'; const r=createRequire('/opt/node22/lib/node_modules/'); let pw; try{pw=r('playwright')}catch{pw=(await import('playwright')).default??await import('playwright')}
-const V=new URL('../../',import.meta.url).pathname, S=V+'scripts/three-d/work/', font=fs.readFileSync(V+'public/fonts/BricolageGrotesque.ttf').toString('base64'), logo=fs.readFileSync(V+'public/brand/logo.png').toString('base64');
+const V=new URL('../../',import.meta.url).pathname, S=V+'scripts/three-d/kit/', font=fs.readFileSync(V+'public/fonts/BricolageGrotesque.ttf').toString('base64'), logo=fs.readFileSync(V+'public/brand/logo.png').toString('base64');
 fs.mkdirSync(S+'tex',{recursive:true});
 const css=`@font-face{font-family:B;src:url(data:font/ttf;base64,${font});font-weight:200 800}*{box-sizing:border-box;margin:0}body{font-family:B;color:#17191E;letter-spacing:-.03em}`;
 const bars=(n,h)=>`<div style="display:flex;height:${h}px;align-items:stretch">`+Array.from({length:n},(_,i)=>`<i style="width:${[3,6,3,9,4,7][(i*7+i%5)%6]}px;background:${i%2?'transparent':'#17191E'}"></i>`).join('')+'</div>';

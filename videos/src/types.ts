@@ -56,6 +56,7 @@ export type Scene = SceneBase &
         acts?: (Cue & { who: string; arms: Arms })[]; // extra gestures
         moods?: (Cue & { who: string; hold: number; happy: number })[];
       }
+    | { type: 'shots'; quiet?: boolean; shots: Shot3D[] } // a 3D lesson (src/scenes/Shots.tsx)
     | {
         // a short acted film: actors, camera and props follow cue lists (src/scenes/Film.tsx)
         type: 'film';
@@ -1492,7 +1493,18 @@ export type Scene = SceneBase &
       }
   );
 
+// 3D lessons: one entry per camera shot, cut on the voice
+export type ShotCue = { at?: string; w?: string; pad?: number; n?: number; end?: boolean; delay?: number };
+export type ShotItem =
+  | { k: 'state'; n: string; on: ShotCue; off?: ShotCue; wipe?: number }
+  | { k: 'seq'; n: string; keys: (ShotCue & { to: number; dur?: number })[] }
+  | { k: 'thing'; n: string; x?: number; y?: number; r?: number; d?: number; still?: boolean; under?: boolean; keys?: (ShotCue & { x?: number; y?: number; r?: number; dur?: number; spring?: boolean })[]; states?: (ShotCue & { n: string })[] }
+  | { k: 'who'; n: string; as?: string; moods?: (ShotCue & { m: string })[]; seqs?: (ShotCue & { n: string; dur?: number; back?: ShotCue })[] };
+export type Shot3D = ShotCue & { shot: string; z?: [number, number]; o?: string; pan?: [number, number, number, number]; tone?: 'flash' | 'dim'; fade?: boolean; items?: ShotItem[]; over?: (ShotCue & { kind: 'term' | 'clock' | 'count' | 'chip'; text: string; sub?: string; side?: 'left' | 'right'; total?: number; every?: number; off?: ShotCue })[] };
+export type ShotInfo = { rects: Record<string, number[]>; people: Record<string, { moods: string[]; talks: boolean; pivot: number[] }>; seqs?: Record<string, number>; pts?: Record<string, number[]> };
+
 export type Lesson = {
+  shots3d?: Record<string, ShotInfo>; // filled in by the player from each shot's shot.json
   slug: string;
   title: string; // shown in the intro tag
   course: string; // tag header, e.g. "Customer handling"
