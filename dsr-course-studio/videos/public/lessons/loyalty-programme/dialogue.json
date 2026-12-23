@@ -405,8 +405,8 @@
  "scenes": [
   {
    "type": "shots",
+   "quiet": true,
    "from": "a1",
-   "slug": "loyalty-programme",
    "shots": [
     {
      "at": "a1",

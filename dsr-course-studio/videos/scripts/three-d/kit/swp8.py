@@ -71,7 +71,7 @@ def est(): # he enters the store with his bag, his cap and a message
     s = S_(); storefloor(-3.2); studio((0, 0, 1.0), 1.1); world(.36); STR = ((.24, -.50, .22), (-.62, -.22, .75), (.30, -.93, .10), 'grip'); a = joc_((-.25, 0, -.10), 7, arms=(STR, 'down'), full=True); a['look'] = .15; look((0, -9.8, 1.15), (.10, 0, .68), 52, (0, -.4, 1.2), 1.7); s.background(1920); s.person(a, False, ('calm', 'warm', 'smile', 'ask')); s.run(ONLY)
 def saleJ(): two_(RI, 'joshic', ('calm', 'warm', 'worry'), ('warm', 'calm', 'smile'), put=lambda: scanner((-.16, -.86, TOP), 20), ar=(SPK, 'down'), hold=lambda a, b: holdphone(b, SPK, 'm8_1'), tgt=.90)
 def saleM(): # the week's shopping, last month; today a small cake
-    def ck(s, a, b, q): s.gone = K_(q[1]); s.state('ck', s.all(), lambda: setattr(s, 'gone', K_(q[0])))
+    def ck(s, a, b, q): s.gone = K_(q[1]); s.state('ck', still_(s, a, b), lambda: setattr(s, 'gone', K_(q[0])))
     two_(RI, ME, ('warm', 'calm', 'worry', 'smile'), ('calm', 'worry', 'warm', 'smile'), put=lambda: (basket8(), cake8((.0, -.78, TOP), .92)), extra=ck)
 def joc(): close_('joshic', ('warm', 'calm', 'smile', 'worry'), z=1.46, lens=92)
 def jos(): close_('joshic', ('calm', 'sad', 'warm', 'smile'), z=1.46, lens=92)   # the lonely lines: a serious mouth

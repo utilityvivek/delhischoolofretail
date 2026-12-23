@@ -23,7 +23,7 @@ def park(row=True, cart=None, sg=3.30):
     row and [trolley((3.3 + .52 * i, 3.4 + .10 * i, FLOOR), 192, .92) for i in range(5)]; cart and trolley(*cart); sunlight((0, 0, 1.1), .95); area((0, -2, 5.5), (0, y, 1.5), 6, 420, '#FFF1DA'); world(.50, '#E6EEF2')
 # ---- people
 def saleK(): # Rohit and Kavita: every Sunday; on Friday the cookies are on the counter
-    def ck(s, a, b, q): s.gone = K_(q[1]); s.state('ck', s.all(), lambda: setattr(s, 'gone', K_(q[0])))
+    def ck(s, a, b, q): s.gone = K_(q[1]); s.state('ck', still_(s, a, b), lambda: setattr(s, 'gone', K_(q[0])))
     two_(RH, KA, ('calm', 'warm', 'worry', 'smile'), ('calm', 'warm', 'ask', 'smile'), put=lambda: (basket9(), packs9()), extra=ck)
 FLOORP = lambda: (storefloor(-3.5), studio((0, 0, 1.2), 1.1), world(.36))
 def saleD(): two_('dev', KA, ('warm', 'smile', 'calm'), ('calm', 'ask', 'warm', 'smile'), place=FLOORP, tgt=.95, dx=1.22, lens=66)
