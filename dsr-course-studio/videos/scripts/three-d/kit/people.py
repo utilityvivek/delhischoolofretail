@@ -56,7 +56,7 @@ def chain(P, pts, rs, k=.05):
     return d
 unit = lambda v: np.array(v, float) / np.linalg.norm(v)
 FLOOR = -2.45
-SKINS = {0: '#BE8763', 1: '#99684D', 2: '#D3A17E'}; HAIRC = '#1D1411'
+SKINS = {0: '#BE8763', 1: '#99684D', 2: '#D3A17E', 3: '#E6DCCB'}; HAIRC = '#1D1411'
 LOOK = {
     'rohit': dict(f=0, skin=1, hair='short', glasses=1, fit='polo', top='#1C1E24', trim='#30333C', leg='#4A4D57', shoe='#15171C', badge='Rohit', watch=1),
     'neha': dict(f=1, skin=1, hair='ponytail', fit='polo', top='#364256', trim='#4A586F', leg='#3A3D45', shoe='#6E4A3A', badge='Neha', ears=1, bangles=['#D9A441']),
@@ -103,7 +103,7 @@ def face(who, op, wide, happy):
         d = smin(head_sdf(P, f), ears(P), .035)
         if op > .06: d = smax(d, -np.maximum(mouth2d(P[..., 0], P[..., 2], op, wide, happy), P[..., 1] + .27), .012)
         return d
-    v, t = iso(fn, (-.64, -.60, .98), (.64, .56, 2.28), .0125); rgb = lambda h: np.array(lin(h)[:3]); base = rgb(SKINS[L['skin']]); pink = rgb({0: '#C2624A', 1: '#B4583F', 2: '#D9775C'}[L['skin']]); dark = base * .62; c = np.tile(base, (len(v), 1))
+    v, t = iso(fn, (-.64, -.60, .98), (.64, .56, 2.28), .0125); rgb = lambda h: np.array(lin(h)[:3]); base = rgb(SKINS[L['skin']]); pink = rgb({0: '#C2624A', 1: '#B4583F', 2: '#D9775C', 3: '#E6DCCB'}[L['skin']]); dark = base * .62; c = np.tile(base, (len(v), 1))
     for s in (-1, 1): w = np.exp(-(((v[:, 0] - s * .30) / .105) ** 2 + ((v[:, 2] - 1.43) / .062) ** 2)) * (v[:, 1] < 0) * .42; c += (pink - c) * w[:, None]
     w = np.exp(-(((np.abs(v[:, 0]) - .565) / .03) ** 2 + ((v[:, 1] + .012) / .045) ** 2 + ((v[:, 2] - 1.56) / .07) ** 2)) * .55; c += (dark - c) * w[:, None]; w = np.exp(-((v[:, 0] / .07) ** 2 + ((v[:, 2] - 1.488) / .05) ** 2)) * (v[:, 1] < 0) * .10; c += (pink - c) * w[:, None]
     idx = np.zeros(len(t))
@@ -226,7 +226,7 @@ def disc(R, c, d, r, h, m, n=48):
 # ---------------------------------------------------------------- clothes and the whole person
 def fabric(L): return printed(L['top'], L['print_']) if L.get('print_') else cloth(L['top'])
 def skin2(L): return M('skp%d' % L['skin'], SKINS[L['skin']], .47, .06, sss=.25)
-def nail_(L): return M('nail%d' % L['skin'], {0: '#DDB39A', 1: '#BE907A', 2: '#EBC6B0'}[L['skin']], .35, .3)
+def nail_(L): return M('nail%d' % L['skin'], {0: '#DDB39A', 1: '#BE907A', 2: '#EBC6B0', 3: '#DDD2C0'}[L['skin']], .35, .3)
 def torso(L, off=0.):
     f, fit = L['f'], L['fit']; w = .55 if f else .645
     def fn(P):

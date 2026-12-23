@@ -1,0 +1,288 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05
+ },
+ "lesson": {
+  "title": "Fashion: The Second Item",
+  "course": "Sales",
+  "lessonLabel": "Selling Without Pressure",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/fashion-second-item/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Dev": "Ketan M",
+  "Anjali": "Shivani",
+  "Mohan ji": "Danish",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "dev": "ejEbxInt9RlLEamjv6DW",
+   "anjali": "u85ZUJcrmMUUrog2JcvZ",
+   "mohan": "xZp4zaaBzoWhWxxrcAij"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इस store में, एक salesman है, जो कभी कुछ नहीं बोलता।",
+   "text": "Is store mein, ek salesman hai, jo kabhi kuch nahi bolta.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कभी, lunch break पर नहीं जाता। कभी, leave पर भी नहीं जाता।",
+   "text": "Kabhi, lunch break par nahi jaata. Kabhi, leave par bhi nahi jaata.",
+   "gap": 0.5
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फिर भी, सबसे ज़्यादा items, वही sell करता है।",
+   "text": "Phir bhi, sabse zyada items, wahi sell karta hai.",
+   "gap": 0.5
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह mannequin। क्योंकि यह, सिर्फ़ shirt नहीं दिखाता। Complete look दिखाता है।",
+   "text": "Yeh mannequin. Kyunki yeh, sirf shirt nahi dikhata. Complete look dikhata hai.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और देव? उसके हर bill में, सिर्फ़ एक item होता था।",
+   "text": "Aur Dev? Uske har bill mein, sirf ek item hota tha.",
+   "gap": 0.7
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उसे लगता था, कि second item suggest करना, customer पर pressure डालना है।",
+   "text": "Use lagta tha, ki second item suggest karna, customer par pressure daalna hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फिर, अंजलि आई। दो दिन बाद, उसका पहला interview था।",
+   "text": "Phir, Anjali aayi. 2 din baad, uska pehla interview tha.",
+   "gap": 1.2
+  },
+  {
+   "id": "n1",
+   "who": "anjali",
+   "take": "anjali",
+   "say": "मुझे, बिल्कुल यही look चाहिए। Complete.",
+   "text": "Mujhe, bilkul yahi look chahiye. Complete.",
+   "gap": 0.7,
+   "name": "Anjali"
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Coat, sweater, और muffler। पहली बार, देव के bill में, तीन items थे।",
+   "text": "Coat, sweater, aur muffler. Pehli baar, Dev ke bill mein, 3 items the.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पर fitting room का curtain, बहुत देर तक, close रहा।",
+   "text": "Par fitting room ka curtain, bahut der tak, close raha.",
+   "gap": 0.9
+  },
+  {
+   "id": "v1",
+   "who": "dev",
+   "take": "dev",
+   "say": "Ma'am, सब ठीक है?",
+   "text": "Ma'am, sab theek hai?",
+   "gap": 1.2,
+   "name": "Dev"
+  },
+  {
+   "id": "n2",
+   "who": "anjali",
+   "take": "anjali2",
+   "say": "Mannequin पर, यह look, perfect लगता है। पर इसमें, मैं कहीं, दिख ही नहीं रही।",
+   "text": "Mannequin par, yeh look, perfect lagta hai. Par isme, main kahin, dikh hi nahi rahi.",
+   "gap": 1.8,
+   "name": "Anjali"
+  },
+  {
+   "id": "v2",
+   "who": "dev",
+   "take": "dev",
+   "say": "Ma'am, आपका interview, किस city में है?",
+   "text": "Ma'am, aapka interview, kis city mein hai?",
+   "gap": 2.4,
+   "name": "Dev"
+  },
+  {
+   "id": "n3",
+   "who": "anjali",
+   "take": "anjali2",
+   "say": "Chennai में।",
+   "text": "Chennai mein.",
+   "gap": 0.7,
+   "name": "Anjali"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Chennai में, December में भी, गर्मी होती है। और यह, winter look था।",
+   "text": "Chennai mein, December mein bhi, garmi hoti hai. Aur yeh, winter look tha.",
+   "gap": 1.0
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Store का best salesman, सब कुछ दिखा सकता है। पर एक question, नहीं पूछ सकता।",
+   "text": "Store ka best salesman, sab kuch dikha sakta hai. Par ek question, nahi poochh sakta.",
+   "gap": 0.8
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Second item, fitting room के पास suggest कीजिए। वहाँ customer, ख़ुद को देख रहा होता है। और पहले, permission माँगिए।",
+   "text": "Second item, fitting room ke paas suggest kijiye. Wahan customer, khud ko dekh raha hota hai. Aur pehle, permission maangiye.",
+   "gap": 1.4
+  },
+  {
+   "id": "v3",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Ma'am, क्या मैं, एक suggestion दे सकता हूँ?",
+   "text": "Ma'am, kya main, ek suggestion de sakta hoon?",
+   "gap": 0.5,
+   "name": "Dev"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "फिर तीन बातें, match कीजिए। Colour। Occasion। और season।",
+   "text": "Phir 3 baatein, match kijiye. Colour. Occasion. Aur season.",
+   "gap": 0.7
+  },
+  {
+   "id": "v4",
+   "who": "dev",
+   "take": "dev2",
+   "say": "यह light blue shirt, आपने ख़ुद पसंद की थी। इसके साथ, navy colour, अच्छा लगेगा।",
+   "text": "Yeh light blue shirt, aapne khud pasand ki thi. Iske saath, navy colour, achha lagega.",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "v5",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Interview के लिए, blazer। और Chennai के लिए, light cotton।",
+   "text": "Interview ke liye, blazer. Aur Chennai ke liye, light cotton.",
+   "gap": 0.5,
+   "name": "Dev"
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "सिर्फ़ एक item। क्योंकि customer, mannequin नहीं है।",
+   "text": "Sirf ek item. Kyunki customer, mannequin nahi hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "n4",
+   "who": "anjali",
+   "take": "anjali2",
+   "say": "हाँ। अब, मैं दिख रही हूँ।",
+   "text": "Haan. Ab, main dikh rahi hoon.",
+   "gap": 1.8,
+   "name": "Anjali"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, तीन complete looks बनाइए। हर look में, colour, occasion, और season, match कीजिए।",
+   "text": "Aaj, 3 complete looks banaiye. Har look mein, colour, occasion, aur season, match kijiye.",
+   "gap": 1.8
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "कुछ दिन बाद, एक customer, mannequin के सामने, रुक गए।",
+   "text": "Kuch din baad, ek customer, mannequin ke saamne, ruk gaye.",
+   "gap": 1.5
+  },
+  {
+   "id": "o1",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "बेटा, यह complete look, मुझे मिल सकता है?",
+   "text": "Beta, yeh complete look, mujhe mil sakta hai?",
+   "gap": 0.9,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "v6",
+   "who": "dev",
+   "take": "dev3",
+   "say": "जी, sir। पर पहले बताइए, आपको जाना कहाँ है?",
+   "text": "Ji, sir. Par pehle bataiye, aapko jaana kahan hai?",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "o2",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "मेरी बेटी के, नए office।",
+   "text": "Meri beti ke, naye office.",
+   "gap": 1.2,
+   "name": "Mohan ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "manq",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

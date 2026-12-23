@@ -1,0 +1,73 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस store में, एक salesman है, जो कभी कुछ नहीं बोलता। [pause] [calm] कभी, lunch break पर नहीं जाता। कभी, leave पर भी नहीं जाता। [pause] [calm] फिर भी, सबसे ज़्यादा items, वही sell करता है। [pause] [warmly] यह mannequin। क्योंकि यह, सिर्फ़ shirt नहीं दिखाता। Complete look दिखाता है। [pause] [warmly] और देव? उसके हर bill में, सिर्फ़ एक item होता था। [pause] [calm] उसे लगता था, कि second item suggest करना, customer पर pressure डालना है। [pause] [warmly] फिर, अंजलि आई। दो दिन बाद, उसका पहला interview था। [pause] [warmly] Coat, sweater, और muffler। पहली बार, देव के bill में, तीन items थे। [pause] [calm] पर fitting room का curtain, बहुत देर तक, close रहा।"
+  },
+  "anjali": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[confident] मुझे, बिल्कुल यही look चाहिए। Complete."
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Ma'am, सब ठीक है? [pause] [warmly] Ma'am, आपका interview, किस city में है?"
+  },
+  "anjali2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] Mannequin पर, यह look, perfect लगता है। पर इसमें, मैं कहीं, दिख ही नहीं रही। [pause] [calm] Chennai में। [pause] [warmly] हाँ। अब, मैं दिख रही हूँ।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Chennai में, December में भी, गर्मी होती है। और यह, winter look था। [pause] [calm] Store का best salesman, सब कुछ दिखा सकता है। पर एक question, नहीं पूछ सकता। [pause] [confident] Second item, fitting room के पास suggest कीजिए। वहाँ customer, ख़ुद को देख रहा होता है। और पहले, permission माँगिए। [pause] [confident] फिर तीन बातें, match कीजिए। Colour। Occasion। और season। [pause] [confident] सिर्फ़ एक item। क्योंकि customer, mannequin नहीं है।"
+  },
+  "dev2": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Ma'am, क्या मैं, एक suggestion दे सकता हूँ? [pause] [warmly] यह light blue shirt, आपने ख़ुद पसंद की थी। इसके साथ, navy colour, अच्छा लगेगा। [pause] [warmly] Interview के लिए, blazer। और Chennai के लिए, light cotton।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, तीन complete looks बनाइए। हर look में, colour, occasion, और season, match कीजिए। [pause] [warmly] कुछ दिन बाद, एक customer, mannequin के सामने, रुक गए।"
+  },
+  "mohan": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] बेटा, यह complete look, मुझे मिल सकता है? [pause] [warmly] मेरी बेटी के, नए office।"
+  },
+  "dev3": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] जी, sir। पर पहले बताइए, आपको जाना कहाँ है?"
+  }
+ },
+ "sfx": {
+  "curtainopen": {
+   "text": "A heavy fabric fitting room curtain slides open on metal rings along a rail, one smooth pull, close, dry, no voices",
+   "seconds": 1.8
+  },
+  "fashionstore": {
+   "text": "Quiet clothing store in a mall, soft air conditioning, distant footsteps on a wooden floor, clothes hangers now and then very far away, no clear words, no music, steady",
+   "seconds": 10,
+   "loop": true
+  },
+  "seaside": {
+   "text": "Sunny Indian seaside city, gentle waves, light warm wind, one distant scooter, no voices, no music",
+   "seconds": 6
+  },
+  "fabric": {
+   "text": "A jacket is put on, soft cotton fabric rustle, one gentle pull at the collar, close, dry, no voices",
+   "seconds": 1.8
+  }
+ },
+ "music": {
+  "silentseller": {
+   "text": "Witty, elegant, slightly mysterious instrumental about a perfect salesman who never says a word, A minor turning to C major, 108 bpm. Upright bass and finger snaps, muted trumpet far away, vibraphone, light brushed drums. Stylish like a shop window, curious, never comic. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 48
+  },
+  "onequestion": {
+   "text": "Clear, friendly, tasteful modern instrumental for choosing clothes in three steps, F major, 100 bpm. Clean electric guitar, vibraphone, warm electric piano, round upright bass, light brushes. Confident, helpful, light. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "inthemirror": {
+   "text": "Warm, uplifting Indian acoustic instrumental about a young woman who recognises herself in the mirror before her first interview, D major, 88 bpm. Felt piano and nylon guitar play one simple hopeful melody, bansuri answers, soft strings open wide and proud in the second half, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Sincere, never heavy. No vocals.",
+   "seconds": 48
+  }
+ }
+}
