@@ -1,0 +1,88 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रोहित ने, एक phone की, सारी specifications बताईं। एक भी mistake नहीं की। [pause] [calm] सबने कहा, बहुत अच्छा। [pause] [calm] और phone, नहीं बिका। [pause] [warmly] उस दिन, रोहित की माँ, पहली बार, उसके store में आई थीं। अपने बेटे को, काम करते हुए देखने। [pause] [warmly] शर्मा जी चले गए। पर माँ, बहुत ख़ुश थीं।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] Sir, इसमें eight GB RAM है। Two fifty-six GB storage। Hundred and twenty hertz refresh rate। और five thousand mAh battery!"
+  },
+  "sharmaji": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] अच्छा। बहुत अच्छा। मैं, सोचकर बताऊँगा।"
+  },
+  "maa": {
+   "voice": "0ZjDCKQAZkSKq2ixUh7h",
+   "text": "[warmly] बहुत अच्छा बोला, बेटा! [pause] [calm] नहीं, बेटा। [pause] [warmly] क्योंकि, आप बोल रहे थे।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Thank you, माँ। आपको, समझ आया? [pause] [calm] तो आपने, अच्छा क्यों कहा?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रोहित को, शर्मा जी याद आए। उन्होंने भी, यही कहा था। बहुत अच्छा। [pause] [calm] Customer, यह नहीं कहते, कि समझ नहीं आया। वह, अच्छा कहते हैं। और चले जाते हैं।"
+  },
+  "maa2": {
+   "voice": "0ZjDCKQAZkSKq2ixUh7h",
+   "text": "[warmly] बेटा, यह RAM, क्या होता है? [pause] [warmly] ऐसे नहीं, बेटा। मुझे, मेरे kitchen से समझाइए। [pause] [warmly] तो पहले ही, ऐसे बोलिए ना, बेटा।"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] माँ, RAM मतलब, random access memory। [pause] [warmly] माँ, आपके stove पर, चार burner हैं। तो चार चीज़ें, एक साथ बन सकती हैं। RAM भी, यही करता है। Phone में, ज़्यादा काम, एक साथ, बिना रुके।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] हर specification को, एक simple line में बताइए। [pause] [confident] RAM। कितने काम, एक साथ। Storage। कितनी photos और videos। Refresh rate। Screen, कितनी smooth। Battery। एक charge में, कितनी देर। [pause] [confident] AC में, टन। कितना बड़ा room, cool होगा। Fridge में, litre। कितने लोगों का खाना। Mixer में, watt। कितनी power। और energy stars। Same size में, ज़्यादा stars, मतलब, कम बिजली। [pause] [confident] और जिससे customer की life में, कुछ change नहीं होता, उसे skip कीजिए। जैसे, processor का number। [pause] [confident] आज, eight specifications लिखिए। और हर एक के लिए, सिर्फ़ एक line का, benefit। [pause] [warmly] शाम को, store close हुआ। माँ, अभी भी, वहीं बैठी थीं।"
+  },
+  "rohit4": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Ma'am, इसमें आप, हज़ारों photos रख सकती हैं। और एक charge में, यह, पूरा दिन चलता है। [pause] [warmly] जी, ma'am। इतना simple। [pause] [warmly] माँ, आज, सच में समझ आया?"
+  },
+  "sunita": {
+   "voice": "JSZ6mrlwqYAjKBo9OVaS",
+   "text": "[warmly] बस? इतना simple?"
+  },
+  "maa3": {
+   "voice": "0ZjDCKQAZkSKq2ixUh7h",
+   "text": "[warmly] हाँ, बेटा। आपका RAM, full हो गया है। अब घर चलिए, और खाना खाइए।"
+  }
+ },
+ "sfx": {
+  "potput": {
+   "text": "A steel cooking pot is put on a gas burner grate, one clean soft metal sound, close, dry, no voices",
+   "seconds": 1.0
+  },
+  "clapmaa": {
+   "text": "One elderly woman claps softly and happily four times in a quiet room, close, no voices",
+   "seconds": 2.0
+  },
+  "flameon": {
+   "text": "A gas stove burner lights with one click and a soft whoosh, close, dry, no voices",
+   "seconds": 1.5
+  },
+  "cardflip": {
+   "text": "One thick paper card is turned over on a wooden counter, close, crisp, dry",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "proudson": {
+   "text": "Proud, bright, slightly funny instrumental: a son shows off in front of his mother, D major, 106 bpm. Pizzicato, clarinet, marimba, light tabla, santoor sparkle. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "didnotunderstand": {
+   "text": "Very quiet, tender instrumental with a small ache, B minor to D major, 68 bpm. Felt piano, soft bansuri far away, one cello note, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "fourburners": {
+   "text": "Warm kitchen instrumental: a clever simple idea grows step by step, D major, 98 bpm. Steel pot percussion, plucked strings, marimba, soft claps, santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 60
+  },
+  "ramfull": {
+   "text": "Loving, smiling finale between a mother and her grown-up son, D major, 82 bpm. Santoor and piano melody, warm strings, soft dholak, homely. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  }
+ }
+}

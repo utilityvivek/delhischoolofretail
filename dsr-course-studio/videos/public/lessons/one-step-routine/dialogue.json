@@ -446,8 +446,7 @@
        ]
       }
      ],
-     "over": [],
-     "tone": "flash"
+     "over": []
     },
     {
      "at": "a3",
@@ -497,8 +496,7 @@
        }
       }
      ],
-     "over": [],
-     "tone": "flash"
+     "over": []
     },
     {
      "at": "b1",
@@ -1728,9 +1726,32 @@
       1.05
      ],
      "o": "50% 45%",
-     "items": [],
+     "items": [
+      {
+       "k": "who",
+       "n": "arjunv",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "snehv",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
      "over": [],
-     "tone": "flash"
+     "fade": true
     },
     {
      "at": "h1",
@@ -1754,7 +1775,30 @@
       1.34
      ],
      "o": "92% 58%",
-     "items": [],
+     "items": [
+      {
+       "k": "who",
+       "n": "arjunv",
+       "moods": [
+        {
+         "at": "h2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "snehv",
+       "moods": [
+        {
+         "at": "h2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
      "over": []
     },
     {

@@ -42,7 +42,55 @@ VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'nikhil': 'sd5bV3QomAJtiGe812sZ', 'mee
 C, W_, F_ = '[calm] ', '[warmly] ', '[confident] '
 TAG = dict(a1=C, a2=C, a3=C, b1=W_, n1=F_, b2=W_, m1=W_, c1=C, m2=C, c2=C, m3=C, n2=C, m4=C, d1=C, d2=C, d3=C, d4=W_, e1=F_, e2=F_, e3=F_, n3=W_, s1=W_, n4=W_, g1=F_, h1=W_, n5=W_, m5=W_)
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'frg', (1, 1.05))]
+NI, ME, SU = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('nikhilstaff', 'meera', 'sunita')]
+SHOTS = [
+ # a hand in a fridge
+ shot({'at': 'a1'}, 'saleM', (1, 1.03), '55% 45%', [NI((far('a1'), 'warm')), ME((far('a1'), 'calm'))]),
+ shot(A('a1', 'अंदर', -.30), 'frh', (1, 1.05), '55% 45%'),
+ shot(A('a2', pad=-.40), 'nik', (1, 1.04), '50% 40%', [NI((far('a2'), 'calm'), (A('a2', 'पर', .1), 'warm'))]),
+ shot(A('a3', pad=-.40), 'frh', (1.06, 1.14), '50% 40%'),
+ # he explains everything
+ shot(A('b1', pad=-.65), 'meec', (1, 1.03), '50% 40%', [ME((far('b1'), 'warm'))], fade=True),
+ shot(A('b1', 'निखिल', -.25), 'saleM', (1, 1.03), '45% 42%', [NI((far('b1'), 'warm')), ME((far('b1'), 'warm'))]),
+ shot(A('n1', pad=-.35), 'nik', (1.02, 1.05), '50% 40%', [NI((far('n1'), 'smile'))]),
+ shot(A('n1', 'Three', -.20), 'frf', (1, 1.05), '55% 45%', [st('n1', far('n1'), A('n1', 'Double', -.10)), st('n2', A('n1', 'Double', -.10), A('n1', 'Inverter', -.10)), st('n3', A('n1', 'Inverter', -.10), A('n1', 'convertible', -.10)), st('n4', A('n1', 'convertible', -.10))]),
+ shot(A('b2', pad=-.40), 'saleM', (1.03, 1.07), '45% 42%', [NI((far('b2'), 'smile')), ME((far('b2'), 'calm'))]),
+ shot(A('m1', pad=-.45), 'meec', (1.02, 1.06), '50% 40%', [ME((far('m1'), 'warm'), (A('m1', 'सही', -.1), 'smile'))]),
+ # nine o'clock
+ shot(A('c1', pad=-.70), 'frd', (1, 1.05), '55% 45%', fade=True, tone='dim'),
+ shot(A('m2', pad=-.45), 'nite', (1, 1.03), '55% 42%', [NI((far('m2'), 'worry')), ME((far('m2'), 'worry'))], tone='dim'),
+ shot(A('m2', E, .30), 'frx', (1, 1.05), '45% 50%', tone='dim'),
+ shot(A('c2', 'Three', -.30), 'cak', (1, 1.05), '50% 55%', tone='dim'),
+ shot(A('m3', pad=-.40), 'meen', (1, 1.04), '50% 40%', [ME((far('m3'), 'sad'))], tone='dim'),
+ shot(A('n2', pad=-.40), 'niks', (1, 1.04), '50% 40%', [NI((far('n2'), 'worry'))], tone='dim'),
+ shot(A('m4', pad=-.45), 'meen', (1.05, 1.10), '50% 40%', [ME((far('m4'), 'calm'))], tone='dim'),
+ shot(A('m4', E, .60), 'niks', (1.05, 1.11), '50% 40%', [NI((far('m4'), 'worry'), (A('m4', E, 1.3), 'sad'))], tone='dim'),
+ # that day, seen again
+ shot(A('d1', pad=-.35), 'frh', (1, 1.08), '50% 45%', [st('k', A('d1', 'cake', -.12))], tone='flash'),
+ shot(A('d2', pad=-.40), 'nite', (1.05, 1.09), '60% 45%', [NI((far('d2'), 'sad')), ME((far('d2'), 'calm'))], tone='dim'),
+ shot(A('d3', pad=-.45), 'frd', (1, 1.05), '55% 45%', [st('o', A('d3', 'shelves', .10))], tone='dim'),
+ shot(A('d4', pad=-.45), 'frd', (1.05, 1.13), '46% 55%', [st('k', far('d4'))]),
+ # four questions
+ shot(A('e1', pad=-.60), 'nik', (1, 1.03), '50% 40%', [NI((far('e1'), 'warm'))], fade=True),
+ shot(A('e2', pad=-.40), 'q4', (1, 1.03), '50% 50%', [st('a', A('e2', 'कौन', -.12), A('e2', 'किस', -.10)), st('b', A('e2', 'किस', -.10), A('e2', 'कहाँ', -.10)), st('c', A('e2', 'कहाँ', -.10), A('e2', 'budget', -.12)), st('d', A('e2', 'budget', -.12))]),
+ shot(A('e3', pad=-.40), 'siz', (1, 1.05), '50% 50%', [st('b', A('e3', 'Fridge', -.10))]),
+ shot(A('e3', 'और', -.25), 'cak', (1.02, 1.08), '35% 50%'),
+ # an AC for the top floor
+ shot(A('n3', pad=-.60), 'saleS', (1, 1.02), '50% 42%', [NI((far('n3'), 'warm')), SU((far('n3'), 'calm'))], fade=True),
+ shot(A('s1', pad=-.35), 'sunc', (1, 1.03), '50% 40%', [SU((far('s1'), 'warm'))]),
+ shot(A('s1', 'top', -.35), 'act', (1, 1.05), '55% 50%', [st('a', far('s1'), A('s1', 'top', -.05)), st('b', A('s1', 'top', -.05))]),
+ shot(A('s1', 'दोपहर', -.20), 'sunc', (1.03, 1.06), '50% 40%', [SU((far('s1'), 'worry'))]),
+ shot(A('n4', pad=-.35), 'nik', (1, 1.03), '50% 40%', [NI((far('n4'), 'smile'))]),
+ shot(A('n4', 'Top', -.15), 'act', (1.03, 1.08), '60% 55%', [st('b', far('n4'), A('n4', 'cooling', -.35)), st('c', A('n4', 'cooling', -.35))]),
+ shot(A('n4', 'अब', -.25), 'saleS', (1.03, 1.06), '50% 42%', [NI((far('n4'), 'smile')), SU((far('n4'), 'smile'))]),
+ # the practice
+ shot(A('g1', pad=-.60), 'plan', (1, 1.05), '50% 45%', [st('p1', A('g1', 'four', -.15), A('g1', 'questions', .05)), st('p2', A('g1', 'questions', .05), A('g1', 'पूछिए', .0)), st('p3', A('g1', 'पूछिए', .0))], fade=True),
+ # she asks too
+ shot(A('h1', pad=-.70), 'cak', (1, 1.05), '40% 50%', fade=True),
+ shot(A('h1', 'और', -.25), 'nikp', (1, 1.03), '50% 40%', [NI((far('h1'), 'warm'))]),
+ shot(A('m5', pad=-.45), 'mehd', (1, 1.03), '50% 40%', [ME((far('m5'), 'warm'), (A('m5', 'four', .2), 'smile'))]),
+ shot(A('m5', E, .70), 'nikp', (1.03, 1.10), '50% 40%', [NI((far('m5'), 'warm'), (A('m5', E, 1.1), 'smile'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3')}, "lesson": {"title": "Ask Before You Explain", "course": "Electronics", "lessonLabel": "Electronics: Explain It Simply", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Nikhil": "Dishant", "Meera": "Gauri", "Sunita ji": "AB", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

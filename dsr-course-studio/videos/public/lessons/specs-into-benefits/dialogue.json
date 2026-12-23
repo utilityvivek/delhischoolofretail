@@ -1,0 +1,312 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Specs into Benefits",
+  "course": "Electronics",
+  "lessonLabel": "Electronics: Explain It Simply",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/specs-into-benefits/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Rohit": "Niraj",
+  "Sharma ji": "Sanjay",
+  "Maa": "Usha",
+  "Sunita ji": "AB",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "sharmaji": "PboFIQ6kckfADmG3UQYF",
+   "maa": "0ZjDCKQAZkSKq2ixUh7h",
+   "sunita": "JSZ6mrlwqYAjKBo9OVaS"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित ने, एक phone की, सारी specifications बताईं। एक भी mistake नहीं की।",
+   "text": "Rohit ne, ek phone ki, saari specifications batayin. Ek bhi mistake nahi ki.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "सबने कहा, बहुत अच्छा।",
+   "text": "Sabne kaha, bahut achha.",
+   "gap": 0.6
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और phone, नहीं बिका।",
+   "text": "Aur phone, nahi bika.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस दिन, रोहित की माँ, पहली बार, उसके store में आई थीं। अपने बेटे को, काम करते हुए देखने।",
+   "text": "Us din, Rohit ki Maa, pehli baar, uske store mein aayi thin. Apne bete ko, kaam karte hue dekhne.",
+   "gap": 1.3
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "Sir, इसमें eight GB RAM है। Two fifty-six GB storage। Hundred and twenty hertz refresh rate। और five thousand mAh battery!",
+   "text": "Sir, isme 8 GB RAM hai. 256 GB storage. 120 hertz refresh rate. Aur 5000 mAh battery!",
+   "gap": 0.8,
+   "name": "Rohit"
+  },
+  {
+   "id": "s1",
+   "who": "sharmaji",
+   "take": "sharmaji",
+   "say": "अच्छा। बहुत अच्छा। मैं, सोचकर बताऊँगा।",
+   "text": "Achha. Bahut achha. Main, soch kar bataunga.",
+   "gap": 0.8,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शर्मा जी चले गए। पर माँ, बहुत ख़ुश थीं।",
+   "text": "Sharma ji chale gaye. Par Maa, bahut khush thin.",
+   "gap": 0.9
+  },
+  {
+   "id": "m1",
+   "who": "maa",
+   "take": "maa",
+   "say": "बहुत अच्छा बोला, बेटा!",
+   "text": "Bahut achha bola, beta!",
+   "gap": 0.6,
+   "name": "Maa"
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Thank you, माँ। आपको, समझ आया?",
+   "text": "Thank you, Maa. Aapko, samajh aaya?",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "m2",
+   "who": "maa",
+   "take": "maa",
+   "say": "नहीं, बेटा।",
+   "text": "Nahi, beta.",
+   "gap": 1.2,
+   "name": "Maa"
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "तो आपने, अच्छा क्यों कहा?",
+   "text": "Toh aapne, achha kyun kaha?",
+   "gap": 1.3,
+   "name": "Rohit"
+  },
+  {
+   "id": "m3",
+   "who": "maa",
+   "take": "maa",
+   "say": "क्योंकि, आप बोल रहे थे।",
+   "text": "Kyunki, aap bol rahe the.",
+   "gap": 1.0,
+   "name": "Maa"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "रोहित को, शर्मा जी याद आए। उन्होंने भी, यही कहा था। बहुत अच्छा।",
+   "text": "Rohit ko, Sharma ji yaad aaye. Unhone bhi, yahi kaha tha. Bahut achha.",
+   "gap": 2.2
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Customer, यह नहीं कहते, कि समझ नहीं आया। वह, अच्छा कहते हैं। और चले जाते हैं।",
+   "text": "Customer, yeh nahi kehte, ki samajh nahi aaya. Woh, achha kehte hain. Aur chale jaate hain.",
+   "gap": 0.8
+  },
+  {
+   "id": "m4",
+   "who": "maa",
+   "take": "maa2",
+   "say": "बेटा, यह RAM, क्या होता है?",
+   "text": "Beta, yeh RAM, kya hota hai?",
+   "gap": 1.2,
+   "name": "Maa"
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "माँ, RAM मतलब, random access memory।",
+   "text": "Maa, RAM matlab, random access memory.",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "m5",
+   "who": "maa",
+   "take": "maa2",
+   "say": "ऐसे नहीं, बेटा। मुझे, मेरे kitchen से समझाइए।",
+   "text": "Aise nahi, beta. Mujhe, mere kitchen se samjhaiye.",
+   "gap": 0.8,
+   "name": "Maa"
+  },
+  {
+   "id": "r5",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "माँ, आपके stove पर, चार burner हैं। तो चार चीज़ें, एक साथ बन सकती हैं। RAM भी, यही करता है। Phone में, ज़्यादा काम, एक साथ, बिना रुके।",
+   "text": "Maa, aapke stove par, 4 burner hain. Toh 4 cheezein, ek saath ban sakti hain. RAM bhi, yahi karta hai. Phone mein, zyada kaam, ek saath, bina ruke.",
+   "gap": 1.4,
+   "name": "Rohit"
+  },
+  {
+   "id": "m6",
+   "who": "maa",
+   "take": "maa2",
+   "say": "तो पहले ही, ऐसे बोलिए ना, बेटा।",
+   "text": "Toh pehle hi, aise boliye na, beta.",
+   "gap": 0.8,
+   "name": "Maa"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "हर specification को, एक simple line में बताइए।",
+   "text": "Har specification ko, ek simple line mein bataiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "RAM। कितने काम, एक साथ। Storage। कितनी photos और videos। Refresh rate। Screen, कितनी smooth। Battery। एक charge में, कितनी देर।",
+   "text": "RAM. Kitne kaam, ek saath. Storage. Kitni photos aur videos. Refresh rate. Screen, kitni smooth. Battery. Ek charge mein, kitni der.",
+   "gap": 0.6
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "AC में, टन। कितना बड़ा room, cool होगा। Fridge में, litre। कितने लोगों का खाना। Mixer में, watt। कितनी power। और energy stars। Same size में, ज़्यादा stars, मतलब, कम बिजली।",
+   "text": "AC mein, ton. Kitna bada room, cool hoga. Fridge mein, litre. Kitne logon ka khaana. Mixer mein, watt. Kitni power. Aur energy stars. Same size mein, zyada stars, matlab, kam bijli.",
+   "gap": 0.7
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और जिससे customer की life में, कुछ change नहीं होता, उसे skip कीजिए। जैसे, processor का number।",
+   "text": "Aur jisse customer ki life mein, kuch change nahi hota, use skip kijiye. Jaise, processor ka number.",
+   "gap": 0.8
+  },
+  {
+   "id": "r6",
+   "who": "rohit",
+   "take": "rohit4",
+   "say": "Ma'am, इसमें आप, हज़ारों photos रख सकती हैं। और एक charge में, यह, पूरा दिन चलता है।",
+   "text": "Ma'am, isme aap, hazaaron photos rakh sakti hain. Aur ek charge mein, yeh, poora din chalta hai.",
+   "gap": 1.4,
+   "name": "Rohit"
+  },
+  {
+   "id": "u1",
+   "who": "sunita",
+   "take": "sunita",
+   "say": "बस? इतना simple?",
+   "text": "Bas? Itna simple?",
+   "gap": 0.8,
+   "name": "Sunita ji"
+  },
+  {
+   "id": "r7",
+   "who": "rohit",
+   "take": "rohit4",
+   "say": "जी, ma'am। इतना simple।",
+   "text": "Ji, ma'am. Itna simple.",
+   "gap": 0.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, eight specifications लिखिए। और हर एक के लिए, सिर्फ़ एक line का, benefit।",
+   "text": "Aaj, 8 specifications likhiye. Aur har ek ke liye, sirf ek line ka, benefit.",
+   "gap": 1.6
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "शाम को, store close हुआ। माँ, अभी भी, वहीं बैठी थीं।",
+   "text": "Shaam ko, store close hua. Maa, abhi bhi, wahin baithi thin.",
+   "gap": 1.7
+  },
+  {
+   "id": "r8",
+   "who": "rohit",
+   "take": "rohit4",
+   "say": "माँ, आज, सच में समझ आया?",
+   "text": "Maa, aaj, sach mein samajh aaya?",
+   "gap": 0.9,
+   "name": "Rohit"
+  },
+  {
+   "id": "m7",
+   "who": "maa",
+   "take": "maa3",
+   "say": "हाँ, बेटा। आपका RAM, full हो गया है। अब घर चलिए, और खाना खाइए।",
+   "text": "Haan, beta. Aapka RAM, full ho gaya hai. Ab ghar chaliye, aur khaana khaaiye.",
+   "gap": 1.0,
+   "name": "Maa"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

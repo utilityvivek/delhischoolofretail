@@ -1,0 +1,290 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Read the Labels",
+  "course": "Electronics",
+  "lessonLabel": "Electronics: Explain It Simply",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/read-the-labels/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Mohan ji": "Danish",
+  "Nikhil": "Dishant",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "mohan": "xZp4zaaBzoWhWxxrcAij",
+   "nikhil": "sd5bV3QomAJtiGe812sZ"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Mall के staff gate पर, मोहन जी, हर इंसान का, ID card check करते हैं।",
+   "text": "Mall ke staff gate par, Mohan ji, har insaan ka, ID card check karte hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज, उन्होंने एक iron का, ID card माँगा।",
+   "text": "Aaj, unhone ek iron ka, ID card maanga.",
+   "gap": 0.8
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और आज, पहली बार, उनकी uniform, press नहीं थी।",
+   "text": "Aur aaj, pehli baar, unki uniform, press nahi thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "m1",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "निखिल बेटा, इस iron का, ID card दिखाइए।",
+   "text": "Nikhil beta, is iron ka, ID card dikhaiye.",
+   "gap": 1.2,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "n1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "Sir, iron का भी, ID card होता है?",
+   "text": "Sir, iron ka bhi, ID card hota hai?",
+   "gap": 0.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m2",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "हर चीज़ का होता है, बेटा। देखिए।",
+   "text": "Har cheez ka hota hai, beta. Dekhiye.",
+   "gap": 0.6,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "निखिल ने, iron को, उल्टा किया। MRP था। Model number था। पर BIS mark की जगह, ख़ाली थी।",
+   "text": "Nikhil ne, iron ko, ulta kiya. MRP tha. Model number tha. Par BIS mark ki jagah, khaali thi.",
+   "gap": 0.9
+  },
+  {
+   "id": "n2",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "Sir, यह new stock है। शायद, printing में रह गया होगा।",
+   "text": "Sir, yeh new stock hai. Shayad, printing mein reh gaya hoga.",
+   "gap": 0.9,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m3",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "बेटा, मैं gate पर, शायद बोलने पर, किसी को अंदर नहीं आने देता।",
+   "text": "Beta, main gate par, shayad bolne par, kisi ko andar nahi aane deta.",
+   "gap": 1.0,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "निखिल ने, पूरा stock check किया। बीस iron आए थे। किसी पर भी, BIS mark नहीं था। और shelf पर, सिर्फ़ उन्नीस थे।",
+   "text": "Nikhil ne, poora stock check kiya. 20 iron aaye the. Kisi par bhi, BIS mark nahi tha. Aur shelf par, sirf 19 the.",
+   "gap": 1.2
+  },
+  {
+   "id": "n3",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "एक iron, कल शाम बिक गया। पता नहीं, किसने ख़रीदा।",
+   "text": "Ek iron, kal shaam bik gaya. Pata nahi, kisne khareeda.",
+   "gap": 0.9,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m4",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "मैंने, बेटा।",
+   "text": "Maine, beta.",
+   "gap": 1.8,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "कल रात, मोहन जी ने, label पढ़ा। और iron, switch on नहीं किया।",
+   "text": "Kal raat, Mohan ji ne, label padha. Aur iron, switch on nahi kiya.",
+   "gap": 2.0
+  },
+  {
+   "id": "n4",
+   "who": "nikhil",
+   "take": "nikhil3",
+   "say": "Sorry, sir। मुझे, shelf पर रखने से पहले, check करना चाहिए था।",
+   "text": "Sorry, sir. Mujhe, shelf par rakhne se pehle, check karna chahiye tha.",
+   "gap": 1.1,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m5",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "आप store के gate हैं, बेटा। मैं, mall का।",
+   "text": "Aap store ke gate hain, beta. Main, mall ka.",
+   "gap": 0.9,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उसी दिन, सारे iron, shelf से हट गए। Company को वापस गए। और मोहन जी को, पूरा refund मिला।",
+   "text": "Usi din, saare iron, shelf se hat gaye. Company ko wapas gaye. Aur Mohan ji ko, poora refund mila.",
+   "gap": 1.2
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Electronics को, shelf पर रखने से पहले, five चीज़ें check कीजिए।",
+   "text": "Electronics ko, shelf par rakhne se pehle, 5 cheezein check kijiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "One। BIS mark, या registration number। Two। Energy star label। Three। MRP। Four। Model और year। Five। Warranty card।",
+   "text": "One. BIS mark, ya registration number. Two. Energy star label. Three. MRP. Four. Model aur year. Five. Warranty card.",
+   "gap": 0.6
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Star label, हर product पर नहीं होता। पर TV, fridge और AC पर, ज़रूर देखिए।",
+   "text": "Star label, har product par nahi hota. Par TV, fridge aur AC par, zaroor dekhiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और जिस product के लिए, BIS ज़रूरी है, उसे BIS mark के बिना बेचना, illegal है।",
+   "text": "Aur jis product ke liye, BIS zaroori hai, use BIS mark ke bina bechna, illegal hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "n5",
+   "who": "nikhil",
+   "take": "nikhil3",
+   "say": "Sir, यह नया iron। और यह, इसका ID card।",
+   "text": "Sir, yeh naya iron. Aur yeh, iska ID card.",
+   "gap": 1.4,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m6",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "BIS mark। MRP। Model। Warranty card।",
+   "text": "BIS mark. MRP. Model. Warranty card.",
+   "gap": 0.8,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "m7",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "ठीक है। यह, अंदर आ सकता है।",
+   "text": "Theek hai. Yeh, andar aa sakta hai.",
+   "gap": 1.1,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, three products चुनिए। और हर एक पर, यह five चीज़ें ढूँढिए।",
+   "text": "Aaj, 3 products chuniye. Aur har ek par, yeh 5 cheezein dhoondhiye.",
+   "gap": 1.6
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अगली सुबह, मोहन जी की uniform, फिर से, perfect थी।",
+   "text": "Agli subah, Mohan ji ki uniform, phir se, perfect thi.",
+   "gap": 1.6
+  },
+  {
+   "id": "m8",
+   "who": "mohan",
+   "take": "mohan4",
+   "say": "Good morning, बेटा। ID card दिखाइए।",
+   "text": "Good morning, beta. ID card dikhaiye.",
+   "gap": 0.8,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "n6",
+   "who": "nikhil",
+   "take": "nikhil4",
+   "say": "Sir, आप तो मुझे, रोज़ देखते हैं!",
+   "text": "Sir, aap toh mujhe, roz dekhte hain!",
+   "gap": 0.6,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m9",
+   "who": "mohan",
+   "take": "mohan4",
+   "say": "हाँ, बेटा। पर check भी, रोज़ करता हूँ।",
+   "text": "Haan, beta. Par check bhi, roz karta hoon.",
+   "gap": 0.8,
+   "name": "Mohan ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
