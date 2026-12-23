@@ -155,6 +155,16 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **tag**: Plastic price tag snapping into a shelf rail, one small crisp click
 - effect **drop**: Light biscuit packet dropped into an empty plastic crate, single soft hollow thump
 
+## soft-closing
+
+- music **unsaid** (46 s): Tender, shy, romantic instrumental about two good friends who love each other and have never said it, E flat major with small turns to C minor, 84 bpm. Solo nylon guitar and soft santoor share one simple melody that is easy to remember, felt piano, warm upright bass, very light brushes. A small smile and a held breath. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.
+- music **hotorcold** (50 s): Light, playful, friendly modern instrumental, B flat major, 102 bpm. Vibraphone, muted electric guitar, round upright bass, soft electric piano, finger snaps, light brushed drums. One small question makes a big decision easy. Starts immediately at full level, no silent intro. Even energy, elegant, slightly smiling. Leaves room for a speaking voice. No vocals.
+- music **hamaraghar** (46 s): Warm romantic Indian instrumental about two shy people who finally say yes, E flat major, 80 bpm. Felt piano and nylon guitar begin with one simple tender melody, a bansuri flute answers, soft strings open up wide and happy in the second half, light tabla, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Intimate, hopeful, never heavy. No vocals.
+- effect **ringput**: A small gold ring is put back into a velvet ring stand on a wooden counter, one tiny soft metallic tick and soft fabric, very close, dry, quiet, no voices
+- effect **boxopen**: A small velvet jewellery box is opened slowly, its tiny spring hinge gives one soft click, very close, dry, quiet, no voices
+- effect **icecup**: Ice cubes and cold coffee poured into a plastic takeaway cup, short, then the cup is put down on a counter, close, dry, no voices
+- effect **cafe**: Small quiet coffee counter in a shopping mall, a soft espresso machine in the background, low far away murmur, no clear words, no music, steady
+
 ## speak-up
 
 - music **question** (32 s): Very sparse, quiet underscore, B minor, 66 bpm. One soft felt piano playing a small unfinished question of four notes, long silences, a low warm cello note underneath. Gentle, worried, human, never scary. No drums. Room for a speaking voice. No vocals.
