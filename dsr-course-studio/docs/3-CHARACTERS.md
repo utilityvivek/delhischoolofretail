@@ -43,3 +43,7 @@ only ever a hand or a back, never one of the cast.
 - **Pihu** (`pihu`, voice "Mini" `nUX4UWK0Tf1qh5zvFZWR`): Kavita's daughter, about 7. Build her with `child(...)` in `kit/swp3.py`: two hair buns with ribbons, yellow dance dress. `child=1` in `LOOK` gives a child's body. Danced on stage for the first time at the school's Annual Day.
 - **Kavita** missed that dance because her camera had no memory card. She was not angry; she asked one question. Her sitting room: `home()` in `kit/swp3.py`.
 - **Arjun** left without a camera because Nikhil pushed a bag, a tripod and a cleaning kit. **Sneha** bought a torch and said no to batteries; Nikhil did not ask twice.
+- **Rohit** believed that showing the lower-price option insults a customer. He keeps a diary; three rules in it: show both options, explain the difference in simple words, let the customer choose.
+- **Maa** (`maa`, voice Usha) is Rohit's mother from now on. She lives alone in another city, needs one small bowl of chutney a day, and calls him "beta" and "aap". Her kitchen: `kitchen()` in `kit/swp4.py`. She has the simple 500 watt mixer.
+- **Sunita ji** (`sunita` in `kit/swp4.py`, voice AB `JSZ6mrlwqYAjKBo9OVaS`): a grandmother with round glasses, plum kurti, pale dupatta. She put her grandson's tiffin box back because the mixer cost too much, and said nothing.
+- **Meera**: 6 people at home; chose the 750 watt mixer herself.
