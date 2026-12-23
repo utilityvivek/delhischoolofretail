@@ -3,6 +3,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); THREADS = int(sys.argv[2]); OUT = os.environ.get('SHOTS', HERE + '/shots') + '/'
 DRAFT = sys.argv[1] == 'draft'; SLUG = 'upselling-without-pushing'; ID = sys.argv[3]; ONLY = sys.argv[4].split(',') if len(sys.argv) > 4 else None; os.makedirs(OUT + 'draft', exist_ok=True)
 for q in ('people', 'sets', 'camera'): exec(open(f'{HERE}/{q}.py').read())
+GOODS = 'electronics'   # a mixer grinder is sold in an electronics and appliances store
 def S_(W=1920): return Shot(SLUG, ID, 4 if DRAFT else 12, 640 if DRAFT else W, DRAFT)
 def table(y=-1.15, d=1.1, w=6.): box('ct', (w, d, .09), (0, y, TOP - .045), oak('oakt', '#B58F64', '#CDA97C', '#C19B6E'), .02)
 def back(**k): behind(**k); area((0, -1.2, 5.6), (0, 3.2, 1.2), 5, 260, '#FFEFD8', 2.5); world(.34)
@@ -32,7 +33,7 @@ def holdphone(p, P, file): wr, x, n = [np.array(q, float) * (-1, 1, 1) for q in 
 SPK = ((.33, -.60, .30), (-.92, -.12, .20), (.10, -.97, .12), 'grip')   # the phone in front of her: the speaker is on
 def othershop(): # a store in another city: blue-grey, not ours, no poster
     box('ow', (24, .2, 14), (0, 3.4, 1.5), M('owm', '#9FB0BC', .9), 0); area((0, -1.2, 5.6), (0, 3.2, 1.2), 5, 230, '#EAF2FF', 2.5); world(.34, '#DDE4EA'); cs = ('#C9603F', '#E9E5DB', '#3C567E', '#D49D3A')
-    for z in (.02, 1.25): box('os', (9, .62, .08), (0, 3.0, z), PALE); [box('obx', (.62, .42, .74 + .08 * (i % 2)), (-4 + i * .82, 2.98, z + .42 + .04 * (i % 2)), M('ob%d' % ((i + int(z)) % 4), cs[(i + int(z)) % 4], .7), .02) for i in range(11)]
+    for z in (.02, 1.25): box('os', (9, .62, .08), (0, 3.0, z), PALE); [egoods((-4 + i * .80, 2.96, z + .04), i * 3 + int(z * 2), 1.15) for i in range(11)]
 def kitchen(): # Maa's kitchen, evening
     box('kw', (24, .1, 14), (0, 2.4, 1.5), M('kwm', '#D8C6A2', .9), 0); [box('kt', (.40, .03, .40), (-3.9 + .42 * i, 2.33, .0 + .42 * j), M('ktl%d' % ((i + j) % 2), ('#E8E0CE', '#CFDAD0')[(i + j) % 2], .3, .3), .008) for i in range(20) for j in range(2)]; box('ks', (7.4, .42, .07), (0, 2.12, 1.35), OAK, .01)
     for i, c in enumerate(('#B5562E', '#C8973C', '#7A8F4E', '#8E4A3A', '#D9C39A', '#5F7F6B', '#B5562E', '#C8973C', '#7A8F4E')): x = -3.2 + .8 * i; lathe('kj', [(0, 0), (.17, 0), (.18, .02), (.18, .40), (.15, .44)], M('kj' + c, c, .35, .4), None, 40).location = (x, 2.1, 1.39); lathe('kl', [(.165, .43), (.165, .52), (0, .53)], M('mxst', '#C6CAD0', .22, .3, metal=1.), None, 40).location = (x, 2.1, 1.39)
@@ -40,7 +41,7 @@ def kitchen(): # Maa's kitchen, evening
 # ---- the store
 def shelf2(): # both models on one shelf: the big one in front, the simple one at the side
     s = S_(); box('rw', (12, .1, 8), (0, .75, .8), M('rwm', '#D8C9B2', .85)); box('rs', (7, 1.7, .09), (0, -.45, TOP - .045), oak('oakt', '#B58F64', '#CDA97C', '#C19B6E'), .015); box('rs2', (7, .5, .08), (0, .45, 1.22), OAK, .012); area((-1.7, -2.6, 2.2), (0, -.4, 0), 1.2, 80, '#FFEFD6'); area((2.2, -2.4, .9), (0, -.4, 0), 1.6, 26, '#DCE8FF'); world(.32)
-    mixer((-.45, -.62, TOP), 10, True, 1.28); mixer((.92, -.20, TOP), -10, False, 1.16)
+    egoods((2.0, .30, TOP), 4, 1.25, -8); egoods((.26, .34, TOP), 2, 1.2); egoods((-1.75, .25, TOP), 0, 1.3, 10); [egoods((x, .42, 1.27), q, 1.1) for x, q in ((-1.7, 0), (-.9, 2), (-.1, 5), (.7, 3), (1.5, 6), (2.3, 4))]; mixer((-.45, -.62, TOP), 10, True, 1.28); mixer((.92, -.20, TOP), -10, False, 1.16)
     for n, x, y in (('pt7', -.45, -1.12), ('pt5', .92, -.86)): c = stand(n, n, .50, .235, (x, y, TOP), -16)
     look((.18, -4.6, .52), (.18, -.5, .06), 47, (0, -.85, 0), 2.6); s.background(1920); s.run(ONLY)
 def two4(who, things, m1, m2):
@@ -57,7 +58,7 @@ def phn(): # Maa calls
     s = S_(); storefloor(-3); area((-1.4, -2.6, 1.6), (0, -1.1, .1), 1.2, 40, '#FFE9CC'); area((1.8, -2.2, .9), (0, -1.1, .1), 1.4, 20, '#CFE0FF'); world(.26); look((.0, -3.4, .20), (.03, -1.1, .08), 66, (0, -1.2, .1), .7); h = handrig(RH, 'grip', (-1, .08, .12), (0, 1, .05), -1, bend=(.30, .1, .8)); h.location = (.19, -1.2, .02); h.scale = (1.28,) * 3; ph, c = phone('pm_ring', h); ph.location = (-.175, -.085, .045); s.background(1920); states(s, [c], 'phs', talk='pm_talk'); s.run(ONLY)
 def tifs(): # the tiffin box goes back
     s = S_(); box('rw', (12, .1, 8), (0, .75, .8), M('rwm', '#D8C9B2', .85)); box('rs', (7, 1.5, .09), (0, -.45, TOP - .045), oak('oakt', '#B58F64', '#CDA97C', '#C19B6E'), .015); area((-1.7, -2.6, 2.2), (0, -.4, 0), 1.2, 78, '#FFEFD6'); area((2.2, -2.4, .9), (0, -.4, 0), 1.6, 22, '#DCE8FF'); world(.30)
-    [turn_(folded(cloth(c), .62, .46, n), (x, -.15, TOP), y) for c, n, x, y in (('#3C567E', 4, -1.55, 6), ('#C8973C', 3, 1.75, -8))]; t = tiffin((0, -.75, TOP), 14, 1.35); X, N = (-.80, .30, -.26), (-.20, .22, .95); h = handrig('sunita', 'pinch', X, N, -1, bend=(.0, .05, .30)); aim(h, 'pinch', X, N, -1, (.06, -.77, TOP + .80)); g = tiffin((0, 0, 0), 14, 1.35, None); g.parent = h; g.location = Vector((0, -.75, TOP + .003)) - h.location
+    egoods((-1.45, -.10, TOP), 3, 1.25, 10); egoods((1.62, -.08, TOP), 5, 1.25, -12); t = tiffin((0, -.75, TOP), 14, 1.35); X, N = (-.80, .30, -.26), (-.20, .22, .95); h = handrig('sunita', 'pinch', X, N, -1, bend=(.0, .05, .30)); aim(h, 'pinch', X, N, -1, (.06, -.77, TOP + .80)); g = tiffin((0, 0, 0), 14, 1.35, None); g.parent = h; g.location = Vector((0, -.75, TOP + .003)) - h.location
     C = [o for o in s.all() if o not in set(kids(h)) | set(kids(t))]; look((.05, -4.1, .45), (.10, -.75, -.06), 48, (0, -.85, -.1), 2.4); s.background(1920); s.gone = set(kids(t)); s.thing('put', h, catch=C, sharp=True, full=True); s.state('on', kids(t), lambda: setattr(s, 'gone', set())); s.run(ONLY)
 def counter_(): back(poster=None); counter(); desk((0, -1.1, -.1), .85)
 def bothm(): # both, side by side, and who each one is for

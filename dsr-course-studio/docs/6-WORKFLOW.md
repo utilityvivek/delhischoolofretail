@@ -30,6 +30,7 @@ Screens, papers, labels, signs: HTML in `videos/scripts/three-d/kit/tex-<slug>.m
 - `bash tools/soften.sh <slug> <shot> <hand>` for hands that move over a table.
 
 Things to know about the kit:
+- Choose the store first: `GOODS = 'electronics'` (or another kind) near the top of the kit file, so that every background fits the product.
 - `s.thing(name, root, states, catch=..., full=True)` is a hand or object that moves. It is photographed where its arm shows most. In the edit it may only move **towards** the edge it comes from (an arm from the right: x of 0 or more).
 - `s.state(name, objects, fn)` changes something in the set. Give it every object when a shadow changes. List `thing` before the `state` that puts the same object down.
 - `s.gone = {objects}` hides things completely. Drafts ignore it.
