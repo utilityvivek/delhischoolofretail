@@ -7,4 +7,5 @@ ffmpeg -v error -y -i out/$L-picture.mp4 -i $D/voiceover.mp3 -i $D/mix.mp3 -filt
 ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration:format=size -of csv=p=0 $O
 (ffmpeg -hide_banner -nostats -i $O -vf "scale=320:-1,blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0001:d=1.5" -an -f null - 2>&1 | grep -iE "black_start|freeze_start|error" | cut -c1-120; echo "gap check done (the closing card is still for 2 s: that is right)") &
 (ffmpeg -hide_banner -nostats -i $O -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|Peak):"; echo "wanted: about -16 LUFS, peak under -2") & (python3 "$ROOT/tools/cuts.py" $L $O "$F" | cut -c1-60) & wait
+python3 "$ROOT/tools/lips.py" $D/lesson.json "$ROOT/videos/shots/$L" $O || echo "STOP: DO NOT SEND THIS VIDEO, lips do not move"
 bash "$ROOT/tools/stt.sh" $O | head -c 7000

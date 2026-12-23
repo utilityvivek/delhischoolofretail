@@ -42,6 +42,8 @@ These are decisions of the owner, in their own words where possible. They win ov
 ## Picture
 - **Full screen**, completely 3D, premium. Rejected by the owner: painted style, stick figures, plastic "doll" faces, faces that differ from the original drawings.
 - **No running subtitles.** Only a difficult word, a number or a rule name appears on screen.
+- "nikhil lips doesnt move while speaking ... ensure this never happens again": whoever speaks on camera has moving lips, always. `tools/lips.py` checks the plan before a render and measures the mouths in the finished file. A video that fails it is never sent.
+- "the male characters chest looks like female": men have one broad, flat chest (`torso` in `kit/people.py`). Men photographed before 23 December 2026 have the old body: before using such a shot again, photograph the body again with `BODY=1` (see the workflow).
 - "while talking the head bounces too much": heads stay calm; life comes from mouth, eyes and hands.
 - "© Delhi School of Retail" on every frame, the logo top left. The framed DSR poster hangs in every one of our stores.
 

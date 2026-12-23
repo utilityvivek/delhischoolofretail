@@ -35,7 +35,8 @@ Things to know about the kit:
 - `s.gone = {objects}` hides things completely. Drafts ignore it.
 - An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
-- `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (40 s).
+- `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (40 s), with its gestures. For a shot copied from an older lesson, link that lesson's name to your own shot folder and set `SHOTS` to the folder with the link, so the old lesson is not touched.
+- When a picture has another name than the voice (`nikhilstaff` speaks with `nikhil`), add it to `tools/voice-of.json`. Without that the lips stay shut.
 
 ## 5. Edit
 - Write `SHOTS` in the lesson script. Everything hangs on words, so the timing follows the voice. The words of `lessonkit.py` are explained at its top.
@@ -48,6 +49,7 @@ Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should b
 
 ## 7. Render and check
 - In the background: `bash tools/render.sh <slug>` (about 7 minutes). It prints the loudness, black or frozen parts, and what a listener hears.
+- It ends with `lips.py`: every speaking line must show mouth movement (a still mouth measures under 2, a speaking one 4 or more). At `STOP`, do not send the video. A line whose speaker is meant to be unseen gets `off=True`.
 - `bash tools/strips.sh <slug> a1+0 b2+1 ...`: look at the important moments in the finished file.
 - The file is `videos/out/<slug>-landscape.mp4`. Send it as `<Course>-<number>-<Title>.mp4`.
 

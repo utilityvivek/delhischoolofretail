@@ -56,7 +56,13 @@ class Shot:
     def shoot_person(s, p, talks, moods, seqs, wd):
         who = p['who']; f0 = MOOD[moods[0]]; face = lambda m, bl=0.: p['eyes'](p.get('look', 0.), bl, m[0], m[1], p.get('down', 0.)); p['talk'](0., 0., f0[2]); face(f0); H = lambda: kids(p['H']); B = lambda: [o for o in kids(p['R']) if o not in set(kids(p['H']))]
         s.shoot(f'{who}-body', B(), hold=wd, crop=s.rect(B()))
-        if os.environ.get('BODY'): return # only the body again
+        def gestures():
+            for n, (N, fn) in seqs.items(): # a gesture: fn(k) poses the arms
+                R0 = None
+                for i in range(0, N + 1, 3): fn(i / N); R1 = s.rect(B()); R0 = R1 if R0 is None else [min(R0[0], R1[0]), min(R0[1], R1[1]), max(R0[2], R1[2]), max(R0[3], R1[3])]
+                for i in range(1, N + 1): fn(i / N); s.shoot(f'{who}-{n}{i:02d}', B(), hold=wd, crop=R0)
+                s.m.setdefault('seqs', {})[f'{who}-{n}'] = N; fn(0)
+        if os.environ.get('BODY'): return gestures() # only the body and its gestures again
         s.shoot(f'{who}-head', H(), hold=wd + B(), crop=s.rect(H())); er, mr = s.frect(p, -.37, .37, 1.49, 1.92), s.frect(p, -.21, .21, 1.15, 1.44)
         for m in moods:
             q = MOOD[m]; p['talk'](0., 0., q[2]); s.shoot(f'{who}-{m}-m0', H(), hold=wd + B(), crop=mr)
@@ -66,9 +72,5 @@ class Shot:
             for i, op in enumerate(OPS):
                 for w, n in ((-.7, 'o'), (.6, 'e')): p['talk'](op, w, f0[2]); s.shoot(f'{who}-m{i + 1}{n}', H(), hold=wd + B(), crop=mr)
             p['talk'](0., 0., f0[2])
-        for n, (N, fn) in seqs.items(): # a gesture: fn(k) poses the arms
-            R0 = None
-            for i in range(0, N + 1, 3): fn(i / N); R1 = s.rect(B()); R0 = R1 if R0 is None else [min(R0[0], R1[0]), min(R0[1], R1[1]), max(R0[2], R1[2]), max(R0[3], R1[3])]
-            for i in range(1, N + 1): fn(i / N); s.shoot(f'{who}-{n}{i:02d}', B(), hold=wd, crop=R0)
-            s.m.setdefault('seqs', {})[f'{who}-{n}'] = N; fn(0)
+        gestures()
         bpy.context.view_layer.update(); s.m['people'][who] = dict(moods=list(moods), talks=talks, pivot=s.xy(p['H'].matrix_world.translation))

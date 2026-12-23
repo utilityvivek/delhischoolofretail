@@ -22,7 +22,8 @@ def st(n,on,off=None,wipe=0): return dict(k='state',n=n,on=on,**({'off':off} if 
 def thing(n,x=0,y=0,keys=(),states=(),r=0,**k): return dict(k='thing',n=n,x=x,y=y,r=r,keys=list(keys),states=[{**c,'n':m} for c,m in states],**k)
 def shot(cue,name,z=(1,1.05),o='50% 45%',items=(),over=(),**k): return {**cue,'shot':name,'z':list(z),'o':o,'items':list(items),'over':list(over),**k}
 G=lambda n,at,w=None,pad=0,back=None,dur=.55: {**A(at,w,pad),'n':n,'dur':dur,**({'back':back} if back else {})}
-who_=lambda n,*moods,**k: who(n,[(c,m) for c,m in moods],**k)
+VOICE_OF = json.loads((ROOT / 'tools/voice-of.json').read_text())   # a picture of a person under another name -> the name the voice uses. Without this the lips stay shut.
+who_=lambda n,*moods,**k: who(n,[(c,m) for c,m in moods],**{**({'as':VOICE_OF[n]} if n in VOICE_OF else {}),**k})
 chip=lambda c,t,off=None,**k: {**c,**k,'kind':'chip','text':t,**({'off':off} if off else {})}; term=lambda c,t,sub,off=None,side='left': {**c,'kind':'term','text':t,'sub':sub,'side':side,**({'off':off} if off else {})}
 far = lambda at: A(at, pad=-3)   # "already so when the shot starts"
 def record(slug, lines, VO, TAG):
