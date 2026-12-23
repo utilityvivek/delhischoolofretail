@@ -41,8 +41,8 @@ def night(): # ten small shops, one night
     for i in range(n):
         x = (i - 2) * 2.06; m = M('sh%d' % i, SHC[i], .5, .1); [box('sl', (1.72, .07, .155), (x, .98, -1.36 + .172 * j), m, .03) for j in range(14)]; box('aw', (1.92, .62, .09), (x, .82, 1.30), M('aw%d' % i, SHC[(i + 2) % 5], .7), .03).rotation_euler = (math.radians(14), 0, 0); box('sn', (1.86, .10, .50), (x, .92, 1.74), DARK, .03); c = card('sq', .60, .76, picture('shopqr', 'shopqr', .6), None, .02, .02); c.location = (x + .12, .915, -.06); k = card('sf', .50, .535, picture('shopqr2', 'shopqr2', .6), None, .006, .01); k.location = (x + .125, .895, .045); k.rotation_euler = (0, math.radians((-5, 4, -3, 6, -4)[i]), 0); bd.append(k)
     [box('p', (.10, .10, 5.4), (x, .5, 1.2), INK, .02) for x in (-4.9, 4.9)]; [blob((x, .3, 2.95), (.15, .15, .15), GLOWM, None, seg=20, rings=12) for x in (-3.1, 0., 3.1)]; [area((x, -.1, 2.9), (x, .9, -.4), .5, 90, '#FFD9A0') for x in (-3.1, 0., 3.1)]; area((-5, -8, 7), (0, 1, 0), 6, 2100, '#9FB4E8'); world(.75, '#7F92C8'); look((-.2, -9.4, .45), (0, 1, .22), 42)
-    for k in bd: k.hide_render = True
-    s.background(1920); [s.state(f's{i + 1}', [bd[i]], (lambda i=i: [setattr(k, 'hide_render', j != i) for j, k in enumerate(bd)])) for i in range(n)]; s.run(ONLY)
+    s.gone = set(bd) # each fake sticker arrives on its own
+    s.background(1920); [s.state(f's{i + 1}', [bd[i]], (lambda i=i: setattr(s, 'gone', set(bd) - {bd[i]}))) for i in range(n)]; s.run(ONLY)
 def evidence(): # the sticker, on the counter; nobody knows
     s = S_(18); back(poster=1.2, clock=None); counter(); qr_stand((-.42, -.92, TOP), 10, fake=False); st = empty('ev', None, (.26, -1.30, TOP + .030)); k = sticker(st); peel(k, .30, .085); st.rotation_euler = (math.radians(-90), 0, math.radians(18)); desk((0, -1.1, -.3), .8); look((.10, -2.95, .42), (.0, -1.12, -.30), 58, (.2, -1.3, -.45), .9); s.background(1920); s.run(ONLY)
 # ---- people
