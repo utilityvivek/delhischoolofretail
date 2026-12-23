@@ -16,7 +16,11 @@ def back(**k): behind(**k); area((0, -1.2, 5.6), (0, 3.2, 1.2), 5, 260, '#FFEFD8
 def lay(o, x, y, z=.004, yaw=0): return turn_(o, (x, y, TOP + z), yaw, -90)
 def topdown(k=1.): counter(-2.2, 2.2, -2.6, .4); area((-1.5, -1.0, 1.7), (0, -1.1, TOP), 1.0, 40 * k, '#FFF1DC'); area((1.6, -2.2, 1.2), (0, -1.1, TOP), 1.4, 16, '#DCE8FF'); world(.42 * k)
 def states(s, objs, mat_, **files): [s.state(n, objs, (lambda f=f: swap(MATS[mat_], f))) for n, f in files.items()]
-def penhand(who, at): HX, HN = (-.66, .60, -.28), (.10, -.12, .95); m = axes(HX, HN, -1); pt = tip('pen'); ax = unit((-.62, .10, .78)); h = handrig(who, 'pen', HX, HN, -1, bend=(.0, .0, .22)); pn = pen(h); pn.rotation_quaternion = Vector(ax @ m.T).to_track_quat('Z', 'Y'); pn.location = Vector((pt - ax * .135) @ m.T); h.location = Vector((at[0], at[1], TOP + .012)) - Vector(pn.location); return h
+def penhand(who, at, HX=(-.66, .60, -.28), length=1.3): HN = (.10, -.12, .95); m = axes(HX, HN, -1); pt = tip('pen'); ax = unit((-.62, .10, .78)); h = handrig(who, 'pen', HX, HN, -1, bend=(.0, .0, .22), length=length); pn = pen(h); pn.rotation_quaternion = Vector(ax @ m.T).to_track_quat('Z', 'Y'); pn.location = Vector((pt - ax * .135) @ m.T); h.location = Vector((at[0], at[1], TOP + .012)) - Vector(pn.location); return h
+def clockhands(g, HX=(-.66, .60, -.28), HN=(.10, -.12, .95), bend=(0, 0, .22), at=.10): # the watch on a writing hand is seen from close by: ten past ten
+    A = -np.array(unit(np.array(unit(HX)) + np.array(bend))); o = np.array(unit(np.array(HN) - A * (np.array(HN) @ A))); v = np.cross(o, A); c = A * at + o * .113
+    for deg, l, r in ((-55, .028, .0042), (62, .040, .0032)): d = A * math.cos(math.radians(deg)) + v * math.sin(math.radians(deg)); tube([tuple(c - d * .006), tuple(c + d * l)], [r, r], INK, g)
+    return g
 def stand(name, file, w, h, loc, tilt=-10, yaw=0): g = empty(name); turn_(g, loc, yaw); c = card(name, w, h, picture(name, file, .6), g, .010, .012); c.rotation_euler = (math.radians(tilt), 0, 0); c.location = (0, 0, h / 2 * math.cos(math.radians(tilt))); return c
 def counter_(): back(poster=None); counter(); desk((0, -1.1, -.1), .85)
 def sm(P, n=6): # a smooth line through the points of a profile
@@ -99,7 +103,8 @@ def cmps(): # the price here, and the price on her phone: the same picture as rc
 def say2(): # what we do not say, what we say
     s = S_(); counter_(); a = stand('sya', 'sA0', 1.10, .836, (-.62, -1.0, TOP), -11, 5); b = stand('syb', 'sB0', 1.10, .836, (.62, -1.0, TOP), -11, -5); look((0, -4.6, .66), (0, -1.02, -.03), 41, (0, -1.1, -.1), 3.2); s.background(1920); s.gone = {b}; s.state('no', [a], lambda: (setattr(s, 'gone', {b}), swap(MATS['sya'], 'sA1'))); s.state('b', s.all(), lambda: (setattr(s, 'gone', set()), swap(MATS['sya'], 'sA1'), swap(MATS['syb'], 'sB0'))); s.state('yes', [b], lambda: (setattr(s, 'gone', set()), swap(MATS['sya'], 'sA1'), swap(MATS['syb'], 'sB1'))); s.run(ONLY)
 def notb(): # his three reasons
-    s = S_(); topdown(.95); c = lay(card('nbk', 1.10, .90, picture('nbk', 'nb6_0', .7), None, .010, .010), 0, -1.02, .006, 1.2); look((.0, -1.94, 1.30), (.0, -1.06, TOP), 47); C = [o for o in s.all()]; s.background(1920); states(s, [c], 'nbk', n1='nb6_1', n2='nb6_2', nq='nb6_q', n3='nb6_3'); s.thing('pen', penhand(NK, (.40, -.86)), catch=C, full=True); s.run(ONLY)
+    s = S_(); topdown(.95); c = lay(card('nbk', 1.10, .90, picture('nbk', 'nb6_0', .7), None, .010, .010), 0, -1.02, .006, 1.2); look((.0, -1.94, 1.30), (.0, -1.06, TOP), 47); C = [o for o in s.all()]; s.background(1920); states(s, [c], 'nbk', n1='nb6_1', n2='nb6_2', nq='nb6_q', n3='nb6_3'); s.thing('pen', clockhands(penhand(NK, (.40, -.86), length=2.6)), catch=C, full=True); todo = ONLY or ['bg', 'n1', 'n2', 'nq', 'n3', 'pen']
+    a = [p for p in todo if p != 'pen']; a and s.run(a); 'pen' in todo and (setattr(cam.data, 'shift_x', .52), s.run(['pen'])) # the window of the camera moves to the right: the same hand, but with its whole arm, so it can write along a line and is never cut off
 def plan(): # the practice
     s = S_(); topdown(); c = lay(card('wk', 1.10, .90, picture('wk', 'wk6_0', .7), None, .004, .006), 0, -1.02, .004, -1.2); look((.0, -1.94, 1.30), (.0, -1.06, TOP), 47); s.background(1920); states(s, [c], 'wk', p1='wk6_1', p2='wk6_2', p3='wk6_3', p4='wk6_4'); s.run(ONLY)
 def bago(): # "aaj hi": the box goes into the bag
