@@ -28,6 +28,20 @@ Find **the human reason people break this rule**. It is never stupidity. It is k
 8. **The task.** One thing to practise on the next shift, with a colleague or a supervisor, taken from the course PDF.
 9. **The last line.** Short, spoken over a face or an object, never a moral: "Sir, PIN aap khud enter kijiye. Main yahin hoon."
 
+## Hold them to the last second, and teach on the way (owner rule)
+The owner: "ensure that you maintain good quality of scripting that keeps viewer hooked till the end and informative". Check every script twice, once as a tired viewer and once as a trainer.
+
+**As a viewer:**
+- There is always one unanswered question. When a mystery is solved, the next one opens in the very next line. ("Run the Shift": why did nobody come? The sign. Then at once: "Par us din ki sabse badi mistake, door sign nahi thi.")
+- Mark the script every 20 seconds: something must change there (a new fact, a turn, a voice, a place). A stretch without a change is cut or rewritten.
+- The method part is the danger zone. Keep it under 45 seconds without a person, a voice or a picture from the story, and let each point repair something that went wrong before.
+- The best moment is not the middle. Keep one small human surprise for the last 30 seconds.
+
+**As a trainer:**
+- After watching, can the viewer do something tomorrow that they could not do yesterday? Say exactly **what, when, where and who**, not only why. (Not "walk the floor", but: every hour, from the main door, look at entrance, shelves, trial room, billing queue.)
+- Every teaching point of the outline is said once in words and shown once in a picture.
+- One number, list or sheet that can be copied into the store is worth more than three pieces of advice.
+
 ## Dialogue
 - People answer the feeling, not the question. "Mujhe 50 paise nahi chahiye the. Mujhe sirf, same price chahiye tha."
 - Name a feeling once, plainly ("Ritu dar gayi"). Never explain it.

@@ -1,0 +1,73 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सुबह दस बजे, store बिल्कुल ready था। Lights on, shelves full, और door पर sign था, open. [pause] [serious] पर बारह बजे तक, एक भी customer नहीं आया। [pause] [calm] पूरी team, store के अंदर थी। और reason, store के बाहर था। [pause] [calm] उस दिन हरप्रीत सर की छुट्टी थी। नेहा पहली बार, पूरी shift अकेले manage कर रही थी। [pause] [calm] रोहित shelves पर, रितु billing counter पर, और निखिल stock room में। सब busy थे। [pause] [serious] पर ग्यारह बजे भी, store ख़ाली था। और साढ़े ग्यारह बजे भी। [pause] [calm] फिर नेहा को, मीरा जी का call आया।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[confident] आप सब अपना काम जानते हैं। चलिए, shift start करते हैं। [pause] [calm] नहीं मीरा जी। हम तो, दस बजे से open हैं।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[calm] नेहा जी, क्या आज आपका store closed है? [pause] [calm] पर मैं तो, आपके store के बाहर हूँ। [pause] [calm] और door पर, closed लिखा है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Sign के दो sides थे। अंदर की side पर open. और बाहर की side पर, closed. [pause] [serious] पूरी team ने सुबह से, वही sign दस बार देखा था। पर किसी ने, customer की side से नहीं देखा। [pause] [calm] और यह काम, नेहा ने किसी को assign ही नहीं किया था। [pause] [calm] उसी दिन, दोपहर तीन बजे, पूरी team free थी। [pause] [serious] और शाम सात बजे, store full था। पर रोहित और निखिल, दोनों break पर थे।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] पर उस दिन की सबसे बड़ी mistake, door sign नहीं थी। [pause] [confident] Entrance पर। Shelves पर। Trial room पर। और billing queue में।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस रात नेहा ने, पूरी shift को चार parts में लिखा। [pause] [confident] Opening. हर काम के सामने, एक नाम लिखिए। Door sign के सामने भी। [pause] [confident] Slow hours. Stock refill, cleaning, training और breaks, इसी time पर रखिए। [pause] [confident] Peak hours. इस time पर, कोई break नहीं। Entrance, trial room और billing, हर जगह के लिए, एक person fix कीजिए। [pause] [confident] Closing. Cash tally, cleaning, और कल की preparation. [pause] [confident] और हर घंटे, main door से, पूरे store का एक round कीजिए। ख़ुद से सिर्फ़ एक question पूछिए। [pause] [calm] एक customer, अभी यहाँ क्या notice करेगा?"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले दिन, चार बजे के round में, नेहा ने शर्मा जी को देखा। वो trial room के बाहर, बीस मिनट से wait कर रहे थे। [pause] [calm] उन्होंने कोई complaint नहीं की थी। पर वहाँ बैठने के लिए, एक chair भी नहीं थी। [pause] [confident] शाम सात बजे, store फिर full था। पर इस बार, हर person अपनी जगह पर था। [pause] [confident] अपनी अगली shift के लिए, hour by hour plan लिखिए। और हर काम के सामने, एक नाम। [pause] [warmly] और कल सुबह, अपने store का door sign, एक बार बाहर से ज़रूर देखिए।"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] शर्मा जी, please यहाँ बैठिए। मैं आपके लिए, पानी लाती हूँ। [pause] [warmly] जी मीरा जी। आज सबसे पहले, मैंने यही check किया है।"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] नेहा जी, क्या आज store open है?"
+  }
+ },
+ "sfx": {
+  "doorbell": {
+   "text": "a small brass bell above a shop door rings softly once as the glass door opens, close and clean, no voices",
+   "seconds": 2.2
+  },
+  "signturn": {
+   "text": "a small wooden shop sign on a thin metal chain is turned around and taps lightly against a glass door, close, dry, no voices",
+   "seconds": 1.3
+  },
+  "chairset": {
+   "text": "a light wooden chair is set down gently on a hard shop floor, one soft double tap, close, no voices",
+   "seconds": 1.0
+  },
+  "crowd": {
+   "text": "steady murmur of a busy clothing store in the evening, many customers walking and talking softly in the distance, no clear words, no music",
+   "seconds": 9.0,
+   "loop": true
+  }
+ },
+ "music": {
+  "emptyshop": {
+   "text": "Instrumental, no vocals. Quiet puzzle in an empty shop: sparse pizzicato strings, soft marimba and a slow ticking wood block, muted electric piano, in E minor, 84 bpm. Curious and slightly uneasy, never comic, never dramatic. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "fourparts": {
+   "text": "Instrumental, no vocals. Clear, organised and confident: clean muted electric guitar pulse, warm bass, light brushes and marimba, in G major, 100 bpm. Feels like a good plan falling into place. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 52
+  },
+  "signopen": {
+   "text": "Instrumental, no vocals. Warm, light and kind morning feeling: fingerpicked nylon guitar, soft felt piano, gentle cello and light brushes, in D major, 92 bpm, slowly growing and ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

@@ -96,6 +96,16 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **ring**: Mobile phone outgoing call ring tone heard through the earpiece, two rings, India style
 - effect **switch**: One firm click of a lamp switch, close-mic
 
+## run-the-shift
+
+- music **emptyshop** (50 s): Instrumental, no vocals. Quiet puzzle in an empty shop: sparse pizzicato strings, soft marimba and a slow ticking wood block, muted electric piano, in E minor, 84 bpm. Curious and slightly uneasy, never comic, never dramatic. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fourparts** (52 s): Instrumental, no vocals. Clear, organised and confident: clean muted electric guitar pulse, warm bass, light brushes and marimba, in G major, 100 bpm. Feels like a good plan falling into place. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **signopen** (56 s): Instrumental, no vocals. Warm, light and kind morning feeling: fingerpicked nylon guitar, soft felt piano, gentle cello and light brushes, in D major, 92 bpm, slowly growing and ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **doorbell**: a small brass bell above a shop door rings softly once as the glass door opens, close and clean, no voices
+- effect **signturn**: a small wooden shop sign on a thin metal chain is turned around and taps lightly against a glass door, close, dry, no voices
+- effect **chairset**: a light wooden chair is set down gently on a hard shop floor, one soft double tap, close, no voices
+- effect **crowd**: steady murmur of a busy clothing store in the evening, many customers walking and talking softly in the distance, no clear words, no music
+
 ## same-order-every-bill
 
 - music **puzzle** (44 s): Light, curious, slightly comic instrumental, G major, 96 bpm. Pizzicato strings, soft clarinet phrases, brushed snare, round double bass. Someone confident cannot understand a small mystery in a busy store. Elegant, premium, never silly. Leaves room for a speaking voice. No vocals.

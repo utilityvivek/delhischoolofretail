@@ -169,6 +169,28 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sneha` | **sneha** (speaks, worry, sad, warm) | - | - | - |
 | `study` | - | hot, off | - | - |
 
+## run-the-shift
+
+![run-the-shift](shots/run-the-shift.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `brk` | **rohit** (smile, calm); **nikhilstaff** (smile, calm) | t300 | - | - |
+| `dsign` | - | hand | - | flip (22) |
+| `front` | - | open | - | - |
+| `idle` | **rohit** (calm, smile); **ritu** (calm, smile); **nikhilstaff** (calm, smile) | t1200 | - | - |
+| `inside` | - | t1100, t1130, t1200, t700 | - | - |
+| `isign` | - | - | - | - |
+| `meerao` | **meera** (speaks, ask, calm, warm) | - | - | - |
+| `meet` | **nehasup** (speaks, worry, sad, warm, smile); **meera** (speaks, warm, smile, calm) | closed | - | - |
+| `nehaph` | **nehasup** (speaks, calm, warm, worry, sad) | - | - | - |
+| `nikst` | **nikhilstaff** (calm, smile) | - | - | - |
+| `prient` | **priya** (smile, warm) | - | - | - |
+| `rohsh` | **rohit** (calm, smile) | - | - | - |
+| `sheet` | - | hh0, hh1, hh2, hh3, hh4, hh5, mp0, mp1, mp2, mp3, ol3, ol4, pen, pl1, pl2, pl3, pl4, pl5 | - | - |
+| `trialr` | **sharmaji** (sad, calm, warm, smile); **nehasup** (speaks, worry, calm, warm, smile) | chair, empty | - | - |
+| `walk` | - | - | - | go (60) |
+
 ## same-order-every-bill
 
 ![same-order-every-bill](shots/same-order-every-bill.jpg)
