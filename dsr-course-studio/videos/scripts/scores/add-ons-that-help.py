@@ -25,7 +25,7 @@ hit('recbeep', S('k3', -.05), -26)
 # ---- music
 tune('firststage', .2, E('b2', -.5), -24, fin=.3, fout=1.4)
 tune('stagedance', S('c1', -1.7), S('c2', -.40), -22, fin=.2, fout=.25); tune('stagedance', S('c2', -.40), E('c4', -.9), -30, S('c2', -.40) - S('c1', -1.7), fin=.1, fout=.8)
-tune('firststage', S('e1', -.6), E('e4', .2), -30, 8., fin=.8, fout=1.6)
+tune('firststage', S('e1', -.6), E('e4', .2), -30, 2., fin=.8, fout=1.6)
 tune('onehelp', S('f1', -.6), E('h1', .8), -26, fin=.3, fout=1.6)
 d = m.total - S('i1', -1.0); tune('stagedance', S('i1', -1.0), m.total - .05, -23, max(0, 37.6 - d), fin=.6, fout=.9)
 print('peak', m.write(), 'dB; length', round(m.total, 2), 's;', len(m.log), 'sounds')
