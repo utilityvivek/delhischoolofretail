@@ -1,0 +1,83 @@
+# Loaded after people.py, sets.py and camera.py by every kit file from lesson 8 of "Selling Without Pressure" on, and by the course "Electronics: Explain It Simply".
+# What every lesson needs again: drafts, tables, papers, hands with a phone, two people at a counter, faces, and the guests who are not in people.py.
+def draftstate(s, only=None, run=Shot.run): # ST=<state> with a draft: that state; without it: the set as the background shows it
+    if s.draft:
+        st = os.environ.get('ST'); [l[3]() for l in s.layers if l[0] == 'state' and l[1] == st]; s.id += '-' + st if st else ''
+        for o in s.gone: o.hide_render = True
+        T_ = [kids(l[2]) for l in s.layers if l[0] == 'thing']; st and st != 'hand' and [setattr(o, 'hide_render', True) for q in T_ for o in q]
+    run(s, only)
+Shot.run = draftstate
+def S_(W=1920): return Shot(SLUG, ID, 4 if DRAFT else 12, 640 if DRAFT else W, DRAFT)
+K_ = lambda *q: set(sum([kids(o) for o in q], []))   # everything that belongs to these things
+def back(**k): behind(**k); area((0, -1.2, 5.6), (0, 3.2, 1.2), 5, 260, '#FFEFD8', 2.5); world(.34)
+def lay(o, x, y, z=.004, yaw=0): return turn_(o, (x, y, TOP + z), yaw, -90)
+def topdown(k=1.): counter(-2.2, 2.2, -2.6, .4); area((-1.5, -1.0, 1.7), (0, -1.1, TOP), 1.0, 40 * k, '#FFF1DC'); area((1.6, -2.2, 1.2), (0, -1.1, TOP), 1.4, 16, '#DCE8FF'); world(.42 * k)
+def states(s, objs, mat_, **files): [s.state(n, objs, (lambda f=f: swap(MATS[mat_], f))) for n, f in files.items()]
+def showing(s, objs, **sets): [s.state(n, objs or s.all(), (lambda g=g: setattr(s, 'gone', g))) for n, g in sets.items()]   # name = the set of things that are NOT there
+def penhand(who, at, HX=(-.66, .60, -.28), length=1.3): HN = (.10, -.12, .95); m = axes(HX, HN, -1); pt = tip('pen'); ax = unit((-.62, .10, .78)); h = handrig(who, 'pen', HX, HN, -1, bend=(.0, .0, .22), length=length); pn = pen(h); pn.rotation_quaternion = Vector(ax @ m.T).to_track_quat('Z', 'Y'); pn.location = Vector((pt - ax * .135) @ m.T); h.location = Vector((at[0], at[1], TOP + .012)) - Vector(pn.location); return h
+def clockhands(g, HX=(-.66, .60, -.28), HN=(.10, -.12, .95), bend=(0, 0, .22), at=.10): # the watch on a writing hand is seen from close by: ten past ten
+    A = -np.array(unit(np.array(unit(HX)) + np.array(bend))); o = np.array(unit(np.array(HN) - A * (np.array(HN) @ A))); v = np.cross(o, A); c = A * at + o * .113
+    for deg, l, r in ((-55, .028, .0042), (62, .040, .0032)): d = A * math.cos(math.radians(deg)) + v * math.sin(math.radians(deg)); tube([tuple(c - d * .006), tuple(c + d * l)], [r, r], INK, g)
+    return g
+def stand(name, file, w, h, loc, tilt=-10, yaw=0, rough=.6): g = empty(name); turn_(g, loc, yaw); c = card(name, w, h, picture(name, file, rough), g, .010, .012); c.rotation_euler = (math.radians(tilt), 0, 0); c.location = (0, 0, h / 2 * math.cos(math.radians(tilt))); return c
+def monitor(name, file, w, h, loc, tilt=-9, yaw=0): # a big screen on the counter; swap its picture by the material <name>
+    g = empty(name + 'g'); turn_(g, loc, yaw); p = empty(name + 'p', g, (0, 0, h / 2 + .10)); p.rotation_euler = (math.radians(tilt), 0, 0); box('mnb', (w + .08, .06, h + .08), (0, .035, 0), BLACK, .02, p, 5); c = card(name, w, h, screen(name, file, .72), p, .006, .014); box('mnf', (w * .34, .30, .03), (0, .10, .015), DARK, .008, g); box('mns', (.16, .06, .26), (0, .10, .12), DARK, .01, g); return c
+def counter_(k=.85): back(poster=None); counter(); desk((0, -1.1, -.1), k)
+def sm(P, n=6): # a smooth line through the points of a profile
+    Q = []
+    for i in range(len(P) - 1):
+        a, b, c, d = [np.array(P[max(0, min(len(P) - 1, j))], float) for j in (i - 1, i, i + 1, i + 2)]
+        for q in range(n): u = q / n; Q.append(tuple(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3)))
+    return Q + [tuple(P[-1])]
+def spark(parent, loc, r, turn=0): # a glint: a thin four-pointed star
+    m = M('spk7', '#FFFFFF', .5); glow(m, 9); V = []; k = 8
+    for i in range(k): a = math.pi * 2 * i / k + math.radians(turn); q = r * (1 if i % 4 == 0 else .62) if i % 2 == 0 else r * .075; V.append((q * math.sin(a), 0, q * math.cos(a)))
+    o = mesh('spk', V + [(0, -.004, 0)], [(i, (i + 1) % k, k) for i in range(k)], m, parent, False); o.location = loc; return o
+# ---- a phone in a hand
+SPK = ((.33, -.60, .30), (-.92, -.12, .20), (.10, -.97, .12), 'grip')   # held in front of the chest: we see its back
+EAR = ((.60, -.34, .985), (-.10, -.14, .985), (.93, -.34, .05), 'grip')   # at the ear
+def holdphone(p, P, file, at=(.175, .045, -.085)): wr, x, n = [np.array(q, float) * (-1, 1, 1) for q in P[:3]]; g, c = phone(file); inhand(g, wr, x, n, -1, at, p['R']); return g
+def phonehand(who, file, k=1.28, at=(.19, -1.2, .02)): h = handrig(who, 'grip', (-1, .08, .12), (0, 1, .05), -1, bend=(.30, .1, .8)); h.location = at; h.scale = (k,) * 3; ph, c = phone(file, h); ph.location = (-.175, -.085, .045); return h, c   # we see its screen
+def phoneshot(who, files, first, bg, k=1.28): # a phone in somebody's hand, close: files = state name -> picture
+    s = S_(); bg(); area((-1.4, -2.6, 1.6), (0, -1.1, .1), 1.2, 40, '#FFE9CC'); area((1.8, -2.2, .9), (0, -1.1, .1), 1.4, 20, '#CFE0FF'); world(.26); look((.0, -3.4, .20), (.03, -1.1, .08), 66, (0, -1.2, .1), .7); h, c = phonehand(who, first, k); s.background(1920); states(s, [c], 'phs', **files); s.run(ONLY)
+# ---- people
+def skinof(a, names=('body',)): # the surface of somebody's clothes
+    out = []
+    for n in names: b = next((o for o in a['R'].children if o.name.startswith(n)), None); b and out.append(Skin([tuple(v.co) for v in b.data.vertices], [tuple(f.vertices) for f in b.data.polygons]))
+    return out
+def namebadge(a, file='snb', x=.250, z=.590): B = skinof(a)[0]; y = min(B.at(x + dx, z + dz, .030)[0][1] for dx in (-.14, 0, .14) for dz in (-.04, .04)); plate(a['R'], .150, .045, z, y, picture(file, file, .4, .2), r=.010, th=.034, uv=True, x0=x)
+def headtop(a): return [c for c in a['H'].children if c.type == 'EMPTY'][0]
+def cap_(G, c='#22304A', band='#10131A', visor='#0D0E11', badge=None): # a cap with a visor, in the axes of a head
+    m = M('capm' + c, c, .75, sheen=.35, bumps=CLOTH); o = lathe('cap', [(.535, 1.915), (.550, 1.925), (.550, 2.06), (.655, 2.19), (.660, 2.225), (.60, 2.275), (.38, 2.36), (0, 2.39)], m, G, 72); o.scale = (1, .96, 1); b = lathe('capb', [(.552, 1.918), (.560, 1.925), (.560, 2.045), (.552, 2.052)], M('capb' + band, band, .4, .3), G, 72); b.scale = (1, .96, 1); disc(G, (0, -.598, 2.135), (0, -1, .25), .066, .02, badge or GOLD); V = []; n = 24
+    for r, z in ((.52, 1.945), (.64, 1.915), (.755, 1.865)):
+        for i in range(n + 1): t = math.radians(-62 + 124 * i / n); q = .52 + (r - .52) * math.cos(t * 1.42) ** .7 if abs(t * 1.42) < math.pi / 2 else .52; V.append((q * math.sin(t), -q * .96 * math.cos(t), 1.945 - (1.945 - z) * (q - .52) / max(1e-6, r - .52) if r > .52 else z))
+    o = mesh('visor', V, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(2) for i in range(n)], M('visor' + visor, visor, .3, .5), G); o.modifiers.new('so', 'SOLIDIFY').thickness = .022
+def capon(a, *q, **k): cap_(headtop(a), *q, **k); return a
+def caphung(loc, k=1., yaw=0, tilt=0, *q, **kk): g = empty('chg'); turn_(g, loc, yaw, tilt); i = empty('chi', g, (0, 0, -1.9 * k)); i.scale = (k,) * 3; cap_(i, *q, **kk); return g   # the same cap on a hook
+LOOK['sunita'] = {**LOOK['maa'], 'skin': 2, 'haircolor': '#5E5852', 'glasses': 1, 'top': '#6E4560', 'trim': '#D9B27A', 'print_': '#C9A0B4', 'dupatta': '#E8D8DC', 'leg': '#EDE4DA', 'bangles': ['#D9A441', '#6E2F4A', '#D9A441']}   # Sunita ji, a grandmother
+LOOK['mohan'] = dict(f=0, skin=0, hair='short', haircolor='#77757A', stache=1, fit='shirt', top='#4A6288', trim='#3C5174', leg='#1F2A3D', shoe='#15171C', tie='#1B2436', watch=1)
+LOOK['snehan'] = {**LOOK['sneha'], 'top': '#5F9AA0', 'trim': '#4D858B', 'leg': '#4D858B', 'shoe': '#EDEBE4', 'loose': 1}   # Sneha is a hospital nurse
+def guard(loc, yaw, **k): a = capon(person('mohan', loc, yaw, **k)); plate(a['R'], .175, .05, .40, -.305, picture('secb', 'secb', .35, .3), r=.012, th=.06, uv=True, x0=.315); return a   # Mohan ji
+def sneha(loc, yaw, **k): a = person('snehan', loc, yaw, **k); namebadge(a); return a
+BUILD = {'mohan': guard, 'snehan': sneha}   # people who need more than person(): name -> function
+def folk(who, loc, yaw, **k): return BUILD[who](loc, yaw, **k) if who in BUILD else person(who, loc, yaw, **k)
+def side_(x=0., w=1.45): # the counter between two people, seen from the side
+    storefloor(-3.5); studio((0, 0, 1.2), 1.1); world(.36); box('ct', (w, 5., .09), (x, 1.2, TOP - .045), OAK, .015); box('cf', (w - .13, 4.9, 2.0), (x, 1.2, TOP - 1.09), INK, .02); box('cl', (w - .12, 4.91, .05), (x, 1.2, TOP - .30), LIME, 0); area((0, -4.4, 1.6), (0, -.8, -.3), 1.2, 26, '#FFF3E0')
+def two_(l, r, ml, mr, put=None, al=('down', 'down'), ar=('clasp', 'clasp'), speak=(True, True), place=side_, extra=None, hold=None, tgt=.84, dx=1.52, yaw=(38, -36), zl=0., zr=-.02, lens=62): # two people, half turned to each other; put() lays the goods on the counter
+    s = S_(); place(); q = put() if put else None; a = folk(l, (-dx, .1, zl), yaw[0], arms=al, full=True); b = folk(r, (dx, .1, zr), yaw[1], arms=ar, full=True); hold and hold(a, b); a['look'] = .3; b['look'] = -.3; look((0, -10.2, 1.35), (.0, 0, tgt), lens, (0, -.4, 1.2), 1.3); s.background(1280); s.person(a, speak[0], ml); s.person(b, speak[1], mr); extra and extra(s, a, b, q); s.run(ONLY)
+def close_(who, moods, place=None, arms=('down', 'down'), z=1.38, lens=100, hold=None, speak=True, x=.10, yaw=-11, width=1280, extra=None): # one face, on the customer's side
+    s = S_(); (place or (lambda: (storefloor(-3), world(.34))))(); studio((0, 0, 1.4)); a = folk(who, (x, 0, 0), yaw, arms=arms); hold and hold(a); look((0, -8.6, 1.42), (x * .7, 0, z), lens, (.1, -.45, 1.5), 1.1); s.background(width); s.person(a, speak, moods); extra and extra(s, a); s.run(ONLY)
+def staff_(who, moods, z=1.44, poster=-1.05, arms=('down', 'down'), lens=100, hold=None, speak=True): # one face, behind the counter (Rohit and Nikhil: z=1.44, Ritu with her bun: z=1.50)
+    s = S_(); back(poster=poster); studio((0, 0, 1.4)); a = folk(who, (.14, 0, 0), -9, arms=arms); hold and hold(a); look((0, -8.6, 1.45), (.10, 0, z), lens, (.1, -.45, 1.5), 1.1); s.background(1280); s.person(a, speak, moods); s.run(ONLY)
+# ---- outside
+def tree(x, y, z, k=1., seed=0): # a round tree
+    tube([(x, y, FLOOR), (x + .05 * k, y, z - .6 * k)], [.13 * k, .09 * k], M('trk', '#7A5236', .9), None, res=4); [blob((x + a * k, y + b * k, z + c * k), (r * k,) * 3, M('tre%d' % (i % 3), ('#5E8F55', '#7BAA62', '#4F7F52')[i % 3], .95, sheen=.3, bumps=((9, 9, 9, .55, .10),)), None, seg=28, rings=16) for i, (a, b, c, r) in enumerate([(0, 0, 0, .92), (-.62, -.1, -.25, .62), (.64, -.05, -.18, .66), (.1, -.2, .60, .62), (-.30, .2, .35, .60)])]
+def bush(x, y, k=1., i=0): blob((x, y, FLOOR + .5 * k), (1.1 * k, .7 * k, .78 * k), M('tre%d' % (i % 3), ('#5E8F55', '#7BAA62', '#4F7F52')[i % 3], .95, sheen=.3, bumps=((9, 9, 9, .55, .10),)), None, seg=28, rings=16)
+def sky(c='#F7D9B4', k=.85, y=22): S0 = M('sky' + c, c, 1.); glow(S0, k); box('sky', (60, .1, 40), (0, y, 6), S0, 0)
+def ground(c='#8FAE6C', y=24): mesh('gr', [(-40, -14, FLOOR), (40, -14, FLOOR), (40, y, FLOOR), (-40, y, FLOOR)], [(0, 1, 2, 3)], M('grs' + c, c, .95, sheen=.3, bumps=((14, 14, 14, .5, .05),)), None, False)
+def sunlight(c=(0, 0, 1.2), k=1.): area((c[0] - 3.4, c[1] - 3.4, c[2] + 1.9), c, 2.0, 285 * k, '#FFDDAE'); area((c[0] + 3.6, c[1] - 3.6, c[2] + .6), c, 2.8, 88 * k, '#DDE9FF'); area((c[0] - 2.2, c[1] + 3.0, c[2] + 2.0), c, 1.4, 170 * k, '#FFD79C'); area((c[0] + 3.0, c[1] + 2.4, c[2] + 1.6), c, 1.4, 60 * k, '#FFE9C8'); world(.46, '#EFE3D4')
+def cycle(loc, yaw=0, k=1., c='#1E2026'): # a bicycle; its front wheel towards +x
+    g = empty('cyc'); turn_(g, loc, yaw); g.scale = (k,) * 3; F = M('cyf' + c, c, .28, .6); R = .66; T = lambda p, r, m=F: tube(p, r, m, g, res=6)
+    for x in (-1.05, 1.05): C = lambda r: [(x + r * math.cos(a), 0, R + r * math.sin(a)) for a in [2 * math.pi * i / 36 for i in range(36)]]; tube(C(R - .05), .050, BLACK, g, True); tube(C(R - .125), .020, STEEL, g, True); [tube([(x, 0, R), (x + (R - .13) * math.cos(a), 0, R + (R - .13) * math.sin(a))], .005, STEEL, g, res=2) for a in [2 * math.pi * i / 16 for i in range(16)]]; blob((x, 0, R), (.06, .07, .06), STEEL, g, seg=20, rings=10); tube([(x + .69 * math.cos(math.radians(a)), 0, R + .69 * math.sin(math.radians(a))) for a in range(20, 161, 10)], .030, F, g)
+    B, S1, H1, H0 = (-.10, 0, .60), (-.40, 0, 1.36), (.68, 0, 1.56), (.76, 0, 1.24); T([B, S1], .042); T([(-.36, 0, 1.24), H1], .040); T([B, H0], .046); T([H1, H0], .050); [T([B, (-1.05, s * .07, R)], .024) for s in (-1, 1)]; [T([(-.37, 0, 1.28), (-1.05, s * .07, R)], .022) for s in (-1, 1)]; [T([H0, (.86, s * .075, .95), (1.05, s * .075, R)], .026) for s in (-1, 1)]
+    T([S1, (-.43, 0, 1.50)], .026, STEEL); blob((-.45, 0, 1.545), (.23, .115, .060), BLACK, g); T([H1, (.655, 0, 1.76)], .026, STEEL); tube([(.50, -.42, 1.86), (.63, -.26, 1.88), (.655, 0, 1.80), (.63, .26, 1.88), (.50, .42, 1.86)], .026, STEEL, g, res=6); [tube([(.52, s * .40, 1.862), (.40, s * .46, 1.850)], .042, BLACK, g) for s in (-1, 1)]; blob((.63, -.17, 1.945), (.068, .068, .052), STEEL, g); disc(g, (-.10, -.07, .60), (0, -1, 0), .17, .02, STEEL); return g

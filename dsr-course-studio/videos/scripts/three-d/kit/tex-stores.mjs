@@ -10,4 +10,5 @@ const land=(sky,sun,a,b,c)=>`<div style="width:1280px;height:720px"><svg width="
 shot('tvA',land(['#2F6FB3','#BFE0F2'],'#FFF3C4','#6C86A6','#4C8A5E','#2F6B49'),1280,720);
 shot('tvB',land(['#4B3A78','#F2A66B'],'#FFE2A0','#7A4A72','#4E3560','#2C2444'),1280,720);
 shot('tvC',land(['#1F8FA8','#D9F1EA'],'#FFFFFF','#3E7F95','#2AA0A6','#E3C48C'),1280,720);
+shot('frs',`<div style="width:1500px;height:258px;background:#2F5B41;color:#F4EFE4;text-align:center;font-size:150px;font-weight:800;line-height:236px;white-space:nowrap">Fruits &amp; Vegetables</div>`,1500,258);
 let q=0; await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage(); while(q<jobs.length) await jobs[q++](p)})); await b.close(); console.log(jobs.length,'pictures');
