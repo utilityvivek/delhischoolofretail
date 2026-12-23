@@ -39,6 +39,10 @@ class Shot:
     def thing(s, name, root, states=None, catch=(), full=False, sharp=False): s.layers.append(('thing', name, root, states or {}, list(catch), full, sharp)) # states: name -> function
     def peelseq(s, name, root, n, fn, catch=()): s.layers.append(('lseq', name, root, n, fn, list(catch))) # frames of a moving thing on its own, with its shadow
     def state(s, name, objs, fn, solid=True): s.layers.append(('state', name, objs, fn))
+    def pages(s, card_, w, h, names, pt='sheet'): # a blank card: remembers its corners and brings the drawn pages (kit/tex/<name>.png), so none of them has to be photographed; in the edit: pg('name', on, off)
+        from PIL import Image; bpy.context.view_layer.update(); M_ = card_.matrix_world; y = min(v[1] for v in card_.bound_box); s.m['pts'][pt] = sum([s.xy(M_ @ Vector(c)) for c in ((-w / 2, y, h / 2), (w / 2, y, h / 2), (w / 2, y, -h / 2), (-w / 2, y, -h / 2))], [])
+        for n in names: Image.open(S + f'tex/{n}.png').convert('RGB').save(s.out + n + '.webp', quality=93)
+        s.save()
     def seq(s, name, objs, n, fn, more=None): s.layers.append(('seq', name, objs, n, fn, more)) # frames of real movement in the background
     def run(s, only=None):
         lay = set(); [lay.update(kids(l[1]['R'])) for l in s.layers if l[0] == 'person']; T_ = set(); [T_.update(kids(l[2])) for l in s.layers if l[0] == 'thing']; [T_.update(l[2]) for l in s.layers if l[0] == 'lseq']; lay |= T_

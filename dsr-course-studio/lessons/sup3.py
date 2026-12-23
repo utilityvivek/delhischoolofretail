@@ -45,7 +45,7 @@ far=lambda at: A(at,pad=-3); NE=lambda *m,**k: who_('nehasup',*m,**{'as':'neha',
 HUD=lambda m,seqs=(),pre=None: [who_(n,*( [(m[0],m[1])] if isinstance(m,tuple) else m)) for n in ('priya','rohit','ritu')]+[who_('nikhilstaff',*([(m[0],m[1])] if isinstance(m,tuple) else m),seqs=list(seqs))]
 HUD2=lambda team,nik: [who_(n,team) for n in ('priya','rohit','ritu')]+[NK(*nik)]
 CROWD=lambda *m: [who_(n,*m) for n in ('nikhil','arjun','meera','kavita','anjali')]
-RAIN=dict(k='rain',box=DOOR,count=46); pen=lambda *k: thing('pen',760,460,list(k),d=.6)
+DOOR=[.36,.0,.64,.5625]; RAIN=dict(k='rain',box=DOOR,count=46); pen=lambda *k: thing('pen',760,460,list(k),d=.6)
 RAIN2=[dict(k='rain',count=90)]; RAIN3=[dict(k='rain',count=34)]
 SHOTS=[
  # a hand nobody sees

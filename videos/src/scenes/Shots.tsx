@@ -31,6 +31,12 @@ export const Shots: React.FC<{ scene: S }> = ({ scene }) => {
       if (T < secs(it.on) || (it.off && T >= secs(it.off))) return null;
       const w = it.wipe ? out(c01((T - secs(it.on)) / it.wipe)) : 1; return <div key={i} style={plane(0.6)}>{part(it.n, w < 1 ? { clipPath: `inset(0 ${(1 - w) * 100}% 0 0)` } : undefined)}</div>;
     }
+    if (it.k === 'paper') { // a drawn page laid onto a sheet that was photographed blank; its corners are in shot.json, so it lies in the same perspective and keeps the paper's light
+      if (T < secs(it.on) || (it.off && T >= secs(it.off))) return null; const q = info.pts?.[it.pt ?? 'sheet'] as number[] | undefined; if (!q) return null; const [w, h] = it.size ?? [1000, 1040];
+      const [x0, y0, x1, y1, x2, y2, x3, y3] = q.map((v) => v * 1920), sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, dx1 = x1 - x2, dy1 = y1 - y2, dx2 = x3 - x2, dy2 = y3 - y2, den = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / den, k2 = (dx1 * sy - sx * dy1) / den;
+      const m = [(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k2 * x3) / h, (y3 - y0 + k2 * y3) / h, 0, k2 / h, 0, 0, 1, 0, x0, y0, 0, 1];
+      return <div key={i} style={{ ...plane(0.6), mixBlendMode: 'multiply' }}><Img src={src(it.n)} style={{ position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0', transform: `matrix3d(${m.map((v) => v.toFixed(9)).join(',')})` }} /></div>;
+    }
     if (it.k === 'rain') { // rain outside a window or over a street; box: left, top, right, bottom, in fractions of the width
       const [l, u, r, d] = it.box ?? [0, 0, 1, 0.5625], W = (r - l) * 1920, H = (d - u) * 1920, N = it.count ?? 70;
       return <div key={i} style={plane(0.6)}><div style={{ position: 'absolute', left: l * 1920, top: u * 1920, width: W, height: H, overflow: 'hidden' }}>{Array.from({ length: N }, (_, q) => { const h = hash(`r${q}`), g = hash(`s${q}`), len = 46 + 70 * g, y = (((T * (1.15 + 0.5 * g) + h * 7) % 1) + 1) % 1; return <div key={q} style={{ position: 'absolute', left: ((h * 13.7 + q * 0.618) % 1) * (W + 60) - 30, top: y * (H + 2 * len) - len, width: 1.6 + 1.6 * g, height: len, borderRadius: 3, background: 'linear-gradient(rgba(226,236,248,0), rgba(226,236,248,.62))', transform: 'rotate(7deg)' }} />; })}</div></div>;

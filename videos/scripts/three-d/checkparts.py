@@ -11,6 +11,9 @@ for sc in J['scenes']:
         for it in s.get('items', []):
             k, m = it['k'], it.get('n')
             if k == 'state': want.append(m)
+            if k == 'paper':
+                want.append(m)
+                if it.get('pt', 'sheet') not in info.get('pts', {}): bad.add(f"{s['shot']}: no sheet for {m}")
             if k == 'thing': want += [f"{m}-{q['n']}" if q['n'] else m for q in it.get('states', [])] or [m]
             if k == 'num' and it['pt'] not in info.get('pts', {}): bad.add(f"{s['shot']}: no point {it['pt']}")
             if k == 'seq': want += [f'{m}{i:02d}' for i in range(info.get('seqs', {}).get(m, -1) + 1)] or [f'{m}00']

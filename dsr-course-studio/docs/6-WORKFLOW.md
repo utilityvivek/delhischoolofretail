@@ -10,7 +10,7 @@ Most of the time is rendering in the background. A normal machine here has 4 cor
 Rendering the pictures takes most of the time, so save it there, never in the checks.
 1. **Order of work:** voices, then the **edit**, then the pictures. `camera.py` reads the finished edit and photographs only the moods and mouths it uses (`ALL=1` makes every mood, for the library).
 2. **At most 8 new camera set-ups per lesson.** Look into `docs/8-SHOT-LIBRARY.md` first; a new screen or sheet in a known set-up is a `state`, not a new shot.
-3. All sheets of a lesson lie in **one** shot (`sheet` in `sup2.py`).
+3. **Sheets need no rendering at all:** draw the pages at 1000 x 1040, run `python3 tools/addpages.py <slug> <shot> page1 page2 ...` and use `dict(k='paper', n='page1', on=..., off=...)`. They lie in the right perspective on a photographed blank sheet and look the same as a photograph (tested).
 4. 8 samples for people and hands look the same as 12 (tested: 1 of 255 apart) and are 27% quicker.
 5. A walking camera (60 full pictures) costs as much as five shots. Only when the lesson is about it.
 6. **Work on two lessons at once:** while the pictures of one render, write and record the next. Never run more than two renders and one check at the same time on 4 cores: they only slow each other down.
