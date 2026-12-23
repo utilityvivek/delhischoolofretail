@@ -1,0 +1,299 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Serial Numbers, Exchange and Handover",
+  "course": "Electronics",
+  "lessonLabel": "Electronics: Explain It Simply",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/serial-exchange-handover/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Dev": "Dev",
+  "Meera": "Gauri",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "dev": "ejEbxInt9RlLEamjv6DW",
+   "meera": "eBGZ6ogyEfEpTLS0qE9E"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Exchange में, इस पुराने phone की price थी, three thousand rupees।",
+   "text": "Exchange mein, is purane phone ki price thi, 3,000 rupees.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पर जो इसके अंदर था, उसकी, कोई price नहीं थी।",
+   "text": "Par jo iske andar tha, uski, koi price nahi thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "मीरा, नया phone लेने आई थीं। और देव, उनका time बचाना चाहता था।",
+   "text": "Meera, naya phone lene aayi thin. Aur Dev, unka time bachana chahta tha.",
+   "gap": 1.3
+  },
+  {
+   "id": "d1",
+   "who": "dev",
+   "take": "dev",
+   "say": "Ma'am, पुराना phone मुझे दीजिए। मैं reset कर देता हूँ। सिर्फ़, two minute लगेंगे।",
+   "text": "Ma'am, purana phone mujhe dijiye. Main reset kar deta hoon. Sirf, 2 minute lagenge.",
+   "gap": 0.7,
+   "name": "Dev"
+  },
+  {
+   "id": "m1",
+   "who": "meera",
+   "take": "meera",
+   "say": "जी, please।",
+   "text": "Ji, please.",
+   "gap": 0.6,
+   "name": "Meera"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "देव की finger, reset के button पर थी। तभी उसने, एक number देखा।",
+   "text": "Dev ki finger, reset ke button par thi. Tabhi usne, ek number dekha.",
+   "gap": 0.9
+  },
+  {
+   "id": "d2",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Ma'am, इसमें, two hundred fourteen voice messages हैं।",
+   "text": "Ma'am, ismein, 214 voice messages hain.",
+   "gap": 1.0,
+   "name": "Dev"
+  },
+  {
+   "id": "m2",
+   "who": "meera",
+   "take": "meera2",
+   "say": "मेरे husband के हैं। वह, ship पर काम करते हैं।",
+   "text": "Mere husband ke hain. Woh, ship par kaam karte hain.",
+   "gap": 0.9,
+   "name": "Meera"
+  },
+  {
+   "id": "m3",
+   "who": "meera",
+   "take": "meera2",
+   "say": "जहाँ network मिलता है, वहाँ से, एक message भेज देते हैं।",
+   "text": "Jahan network milta hai, wahan se, ek message bhej dete hain.",
+   "gap": 0.6,
+   "name": "Meera"
+  },
+  {
+   "id": "m3b",
+   "who": "meera",
+   "take": "meera5",
+   "say": "रात को, जब घर में सब सो जाते हैं, तब मैं, यह messages सुनती हूँ।",
+   "text": "Raat ko, jab ghar mein sab so jaate hain, tab main, yeh messages sunti hoon.",
+   "gap": 0.6,
+   "name": "Meera"
+  },
+  {
+   "id": "d3",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Ma'am, इनका backup है?",
+   "text": "Ma'am, inka backup hai?",
+   "gap": 1.0,
+   "name": "Dev"
+  },
+  {
+   "id": "m4",
+   "who": "meera",
+   "take": "meera2",
+   "say": "Backup? वह, क्या होता है?",
+   "text": "Backup? Woh, kya hota hai?",
+   "gap": 0.8,
+   "name": "Meera"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "एक button। और two years की आवाज़, हमेशा के लिए, चली जाती।",
+   "text": "Ek button. Aur 2 years ki aawaaz, hamesha ke liye, chali jaati.",
+   "gap": 2.2
+  },
+  {
+   "id": "c1b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "देव ने, phone, धीरे से, मीरा को वापस दे दिया।",
+   "text": "Dev ne, phone, dheere se, Meera ko wapas de diya.",
+   "gap": 0.9
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Exchange में, पुराने phone का data, सिर्फ़ customer delete करता है। पहले backup, फिर check, और फिर reset।",
+   "text": "Exchange mein, purane phone ka data, sirf customer delete karta hai. Pehle backup, phir check, aur phir reset.",
+   "gap": 1.9
+  },
+  {
+   "id": "d4",
+   "who": "dev",
+   "take": "dev3",
+   "say": "Ma'am, अपने messages, नए phone में, देख लीजिए।",
+   "text": "Ma'am, apne messages, naye phone mein, dekh lijiye.",
+   "gap": 0.9,
+   "name": "Dev"
+  },
+  {
+   "id": "m5",
+   "who": "meera",
+   "take": "meera3",
+   "say": "सब हैं। पूरे, two hundred fourteen।",
+   "text": "Sab hain. Poore, 214.",
+   "gap": 1.0,
+   "name": "Meera"
+  },
+  {
+   "id": "d5",
+   "who": "dev",
+   "take": "dev3",
+   "say": "अब, यह button, आप press कीजिए।",
+   "text": "Ab, yeh button, aap press kijiye.",
+   "gap": 0.9,
+   "name": "Dev"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अब, नया phone। Box की seal, customer के सामने खोलिए। और वहीं, switch on कीजिए।",
+   "text": "Ab, naya phone. Box ki seal, customer ke saamne kholiye. Aur wahin, switch on kijiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "ताकि customer ख़ुद देख ले, कि phone नया है, और ठीक चल रहा है।",
+   "text": "Taaki customer khud dekh le, ki phone naya hai, aur theek chal raha hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Star, hash, zero, six, hash, dial कीजिए। यह, IMEI number है। Phone, box, और bill। Three जगह, same होना चाहिए।",
+   "text": "Star, hash, zero, six, hash, dial kijiye. Yeh, IMEI number hai. Phone, box, aur bill. 3 jagah, same hona chahiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "d6",
+   "who": "dev",
+   "take": "dev3",
+   "say": "Ma'am, one minute। Bill में, last digit, ग़लत है।",
+   "text": "Ma'am, 1 minute. Bill mein, last digit, galat hai.",
+   "gap": 1.0,
+   "name": "Dev"
+  },
+  {
+   "id": "m6",
+   "who": "meera",
+   "take": "meera3",
+   "say": "सिर्फ़ एक digit से, क्या होता है?",
+   "text": "Sirf ek digit se, kya hota hai?",
+   "gap": 0.7,
+   "name": "Meera"
+  },
+  {
+   "id": "d7",
+   "who": "dev",
+   "take": "dev3",
+   "say": "Warranty, इसी number से मिलती है, ma'am। Number ग़लत, तो warranty में problem।",
+   "text": "Warranty, isi number se milti hai, ma'am. Number galat, toh warranty mein problem.",
+   "gap": 0.7,
+   "name": "Dev"
+  },
+  {
+   "id": "d8",
+   "who": "dev",
+   "take": "dev4",
+   "say": "मैं, सही number के साथ, नया bill, अभी बना देता हूँ।",
+   "text": "Main, sahi number ke saath, naya bill, abhi bana deta hoon.",
+   "gap": 0.7,
+   "name": "Dev"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक पूरा handover, practice कीजिए। Seal, switch on, IMEI match, warranty card, और सही bill।",
+   "text": "Aaj, ek poora handover, practice kijiye. Seal, switch on, IMEI match, warranty card, aur sahi bill.",
+   "gap": 1.6
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "उस रात, बहुत दूर, एक ship को, network मिला।",
+   "text": "Us raat, bahut door, ek ship ko, network mila.",
+   "gap": 1.8
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और मीरा के, नए phone पर, एक message आया।",
+   "text": "Aur Meera ke, naye phone par, ek message aaya.",
+   "gap": 1.0
+  },
+  {
+   "id": "m7",
+   "who": "meera",
+   "take": "meera4",
+   "say": "Two hundred fifteen।",
+   "text": "215.",
+   "gap": 2.0,
+   "name": "Meera"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

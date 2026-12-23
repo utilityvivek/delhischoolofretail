@@ -1,0 +1,276 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Warranty and Protection Plans",
+  "course": "Electronics",
+  "lessonLabel": "Electronics: Explain It Simply",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/warranty-and-plans/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Veer": "Kavya",
+  "Arjun": "Yash M",
+  "Rohit": "Niraj",
+  "Meera": "Gauri",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "veer": "bA58y3FqVI6b6gTNh0oT",
+   "arjun": "hC0z6DOwpu8grDLQlXgI",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "meera": "eBGZ6ogyEfEpTLS0qE9E"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अर्जुन के, नए TV की screen, टूट गई।",
+   "text": "Arjun ke, naye TV ki screen, toot gayi.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पूरे घर में, silence था। सिर्फ़ वीर, tension में नहीं था।",
+   "text": "Poore ghar mein, silence tha. Sirf Veer, tension mein nahi tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "v1",
+   "who": "veer",
+   "take": "veer",
+   "say": "भैया, कोई problem नहीं। TV तो, covered है!",
+   "text": "Bhaiya, koi problem nahi. TV toh, covered hai!",
+   "gap": 0.9,
+   "name": "Veer"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "एक month पहले। अर्जुन, नए घर के लिए, अपना पहला TV ले रहा था। अपने सबसे पुराने friend से।",
+   "text": "1 month pehle. Arjun, naye ghar ke liye, apna pehla TV le raha tha. Apne sabse purane friend se.",
+   "gap": 1.4
+  },
+  {
+   "id": "j1",
+   "who": "arjun",
+   "take": "arjun",
+   "say": "रोहित, इस protection plan में, क्या-क्या covered है?",
+   "text": "Rohit, is protection plan mein, kya-kya covered hai?",
+   "gap": 0.8,
+   "name": "Arjun"
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "अरे अर्जुन, tension मत लीजिए। सब कुछ covered है!",
+   "text": "Arey Arjun, tension mat lijiye. Sab kuch covered hai!",
+   "gap": 0.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Friend ने कहा था। इसलिए अर्जुन ने, plan के papers, पढ़े ही नहीं।",
+   "text": "Friend ne kaha tha. Isliye Arjun ne, plan ke papers, padhe hi nahi.",
+   "gap": 0.9
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पर वीर ने, वह sentence, याद रखा। और Sunday को, drawing room में, cricket खेला।",
+   "text": "Par Veer ne, woh sentence, yaad rakha. Aur Sunday ko, drawing room mein, cricket khela.",
+   "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "पहला shot, sofa पर। दूसरा shot, सीधा, TV पर।",
+   "text": "Pehla shot, sofa par. Doosra shot, seedha, TV par.",
+   "gap": 0.7
+  },
+  {
+   "id": "j2",
+   "who": "arjun",
+   "take": "arjun2",
+   "say": "रोहित, service center कह रहा है, ball से टूटी screen, covered नहीं है।",
+   "text": "Rohit, service center keh raha hai, ball se tooti screen, covered nahi hai.",
+   "gap": 1.6,
+   "name": "Arjun"
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "हाँ, अर्जुन। Plan में, सिर्फ़, manufacturing defect covered है।",
+   "text": "Haan, Arjun. Plan mein, sirf, manufacturing defect covered hai.",
+   "gap": 1.0,
+   "name": "Rohit"
+  },
+  {
+   "id": "j3",
+   "who": "arjun",
+   "take": "arjun2",
+   "say": "पर आपने तो, सब कुछ, कहा था।",
+   "text": "Par aapne toh, sab kuch, kaha tha.",
+   "gap": 1.1,
+   "name": "Arjun"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Repair का bill, अर्जुन ने दिया। और वीर, अपनी गुल्लक ले आया।",
+   "text": "Repair ka bill, Arjun ne diya. Aur Veer, apni gullak le aaya.",
+   "gap": 2.4
+  },
+  {
+   "id": "v2",
+   "who": "veer",
+   "take": "veer2",
+   "say": "भैया, ball तो, मेरी थी।",
+   "text": "Bhaiya, ball toh, meri thi.",
+   "gap": 1.0,
+   "name": "Veer"
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "नहीं, वीर। Ball आपकी थी। पर ग़लत sentence, मेरा था।",
+   "text": "Nahi, Veer. Ball aapki thi. Par galat sentence, mera tha.",
+   "gap": 1.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Warranty में, हमेशा, four चीज़ें बताइए।",
+   "text": "Warranty mein, hamesha, 4 cheezein bataiye.",
+   "gap": 2.0
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "One। Brand warranty में, क्या covered है। Two। कितने time के लिए। Three। Extra plan, क्या add करता है। और four। क्या, covered नहीं है।",
+   "text": "One. Brand warranty mein, kya covered hai. Two. Kitne time ke liye. Three. Extra plan, kya add karta hai. Aur four. Kya, covered nahi hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और यह कभी मत कहिए, कि सब कुछ covered है। Plan का paper खोलिए, और customer को, वह line दिखाइए।",
+   "text": "Aur yeh kabhi mat kahiye, ki sab kuch covered hai. Plan ka paper kholiye, aur customer ko, woh line dikhaiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e3b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Covered नहीं है, यह सुनकर, trust कम नहीं होता। बाद में पता चले, तब कम होता है।",
+   "text": "Covered nahi hai, yeh sunkar, trust kam nahi hota. Baad mein pata chale, tab kam hota hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "Ma'am, brand warranty, one year की है। इस plan से, two years और मिलते हैं। पर टूटी हुई screen, और पानी से damage, covered नहीं है।",
+   "text": "Ma'am, brand warranty, 1 year ki hai. Is plan se, 2 years aur milte hain. Par tooti hui screen, aur paani se damage, covered nahi hai.",
+   "gap": 1.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "m1",
+   "who": "meera",
+   "take": "meera",
+   "say": "अच्छा हुआ, आपने, पहले ही बता दिया।",
+   "text": "Achha hua, aapne, pehle hi bata diya.",
+   "gap": 0.8,
+   "name": "Meera"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक plan, किसी colleague को समझाइए। और two चीज़ें बताइए, जो उसमें covered नहीं हैं।",
+   "text": "Aaj, ek plan, kisi colleague ko samjhaiye. Aur 2 cheezein bataiye, jo usmein covered nahi hain.",
+   "gap": 1.6
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अगले Sunday, नई screen लग गई। और रोहित, अर्जुन के घर आया।",
+   "text": "Agle Sunday, nayi screen lag gayi. Aur Rohit, Arjun ke ghar aaya.",
+   "gap": 1.7
+  },
+  {
+   "id": "v3",
+   "who": "veer",
+   "take": "veer3",
+   "say": "रोहित भैया, एक बात बताइए। Cricket ball, covered है?",
+   "text": "Rohit bhaiya, ek baat bataiye. Cricket ball, covered hai?",
+   "gap": 0.9,
+   "name": "Veer"
+  },
+  {
+   "id": "r5",
+   "who": "rohit",
+   "take": "rohit4",
+   "say": "नहीं, वीर। Cricket ball, covered नहीं है।",
+   "text": "Nahi, Veer. Cricket ball, covered nahi hai.",
+   "gap": 0.8,
+   "name": "Rohit"
+  },
+  {
+   "id": "v4",
+   "who": "veer",
+   "take": "veer3",
+   "say": "तो चलिए! बाहर खेलते हैं!",
+   "text": "Toh chaliye! Bahar khelte hain!",
+   "gap": 0.9,
+   "name": "Veer"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
