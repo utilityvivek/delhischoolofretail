@@ -835,10 +835,8 @@
        "at": "d1",
        "w": "Rule",
        "pad": 0.05,
-       "kind": "term",
-       "text": "Rule 1",
-       "sub": "MRP se zyada kabhi nahi",
-       "side": "left"
+       "kind": "chip",
+       "text": "Rule 1: MRP se zyada nahi"
       }
      ],
      "fade": true
@@ -942,10 +940,8 @@
        "at": "d4",
        "w": "Rule",
        "pad": 0.05,
-       "kind": "term",
-       "text": "Rule 2",
-       "sub": "Sirf approved discount",
-       "side": "right"
+       "kind": "chip",
+       "text": "Rule 2: Approved discount"
       }
      ]
     },
@@ -1098,10 +1094,8 @@
        "at": "d5",
        "w": "Rule",
        "pad": 0.05,
-       "kind": "term",
-       "text": "Rule 3",
-       "sub": "Har customer ko bill",
-       "side": "right"
+       "kind": "chip",
+       "text": "Rule 3: Sabko bill"
       }
      ]
     },
@@ -1249,9 +1243,9 @@
          "at": "r3",
          "w": "पैसे",
          "pad": 0.05,
-         "x": -820,
+         "x": -1350,
          "y": -160,
-         "dur": 0.9
+         "dur": 1.1
         }
        ],
        "states": [
