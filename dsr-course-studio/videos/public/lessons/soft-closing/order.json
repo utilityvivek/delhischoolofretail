@@ -1,0 +1,85 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] यह ring, स्नेहा, हर सुबह देखती है। [pause] [calm] और यही ring, अर्जुन, हर शाम देखता है। [pause] [warmly] दोनों, अच्छे friends हैं। और दोनों, एक दूसरे से, प्यार करते हैं। पर यह बात, अभी तक, किसी ने नहीं कही। [pause] [calm] अर्जुन, स्नेहा से, शादी के लिए पूछना चाहता है। पर उसे डर है, कि answer, no होगा। [pause] [calm] और स्नेहा को लगता है, कि अर्जुन, कभी नहीं पूछेगा। क्योंकि स्नेहा की family में, उसका छोटा भाई, वीर भी है। [pause] [warmly] इस jewellery store में, रोहित काम करता है। उसे, direct बात करना पसंद है। [pause] [calm] उसे लगता है, कि direct question से, customer का time बचता है। [pause] [calm] अगली सुबह, night duty के बाद, स्नेहा आई।"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] रोहित, क्या इस ring का size, बाद में change हो सकता है? [pause] [calm] मैं, सोचकर बताऊँगा।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] हो सकता है। पर अर्जुन, आपको यह ring लेनी है, या नहीं? [pause] [confident] तो ma'am, आपको यह ring लेनी है, या नहीं?"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] देखिए, यह ring, बिल्कुल मेरे size की है। [pause] [calm] नहीं। [pause] [calm] Engagement ring, कोई ख़ुद के लिए, नहीं ख़रीदता।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उसी दिन, lunch break में, रोहित, coffee counter पर, सिर्फ़ menu देख रहा था। [pause] [warmly] किसी ने, रोहित से, यह नहीं पूछा, कि coffee लेनी है, या नहीं। फिर भी, coffee, उसके हाथ में थी।"
+  },
+  "barista": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[warmly] Sir, coffee, hot, या cold? [pause] [warmly] Regular cup, या large?"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] Cold. [pause] [calm] Regular. [pause] [warmly] अर्जुन, इस ring के लिए, red box अच्छा लगेगा, या blue? [pause] [warmly] यही size, सही रहेगा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] याद रखिए। Product लेना है, या नहीं? यह, एक बड़ा question है। इससे customer को, pressure feel होता है। [pause] [confident] इसलिए, पहले, buying signals देखिए। Customer, वही product, बार-बार देखते हैं। [pause] [confident] Size, delivery, या exchange के बारे में, पूछते हैं। [pause] [confident] या ऐसे बात करते हैं, जैसे वो product, उनका ही है। [pause] [confident] Signal दिखे, तो एक छोटा question पूछिए। कौन सा colour? कौन सा size? कौन सी delivery date? इसे कहते हैं, soft close. [pause] [warmly] और अगर customer को, सोचने का time चाहिए, तो उन्हें, time दीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उसी शाम, अर्जुन फिर आया। और उसने, वही ring, फिर से देखी। [pause] [confident] आज, अपने एक customer के साथ, soft close use कीजिए। Product लेना है, या नहीं, यह मत पूछिए। एक छोटा question पूछिए। [pause] [calm] अगली सुबह, अर्जुन के पास, ring थी। और, एक बड़ा question."
+  },
+  "arjun2": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[warmly] Blue. स्नेहा को, blue colour पसंद है। [pause] [calm] रोहित, मैं, यह ring ले रहा हूँ। पर मुझे, स्नेहा का ring size, नहीं पता।"
+  },
+  "arjun3": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] स्नेहा... क्या आप... [pause] [warmly] हमारा घर, आपके hospital के पास होना चाहिए, या वीर के school के पास?"
+  },
+  "sneha2": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] वीर के school के पास। [pause] [warmly] अब यह ring, आप पहनाएँगे, या मैं, ख़ुद पहन लूँ?"
+  }
+ },
+ "sfx": {
+  "ringput": {
+   "text": "A small gold ring is put back into a velvet ring stand on a wooden counter, one tiny soft metallic tick and soft fabric, very close, dry, quiet, no voices",
+   "seconds": 1.5
+  },
+  "boxopen": {
+   "text": "A small velvet jewellery box is opened slowly, its tiny spring hinge gives one soft click, very close, dry, quiet, no voices",
+   "seconds": 1.5
+  },
+  "icecup": {
+   "text": "Ice cubes and cold coffee poured into a plastic takeaway cup, short, then the cup is put down on a counter, close, dry, no voices",
+   "seconds": 2.5
+  },
+  "cafe": {
+   "text": "Small quiet coffee counter in a shopping mall, a soft espresso machine in the background, low far away murmur, no clear words, no music, steady",
+   "seconds": 10,
+   "loop": true
+  }
+ },
+ "music": {
+  "unsaid": {
+   "text": "Tender, shy, romantic instrumental about two good friends who love each other and have never said it, E flat major with small turns to C minor, 84 bpm. Solo nylon guitar and soft santoor share one simple melody that is easy to remember, felt piano, warm upright bass, very light brushes. A small smile and a held breath. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "hotorcold": {
+   "text": "Light, playful, friendly modern instrumental, B flat major, 102 bpm. Vibraphone, muted electric guitar, round upright bass, soft electric piano, finger snaps, light brushed drums. One small question makes a big decision easy. Starts immediately at full level, no silent intro. Even energy, elegant, slightly smiling. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  },
+  "hamaraghar": {
+   "text": "Warm romantic Indian instrumental about two shy people who finally say yes, E flat major, 80 bpm. Felt piano and nylon guitar begin with one simple tender melody, a bansuri flute answers, soft strings open up wide and happy in the second half, light tabla, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Intimate, hopeful, never heavy. No vocals.",
+   "seconds": 46
+  }
+ }
+}
