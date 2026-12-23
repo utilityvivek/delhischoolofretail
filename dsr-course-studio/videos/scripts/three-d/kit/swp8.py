@@ -43,7 +43,7 @@ def scr(): # the store's own screen: Meera's details
     s = S_(); counter_(); c = monitor('lps', 'lp0', 2.10, 1.35, (0, -.95, TOP), -8, 0); look((0, -4.7, .52), (0, -1.0, .24), 42, (0, -1.0, .3), 3.2); s.background(1920); states(s, [c], 'lps', a='lpA', b='lpB', c='lpC', d='lpD', e='lpE', j='lpJ'); s.run(ONLY)
 def pts(): # every bill brings a point; the points become a discount on the next bill
     s = S_(); counter_(); T_ = []
-    for i, x in enumerate((-1.28, -.68, -.08)): stand('bs%d' % i, 'bs8', .46, .70, (x, -.92, TOP), -10, 5 - 3 * i); g = empty('tk'); g.location = (x + .06, -1.22, TOP + .165); lathe('tk1', [(0, 0), (.150, 0), (.160, .008), (.160, .040), (.150, .048), (0, .048)], LIME, g, 48).rotation_euler = (math.radians(80), 0, 0); c = card('tks', .19, .19, picture('star8', 'star8', .5), g, .002, .094); c.location = (0, -.052, .008); c.rotation_euler = (math.radians(-10), 0, 0); T_.append(g)
+    for i, x in enumerate((-1.28, -.68, -.08)): stand('bs%d' % i, 'bs8', .46, .70, (x, -.92, TOP), -10, 5 - 3 * i); g = empty('tk'); g.location = (x + .06, -1.22, TOP + .165); lathe('tk1', [(0, 0), (.150, 0), (.160, .008), (.160, .040), (.150, .048), (0, .048)], LIME, g, 48).rotation_euler = (math.radians(80), 0, 0); c = card('tks', .262, .262, picture('star8', 'star8', .5), g, .002, .130); c.location = (0, -.052, .008); c.rotation_euler = (math.radians(-10), 0, 0); T_.append(g)
     d = stand('dsc', 'dsc8', 1.02, .72, (1.02, -1.02, TOP), -10, -6); look((0, -4.7, .72), (.0, -1.0, .03), 41, (0, -1.1, .0), 3.2); s.background(1920); s.gone = K_(*T_, d); showing(s, None, t1=K_(T_[1], T_[2], d), t2=K_(T_[2], d), t3=K_(d), d=set()); s.run(ONLY)
 def bil(): # the bill is made without a number, too
     s = S_(); counter_(); c = stand('bl8', 'bl8_0', 1.02, 1.32, (0, -1.0, TOP), -9, 0, .8); printer((1.35, -.72, TOP), -14); ggoods((-1.30, -.74, TOP), 4, .95, 10); ggoods((-1.76, -.52, TOP), 0, 1.0, 14); look((0, -4.7, .72), (0, -1.0, .13), 42, (0, -1.0, .1), 3.2); s.background(1920); states(s, [c], 'bl8', ok='bl8_1'); s.run(ONLY)
@@ -71,7 +71,7 @@ def est(): # he enters the store with his bag, his cap and a message
     s = S_(); storefloor(-3.2); studio((0, 0, 1.0), 1.1); world(.36); STR = ((.24, -.50, .22), (-.62, -.22, .75), (.30, -.93, .10), 'grip'); a = joc_((-.25, 0, -.10), 7, arms=(STR, 'down'), full=True); a['look'] = .15; look((0, -9.8, 1.15), (.10, 0, .68), 52, (0, -.4, 1.2), 1.7); s.background(1920); s.person(a, False, ('calm', 'warm', 'smile', 'ask')); s.run(ONLY)
 def saleJ(): two_(RI, 'joshic', ('calm', 'warm', 'worry'), ('warm', 'calm', 'smile'), put=lambda: scanner((-.16, -.86, TOP), 20), ar=(SPK, 'down'), hold=lambda a, b: holdphone(b, SPK, 'm8_1'), tgt=.90)
 def saleM(): # the week's shopping, last month; today a small cake
-    def ck(s, a, b, q): s.gone = K_(q[1]); s.state('ck', s.all(), lambda: setattr(s, 'gone', K_(q[0])))
+    def ck(s, a, b, q): s.gone = K_(q[1]); s.state('ck', still_(s, a, b), lambda: setattr(s, 'gone', K_(q[0])))
     two_(RI, ME, ('warm', 'calm', 'worry', 'smile'), ('calm', 'worry', 'warm', 'smile'), put=lambda: (basket8(), cake8((.0, -.78, TOP), .92)), extra=ck)
 def joc(): close_('joshic', ('warm', 'calm', 'smile', 'worry'), z=1.46, lens=92)
 def jos(): close_('joshic', ('calm', 'sad', 'warm', 'smile'), z=1.46, lens=92)   # the lonely lines: a serious mouth

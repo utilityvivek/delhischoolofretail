@@ -113,3 +113,4 @@ def foldwear(loc, kind, c, k=1., yaw=0, tilt=-24): # folded clothes on a stand, 
     if kind == 'sweater': tube([(.20 * math.cos(a), -.085, 1.07 + .16 * math.sin(a)) for a in [math.pi + math.pi * i / 16 for i in range(17)]], .030, S, p); [box('fws', (.95, .012, .018), (0, -.078, .12 + .055 * i), S, .003, p) for i in range(3)]
     if kind == 'coat': [q('fwl', [(s * .02, .40), (s * .30, .78), (s * .24, .90), (s * .36, .98), (s * .22, 1.12), (0, 1.02)][::s], -.095, S, .030) for s in (-1, 1)]; box('fw2', (.02, .02, .42), (0, -.080, .21), S, .004, p); [disc(p, (s * .11, -.090, .14 + .17 * i), (0, -1, 0), .034, .018, GOLD, 24) for s in (-1, 1) for i in range(2)]
     return g
+def still_(s, *people): return [o for o in s.all() if o not in set(sum([kids(p['R']) for p in people], []))]   # everything but the people: their mouths are made anew while they talk, so they cannot be in a state's list
