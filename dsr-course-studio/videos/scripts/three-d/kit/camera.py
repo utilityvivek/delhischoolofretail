@@ -30,6 +30,8 @@ class Shot:
     def run(s, only=None):
         lay = set(); [lay.update(kids(l[1]['R'])) for l in s.layers if l[0] == 'person']; T_ = set(); [T_.update(kids(l[2])) for l in s.layers if l[0] == 'thing']; [T_.update(l[2]) for l in s.layers if l[0] == 'lseq']; lay |= T_
         if s.draft: r = sc.render; r.film_transparent = False; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.filepath = OUT + f'draft/{s.id}.png'; t = time.time(); bpy.ops.render.render(write_still=True); print('DRAFT', s.id, round(time.time() - t, 1), 'build', round(t - s.t0, 1), flush=True); return
+        if only == ['pivots']: # only measures again where each head turns, no picture (for a shot that stopped on the way)
+            bpy.context.view_layer.update(); [s.m['people'].__setitem__(l[1]['who'], dict(moods=list(l[3]), talks=l[2], pivot=s.xy(l[1]['H'].matrix_world.translation))) for l in s.layers if l[0] == 'person']; s.save(); print('PIVOTS', s.id, s.m['people'], flush=True); return
         world_ = lambda: [o for o in s.all() if o not in lay]
         for l in s.layers:
             k = l[0]; name = l[1] if isinstance(l[1], str) else k if k != 'person' else l[1]['who']
