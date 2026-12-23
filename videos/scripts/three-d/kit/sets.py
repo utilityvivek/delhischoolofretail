@@ -39,15 +39,16 @@ def rack(x0, x1, y, zs, depth=1.4):
     [box('sh', (x1 - x0, depth, .09), ((x0 + x1) / 2, y, z), OAK) for z in zs]; box('bk', (x1 - x0 + .16, .08, zs[-1] - zs[0] + 1.9), ((x0 + x1) / 2, y + depth / 2 + .02, (zs[0] + zs[-1]) / 2 + .7), WALL, .01); [box('post', (.10, depth, zs[-1] - zs[0] + 2.0), (x, y, (zs[0] + zs[-1]) / 2 + .7), INK) for x in (x0 - .05, x1 + .05)]; [box('rl', (x1 - x0, .03, .26), ((x0 + x1) / 2, y - depth / 2 - .015, z - .11), INK, .006) for z in zs]
 def bag(x, y, z, c, k=1.):
     m = M('bag' + c, c, .8); e = empty('bag', None, (x, y, z)); e.scale = (k,) * 3; box('b', (.62, .26, .78), (0, 0, .39), m, .012, e); [tube([(-.13, s * .10, .77), (-.12, s * .10, .93), (0, s * .10, .985), (.12, s * .10, .93), (.13, s * .10, .77)], .012, m, e, res=3) for s in (-1, 1)]; c2 = card('lg', .24, .24, LIME, e, .006, .06); c2.location = (0, -.134, .40)
-def behind(y=3.4, poster=0., clock=None, cx=2.1, shelves=True, sign=None): # the wall behind the cashier
+def behind(y=3.4, poster=0., clock=None, cx=2.1, shelves=True, sign=None, spans=((-4.6, -1.35), (1.35, 4.6)), boards=()): # the wall behind the cashier
     box('w', (30, .2, 16), (0, y + .1, 1.5), WALL, 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, y, FLOOR), (-15, y, FLOOR)], [(0, 1, 2, 3)], M('floor', '#C9B69C', .35, .10), None, False)
     if poster is not None: framed(1.36, 1.75, (poster, y - .06, 1.86), picture('poster', 'poster', .4))
     if clock: lathe_ = cuff(None, (cx, y - .10, 2.25), (0, -1, 0), .40, .12, INK, .05); d = disc(None, (cx, y - .06, 2.25), (0, -1, 0), .40, .02, WHITE); c = card('ck', .76, .76, picture('clk' + clock, 'clk' + clock, .4), None, .01, .379); c.location = (cx, y - .13, 2.25)
     if sign is not None: box('sg', (1.75, .08, .47), (sign, y - .10, 3.05), INK, .02); c = card('sgc', 1.7, .437, picture('billing', 'billing', .4)); c.location = (sign, y - .15, 3.05)
+    for x, f in boards: box('sg', (1.75, .08, .47), (x, y - .10, 2.65), INK, .02); c = card('sgc', 1.7, .437, picture(f, f, .4)); c.location = (x, y - .15, 2.65) # hanging boards: Billing 1, Billing 2
     if shelves:
-        for x0, x1 in ((-4.6, -1.35), (1.35, 4.6)):
+        for x0, x1 in spans:
             for z in (.02, 1.02) if x0 > 0 or True else (): box('ws', (x1 - x0, .62, .08), ((x0 + x1) / 2, y - .32, z), OAK)
-            for i in range(5):
+            for i in range(int((x1 - x0 - .05) / .64)):
                 xx = x0 + .36 + i * .64
                 if (i + (x0 > 0)) % 3 == 2: bag(xx, y - .32, .06, ['#D8C6A6', '#24262C'][i % 2], .82)
                 else: [stock(xx - .12 + .27 * j, y - .34, .06, i + (x0 > 0) * 2, .40) for j in range(2)]
@@ -104,3 +105,10 @@ def handrig(who, shape, x, n, side=-1, bend=(0, 0, 0), step=.0072, length=1.3): 
     return g
 def studio(c=(0, 0, 1.3), k=1.): area((c[0] - 2.6, c[1] - 4.2, c[2] + 2.1), c, 2.6, 225 * k, '#FFF0DC'); area((c[0] + 3.6, c[1] - 3.6, c[2] + .2), c, 2.8, 62 * k, '#DCE8FF'); area((c[0] + 3.0, c[1] + 2.6, c[2] + 1.9), c, 1.4, 90 * k, '#FFE3BC'); area((c[0] - 3.4, c[1] + 2.2, c[2] + 1.1), c, 1.4, 40 * k, '#FFF3E0')
 def desk(c=(0, -1.1, -.4), k=1.): area((c[0] - 1.7, c[1] - 1.2, c[2] + 2.3), c, 1.3, 62 * k, '#FFF1DC'); area((c[0] + 2.0, c[1] - 1.4, c[2] + 1.2), c, 1.6, 20 * k, '#DCE8FF'); area((c[0] + .6, c[1] + 2.2, c[2] + 1.8), c, 1.2, 30 * k, '#FFE8C8')
+
+def oil_bottle(k=.62, parent=None): g = empty('oil', parent); g.scale = (k,) * 3; lathe('ob', [(.17, 0), (.200, .02), (.205, .06), (.205, .78), (.195, .86), (.13, .97), (.085, 1.02), (.080, 1.10)], M('oilm', '#D8961F', .12, .8), g, 48); lathe('oc', [(.098, 1.08), (.102, 1.09), (.102, 1.24), (.092, 1.255)], M('oilc', '#C6402E', .35, .3), g, 40); n = 26; V, UV = [], []; [(V.append((.2075 * math.sin(a), -.2075 * math.cos(a), z)), UV.append((q / n, w))) for w, z in ((0, .16), (1, .70)) for q in range(n + 1) for a in [math.radians(-82 + 164 * q / n)]]; o = mesh('ol', V, [(q, q + 1, q + n + 2, q + n + 1) for q in range(n)], picture('oil', 'oil', .5, .2), g, True); l = o.data.uv_layers.new(name='UVMap'); [setattr(l.data[i], 'uv', UV[o.data.loops[i].vertex_index]) for i in range(len(o.data.loops))]; return g
+def pack(file, w, h, d, m, parent=None): g = empty('pk', parent); box('pkb', (w, d, h), (0, 0, h / 2), m, .018, g, 4); c = card('pkc', w * .94, h * .92, picture(file, file, .45, .3), g, .004, .012); c.location = (0, -d / 2 - .003, h / 2); return g
+def folded(m, w=.62, d=.46, n=3, parent=None): g = empty('fold', parent); [box('fl_', (w - .02 * (i % 2), d - .015 * (i % 2), .062), (0, 0, .034 + .058 * i), m, .028, g, 5) for i in range(n)]; tube([(-.085, -d * .30, .034 + .058 * n - .026), (0, -d * .06, .034 + .058 * n - .022), (.085, -d * .30, .034 + .058 * n - .026)], .010, cloth('#E0B565'), g, res=3); return g
+def order_card(loc, yaw=0, tilt=-14, k=1.): g = empty('ocard'); turn_(g, loc, yaw); g.scale = (k,) * 3; p = empty('ocp', g, (0, 0, .42)); p.rotation_euler = (math.radians(tilt), 0, 0); card('oca', .62, .86, M('acr', '#DCE6EA', .08, .8), p, .020, .03); c = card('occ', .575, .815, picture('card', 'card0', .5, .3), p, .004, .012); c.location = (0, -.013, 0); box('ocb', (.62, .26, .022), (0, .02, .011), M('acr', '#DCE6EA', .08, .8), .006, g); return g, c
+def paperbag(loc, yaw=0, w=.62, d=.30, h=.66, c='#D8C6A6'): # open at the top; its front is a separate piece, so things can go in behind it
+    m = M('pbag' + c, c, .85, bumps=((9, 9, 3, .25, .02),)); g = empty('pb'); turn_(g, loc, yaw); t = .012; box('pbb', (w, t, h), (0, d / 2, h / 2), m, .003, g); [box('pbs', (t, d, h), (s * w / 2, 0, h / 2), m, .003, g) for s in (-1, 1)]; tube([(-.13, d / 2, h - .02), (-.12, d / 2, h + .13), (0, d / 2, h + .18), (.12, d / 2, h + .13), (.13, d / 2, h - .02)], .011, m, g, res=3); f = empty('pf'); turn_(f, loc, yaw); box('pff', (w, t, h), (0, -d / 2, h / 2), m, .003, f); lg = card('pfl', .15, .15, LIME, f, .005, .040); lg.location = (0, -d / 2 - .010, h * .48); tube([(-.13, -d / 2, h - .02), (-.125, -d / 2 - .03, h - .10), (0, -d / 2 - .035, h - .15), (.125, -d / 2 - .03, h - .10), (.13, -d / 2, h - .02)], .011, m, f, res=3); return g, f

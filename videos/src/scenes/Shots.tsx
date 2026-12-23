@@ -31,6 +31,10 @@ export const Shots: React.FC<{ scene: S }> = ({ scene }) => {
       if (T < secs(it.on) || (it.off && T >= secs(it.off))) return null;
       const w = it.wipe ? out(c01((T - secs(it.on)) / it.wipe)) : 1; return <div key={i} style={plane(0.6)}>{part(it.n, w < 1 ? { clipPath: `inset(0 ${(1 - w) * 100}% 0 0)` } : undefined)}</div>;
     }
+    if (it.k === 'num') { // counting things on the counter, out loud
+      const s = cueF(it.on), q = info.pts?.[it.pt]; if (frame < s || !q || (it.off && frame >= cueF(it.off))) return null; const p = spring({ frame: frame - s, fps, config: SPRING.snappy });
+      return <div key={i} style={plane(0.6)}><div style={{ position: 'absolute', left: q[0] * 1920 - 46, top: q[1] * 1920 - 46, width: 92, height: 92, borderRadius: 46, background: C.lime, color: C.ink, fontSize: 60, fontWeight: 800, textAlign: 'center', lineHeight: '86px', transform: `scale(${p})`, boxShadow: '0 14px 26px -12px rgba(21,23,28,0.55)' }}>{it.text}</div></div>;
+    }
     if (it.k === 'seq') { const v = track(it.keys), N = info.seqs?.[it.n] ?? 0, f = Math.round(v * N); if (!f && !it.layer) return null; const m = it.away ? glide(c01((T - secs(it.away)) / 0.7)) : 0; if (m >= 1) return null; return <div key={i} style={{ ...plane(0.6), ...(m ? { translate: `${m * 1500}px ${m * 420}px` } : {}) }}>{part(`${it.n}${String(f).padStart(2, '0')}`)}</div>; }
     if (it.k === 'thing') { // a hand, a phone: slides, tilts, comes and goes
       let x = it.x ?? 0, y = it.y ?? 0, r = it.r ?? 0; for (const q of it.keys ?? []) { const s = secs(q); if (T >= s) { const e = (q.spring ? out : glide)(c01((T - s) / Math.max(0.01, q.dur ?? 0.6))); x = mix(x, q.x ?? x, e); y = mix(y, q.y ?? y, e); r = mix(r, q.r ?? r, e); } }
