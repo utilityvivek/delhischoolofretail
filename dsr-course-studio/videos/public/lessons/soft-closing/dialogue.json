@@ -1,0 +1,380 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Helping Customers Decide: Soft Closing",
+  "course": "Sales",
+  "lessonLabel": "Selling Without Pressure",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/soft-closing/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Rohit": "Niraj",
+  "Arjun": "Yash M",
+  "Sneha": "Kanika",
+  "Coffee counter": "Riya",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "arjun": "hC0z6DOwpu8grDLQlXgI",
+   "sneha": "xccfcojYYGnqTTxwZEDU",
+   "barista": "ZI6I4a3UGgs1DXxqWjBV"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह ring, स्नेहा, हर सुबह देखती है।",
+   "text": "Yeh ring, Sneha, har subah dekhti hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और यही ring, अर्जुन, हर शाम देखता है।",
+   "text": "Aur yahi ring, Arjun, har shaam dekhta hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दोनों, अच्छे friends हैं। और दोनों, एक दूसरे से, प्यार करते हैं। पर यह बात, अभी तक, किसी ने नहीं कही।",
+   "text": "Dono, achhe friends hain. Aur dono, ek doosre se, pyaar karte hain. Par yeh baat, abhi tak, kisi ne nahi kahi.",
+   "gap": 0.9
+  },
+  {
+   "id": "a4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अर्जुन, स्नेहा से, शादी के लिए पूछना चाहता है। पर उसे डर है, कि answer, no होगा।",
+   "text": "Arjun, Sneha se, shaadi ke liye poochhna chahta hai. Par use dar hai, ki answer, no hoga.",
+   "gap": 0.8
+  },
+  {
+   "id": "a5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और स्नेहा को लगता है, कि अर्जुन, कभी नहीं पूछेगा। क्योंकि स्नेहा की family में, उसका छोटा भाई, वीर भी है।",
+   "text": "Aur Sneha ko lagta hai, ki Arjun, kabhi nahi poochhega. Kyonki Sneha ki family mein, uska chhota bhai, Veer bhi hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इस jewellery store में, रोहित काम करता है। उसे, direct बात करना पसंद है।",
+   "text": "Is jewellery store mein, Rohit kaam karta hai. Use, direct baat karna pasand hai.",
+   "gap": 1.4
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उसे लगता है, कि direct question से, customer का time बचता है।",
+   "text": "Use lagta hai, ki direct question se, customer ka time bachta hai.",
+   "gap": 0.5
+  },
+  {
+   "id": "j1",
+   "who": "arjun",
+   "take": "arjun",
+   "say": "रोहित, क्या इस ring का size, बाद में change हो सकता है?",
+   "text": "Rohit, kya is ring ka size, baad mein change ho sakta hai?",
+   "gap": 0.9,
+   "name": "Arjun"
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "हो सकता है। पर अर्जुन, आपको यह ring लेनी है, या नहीं?",
+   "text": "Ho sakta hai. Par Arjun, aapko yeh ring leni hai, ya nahi?",
+   "gap": 0.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "j2",
+   "who": "arjun",
+   "take": "arjun",
+   "say": "मैं, सोचकर बताऊँगा।",
+   "text": "Main, sochkar bataunga.",
+   "gap": 1.6,
+   "name": "Arjun"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अगली सुबह, night duty के बाद, स्नेहा आई।",
+   "text": "Agli subah, night duty ke baad, Sneha aayi.",
+   "gap": 2.2
+  },
+  {
+   "id": "s1",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "देखिए, यह ring, बिल्कुल मेरे size की है।",
+   "text": "Dekhiye, yeh ring, bilkul mere size ki hai.",
+   "gap": 0.6,
+   "name": "Sneha"
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "तो ma'am, आपको यह ring लेनी है, या नहीं?",
+   "text": "Toh ma'am, aapko yeh ring leni hai, ya nahi?",
+   "gap": 0.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "s2",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "नहीं।",
+   "text": "Nahi.",
+   "gap": 1.3,
+   "name": "Sneha"
+  },
+  {
+   "id": "s3",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "Engagement ring, कोई ख़ुद के लिए, नहीं ख़रीदता।",
+   "text": "Engagement ring, koi khud ke liye, nahi khareedta.",
+   "gap": 1.0,
+   "name": "Sneha"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उसी दिन, lunch break में, रोहित, coffee counter पर, सिर्फ़ menu देख रहा था।",
+   "text": "Usi din, lunch break mein, Rohit, coffee counter par, sirf menu dekh raha tha.",
+   "gap": 2.9
+  },
+  {
+   "id": "p1",
+   "who": "barista",
+   "take": "barista",
+   "say": "Sir, coffee, hot, या cold?",
+   "text": "Sir, coffee, hot, ya cold?",
+   "gap": 0.5,
+   "name": "Coffee counter",
+   "off": true
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Cold.",
+   "text": "Cold.",
+   "gap": 0.45,
+   "name": "Rohit"
+  },
+  {
+   "id": "p2",
+   "who": "barista",
+   "take": "barista",
+   "say": "Regular cup, या large?",
+   "text": "Regular cup, ya large?",
+   "gap": 0.35,
+   "name": "Coffee counter",
+   "off": true
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Regular.",
+   "text": "Regular.",
+   "gap": 0.4,
+   "name": "Rohit"
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "किसी ने, रोहित से, यह नहीं पूछा, कि coffee लेनी है, या नहीं। फिर भी, coffee, उसके हाथ में थी।",
+   "text": "Kisi ne, Rohit se, yeh nahi poocha, ki coffee leni hai, ya nahi. Phir bhi, coffee, uske haath mein thi.",
+   "gap": 1.0
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "याद रखिए। Product लेना है, या नहीं? यह, एक बड़ा question है। इससे customer को, pressure feel होता है।",
+   "text": "Yaad rakhiye. Product lena hai, ya nahi? Yeh, ek bada question hai. Isse customer ko, pressure feel hota hai.",
+   "gap": 1.5
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "इसलिए, पहले, buying signals देखिए। Customer, वही product, बार-बार देखते हैं।",
+   "text": "Isliye, pehle, buying signals dekhiye. Customer, wahi product, baar-baar dekhte hain.",
+   "gap": 0.8
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Size, delivery, या exchange के बारे में, पूछते हैं।",
+   "text": "Size, delivery, ya exchange ke baare mein, poochhte hain.",
+   "gap": 0.6
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "या ऐसे बात करते हैं, जैसे वो product, उनका ही है।",
+   "text": "Ya aise baat karte hain, jaise woh product, unka hi hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Signal दिखे, तो एक छोटा question पूछिए। कौन सा colour? कौन सा size? कौन सी delivery date? इसे कहते हैं, soft close.",
+   "text": "Signal dikhe, toh ek chhota question poochhiye. Kaun sa colour? Kaun sa size? Kaun si delivery date? Ise kehte hain, soft close.",
+   "gap": 0.9
+  },
+  {
+   "id": "e6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और अगर customer को, सोचने का time चाहिए, तो उन्हें, time दीजिए।",
+   "text": "Aur agar customer ko, sochne ka time chahiye, toh unhe, time dijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "उसी शाम, अर्जुन फिर आया। और उसने, वही ring, फिर से देखी।",
+   "text": "Usi shaam, Arjun phir aaya. Aur usne, wahi ring, phir se dekhi.",
+   "gap": 1.5
+  },
+  {
+   "id": "r5",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "अर्जुन, इस ring के लिए, red box अच्छा लगेगा, या blue?",
+   "text": "Arjun, is ring ke liye, red box achha lagega, ya blue?",
+   "gap": 1.1,
+   "name": "Rohit"
+  },
+  {
+   "id": "j3",
+   "who": "arjun",
+   "take": "arjun2",
+   "say": "Blue. स्नेहा को, blue colour पसंद है।",
+   "text": "Blue. Sneha ko, blue colour pasand hai.",
+   "gap": 0.9,
+   "name": "Arjun"
+  },
+  {
+   "id": "j4",
+   "who": "arjun",
+   "take": "arjun2",
+   "say": "रोहित, मैं, यह ring ले रहा हूँ। पर मुझे, स्नेहा का ring size, नहीं पता।",
+   "text": "Rohit, main, yeh ring le raha hoon. Par mujhe, Sneha ka ring size, nahi pata.",
+   "gap": 2.9,
+   "name": "Arjun"
+  },
+  {
+   "id": "r6",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "यही size, सही रहेगा।",
+   "text": "Yahi size, sahi rahega.",
+   "gap": 1.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "आज, अपने एक customer के साथ, soft close use कीजिए। Product लेना है, या नहीं, यह मत पूछिए। एक छोटा question पूछिए।",
+   "text": "Aaj, apne ek customer ke saath, soft close use kijiye. Product lena hai, ya nahi, yeh mat poochhiye. Ek chhota question poochhiye.",
+   "gap": 2.0
+  },
+  {
+   "id": "i1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अगली सुबह, अर्जुन के पास, ring थी। और, एक बड़ा question.",
+   "text": "Agli subah, Arjun ke paas, ring thi. Aur, ek bada question.",
+   "gap": 1.8
+  },
+  {
+   "id": "j5",
+   "who": "arjun",
+   "take": "arjun3",
+   "say": "स्नेहा... क्या आप...",
+   "text": "Sneha... kya aap...",
+   "gap": 1.4,
+   "name": "Arjun"
+  },
+  {
+   "id": "j6",
+   "who": "arjun",
+   "take": "arjun3",
+   "say": "हमारा घर, आपके hospital के पास होना चाहिए, या वीर के school के पास?",
+   "text": "Hamara ghar, aapke hospital ke paas hona chahiye, ya Veer ke school ke paas?",
+   "gap": 2.4,
+   "name": "Arjun"
+  },
+  {
+   "id": "s4",
+   "who": "sneha",
+   "take": "sneha2",
+   "say": "वीर के school के पास।",
+   "text": "Veer ke school ke paas.",
+   "gap": 2.8,
+   "name": "Sneha"
+  },
+  {
+   "id": "s5",
+   "who": "sneha",
+   "take": "sneha2",
+   "say": "अब यह ring, आप पहनाएँगे, या मैं, ख़ुद पहन लूँ?",
+   "text": "Ab yeh ring, aap pehnaayenge, ya main, khud pehen loon?",
+   "gap": 2.8,
+   "name": "Sneha"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "ringt",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "40% 60%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
