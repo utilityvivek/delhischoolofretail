@@ -20,8 +20,10 @@ def w8(): cardset(['w8_1', 'w8_2', 'w8_3', 'w8_4'], .74, .81, 'abcd')
 def clk(): s = S_(); back(poster=None); box('cw', (14, .1, 8), (0, .9, 1.0), M('cwm', '#C8B79E', .9)); counter(); desk((0, -1.1, -.1), .7); wclock((.55, .82, .55), 1.12); dockphone((-.85, -.75, TOP), 1.45, 10); front(.18, 43); s.background(1920); s.run(ONLY)
 def plan(): paper_('pl8_0', p1='pl8_2', p2='pl8_4')
 # ---- people
+def ritb(): staff_(RI, ('calm', 'warm', 'worry', 'stern', 'sad'), z=1.50)   # emi-without-surprises/ritb
+def ritv(): staff_(RI, ('warm', 'smile', 'calm'), z=1.50)   # emi-without-surprises/ritv
 def rohp(): calls_(RO, ('warm', 'calm', 'smile'))
 def devp(): calls_(DE, ('warm', 'calm', 'smile'))
 def ritp(): calls_(RI, ('calm', 'warm', 'smile', 'ask'), z=1.50)
 def kavp(): close_(KA, ('sad', 'calm', 'warm', 'smile', 'ask'), place=home, arms=(EAR, 'down'), hold=lambda a: holdphone(a, EAR, 'm8_t'), z=1.40)
-{f.__name__: f for f in (tel, log8, tvd, tvb, mon8, w8, clk, plan, rohp, devp, ritp, kavp)}[ID]()
+{f.__name__: f for f in (tel, log8, tvd, tvb, mon8, w8, clk, plan, ritb, ritv, rohp, devp, ritp, kavp)}[ID]()
