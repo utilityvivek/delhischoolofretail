@@ -166,7 +166,8 @@
    "say": "पहले नमस्ते। फिर स्कैन। एक प्रोडक्ट, एक बीप।",
    "text": "Pehle namaste. Phir scan. Ek product, ek beep.",
    "gap": 0.8,
-   "name": "Priya"
+   "name": "Priya",
+   "more": 0.25
   },
   {
    "id": "p3",
@@ -174,7 +175,7 @@
    "take": "priya",
    "say": "फिर गिनती। काउंटर पर पाँच प्रोडक्ट हैं, तो स्क्रीन पर भी पाँच होने चाहिए।",
    "text": "Phir ginti. Counter par 5 product hain, toh screen par bhi 5 hone chahiye.",
-   "gap": 0.6,
+   "gap": 1.0,
    "name": "Priya"
   },
   {
@@ -1216,12 +1217,12 @@
        "on": {
         "at": "p2",
         "w": "बीप",
-        "pad": -0.08
+        "pad": 0.44
        },
        "off": {
         "at": "p2",
         "w": "बीप",
-        "pad": 0.28
+        "pad": 0.74
        }
       },
       {
@@ -1235,17 +1236,25 @@
          "at": "p2",
          "w": "फिर",
          "pad": 0.0,
-         "x": 0,
-         "y": 0,
+         "x": 60,
+         "y": 8,
          "dur": 0.7
         },
         {
          "at": "p2",
          "w": "बीप",
-         "pad": 0.36,
-         "x": 560,
-         "y": 50,
-         "dur": 0.6
+         "pad": 0.18,
+         "x": 0,
+         "y": 0,
+         "dur": 0.25
+        },
+        {
+         "at": "p2",
+         "w": "बीप",
+         "pad": 0.8,
+         "x": 300,
+         "y": 30,
+         "dur": 0.5
         }
        ],
        "states": [],

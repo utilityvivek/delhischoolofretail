@@ -103,13 +103,13 @@ spec['lines'] = [ln for ln in spec['lines'] if not ln.get('drop')]   # recorded,
 narr = take('narrator') if base['lines'] else np.zeros(1)
 swap = {s['line']: s for s in spec.get('swap', [])}   # narrator lines now spoken by a character
 def cut(ln):
-    x = take(ln['take']); ws = ln['words']; a = ln.get('go', max(0, ws[0][1] - .05)); hard = ln.get('stop', ws[-1][2] + .1)
+    x = take(ln['take']); ws = ln['words']; a = ln.get('go', max(0, ws[0][1] - .05)); hard = ln.get('stop', ws[-1][2] + .1 + ln.get('more', 0))   # `more`: keep a soft last sound (a final p or t) that the cut would lose
     if ln.get('auto') and 'go' not in ln:   # a take's first line: speech can start a little before its marked time
         thr = np.percentile(rms(x, .01), 90) * .06; b = a
         while b > 0 and np.sqrt(np.mean(x[int(b * SR):int((b + .01) * SR)] ** 2)) > thr: b -= .01
         if b < a: a = max(0, b - .02)
     seg = x[int(a * SR):int(hard * SR)]; e = rms(seg); loud = np.nonzero(e > np.percentile(e, 90) * .05)[0]
-    seg = seg[:int((loud[-1] + 6) * .02 * SR)].copy(); v = seg[np.abs(seg) > .02]; seg *= .105 / np.sqrt(np.mean(v ** 2))
+    seg = seg[:int((loud[-1] + 6) * .02 * SR + ln.get('more', 0) * SR)].copy(); v = seg[np.abs(seg) > .02]; seg *= .105 / np.sqrt(np.mean(v ** 2))
     if ln.get('radio'):   # a voice from a small speaker: only the middle of the sound, a little rough
         q = np.fft.rfft(seg); hz = np.fft.rfftfreq(len(seg), 1 / SR); q *= np.clip((hz - 350) / 250, 0, 1) * np.clip((4200 - hz) / 900, 0, 1); seg = np.tanh(np.fft.irfft(q, len(seg)) * 14) * .16; seg *= .105 / np.sqrt(np.mean(seg[np.abs(seg) > .02] ** 2))
     f = int(.012 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f * 3:] *= np.linspace(1, 0, f * 3)

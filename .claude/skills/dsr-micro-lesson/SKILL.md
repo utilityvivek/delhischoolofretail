@@ -453,6 +453,8 @@ Lesson 2 (`same-order-every-bill`, `kit/same_order.py`) adds two counters with a
 order card and paper bag (its front is a separate piece, so things go in behind it), and `num` items that count things on the counter. Shots of one lesson can be
 copied to the next (`rohit`, `harpreet`). Someone who arrives later must not leave a shadow before: `state('before', …)` with `s.gone`.
 
+Listen for words that lose their last soft sound (beep, cup, lot): give the line `"more": 0.25`, and never put an effect on top of the word it illustrates; let it answer just after.
+
 Learned the hard way: whose hand is it? Each person acts with their own hand (Rohit's watch, Neha's bangle), above all when two people must sign; nothing may pass through anything (leave a gap, bring the arm from the viewer's side); things held up to the camera are rendered sharp
 (`sharp=True`); a closed mouth always has a mood, never a flat line; the hair's inner layer must stay clear of the mouth; the © line must not touch a price tag.
 
