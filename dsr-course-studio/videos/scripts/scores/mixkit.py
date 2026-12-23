@@ -48,11 +48,18 @@ class Mix:
         x, _, _, r = self.load(f'sfx/{name}.mp3'); n, c = int((b - a) * SR), int(.5 * SR); out = np.zeros((2, n)); i = 0
         while i < n: y = self.fade(x, .5 if i else 0, .5); m = min(y.shape[1], n - i); out[:, i:i + m] += y[:, :m]; i += x.shape[1] - c
         self.add(self.fx, self.fade(out, fin, fout) * db(rms) / r, a); self.log.append((round(a, 2), name + ' bed', rms))
-    def tune(self, name, a, b, rms=-27, start=0., fin=.8, fout=1.2):
-        """a piece of music from `start` seconds into the file"""
+    @staticmethod
+    def small(x, lo=280., hi=5200.):
+        """as it sounds from a small speaker in the room: no deep bass, no highest treble, a little echo of the room"""
+        n = x.shape[1]; f = np.fft.rfftfreq(n, 1 / SR); g = 1 / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 6) / np.sqrt(1 + (f / hi) ** 6); y = np.fft.irfft(np.fft.rfft(x.mean(0)) * g, n); y = np.stack([y, y])
+        for d, k in ((.017, .22), (.029, .16), (.043, .11)): i = int(d * SR); y[int(d * 1000) % 2, i:] += k * y[0, :-i].copy()
+        return y
+    def tune(self, name, a, b, rms=-27, start=0., fin=.8, fout=1.2, small=False):
+        """a piece of music from `start` seconds into the file; small=True: it comes out of a small speaker that we see"""
         x, _, _, r = self.load(f'music/{name}.mp3'); x = x[:, int(start * SR):int((start + b - a) * SR)]
         k = SR; q = sum(np.sqrt((x[:, i:i + k] ** 2).mean()) < r * .06 for i in range(0, x.shape[1] - k, k)); short = (b - a) - x.shape[1] / SR
         if q > 2 or short > 1: print(f'CHECK {name}: {q} silent seconds, {max(0, short):.1f} s missing at the end')   # a generated piece can start with a long silence
+        if small: x = self.small(x); r = np.sqrt((x ** 2).mean()) + 1e-9
         self.add(self.music, self.fade(x, fin, fout) * db(rms) / r, a); self.log.append((round(a, 2), name + ' music', rms))
     def repeat(self, name, at, about):
         """play roughly `about` seconds twice, jumping back near `at` where the music matches itself best"""

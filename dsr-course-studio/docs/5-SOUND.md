@@ -13,6 +13,7 @@
 - `music_v2_5`, no vocals, three pieces per lesson: **worry**, **method**, **resolution**. Ask for "starts immediately at full level, no silent intro", a key, a tempo, the instruments, and one sentence about the feeling.
 - Nylon guitar, felt piano, soft cello, muted electric guitar, marimba, light brushes. Never epic, never comic.
 - **The most important line has no music at all**, only a little room sound.
+- **Music that is heard in the store** (lesson 6: the demo speaker is switched on): `tune(..., small=True)` lets a piece sound as if it came out of a small speaker in the room. Begin it on the picture in which the finger lets go, let the light rings pulse on its beat (`rings()` in `lessons/swp6.py`), leave 4 to 5 seconds without a voice so it is really heard, and play the same piece in full at the end: then the ending already means something.
 - The mix is a Python score that hangs every sound on a word (`videos/scripts/scores/<slug>.py`, engine `mixkit.py`). Music sits at about -25 to -28 dB and ducks under speech.
 - The engine prints `CHECK` when a piece has silent seconds or is too short. Look at the levels before using a piece.
 

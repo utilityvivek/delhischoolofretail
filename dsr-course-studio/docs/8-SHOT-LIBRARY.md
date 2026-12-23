@@ -104,6 +104,31 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sheet8` | - | pen, pen2, s1, s2, s3, s4 | - | - |
 | `tiffin` | - | full | - | - |
 
+## customers-who-compare
+
+![customers-who-compare](shots/customers-who-compare.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bago` | - | in | - | - |
+| `beti` | **kiran** (warm, smile) | - | - | kiran-w (36) |
+| `chota` | **chota** (calm, sad, worry, warm) | - | - | - |
+| `cmps` | - | hl, plus | - | - |
+| `cups` | - | c1 | - | - |
+| `nik` | **nikhilstaff** (speaks, calm, warm, ask, smile, sad, worry) | - | - | - |
+| `niks` | **nikhilstaff** (speaks, sad, worry) | - | - | - |
+| `notb` | - | n1, n2, n3, nq, pen | - | - |
+| `plan` | - | p1, p2, p3, p4 | - | - |
+| `rcard` | - | hl, r2 | - | - |
+| `saleN` | **nikhilstaff** (speaks, calm, sad, worry, warm); **sunita** (speaks, calm, warm, smile) | - | - | - |
+| `saleY` | **nikhilstaff** (speaks, warm, calm, smile); **sbeta** (speaks, calm, warm, smile) | - | - | - |
+| `say2` | - | b, no, yes | - | - |
+| `sharma` | **sharmaji** (speaks, warm, calm, sad) | - | - | - |
+| `sonc` | **sbeta** (speaks, calm, warm, smile) | - | - | - |
+| `spk` | - | on, on2, press | - | - |
+| `sunc` | **sunita** (speaks, calm, warm, worry) | - | - | - |
+| `trio` | **sharmaji** (warm, smile); **sbeta** (speaks, calm, warm, smile) | - | - | - |
+
 ## its-too-expensive
 
 ![its-too-expensive](shots/its-too-expensive.jpg)

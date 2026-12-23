@@ -55,6 +55,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **tiffin**: A small empty steel lunch box closed gently, one light metallic clink, close-mic
 - effect **lightsoff**: Store lights switched off one row after another, three soft heavy clicks with a faint hum fading out
 
+## customers-who-compare
+
+- music **alwayssecond** (46 s): Nostalgic, gentle, bittersweet instrumental about a boy who is always compared with somebody else, D minor moving to F major, 86 bpm. Solo clarinet with a simple melody, nylon guitar, soft pizzicato cello, felt piano, light brushes. A small smile and a small sting at the same time. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.
+- music **truereasons** (44 s): Clear, honest, quietly confident modern instrumental, F major, 98 bpm. Clean muted electric guitar pattern, marimba, warm electric piano, round upright bass, light brushed drums. A person finds good reasons one after another and stands a little taller. Starts immediately at full level, no silent intro. Even energy, elegant. Leaves room for a speaking voice. No vocals.
+- music **speakersong** (46 s): Beautiful warm Indian acoustic instrumental that people fall in love with in the first second, F major, 92 bpm. Sitar and bansuri flute share one simple joyful melody that is easy to remember, nylon guitar, soft tabla, warm bass, light strings that open up in the second half, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Hopeful, friendly, slightly smiling. No vocals.
+- effect **spkon**: A small portable speaker is switched on: one soft button click, then a short warm two-note start-up chime, close, clean, no voices
+- effect **mall**: Quiet shopping mall corridor on a weekday, soft distant footsteps and very low far away murmur, no clear words, no music, steady
+- effect **trophyput**: A small metal trophy cup is placed on a wooden shelf, one soft bright metallic clink, close, dry, no voices
+
 ## friend-to-supervisor
 
 - music **distance** (56 s): Tender, slightly lonely instrumental, A minor moving towards C major, 82 bpm. Nylon guitar, felt piano, soft cello, very light brushes. Someone is promoted and suddenly stands outside her own group of friends. Warm, human, restrained. Starts immediately at a steady level, no silent parts. Leaves room for a speaking voice. No vocals.
