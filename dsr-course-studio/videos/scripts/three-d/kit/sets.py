@@ -70,6 +70,7 @@ def behind(y=3.4, poster=0., clock=None, cx=2.1, shelves=True, sign=None, spans=
                 xx = x0 + .36 + i * .64
                 if GOODS == 'electronics': egoods((xx, y - .34, .06), i * 2 + (x0 > 0) * 3, 1.02); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or egoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 2, 1.02); continue
                 if GOODS == 'jewellery': jgoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or jgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
+                if GOODS == 'fashion': fgoods((xx, y - .34, .06), i * 2 + (x0 > 0) * 3, 1.0); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or fgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 2, 1.0); continue
                 if GOODS == 'grocery': ggoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or ggoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
                 if GOODS == 'home': hgoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or hgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
                 if (i + (x0 > 0)) % 3 == 2: bag(xx, y - .32, .06, ['#D8C6A6', '#24262C'][i % 2], .82)
@@ -86,6 +87,11 @@ def storefloor(y=0.): # the shop, seen from the counter; y moves it
         for q, z in enumerate((2.75, .72, -1.31)): box('jsh', (6.3, .95, .09), (5.0, 9.80 + y, z), BR, .01); [jgoods((2.50 + 1.25 * i, 9.68 + y, z + .045), (0, 1, 0, 4, 0, 6, 0, 3, 0, 2)[(i + q * 5) % 10], 1.95) for i in range(5)]
         box('pt2', (6.6, 1.5, .12), (5.0, 9.6 + y, -3.35), OAK); [jgoods((2.35 + 1.32 * i, 9.5 + y, -3.29), i * 2 + 1, 1.9) for i in range(5)]; box('tb', (3.6, 1.8, .12), (.0, 12.2 + y, -1.5), OAK); [jgoods((-1.15 + i * 1.15, 12.0 + y, -1.44), (0, 6, 1)[i], 1.8) for i in range(3)]
         [lamp(x, 11.0 + y, 3.62) for x in (-5.2, -1.75, 1.75, 5.2)]; area((-3, 2 + y, 6.2), (-2, 10 + y, 0), 6, 900, '#FFEFD8', 4); area((5, 3 + y, 5.5), (4, 10 + y, 0), 5, 560, '#FFF3E2', 4); area((0, 13 + y, 6.3), (0, 15.9 + y, 2.0), 5, 260, '#FFE3B8', 1.); return
+    if GOODS == 'fashion':
+        [fgoods((-7.05 + j * .92, 8.95 + y, z + .045), i * 2 + j, 1.36) for i, z in enumerate((-3.0, -1.4, .2, 1.8, 3.4)) for j in range(6)]; box('pnw', (6.8, .12, 6.8), (5.0, 10.3 + y, 1.5), M('pnwf', '#B9A08C', .9), .03)
+        for z, L_, c0 in ((3.95, 1.9, 0), (.55, 2.5, 3)): box('rail', (6.2, .08, .08), (5.0, 9.6 + y, z + .20), GOLD, .03); [garment((2.25 + .46 * i, 9.6 + .04 * (i % 2) + y, z), (i // 2 + c0) % 6, L_, 62) for i in range(13)]
+        box('tb', (3.6, 1.8, .12), (.0, 12.2 + y, -1.5), OAK); [fgoods((-1.15 + i * 1.15, 12.0 + y, -1.44), (0, 1, 3)[i], 1.7) for i in range(3)]; [lamp(x, 11.0 + y, 3.62) for x in (-5.2, -1.75, 1.75, 5.2)]
+        area((-3, 2 + y, 6.2), (-2, 10 + y, 0), 6, 900, '#FFEFD8', 4); area((5, 3 + y, 5.5), (4, 10 + y, 0), 5, 520, '#FFF3E2', 4); area((0, 13 + y, 6.3), (0, 15.9 + y, 2.0), 5, 260, '#FFE3B8', 1.); return
     if GOODS == 'grocery':
         [ggoods((-7.05 + j * .92, 8.95 + y, z + .045), i * 3 + j, 1.42) for i, z in enumerate((-3.0, -1.4, .2, 1.8, 3.4)) for j in range(6)]; box('pnw', (6.8, .12, 6.6), (5.0, 10.3 + y, 1.5), M('pnwg', '#6F8F72', .85), .03); box('fsb', (5.2, .12, .98), (5.0, 10.16 + y, 3.72), M('fsb', '#2F5B41', .6), .03); c = card('fsg', 5.0, .86, picture('frs', 'frs', .5)); c.location = (5.0, 10.08 + y, 3.72)
         [crate((2.75 + 1.52 * i, 9.75 + y - .95 * j, 1.62 - 1.72 * j), (i + 2 * j) % 6, 1.12, 0, i + 4 * j) for i in range(4) for j in range(3)]; [box('crs', (6.4, .9, .10), (5.0, 9.80 + y - .95 * j, 1.50 - 1.72 * j), OAK, .01) for j in range(3)]
@@ -241,3 +247,19 @@ def crate(loc, c, k=1., yaw=0, seed=0): # a wooden crate of fruit, tilted toward
     g = empty('cr'); turn_(g, loc, yaw, 24); g.scale = (k,) * 3; WD = M('crw', '#B98C5A', .85, bumps=((4, 60, 4, .3, .02),)); m = M('crf%d' % c, ('#C23A2E', '#E58A2C', '#8DB04A', '#E8C23C', '#7A2F4E', '#5E8F3E')[c], .35, .25); rnd = np.random.RandomState(seed)
     box('crb', (1.26, .92, .05), (0, 0, .025), WD, .008, g); [box('crs', (1.26, .05, .24), (0, s * .45, .13), WD, .008, g) for s in (-1, 1)]; [box('crt', (.05, .92, .24), (s * .61, 0, .13), WD, .008, g) for s in (-1, 1)]
     [blob((-.44 + .22 * i + .02 * rnd.randn(), -.30 + .20 * j + .02 * rnd.randn(), .20 + .03 * rnd.rand()), (.118, .118, .112), m, g, seg=20, rings=12) for i in range(5) for j in range(4)]; [blob((-.33 + .22 * i + .02 * rnd.randn(), -.20 + .20 * j + .02 * rnd.randn(), .345 + .02 * rnd.rand()), (.118, .118, .112), m, g, seg=20, rings=12) for i in range(4) for j in range(3)]; return g
+
+# ---------------------------------------------------------------- a clothes store (GOODS = 'fashion')
+FCOL = ('#8E3B46', '#2C3E66', '#5E7F6B', '#C8973C', '#B9D3EA', '#D8C7B0')
+def garment(loc, c, L_=2.0, yaw=0, k=1.): # a shirt or a jacket on its hanger, hanging from loc
+    pr = [(-.50, 0), (-.72, -.62), (-.56, -.78), (-.46, -.46), (-.50, -L_), (.50, -L_), (.46, -.46), (.56, -.78), (.72, -.62), (.50, 0), (.17, .12), (0, .02), (-.17, .12)]; n = len(pr); o = mesh('gmt', [(a, -.07, b) for a, b in pr] + [(a, .07, b) for a, b in pr], [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)], M('gmt%d' % c, FCOL[c], .9, sheen=.4, bumps=CLOTH), None, False); turn_(o, loc, yaw); o.scale = (k,) * 3; w = o.modifiers.new('b', 'BEVEL'); w.width = .05; w.segments = 3; tube([(loc[0], loc[1], loc[2] + .06 * k), (loc[0], loc[1], loc[2] + .24 * k)], .018 * k, STEEL, None, res=3); return o
+def folded(loc, c, k=1., n=1, yaw=0, w=.62, d=.46): # neatly folded clothes, one on the other
+    g = empty('fd'); turn_(g, loc, yaw); g.scale = (k,) * 3; [box('fdb', (w - .02 * (i % 2), d, .118), (.012 * (i % 3 - 1), 0, .062 + .122 * i), M('gmt%d' % ((c + i) % 6), FCOL[(c + i) % 6], .9, sheen=.4, bumps=CLOTH), .052, g, 5) for i in range(n)]; return g
+def fgoods(loc, kind, k=1., yaw=0): # a thing for the shelf of a clothes store
+    kind %= 5
+    if kind == 0: return folded(loc, int(abs(loc[0] * 3)) % 6, k, 5, yaw, .56, .42)
+    if kind == 3: return folded(loc, int(abs(loc[0] * 5) + 2) % 6, k, 3, yaw, .58, .42)
+    g = empty('fg'); turn_(g, loc, yaw); g.scale = (k,) * 3
+    if kind == 1: B = M('fgb', '#8A5A3C', .5, .2); box('fb1', (.52, .20, .38), (0, 0, .19), B, .06, g, 5); box('fb2', (.54, .03, .20), (0, -.105, .28), M('fgb2', '#6E452C', .5, .2), .03, g, 4); box('fb3', (.08, .02, .05), (0, -.125, .20), GOLD, .008, g); tube([(-.17, 0, .37), (-.14, 0, .56), (0, 0, .62), (.14, 0, .56), (.17, 0, .37)], .020, B, g, res=5)
+    if kind == 2: [(blob((s * .135, -.06, .10), (.105, .22, .085), M('fgs', '#5A3B2A', .35, .4), g), blob((s * .135, .11, .135), (.098, .115, .125), M('fgs', '#5A3B2A', .35, .4), g), box('fs3', (.19, .50, .035), (s * .135, 0, .018), M('fgs2', '#2A1C14', .6), .015, g)) for s in (-1, 1)]
+    if kind == 4: [(box('fx1', (.54 - .04 * i, .32, .20), (0, 0, .102 + .205 * i), M('fgx%d' % i, ('#D8C7B0', '#8E3B46')[i], .7), .012, g), box('fx2', (.56 - .04 * i, .34, .055), (0, 0, .178 + .205 * i), M('fgx%d' % i, ('#D8C7B0', '#8E3B46')[i], .7), .010, g)) for i in (0, 1)]
+    return g
