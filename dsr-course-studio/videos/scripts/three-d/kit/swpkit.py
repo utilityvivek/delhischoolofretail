@@ -59,7 +59,12 @@ LOOK['mohan'] = dict(f=0, skin=0, hair='short', haircolor='#77757A', stache=1, f
 LOOK['snehan'] = {**LOOK['sneha'], 'top': '#5F9AA0', 'trim': '#4D858B', 'leg': '#4D858B', 'shoe': '#EDEBE4', 'loose': 1}   # Sneha is a hospital nurse
 def guard(loc, yaw, **k): a = capon(person('mohan', loc, yaw, **k)); plate(a['R'], .175, .05, .40, -.305, picture('secb', 'secb', .35, .3), r=.012, th=.06, uv=True, x0=.315); return a   # Mohan ji
 def sneha(loc, yaw, **k): a = person('snehan', loc, yaw, **k); namebadge(a); return a
-BUILD = {'mohan': guard, 'snehan': sneha}   # people who need more than person(): name -> function
+LOOK['pihu'] = dict(f=1, child=1, skin=2, hair='sleek', fit='kurti', top='#C8963A', trim='#B0364F', print_='#F3DFA6', leg='#B0364F', shoe='#6E4A3A', ears=1, bindi=1, bangles=['#D9A441', '#B0364F', '#D9A441'])   # Kavita's daughter, about 7, in her dance dress
+def child(loc, yaw, k=.56, h=1.5, **q): # a small girl: the same body, smaller, with a bigger head; her feet stand on the floor
+    a = person('pihu', (loc[0], loc[1], FLOOR + loc[2] - FLOOR * k), yaw, k, full=True, **q); a['H'].scale = (h,) * 3; G = [c for c in a['H'].children if c.type == 'EMPTY'][0]; hm = M('hf' + HAIRC, HAIRC, .42); rb = M('ribn', '#C23350', .6, sheen=.4)
+    for s in (-1, 1): blob((s * .47, .10, 2.13), (.185, .175, .185), hm, G); tube([(s * .385 + .10 * math.cos(q) * .75, .08 + .115 * math.sin(q), 2.035 - s * .10 * math.cos(q) * .66 * s * s) for q in [2 * math.pi * i / 16 for i in range(16)]], .030, rb, G, True); [blob((s * .44 + d * .085, -.085, 2.03 + .02 * abs(d)), (.075, .030, .050), rb, G, rot=(0, math.radians(d * -18), 0)) for d in (-1, 1)]
+    return a
+BUILD = {'mohan': guard, 'snehan': sneha, 'pihu': child}   # people who need more than person(): name -> function
 def folk(who, loc, yaw, **k): return BUILD[who](loc, yaw, **k) if who in BUILD else person(who, loc, yaw, **k)
 def side_(x=0., w=1.45): # the counter between two people, seen from the side
     storefloor(-3.5); studio((0, 0, 1.2), 1.1); world(.36); box('ct', (w, 5., .09), (x, 1.2, TOP - .045), OAK, .015); box('cf', (w - .13, 4.9, 2.0), (x, 1.2, TOP - 1.09), INK, .02); box('cl', (w - .12, 4.91, .05), (x, 1.2, TOP - .30), LIME, 0); area((0, -4.4, 1.6), (0, -.8, -.3), 1.2, 26, '#FFF3E0')
@@ -81,3 +86,14 @@ def cycle(loc, yaw=0, k=1., c='#1E2026'): # a bicycle; its front wheel towards +
     for x in (-1.05, 1.05): C = lambda r: [(x + r * math.cos(a), 0, R + r * math.sin(a)) for a in [2 * math.pi * i / 36 for i in range(36)]]; tube(C(R - .05), .050, BLACK, g, True); tube(C(R - .125), .020, STEEL, g, True); [tube([(x, 0, R), (x + (R - .13) * math.cos(a), 0, R + (R - .13) * math.sin(a))], .005, STEEL, g, res=2) for a in [2 * math.pi * i / 16 for i in range(16)]]; blob((x, 0, R), (.06, .07, .06), STEEL, g, seg=20, rings=10); tube([(x + .69 * math.cos(math.radians(a)), 0, R + .69 * math.sin(math.radians(a))) for a in range(20, 161, 10)], .030, F, g)
     B, S1, H1, H0 = (-.10, 0, .60), (-.40, 0, 1.36), (.68, 0, 1.56), (.76, 0, 1.24); T([B, S1], .042); T([(-.36, 0, 1.24), H1], .040); T([B, H0], .046); T([H1, H0], .050); [T([B, (-1.05, s * .07, R)], .024) for s in (-1, 1)]; [T([(-.37, 0, 1.28), (-1.05, s * .07, R)], .022) for s in (-1, 1)]; [T([H0, (.86, s * .075, .95), (1.05, s * .075, R)], .026) for s in (-1, 1)]
     T([S1, (-.43, 0, 1.50)], .026, STEEL); blob((-.45, 0, 1.545), (.23, .115, .060), BLACK, g); T([H1, (.655, 0, 1.76)], .026, STEEL); tube([(.50, -.42, 1.86), (.63, -.26, 1.88), (.655, 0, 1.80), (.63, .26, 1.88), (.50, .42, 1.86)], .026, STEEL, g, res=6); [tube([(.52, s * .40, 1.862), (.40, s * .46, 1.850)], .042, BLACK, g) for s in (-1, 1)]; blob((.63, -.17, 1.945), (.068, .068, .052), STEEL, g); disc(g, (-.10, -.07, .60), (0, -1, 0), .17, .02, STEEL); return g
+def trolley(loc, yaw=0, k=1., fill=()): # a supermarket trolley, its handle towards -x. fill = kinds of ggoods() in the basket
+    g = empty('trl'); turn_(g, loc, yaw); g.scale = (k,) * 3; W_ = M('trw', '#C9CED4', .28, .6, metal=.8); H = M('trh', '#2F6F5E', .4, .3); L = lambda a, b, u: tuple(np.array(a) * (1 - u) + np.array(b) * u); T = lambda p, r, m=W_: tube(p, r, m, g, res=4)
+    top = [(-1.15, -.68, 2.45), (1.22, -.56, 2.14), (1.22, .56, 2.14), (-1.15, .68, 2.45)]; bot = [(-1.00, -.56, 1.40), (1.00, -.47, 1.48), (1.00, .47, 1.48), (-1.00, .56, 1.40)]
+    for a in range(4):
+        b = (a + 1) % 4; n = 13 if a % 2 == 0 else 8; [T([L(top[a], top[b], i / n), L(bot[a], bot[b], i / n)], .013) for i in range(n + 1)]; [T([L(top[a], bot[a], v), L(top[b], bot[b], v)], .024 if v in (0, 1) else .013) for v in (0, .25, .5, .75, 1)]
+    [T([L(bot[0], bot[1], i / 8), L(bot[3], bot[2], i / 8)], .013) for i in range(9)]; [T([(-1.0, s * .56, 1.40), (-1.15, s * .66, 2.45), (-1.42, s * .66, 2.66)], .034) for s in (-1, 1)]; T([(-1.42, -.70, 2.66), (-1.42, .70, 2.66)], .062, H)
+    [T([(-1.0, s * .56, 1.40), (-.70, s * .58, .62), (-1.05, s * .60, .36), (1.12, s * .44, .36)], .034) for s in (-1, 1)]; T([(1.12, -.44, .36), (1.12, .44, .36)], .034); T([(-1.05, -.60, .36), (-1.05, .60, .36)], .034)
+    for x, y in ((-1.02, -.60), (-1.02, .60), (1.06, -.44), (1.06, .44)): o = lathe('trr', [(0, -.05), (.145, -.05), (.155, 0), (.145, .05), (0, .05)], BLACK, g, 28); o.rotation_euler = (math.radians(90), 0, 0); o.location = (x, y, .155)
+    for i, n in enumerate(fill): o = ggoods((-.62 + .62 * (i % 3), -.20 + .42 * (i // 3), 1.50), n, 1.25, 14 * (-1) ** i); o.parent = g
+    return g
+def plate_(a, file, x=.250, z=.590): namebadge(a, file, x, z); return a   # a small name plate on somebody's shirt

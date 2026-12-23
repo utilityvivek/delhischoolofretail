@@ -1,0 +1,85 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] कविता, इस store की, सबसे regular customer हैं। [pause] [calm] पर उनका नाम, यहाँ, कोई नहीं जानता। [pause] [calm] सिर्फ़ एक salesman जानता है। और उसका, आज, job पर पहला दिन है। [pause] [warmly] रोहित को, उनका face याद है। उनकी shopping list भी, याद है। बस, नाम नहीं पता। [pause] [warmly] और इतने साल बाद, नाम पूछना, उसे embarrassing लगता है। [pause] [calm] हर Sunday, यही question। और हर Sunday, यही answer। [pause] [warmly] रोहित को लगता था, कि regular customer तो, हमेशा आएँगे। [pause] [calm] पर कविता के घर के पास, एक नया store, open हो गया है। आज, वो यहाँ, last time आई हैं।"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] वो blue pack वाली cookies, आज मिलेंगी? [pause] [surprised] आपको, मेरा नाम, कैसे पता?"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[quickly] नहीं, ma'am। Next customer, please."
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[cheerfully] Good morning, कविता ma'am। [pause] [warmly] Ma'am, कल तक मैं, parking में, trolley collect करता था। [pause] [warmly] सब मुझे, trolley वाला, कहते थे। सिर्फ़ आप, मुझे, मेरे नाम से बुलाती थीं। [pause] [warmly] इसलिए एक दिन, मैंने भी, आपका नाम पूछ लिया। [pause] [warmly] और पीहू, हर Sunday, parking में, एक ही question पूछती थी। [pause] [friendly] Ma'am, वो cookies, Friday को आ रही हैं। मैंने stock team से, confirm किया है।"
+  },
+  "kavita2": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[friendly] Thank you, देव। [pause] [warmly] इतने साल में, पहली बार, किसी ने, date बताई है।"
+  },
+  "pihu": {
+   "voice": "nUX4UWK0Tf1qh5zvFZWR",
+   "text": "[curious] Mumma, cookies मिल गईं?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[friendly] Shopper को, repeat customer बनाने के लिए, सिर्फ़ तीन छोटी बातें। [pause] [friendly] पहली। उनकी एक बात, note कीजिए। वही, जो उन्होंने, ख़ुद बताई हो। कोई private detail नहीं। [pause] [friendly] दूसरी। नाम लेकर, thank you बोलिए। नाम नहीं पता? तो politely, पूछ लीजिए। [pause] [friendly] तीसरी। बताइए, कि store में, नया क्या आ रहा है। और date वही बताइए, जो confirm हो।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Friday को, कविता फिर आईं।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[softly] Ma'am, आप इतने साल से, आ रही हैं। और मैंने कभी, आपका नाम, नहीं पूछा। [pause] [warmly] Thank you, कविता ma'am। पीहू की cookies, मैंने अलग रख दी हैं। और next Sunday, इनका family pack भी, आ रहा है।"
+  },
+  "kavita3": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[warmly] मुझे आपका नाम, पहले दिन से पता है, रोहित। आपके badge पर लिखा है। [pause] [friendly] Thank you, मोनू।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[friendly] आज अपने दो regular customers की, एक-एक बात, note कीजिए। और अगली बार, उनका नाम लेकर, thank you बोलिए। [pause] [warmly] Parking में, आज, एक नया helper है।"
+  },
+  "monu": {
+   "voice": "RqadSoGRddCVWh9BG5oC",
+   "text": "[surprised] Ma'am, आपको, मेरा नाम, कैसे पता?"
+  }
+ },
+ "sfx": {
+  "trolley": {
+   "text": "A metal shopping trolley rolls past on smooth concrete outdoors, light rattle of the wire basket, small wheels, medium close, no voices",
+   "seconds": 4
+  },
+  "parking": {
+   "text": "Quiet car park in front of a shopping mall in the morning, a few birds, soft distant traffic, light breeze, no clear words, no music, steady",
+   "seconds": 10,
+   "loop": true
+  },
+  "cookiepack": {
+   "text": "A crinkly cookie packet is placed on a wooden counter, soft foil rustle and one light tap, close, dry, no voices",
+   "seconds": 1.5
+  }
+ },
+ "music": {
+  "sundays": {
+   "text": "Light, curious, warm everyday instrumental about a regular Sunday shopper and a small mystery, F major, 102 bpm. Plucked acoustic guitar and pizzicato strings play a short question and answer melody that repeats, soft shaker, upright bass, a little clarinet. Friendly, slightly playful, never comic. Starts immediately at full level, no silent intro. Even energy, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 48
+  },
+  "trolleyboy": {
+   "text": "Tender, sincere Indian acoustic instrumental about a young man in a car park who is thanked by name by one kind customer, C major, 80 bpm. Solo bansuri flute and felt piano, nylon guitar, soft warm strings that slowly rise. Touching, hopeful, simple, never sad. Starts immediately at full level with the melody, no silent intro. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "threethings": {
+   "text": "Clear, friendly modern instrumental for an explanation in three small steps, B flat major, 104 bpm. Bouncy muted electric guitar, glockenspiel, warm electric piano, round bass, finger snaps, light brushed drums. Confident, light, organised. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "byname": {
+   "text": "Warm, happy Indian acoustic instrumental for a friendly ending where people greet each other by name, C major, 92 bpm. Nylon guitar, bansuri flute and mandolin share a bright simple melody, claps very soft, strings open wide in the second half, one clear happy final chord. Starts immediately at full level, no silent intro. Joyful, light, sincere. No vocals.",
+   "seconds": 52
+  }
+ }
+}
