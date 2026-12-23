@@ -41,9 +41,9 @@ class Shot:
                 for i in range(l[3] + 1): l[4](i / l[3]); R1 = s.rect(l[2], .02, l[5](i / l[3]) if l[5] else ()); R0 = R1 if R0 is None else [min(R0[0], R1[0]), min(R0[1], R1[1]), max(R0[2], R1[2]), max(R0[3], R1[3])]
                 for i in range(l[3] + 1): l[4](i / l[3]); s.shoot(f'{l[1]}{i:02d}', world_(), crop=R0, solid=True, hide=T_)
                 s.m.setdefault('seqs', {})[l[1]] = l[3]
-            if k == 'thing':
+            if k == 'thing': # other things may stand in the same place, so they are taken away
                 dof = cam.data.dof.use_dof; cam.data.dof.use_dof = dof and not l[6]
-                R = kids(l[2]); c = None if l[5] else s.rect(R, .03 if l[4] else .012); H_ = [o for o in s.all() if o not in set(kids(l[2])) | set(l[4])] if l[4] else (); s.shoot(l[1], kids(l[2]), catch=l[4], crop=c, hide=H_)
+                R = kids(l[2]); c = None if l[5] else s.rect(R, .03 if l[4] else .012); H_ = [o for o in s.all() if o not in set(kids(l[2])) | set(l[4])] if l[4] else [o for o in T_ if o not in set(kids(l[2]))]; s.shoot(l[1], kids(l[2]), catch=l[4], crop=c, hide=H_)
                 for n, fn in l[3].items(): fn(); s.shoot(f'{l[1]}-{n}', kids(l[2]), catch=l[4], crop=c, hide=H_)
                 cam.data.dof.use_dof = dof
             if k == 'lseq':

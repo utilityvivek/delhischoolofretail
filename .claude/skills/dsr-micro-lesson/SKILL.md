@@ -449,6 +449,10 @@ Everything on screen is 3D: products and hands close up, the store, and the cast
    Copy the finished shot folders to `public/lessons/<slug>/3d/` (not in git) before rendering.
 5. About 60% of the time shows the job through the employee's eyes, the rest shows faces. Lime only marks where to look.
 
+Lesson 2 (`same-order-every-bill`, `kit/same_order.py`) adds two counters with a queue of full-length people (`hall`, `crowd`), the oil bottle, folded kurta, packs,
+order card and paper bag (its front is a separate piece, so things go in behind it), and `num` items that count things on the counter. Shots of one lesson can be
+copied to the next (`rohit`, `harpreet`). Someone who arrives later must not leave a shadow before: `state('before', …)` with `s.gone`.
+
 Learned the hard way: whose hand is it? Each person acts with their own hand (Rohit's watch, Neha's bangle), above all when two people must sign; nothing may pass through anything (leave a gap, bring the arm from the viewer's side); things held up to the camera are rendered sharp
 (`sharp=True`); a closed mouth always has a mood, never a flat line; the hair's inner layer must stay clear of the mouth; the © line must not touch a price tag.
 
