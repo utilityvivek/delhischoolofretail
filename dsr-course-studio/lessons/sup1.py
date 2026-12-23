@@ -7,7 +7,7 @@ N1,N2,N3,N4=[V('narrator',None,'narrator'+s) for s in ('','2','3','4')]
 E1,E2,E3=V('neha','Neha','neha'),V('neha','Neha','neha2'),V('neha','Neha','neha3');P1,P2=V('priya','Priya','priya'),V('priya','Priya','priya2');K=V('nikhil','Nikhil','nikhil');H=V('harpreet','Harpreet','harpreet')
 lines=[
  N1('a1','Break room में, सब हँस रहे थे। नेहा अंदर आई, और सब चुप हो गए।','Break room mein, sab hans rahe the. Neha andar aayi, aur sab chup ho gaye.',.9),
- N1('a2','कल तक, सबसे ज़्यादा वही हँसती थी।','Kal tak, sabse zyada wahi hansti thi.',1.2),
+ N1('a2','कल तक, सबसे ज़्यादा वही हँसती थी।','Kal tak, sabse zyada wahi hansti thi.',2.0),
  N1('a3','फ़र्क़ सिर्फ़ इतना था, कि आज सुबह, नेहा उनकी supervisor बन गई थी।','Farq sirf itna tha, ki aaj subah, Neha unki supervisor ban gayi thi.',.9),
  N1('b1','नेहा और प्रिया ने, तीन साल पहले एक ही दिन join किया था। रोज़ शाम पाँच बजे, दोनों साथ में चाय पीती थीं।','Neha aur Priya ne, 3 saal pehle ek hi din join kiya tha. Roz shaam 5 baje, dono saath mein chai peeti thin.',1.3),
  N1('b2','पहले दिन, प्रिया पच्चीस मिनट late आई। नेहा ने कुछ नहीं कहा। प्रिया का काम भी, उसने ख़ुद कर दिया।','Pehle din, Priya 25 minute late aayi. Neha ne kuch nahi kaha. Priya ka kaam bhi, usne khud kar diya.',.9),
@@ -46,15 +46,15 @@ SHOTS=[
  # the room goes quiet
  shot({'at':'a1'},'broom',(1,1.04),'50% 45%',ALL((far('a1'),'smile'))),
  shot(A('a1','नेहा',-.15),'nehab',(1,1.04),'50% 40%',[NE((far('a1'),'smile'))]),
- shot(A('a1','सब',-.10,n=2),'broom',(1.06,1.10),'50% 40%',ALL((far('a1'),'smile'),(A('a1','चुप',-.15),'calm'))),
+ shot(A('a1','सब',-.10,n=2),'broom',(1.06,1.10),'50% 40%',ALL((far('a1'),'smile'),(A('a1','चुप',-.25),'worry'))),
  shot(A('a2',pad=-.45),'nehab',(1.04,1.09),'50% 40%',[NE((far('a2'),'calm'),(A('a2','वही',.0),'sad'))]),
  shot(A('a3',pad=-.45),'badge',(1,1.06),'50% 40%',[st('sup',A('a3','supervisor',-.05))]),
  # two friends
- shot(A('b1',pad=-.75),'two1',(1,1.04),'50% 42%',[NE((far('b1'),'smile')),PR((far('b1'),'smile'))],[chip(A('b1','तीन',.0),'3 saal pehle')],fade=True),
+ shot(A('b1',pad=-.75),'two1',(1.21,1.25),'50% 7%',[NE((far('b1'),'smile')),PR((far('b1'),'smile'))],[chip(A('b1','तीन',.0),'3 saal pehle')],fade=True),
  shot(A('b1','रोज़',-.20),'chai',(1,1.06),'52% 45%'),
  shot(A('b2',pad=-.45),'regis',(1,1.06),'45% 62%'),
  shot(A('b2','नेहा',-.15),'nehab',(1.02,1.06),'50% 40%',[NE((far('b2'),'worry'))]),
- shot(A('b2','प्रिया',-.20,n=2),'work',(1,1.05),'60% 50%',[thing('put',620,60,[A('b2','काम',-.35,x=0,y=0,dur=.8)],d=.6)]),
+ shot(A('b2','प्रिया',-.20,n=2),'work',(1,1.05),'60% 50%',[thing('put',1150,60,[A('b2','काम',-.35,x=0,y=0,dur=.8)],d=.6)]),
  shot(A('b3',pad=-.40),'regis',(1.02,1.06),'45% 62%',[st('d2',far('b3'),A('b3','तीसरे',-.05)),st('d3',A('b3','तीसरे',-.05))]),
  shot(A('b4',pad=-.60),'regis',(1.06,1.11),'45% 70%',[st('d4',far('b4'))]),
  # the same rule, for one of them
@@ -76,8 +76,8 @@ SHOTS=[
  shot(A('h1','पर',-.20),'harsolo',(1.07,1.11),'48% 40%',[HA((far('h1'),'calm'))]),
  # three things to stop
  shot(A('d1',pad=-.80),'badge',(1.02,1.07),'50% 40%',[st('sup',far('d1'))],[chip(A('d1','तीन',.0),'3 cheezein band')],fade=True),
- shot(A('d2',pad=-.45),'regis',(1,1.05),'45% 62%',[st('d3',far('d2'))],[chip(A('d2','Friends',.0),'1. Rule badalna')]),
- shot(A('d3',pad=-.50),'work',(1.02,1.07),'60% 50%',[thing('put',620,60,[A('d3','Team',.0,x=0,y=0,dur=.8)],d=.6)],[chip(A('d3','Team',.0),'2. Sabka kaam khud karna')]),
+ shot(A('d2',pad=-.45),'regis',(1.05,1.09),'100% 18%',[st('d3',far('d2'))],[chip(A('d2','Friends',.0),'1. Rule badalna')]),
+ shot(A('d3',pad=-.50),'work',(1.02,1.07),'60% 50%',[thing('put',1150,60,[A('d3','Team',.0,x=0,y=0,dur=.8)],d=.6)],[chip(A('d3','Team',.0),'2. Sabka kaam khud karna')]),
  shot(A('d3','अब',-.20),'speech',(1,1.05),'50% 42%',[NE((far('d3'),'warm'),seqs=[G('g','d3','team',-.2,A('d3',E,-.1))])]),
  shot(A('d4',pad=-.50),'broom',(1,1.05),'50% 45%',ALL((far('d4'),'smile')),[chip(A('d4','gossip',-.1),'3. Gossip')]),
  shot(A('d4','अब',-.20),'nehab',(1,1.05),'50% 40%',[NE((far('d4'),'calm'))]),
@@ -86,11 +86,11 @@ SHOTS=[
  shot(A('e1','सिर्फ़',-.20),'speech',(1,1.03),'50% 42%',[NE((far('e1'),'calm'))]),
  shot(A('m1',pad=-.45),'speech',(1.03,1.07),'50% 40%',[NE((far('m1'),'warm'))],[chip(A('m1','Thank',.0),'1. Thank you')]),
  shot(A('m2',pad=-.35),'speech',(1.10,1.14),'50% 34%',[NE((far('m2'),'calm'))],[chip(A('m2','responsibility',.0),'2. Responsibility')]),
- shot(A('m3',pad=-.35),'team',(1.03,1.06),'50% 42%',ALL((far('m3'),'calm')),[chip(A('m3','same',.0),'3. Same rules')]),
+ shot(A('m3',pad=-.35),'team',(1.03,1.06),'50% 42%',ALL((far('m3'),'calm')),[chip(A('m3','Rules',.1),'3. Same rules')]),
  shot(A('m3','मेरे',-.20),'regis',(1,1.05),'45% 40%',[st('f0',far('m3')),st('f1',A('m3','मेरे',-.05))]),
  shot(A('m4',pad=-.35),'speech',(1,1.04),'50% 42%',[NE((far('m4'),'warm'),seqs=[G('g','m4','problem',-.2,A('m4',E,-.1))])],[chip(A('m4','सबसे',.0),'4. Help')]),
  shot(A('m5',pad=-.35),'speech',(1.10,1.14),'50% 34%',[NE((far('m5'),'calm'),(A('m5','ज़रूर',.0),'warm'))],[chip(A('m5','private',.0),'5. Feedback')]),
- shot(A('m5',E,.12),'team',(1.05,1.08),'50% 40%',ALL((far('m5'),'calm'),(A('m5',E,.25),'warm'))),
+ shot(A('m5',E,.12),'team',(1.03,1.06),'50% 40%',ALL((far('m5'),'warm'))),
  # in private
  shot(A('f1',pad=-.70),'two1',(1,1.03),'50% 42%',[NE((far('f1'),'calm')),PR((far('f1'),'calm'))],fade=True),
  shot(A('n2',pad=-.35),'two1',(1.07,1.11),'34% 38%',[NE((far('n2'),'calm')),PR((far('n2'),'calm'))]),

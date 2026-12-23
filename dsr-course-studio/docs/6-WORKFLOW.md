@@ -37,10 +37,15 @@ Things to know about the kit:
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
 - `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (40 s).
 
+- People side by side stand at least 1.7 apart (both rows), or their sleeves cut into each other and leave a black wedge.
+- People baked into a background keep one face for the whole shot: give them `happy=-.45` when the scene is sad.
+- A hand that puts something on a pile: leave the pile out of `catch`, or its edge shows as a hard line in the moving shadow.
+- Look at every held object at full size: no finger inside a cup, no thumb through a card.
+
 ## 5. Edit
 - Write `SHOTS` in the lesson script. Everything hangs on words, so the timing follows the voice. The words of `lessonkit.py` are explained at its top.
 - `python3 lessons/<kit name>.py && (cd videos && python3 scripts/dialogue.py <slug>)`, then `bash tools/timing.sh <slug>`.
-- `bash tools/stills.sh <slug>`: one still per shot. Look for: hidden text, wrong amounts, a face that does not fit the line, © over text.
+- `bash tools/stills.sh <slug>`: one still per shot. Look for: hidden text, wrong amounts, a face that does not fit the line, © over text, and things that do not belong to that time in the story (a new badge in an old memory).
 - `bash tools/moments.sh <slug> b2+0.3 b2+0.6 ...` for **every moving hand**: arrival, work, leaving. This is where the flaws are.
 
 ## 6. Sound

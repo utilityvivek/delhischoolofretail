@@ -74,6 +74,26 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sheet8` | - | pen, pen2, s1, s2, s3, s4 | - | - |
 | `tiffin` | - | full | - | - |
 
+## friend-to-supervisor
+
+![friend-to-supervisor](shots/friend-to-supervisor.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `badge` | - | sup | - | - |
+| `broom` | **rohit** (smile, calm, worry); **ritu** (smile, calm, worry); **priya** (smile, calm, worry); **nikhilstaff** (smile, calm, worry) | - | - | - |
+| `chai` | - | solo | - | - |
+| `locker` | **priya** (speaks, sad, calm, worry, warm, smile) | - | - | - |
+| `msg` | - | l1, l2, l3, l4, l5, pen | - | - |
+| `nehab` | **nehasup** (smile, sad, calm, warm, worry) | - | - | - |
+| `pchai` | **priya** (smile, warm) | - | - | - |
+| `regis` | - | d2, d3, d4, d4x, f0, f1, f2, pen | - | - |
+| `scold` | **nehasup** (speaks, stern, calm, worry); **nikhilstaff** (speaks, sad, calm, worry) | - | - | - |
+| `speech` | **nehasup** (speaks, calm, warm, smile, worry) | - | - | nehasup-g (12) |
+| `team` | **rohit** (calm, warm, smile); **nikhilstaff** (calm, warm, smile); **priya** (calm, warm, smile); **ritu** (calm, warm, smile) | - | - | - |
+| `two1` | **nehasup** (speaks, worry, sad, calm, warm, smile); **priya** (speaks, sad, calm, warm, smile) | - | - | - |
+| `work` | - | put | - | - |
+
 ## mrp-rounding-discounts
 
 ![mrp-rounding-discounts](shots/mrp-rounding-discounts.jpg)

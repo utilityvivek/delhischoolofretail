@@ -8,6 +8,8 @@ description: Make a Delhi School of Retail micro-lesson video (1–3 min, Hingli
 The pipeline lives in `videos/` (read `videos/README.md` first). One
 `public/lessons/<slug>/lesson.json` renders both formats.
 
+**3D courses are made in the studio folder `dsr-course-studio/` (read its `CLAUDE.md`): rules, story method, characters, tools and finished shots in one place.**
+
 ## Audience and content rules (from the owner)
 
 - **Organised retail only.** Audience: associates, cashiers and supervisors in
