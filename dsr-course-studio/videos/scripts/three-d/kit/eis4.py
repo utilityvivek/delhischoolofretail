@@ -28,5 +28,12 @@ def uni(creased=False): # his uniform and the iron
 def uniw(): uni(True)
 def plan(): paper_('pl4_0', p1='pl4_1', p2='pl4_2', p3='pl4_3')
 # ---- people
+def gsign(ev=False, y=2.6, k=1.): # name board, plants and light of the mall gate (from swp2)
+    box('gbr', (1.36, .08, .42), (0, y - .20, 2.26), INK, .02); c = card('gbc', 1.30, .3345, picture('gatebd', 'gatebd', .4)); c.location = (0, y - .25, 2.26)
+    for x in (-3.15, 3.15): lathe('pot', [(.30, 0), (.40, .8), (.36, .8), (.30, .7)], INK, None, 40).location = (x, y - .75, FLOOR); [blob((x + .22 * math.cos(i * 2.4), y - .75 + .18 * math.sin(i * 2.4), FLOOR + 1.0 + .15 * i), (.27, .25, .30), M('leaf', '#5E7F6B', .7, bumps=((14, 14, 14, .8, .06),)), None, seg=24, rings=16) for i in range(10)]
+    area((0, y + 2.2, 4.6), (0, y + 4, 1), 3, 420, '#FFE3B0', 2); area((-3, -3.5, 5.6), (0, y, .8), 4, 260 * k, '#FFE7C8' if not ev else '#FFB987', 2.5); world(.36 * (1. if not ev else .62), '#E3E8EE' if not ev else '#8296D6')
+def gate(): s = S_(); gate_(); gsign(); studio((0, 0, 1.3)); look((0, -8.9, 1.42), (.02, 0, 1.16), 62, (0, -.4, 1.4), 1.8); s.background(1280); s.run(ONLY)   # only bg: the people come from suggest-the-right-product/gate
+def gday(): gate_(); area((0, -1.2, 5.4), (0, 2.6, 1.0), 6, 520, '#FFF1DA', 1.); area((-3.4, -3.0, 4.2), (-2.6, 2.6, .6), 3, 160, '#FFF6EA'); area((3.4, -3.0, 4.2), (2.6, 2.6, .6), 3, 160, '#FFF6EA'); world(.46, '#F3EBDD')
+def mohg(): s = S_(); gday(); studio((0, 0, 1.4)); look((0, -8.6, 1.52), (.07, 0, 1.44), 94, (.1, -.45, 1.5), 1.1); s.background(1280); s.run(ONLY)   # only bg
 def saleI(): two_(NI, MO, ('warm', 'calm', 'smile', 'worry', 'sad'), ('calm', 'warm', 'smile', 'sad'), put=lambda: [iron_((0, -.45, TOP + .01), .62, 14)], tgt=.96, lens=59)
-{f.__name__: f for f in (irn, idc, shf, cnt, rfd, f5, st4, wrn, uni, uniw, plan, saleI)}[ID]()
+{f.__name__: f for f in (irn, idc, shf, cnt, rfd, f5, st4, wrn, uni, uniw, plan, saleI, gate, mohg)}[ID]()
