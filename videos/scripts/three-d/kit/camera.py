@@ -55,7 +55,9 @@ class Shot:
         s.save(); print('SHOT', s.id, round(time.time() - s.t0), flush=True)
     def shoot_person(s, p, talks, moods, seqs, wd):
         who = p['who']; f0 = MOOD[moods[0]]; face = lambda m, bl=0.: p['eyes'](p.get('look', 0.), bl, m[0], m[1], p.get('down', 0.)); p['talk'](0., 0., f0[2]); face(f0); H = lambda: kids(p['H']); B = lambda: [o for o in kids(p['R']) if o not in set(kids(p['H']))]
-        s.shoot(f'{who}-body', B(), hold=wd, crop=s.rect(B())); s.shoot(f'{who}-head', H(), hold=wd + B(), crop=s.rect(H())); er, mr = s.frect(p, -.37, .37, 1.49, 1.92), s.frect(p, -.21, .21, 1.15, 1.44)
+        s.shoot(f'{who}-body', B(), hold=wd, crop=s.rect(B()))
+        if os.environ.get('BODY'): return # only the body again
+        s.shoot(f'{who}-head', H(), hold=wd + B(), crop=s.rect(H())); er, mr = s.frect(p, -.37, .37, 1.49, 1.92), s.frect(p, -.21, .21, 1.15, 1.44)
         for m in moods:
             q = MOOD[m]; p['talk'](0., 0., q[2]); s.shoot(f'{who}-{m}-m0', H(), hold=wd + B(), crop=mr)
             for i, bl in enumerate((0., .5, 1.)): face(q, bl); s.shoot(f'{who}-{m}-e{i}', H(), hold=wd + B(), crop=er)

@@ -14,11 +14,11 @@ SPOT = ((-.52, -.82), (0, -.80), (.52, -.82), (-.27, -1.10), (.27, -1.10)); FAKE
 def five(): # five notes; one of them is not real
     s = S_(); topdown()
     for i, (x, y) in enumerate(SPOT): lay(bn(f'v{i}', 'c_g', .49), x, y, .004, (3, -2, 4, -3, 2)[i])
-    look((.0, -2.10, 1.18), (.0, -.965, TOP), 46); s.background(1920); s.run(ONLY)
+    look((.0, -2.10, 1.18), (.0, -.965, TOP), 41.5); s.background(1920); s.run(ONLY)
 def fivet(): # the same five, tilted
     s = S_(); back(poster=None); counter(); box('rise', (1.75, .30, .27), (0, -.86, TOP + .135), oak('oakr', '#8E6A47', '#A98058', '#9A744E'), .02); N = []
     for i in range(5): x, z, y = ((-.54, 0, .54)[i], .27, -.95) if i < 3 else ((-.27, .27)[i - 3], 0, -1.22); g = empty('t', None, (x, y, TOP + z + .125)); g.rotation_euler = (math.radians(-22), 0, 0); N.append(bn(f'v{i}', 'c_g', .50, g))
-    ring = card('ring', .55, .27, M('ringm', LIME_, .5) if 'LIME_' in globals() else LIME, N[FAKE].parent, .004, .02); ring.location = (0, .006, 0); s.gone = {ring}; desk((0, -1.1, -.1), 1.05); look((.0, -3.6, .22), (.0, -1.05, -.10), 58, (0, -1.1, -.1), 2.5); s.background(1920)
+    ring = card('ring', .55, .27, M('ringm', LIME_, .5) if 'LIME_' in globals() else LIME, N[FAKE].parent, .004, .02); ring.location = (0, .006, 0); s.gone = {ring}; desk((0, -1.1, -.1), 1.05); look((.0, -3.6, .20), (.0, -1.05, -.165), 52, (0, -1.1, -.1), 2.5); s.background(1920)
     def blue(): [swap(MATS[f'v{i}'], 'c_b') for i in range(5) if i != FAKE]
     def pick(): blue(); s.gone = set()
     s.state('blue', N, blue); s.state('pick', [ring, N[FAKE]], pick); s.run(ONLY)
@@ -47,7 +47,7 @@ def cashx(): # four notes stay in sight until the change is counted
     for i, (x, y) in enumerate(P): lay(bn(f'v{i}', 'c_g', .40), x, y, .004 + .003 * i, (4, -3, 3, -4)[i])
     look((.0, -2.10, 1.18), (.0, -.985, TOP), 46); X, N = (-.66, .60, -.26), (.40, -.02, .92); h = handrig('neha', 'pinch', X, N, -1, bend=(0, 0, .15)); T = Vector((.17, -1.20, TOP + .085)); aim(h, 'pinch', X, N, -1, T); a = bn('g5', 'c_g', .44, h); b = note(100, h, w=.44)
     for o, d, yw in ((b, (-.17, .035, -.006), 14), (a, (-.19, .015, -.001), 4)): o.rotation_euler = (math.radians(-86), math.radians(3), math.radians(yw)); o.location = T + Vector(d) - h.location
-    s.background(1920); s.thing('change', h, catch=[o for o in s.all() if o.name.startswith(('ct', 'v'))], full=True); bpy.context.view_layer.update(); s.m['pts'] = {f'n{i + 1}': s.xy((x + .02, y + .02, TOP + .02)) for i, (x, y) in enumerate(P)}; s.run(ONLY)
+    s.background(1920); s.thing('change', h, catch=[o for o in s.all() if o.name.startswith(('ct', 'v'))], full=True); bpy.context.view_layer.update(); s.m['pts'] = {f'n{i + 1}': s.xy((x, y + .185, TOP + .02)) for i, (x, y) in enumerate(P)}; s.run(ONLY)
 def papers(): # the receipt from the bank, and the closing sheet
     s = S_(); topdown(); r = lay(card('rc', .66, .78, picture('rc', 'rcpt', .7), None, .004, .006), -.42, -1.0, .004, 4); c = lay(card('cs', .66, .78, picture('cs', 'cs0', .7), None, .004, .006), .42, -1.0, .004, -3); look((.0, -1.95, 1.30), (.0, -1.06, TOP), 45)
     HX, HN = (-.66, .60, -.28), (.10, -.12, .95); m = axes(HX, HN, -1); pt = tip('pen'); ax = unit((-.62, .10, .78)); h = handrig('neha', 'pen', HX, HN, -1, bend=(.0, .0, .22)); pn = pen(h); pn.rotation_quaternion = Vector(ax @ m.T).to_track_quat('Z', 'Y'); pn.location = Vector((pt - ax * .135) @ m.T); h.location = Vector((.46, -1.10, TOP + .012)) - Vector(pn.location); s.background(1920); s.state('diff', [c], lambda: swap(MATS['cs'], 'cs1')); s.thing('pen', h, catch=[c] + [o for o in s.all() if o.name.startswith('ct')], full=True); s.run(ONLY)
@@ -69,7 +69,7 @@ def harsolo(): # Harpreet remembers
 def maa(): # his mother, at the medicine shop
     s = S_(); pharm(3.); studio((0, 0, 1.4), .82); area((0, -.5, 5.), (0, 3., 1.2), 4, 200, '#DCE6F2', 2.5); world(.36, '#D3DCE8'); a = person('harmaa', (.06, 0, 0), -8, arms=('clasp', 'clasp')); a['down'] = .25; look((0, -8.6, 1.42), (.05, 0, 1.24), 86, (0, -.45, 1.5), 1.1); s.background(1280); s.person(a, False, ('calm', 'worry', 'sad')); s.run(ONLY)
 def kav(): # Kavita and the envelope
-    s = S_(); storefloor(-3); studio((0, 0, 1.4)); a = person('kavita', (.06, 0, 0), -11, arms=('down', ((.32, -.72, .30), (-.70, -.35, .50), (.55, .20, -.80), 'hold'))); g = empty('eh', a['R'], (.02, -.98, .40)); card('ev', .74, .43, picture('env', 'env', .7), g, .012, .012); g.rotation_euler = (math.radians(-22), math.radians(-5), math.radians(8)); look((0, -8.6, 1.42), (.05, 0, 1.12), 78, (.1, -.45, 1.5), 1.2); world(.34); s.background(1280); s.person(a, True, ('calm', 'warm', 'smile')); s.run(ONLY)
+    s = S_(); storefloor(-3); studio((0, 0, 1.4)); a = person('kavita', (.06, 0, 0), -11, arms=('down', ((.32, -.72, .52), (-.70, -.35, .50), (.55, .20, -.80), 'hold'))); g = empty('eh', a['R'], (.02, -.98, .62)); card('ev', .74, .43, picture('env', 'env', .7), g, .012, .012); g.rotation_euler = (math.radians(-22), math.radians(-5), math.radians(8)); look((0, -8.6, 1.42), (.05, 0, 1.12), 78, (.1, -.45, 1.5), 1.2); world(.34); s.background(1280); s.person(a, True, ('calm', 'warm', 'smile')); s.run(ONLY)
 def arjun():
     s = S_(); storefloor(-3); studio((0, 0, 1.4)); world(.34); a = person('arjun', (.10, 0, 0), -11); look((0, -8.6, 1.42), (.07, 0, 1.38), 102, (.1, -.45, 1.5), 1.1); s.background(1280); s.person(a, True, ('worry', 'calm', 'warm')); s.run(ONLY)
 def serve4(): # Neha at her counter
