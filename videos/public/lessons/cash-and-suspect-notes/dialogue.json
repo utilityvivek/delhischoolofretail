@@ -36,8 +36,8 @@
    "id": "a1",
    "who": "narrator",
    "take": "narrator",
-   "say": "इन पाँच नोटों में से, एक नोट नक़ली है।",
-   "text": "In 5 noton mein se, ek note nakli hai.",
+   "say": "इन पाँच नोट्स में से, एक नोट फ़ेक है।",
+   "text": "In 5 notes mein se, ek note fake hai.",
    "gap": 0.9
   },
   {
@@ -52,16 +52,16 @@
    "id": "b1",
    "who": "narrator",
    "take": "narrator",
-   "say": "कल शाम की भीड़ में, नेहा ने सारे नोट बिना जाँचे, ड्रॉअर में रख दिए थे। रात को गिनते समय, एक नोट अलग लगा।",
-   "text": "Kal shaam ki bheed mein, Neha ne saare note bina jaanche, drawer mein rakh diye the. Raat ko ginte samay, ek note alag laga.",
+   "say": "कल शाम के रश में, नेहा ने सारे नोट्स बिना चेक किए, ड्रॉअर में रख दिए थे। रात को काउंटिंग के टाइम, एक नोट अलग लगा।",
+   "text": "Kal shaam ke rush mein, Neha ne saare notes bina check kiye, drawer mein rakh diye the. Raat ko counting ke time, ek note alag laga.",
    "gap": 1.1
   },
   {
    "id": "b2",
    "who": "narrator",
    "take": "narrator",
-   "say": "पाँच सौ रुपये। लगभग उसकी एक दिन की कमाई।",
-   "text": "500 rupaye. Lagbhag uski ek din ki kamaai.",
+   "say": "पाँच सौ रुपये। लगभग उसकी एक दिन की सैलरी।",
+   "text": "500 rupaye. Lagbhag uski ek din ki salary.",
    "gap": 0.7
   },
   {
@@ -111,16 +111,16 @@
    "id": "c3",
    "who": "narrator",
    "take": "narrator2",
-   "say": "कविता जी को दूसरा नोट मिला। और नेहा को, एक पुरानी बात पता चली।",
-   "text": "Kavita ji ko doosra note mila. Aur Neha ko, ek puraani baat pata chali.",
+   "say": "कविता जी को दूसरा नोट मिला। और हरप्रीत सर ने, नेहा को अपनी एक पुरानी मिस्टेक बताई।",
+   "text": "Kavita ji ko doosra note mila. Aur Harpreet sir ne, Neha ko apni ek puraani mistake bataayi.",
    "gap": 1.2
   },
   {
    "id": "h2",
    "who": "harpreet",
    "take": "harpreet",
-   "say": "दस साल पहले, मैंने भी एक नक़ली नोट आगे बढ़ा दिया था। उस पर, नीली स्याही का एक निशान था।",
-   "text": "10 saal pehle, maine bhi ek nakli note aage badha diya tha. Us par, neeli syaahi ka ek nishaan tha.",
+   "say": "दस साल पहले, मैंने भी एक फ़ेक नोट आगे पास कर दिया था। उस पर, ब्लू इंक का एक मार्क था।",
+   "text": "10 saal pehle, maine bhi ek fake note aage pass kar diya tha. Us par, blue ink ka ek mark tha.",
    "gap": 0.9,
    "name": "Harpreet"
   },
@@ -128,8 +128,8 @@
    "id": "h3",
    "who": "harpreet",
    "take": "harpreet",
-   "say": "तीन दिन बाद, वही नोट मेरी माँ के पास था। वो दवाई ख़रीदने गई थीं।",
-   "text": "3 din baad, wahi note meri Maa ke paas tha. Woh dawaai khareedne gayi thin.",
+   "say": "तीन दिन बाद, वही नोट मेरी माँ के पास था। वो मेडिकल स्टोर पर, अपनी दवाई ख़रीद रही थीं।",
+   "text": "3 din baad, wahi note meri Maa ke paas tha. Woh medical store par, apni dawaai khareed rahi thin.",
    "gap": 0.9,
    "name": "Harpreet"
   },
@@ -137,8 +137,8 @@
    "id": "h4",
    "who": "harpreet",
    "take": "harpreet",
-   "say": "कैशियर ने सबके सामने कहा, यह नोट नक़ली है। माँ, उस दुकान पर फिर कभी नहीं गईं।",
-   "text": "Cashier ne sabke saamne kaha, yeh note nakli hai. Maa, us dukaan par phir kabhi nahi gayin.",
+   "say": "कैशियर ने सबके सामने कहा, यह नोट फ़ेक है। माँ, उस शॉप पर फिर कभी नहीं गईं।",
+   "text": "Cashier ne sabke saamne kaha, yeh note fake hai. Maa, us shop par phir kabhi nahi gayin.",
    "gap": 0.8,
    "name": "Harpreet"
   },
@@ -146,32 +146,32 @@
    "id": "c4",
    "who": "narrator",
    "take": "narrator2",
-   "say": "नक़ली नोट आगे बढ़ाने से, नुक़सान ख़त्म नहीं होता। वो बस, किसी और के घर पहुँच जाता है।",
-   "text": "Nakli note aage badhane se, nuksaan khatm nahi hota. Woh bas, kisi aur ke ghar pahunch jaata hai.",
+   "say": "फ़ेक नोट आगे पास करने से, लॉस ख़त्म नहीं होता। वो बस, किसी और के घर पहुँच जाता है।",
+   "text": "Fake note aage pass karne se, loss khatm nahi hota. Woh bas, kisi aur ke ghar pahunch jaata hai.",
    "gap": 1.6
   },
   {
    "id": "c5",
    "who": "narrator",
    "take": "narrator2",
-   "say": "और जानते हुए ऐसा करना, क़ानूनन अपराध है।",
-   "text": "Aur jaante hue aisa karna, kaanoonan apraadh hai.",
+   "say": "और जानबूझकर ऐसा करना, एक क्राइम है।",
+   "text": "Aur jaanboojhkar aisa karna, ek crime hai.",
    "gap": 0.6
   },
   {
    "id": "c6",
    "who": "narrator",
    "take": "narrator2",
-   "say": "नेहा का वो नोट, बैंक भेजा गया। बैंक ने रसीद दी, पर उसके बदले पैसे नहीं मिले। नेहा ने, पाँच सौ रुपये का अंतर साफ़-साफ़ लिख दिया।",
-   "text": "Neha ka woh note, bank bheja gaya. Bank ne raseed di, par uske badle paise nahi mile. Neha ne, 500 rupaye ka antar saaf-saaf likh diya.",
+   "say": "नेहा का वो नोट, बैंक भेजा गया। बैंक ने रिसीट दी, पर उसके बदले पैसे नहीं मिले। नेहा ने, पाँच सौ रुपये का डिफ़रेंस, क्लोज़िंग शीट में लिख दिया।",
+   "text": "Neha ka woh note, bank bheja gaya. Bank ne receipt di, par uske badle paise nahi mile. Neha ne, 500 rupaye ka difference, closing sheet mein likh diya.",
    "gap": 0.8
   },
   {
    "id": "h5",
    "who": "harpreet",
    "take": "harpreet2",
-   "say": "नोट की जाँच के लिए, तीन शब्द याद रखिए। Look, feel, और tilt.",
-   "text": "Note ki jaanch ke liye, 3 shabd yaad rakhiye. Look, feel, aur tilt.",
+   "say": "नोट चेक करने के लिए, तीन वर्ड्स याद रखिए। Look, feel, और tilt.",
+   "text": "Note check karne ke liye, 3 words yaad rakhiye. Look, feel, aur tilt.",
    "gap": 1.4,
    "name": "Harpreet"
   },
@@ -179,56 +179,56 @@
    "id": "d1",
    "who": "narrator",
    "take": "narrator3",
-   "say": "पहला, look. नोट को रोशनी के सामने रखिए। ख़ाली जगह में, गांधी जी की तस्वीर और पाँच सौ का वॉटरमार्क दिखना चाहिए। और बाईं ओर, अधूरा पाँच सौ, पूरा दिखना चाहिए।",
-   "text": "Pehla, look. Note ko roshni ke saamne rakhiye. Khaali jagah mein, Gandhi ji ki tasveer aur 500 ka watermark dikhna chahiye. Aur baayin or, adhoora 500, poora dikhna chahiye.",
+   "say": "पहला, look. नोट को लाइट के सामने रखिए। ब्लैंक एरिया में, गांधी जी की फ़ोटो और पाँच सौ का वॉटरमार्क दिखना चाहिए। और लेफ़्ट साइड पर, आधा दिखने वाला पाँच सौ, पूरा दिखना चाहिए।",
+   "text": "Pehla, look. Note ko light ke saamne rakhiye. Blank area mein, Gandhi ji ki photo aur 500 ka watermark dikhna chahiye. Aur left side par, aadha dikhne wala 500, poora dikhna chahiye.",
    "gap": 0.9
   },
   {
    "id": "d2",
    "who": "narrator",
    "take": "narrator3",
-   "say": "दूसरा, feel. गांधी जी की तस्वीर पर उँगली रखिए। असली नोट की छपाई, हल्की उभरी हुई होती है।",
-   "text": "Doosra, feel. Gandhi ji ki tasveer par ungli rakhiye. Asli note ki chhapaai, halki ubhri hui hoti hai.",
+   "say": "दूसरा, feel. गांधी जी की फ़ोटो की प्रिंटिंग, अपनी फ़िंगर से चेक कीजिए। असली नोट पर, यह थोड़ी उभरी हुई फ़ील होती है।",
+   "text": "Doosra, feel. Gandhi ji ki photo ki printing, apni finger se check kijiye. Asli note par, yeh thodi ubhri hui feel hoti hai.",
    "gap": 0.8
   },
   {
    "id": "d3",
    "who": "narrator",
    "take": "narrator3",
-   "say": "तीसरा, tilt. नोट को तिरछा कीजिए। सिक्योरिटी थ्रेड का रंग, हरे से नीला होना चाहिए।",
-   "text": "Teesra, tilt. Note ko tirchha kijiye. Security thread ka rang, hare se neela hona chahiye.",
+   "say": "तीसरा, tilt. नोट को थोड़ा तिरछा कीजिए। सिक्योरिटी थ्रेड का कलर, ग्रीन से ब्लू हो जाना चाहिए।",
+   "text": "Teesra, tilt. Note ko thoda tirchha kijiye. Security thread ka colour, green se blue ho jaana chahiye.",
    "gap": 0.8
   },
   {
    "id": "d4",
    "who": "narrator",
    "take": "narrator3",
-   "say": "अब, उन पाँच नोटों को फिर से देखिए।",
-   "text": "Ab, un 5 noton ko phir se dekhiye.",
+   "say": "अब, उन पाँच नोट्स को फिर से देखिए।",
+   "text": "Ab, un 5 notes ko phir se dekhiye.",
    "gap": 1.0
   },
   {
    "id": "d5",
    "who": "narrator",
    "take": "narrator3",
-   "say": "चार थ्रेड नीले हो गए। एक, हरा ही रहा। यही है, वो नक़ली नोट।",
-   "text": "4 thread neele ho gaye. Ek, hara hi raha. Yahi hai, woh nakli note.",
+   "say": "चार थ्रेड्स ब्लू हो गए। एक, ग्रीन ही रहा। यही है, वो फ़ेक नोट।",
+   "text": "4 threads blue ho gaye. Ek, green hi raha. Yahi hai, woh fake note.",
    "gap": 2.2
   },
   {
    "id": "d6",
    "who": "narrator",
    "take": "narrator3",
-   "say": "पर एक बात का ध्यान रखिए। सिर्फ़ पुराना या गंदा होने से, कोई नोट नक़ली नहीं हो जाता।",
-   "text": "Par ek baat ka dhyaan rakhiye. Sirf puraana ya ganda hone se, koi note nakli nahi ho jaata.",
+   "say": "पर एक बात याद रखिए। सिर्फ़ पुराना या गंदा होने से, कोई नोट फ़ेक नहीं हो जाता।",
+   "text": "Par ek baat yaad rakhiye. Sirf puraana ya ganda hone se, koi note fake nahi ho jaata.",
    "gap": 0.9
   },
   {
    "id": "h6",
    "who": "harpreet",
    "take": "harpreet2",
-   "say": "और नोट जाँचने की सही जगह, ड्रॉअर नहीं, काउंटर है।",
-   "text": "Aur note jaanchne ki sahi jagah, drawer nahi, counter hai.",
+   "say": "और नोट चेक करने की सही जगह, ड्रॉअर नहीं, काउंटर है।",
+   "text": "Aur note check karne ki sahi jagah, drawer nahi, counter hai.",
    "gap": 1.2,
    "name": "Harpreet"
   },
@@ -245,24 +245,24 @@
    "id": "e1",
    "who": "narrator",
    "take": "narrator4",
-   "say": "राशि बोलकर बताइए। नोट दो बार गिनिए। और जब तक कस्टमर अपने बाक़ी पैसे न गिन लें, उनके नोट सामने ही रखिए। फिर कोई विवाद नहीं होता।",
-   "text": "Raashi bolkar bataiye. Note 2 baar giniye. Aur jab tak customer apne baaki paise na gin lein, unke note saamne hi rakhiye. Phir koi vivaad nahi hota.",
+   "say": "अमाउंट बोलकर कन्फ़र्म कीजिए। नोट्स दो बार काउंट कीजिए। और जब तक कस्टमर अपना चेंज काउंट न कर लें, उनके नोट्स काउंटर पर सामने ही रखिए। फिर कोई डिस्प्यूट नहीं होता।",
+   "text": "Amount bolkar confirm kijiye. Notes 2 baar count kijiye. Aur jab tak customer apna change count na kar lein, unke notes counter par saamne hi rakhiye. Phir koi dispute nahi hota.",
    "gap": 0.6
   },
   {
    "id": "f1",
    "who": "narrator",
    "take": "narrator4",
-   "say": "एक हफ़्ते बाद, अर्जुन के नोट का थ्रेड, हरा ही रहा।",
-   "text": "Ek hafte baad, Arjun ke note ka thread, hara hi raha.",
+   "say": "एक हफ़्ते बाद, अर्जुन के नोट का थ्रेड, ग्रीन ही रहा।",
+   "text": "Ek hafte baad, Arjun ke note ka thread, green hi raha.",
    "gap": 1.6
   },
   {
    "id": "n3",
    "who": "neha",
    "take": "neha2",
-   "say": "सर, इस नोट की जाँच पूरी नहीं हो पा रही है। क्या आप दूसरा नोट दे सकते हैं?",
-   "text": "Sir, is note ki jaanch poori nahi ho pa rahi hai. Kya aap doosra note de sakte hain?",
+   "say": "सर, यह नोट हमारे चेक में क्लियर नहीं हो रहा है। क्या आप दूसरा नोट दे सकते हैं?",
+   "text": "Sir, yeh note hamare check mein clear nahi ho raha hai. Kya aap doosra note de sakte hain?",
    "gap": 0.9,
    "name": "Neha"
   },
@@ -279,8 +279,8 @@
    "id": "n4",
    "who": "neha",
    "take": "neha2",
-   "say": "यह किसी के साथ भी हो सकता है। आप इसे अपने बैंक में दिखा दीजिए।",
-   "text": "Yeh kisi ke saath bhi ho sakta hai. Aap ise apne bank mein dikha dijiye.",
+   "say": "यह किसी के साथ भी हो सकता है, सर। आप इसे अपने बैंक में चेक करवा लीजिए।",
+   "text": "Yeh kisi ke saath bhi ho sakta hai, sir. Aap ise apne bank mein check karwa lijiye.",
    "gap": 0.6,
    "name": "Neha"
   },
@@ -288,8 +288,8 @@
    "id": "f2",
    "who": "narrator",
    "take": "narrator4",
-   "say": "नेहा ने यह बात इतने धीरे कही, कि क्यू में किसी को पता भी नहीं चला।",
-   "text": "Neha ne yeh baat itne dheere kahi, ki queue mein kisi ko pata bhi nahi chala.",
+   "say": "नेहा ने यह बात इतनी politely कही, कि क्यू में किसी को पता भी नहीं चला।",
+   "text": "Neha ne yeh baat itni politely kahi, ki queue mein kisi ko pata bhi nahi chala.",
    "gap": 0.8
   },
   {
@@ -305,24 +305,24 @@
    "id": "g1",
    "who": "narrator",
    "take": "narrator4",
-   "say": "रिज़र्व बैंक के अनुसार, एक साल में, पाँच सौ रुपये के एक लाख इकतालीस हज़ार से ज़्यादा नक़ली नोट मिले हैं।",
-   "text": "Reserve Bank ke anusaar, ek saal mein, 500 rupaye ke 1,41,000 se zyada nakli note mile hain.",
+   "say": "RBI की रिपोर्ट के हिसाब से, एक साल में, पाँच सौ रुपये के एक लाख इकतालीस हज़ार से ज़्यादा फ़ेक नोट मिले हैं।",
+   "text": "RBI ki report ke hisaab se, ek saal mein, 500 rupaye ke 1,41,000 se zyada fake note mile hain.",
    "gap": 3.0
   },
   {
    "id": "g2",
    "who": "narrator",
    "take": "narrator4",
-   "say": "अपनी अगली शिफ़्ट पर, पाँच असली नोट जाँचिए। Look. Feel. Tilt.",
-   "text": "Apni agli shift par, 5 asli note jaanchiye. Look. Feel. Tilt.",
+   "say": "अपनी अगली शिफ़्ट पर, अपने कलीग के साथ प्रैक्टिस कीजिए। पाँच असली नोट्स चेक कीजिए। Look. Feel. Tilt.",
+   "text": "Apni agli shift par, apne colleague ke saath practice kijiye. 5 asli notes check kijiye. Look. Feel. Tilt.",
    "gap": 1.0
   },
   {
    "id": "g3",
    "who": "narrator",
    "take": "narrator4",
-   "say": "ताकि नक़ली नोट का सफ़र, आपके काउंटर पर ख़त्म हो जाए।",
-   "text": "Taaki nakli note ka safar, aapke counter par khatm ho jaaye.",
+   "say": "ताकि फ़ेक नोट की जर्नी, आपके काउंटर पर ख़त्म हो जाए।",
+   "text": "Taaki fake note ki journey, aapke counter par khatm ho jaaye.",
    "gap": 0.9
   }
  ],
@@ -455,7 +455,7 @@
        "w": "लगभग",
        "pad": -0.1,
        "kind": "chip",
-       "text": "1 din ki kamaai"
+       "text": "1 din ki salary"
       }
      ]
     },
@@ -753,7 +753,7 @@
         },
         {
          "at": "h2",
-         "w": "नक़ली",
+         "w": "फ़ेक",
          "pad": -0.1,
          "m": "sad"
         }
@@ -835,6 +835,38 @@
      ]
     },
     {
+     "at": "h3",
+     "w": "वो",
+     "pad": -0.2,
+     "shot": "past",
+     "z": [
+      1.04,
+      1.1
+     ],
+     "o": "45% 45%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "note",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [
+        {
+         "at": "h3",
+         "w": "दवाई",
+         "pad": 0.0,
+         "x": -60,
+         "y": 24,
+         "dur": 1.2
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
      "at": "h4",
      "delay": -0.4,
      "shot": "maa",
@@ -855,7 +887,7 @@
         },
         {
          "at": "h4",
-         "w": "नक़ली",
+         "w": "फ़ेक",
          "pad": -0.05,
          "m": "sad"
         }
@@ -947,7 +979,7 @@
         },
         {
          "at": "c5",
-         "w": "अपराध",
+         "w": "क्राइम",
          "pad": 0.2,
          "m": "calm"
         }
@@ -957,10 +989,10 @@
      "over": [
       {
        "at": "c5",
-       "w": "क़ानूनन",
+       "w": "क्राइम",
        "pad": -0.1,
        "kind": "chip",
-       "text": "Kaanoonan apraadh"
+       "text": "Yeh ek crime hai"
       }
      ]
     },
@@ -993,7 +1025,7 @@
        "n": "diff",
        "on": {
         "at": "c6",
-        "w": "अंतर",
+        "w": "डिफ़रेंस",
         "pad": -0.05
        }
       },
@@ -1015,7 +1047,7 @@
         },
         {
          "at": "c6",
-         "w": "अंतर",
+         "w": "डिफ़रेंस",
          "pad": -0.1,
          "x": 760,
          "y": 420,
@@ -1067,7 +1099,7 @@
        "pad": -0.1,
        "kind": "term",
        "text": "Look, feel, tilt",
-       "sub": "Note ki jaanch",
+       "sub": "Note check karne ke 3 steps",
        "side": "right"
       }
      ],
@@ -1088,7 +1120,7 @@
        "n": "lit",
        "on": {
         "at": "d1",
-        "w": "रोशनी",
+        "w": "लाइट",
         "pad": 0.05
        }
       }
@@ -1102,7 +1134,7 @@
        "text": "1  Look",
        "off": {
         "at": "d1",
-        "w": "ख़ाली",
+        "w": "ब्लैंक",
         "pad": -0.2
        }
       }
@@ -1110,7 +1142,7 @@
     },
     {
      "at": "d1",
-     "w": "ख़ाली",
+     "w": "ब्लैंक",
      "pad": -0.2,
      "shot": "look",
      "z": [
@@ -1178,7 +1210,7 @@
        "n": "up",
        "on": {
         "at": "d2",
-        "w": "छपाई",
+        "w": "उभरी",
         "pad": -0.1
        }
       },
@@ -1191,7 +1223,7 @@
        "keys": [
         {
          "at": "d2",
-         "w": "तस्वीर",
+         "w": "फ़ोटो",
          "pad": -0.1,
          "x": 0,
          "y": 0,
@@ -1207,7 +1239,7 @@
         },
         {
          "at": "d2",
-         "w": "हल्की",
+         "w": "थोड़ी",
          "pad": 0.0,
          "x": -30,
          "y": -10,
@@ -1260,7 +1292,7 @@
         },
         {
          "at": "d3",
-         "w": "हरे",
+         "w": "ग्रीन",
          "pad": 0.15,
          "to": 1,
          "dur": 1.5
@@ -1306,7 +1338,7 @@
        "n": "blue",
        "on": {
         "at": "d5",
-        "w": "नीले",
+        "w": "ब्लू",
         "pad": -0.45
        }
       },
@@ -1315,7 +1347,7 @@
        "n": "pick",
        "on": {
         "at": "d5",
-        "w": "हरा",
+        "w": "ग्रीन",
         "pad": -0.05
        }
       }
@@ -1511,7 +1543,7 @@
        "keys": [
         {
          "at": "e1",
-         "w": "बाक़ी",
+         "w": "अपना",
          "pad": -0.35,
          "x": 0,
          "y": 0,
@@ -1525,7 +1557,7 @@
      "over": [
       {
        "at": "e1",
-       "w": "राशि",
+       "w": "अमाउंट",
        "pad": 0.0,
        "kind": "chip",
        "text": "₹2,000"
@@ -1725,8 +1757,8 @@
     },
     {
      "at": "f2",
-     "w": "इतने",
-     "pad": -0.18,
+     "w": "politely",
+     "pad": -0.05,
      "shot": "line4",
      "z": [
       1,
@@ -1889,7 +1921,7 @@
        "n": 2,
        "kind": "term",
        "text": "1,41,907",
-       "sub": "Nakli ₹500 note, 2025-26 (RBI)",
+       "sub": "Fake ₹500 notes, 2025-26 (RBI)",
        "side": "right"
       }
      ]

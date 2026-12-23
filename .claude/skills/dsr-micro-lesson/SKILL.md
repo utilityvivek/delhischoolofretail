@@ -380,13 +380,35 @@ they will need at work. Read every line for this before recording.
 | back, peeche se | stock room |
 | line | queue |
 | maal, cheez, saamaan | stock, product, item |
-| help karo | assist kijiye, sahayata |
+| help karo, sahayata | assist kijiye |
 | paisa aa gaya, atak gaya | payment confirm hua, payment pending hai |
-| saboot | pramaan |
-| jhagda | vivaad |
+| saboot, pramaan | proof |
+| jhagda, vivaad | dispute |
 | daam | price, MRP |
 | khud se haan mat bolo | apni ore se haan ya na mat kahiye |
 | wo aadmi, wo aurat | customer (with "the", "thin": respectful form) |
+
+### Mixed Hindi and English, never pure Hindi (owner rule, from lesson 4 of "Billing Without Losses")
+
+The owner's words: "dont use pure hindi, use hindi english mixed". Write the way a good store trainer speaks: Hindi grammar and small everyday
+words, English for the working words. "Ek saathi ke saath abhyaas kijiye" is wrong; "Apne colleague ke saath practice kijiye" is right.
+This goes with the other rules: still "aap" and "kijiye", still complete sentences, no slang, no double meaning. Read every line once only for this.
+
+| Not this | This |
+|---|---|
+| saathi, abhyaas | colleague, practice |
+| jaanch, jaanchiye | check, check kijiye |
+| raashi, samay, antar | amount, time, difference |
+| pramaan, vivaad, nuksaan | proof, dispute, loss |
+| vaakya, shabd, vinamrata se | line, word, politely |
+| anumati, faisla, pratiksha | approval, decision, wait |
+| praapt hua, saunpna | receive hua, hand over karna |
+| raseed, kamaai, giraftaar | receipt, salary, arrest |
+| apraadh, vyakti, ke anusaar | crime, person, ke hisaab se |
+| tasveer, chhapaai, syaahi, nishaan | photo, printing, ink, mark |
+| hara, neela, baayin or, khaali jagah | green, blue, left side, blank area |
+
+Everyday Hindi stays: paise, note, sahi, galat, pehle, baad, yaad rakhiye, pehchaan, ghar, Maa. Model script: `cash-and-suspect-notes`.
 
 ### Real music and sound effects (owner request, from lesson 4)
 
@@ -480,9 +502,9 @@ Lessons without it keep the simple drawing, pixel for pixel.
 Students must not be able to hear a second meaning in any line. For every line, spoken or on screen:
 
 - **Say the whole sentence**: who does it, to what, and the verb. No bare commands and no clipped replies. "Hilaakar dekhiye" becomes
-  "Carton uthaane se pehle uska wazan jaanchiye." "Aur paise?" becomes "Aur ilaaj ke paise kahan se aayenge?"
+  "Carton uthaane se pehle uska weight check kijiye." "Aur paise?" becomes "Aur ilaaj ke paise kahan se aayenge?"
 - **Avoid verbs that are often twisted when they stand alone**: hilaana, daalna, nikaalna, pakadna, dabaana, ghusna, kholna, lena, dena,
-  karna. Use a precise word (jaanchna, jama karna, rakhna, sambhaalna) and always name the object.
+  karna. Use a precise word (check karna, count karna, jama karna, rakhna) and always name the object.
 - Read the finished script once only for this, as a joking student would, before ordering voices. Headings, labels and lists on screen may
   stay short, but must be clear by themselves.
 
