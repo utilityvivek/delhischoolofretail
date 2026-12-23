@@ -45,7 +45,10 @@ Things to know about the kit:
 
 **Faster from Lesson 5 of "Selling Without Pressure"** (pictures are about 30 of the minutes a lesson takes):
 - The owner allowed 2 helper sessions ("Use 2 helpers"). Push the drafted kit file first. Each helper gets its own list of set-ups, works from that commit, runs only `setup.sh` and `lane.sh`, and pushes only its own `videos/shots/<slug>/<shot>` folders to a branch of its own. It records no voices, writes no story, and never touches `main` or another Claude's branch. Fetch the folders from those branches, then look at every picture as usual.
+- Lesson 6 (3:12, 68 shots, 17 new set-ups): 41 minutes from the request to the sent film. Story, voices, sets and drafts 17, pictures with 2 helpers 18 (edit and score written meanwhile), render and checks 5.
 - Eyes, mouths and heads are 40% of the picture time and do not depend on the background. For a close-up that exists with today's body and the same camera, copy it with `tools/reuse.sh`, photograph only `bg` again, and look at `tools/facecheck.py <slug> <shot>:<person>:<mood>` (the person put together, and the neck and chest large).
+- `bash tools/fetchshots.sh <slug> "saleN chota nik" <helper branch> <helper branch>` brings every finished set here, once. A set-up is pushed only when it is complete, so a long gesture (36 frames of waving took 11 minutes) should be the first of its lane, not the last.
+- `bash tools/early.sh <slug>` shows the edit while some sets are still missing. In lesson 6 it found four faults ten minutes before the last picture arrived.
 - Give the slowest set-ups (people who speak, 3 to 5 minutes) to the helpers first and let them push every shot as soon as it is finished. Fetch single folders (`git checkout FETCH_HEAD -- .../<shot>`), never the whole lesson folder: that would bring back an older version of a shot corrected here.
 
 ## 5. Edit
@@ -53,6 +56,9 @@ Things to know about the kit:
 - `python3 lessons/<kit name>.py && (cd videos && python3 scripts/dialogue.py <slug>)`, then `bash tools/timing.sh <slug>`.
 - How a zoom works: the set and its states grow by .6 of the zoom, people by 1, a moving hand by 1.25. So a product in a hand looks bigger than the same product on the table: give `thing(..., d=.6)` when the two are compared. A person **behind a counter**: put the zoom's centre on the counter's edge (`'50% 79%'` in `veep`), or the shirt slides over the counter.
 - Never cut from a set-up to the same set-up with nearly the same framing: it looks like a hiccup. Put a listening face of 1 to 1.5 s between them.
+- **A hand that writes** (lesson 6): `pen_writes()` in `lessons/swp6.py`, set-up `notb` in `kit/swp6.py`. The line appears exactly under the pen (`from`, `to` of a wiped state; `spring=True` and the same `dur` for the hand; `d=.6` for both). A hand may only move **right and down** from where it was photographed: moved to the left, its arm is cut off in mid-air at the edge. So photograph it with the camera's window moved to the side (`cam.data.shift_x`): the same hand, but with its whole arm.
+- After photographing a hand with its shadow over letters or paper: `.venv/bin/python tools/cleanshadow.py <slug> <shot> <thing>`. Otherwise a faint copy of the letters travels with the hand.
+- **Our logo and the copyright line** cover the corner at the top left (to 376, 97) and the middle of the bottom (from 1022 down). A title that starts there: zoom from `'0% 0%'`, so it moves away from the logo. A sign at the bottom: zoom from `'50% 100%'`. A bun or tall hair: `'50% 6%'`.
 - `bash tools/stills.sh <slug>`: one still per shot. Look for: hidden text, wrong amounts, a face that does not fit the line, © over text.
 - `bash tools/moments.sh <slug> b2+0.3 b2+0.6 ...` for **every moving hand**: arrival, work, leaving. This is where the flaws are.
 

@@ -6,6 +6,7 @@ LINES   N1 = V('narrator', None, 'narrator'); lines = [N1('a1', 'spoken text (De
 CUES    A('a1') = when line a1 starts; A('a1', 'शब्द', -.1) = 0.1 s before that word; n=2 = its second time; A('a1', E, .2) = after its end.
 SHOTS   shot(cue, 'folder of the shot', (zoom from, to), 'origin x% y%', [items], [overlays], fade=True)
 ITEMS   st('state', on, off)                       a tick, a screen, a light
+        st('n1', on, wipe=1.1, **w)                  written by a pen: see pen_writes() below
         thing('hand', x, y, [A(..., x=0, y=0, dur=.7)], [(cue, 'state')])   slides in; never pull an arm away from its own edge
         who_('neha', (cue, 'mood'), ..., seqs=[G('g', line, word, pad, back)])   a person: moods, gestures; speaking is automatic
         dict(k='num', pt='p1', text='1', on=cue)    a counting number at a point of the shot
@@ -18,7 +19,7 @@ def V(who,name,take): return lambda id,say,text,gap=.4,**k:dict(id=id,who=who,ta
 E='$end'
 def A(at,w=None,pad=0,n=None,**k): return {'at':at,**({'w':w,'pad':pad} if w else ({'delay':pad} if pad else {})),**({'n_':n} if False else {}),**({'n':n} if n and w else {}),**k}
 def who(n,moods=(),seqs=(),**k): return dict(k='who',n=n,**({'moods':[{**c,'m':m} for c,m in moods]} if moods else {}),**({'seqs':list(seqs)} if seqs else {}),**k)
-def st(n,on,off=None,wipe=0): return dict(k='state',n=n,on=on,**({'off':off} if off else {}),**({'wipe':wipe} if wipe else {}))
+def st(n,on,off=None,wipe=0,**k): return dict(k='state',n=n,on=on,**({'off':off} if off else {}),**({'wipe':wipe} if wipe else {}),**k)
 def thing(n,x=0,y=0,keys=(),states=(),r=0,**k): return dict(k='thing',n=n,x=x,y=y,r=r,keys=list(keys),states=[{**c,'n':m} for c,m in states],**k)
 def shot(cue,name,z=(1,1.05),o='50% 45%',items=(),over=(),**k): return {**cue,'shot':name,'z':list(z),'o':o,'items':list(items),'over':list(over),**k}
 G=lambda n,at,w=None,pad=0,back=None,dur=.55: {**A(at,w,pad),'n':n,'dur':dur,**({'back':back} if back else {})}
