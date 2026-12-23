@@ -49,7 +49,53 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'mohan': 'xZp4zaaBzoWhWxxrcAij', 'nikhil': 'sd5bV3QomAJtiGe812sZ'}
 TAG = {'a1': '[calm] ', 'a2': '[calm] ', 'a3': '[calm] ', 'm1': '[warmly] ', 'n1': '[warmly] ', 'm2': '[warmly] ', 'b1': '[calm] ', 'n2': '[calm] ', 'm3': '[calm] ', 'b2': '[calm] ', 'n3': '[calm] ', 'm4': '[calm] ', 'c1': '[calm] ', 'n4': '[calm] ', 'm5': '[warmly] ', 'd1': '[calm] ', 'e1': '[confident] ', 'e2': '[confident] ', 'e3': '[confident] ', 'e4': '[serious] ', 'n5': '[warmly] ', 'm6': '[warmly] ', 'm7': '[warmly] ', 'g1': '[confident] ', 'h1': '[warmly] ', 'm8': '[warmly] ', 'n6': '[warmly] ', 'm9': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'todo', (1, 1.05))]
+NI, MO = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('nikhilstaff', 'mohan')]
+SHOTS = [
+ # the man who checks every ID card
+ shot({'at': 'a1'}, 'gate', (1, 1.04), '50% 42%', [NI((far('a1'), 'smile')), MO((far('a1'), 'warm'))]),
+ shot(A('a1', 'ID', -.35), 'idc', (1, 1.05), '30% 50%'),
+ shot(A('a2', pad=-.45), 'idc', (1.03, 1.08), '65% 50%', [st('q', A('a2', 'iron', -.10))]),
+ shot(A('a3', pad=-.40), 'uniw', (1, 1.06), '35% 50%'),
+ # an ID card for an iron?
+ shot(A('m1', pad=-.70), 'saleI', (1, 1.04), '50% 42%', [NI((far('m1'), 'calm')), MO((far('m1'), 'calm'))], fade=True),
+ shot(A('n1', pad=-.35), 'nik', (1, 1.04), '50% 40%', [NI((far('n1'), 'ask'), (A('n1', 'ID', .0), 'smile'))]),
+ shot(A('m2', pad=-.35), 'mohe', (1, 1.04), '50% 40%', [MO((far('m2'), 'warm'))]),
+ shot(A('b1', pad=-.45), 'irn', (1, 1.05), '60% 50%', [st('a', A('b1', 'MRP', .10), A('b1', 'ख़ाली', -.50)), st('b', A('b1', 'ख़ाली', -.50))]),
+ shot(A('n2', pad=-.45), 'nik', (1, 1.03), '50% 40%', [NI((far('n2'), 'calm'))]),
+ shot(A('m3', pad=-.55), 'mohe', (1.03, 1.08), '50% 40%', [MO((far('m3'), 'calm'))]),
+ # nineteen
+ shot(A('b2', pad=-.65), 'nik', (1.02, 1.05), '50% 40%', [NI((far('b2'), 'worry'))], fade=True),
+ shot(A('b2', 'बीस', -.25), 'shf', (1, 1.05), '50% 55%'),
+ shot(A('b2', 'और', -.25), 'shf', (1.10, 1.25), '35% 88%'),
+ shot(A('n3', pad=-.45), 'cnt', (1, 1.04), '55% 50%', [st('a', A('n3', 'बिक', .0))]),
+ shot(A('n3', 'पता', -.25), 'niks', (1, 1.03), '50% 40%', [NI((far('n3'), 'worry'))]),
+ shot(A('m4', pad=-.95), 'mohe', (1.05, 1.08), '50% 40%', [MO((far('m4'), 'sad'))]),
+ shot(A('m4', E, .28), 'niks', (1.04, 1.09), '50% 40%', [NI((far('m4'), 'worry'), (A('m4', E, 1.0), 'sad'))]),
+ # last night
+ shot(A('c1', pad=-.30), 'uniw', (1.05, 1.12), '62% 60%', tone='dim'),
+ shot(A('n4', pad=-.60), 'niks', (1.05, 1.10), '50% 40%', [NI((far('n4'), 'sad'))]),
+ shot(A('m5', pad=-.50), 'mohe', (1.02, 1.07), '50% 40%', [MO((far('m5'), 'warm'))]),
+ shot(A('d1', pad=-.60), 'shf', (1, 1.03), '50% 50%', [st('e', A('d1', 'हट', -.20))], fade=True),
+ shot(A('d1', 'Company', -.25), 'rfd', (1, 1.05), '55% 50%'),
+ # five labels
+ shot(A('e1', pad=-.65), 'nik', (1, 1.03), '50% 40%', [NI((far('e1'), 'warm'))], fade=True),
+ shot(A('e2', pad=-.35), 'f5', (1, 1.02), '50% 50%', [st('a', A('e2', 'One', -.05), A('e2', 'Two', -.05)), st('b', A('e2', 'Two', -.05), A('e2', 'Three', -.05)), st('c', A('e2', 'Three', -.05), A('e2', 'Four', -.05)), st('d', A('e2', 'Four', -.05), A('e2', 'Five', -.05)), st('e', A('e2', 'Five', -.05))]),
+ shot(A('e3', pad=-.40), 'st4', (1, 1.05), '50% 50%'),
+ shot(A('e4', pad=-.45), 'wrn', (1, 1.05), '50% 55%'),
+ # the new iron
+ shot(A('n5', pad=-.75), 'saleI', (1, 1.04), '50% 42%', [NI((far('n5'), 'smile')), MO((far('n5'), 'calm'))], fade=True),
+ shot(A('m6', pad=-.40), 'mohe', (1, 1.02), '50% 40%', [MO((far('m6'), 'calm'))]),
+ shot(A('m6', 'MRP', -.25), 'irn', (1.02, 1.08), '65% 50%', [st('y', far('m6'))]),
+ shot(A('m7', pad=-.55), 'mohe', (1.02, 1.06), '50% 40%', [MO((far('m7'), 'warm'), (A('m7', 'अंदर', .0), 'smile'))]),
+ # the practice
+ shot(A('g1', pad=-.70), 'plan', (1, 1.05), '50% 45%', [st('p1', A('g1', 'three', .1), A('g1', 'हर', .0)), st('p2', A('g1', 'हर', .0), A('g1', 'five', .0)), st('p3', A('g1', 'five', .0))], fade=True),
+ # the next morning
+ shot(A('h1', pad=-.75), 'uni', (1, 1.05), '40% 50%', fade=True),
+ shot(A('m8', pad=-.45), 'gate', (1, 1.04), '50% 42%', [NI((far('m8'), 'smile')), MO((far('m8'), 'warm'))]),
+ shot(A('n6', pad=-.35), 'gate', (1.12, 1.16), '20% 40%', [NI((far('n6'), 'smile')), MO((far('n6'), 'warm'))]),
+ shot(A('m9', pad=-.45), 'mohg', (1, 1.04), '50% 40%', [MO((far('m9'), 'warm'), (A('m9', 'check', .0), 'smile'))]),
+ shot(A('m9', E, .55), 'gate', (1.02, 1.08), '50% 42%', [NI((far('m9'), 'smile')), MO((far('m9'), 'smile'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "Read the Labels", "course": "Electronics", "lessonLabel": "Electronics: Explain It Simply", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Mohan ji": "Danish", "Nikhil": "Dishant", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

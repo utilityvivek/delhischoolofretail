@@ -1,0 +1,96 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Exchange में, इस पुराने phone की price थी, three thousand rupees। [pause] [calm] पर जो इसके अंदर था, उसकी, कोई price नहीं थी। [pause] [warmly] मीरा, नया phone लेने आई थीं। और देव, उनका time बचाना चाहता था। [pause] [calm] देव की finger, reset के button पर थी। तभी उसने, एक number देखा।"
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Ma'am, पुराना phone मुझे दीजिए। मैं reset कर देता हूँ। सिर्फ़, two minute लगेंगे।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] जी, please।"
+  },
+  "dev2": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[calm] Ma'am, इसमें, two hundred fourteen voice messages हैं। [pause] [calm] Ma'am, इनका backup है?"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] मेरे husband के हैं। वह, ship पर काम करते हैं। [pause] [warmly] जहाँ network मिलता है, वहाँ से, एक message भेज देते हैं। [pause] [calm] Backup? वह, क्या होता है?"
+  },
+  "meera5": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] रात को, जब घर में सब सो जाते हैं, तब मैं, यह messages सुनती हूँ।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] एक button। और two years की आवाज़, हमेशा के लिए, चली जाती।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] देव ने, phone, धीरे से, मीरा को वापस दे दिया। [pause] [confident] ताकि customer ख़ुद देख ले, कि phone नया है, और ठीक चल रहा है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Exchange में, पुराने phone का data, सिर्फ़ customer delete करता है। पहले backup, फिर check, और फिर reset। [pause] [confident] अब, नया phone। Box की seal, customer के सामने खोलिए। और वहीं, switch on कीजिए। [pause] [confident] Star, hash, zero, six, hash, dial कीजिए। यह, IMEI number है। Phone, box, और bill। Three जगह, same होना चाहिए। [pause] [confident] आज, एक पूरा handover, practice कीजिए। Seal, switch on, IMEI match, warranty card, और सही bill। [pause] [warmly] उस रात, बहुत दूर, एक ship को, network मिला। [pause] [warmly] और मीरा के, नए phone पर, एक message आया।"
+  },
+  "dev3": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Ma'am, अपने messages, नए phone में, देख लीजिए। [pause] [warmly] अब, यह button, आप press कीजिए। [pause] [calm] Ma'am, one minute। Bill में, last digit, ग़लत है। [pause] [warmly] Warranty, इसी number से मिलती है, ma'am। Number ग़लत, तो warranty में problem।"
+  },
+  "meera3": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] सब हैं। पूरे, two hundred fourteen। [pause] [calm] सिर्फ़ एक digit से, क्या होता है?"
+  },
+  "dev4": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] मैं, सही number के साथ, नया bill, अभी बना देता हूँ।"
+  },
+  "meera4": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] Two hundred fifteen।"
+  }
+ },
+ "sfx": {
+  "heartstop": {
+   "text": "One single very soft low heartbeat-like thump, then nothing, close, dry, no voices",
+   "seconds": 1.0
+  },
+  "sealcut": {
+   "text": "A small paper seal on a phone box is cut and the lid lifts with a soft puff of air, close, dry, no voices",
+   "seconds": 1.8
+  },
+  "dialkeys": {
+   "text": "Five soft phone keypad tones, one after the other, friendly, clean, no voices",
+   "seconds": 1.6
+  },
+  "printbill": {
+   "text": "A small receipt printer prints one short bill and the paper is torn off, close, no voices",
+   "seconds": 2.0
+  },
+  "phoneon": {
+   "text": "A new phone switches on: one warm soft rising chime, no voices",
+   "seconds": 1.4
+  }
+ },
+ "music": {
+  "quickhelp": {
+   "text": "Quick, helpful, light instrumental for an eager young salesman, D major, 112 bpm. Pizzicato, muted guitar plucks, glockenspiel, claps, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "voicesfromsea": {
+   "text": "Tender, wide, quiet instrumental: voice messages from a ship far away, B minor to D major, 64 bpm. Bansuri far away, felt piano, soft warm strings like slow waves. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  },
+  "threeplaces": {
+   "text": "Careful, clear, optimistic instrumental: checking a number in three places, D major, 98 bpm. Plucked strings, marimba, soft claps, warm bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 62
+  },
+  "twofifteen": {
+   "text": "Quiet, moving finale: a message arrives from the sea at night, D major, 72 bpm. Bansuri and piano melody, slow warm strings growing, santoor stars, no drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] कविता ने, store को, four बार call किया। [pause] [calm] Four बार, उन्हें, सही answer मिला। [pause] [calm] और उनका नया TV, five दिन से, बंद था। [pause] [calm] पहला call, निखिल ने उठाया। [pause] [calm] दूसरा, रोहित ने। [pause] [calm] तीसरा, देव ने। [pause] [calm] किसी ने, कुछ ग़लत नहीं कहा। और किसी ने, कुछ किया भी नहीं। [pause] [warmly] चौथा call, ऋतु ने उठाया। और उसने, पहली बार, एक question पूछा।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Ma'am, TV warranty में है। आप, company को call कीजिए।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Ma'am, helpline का number, warranty card पर है।"
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Ma'am, यह तो, service center वाले ही देखेंगे।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, company ने, क्या कहा?"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] वह, serial number माँग रहे हैं। वह TV के पीछे लिखा है। और TV, wall पर लगा है। [pause] [calm] Five दिन से, मैं, वही number पढ़ने की कोशिश कर रही हूँ।"
+  },
+  "kavita3": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] मेरी बेटी, रोज़ पूछती है, Mumma, TV कब चलेगा?"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] Ma'am, आपका serial number, हमारे bill में है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Five दिन। Four calls। और answer, पूरे time, store के computer में था।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सही answer देना, और help करना, same चीज़ नहीं है। [pause] [confident] सिर्फ़ helpline number मत दीजिए। Next step, customer के साथ, पूरा कीजिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] Product बंद हो जाए, तो कभी मत कहिए, कि यह हमारा problem नहीं है। [pause] [confident] One। Bill और serial number, check कीजिए। Two। Brand की service process, simple words में समझाइए। Three। Service request, book करवाने में help कीजिए। और four। Follow up कीजिए। [pause] [warmly] अगले दिन। Twelve बजे। [pause] [confident] आज, role play कीजिए। Customer का नया TV, बंद हो गया है। Four steps, पूरे कीजिए। [pause] [warmly] अब store में, phone के पास, एक छोटा सा card रखा है। उस पर, सिर्फ़ एक line है।"
+  },
+  "ritu3": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, आप line पर रहिए। मैं, request अभी book करवा देती हूँ। [pause] [warmly] Engineer, कल eleven बजे आएँगे। और twelve बजे, मैं, आपको call करूँगी। [pause] [warmly] Ma'am, TV चल गया?"
+  },
+  "kavita2": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[warmly] आप, मुझे call करेंगी? [pause] [warmly] चल गया, ऋतु जी। और आपकी call भी आ गई।"
+  },
+  "ritu4": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] जी, ma'am। TV चलने तक, यह मेरा काम है।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Ma'am, line पर रहिए। मैं, करवा देता हूँ।"
+  }
+ },
+ "sfx": {
+  "storephone": {
+   "text": "A desk telephone in a shop rings twice, warm modern ringtone, no voices",
+   "seconds": 2.4
+  },
+  "handsetdown": {
+   "text": "A telephone handset is put down on its base, one soft plastic click, close, dry, no voices",
+   "seconds": 0.8
+  },
+  "handsetup": {
+   "text": "A telephone handset is picked up from its base, soft plastic click, close, dry, no voices",
+   "seconds": 0.7
+  },
+  "tvon": {
+   "text": "A television switches on: a tiny click and a warm soft start-up tone, no voices",
+   "seconds": 1.4
+  },
+  "typing": {
+   "text": "Short fast typing on a computer keyboard, eight keys and enter, close, dry, no voices",
+   "seconds": 1.6
+  }
+ },
+ "music": {
+  "rightanswers": {
+   "text": "Dry, ticking, polite instrumental: everybody gives the right answer and nothing happens, D minor with a wink, 96 bpm. Pizzicato, clock-like woodblock, clarinet, soft bass. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "fivedays": {
+   "text": "Quiet instrumental: the answer was here all the time, B minor, 66 bpm. Felt piano, low strings, one soft bansuri phrase, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "stayontheline": {
+   "text": "Warm, active, helpful instrumental: somebody finally takes care, D major, 100 bpm. Plucked strings, marimba, warm bass, soft claps, santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 64
+  },
+  "karwadeta": {
+   "text": "Big-hearted, proud but gentle finale of a whole course, D major, 90 bpm. Santoor and bansuri melody, warm strings, dholak, piano, everybody together, a clear ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अर्जुन के, नए TV की screen, टूट गई। [pause] [calm] पूरे घर में, silence था। सिर्फ़ वीर, tension में नहीं था। [pause] [warmly] एक month पहले। अर्जुन, नए घर के लिए, अपना पहला TV ले रहा था। अपने सबसे पुराने friend से। [pause] [calm] Friend ने कहा था। इसलिए अर्जुन ने, plan के papers, पढ़े ही नहीं। [pause] [calm] पर वीर ने, वह sentence, याद रखा। और Sunday को, drawing room में, cricket खेला।"
+  },
+  "veer": {
+   "voice": "bA58y3FqVI6b6gTNh0oT",
+   "text": "[warmly] भैया, कोई problem नहीं। TV तो, covered है!"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[warmly] रोहित, इस protection plan में, क्या-क्या covered है?"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] अरे अर्जुन, tension मत लीजिए। सब कुछ covered है!"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] पहला shot, sofa पर। दूसरा shot, सीधा, TV पर। [pause] [confident] Covered नहीं है, यह सुनकर, trust कम नहीं होता। बाद में पता चले, तब कम होता है।"
+  },
+  "arjun2": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] रोहित, service center कह रहा है, ball से टूटी screen, covered नहीं है। [pause] [calm] पर आपने तो, सब कुछ, कहा था।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] हाँ, अर्जुन। Plan में, सिर्फ़, manufacturing defect covered है। [pause] [calm] नहीं, वीर। Ball आपकी थी। पर ग़लत sentence, मेरा था।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Repair का bill, अर्जुन ने दिया। और वीर, अपनी गुल्लक ले आया।"
+  },
+  "veer2": {
+   "voice": "bA58y3FqVI6b6gTNh0oT",
+   "text": "[calm] भैया, ball तो, मेरी थी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Warranty में, हमेशा, four चीज़ें बताइए। [pause] [confident] One। Brand warranty में, क्या covered है। Two। कितने time के लिए। Three। Extra plan, क्या add करता है। और four। क्या, covered नहीं है। [pause] [serious] और यह कभी मत कहिए, कि सब कुछ covered है। Plan का paper खोलिए, और customer को, वह line दिखाइए। [pause] [confident] आज, एक plan, किसी colleague को समझाइए। और two चीज़ें बताइए, जो उसमें covered नहीं हैं। [pause] [warmly] अगले Sunday, नई screen लग गई। और रोहित, अर्जुन के घर आया।"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Ma'am, brand warranty, one year की है। इस plan से, two years और मिलते हैं। पर टूटी हुई screen, और पानी से damage, covered नहीं है।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] अच्छा हुआ, आपने, पहले ही बता दिया।"
+  },
+  "veer3": {
+   "voice": "bA58y3FqVI6b6gTNh0oT",
+   "text": "[warmly] रोहित भैया, एक बात बताइए। Cricket ball, covered है? [pause] [warmly] तो चलिए! बाहर खेलते हैं!"
+  },
+  "rohit4": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] नहीं, वीर। Cricket ball, covered नहीं है।"
+  }
+ },
+ "sfx": {
+  "glasscrack": {
+   "text": "A cricket ball hits a flat TV screen indoors: one dull thud and a short crack of glass, close, no voices",
+   "seconds": 1.4
+  },
+  "batball": {
+   "text": "A cricket bat hits a leather ball outdoors, one clean crisp knock, a little open air, no voices",
+   "seconds": 1.2
+  },
+  "gullakdown": {
+   "text": "A clay money bank full of coins is put down on a wooden table, soft heavy clink, close, no voices",
+   "seconds": 1.2
+  },
+  "parkday": {
+   "text": "A quiet neighbourhood park on a Sunday morning: birds, light breeze, far away playing, no clear voices, seamless loop",
+   "seconds": 12,
+   "loop": true
+  },
+  "homeday": {
+   "text": "Quiet living room in the daytime, soft ceiling fan, faint birds outside, no voices, steady, seamless loop",
+   "seconds": 12,
+   "loop": true
+  }
+ },
+ "music": {
+  "allcovered": {
+   "text": "Easy, confident, friendly instrumental: old friends joke in a shop, D major, 108 bpm. Acoustic guitar, claps, bass, light tabla, santoor. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "brokenscreen": {
+   "text": "Quiet, sorry instrumental: a friend was wrong, B minor, 70 bpm. Felt piano, soft acoustic guitar, one low cello line, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "fourlines": {
+   "text": "Clear, steady, friendly instrumental for four simple rules, D major, 100 bpm. Plucked strings, marimba, warm bass, soft claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 58
+  },
+  "gullycricket": {
+   "text": "Joyful Sunday cricket finale in a small park, D major, 112 bpm. Dholak, claps, santoor and whistle melody, acoustic guitar, happy and light. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  }
+ }
+}

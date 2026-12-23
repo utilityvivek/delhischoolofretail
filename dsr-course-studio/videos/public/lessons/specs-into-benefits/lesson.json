@@ -2081,14 +2081,1341 @@
    "shots": [
     {
      "at": "a1",
-     "shot": "todo",
+     "shot": "rohe",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "specifications",
+     "pad": -0.35,
+     "shot": "phn",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "55% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "n1",
+       "on": {
+        "at": "a1",
+        "w": "specifications",
+        "pad": -0.05,
+        "delay": 2.21
+       },
+       "off": {
+        "at": "a1",
+        "w": "बताईं",
+        "pad": 0.0,
+        "delay": 2.95
+       }
+      },
+      {
+       "k": "state",
+       "n": "n2",
+       "on": {
+        "at": "a1",
+        "w": "बताईं",
+        "pad": 0.0,
+        "delay": 2.95
+       },
+       "off": {
+        "at": "a1",
+        "w": "एक",
+        "pad": 0.1,
+        "n": 2,
+        "delay": 3.88
+       }
+      },
+      {
+       "k": "state",
+       "n": "n3",
+       "on": {
+        "at": "a1",
+        "w": "एक",
+        "pad": 0.1,
+        "n": 2,
+        "delay": 3.88
+       },
+       "off": {
+        "at": "a1",
+        "w": "mistake",
+        "pad": 0.0,
+        "delay": 4.43
+       }
+      },
+      {
+       "k": "state",
+       "n": "n4",
+       "on": {
+        "at": "a1",
+        "w": "mistake",
+        "pad": 0.0,
+        "delay": 4.43
+       }
+      }
+     ],
+     "over": [],
+     "delay": 1.91
+    },
+    {
+     "at": "a2",
+     "delay": -0.35,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a3",
+     "delay": -0.45,
+     "shot": "phn",
+     "z": [
+      1.1,
+      1.18
+     ],
+     "o": "22% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "n4",
+       "on": {
+        "at": "a3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.7,
+     "shot": "saleR",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b1",
+     "w": "अपने",
+     "pad": -0.25,
+     "shot": "maas",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "delay": 3.73
+    },
+    {
+     "at": "r1",
+     "delay": -0.4,
+     "shot": "rohe",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r1",
+     "w": "Two",
+     "pad": -0.25,
+     "shot": "phn",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "55% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "n2",
+       "on": {
+        "at": "r1",
+        "delay": -3
+       },
+       "off": {
+        "at": "r1",
+        "w": "Hundred",
+        "pad": -0.1,
+        "delay": 4.3
+       }
+      },
+      {
+       "k": "state",
+       "n": "n3",
+       "on": {
+        "at": "r1",
+        "w": "Hundred",
+        "pad": -0.1,
+        "delay": 4.3
+       },
+       "off": {
+        "at": "r1",
+        "w": "five",
+        "pad": -0.1,
+        "delay": 7.02
+       }
+      },
+      {
+       "k": "state",
+       "n": "n4",
+       "on": {
+        "at": "r1",
+        "w": "five",
+        "pad": -0.1,
+        "delay": 7.02
+       }
+      }
+     ],
+     "over": [],
+     "delay": 2.23
+    },
+    {
+     "at": "s1",
+     "delay": -0.45,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s1",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "s1",
+         "w": "मैं",
+         "pad": -0.1,
+         "m": "calm",
+         "delay": 2.18
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.35,
+     "shot": "rohe",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "पर",
+     "pad": -0.2,
+     "shot": "maas",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "delay": 1.19
+    },
+    {
+     "at": "r2",
+     "delay": -0.3,
+     "shot": "saleR",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "r2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "m2",
+     "delay": -0.55,
+     "shot": "maas",
+     "z": [
+      1.03,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r3",
+     "delay": -0.6,
+     "shot": "rohe",
+     "z": [
+      1.03,
+      1.07
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "r3",
+         "w": "अच्छा",
+         "pad": 0.0,
+         "m": "worry",
+         "delay": 1.41
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "m3",
+     "delay": -0.5,
+     "shot": "maas",
+     "z": [
+      1.05,
+      1.11
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m3",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -1.0,
+     "shot": "rohe",
+     "z": [
+      1.05,
+      1.09
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "w": "शर्मा",
+     "pad": -0.15,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "tone": "flash",
+     "delay": 0.94
+    },
+    {
+     "at": "c2",
+     "delay": -0.4,
+     "shot": "saleR",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "c2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "c2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "m4",
+     "delay": -0.55,
+     "shot": "maas",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m4",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "m4",
+         "w": "RAM",
+         "pad": 0.0,
+         "m": "warm",
+         "delay": 1.47
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r4",
+     "delay": -0.35,
+     "shot": "rohe",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "m5",
+     "delay": -0.4,
+     "shot": "saleR",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "55% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "m5",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m5",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r5",
+     "delay": -0.7,
+     "shot": "stv",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "40% 55%",
+     "items": [
+      {
+       "k": "state",
+       "n": "k1",
+       "on": {
+        "at": "r5",
+        "w": "चार",
+        "pad": 0.05,
+        "n": 2,
+        "delay": 3.8
+       },
+       "off": {
+        "at": "r5",
+        "w": "चार",
+        "pad": 0.4,
+        "n": 2,
+        "delay": 4.15
+       }
+      },
+      {
+       "k": "state",
+       "n": "k2",
+       "on": {
+        "at": "r5",
+        "w": "चार",
+        "pad": 0.4,
+        "n": 2,
+        "delay": 4.15
+       },
+       "off": {
+        "at": "r5",
+        "w": "चार",
+        "pad": 0.75,
+        "n": 2,
+        "delay": 4.5
+       }
+      },
+      {
+       "k": "state",
+       "n": "k3",
+       "on": {
+        "at": "r5",
+        "w": "चार",
+        "pad": 0.75,
+        "n": 2,
+        "delay": 4.5
+       },
+       "off": {
+        "at": "r5",
+        "w": "चार",
+        "pad": 1.1,
+        "n": 2,
+        "delay": 4.85
+       }
+      },
+      {
+       "k": "state",
+       "n": "k4",
+       "on": {
+        "at": "r5",
+        "w": "चार",
+        "pad": 1.1,
+        "n": 2,
+        "delay": 4.85
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "r5",
+     "w": "RAM",
+     "pad": -0.25,
+     "shot": "rohe",
+     "z": [
+      1,
+      1.02
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r5",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "delay": 6.3
+    },
+    {
+     "at": "r5",
+     "w": "Phone",
+     "pad": -0.25,
+     "shot": "stv",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "60% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "a1",
+       "on": {
+        "at": "r5",
+        "delay": -3
+       },
+       "off": {
+        "at": "r5",
+        "w": "ज़्यादा",
+        "pad": 0.0,
+        "delay": 9.35
+       }
+      },
+      {
+       "k": "state",
+       "n": "a2",
+       "on": {
+        "at": "r5",
+        "w": "ज़्यादा",
+        "pad": 0.0,
+        "delay": 9.35
+       },
+       "off": {
+        "at": "r5",
+        "w": "एक",
+        "pad": 0.0,
+        "n": 2,
+        "delay": 10.31
+       }
+      },
+      {
+       "k": "state",
+       "n": "a3",
+       "on": {
+        "at": "r5",
+        "w": "एक",
+        "pad": 0.0,
+        "n": 2,
+        "delay": 10.31
+       },
+       "off": {
+        "at": "r5",
+        "w": "बिना",
+        "pad": 0.0,
+        "delay": 11.19
+       }
+      },
+      {
+       "k": "state",
+       "n": "a4",
+       "on": {
+        "at": "r5",
+        "w": "बिना",
+        "pad": 0.0,
+        "delay": 11.19
+       }
+      }
+     ],
+     "over": [],
+     "delay": 8.34
+    },
+    {
+     "at": "m6",
+     "delay": -0.4,
+     "shot": "maas",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m6",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.6,
+     "shot": "rohe",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "e2",
+     "delay": -0.35,
+     "shot": "b4",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "a",
+       "on": {
+        "at": "e2",
+        "w": "RAM",
+        "pad": -0.05,
+        "delay": 0.1
+       },
+       "off": {
+        "at": "e2",
+        "w": "Storage",
+        "pad": -0.1,
+        "delay": 2.64
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "e2",
+        "w": "Storage",
+        "pad": -0.1,
+        "delay": 2.64
+       },
+       "off": {
+        "at": "e2",
+        "w": "Refresh",
+        "pad": -0.1,
+        "delay": 5.31
+       }
+      },
+      {
+       "k": "state",
+       "n": "c",
+       "on": {
+        "at": "e2",
+        "w": "Refresh",
+        "pad": -0.1,
+        "delay": 5.31
+       },
+       "off": {
+        "at": "e2",
+        "w": "Battery",
+        "pad": -0.1,
+        "delay": 8.43
+       }
+      },
+      {
+       "k": "state",
+       "n": "d",
+       "on": {
+        "at": "e2",
+        "w": "Battery",
+        "pad": -0.1,
+        "delay": 8.43
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "delay": -0.4,
+     "shot": "c4",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "a",
+       "on": {
+        "at": "e3",
+        "w": "AC",
+        "pad": -0.05,
+        "delay": 0.14
+       },
+       "off": {
+        "at": "e3",
+        "w": "Fridge",
+        "pad": -0.1,
+        "delay": 3.61
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "e3",
+        "w": "Fridge",
+        "pad": -0.1,
+        "delay": 3.61
+       },
+       "off": {
+        "at": "e3",
+        "w": "Mixer",
+        "pad": -0.1,
+        "delay": 6.43
+       }
+      },
+      {
+       "k": "state",
+       "n": "c",
+       "on": {
+        "at": "e3",
+        "w": "Mixer",
+        "pad": -0.1,
+        "delay": 6.43
+       },
+       "off": {
+        "at": "e3",
+        "w": "energy",
+        "pad": -0.1,
+        "delay": 9.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "d",
+       "on": {
+        "at": "e3",
+        "w": "energy",
+        "pad": -0.1,
+        "delay": 9.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e4",
+     "delay": -0.45,
+     "shot": "skp",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "55% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "x",
+       "on": {
+        "at": "e4",
+        "w": "skip",
+        "pad": -0.05,
+        "delay": 3.02
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r6",
+     "delay": -0.75,
+     "shot": "saleU",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r6",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sunita",
+       "moods": [
+        {
+         "at": "r6",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "r6",
+     "w": "हज़ारों",
+     "pad": -0.45,
+     "shot": "ben",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "55% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "a",
+       "on": {
+        "at": "r6",
+        "w": "हज़ारों",
+        "pad": -0.05,
+        "delay": 1.68
+       },
+       "off": {
+        "at": "r6",
+        "w": "पूरा",
+        "pad": -0.1,
+        "delay": 5.71
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "r6",
+        "w": "पूरा",
+        "pad": -0.1,
+        "delay": 5.71
+       }
+      }
+     ],
+     "over": [],
+     "delay": 1.28
+    },
+    {
+     "at": "u1",
+     "delay": -0.4,
+     "shot": "saleU",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "55% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "u1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sunita",
+       "moods": [
+        {
+         "at": "u1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.7,
+     "shot": "plan",
      "z": [
       1,
       1.05
      ],
      "o": "50% 45%",
-     "items": [],
-     "over": []
+     "items": [
+      {
+       "k": "state",
+       "n": "p1",
+       "on": {
+        "at": "g1",
+        "w": "eight",
+        "pad": 0.2,
+        "delay": 0.92
+       },
+       "off": {
+        "at": "g1",
+        "w": "और",
+        "pad": 0.0,
+        "delay": 2.16
+       }
+      },
+      {
+       "k": "state",
+       "n": "p2",
+       "on": {
+        "at": "g1",
+        "w": "और",
+        "pad": 0.0,
+        "delay": 2.16
+       },
+       "off": {
+        "at": "g1",
+        "w": "एक",
+        "pad": 0.3,
+        "n": 2,
+        "delay": 3.91
+       }
+      },
+      {
+       "k": "state",
+       "n": "p3",
+       "on": {
+        "at": "g1",
+        "w": "एक",
+        "pad": 0.3,
+        "n": 2,
+        "delay": 3.91
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "h1",
+     "delay": -0.75,
+     "shot": "maas",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true,
+     "tone": "dim"
+    },
+    {
+     "at": "r8",
+     "delay": -0.45,
+     "shot": "rohe",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r8",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "tone": "dim"
+    },
+    {
+     "at": "m7",
+     "delay": -0.5,
+     "shot": "maas",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m7",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "tone": "dim"
+    },
+    {
+     "at": "m7",
+     "w": "अब",
+     "pad": -0.25,
+     "shot": "saleR",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "m7",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "m7",
+         "w": "खाना",
+         "pad": 0.0,
+         "m": "smile",
+         "delay": 4.87
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m7",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "tone": "dim",
+     "delay": 3.46
     }
    ]
   }
