@@ -1,0 +1,77 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस बच्चे के पास, पूरा amount था। [pause] [calm] फिर भी उसने कहा, यह flask बहुत expensive है। [pause] [serious] और ऋतु ने, इसका reason, ग़लत समझा। [pause] [warmly] ऋतु नहीं चाहती थी, कि किसी customer को, price की वजह से, embarrassment हो। [pause] [calm] इसलिए, जब भी कोई customer कहता, यह expensive है, वो तुरंत, कम price वाला option दिखा देती थी। [pause] [calm] उस दिन सुबह, स्नेहा ने, यह flask देखा। [pause] [calm] ऋतु को लगा, शायद स्नेहा का budget, इससे भी कम है।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[calm] Flask तो अच्छा है। पर यह, बहुत expensive है। [pause] [calm] नहीं, thank you."
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, यह steel bottle देखिए। इसका price, सिर्फ़ तीन सौ निन्यानवे रुपये है। [pause] [warmly] Beta, इस bottle में, एक wall है। और इस flask में, दो walls हैं। इसलिए इसमें चाय, कई घंटों तक, गरम रहती है। [pause] [warmly] हाँ, beta."
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] शाम को, counter पर एक गुल्लक दिखी। और उसके साथ, नौ साल का वीर। [pause] [calm] ऋतु ने गुल्लक देखी। और तुरंत, वही steel bottle दिखा दी। [pause] [serious] पहली बार, ऋतु ने दोनों products को, customer की नज़र से देखा।"
+  },
+  "veer": {
+   "voice": "bA58y3FqVI6b6gTNh0oT",
+   "text": "[calm] Ma'am, यह flask, मुझे अपनी दीदी के लिए चाहिए। पर यह तो, बहुत expensive है। [pause] [calm] Ma'am, पैसे तो पूरे हैं। [pause] [calm] पर यह दोनों, एक जैसे दिखते हैं। फिर यह flask, इतना expensive क्यों है?"
+  },
+  "veer2": {
+   "voice": "bA58y3FqVI6b6gTNh0oT",
+   "text": "[calm] तो दीदी को, hospital की duty पर, रात को भी, गरम चाय मिलेगी? [pause] [warmly] फिर तो यह flask, expensive नहीं है। [pause] [warmly] दीदी, मेरी cycle ख़रीदते time, आपने price नहीं देखा था।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] वीर ने, अपना reason बता दिया था। पर कई customers, अपना reason नहीं बताते। [pause] [confident] इसलिए, कोई option दिखाने से पहले, politely पूछिए। [pause] [confident] अगर reason budget है, तो उसी budget में, अच्छा option दिखाइए। [pause] [confident] अगर reason value है, तो बताइए, कि इस price में, customer को क्या मिलेगा। [pause] [confident] और अगर reason comparison है, तो दोनों products को, साथ में compare कीजिए। और जो सच है, वही बताइए। [pause] [calm] अगले दिन, अर्जुन store में आए। [pause] [warmly] इस बार, customer को, अपने question का, honest answer मिला।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, क्या मैं जान सकती हूँ, यह आपको expensive क्यों लग रहा है? [pause] [warmly] Sir, क्या मैं जान सकती हूँ, क्यों? [pause] [warmly] जी sir, वहाँ price कम है। पर वो flask, five hundred ml का है। और यह, one litre का। आपके लिए, कौनसा सही रहेगा?"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] यह तो, बहुत expensive है। [pause] [calm] Online, ऐसा ही flask, सात सौ निन्यानवे रुपये का है।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपने colleague के साथ, practice कीजिए। Colleague customer बनेंगे, और कहेंगे, यह expensive है। आप पहले reason पूछिए। फिर budget, value, और comparison, तीनों पर, honest answer दीजिए। [pause] [serious] और स्नेहा का reason? वो ऋतु को, कभी पता नहीं चला। [pause] [calm] उसी रात, hospital जाने से पहले, स्नेहा को अपने bag में, यही flask मिला।"
+  },
+  "sneha2": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] वीर, यह तो, बहुत expensive है।"
+  }
+ },
+ "sfx": {
+  "gullakput": {
+   "text": "A clay money bank full of coins is put down on a wooden counter, one soft thud, a few coins rattle inside, close, dry, no voices",
+   "seconds": 2
+  },
+  "coinspour": {
+   "text": "A small handful of coins poured out of a clay pot onto a wooden counter, short, close, dry, no voices",
+   "seconds": 2.5
+  },
+  "hospital": {
+   "text": "Quiet hospital corridor in the middle of the night, very soft room tone, one gentle distant monitor beep now and then, no voices, no footsteps",
+   "seconds": 10,
+   "loop": true
+  }
+ },
+ "music": {
+  "tooquick": {
+   "text": "Light, warm, gently curious instrumental, A minor moving to C major, 92 bpm. Soft marimba, muted nylon guitar, pizzicato cello, light brushes, upright bass. A polite person with a good heart answers too quickly. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "gullak": {
+   "text": "Tender, innocent instrumental about a small boy with a clay money bank, D major, 84 bpm. Music box, nylon guitar, felt piano, soft bansuri flute, warm cello. One simple melody that is easy to remember, playful at first, then deeply moving, with one clear final chord. Starts immediately at full level, no silent intro. No vocals.",
+   "seconds": 42
+  },
+  "threeanswers": {
+   "text": "Calm, friendly, confident instrumental for a clear explanation in three steps, G major, 96 bpm. Felt piano pattern, muted electric guitar, marimba, upright bass, light brushes, soft cello. Quiet optimism of a person who has understood how to do it well. Starts immediately at full level, no silent intro. Even energy, restrained, elegant, modern. Leaves room for a speaking voice. No vocals.",
+   "seconds": 45
+  }
+ }
+}

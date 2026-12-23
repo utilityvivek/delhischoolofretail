@@ -6,7 +6,7 @@
 - Narrator speed 1.05 (`tempo`). Gaps before lines are part of the acting: .4 to .8 s inside a scene, 1.0 to 1.6 s when the scene changes, up to 2.6 s after the hardest line.
 - Afterwards the whole track is heard back as text (`tools/voicecheck.sh`). Names come back with other spellings; that is normal. A wrong word is not.
 
-- **Same voices everywhere:** use the owner's own ElevenLabs account, so every id in `3-CHARACTERS.md` works at once. With another account the voices must first be added there from the voice library; if one is missing, stop and tell the owner, never replace a character's voice.
+- **Same voices everywhere:** use the owner's own ElevenLabs account, so every id in `3-CHARACTERS.md` works at once. With another account the voices must first be added there from the voice library; if one is missing, stop and tell the owner, never replace a character's voice. (A voice from the public library works directly by its id, without adding it to the account: Veer's does.)
 - Two courses at the same time use the same credits: about 8,000 per lesson, each.
 
 ## Music

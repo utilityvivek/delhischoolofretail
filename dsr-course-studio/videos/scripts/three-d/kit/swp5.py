@@ -30,13 +30,22 @@ def guard(loc, yaw, arms=('down', 'down'), **k): # Mohan ji: uniform, cap, name 
         for i in range(n + 1): t = math.radians(-62 + 124 * i / n); q = .52 + (r - .52) * math.cos(t * 1.42) ** .7 if abs(t * 1.42) < math.pi / 2 else .52; V.append((q * math.sin(t), -q * .96 * math.cos(t), 1.945 - (1.945 - z) * (q - .52) / max(1e-6, r - .52) if r > .52 else z))
     o = mesh('visor', V, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(2) for i in range(n)], M('visor', '#0D0E11', .18, .7), G); q = o.modifiers.new('so', 'SOLIDIFY'); q.thickness = .022
     plate(a['R'], .175, .05, .40, -.305, picture('secb', 'secb', .35, .3), r=.012, th=.06, uv=True, x0=.315); return a
-LOOK['veer'] = dict(f=0, child=1, skin=1, hair='short', fit='shirt', top='#F1F0EA', trim='#E4E2DA', leg='#3B4357', shoe='#15171C', tie='#8A2F3C')   # Sneha's brother, 9, in his school uniform
+LOOK['veer'] = dict(f=0, child=1, skin=1, hair='short', fit='shirt', top='#F1F0EA', trim='#E4E2DA', leg='#3B4357', shoe='#15171C', knot='#8A2F3C')   # Sneha's brother, 9, in his school uniform
 LOOK['veerh'] = dict(f=0, child=1, skin=1, hair='short', fit='tee', top='#E0A02E', trim='#C98B1F', leg='#3B4357', shoe='#EDEBE4')   # at home
-LOOK['snehan'] = {**LOOK['sneha'], 'top': '#5F9AA0', 'trim': '#4D858B', 'leg': '#4D858B', 'shoe': '#EDEBE4'}   # Sneha is a hospital nurse
+LOOK['snehan'] = {**LOOK['sneha'], 'top': '#5F9AA0', 'trim': '#4D858B', 'leg': '#4D858B', 'shoe': '#EDEBE4', 'loose': 1}   # Sneha is a hospital nurse
 for q in ('veer', 'veerh'): LOOK[q]['haircolor'] = '#140D0B'
+def necktie(a, c): # a school tie: the knot closes the collar, and many points let the tie follow a child's round chest (people.py's own tie is for grown men)
+    b = next(o for o in a['R'].children if o.name.startswith('body')); B = Skin([tuple(v.co) for v in b.data.vertices], [tuple(f.vertices) for f in b.data.polygons]); T = M('tie' + c, c, .5, sheen=.3); n = 26; V = []
+    for i in range(n + 1):
+        z = .775 - .80 * i / n; w = float(np.interp(z, (-.025, .09, .58, .775), (.004, .088, .058, .040)))
+        for x in (-1, -.5, 0, .5, 1): V.append((x * w, min(B.at(x * w, z, .040)[0][1], float(np.interp(z, (.50, .66), (0, -.318)))) - .010 * (1 - abs(x)), z))
+    o = mesh('tie', V, [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(n) for j in range(4)], T, a['R']); o.modifiers.new('so', 'SOLIDIFY').thickness = .014; blob((0, -.318, .805), (.066, .046, .062), T, a['R'])
+def namebadge(a, x=.250, z=.590): # pinned to the cloth, high enough that the line at the bottom of the picture never covers it
+    b = next(o for o in a['R'].children if o.name.startswith('body')); B = Skin([tuple(v.co) for v in b.data.vertices], [tuple(f.vertices) for f in b.data.polygons]); y = min(B.at(x + dx, z + dz, .030)[0][1] for dx in (-.14, 0, .14) for dz in (-.04, .04)); plate(a['R'], .150, .045, z, y, picture('snb', 'snb', .4, .2), r=.010, th=.034, uv=True, x0=x)
 def boy(who, loc, yaw, k=.66, h=1.38, **q):
     a = person(who, (loc[0], loc[1], FLOOR + loc[2] - FLOOR * k), yaw, k, **q); a['H'].scale = (h,) * 3; m = MATS['hm#140D0B']; b = m.node_tree.nodes['Principled BSDF'].inputs; b['Roughness'].default_value = .68; b['Sheen Weight'].default_value = 0.; G = [c for c in a['H'].children if c.type == 'EMPTY'][0]
     for x, y, dx, dy, h_, w in ((.02, .10, .05, -.05, .200, .062), (-.075, .13, -.10, .02, .155, .052), (.115, .13, .14, .03, .150, .050)): tube([(x, y, 2.17), (x + dx * .3, y + dy * .3, 2.17 + h_ * .55), (x + dx, y + dy, 2.17 + h_)], [w, w * .72, .006], m, G, res=6)
+    if LOOK[who].get('knot'): necktie(a, LOOK[who]['knot'])
     return a
 # ---- the things
 def contour(o=0., zt=.90): return [(0, o), (.148 - o, o), (.170 - o, .022 + o * .9), (.170 - o, .72 - o * .35), (.158 - o, .80 - o * .45), (.135 - o, .865 - o * .25), (.135 - o, zt)]
@@ -100,6 +109,8 @@ def veep(): # what Ritu sees: a money bank, a flask, and between them a boy who 
     look((0, -7.4, 1.05), (0, 0, .16), 60, (0, -.2, .3), 1.6); s.background(1920); s.gone = set(kids(l2)) | set(mo); s.state('open', s.all(), lambda: setattr(s, 'gone', set(kids(l)))); s.person(a, True, ('calm', 'warm', 'worry', 'smile')); s.run(ONLY)
 def veec(): # Veer, close
     s = S_(); storefloor(-3); studio((0, 0, .45), .9); world(.34); a = boy('veer', (.07, 0, 0), -9); look((0, -8.6, .62), (.05, 0, .19), 104, (0, -.35, .2), 1.1); s.background(1280); s.person(a, True, ('calm', 'warm', 'smile', 'worry')); s.run(ONLY)
+def offr(): # the same table without the money bank: only bg, the hand is the one of gulc
+    s = S_(); counter_(); flask((.10, -.94, TOP), 3, 1.0, '1199'); look((.05, -4.5, .80), (.05, -1.05, .07), 41, (0, -1.15, -.1), 3.2); s.background(1920); s.run(ONLY)
 def gulc(): # the money bank; Ritu's hand puts the cheaper bottle beside the flask
     s = S_(); counter_(); g, l = gullak((-.90, -.92, TOP), 8, 1.24); flask((.10, -.94, TOP), 3, 1.0, '1199'); X, N = (-.86, .30, -.30), (-.14, .25, .95); h = handrig(RI, 'pinch', X, N, -1, bend=(.0, .05, .26)); aim(h, 'pinch', X, N, -1, (.98, -1.10, TOP + 1.03)); b = flask((0, 0, 0), -4, 1.0, '399'); b.parent = h; b.location = Vector((.90, -1.02, TOP + .003)) - h.location
     l2 = empty('gl2'); l2.location = (-1.44, -1.36, TOP + .19); l2.rotation_euler = (math.radians(196), math.radians(14), 0); l2.scale = (1.24,) * 3; [setattr(q, 'location', (0, 0, -.64)) for q in [link(bpy.data.objects.new('gl1b', c.data), l2) for c in l.children]]; mo = [o for o in new_(lambda: money(-.52, -1.42, 5)) if o.type in ('MESH', 'CURVE')]
@@ -125,14 +136,16 @@ def bagf(): # her bag, from above: her card, and a flask with a paper on it
     box('bgs', (.72, .50, .20), (.40, -.28, .215), cloth('#C8973C'), .06, g, 5); i = card('nid', .255, .3655, picture('nid', 'nid', .4, .3), g, .010, .016); i.rotation_euler = (math.radians(-88), 0, math.radians(9)); i.location = (.42, -.265, .335); tube([(.395, -.09, .335), (.28, -.11, .335), (.14, -.24, .330), (.02, -.36, .27), (-.14, -.34, .15), (-.34, -.26, .14), (-.55, -.36, .14), (-.70, -.22, .14)], .013, M('lny', '#2F7F86', .7), g)
     area((-1.3, -2.3, 2.0), (0, -1.0, TOP), .9, 62, '#FFE0B4'); area((1.6, -1.4, 1.8), (0, -1.0, TOP), 1.2, 20, '#CFE0FF'); world(.30, '#DCDDE4'); look((.0, -2.42, 2.26), (.0, -1.04, TOP + .22), 40, (0, -1.02, TOP + .5), 3.2); s.background(1920); s.run(ONLY)
 def sneh(): # Sneha, dressed for the hospital, at home
-    s = S_(); flat(); studio((0, 0, 1.4), 1.05); a = person('snehan', (-.08, 0, 0), 9); plate(a['R'], .150, .045, .45, -.402, picture('snb', 'snb', .4, .2), r=.010, th=.09, uv=True, x0=.250); a['look'] = .2; look((0, -8.6, 1.40), (-.05, 0, 1.28), 88, (.1, -.45, 1.4), 1.1); s.background(1280); s.person(a, True, ('calm', 'warm', 'sad', 'smile')); s.run(ONLY)
+    s = S_(); flat(); studio((0, 0, 1.4), 1.05); a = person('snehan', (-.08, 0, 0), 9); namebadge(a); a['look'] = .2; look((0, -8.6, 1.40), (-.05, 0, 1.28), 88, (.1, -.45, 1.4), 1.1); s.background(1280); s.person(a, True, ('calm', 'warm', 'sad', 'smile')); s.run(ONLY)
 def veeh(): # Veer at home, his red bicycle behind him
     s = S_(); flat(); studio((0, 0, .35), 1.1); a = boy('veerh', (-.42, 0, 0), 10); look((0, -8.6, .48), (.06, 0, -.02), 82, (-.3, -.35, .2), 1.6); s.background(1280); s.person(a, True, ('warm', 'calm', 'smile')); s.run(ONLY)
 def hosp(): # three in the morning
     s = S_(); y = 3.0; box('ow', (24, .1, 14), (0, y, 1.5), M('hsw', '#C4D3D2', .9), 0); box('owd', (24, .04, 3.2), (0, y - .06, FLOOR + 1.6), M('hsd', '#7FA5A6', .85), 0); box('owl', (24, .05, .07), (0, y - .08, FLOOR + 3.22), M('hsl', '#EDF2F0', .6), 0)
     box('hwi', (1.9, .06, 1.7), (-2.75, y - .06, 1.75), M('hwi', '#16233F', .3, .4), .02); [box('hwf', q, p, M('hsf', '#E8EEEE', .6), .01) for q, p in (((2.04, .10, .08), (-2.75, y - .10, 2.61)), ((2.04, .10, .08), (-2.75, y - .10, .89)), ((.08, .10, 1.7), (-3.72, y - .10, 1.75)), ((.08, .10, 1.7), (-1.78, y - .10, 1.75)), ((.05, .08, 1.7), (-2.75, y - .10, 1.75)))]
     cuff(None, (1.95, y - .10, 1.95), (0, -1, 0), .52, .12, INK, .055); disc(None, (1.95, y - .06, 1.95), (0, -1, 0), .52, .02, WHITE); c = card('ck', .98, .98, picture('clk300', 'clk300', .4), None, .01, .489); c.location = (1.95, y - .13, 1.95)
-    box('ct', (12, 1.2, .09), (0, -1.0, TOP - .045), M('hst', '#E6E2D8', .5, .2), .02); box('kf', (12, .06, 2.4), (0, -1.55, TOP - 1.29), M('hsd', '#7FA5A6', .85), .01); flask((1.10, -1.02, TOP), -8, 1.10, None, None, 'glab2'); cup((-.98, -1.12, TOP), '#F1EDE2', 1.7); steam((-.98, -1.12, TOP + .24), 20, .62, 4, k=.10, drift=.10); q = card('clb', .62, .82, M('hpp', '#FBFAF5', .7), None, .010, .02); lay(q, .28, -1.22, .012, -9)
+    box('ct', (12, 1.2, .09), (0, -1.0, TOP - .045), M('hst', '#E6E2D8', .5, .2), .02); box('kf', (12, .06, 2.4), (0, -1.55, TOP - 1.29), M('hsd', '#7FA5A6', .85), .01); flask((1.10, -1.02, TOP), -8, 1.10, None, None, 'glab2'); cup((-.98, -1.12, TOP), '#F1EDE2', 1.7); st = steam((-.98, -1.12, TOP + .24), 20, .62, 4, k=.10, drift=.10); q = card('clb', .62, .82, M('hpp', '#FBFAF5', .7), None, .010, .02); lay(q, .28, -1.22, .012, -9)
     area((-1.9, -3.4, 2.6), (0, -.2, .8), 1.5, 150, '#FFE3BC'); area((3.0, -2.6, 3.0), (0, 0, 1.0), 2.0, 60, '#BBD0F2'); area((0, .6, 4.4), (0, 3.0, 1.0), 3, 110, '#C9DAF5', 1.5); world(.24, '#C3D0E2')
-    a = person('snehan', (-.02, 0, 0), -3); plate(a['R'], .150, .045, .45, -.402, picture('snb', 'snb', .4, .2), r=.010, th=.09, uv=True, x0=.250); a['look'] = .3; a['down'] = .6; look((0, -8.6, 1.35), (.06, 0, .66), 51, (0, -.6, .9), 1.5); s.background(1920); s.person(a, False, ('warm', 'smile')); s.run(ONLY)
-{f.__name__: f for f in (flsk, saleS, saleG, snec, arjc, ritu, veep, veec, gulc, samw, cards, cmp, plan, bagf, sneh, veeh, hosp)}[ID]()
+    a = person('snehan', (-.02, 0, 0), -3); namebadge(a); a['look'] = .3; a['down'] = .6; look((0, -8.6, 1.35), (.06, 0, .66), 51, (0, -.6, .9), 1.5); s.background(1920)
+    if os.environ.get('BODY'): s.gone = set(st) # steam in front of a sleeve leaves speckles in her layer: photograph the body on its own with BODY=1
+    s.person(a, False, ('warm', 'smile')); s.run(ONLY)
+{f.__name__: f for f in (flsk, saleS, saleG, snec, arjc, ritu, veep, veec, offr, gulc, samw, cards, cmp, plan, bagf, sneh, veeh, hosp)}[ID]()
