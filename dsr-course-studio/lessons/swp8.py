@@ -57,8 +57,98 @@ VO = {"narrator": "FmBhnvP58BK0vz65OOj7", "joshi": "iBRcUZbbi4hxPMzDCm71", "ritu
 C, W_, F_, Z = '[calm] ', '[warmly] ', '[confident] ', '[serious] '
 TAG = dict(a1=C, a2=C, a3=C, b1=W_, b2=W_, j1=W_, r1=C, j2=W_, c1=C, r2=F_, m1=C, r3=F_, c2=W_, c3=C, j3=W_, d1=C, j4=W_, m2=C, j5=W_, m3=W_, m4=C, m5=C, m6=C, m7=C, j6=W_, e1=F_, r4=W_, e2=F_, e3=F_, r5=W_, m8=W_, r6=C, j7=C, j8=C, j9=W_, f1=W_, g1=F_, h1=W_, h2=C, j10=C, m9=W_, m10=W_)
 record(SLUG, lines, VO, TAG)
-JO = lambda *m, **k: who_('joshi', *m, **k); RI = lambda *m, **k: who_('ritu', *m, **k); ME = lambda *m, **k: who_('meera', *m, **k)
-SHOTS = [shot({'at': 'a1'}, 'scr', (1, 1.05), '50% 50%')]
+JO, JC, RI, ME = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('joshi', 'joshic', 'ritu', 'meera')]; JU = lambda *m: who('joshiu', [(c, q) for c, q in m])
+ck = lambda a: st('ck', far(a))
+SHOTS = [
+ # a message for somebody else
+ shot({'at': 'a1'}, 'phj', (1, 1.05), '50% 45%', [st('m1', A('a1', 'birthday', -.20))]),
+ shot(A('a2', pad=-.30), 'homj', (1, 1.05), '40% 35%', [JO((far('a2'), 'calm'), (A('a2', 'birthday', .1), 'ask'))]),
+ shot(A('a3', pad=-.30), 'phj', (1.10, 1.17), '50% 70%', [st('m1', far('a3'))]),
+ # a postman
+ shot(A('b1', pad=-.50), 'bagw', (1, 1.05), '30% 45%', fade=True),
+ shot(A('b1', 'पैंतीस', -.25), 'post', (1, 1.07), '45% 35%', [JU((far('b1'), 'smile'), (A('b1', 'सही', .0), 'warm'))], tone='flash'),
+ shot(A('b2', pad=-.30), 'homj', (1.10, 1.15), '35% 25%', [JO((far('b2'), 'calm'), (A('b2', 'delete', .1), 'warm'))]),
+ shot(A('b2', 'वो', -.25), 'bagw', (1.03, 1.07), '30% 45%', [st('gone', A('b2', 'deliver', -.05))]),
+ shot(A('b2', 'store', -.20), 'est', (1, 1.05), '45% 30%', [JC((far('b2'), 'calm'), (A('b2', E, .1), 'warm'))]),
+ shot(A('j1', pad=-.30), 'saleJ', (1, 1.03), '50% 40%', [RI((far('j1'), 'warm')), JC((far('j1'), 'warm'))]),
+ shot(A('j1', 'यह', -.20), 'joc', (1, 1.05), '50% 30%', [JC((far('j1'), 'warm'), (A('j1', 'कौन', .0), 'calm'), (A('j1', 'deliver', .0), 'smile'))]),
+ shot(A('r1', pad=-.25), 'ritu', (1, 1.03), '50% 50%', [RI((far('r1'), 'calm'))]),
+ shot(A('r1', 'number', -.15), 'scr', (1, 1.05), '40% 70%', [st('c', far('r1'))]),
+ shot(A('j2', pad=-.22), 'joc', (1.05, 1.09), '50% 30%', [JC((far('j2'), 'calm'), (A('j2', 'मेरा', .0), 'warm'))]),
+ shot(A('j2', E, .12), 'ritu', (1.04, 1.07), '50% 50%', [RI((far('j2'), 'calm'), (A('j2', E, .35), 'worry'))]),
+ # last month
+ shot(A('r2', pad=-.65), 'bil', (1, 1.04), '50% 70%', (), [chip(A('r2', pad=-.55), 'Pichhla month', A('r2', 'mobile', .12))], fade=True),
+ shot(A('r2', 'mobile', .15), 'saleM', (1, 1.03), '50% 40%', [RI((far('r2'), 'warm')), ME((far('r2'), 'calm'))]),
+ shot(A('m1', pad=-.22), 'meera', (1, 1.04), '50% 40%', [ME((far('m1'), 'calm'), (A('m1', 'ज़रूरी', .0), 'ask'))]),
+ shot(A('r3', pad=-.20), 'ritu', (1.02, 1.05), '50% 50%', [RI((far('r3'), 'warm'))]),
+ shot(A('c2', pad=-.35), 'pts', (1, 1.05), '40% 60%', [st('t1', A('c2', 'हर', -.05)), st('t2', A('c2', 'customer', .0)), st('t3', A('c2', 'points', -.05))]),
+ shot(A('c2', 'इसलिए', -.25), 'saleM', (1.04, 1.08), '50% 40%', [RI((far('c2'), 'calm'), (A('c2', 'insist', -.1), 'warm')), ME((far('c2'), 'calm'), (A('c2', 'insist', .0), 'worry'))]),
+ shot(A('c3', pad=-.35), 'scr', (1, 1.03), '50% 50%', [st('a', A('c3', 'नाम', .15), A('c3', 'Birthday', .15)), st('b', A('c3', 'Birthday', .15), A('c3', 'number', .0)), st('c', A('c3', 'number', .0), A('c3', 'digit', -1.0))]),
+ shot(A('c3', 'last', -.25), 'scr', (1.30, 1.36), '62% 92%', [st('c', far('c3'), A('c3', 'ग़लत', -.05)), st('d', A('c3', 'ग़लत', -.05))]),
+ shot(A('j3', pad=-.40), 'joc', (1, 1.04), '50% 30%', [JC((far('j3'), 'calm'), (A('j3', 'wait', .0), 'warm'))]),
+ shot(A('j3', 'Postman', -.25), 'wait', (1, 1.05), '55% 30%', [JC((far('j3'), 'calm'), (A('j3', 'घर', .0), 'warm')), st('w2', A('j3', E, .25), A('j3', E, .70)), st('w3', A('j3', E, .70))]),
+ # her birthday
+ shot(A('d1', pad=-.45), 'saleM', (1, 1.03), '50% 40%', [ck('d1'), RI((far('d1'), 'smile')), ME((far('d1'), 'warm'))], fade=True),
+ shot(A('d1', 'और', -.20), 'saleM', (1.34, 1.42), '50% 96%', [ck('d1'), RI((far('d1'), 'smile')), ME((far('d1'), 'smile'))]),
+ shot(A('j4', pad=-.35), 'duoJ', (1, 1.04), '50% 35%', [JC((far('j4'), 'warm')), ME((far('j4'), 'calm'))]),
+ shot(A('j4', 'एक', -.15), 'phj', (1.05, 1.10), '50% 60%', [st('m1', far('j4'))]),
+ shot(A('j4', 'Happy', -.20), 'joc', (1.04, 1.08), '50% 30%', [JC((far('j4'), 'smile'))]),
+ shot(A('m2', pad=-.25), 'meec', (1, 1.03), '50% 40%', [ME((far('m2'), 'smile'))]),
+ shot(A('m2', 'पर', -.15), 'meera', (1.04, 1.08), '50% 40%', [ME((far('m2'), 'calm'), (A('m2', 'कैसे', .0), 'ask'))]),
+ shot(A('j5', pad=-.25), 'duoJ', (1.08, 1.12), '30% 30%', [JC((far('j5'), 'calm'), (A('j5', 'सिर्फ़', .0), 'warm')), ME((far('j5'), 'worry'))]),
+ shot(A('j5', 'सिर्फ़', -.15), 'scr', (1.32, 1.38), '62% 92%', [st('d', far('j5'))]),
+ shot(A('j5', E, .15), 'ritu', (1.03, 1.05), '50% 50%', [RI((far('j5'), 'worry'))]),
+ # an unknown number. No music from here
+ shot(A('m3', pad=-1.45), 'phm', (1, 1.04), '50% 50%', [st('r1', far('m3')), st('r2', A('m3', pad=-1.25), A('m3', pad=-1.0)), st('r2', A('m3', pad=-.75), A('m3', pad=-.45))]),
+ shot(A('m3', pad=-.25), 'meh', (1, 1.05), '45% 45%', [ME((far('m3'), 'smile'), (A('m3', E, .50), 'calm'), (A('m3', E, .95), 'sad'))]),
+ shot(A('m4', E, .30), 'meera', (1, 1.03), '50% 40%', [ME((far('m5'), 'sad'), (A('m5', pad=-.05), 'calm'))]),
+ shot(A('m5', 'ship', -.20), 'ship', (1, 1.05), '50% 55%', fade=True),
+ shot(A('m5', 'हमेशा', -.20), 'meera', (1.05, 1.09), '50% 40%', [ME((far('m5'), 'calm'), (A('m5', 'आता', .0), 'sad'))]),
+ shot(A('m7', pad=-.40), 'saleM', (1.03, 1.06), '50% 40%', [ck('m7'), RI((far('m7'), 'worry')), ME((far('m7'), 'calm'))]),
+ shot(A('m7', 'पर', -.18), 'meera', (1.08, 1.12), '50% 40%', [ME((far('m7'), 'calm'), (A('m7', 'क्यों', -.1), 'sad'))]),
+ shot(A('m7', E, .25), 'ritu', (1.05, 1.10), '50% 50%', [RI((far('m7'), 'worry'), (A('m7', E, .95), 'sad'))]),
+ shot(A('j6', pad=-.40), 'jos', (1, 1.03), '50% 30%', [JC((far('j6'), 'calm'))]),
+ shot(A('j6', 'मैं', -.20), 'post', (1.10, 1.17), '42% 30%', [JU((far('j6'), 'warm'), (A('j6', 'letter', .0), 'smile'))], tone='flash'),
+ # the method
+ shot(A('e1', pad=-.45), 'ritw', (1, 1.05), '50% 50%', [RI((far('e1'), 'calm'), (A('e1', 'benefit', .0), 'warm'))], [chip(A('e1', 'benefit', -.10), 'Pehle benefit', A('r4', pad=-.35))], fade=True),
+ shot(A('r4', pad=-.30), 'saleM', (1, 1.03), '45% 40%', [RI((far('r4'), 'warm')), ME((far('r4'), 'calm'), (A('r4', 'आपको', .0), 'warm'))]),
+ shot(A('r4', 'आपको', -.20), 'pts', (1, 1.07), '50% 60%', [st('t1', A('r4', 'हर', -.05)), st('t2', A('r4', 'bill', .10)), st('t3', A('r4', 'points', -.05)), st('d', A('r4', 'discount', -.10))]),
+ shot(A('e2', pad=-.40), 'ritw', (1.05, 1.08), '50% 50%', [RI((far('e2'), 'warm'))], [chip(A('e2', pad=-.15), 'Phir poochhiye', A('e2', 'Customer', -.40))]),
+ shot(A('e2', 'insist', -.15), 'meec', (1.02, 1.06), '50% 40%', [ME((far('e2'), 'calm'))]),
+ shot(A('e2', 'Customer', -.25), 'bil', (1, 1.05), '50% 70%', [st('ok', A('e2', 'बिना', .10))]),
+ shot(A('e3', pad=-.35), 'use8', (1, 1.08), '50% 55%', [st('m', A('e3', 'messages', -.10), A('e3', 'calls', -.10)), st('c', A('e3', 'calls', -.10), A('e3', 'सच', -.15)), st('ok', A('e3', 'सच', -.15))]),
+ # asked again, this time with the reason
+ shot(A('r5', pad=-.55), 'saleM', (1.02, 1.05), '50% 40%', [ck('r5'), RI((far('r5'), 'warm')), ME((far('r5'), 'calm'))]),
+ shot(A('r5', 'सिर्फ़', -.20), 'ritw', (1.02, 1.05), '50% 50%', [RI((far('r5'), 'warm'))]),
+ shot(A('r5', 'कोई', -.18), 'meec', (1.04, 1.08), '50% 40%', [ME((far('r5'), 'calm'), (A('r5', 'नहीं', .15), 'warm'))]),
+ shot(A('r5', 'क्या', -.18), 'ritw', (1.06, 1.09), '50% 50%', [RI((far('r5'), 'warm'), (A('r5', 'join', .0), 'smile'))]),
+ shot(A('m8', pad=-.85), 'meec', (1, 1.04), '50% 40%', [ME((far('m8'), 'calm'), (A('m8', pad=-.35), 'warm'), (A('m8', 'Nine', .0), 'smile'))]),
+ shot(A('m8', 'Nine', -.10), 'scr', (1.30, 1.36), '62% 92%', [st('d', far('m8'), A('m8', 'Nine', .10)), st('e', A('m8', 'Nine', .10))]),
+ # a message he wants to keep
+ shot(A('r6', pad=-.40), 'ritu', (1.02, 1.06), '50% 50%', [RI((far('r6'), 'calm'))]),
+ shot(A('j7', pad=-.55), 'saleJ', (1.03, 1.05), '55% 40%', [RI((far('j7'), 'worry')), JC((far('j7'), 'calm'))]),
+ shot(A('j8', pad=-.45), 'jos', (1, 1.05), '50% 30%', [JC((far('j8'), 'calm'), (A('j8', 'OTP', .0), 'sad'))]),
+ shot(A('j8', 'आज', -.25), 'homj', (1.12, 1.17), '35% 25%', [JO((far('j8'), 'calm'), (A('j8', 'किसी', .0), 'smile'))], tone='flash'),
+ shot(A('j8', 'birthday', -.15), 'jos', (1.05, 1.09), '50% 30%', [JC((far('j8'), 'calm'), (A('j8', 'wish', .0), 'warm'))]),
+ shot(A('j9', pad=-.40), 'meera', (1.02, 1.05), '50% 40%', [ME((far('j9'), 'calm'), (A('j9', 'ग़लत', .0), 'sad'))]),
+ shot(A('j9', 'दिन', -.15), 'ritu', (1.04, 1.07), '50% 50%', [RI((far('j9'), 'sad'))]),
+ shot(A('j9', 'पर', -.25), 'jos', (1.08, 1.13), '50% 30%', [JC((far('j9'), 'calm'), (A('j9', 'अच्छा', .0), 'warm'), (A('j9', E, .10), 'smile'))]),
+ # the same night
+ shot(A('f1', pad=-.80), 'ship', (1, 1.05), '40% 45%', fade=True),
+ shot(A('f1', 'call', -.35), 'mehn', (1, 1.05), '45% 45%', [ME((far('f1'), 'warm'), (A('f1', 'आया', .0), 'smile'))]),
+ # the practice
+ shot(A('g1', pad=-.45), 'plan', (1, 1.05), '50% 40%', [*[st(f'p{i}', A('g1', 'पाँच', .30 * i - .25), A('g1', 'पाँच', .30 * i + .05) if i < 5 else A('g1', 'benefit', -.10)) for i in range(1, 6)], st('p6', A('g1', 'benefit', -.10), A('g1', 'insist', -.10)), st('p7', A('g1', 'insist', -.10))], fade=True),
+ # his own birthday
+ shot(A('h1', pad=-.60), 'bagw', (1, 1.03), '30% 45%', (), [chip(A('h1', pad=-.35), '12 August', A('h1', 'एक', -.25))], fade=True),
+ shot(A('h1', 'एक', -.25), 'phj', (1, 1.05), '50% 50%', [st('m2', far('h1'))]),
+ shot(A('h1', 'और', -.20), 'homj', (1.03, 1.09), '35% 25%', [JO((far('h1'), 'warm'), (A('h1', 'दिन', .0), 'smile'))]),
+ shot(A('h2', pad=-.35), 'phj', (1, 1.05), '50% 50%', [st('c1', far('h2')), *[st('c2', A('h2', pad=.55 * i), A('h2', pad=.55 * i + .28)) for i in range(7)]]),
+ shot(A('j10', pad=-.70), 'hom2', (1, 1.03), '45% 45%', [JO((far('j10'), 'calm'), (A('j10', pad=-.05), 'ask'))]),
+ shot(A('m9', pad=-.22), 'mehd', (1, 1.04), '45% 45%', [ME((far('m9'), 'warm'))]),
+ shot(A('m9', 'आपके', -.22), 'hom2', (1.05, 1.08), '45% 45%', [JO((far('m9'), 'calm'), (A('m9', 'message', .1), 'warm'))]),
+ shot(A('m10', pad=-.30), 'mehd', (1.05, 1.08), '45% 45%', [ME((far('m10'), 'warm'), (A('m10', pad=.1), 'smile'))]),
+ shot(A('m10', E, .22), 'hom2', (1, 1.08), '42% 42%', [JO((far('m10'), 'warm'), (A('m10', E, .60), 'smile'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {**{k: 1.08 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, **{k: 1.12 for k in ('joshi', 'joshi2', 'joshi3')}, 'ritu': 1.06, 'ritu2': 1.08, 'meera': 1.05, 'meera2': 1.05, 'meera3': 1.05}, "lesson": {"title": "Enrolling Customers in the Loyalty Programme", "course": "Sales", "lessonLabel": "Selling Without Pressure", "tail": 4.8, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Joshi ji": "Grandpa Danish", "Ritu": "Shivani", "Meera": "Gauri", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

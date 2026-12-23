@@ -8,7 +8,7 @@ Order of 23 Dec 2026, evening: the owner sleeps and wants everything ready in th
 | Lesson | Kit file | State |
 |---|---|---|
 | SWP 8 Loyalty Programme | `lessons/swp8.py`, `kit/swp8.py` | voices done, sets done, pictures being taken |
-| SWP 9 Repeat Customers | | |
+| SWP 9 Repeat Customers | `lessons/swp9.py`, `kit/swp9.py` | voices done, sets done, pictures being taken |
 | SWP 10 Fashion: The Second Item | | |
 | SWP 11 Electronics: The Right Accessory | | |
 | SWP 12 Beauty: One Step in a Routine | | |
