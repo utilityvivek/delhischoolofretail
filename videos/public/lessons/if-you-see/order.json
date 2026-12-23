@@ -1,0 +1,60 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] चार लोग, देख रहे थे। और चारों, एक ही बात सोच रहे थे। कोई और बोलेगा। [pause] [serious] एक vendor, सिमरन के, बहुत पास खड़ा था। सिमरन, एक step पीछे गई। वो, एक step और पास आ गया। [pause] [calm] निखिल को, ग़ुस्सा आया। फिर, डर लगा। अगर मैं ग़लत समझ रहा हूँ, तो? [pause] [calm] उसे कोई बड़ी बात, नहीं सूझी। तो उसने, एक बहुत छोटी सी बात कही। [pause] [calm] Carton, ख़ाली था। पर उस एक सवाल की वजह से, सिमरन, वहाँ से जा पाई।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] Excuse me, सिमरन। यह carton, कहाँ रखना है?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Step one. Interrupt कीजिए। एक simple excuse से। Fight करने की, ज़रूरत नहीं है। [pause] [confident] Step two. साथ रहिए। उन्हें, अकेला मत छोड़िए। [pause] [confident] Step three. पूछिए, कि वो क्या चाहती हैं। यह decision, उनका है। आपका नहीं।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[serious] अब मैं, सबके सामने, उस vendor से बात करूँगा! [pause] [calm] मैं यहीं हूँ। आप बताइए। आप क्या चाहती हैं?"
+  },
+  "simran": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[calm] नहीं, निखिल। मुझे hero नहीं चाहिए। मुझे बस, पाँच minute, कोई साथ चाहिए। [pause] [calm] मुझे, नेहा Ma'am को बताना है। क्या आप, मेरे साथ चलेंगे?"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शाम को, तीन लोगों ने, निखिल से पूछा। आज, वहाँ क्या हुआ था? [pause] [confident] Step four. Story मत फैलाइए। यह बात, किसे बतानी है, यह सिर्फ़ वो decide करेंगी। [pause] [serious] और अगर danger लगे, तो पास मत जाइए। Security, या supervisor को बुलाइए। या, एक सौ बारह पर, call कीजिए।"
+  },
+  "nikhil3": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] कुछ नहीं। मैं, carton की जगह पूछ रहा था।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] दो हफ़्ते बाद, एक customer, रितु के, बहुत पास आ गया। [pause] [calm] इस बार, चार लोगों ने, सिर्फ़ देखा नहीं। चारों, रितु के पास आए। [pause] [warmly] एक को, price पूछना था। एक को, time. एक को, stock room की key चाहिए थी। और निखिल के पास, वही ख़ाली carton था। [pause] [warmly] किसी ने, fight नहीं की। बस, रितु अकेली नहीं थी।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इस हफ़्ते, अपने colleague के साथ, interrupt करने के, दो तरीक़े practice कीजिए। [pause] [warmly] और अगली बार, जब आपको लगे, कि कोई और बोलेगा, तो याद रखिए। बाक़ी सब भी, यही सोच रहे हैं।"
+  }
+ },
+ "sfx": {
+  "boxset": {
+   "text": "an empty cardboard carton is picked up, light hollow sound, close, no voices",
+   "seconds": 1.0
+  }
+ },
+ "music": {
+  "someoneelse": {
+   "text": "Instrumental, no vocals. Everybody waits for somebody else: held low strings, a slow hesitant pizzicato, in C-sharp minor, 76 bpm. Tense, quiet, no horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 40
+  },
+  "stay": {
+   "text": "Instrumental, no vocals. Staying next to someone: warm electric piano, soft bass, light brushes, in E major, 84 bpm. Kind and steady. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 60
+  },
+  "fourexcuses": {
+   "text": "Instrumental, no vocals. Four friends arrive with four small excuses: light pizzicato, marimba and hand claps growing into warm strings, in G major, 108 bpm, playful and proud, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 58
+  }
+ }
+}

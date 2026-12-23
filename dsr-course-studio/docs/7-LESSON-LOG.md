@@ -27,6 +27,16 @@ Read this before writing. A new lesson may not use the same hook, twist, object 
 | 8 | Read Three Numbers, Do One Thing (`three-numbers`) | Neha, Rohit's father, a doctor | the area manager asks for three numbers, and Neha understands none of them | she finds the answer next to a hospital monitor: one number is not all right, so treat only that one | the monitor, the store board | "Hospital mein, Ma'am." | hiding that you do not know; an idea carried over from another place |
 | 9 | Keep Your Good People (`keep-people`) | Simran, Neha, Harpreet | a resignation letter in a bag, and nobody knows | the same letter on day 90: its date is day 47, and three ideas are on the back | the letter, two cups of tea | "Kyonki letter likhne se pehle, har koi, kuch din chup rehta hai." | an object with two sides; a danger the viewer knows and the hero does not |
 
+## Respect at Work: POSH for Store Teams (Core, 6 lessons; read `10-RESPECT-AT-WORK.md` first)
+| # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
+|---|---|---|---|---|---|---|---|
+| 1 | What Respect Looks Like on the Floor (`respect-floor`) | Rohit, Simran, Neha | everybody laughs at a joke, Simran too, and then she leaves the group | five of six chits say the same thing; the sixth, Rohit's own: "sab khush hain" | six chits | "Kaun, sirf saath dene ke liye, hans raha hai." | an anonymous vote; the same laugh, false and real |
+| 2 | What the Law Counts as Harassment (`law-counts`) | Vikram, Nikhil, Sneha | eight cards, three boxes; the eighth card walks into the store | Sneha herself is the card nobody could place | cards and boxes | "Yeh poochiye, ki isme, unki haan thi, ya nahi." | a sorting game that turns real |
+| 3 | When the Person Is a Customer (`customer-line`) | Ritu, Harpreet, Meera | somebody asks for a blue file, and there is no blue file | the sale is lost, and a mother says why her daughter shops here alone | the blue file | "Toh, aapke store ki blue file, kya hai?" | a riddle that is a code word |
+| 4 | What to Do If It Happens to You (`if-it-happens`) | Priya, Ritu, Sunita | a notebook with six lines, five written in fear | the committee's names hung next to the tea shelf for two years | notebook | "...apne manager se poochiye, kyun nahi hain." | a count of days (day 88); a line that is added at the end |
+| 5 | If You See It (`if-you-see`) | Nikhil, Simran, Ritu | four people see it, and each waits for another | "Mujhe hero nahi chahiye"; later all four come, each with a small excuse | an empty carton | "Baaki sab bhi, yahi soch rahe hain." | the first scene repeated with a different ending |
+| 6 | The First Hour (`first-hour`) | Vikram, Kiran, Sunita | three good deeds in one hour, and all three were wrong | the clock goes back one hour | wall clock | "Pehla ghanta, investigation ka nahi hota. Woh, trust ka hota hai." | the same hour twice |
+
 ## Your First Week in a Store (2D, 8 lessons, finished): `know-your-store`, `ten-words`, `first-customer`, `shelf-ready`, `billing-counter`, `speak-up`, `pay-slip`, `day-1-walk-in-ready`
 Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer, a father's shelf, a rush, an unsafe ladder, a first salary.
 

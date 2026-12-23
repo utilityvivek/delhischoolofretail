@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस store में, कभी-कभी, कोई पूछता है। Blue file, कहाँ है? [pause] [calm] और अजीब बात यह है, कि इस store में, कोई blue file है ही नहीं। [pause] [calm] एक customer था। वो हर Saturday, सिर्फ़ रितु के counter पर आता था। [pause] [calm] वो महँगे products ख़रीदता था। पर बात, products की कम, और रितु के looks की, ज़्यादा करता था। [pause] [serious] रितु को, बहुत बुरा लगता था। पर उसका bill, अड़तीस हज़ार रुपये का था। तो वो, चुप रही। [pause] [serious] तीसरे Saturday, उसने, रितु का personal number माँगा। और चौथे Saturday, रितु ने, leave ले ली।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] रितु, आपको Saturday की shift से problem है? या किसी customer से? [pause] [calm] Sale का target, आपका है। पर आपकी safety, मेरी duty है।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] Sir, उनकी sale, बहुत बड़ी है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Law भी, यही कहता है। Store में आने वाले लोगों से भी, staff को safe रखना, employer की duty है। [pause] [confident] उस दिन, team ने, तीन steps बनाए। Step one. दो step पीछे आ जाइए। Counter, बीच में रखिए। [pause] [confident] Step two. Code word. Blue file, कहाँ है? यह सुनते ही, आपका colleague, आपके पास आ जाएगा। [pause] [confident] Step three. आप वहाँ से चले जाइए। अब, customer से, supervisor बात करेंगे।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] अगले Saturday, वो फिर आया। और उसने, फिर वही बातें शुरू कीं। [pause] [calm] सात seconds में, प्रिया वहाँ थी। रितु, stock room में थी। और customer के सामने, हरप्रीत सर थे। [pause] [calm] वो, बिना कुछ ख़रीदे, चला गया। उस counter पर, उस शाम, sale zero थी।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] प्रिया, blue file, कहाँ है?"
+  },
+  "harpreet2": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[serious] Sir, हमारी team से, respect से बात कीजिए। नहीं तो, हम आपको serve नहीं कर पाएँगे।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] पर एक और customer ने, सब कुछ देखा था। [pause] [calm] फिर हरप्रीत सर ने, report लिखी। क्या हुआ, कब हुआ, और किसने देखा। [pause] [confident] और रितु को बताया, कि अगर वो चाहें, तो committee में, और police में भी, complaint कर सकती हैं। Store, उनकी help करेगा।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] अब मुझे समझ आया, कि मेरी बेटी, अकेले shopping करने, यहीं क्यों आती है।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपनी team के साथ, एक code word decide कीजिए। ऐसा code word, जो सुनने में, बिल्कुल normal लगे। [pause] [warmly] तो, आपके store की blue file, क्या है?"
+  }
+ },
+ "sfx": {
+  "filecall": {
+   "text": "quick light footsteps of one person coming closer across a shop floor and stopping, clean, no voices",
+   "seconds": 2.4
+  }
+ },
+ "music": {
+  "bluefile": {
+   "text": "Instrumental, no vocals. A small riddle inside a shop: playful muted marimba and bass clarinet, light shaker, in G minor, 96 bpm. Mysterious but light. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 40
+  },
+  "saturday": {
+   "text": "Instrumental, no vocals. Someone smiles and feels uneasy: slow pulsing low synth, soft unresolved piano, in D minor, 72 bpm. Quiet discomfort, no horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "sevenseconds": {
+   "text": "Instrumental, no vocals. A team that moves together: steady bass, crisp light drums, warm guitar, in C major, 104 bpm. Confident and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "yahin": {
+   "text": "Instrumental, no vocals. Feeling safe in a place: soft piano, strings and acoustic guitar slowly growing, in A-flat major, 84 bpm, warm, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}
