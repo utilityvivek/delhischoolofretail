@@ -40,3 +40,6 @@ only ever a hand or a back, never one of the cast.
 - **Mohan ji** (`mohan`; build him with `guard(...)` in `kit/swp2.py`; voice Danish `xZp4zaaBzoWhWxxrcAij`): security guard at Mall Gate 1, blue uniform, cap, grey moustache. Says "Good morning, beta" to Nikhil every day. Hides small troubles from his daughter. Wears the black cushioned shoes now.
 - **Anjali** (`anjali`, voice Shivani): Mohan ji's daughter. Gave him white shoes as a gift, then exchanged them for the right ones. She does not know that he had talked to Nikhil.
 - **Nikhil** loves the white best-seller shoes himself. He keeps a promise, and now asks 2 questions before he suggests anything.
+- **Pihu** (`pihu`, voice "Mini" `nUX4UWK0Tf1qh5zvFZWR`): Kavita's daughter, about 7. Build her with `child(...)` in `kit/swp3.py`: two hair buns with ribbons, yellow dance dress. `child=1` in `LOOK` gives a child's body. Danced on stage for the first time at the school's Annual Day.
+- **Kavita** missed that dance because her camera had no memory card. She was not angry; she asked one question. Her sitting room: `home()` in `kit/swp3.py`.
+- **Arjun** left without a camera because Nikhil pushed a bag, a tripod and a cleaning kit. **Sneha** bought a torch and said no to batteries; Nikhil did not ask twice.

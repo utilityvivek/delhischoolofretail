@@ -230,7 +230,7 @@ def nail_(L): return M('nail%d' % L['skin'], {0: '#DDB39A', 1: '#BE907A', 2: '#E
 def torso(L, off=0.):
     f, fit = L['f'], L['fit']; w = .55 if f else .645
     def fn(P):
-        A = P.copy(); A[..., 0] = np.abs(A[..., 0]); q = np.abs(P - np.array((0, .02, .0))) - (np.array((w * (.80 if not f else .77), .27, .74)) - .22); d = np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(-1), 0) - .22; d = smin(d, cone(A, (.10, .05, .93), (w - .07, .03, .66), .13, .195), .12); d = smin(d, ell(A, (.20, -.12, .46), (.27, .22, .24)), .12) if f else smin(d, ell(P, (0, -.055, .50), (.54, .222, .40)), .14) # men: one broad, flat chest, never two shapes (owner)
+        A = P.copy(); A[..., 0] = np.abs(A[..., 0]); q = np.abs(P - np.array((0, .02, .0))) - (np.array((w * (.80 if not f else .77), .27, .74)) - .22); d = np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(-1), 0) - .22; d = smin(d, cone(A, (.10, .05, .93), (w - .07, .03, .66), .13, .195), .12); d = d if L.get('child') else smin(d, ell(A, (.20, -.12, .46), (.27, .22, .24)), .12) if f else smin(d, ell(P, (0, -.055, .50), (.54, .222, .40)), .14) # men: one broad, flat chest, never two shapes (owner)
         if fit in ('kurti', 'kurta'):
             z = P[..., 2]; t = np.clip((-.10 - z) / 1.5, 0, 1); fl = .19 if fit == 'kurti' else .10; th = np.arctan2(P[..., 1], P[..., 0]); rx = w * .77 + fl * t + .014 * np.sin(th * 9) * t; ry = .27 + fl * .7 * t + .014 * np.sin(th * 9) * t; e = (np.sqrt((P[..., 0] / rx) ** 2 + ((P[..., 1] - .02) / ry) ** 2) - 1) * ry; e = np.maximum(np.maximum(e, z + .02), -1.60 - z); d = smin(d, e, .10)
         d = d - off

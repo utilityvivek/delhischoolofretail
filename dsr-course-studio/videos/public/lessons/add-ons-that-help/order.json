@@ -1,0 +1,76 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] कविता ने यह camera, सिर्फ़ एक dance के लिए ख़रीदा था। [pause] [warmly] उनकी बेटी का, पहला stage performance। [pause] [serious] पर उस दिन, इस camera में, एक भी photo save नहीं हुई। [pause] [calm] Performance से एक दिन पहले, कविता store में आईं। [pause] [calm] कविता को camera पसंद आया। Billing के time, निखिल एक second के लिए रुका। फिर उसने, smile करके thank you कहा।"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[warmly] कल मेरी बेटी, पहली बार stage पर dance करेगी। मुझे, एक अच्छा camera चाहिए। [pause] [calm] क्या आपको पता था, कि इस camera के साथ, memory card नहीं आता? [pause] [warmly] इस बार, record हो रहा है।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Ma'am, यह camera देखिए। इसका video, बहुत clear होता है। [pause] [serious] जी, ma'am। मुझे पता था। [pause] [confident] सर, camera के साथ, यह bag भी ले लीजिए। यह tripod भी। और यह cleaning kit भी। [pause] [warmly] सर, एक बार, यह bag देख लीजिए। [pause] [serious] I am sorry, ma'am। मुझे, आपको बताना चाहिए था।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले दिन, पीहू stage पर आई। कविता ने, record button press किया। [pause] [serious] Screen पर लिखा था। No memory card. [pause] [calm] पीहू dance कर रही थी। और कविता, कभी camera check कर रही थीं, कभी bag में अपना phone ढूँढ रही थीं। [pause] [serious] जब उन्होंने stage की तरफ़ देखा, performance ख़त्म हो चुका था। [pause] [calm] अगले दिन कविता store में आईं। उन्होंने, सिर्फ़ एक question पूछा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] निखिल ने यह बात, कविता को क्यों नहीं बताई? क्योंकि उस दिन, सुबह store में, अर्जुन आए थे। [pause] [serious] अर्जुन, camera ख़रीदे बिना चले गए। [pause] [calm] निखिल ने decide किया, कि अब वो किसी customer को, कोई add-on suggest नहीं करेगा। [pause] [serious] सुबह उसने, ज़रूरत से ज़्यादा कहा। और शाम को, ज़रूरी बात भी नहीं कही।"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] नहीं। मुझे, सिर्फ़ camera चाहिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Add-on suggest करने से पहले, ख़ुद से एक question पूछिए। क्या यह add-on, पहले product को बेहतर बनाता है? [pause] [confident] Memory card के बिना, यह camera photo save नहीं करता। इसलिए memory card, सही add-on है। [pause] [confident] फिर सिर्फ़ एक add-on offer कीजिए, और उसका reason बताइए। [pause] [confident] और सिर्फ़, एक बार offer कीजिए। Customer मना करें, तो smile कीजिए, और billing complete कीजिए। [pause] [calm] कुछ दिन बाद, स्नेहा ने एक torch पसंद की। [pause] [warmly] निखिल ने, दोबारा नहीं पूछा। और स्नेहा, smile करके गईं। [pause] [confident] अपने store के, पाँच best sellers की list बनाइए। हर product के साथ, सिर्फ़ एक add-on लिखिए, जो उस product को बेहतर बनाए। [pause] [warmly] और कविता के घर पर, पीहू ने, फिर से dance किया।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Ma'am, इस torch के साथ, batteries नहीं आतीं। क्या मैं, एक pack bill में add कर दूँ? [pause] [warmly] ज़रूर, ma'am।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] नहीं, thank you। Batteries, मेरे घर पर हैं।"
+  },
+  "pihu": {
+   "voice": "nUX4UWK0Tf1qh5zvFZWR",
+   "text": "[warmly] मम्मा, आज camera मत देखिए। मुझे देखिए।"
+  }
+ },
+ "sfx": {
+  "nocard": {
+   "text": "A small digital camera error signal, two short soft electronic beeps, close, dry, quiet",
+   "seconds": 1
+  },
+  "recbeep": {
+   "text": "A small digital camera record button pressed, one soft click and one short gentle beep, close, dry",
+   "seconds": 1
+  },
+  "applause": {
+   "text": "Warm applause of parents in a small school auditorium, starts at once, natural, no shouting, no words, no music, fading at the end",
+   "seconds": 5
+  },
+  "torchclick": {
+   "text": "A small metal torch switch pressed once, one short soft click, close-mic, dry",
+   "seconds": 0.7
+  }
+ },
+ "music": {
+  "firststage": {
+   "text": "Tender, hopeful, slightly nervous instrumental, D major, 84 bpm. Felt piano, soft nylon guitar, light glockenspiel, warm low bass, a hint of sitar. A mother prepares for her small daughter's first dance on a stage. Starts immediately at full level, no silent intro. Restrained, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "stagedance": {
+   "text": "Joyful, graceful Indian classical style dance instrumental for a small girl on a school stage, D major, 104 bpm. Sitar, bansuri flute, tabla, light ankle bells, soft santoor. Sweet, clear melody that is easy to remember. Starts immediately at full level, no silent intro, continuous, one clear final chord. No vocals.",
+   "seconds": 38
+  },
+  "onehelp": {
+   "text": "Clear, warm, confident modern instrumental, G major, 98 bpm. Clean electric guitar, soft electric piano, round bass, light brushed drums, small hand percussion. One honest suggestion makes everything simple. Starts immediately at full level, no silent intro. Premium, tidy, light. Leaves room for a speaking voice. No vocals.",
+   "seconds": 58
+  }
+ }
+}
