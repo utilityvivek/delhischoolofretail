@@ -1,0 +1,1900 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Returns Without a Fight",
+  "course": "Operations",
+  "lessonLabel": "Billing Without Losses",
+  "tail": 2.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/returns-without-a-fight/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Priya": "Tarini",
+  "Sneha": "Kanika",
+  "Vikram": "Taksh",
+  "Kavita": "Kavita",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "priya": "FFmp1h1BMl0iVHA0JxrI",
+   "sneha": "xccfcojYYGnqTTxwZEDU",
+   "vikram": "qDuRKMlYmrm8trt5QyBn",
+   "kavita": "EPxOXSi3HI8SSCmHimu3"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह lamp, दो बार बिका।",
+   "text": "Yeh lamp, 2 baar bika.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पहली बार, यह स्नेहा के घर गया। दूसरी बार, एक बच्ची के study table पर।",
+   "text": "Pehli baar, yeh Sneha ke ghar gaya. Doosri baar, ek bachchi ke study table par.",
+   "gap": 0.7
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और दोनों बार, इसमें एक ही problem थी।",
+   "text": "Aur dono baar, isme ek hi problem thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शनिवार की शाम, स्नेहा यह lamp return करने आईं।",
+   "text": "Shanivaar ki shaam, Sneha yeh lamp return karne aayin.",
+   "gap": 1.3
+  },
+  {
+   "id": "s1",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "यह lamp बार-बार बंद हो जाता है। और इसकी wire, बहुत गर्म हो जाती है।",
+   "text": "Yeh lamp baar-baar band ho jaata hai. Aur iski wire, bahut garam ho jaati hai.",
+   "gap": 0.7,
+   "name": "Sneha"
+  },
+  {
+   "id": "p1",
+   "who": "priya",
+   "take": "priya",
+   "say": "सॉरी मैडम। वो notice देखिए। No exchange, no refund.",
+   "text": "Sorry madam. Woh notice dekhiye. No exchange, no refund.",
+   "gap": 0.6,
+   "name": "Priya"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Argument बढ़ता गया, और क्यू भी। आख़िर में प्रिया ने पैसे लौटा दिए। पर return form में, reason नहीं लिखा।",
+   "text": "Argument badhta gaya, aur queue bhi. Aakhir mein Priya ne paise lauta diye. Par return form mein, reason nahi likha.",
+   "gap": 0.9
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Lamp दिखने में नया था। किसी ने उसे, वापस शेल्फ़ पर रख दिया।",
+   "text": "Lamp dikhne mein naya tha. Kisi ne use, wapas shelf par rakh diya.",
+   "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "अगले दिन, कविता जी ने वही lamp ख़रीदा। अपनी बेटी के exams के लिए।",
+   "text": "Agle din, Kavita ji ne wahi lamp khareeda. Apni beti ke exams ke liye.",
+   "gap": 1.2
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "रात को, विक्रम सर returns चेक कर रहे थे।",
+   "text": "Raat ko, Vikram sir returns check kar rahe the.",
+   "gap": 1.4
+  },
+  {
+   "id": "v1",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "प्रिया, स्नेहा जी ने वो lamp क्यों return किया था?",
+   "text": "Priya, Sneha ji ne woh lamp kyon return kiya tha?",
+   "gap": 0.7,
+   "name": "Vikram"
+  },
+  {
+   "id": "p2",
+   "who": "priya",
+   "take": "priya",
+   "say": "सर, उसकी wire गर्म हो रही थी।",
+   "text": "Sir, uski wire garam ho rahi thi.",
+   "gap": 0.8,
+   "name": "Priya"
+  },
+  {
+   "id": "v2",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "तो वो lamp, अभी कहाँ है?",
+   "text": "Toh woh lamp, abhi kahan hai?",
+   "gap": 1.1,
+   "name": "Vikram"
+  },
+  {
+   "id": "p3",
+   "who": "priya",
+   "take": "priya",
+   "say": "कविता मैडम, please उस lamp को अभी switch off कर दीजिए।",
+   "text": "Kavita madam, please us lamp ko abhi switch off kar dijiye.",
+   "gap": 3.0,
+   "name": "Priya"
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "कुछ सेकंड, phone पर कोई आवाज़ नहीं आई।",
+   "text": "Kuch second, phone par koi awaaz nahi aayi.",
+   "gap": 1.0
+  },
+  {
+   "id": "k1",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "मेरी बेटी, अभी उसी lamp से पढ़ रही थी।",
+   "text": "Meri beti, abhi usi lamp se padh rahi thi.",
+   "gap": 2.5,
+   "name": "Kavita"
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उस रात, सब safe रहे। पर एक reason न लिखने से, बहुत बड़ा नुक़सान हो सकता था।",
+   "text": "Us raat, sab safe rahe. Par ek reason na likhne se, bahut bada nuksaan ho sakta tha.",
+   "gap": 1.6
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Return का सही तरीक़ा याद रखिए। Step one. बिल और प्रोडक्ट, दोनों माँगिए। बिल न हो, तो mobile number से POS में search कीजिए।",
+   "text": "Return ka sahi tareeka yaad rakhiye. Step one. Bill aur product, dono maangiye. Bill na ho, toh mobile number se POS mein search kijiye.",
+   "gap": 1.4
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step two. Problem पूछिए, और reason form में लिखिए। Step three. Supervisor का approval लीजिए।",
+   "text": "Step two. Problem poochiye, aur reason form mein likhiye. Step three. Supervisor ka approval lijiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step four. Return आए हुए प्रोडक्ट, तीन अलग lots में रखिए। Sell again. Damaged. और back to supplier. Defective प्रोडक्ट, शेल्फ़ पर कभी नहीं जाता।",
+   "text": "Step four. Return aaye hue product, 3 alag lots mein rakhiye. Sell again. Damaged. Aur back to supplier. Defective product, shelf par kabhi nahi jaata.",
+   "gap": 0.9
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और वो notice? कस्टमर का सिर्फ़ मन बदल जाए, तो store की policy चलती है। पर प्रोडक्ट defective हो, तो consumer law के हिसाब से, उसे वापस लेने से मना करना ग़लत है।",
+   "text": "Aur woh notice? Customer ka sirf mann badal jaaye, toh store ki policy chalti hai. Par product defective ho, toh consumer law ke hisaab se, use wapas lene se mana karna galat hai.",
+   "gap": 1.2
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "एक महीने बाद, स्नेहा फिर आईं। एक kettle के साथ, पर बिल के बिना।",
+   "text": "Ek mahine baad, Sneha phir aayin. Ek kettle ke saath, par bill ke bina.",
+   "gap": 1.6
+  },
+  {
+   "id": "p4",
+   "who": "priya",
+   "take": "priya2",
+   "say": "कोई बात नहीं, मैडम। अपना mobile number बता दीजिए। और यह बताइए, problem क्या है?",
+   "text": "Koi baat nahi, madam. Apna mobile number bata dijiye. Aur yeh bataiye, problem kya hai?",
+   "gap": 0.7,
+   "name": "Priya"
+  },
+  {
+   "id": "s2",
+   "who": "sneha",
+   "take": "sneha2",
+   "say": "आज तो मैं, argument के लिए ready होकर आई थी।",
+   "text": "Aaj toh main, argument ke liye ready hokar aayi thi.",
+   "gap": 0.9,
+   "name": "Sneha"
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "पाँच मिनट में, return पूरा हो गया। और दीवार का notice भी, अब बदल चुका था।",
+   "text": "5 minute mein, return poora ho gaya. Aur deewar ka notice bhi, ab badal chuka tha.",
+   "gap": 1.7
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अपनी अगली शिफ़्ट पर, कलीग के साथ role play कीजिए। एक return, बिल के साथ। और एक, बिल के बिना।",
+   "text": "Apni agli shift par, colleague ke saath role play kijiye. Ek return, bill ke saath. Aur ek, bill ke bina.",
+   "gap": 1.8
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और हर बार, यह ज़रूर पूछिए। Problem क्या है?",
+   "text": "Aur har baar, yeh zaroor poochiye. Problem kya hai?",
+   "gap": 0.9
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "lampc",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "40% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "on",
+       "on": {
+        "at": "a1",
+        "delay": -0.3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "delay": -0.35,
+     "shot": "sneha",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "w": "दूसरी",
+     "pad": -0.2,
+     "shot": "study",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "45% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "a3",
+     "delay": -0.4,
+     "shot": "study",
+     "z": [
+      1.08,
+      1.18
+     ],
+     "o": "40% 40%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hot",
+       "on": {
+        "at": "a3",
+        "w": "एक",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.8,
+     "shot": "meetsp",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "s1",
+     "delay": -0.4,
+     "shot": "sneha",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "s1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s1",
+     "w": "बार-बार",
+     "pad": -0.2,
+     "shot": "lampc",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "40% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "on",
+       "on": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": -0.3
+       },
+       "off": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": 0.15
+       }
+      },
+      {
+       "k": "state",
+       "n": "on",
+       "on": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": 0.35
+       },
+       "off": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": 0.5
+       }
+      },
+      {
+       "k": "state",
+       "n": "on",
+       "on": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": 0.75
+       },
+       "off": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": 1.25
+       }
+      },
+      {
+       "k": "state",
+       "n": "on",
+       "on": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": 1.4
+       },
+       "off": {
+        "at": "s1",
+        "w": "बार-बार",
+        "pad": 1.55
+       }
+      },
+      {
+       "k": "state",
+       "n": "hot",
+       "on": {
+        "at": "s1",
+        "w": "wire",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "p1",
+     "delay": -0.4,
+     "shot": "serve7",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "p1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "p1",
+         "w": "No",
+         "pad": -0.2,
+         "m": "stern"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "p1",
+         "w": "notice",
+         "pad": -0.15,
+         "n": "g",
+         "dur": 0.55
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "p1",
+     "w": "No",
+     "pad": -0.2,
+     "shot": "notice",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.45,
+     "shot": "meetsp",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "stern"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "stern"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "line",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhil",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "arjun",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "meera",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "kavita",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "anjali",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "आख़िर",
+     "pad": -0.2,
+     "shot": "meetsp",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "पर",
+     "pad": -0.25,
+     "shot": "form7",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "50% 55%",
+     "items": [
+      {
+       "k": "state",
+       "n": "r1",
+       "on": {
+        "at": "b2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "bad",
+       "on": {
+        "at": "b2",
+        "w": "reason",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "delay": -0.55,
+     "shot": "lampc",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "40% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "w": "किसी",
+     "pad": -0.2,
+     "shot": "shelf7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "put",
+       "x": 1100,
+       "y": -40,
+       "r": 0,
+       "keys": [
+        {
+         "at": "b3",
+         "w": "किसी",
+         "pad": -0.05,
+         "x": 8,
+         "y": 0,
+         "dur": 1.1
+        },
+        {
+         "at": "b3",
+         "w": "$end",
+         "pad": 0.05,
+         "x": 1200,
+         "y": 60,
+         "dur": 0.8
+        }
+       ],
+       "states": [
+        {
+         "at": "b3",
+         "w": "$end",
+         "pad": 0.05,
+         "n": "e"
+        }
+       ],
+       "d": 0.6
+      },
+      {
+       "k": "state",
+       "n": "back",
+       "on": {
+        "at": "b3",
+        "w": "$end",
+        "pad": 0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b4",
+     "delay": -0.55,
+     "shot": "shelf7",
+     "z": [
+      1.03,
+      1.07
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "back",
+       "on": {
+        "at": "b4",
+        "delay": -3
+       },
+       "off": {
+        "at": "b4",
+        "w": "वही",
+        "pad": -0.02
+       }
+      },
+      {
+       "k": "thing",
+       "n": "take",
+       "x": 1200,
+       "y": 0,
+       "r": 0,
+       "keys": [
+        {
+         "at": "b4",
+         "delay": -0.35,
+         "x": 8,
+         "y": 0,
+         "dur": 0.9
+        },
+        {
+         "at": "b4",
+         "w": "वही",
+         "pad": 0.25,
+         "x": 1300,
+         "y": -60,
+         "dur": 1.1
+        }
+       ],
+       "states": [
+        {
+         "at": "b4",
+         "delay": -3,
+         "n": "e"
+        },
+        {
+         "at": "b4",
+         "w": "वही",
+         "pad": -0.02,
+         "n": ""
+        }
+       ],
+       "d": 0.6
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b4",
+     "w": "अपनी",
+     "pad": -0.2,
+     "shot": "study",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "45% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -0.75,
+     "shot": "duovp",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "46% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "c1",
+     "w": "returns",
+     "pad": -0.15,
+     "shot": "form7",
+     "z": [
+      1.04,
+      1.1
+     ],
+     "o": "50% 58%",
+     "items": [
+      {
+       "k": "state",
+       "n": "bad",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "v1",
+     "delay": -0.4,
+     "shot": "duovp",
+     "z": [
+      1.03,
+      1.07
+     ],
+     "o": "46% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "v1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "v1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "v1",
+         "w": "return",
+         "pad": 0.2,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "p2",
+     "delay": -0.55,
+     "shot": "pri7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "52% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "p2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "v2",
+     "delay": -0.55,
+     "shot": "duovp",
+     "z": [
+      1.08,
+      1.12
+     ],
+     "o": "36% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "v2",
+         "delay": -3,
+         "m": "stern"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "v2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "v2",
+     "w": "$end",
+     "pad": 0.25,
+     "shot": "shelf7",
+     "z": [
+      1.02,
+      1.1
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "p3",
+     "delay": -1.05,
+     "shot": "call7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "phone",
+       "x": 880,
+       "y": 120,
+       "r": 0,
+       "keys": [
+        {
+         "at": "p3",
+         "delay": -1.05,
+         "x": 0,
+         "y": 0,
+         "dur": 0.6
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "p3",
+     "delay": -0.1,
+     "shot": "pri7",
+     "z": [
+      1.03,
+      1.09
+     ],
+     "o": "52% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "p3",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "p3",
+     "w": "$end",
+     "pad": 0.2,
+     "shot": "study",
+     "z": [
+      1.05,
+      1.12
+     ],
+     "o": "40% 42%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hot",
+       "on": {
+        "at": "p3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "w": "phone",
+     "pad": -0.3,
+     "shot": "call7",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "phone",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "w": "$end",
+     "pad": 0.2,
+     "shot": "study",
+     "z": [
+      1.14,
+      1.18
+     ],
+     "o": "40% 42%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hot",
+       "on": {
+        "at": "c2",
+        "delay": -3
+       },
+       "off": {
+        "at": "c2",
+        "w": "$end",
+        "pad": 0.85
+       }
+      },
+      {
+       "k": "state",
+       "n": "off",
+       "on": {
+        "at": "c2",
+        "w": "$end",
+        "pad": 0.85
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "delay": -0.35,
+     "shot": "kavn",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kavita",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "worry"
+        },
+        {
+         "at": "k1",
+         "w": "उसी",
+         "pad": 0.0,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "delay": -0.85,
+     "shot": "pri7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "52% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "sad"
+        },
+        {
+         "at": "c3",
+         "w": "safe",
+         "pad": 0.1,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "w": "पर",
+     "pad": -0.2,
+     "shot": "form7",
+     "z": [
+      1.06,
+      1.12
+     ],
+     "o": "50% 58%",
+     "items": [
+      {
+       "k": "state",
+       "n": "bad",
+       "on": {
+        "at": "c3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.75,
+     "shot": "form7",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "r1",
+       "on": {
+        "at": "d1",
+        "w": "दोनों",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 760,
+       "y": 420,
+       "r": 0,
+       "keys": [
+        {
+         "at": "d1",
+         "w": "Step",
+         "pad": -0.2,
+         "x": 40,
+         "y": -60,
+         "dur": 0.9
+        },
+        {
+         "at": "d1",
+         "w": "बिल",
+         "pad": 0.9,
+         "n": 2,
+         "x": 900,
+         "y": 460,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": [
+      {
+       "at": "d1",
+       "w": "Return",
+       "pad": 0.3,
+       "kind": "term",
+       "text": "4 steps",
+       "sub": "Return ka sahi tareeka",
+       "side": "left"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "d1",
+     "w": "बिल",
+     "pad": -0.25,
+     "n": 2,
+     "shot": "pos7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s1",
+       "on": {
+        "at": "d1",
+        "w": "mobile",
+        "pad": 0.0
+       }
+      },
+      {
+       "k": "state",
+       "n": "s2",
+       "on": {
+        "at": "d1",
+        "w": "search",
+        "pad": 0.0
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "delay": -0.4,
+     "shot": "form7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 55%",
+     "items": [
+      {
+       "k": "state",
+       "n": "r1",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "r2",
+       "on": {
+        "at": "d2",
+        "w": "reason",
+        "pad": 0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "r3",
+       "on": {
+        "at": "d2",
+        "w": "approval",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 760,
+       "y": 420,
+       "r": 0,
+       "keys": [
+        {
+         "at": "d2",
+         "w": "Problem",
+         "pad": -0.1,
+         "x": 60,
+         "y": 30,
+         "dur": 0.8
+        },
+        {
+         "at": "d2",
+         "w": "reason",
+         "pad": 0.9,
+         "x": 900,
+         "y": 460,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "delay": -0.45,
+     "shot": "lots",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hA",
+       "on": {
+        "at": "d3",
+        "w": "Sell",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "hB",
+       "on": {
+        "at": "d3",
+        "w": "Damaged",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "hC",
+       "on": {
+        "at": "d3",
+        "w": "back",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "w": "Defective",
+     "pad": -0.25,
+     "shot": "lots",
+     "z": [
+      1.1,
+      1.2
+     ],
+     "o": "92% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "in",
+       "on": {
+        "at": "d3",
+        "w": "Defective",
+        "pad": 0.15
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "delay": -0.55,
+     "shot": "notice",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "w": "कस्टमर",
+     "pad": -0.2,
+     "shot": "serve7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "d4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "d4",
+       "w": "मन",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "Mann badla: store policy"
+      }
+     ]
+    },
+    {
+     "at": "d4",
+     "w": "पर",
+     "pad": -0.2,
+     "shot": "lampc",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "40% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hot",
+       "on": {
+        "at": "d4",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d4",
+       "w": "defective",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "Defective: consumer law"
+      }
+     ]
+    },
+    {
+     "at": "e1",
+     "delay": -0.85,
+     "shot": "meetsp",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ket",
+       "on": {
+        "at": "e1",
+        "delay": -3
+       }
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "stern"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "e1",
+       "delay": -0.5,
+       "kind": "chip",
+       "text": "1 mahine baad"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "p4",
+     "delay": -0.4,
+     "shot": "serve7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "p4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "p4",
+         "w": "अपना",
+         "pad": -0.15,
+         "n": "g",
+         "dur": 0.55,
+         "back": {
+          "at": "p4",
+          "w": "और",
+          "pad": -0.3
+         }
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "p4",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "pri7",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "52% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "p4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s2",
+     "delay": -0.45,
+     "shot": "sneha",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "s2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s2",
+     "w": "$end",
+     "pad": 0.15,
+     "shot": "meetsp",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ket",
+       "on": {
+        "at": "s2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "s2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "s2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "f1",
+     "delay": -0.45,
+     "shot": "pos7",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s2",
+       "on": {
+        "at": "f1",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "s3",
+       "on": {
+        "at": "f1",
+        "w": "return",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "f1",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "notice",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "new",
+       "on": {
+        "at": "f1",
+        "w": "बदल",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.65,
+     "shot": "duovp",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "g1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "g1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "w": "एक",
+     "pad": -0.2,
+     "shot": "form7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "r1",
+       "on": {
+        "at": "g1",
+        "w": "बिल",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "w": "और",
+     "pad": -0.15,
+     "shot": "pos7",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s1",
+       "on": {
+        "at": "g1",
+        "w": "बिल",
+        "pad": -0.05,
+        "n": 2
+       }
+      },
+      {
+       "k": "state",
+       "n": "s2",
+       "on": {
+        "at": "g1",
+        "w": "बिना",
+        "pad": 0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "delay": -0.45,
+     "shot": "serve7",
+     "z": [
+      1,
+      1.09
+     ],
+     "o": "50% 37%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "g2",
+         "w": "$end",
+         "pad": 0.0,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
