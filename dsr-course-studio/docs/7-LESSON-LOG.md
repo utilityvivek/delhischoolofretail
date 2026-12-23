@@ -32,5 +32,6 @@ Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer,
 | # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
 |---|---|---|---|---|---|---|---|
 | 1 | Sell Benefits, Not Features (`sell-benefits-not-features`) | Nikhil, Sharma ji | everything he said was right, and the customer still left | a pen circle and a question mark on the brochure; that same morning Sharma ji had burnt his tea pan | brochure, electric kettle | "Paani jaldi boil hota hai, sir. Jisse aapko, chai ke liye zyada wait nahi karna padta." | a perfect answer that hides the need, a customer too shy to ask, a secret told at the end |
+| 2 | Suggesting the Right Product (`suggest-the-right-product`) | Nikhil, Mohan ji, Anjali | new shoes in a box; a father looks at them every morning and closes the box again | the shoes were for the guard Nikhil greets every day: "Maine unse, sirf size poocha tha." | shoe box, taped old shoes | "Aaj poore din, mujhe apne shoes, ek baar bhi yaad nahi aaye." | a gift that hurts, a promise kept, the right question lets the customer find the answer herself |
 
-Getting tired here too: Sharma ji coming back days later (UPI, Cards, and this lesson). Use another customer next.
+Getting tired here too: Sharma ji coming back days later (UPI, Cards, and this lesson). Use another customer next. Also: a customer who comes back with the product (both lessons so far); a secret between Nikhil and an older man.

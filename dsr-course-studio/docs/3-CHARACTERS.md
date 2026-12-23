@@ -37,3 +37,6 @@ only ever a hand or a back, never one of the cast.
 ## New facts from "Selling Without Pressure"
 - **Nikhil** (lead of the course): in his first week a customer asked something he could not answer; since then he learnt product brochures by heart every night. Now he says one benefit that fits the customer. At home: `nikhome` in `kit/swp1.py` (green T-shirt, no badge).
 - **Sharma ji**: forgets the tea on the gas; burnt a pan, and told nobody at home but Nikhil. Bought the electric kettle.
+- **Mohan ji** (`mohan`; build him with `guard(...)` in `kit/swp2.py`; voice Danish `xZp4zaaBzoWhWxxrcAij`): security guard at Mall Gate 1, blue uniform, cap, grey moustache. Says "Good morning, beta" to Nikhil every day. Hides small troubles from his daughter. Wears the black cushioned shoes now.
+- **Anjali** (`anjali`, voice Shivani): Mohan ji's daughter. Gave him white shoes as a gift, then exchanged them for the right ones. She does not know that he had talked to Nikhil.
+- **Nikhil** loves the white best-seller shoes himself. He keeps a promise, and now asks 2 questions before he suggests anything.
