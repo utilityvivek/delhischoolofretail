@@ -51,6 +51,8 @@ class Mix:
     def tune(self, name, a, b, rms=-27, start=0., fin=.8, fout=1.2):
         """a piece of music from `start` seconds into the file"""
         x, _, _, r = self.load(f'music/{name}.mp3'); x = x[:, int(start * SR):int((start + b - a) * SR)]
+        k = SR; q = sum(np.sqrt((x[:, i:i + k] ** 2).mean()) < r * .06 for i in range(0, x.shape[1] - k, k)); short = (b - a) - x.shape[1] / SR
+        if q > 2 or short > 1: print(f'CHECK {name}: {q} silent seconds, {max(0, short):.1f} s missing at the end')   # a generated piece can start with a long silence
         self.add(self.music, self.fade(x, fin, fout) * db(rms) / r, a); self.log.append((round(a, 2), name + ' music', rms))
     def repeat(self, name, at, about):
         """play roughly `about` seconds twice, jumping back near `at` where the music matches itself best"""

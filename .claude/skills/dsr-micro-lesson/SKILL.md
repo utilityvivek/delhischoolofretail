@@ -445,6 +445,7 @@ Everything on screen is 3D: products and hands close up, the store, and the cast
    Always run `draft` for every shot first (about 15 s each, four at a time), look at all of them, then `full` in the background: about 1 hour for 22 set-ups.
    A `thing` that slides is rendered where its arm shows most (furthest from the edge it enters by), so moving it never shows a cut arm; then run
    `kit/softshadow.py <shot> <name>` on hands with a shadow. `peelseq` is for real movement on its own (30 frames, 1.5 s). Two shots at a time, two threads each.
+   The store's own payment app is `tablet` in `kit/sets.py`. A cheat in a story is only ever a hand and a voice, never one of the cast.
 4. **Edit**: a `shots` scene in `dialogue.json` (`src/scenes/Shots.tsx`): cuts, taps, ticks, moods and gestures each hang on a word. A set-up can be used many times.
    Copy the finished shot folders to `public/lessons/<slug>/3d/` (not in git) before rendering.
 5. About 60% of the time shows the job through the employee's eyes, the rest shows faces. Lime only marks where to look.
