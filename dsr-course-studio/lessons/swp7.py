@@ -132,7 +132,7 @@ SHOTS = [
  shot(A('r6', pad=-.45), 'rohc', (1, 1.05), '50% 42%', [RO((far('r6'), 'smile'))]),
  shot(A('r6', E, .12), 'boxes', (1.10, 1.17), '80% 60%', [st('in', far('r6')), st('ing', A('r6', E, .55), A('r6', E, .82))]),
  # the practice
- shot(A('h1', pad=-.55), 'saleS', (1.04, 1.08), '50% 40%', [RO((far('h1'), 'warm')), SN((far('h1'), 'warm'))], fade=True),
+ shot(A('h1', pad=-.55), 'rohc', (1.06, 1.12), '50% 42%', [RO((far('h1'), 'warm'), (A('h1', 'soft', .0), 'smile'))], fade=True),   # not a picture with the ring on its stand: Arjun has just bought it
  shot(A('h1', 'Product', -.30), 'plan', (1.10, 1.14), '0% 0%', [st('p1', A('h1', 'मत', -.10)), st('p2', A('h1', 'छोटा', -.10))]),
  # one big question
  shot(A('i1', pad=-.65), 'benB', (1, 1.05), '60% 50%', (), [chip(A('i1', pad=-.35), 'Agli subah', A('i1', 'और', -.30))], fade=True),
