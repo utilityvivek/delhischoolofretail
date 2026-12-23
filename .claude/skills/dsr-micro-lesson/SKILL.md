@@ -470,6 +470,7 @@ Everything on screen is 3D: products and hands close up, the store, and the cast
    The store's own payment app is `tablet` in `kit/sets.py`. A cheat in a story is only ever a hand and a voice, never one of the cast.
    Notes: the ₹500 teaching note (`tex-cash-and-suspect-notes.mjs`, `bn()` in `cash_notes.py`) is a drawing marked SAMPLE; never put a finger or a number on Gandhi ji's face.
    `BODY=1` with a person's name renders only that body again (about 40 s), for a changed prop in the hand. `softshadow.py` needs the kit's own Python.
+   A hand never moves past the place it was photographed, away from its own edge (no negative `x` for an arm from the right): the arm would end in a straight cut. Check moving hands in a strip of frames, not in one still.
 4. **Edit**: a `shots` scene in `dialogue.json` (`src/scenes/Shots.tsx`): cuts, taps, ticks, moods and gestures each hang on a word. A set-up can be used many times.
    Copy the finished shot folders to `public/lessons/<slug>/3d/` (not in git) before rendering.
 5. About 60% of the time shows the job through the employee's eyes, the rest shows faces. Lime only marks where to look.
