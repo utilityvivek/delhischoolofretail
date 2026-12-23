@@ -34,21 +34,24 @@ Things to know about the kit:
 - `s.thing(name, root, states, catch=..., full=True)` is a hand or object that moves. It is photographed where its arm shows most. In the edit it may only move **towards** the edge it comes from (an arm from the right: x of 0 or more).
 - `s.state(name, objects, fn)` changes something in the set. Give it every object when a shadow changes. List `thing` before the `state` that puts the same object down.
 - A `state` that brings in an object with a soft shadow: give it the whole set (`s.all()`), or a faint square shows around the object.
-- `s.gone = {objects}` hides things completely. Drafts ignore it.
+- `s.gone = {objects}` hides things completely. In `kit/swp5.py` a draft hides them too, and `ST=open ... swp5.py draft 1 veep` drafts one opened state (`videos/shots/draft/veep-open.png`): look at every state before the full photo.
 - An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
-- `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (40 s), with its gestures. For a shot copied from an older lesson, link that lesson's name to your own shot folder and set `SHOTS` to the folder with the link, so the old lesson is not touched.
+- `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (15 to 40 s), with its gestures. **Never leave out the `<person>`**: without it the background is photographed too and the positions of the face are lost from `shot.json`. For a shot copied from an older lesson, link that lesson's name to your own shot folder and set `SHOTS` to the folder with the link, so the old lesson is not touched.
 - A speaking mouth takes its smile from the FIRST mood in the list of `s.person`. For a sad or serious line, make a set-up of its own that starts with `sad` (`niks` in `kit/swp3.py`), or the person smiles while saying sorry.
 - A `state` that is listed before `s.background` also changes the background. List it after, or photograph `bg` again on its own.
+- Steam or smoke that passes in front of a person leaves speckles in the person's layer. Photograph the body on its own with the steam hidden (`hosp` in `kit/swp5.py`).
 - When a picture has another name than the voice (`nikhilstaff` speaks with `nikhil`), add it to `tools/voice-of.json`. Without that the lips stay shut.
 
 **Faster from Lesson 5 of "Selling Without Pressure"** (pictures are about 30 of the minutes a lesson takes):
 - The owner allowed 2 helper sessions ("Use 2 helpers"). Push the drafted kit file first. Each helper gets its own list of set-ups, works from that commit, runs only `setup.sh` and `lane.sh`, and pushes only its own `videos/shots/<slug>/<shot>` folders to a branch of its own. It records no voices, writes no story, and never touches `main` or another Claude's branch. Fetch the folders from those branches, then look at every picture as usual.
-- Eyes, mouths and heads are 40% of the picture time and do not depend on the background. For a close-up that exists with today's body and the same camera, link the folder and photograph only `bg` again.
+- Eyes, mouths and heads are 40% of the picture time and do not depend on the background. For a close-up that exists with today's body and the same camera, copy it with `tools/reuse.sh`, photograph only `bg` again, and look at `tools/facecheck.py <slug> <shot>:<person>:<mood>` (the person put together, and the neck and chest large).
+- Give the slowest set-ups (people who speak, 3 to 5 minutes) to the helpers first and let them push every shot as soon as it is finished. Fetch single folders (`git checkout FETCH_HEAD -- .../<shot>`), never the whole lesson folder: that would bring back an older version of a shot corrected here.
 
 ## 5. Edit
 - Write `SHOTS` in the lesson script. Everything hangs on words, so the timing follows the voice. The words of `lessonkit.py` are explained at its top.
 - `python3 lessons/<kit name>.py && (cd videos && python3 scripts/dialogue.py <slug>)`, then `bash tools/timing.sh <slug>`.
+- How a zoom works: the set and its states grow by .6 of the zoom, people by 1, a moving hand by 1.25. So a product in a hand looks bigger than the same product on the table: give `thing(..., d=.6)` when the two are compared. A person **behind a counter**: put the zoom's centre on the counter's edge (`'50% 79%'` in `veep`), or the shirt slides over the counter.
 - `bash tools/stills.sh <slug>`: one still per shot. Look for: hidden text, wrong amounts, a face that does not fit the line, © over text.
 - `bash tools/moments.sh <slug> b2+0.3 b2+0.6 ...` for **every moving hand**: arrival, work, leaving. This is where the flaws are.
 

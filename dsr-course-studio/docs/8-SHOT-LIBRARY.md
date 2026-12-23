@@ -104,6 +104,31 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sheet8` | - | pen, pen2, s1, s2, s3, s4 | - | - |
 | `tiffin` | - | full | - | - |
 
+## its-too-expensive
+
+![its-too-expensive](shots/its-too-expensive.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `arjc` | **arjun** (speaks, calm, worry, warm) | - | - | - |
+| `bagf` | - | - | - | - |
+| `cards` | - | k1, k2, k3 | - | - |
+| `cmp` | - | ml | - | - |
+| `flsk` | - | - | - | - |
+| `gulc` | - | on, open, put | - | - |
+| `hosp` | **snehan** (warm, smile) | - | - | - |
+| `offr` | - | put | - | - |
+| `plan` | - | p1, p2, p3, p4 | - | - |
+| `ritu` | **ritu** (speaks, calm, warm, worry, stern, sad) | - | - | - |
+| `saleG` | **ritu** (warm, smile); **mohan** (warm, smile) | - | - | - |
+| `saleS` | **ritu** (warm, calm, worry); **sneha** (calm, warm, worry) | - | - | - |
+| `samw` | - | c1, c2, hot | - | - |
+| `snec` | **sneha** (speaks, calm, warm, smile) | - | - | - |
+| `sneh` | **snehan** (speaks, calm, warm, sad, smile) | - | - | - |
+| `veec` | **veer** (speaks, calm, warm, smile, worry) | - | - | - |
+| `veeh` | **veerh** (speaks, warm, calm, smile) | - | - | - |
+| `veep` | **veer** (speaks, calm, warm, worry, smile) | open | - | - |
+
 ## mrp-rounding-discounts
 
 ![mrp-rounding-discounts](shots/mrp-rounding-discounts.jpg)

@@ -9,11 +9,11 @@ home, ward = S('i2', -.6), E('v6', 1.95)
 # ---- rooms
 bed('store', .2, home, -50); bed('night', home, ward, -50); bed('hospital', ward - .2, m.total, -40)
 # ---- a full money bank
-hit('coinspour', .05, -24); hit('put', S('b2', -.2), -30); hit('put', W('b2', 'तुरंत', .55), -26)
+hit('coinspour', .05, -24); hit('put', S('b2', -.2), -30); hit('put', W('b2', 'तुरंत', .88), -26)
 # ---- the morning
 hit('steps', S('c1', -.45), -30, 1.4); hit('put', W('r1', 'bottle', .15), -28); hit('steps', S('c2', -.35), -31, 1.4)
 # ---- the evening
-hit('gullakput', S('d1', -.75), -19); hit('put', W('d2', 'steel', .35), -25); hit('coinspour', W('v2', 'पैसे', -.15), -24)
+hit('gullakput', S('d1', -.75), -19); hit('put', W('d2', 'steel', .70), -25); hit('coinspour', W('v2', 'पैसे', -.15), -24)
 # ---- one wall, two walls, hot tea
 hit('tag', W('r2', 'एक', -.10), -26); hit('tag', W('r2', 'दो', -.10), -26); hit('chaipour', W('r2', 'चाय', -.10), -29, 1.6)
 # ---- three answers

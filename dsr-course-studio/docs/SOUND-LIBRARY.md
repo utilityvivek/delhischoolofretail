@@ -65,6 +65,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **cupdown**: A ceramic tea cup set down gently on a wooden table, one soft clink
 - effect **lockerdoor**: A small metal locker door closes softly in a quiet staff room, close-mic
 
+## its-too-expensive
+
+- music **tooquick** (46 s): Light, warm, gently curious instrumental, A minor moving to C major, 92 bpm. Soft marimba, muted nylon guitar, pizzicato cello, light brushes, upright bass. A polite person with a good heart answers too quickly. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.
+- music **gullak** (42 s): Tender, innocent instrumental about a small boy with a clay money bank, D major, 84 bpm. Music box, nylon guitar, felt piano, soft bansuri flute, warm cello. One simple melody that is easy to remember, playful at first, then deeply moving, with one clear final chord. Starts immediately at full level, no silent intro. No vocals.
+- music **threeanswers** (45 s): Calm, friendly, confident instrumental for a clear explanation in three steps, G major, 96 bpm. Felt piano pattern, muted electric guitar, marimba, upright bass, light brushes, soft cello. Quiet optimism of a person who has understood how to do it well. Starts immediately at full level, no silent intro. Even energy, restrained, elegant, modern. Leaves room for a speaking voice. No vocals.
+- effect **gullakput**: A clay money bank full of coins is put down on a wooden counter, one soft thud, a few coins rattle inside, close, dry, no voices
+- effect **coinspour**: A small handful of coins poured out of a clay pot onto a wooden counter, short, close, dry, no voices
+- effect **hospital**: Quiet hospital corridor in the middle of the night, very soft room tone, one gentle distant monitor beep now and then, no voices, no footsteps
+
 ## mrp-rounding-discounts
 
 - music **unfair** (50 s): Curious, slightly uneasy, elegant instrumental, D minor, 96 bpm. Pizzicato strings, muted piano, soft bass, a small ticking woodblock. Two things that should be equal are not. Starts immediately at full level, no silent intro. Restrained, premium. Leaves room for a speaking voice. No vocals.
