@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस notebook में, सिर्फ़ छह lines हैं। पाँच lines, डर में लिखी गई थीं। और छठी line, सबसे आख़िर में। [pause] [calm] प्रिया ने, stock room में, अकेले जाना बंद कर दिया था। [pause] [serious] वहाँ, एक senior ने, उसकी मर्ज़ी के बिना, उसे touch किया था। प्रिया ने मना किया। तो उसने कहा, आपकी बात, कौन मानेगा? [pause] [calm] प्रिया ने, यह बात किसी को नहीं बताई। पर उस रात, उसने अपनी notebook में, पाँच lines लिखीं।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Date. Time. जगह। उस person ने, क्या कहा, और क्या किया। और आस-पास, कौन था। [pause] [calm] एक हफ़्ता गया। फिर एक महीना। फिर, दो महीने। [pause] [calm] अठासीवें दिन, प्रिया ने, वो notebook, रितु को दिखाई।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[calm] अब शायद, बहुत late हो गया है।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[confident] नहीं, प्रिया। Law, तीन महीने का time देता है। और आज, अठासीवाँ दिन है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Complaint, incident के बाद, तीन महीने के अंदर कीजिए। अगर कोई serious reason हो, तो committee, तीन महीने तक, और time दे सकती है। [pause] [calm] वो names, staff room की wall पर थे। चाय के shelf के पास। दो साल से। बस, किसी ने पढ़े नहीं थे। [pause] [confident] जहाँ, दस या उससे ज़्यादा staff हैं, वहाँ Internal Committee होनी ज़रूरी है। उससे कम staff हैं, तो district की, Local Committee में, complaint कीजिए। [pause] [confident] Complaint, online भी कर सकते हैं। SHe-Box पर। और अगर, अभी danger है, तो पहले, एक सौ बारह पर, call कीजिए।"
+  },
+  "priya2": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[calm] पर committee में, कौन है? हमें तो, किसी ने बताया ही नहीं। [pause] [calm] Ma'am, मेरे पास, कोई proof नहीं है। सिर्फ़, यह पाँच lines हैं।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उसी दिन, प्रिया, committee की, सुनीता Ma'am से मिली। [pause] [calm] उस रात, प्रिया ने, notebook में, छठी line लिखी।"
+  },
+  "sunita": {
+   "voice": "bbVWMUlw1NDnUfF7QeBO",
+   "text": "[warmly] सबसे पहले, एक बात। यह, आपकी ग़लती नहीं है। [pause] [calm] Inquiry करना, हमारा काम है। और complaint लिखने में, मैं आपकी help करूँगी।"
+  },
+  "priya3": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] आज, किसी ने, मेरी बात मानी।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपने staff area में, committee के दो names ढूँढिए। और उनके phone numbers, अपने पास लिखिए। [pause] [warmly] और अगर names, वहाँ नहीं हैं, तो आज ही, अपने manager से पूछिए, क्यों नहीं हैं।"
+  }
+ },
+ "sfx": {
+  "notebook": {
+   "text": "a small notebook is opened and one page is turned, close, quiet room, no voices",
+   "seconds": 1.4
+  }
+ },
+ "music": {
+  "fivelines": {
+   "text": "Instrumental, no vocals. Something kept secret: sparse felt piano, very soft low strings, lots of space, in F minor, 64 bpm. Tender and restrained, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "day88": {
+   "text": "Instrumental, no vocals. There is still time: soft ticking pulse, muted guitar, hopeful low piano, in G minor moving to B-flat major, 92 bpm. Focused, slowly brightening. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 60
+  },
+  "sixthline": {
+   "text": "Instrumental, no vocals. Someone was believed: warm piano and cello, gentle strings slowly growing, in E-flat major, 74 bpm, deeply moving, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

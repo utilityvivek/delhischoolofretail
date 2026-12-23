@@ -97,6 +97,18 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 |---|---|---|---|---|
 | `sheet` | - | pen | - | - |
 
+## customer-line
+
+![customer-line](shots/customer-line.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card3` | - | cb0, cp1, cp2, cp3, cw1, lw0, lw1, lw2, lw3, pen, rq0, rq1, rq2, rq3, sd2, sd3, sd4, sq0, sq1, sq2, sq3, zs1, zs2 | - | - |
+| `har3` | **harpreet** (speaks, calm, stern) | man | - | - |
+| `hr3` | **harpreet** (speaks, calm, warm); **ritu** (speaks, worry, sad, calm) | - | - | - |
+| `mee3` | **meera** (speaks, calm, warm, smile); **harpreet** (calm, warm, smile) | - | - | - |
+| `rit3` | **priya** (calm, warm); **ritu** (speaks, smile, worry, calm) | man, two | - | - |
+
 ## fair-roster
 
 ![fair-roster](shots/fair-roster.jpg)
@@ -110,6 +122,19 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `seven4` | - | red | - | - |
 | `sheet4` | - | ft0, ft1, hr0, hr1, hr2, hr3, hrc, ng0, ng1, ng2, nr0, nr1, nr2, pen, ro0, ro1, rt1, rt2, rt3, rt4 | - | - |
 | `tabl` | - | both, one | - | - |
+
+## first-hour
+
+![first-hour](shots/first-hour.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card6` | - | gd0, gd1, gd2, gd3, nn1, nn2, pen, sf0, sf1, sf2, sf3, sf4, sf5, si1, si2, xx0, xx1, xx2, xx3 | - | - |
+| `clo6` | - | - | - | back (24) |
+| `kic6` | **kiran** (calm, smile) | - | - | - |
+| `kir6` | **vikram** (speaks, worry, calm, warm); **kiran** (speaks, worry, sad, calm, warm, smile) | t610 | - | - |
+| `roo6` | **kiran** (worry, sad) | man | - | - |
+| `sun6` | **kiran** (calm); **sunita** (calm, warm) | - | - | - |
 
 ## five-minute-huddle
 
@@ -162,6 +187,30 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `phon6` | **rohit** (calm, worry); **kavita** (calm, worry, sad) | - | - | - |
 | `talk6` | **nehasup** (speaks, calm, warm, sad); **rohit** (speaks, calm, sad, worry, warm) | - | - | - |
 
+## if-it-happens
+
+![if-it-happens](shots/if-it-happens.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card4` | - | dn30, dn60, dn7, dn88, gm0, gm1, gm2, ig0, ig1, ig2, no0, no1, no2, no3, no4, no5, no6, pen, sx1, sx2, tl0, tl1, tl2 | - | - |
+| `hom4` | **priyahome** (worry, sad, calm, warm, smile) | - | - | - |
+| `post4` | - | cm1 | - | - |
+| `pri4` | **priya** (worry, sad) | man | - | - |
+| `rit4` | **priya** (speaks, sad, worry, calm); **ritu** (speaks, worry, calm) | - | - | - |
+| `sun4` | **priya** (speaks, worry, sad, calm); **sunita** (speaks, calm, warm) | - | - | - |
+
+## if-you-see
+
+![if-you-see](shots/if-you-see.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card5` | - | dg0, dg1, dg2, dg3, ex0, ex1, ex2, ex3, ex4, is0, is1, is2, is3, is4, mt0, mt1, mt2, pen | - | - |
+| `four5` | **rohit** (calm, smile); **priya** (calm, smile); **ritu** (worry, calm, smile); **simran** (calm, smile); **nikhilstaff** (calm, smile) | all, man | - | - |
+| `two5` | **nikhilstaff** (speaks, stern, worry, calm, warm); **simran** (speaks, sad, calm) | - | - | - |
+| `ven5` | **simran** (worry, sad, calm); **nikhilstaff** (speaks, calm) | man, two | - | - |
+
 ## keep-people
 
 ![keep-people](shots/keep-people.jpg)
@@ -175,6 +224,20 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sim9` | **simran** (calm, sad, worry) | - | - | - |
 | `stop9` | **simran** (worry, sad, smile) | cab | - | - |
 | `tea9` | **nehasup** (speaks, warm, calm); **simran** (speaks, calm, sad, worry, smile) | - | - | - |
+
+## law-counts
+
+![law-counts](shots/law-counts.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card2` | - | bs0, bs1, bs2, bs3, k1a, k1b, k2a, k2b, k3a, k3b, k4a, k4b, k5a, k5b, k6a, k6b, k7a, k7b, k8a, kf4, kf5, pen | - | - |
+| `ent2` | **sneha** (stern, sad) | - | - | - |
+| `pho2` | - | - | phone, phone-nm1, phone-nm2, phone-nm3 | - |
+| `sneh2` | **sneha** (speaks, sad, stern, calm); **vikram** (speaks, worry, calm, warm) | - | - | - |
+| `tab2` | - | c3, c7, c8 | - | - |
+| `vik2` | **vikram** (speaks, calm, warm, worry); **nikhilstaff** (speaks, calm, worry) | - | - | - |
+| `wom2` | **simran** (calm, smile); **meera** (calm, smile); **priya** (calm, smile); **maa** (calm, smile) | - | - | - |
 
 ## mrp-rounding-discounts
 
@@ -228,6 +291,17 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sound` | - | on | - | - |
 | `wide` | **rohit** (calm) | - | - | - |
 | `wide2` | **rohit** (warm); **neha** (warm) | ten | - | - |
+
+## respect-floor
+
+![respect-floor](shots/respect-floor.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card1` | - | ci0, ci1, ci2, ci3, ci4, ci5, ci6, pen, rf0, rf1, rf2, rf3, rf4, rt0, rt1, rt2, ru0, ru1 | - | - |
+| `fun1` | **rohit** (speaks, smile, calm, sad, warm); **simran** (speaks, smile, sad, calm, worry) | disp | - | - |
+| `team1` | **ritu** (smile, sad); **kiran** (smile, sad, worry); **simran** (smile, sad); **rohit** (speaks, smile, calm); **priya** (smile, sad); **nikhilstaff** (smile, worry) | - | - | - |
+| `wa1` | - | - | phone, phone-wg1, phone-wg2, phone-wg3, phone-wp0 | - |
 
 ## returns-without-a-fight
 

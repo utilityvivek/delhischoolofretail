@@ -1,0 +1,60 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शाम, पाँच बजकर दस minute पर, विक्रम के पास, एक complaint आई। [pause] [serious] अगले एक घंटे में, उन्होंने, तीन अच्छे काम किए। और वो तीनों, ग़लत थे। [pause] [calm] विक्रम, किरण की help करना चाहते थे। इसलिए उन्होंने, सबसे पहले, सब कुछ check करना चाहा। [pause] [calm] दूसरा काम। उन्होंने, दोनों को, एक ही room में बुलाया। ताकि बात, वहीं settle हो जाए। [pause] [serious] अब किरण, उसी person के सामने थी, जिससे वो डरती थी। [pause] [calm] तीसरा काम। उन्होंने, किरण की shift बदल दी। ताकि वो safe रहे। पर नई shift में, उसका incentive, आधा हो गया।"
+  },
+  "kiran": {
+   "voice": "ALCIIw5qAlLDox8iBl0U",
+   "text": "[calm] Sir, एक senior, मुझे रोज़, personal messages भेजते हैं। मैंने, कई बार मना किया है। [pause] [calm] Sir, काश, मैंने आपको, बताया ही नहीं होता।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] क्या आप sure हैं? शायद, वो सिर्फ़ joke कर रहे थे।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] छह बजकर दस minute पर, किरण ने, सिर्फ़ एक line कही। [pause] [calm] अब घड़ी को, वापस, पाँच बजकर दस minute पर ले चलते हैं। [pause] [confident] Step one. सिर्फ़ सुनिए। उन्हें, बीच में मत रोकिए। और फिर, thank you कहिए।"
+  },
+  "vikram2": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[warmly] मुझे बताने के लिए, thank you. यह, आसान नहीं था। अब आप, अकेली नहीं हैं।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Step two. पूछिए, कि क्या वो, अभी safe हैं। और उन्हें, उस person के साथ, अकेला मत छोड़िए। [pause] [confident] Step three. Investigate मत कीजिए। Judge मत कीजिए। और settle मत करवाइए। यह सब, committee का काम है। [pause] [serious] Step four. कोई revenge नहीं। कोई punishment नहीं। और उनकी request के बिना, उनकी shift, मत बदलिए। [pause] [confident] Step five. उसी दिन, complaint को, committee तक पहुँचाइए। Law के हिसाब से, inquiry, नब्बे दिनों में, पूरी होनी चाहिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस बार, छह बजकर दस minute पर, किरण, committee की सुनीता Ma'am के साथ थी। Shift वही थी। Counter भी, वही था। [pause] [warmly] उस एक घंटे में, विक्रम ने, सबसे कम बोला। और सबसे ज़्यादा help की।"
+  },
+  "kiran2": {
+   "voice": "ALCIIw5qAlLDox8iBl0U",
+   "text": "[warmly] Thank you, Sir. आपने मुझसे, proof नहीं माँगा।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] अपने colleague के साथ, complaint के, पहले पाँच minute का, role play कीजिए। [pause] [warmly] क्योंकि पहला घंटा, investigation का नहीं होता। वो, trust का होता है।"
+  }
+ },
+ "sfx": {
+  "clockback": {
+   "text": "an old wall clock winds backwards quickly, fast ticking in reverse, then stops with one soft click, no voices",
+   "seconds": 2.4
+  }
+ },
+ "music": {
+  "threewrong": {
+   "text": "Instrumental, no vocals. A helpful person makes things worse: hurried soft piano, ticking percussion, uneasy low strings, in B-flat minor, 100 bpm. Tense but human. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "again510": {
+   "text": "Instrumental, no vocals. The same hour, done right: calm steady guitar, warm bass, soft brushes, in F major, 86 bpm. Clear and patient. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 66
+  },
+  "trusthour": {
+   "text": "Instrumental, no vocals. Trust: warm piano, strings and nylon guitar slowly growing, in D-flat major, 78 bpm, tender, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 48
+  }
+ }
+}

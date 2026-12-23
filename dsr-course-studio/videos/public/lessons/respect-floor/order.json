@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Team के group पर, रोहित ने, एक joke भेजा। सब हँसे। सिमरन भी हँसी। [pause] [serious] और दो minute बाद, सिमरन ने, वो group छोड़ दिया। [pause] [calm] अगर वो हँस रही थी, तो उसने group क्यों छोड़ा? [pause] [calm] रोहित, team का सबसे funny person था। उसे लगता था, कि jokes से, नए लोग भी, जल्दी team का part बन जाते हैं। [pause] [calm] सुबह, उसने सबके सामने कहा था। [pause] [calm] Lunch में, उसने सिमरन के कंधे पर, हाथ रखा। और शाम को, सिमरन की photo पर, एक funny sticker लगाकर, group में भेज दिया। [pause] [calm] तीनों बार, सिमरन हँसी।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] वाह सिमरन! आज तो, आप heroine लग रही हैं!"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले दिन, नेहा ने, सबको एक-एक chit दी। [pause] [calm] छह लोग। छह chits. नेहा ने, पढ़ना शुरू किया। [pause] [serious] पहली chit. मेरे looks पर comments. दूसरी chit. वही बात। तीसरी। चौथी। पाँचवीं। हर chit पर, वही बात। [pause] [calm] छठी chit, रोहित की थी। उस पर लिखा था, कुछ नहीं। यहाँ, सब ख़ुश हैं।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] अपना नाम मत लिखिए। सिर्फ़ यह लिखिए, कि हमारी team में, आपको क्या अच्छा नहीं लगता।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] पर, सब तो हँसते थे। [pause] [serious] सिमरन, मुझे लगा, आप ख़ुश हैं। मैंने कभी, पूछा ही नहीं। Sorry. अब, ऐसा नहीं होगा। [pause] [warmly] और, आपका आज का display, बहुत अच्छा बना है।"
+  },
+  "simran": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[calm] मैं नई थी, रोहित जी। अगर मैं नहीं हँसती, तो मैं अकेली रह जाती।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] हँसी का मतलब, हमेशा हाँ नहीं होता। Respect का test, यह नहीं है, कि आपका मतलब क्या था। Test यह है, कि सामने वाले को, कैसा लगा। [pause] [confident] चार जगह, ध्यान रखिए। एक। Jokes. किसी की body, looks, या personal life पर, joke मत कीजिए। [pause] [confident] दो। Touch. किसी को, पूछे बिना, touch मत कीजिए। Hello, या namaste, काफ़ी है। [pause] [confident] तीन। Comments. Looks पर नहीं, काम पर comment कीजिए। [pause] [confident] चार। WhatsApp. Team group में, सिर्फ़ काम की बातें। और किसी की photo, उनकी permission के बिना, कभी मत भेजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शाम को, रोहित, सिमरन के पास आया। [pause] [warmly] इस बार, सिमरन, सच में हँसी।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपनी team के लिए, respect का एक rule लिखिए। [pause] [warmly] और अगली बार, जब सब हँस रहे हों, तो एक बार देखिए। कौन, सिर्फ़ साथ देने के लिए, हँस रहा है।"
+  }
+ },
+ "sfx": {
+  "laugh": {
+   "text": "a small group of five young colleagues share a short natural laugh in a room, medium distance, ends quickly, no words",
+   "seconds": 2.2
+  },
+  "chit": {
+   "text": "a small folded paper slip is unfolded, close, clean, dry paper, no voices",
+   "seconds": 0.9
+  },
+  "leave": {
+   "text": "a soft low digital blip as someone leaves a chat, short, clean, slightly sad",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "group": {
+   "text": "Instrumental, no vocals. A cheerful team chat with something slightly wrong underneath: light pizzicato and hand claps over one uneasy low piano note, in E minor, 98 bpm. Curious, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "chits": {
+   "text": "Instrumental, no vocals. A truth read out paper by paper: sparse felt piano, soft clock-like marimba, low warm cello, in B minor, 80 bpm. Quiet and honest. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "reallaugh": {
+   "text": "Instrumental, no vocals. Respect returns to a team: nylon guitar, warm piano, light brushes slowly growing, in D major, 90 bpm, sincere and bright, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 60
+  }
+ }
+}

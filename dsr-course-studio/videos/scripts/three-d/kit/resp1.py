@@ -21,7 +21,7 @@ def demo(x0=-.95, x1=.95): box('dmt', (x1 - x0, .95, .09), ((x0 + x1) / 2, -1.05
 def phand(who, file, at=(.19, -1.2, .02), k=1.28): h = handrig(who, 'grip', (-1, .08, .12), (0, 1, .05), -1, bend=(.30, .1, .8)); h.location = at; h.scale = (k,) * 3; ph, c = phone(file, h); ph.location = (-.175, -.085, .045); return h
 
 def wa1(): # the team's group
-    s = S_(); storefloor(-3); studio((0, 0, .4), .8); area((-1.4, -2.6, 1.6), (0, -1.1, .1), 1.2, 34, '#FFE3BC'); world(.30); look((.0, -3.4, .20), (.03, -1.1, .08), 66, (0, -1.2, .1), .7); h = phand('simran', 'wg0'); s.background(1280); s.thing('phone', h, {q: (lambda q=q: swap(MATS['phs'], q)) for q in ('wg1', 'wg2', 'wg3', 'wp0')}, sharp=True); s.run(ONLY)
+    s = S_(); storefloor(-3); studio((0, 0, .4), .8); area((-1.4, -2.6, 1.6), (0, -1.1, .1), 1.2, 34, '#FFE3BC'); world(.30); look((.0, -3.4, .20), (.03, -1.1, .08), 66, (0, -1.2, .1), .7); h = phand('simran', 'wg0'); MATS['phs'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .42; s.background(1280); s.thing('phone', h, {q: (lambda q=q: swap(MATS['phs'], q)) for q in ('wg1', 'wg2', 'wg3', 'wp0')}, sharp=True); s.run(ONLY)
 def team1(): # everybody laughs
     s = S_(); storefloor(-4); studio((0, 0, 1.0), 1.25); area((0, -7, 4), (0, 0, -.5), 6, 260, '#FFF3E0'); world(.40); s.background(1920)
     for n, x, y, yaw, arms in (('ritu', -1.92, 1.35, 6, ('down', 'down')), ('kiran', 1.84, 1.35, -6, ('down', 'down')), ('simran', -.98, .10, 8, ('clasp', 'clasp')), ('rohit', .90, .05, -8, ('down', 'explain')), ('priya', -2.78, 0, 16, ('clasp', 'clasp')), (NK, 2.72, 0, -16, ('down', 'down'))): s.person(person(n, (x, y, 0), yaw, full=y < 1, arms=arms, happy=.6), n == 'rohit', ('smile', 'calm', 'sad', 'worry'))

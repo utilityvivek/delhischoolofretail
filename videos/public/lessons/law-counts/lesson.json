@@ -2856,13 +2856,24 @@
     {
      "at": "e2",
      "delay": -1.1,
-     "shot": "nikb7",
+     "shot": "vik2",
      "z": [
-      1,
-      1.05
+      1.1,
+      1.15
      ],
-     "o": "50% 42%",
+     "o": "90% 36%",
      "items": [
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "e2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      },
       {
        "k": "who",
        "n": "nikhilstaff",
@@ -2870,7 +2881,7 @@
         {
          "at": "e2",
          "delay": -3,
-         "m": "sad"
+         "m": "worry"
         }
        ],
        "as": "nikhil"
@@ -3231,7 +3242,7 @@
       },
       {
        "k": "who",
-       "n": "ritu",
+       "n": "nikhilstaff",
        "moods": [
         {
          "at": "f4",
@@ -3253,7 +3264,7 @@
       },
       {
        "k": "who",
-       "n": "nikhilstaff",
+       "n": "ritu",
        "moods": [
         {
          "at": "f4",
