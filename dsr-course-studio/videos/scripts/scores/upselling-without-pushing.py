@@ -15,7 +15,7 @@ hit('tag', S('b3', -.2), -27); hit('put', W('b3', 'mixer', .1), -27); hit('boxpu
 hit('phonebuzz', S('c1', -1.5), -23); hit('boxput', S('c2', -.35), -30)
 # ---- his diary, both models
 hit('fold', S('d1', -.4), -28, .6); [hit('pen', q, -28, .6) for q in (W('d2', 'दोनों', -.1), W('d3', 'difference', -.1), W('d4', 'ख़ुद', -.1))]
-hit('steps', S('e1', -.6), -30, 1.4); hit('put', W('e1', 'दोनों', .0), -26); hit('tag', W('r3', 'छोटी', -.05), -26); hit('tag', W('r4', 'price', -.35), -26)
+hit('steps', S('e1', -.6), -30, 1.4); hit('put', W('e1', 'दोनों', .0), -26); hit('tag', W('r3', 'छोटी', -.05), -26); hit('tag', W('r4', 'seven', -.05), -26)
 hit('boxput', W('e3', 'tiffin', -.05), -23)
 [hit('marker', W('f1', w, -.05), -26, .5) for w in ('product', 'good', 'better', 'तीस')]
 # ---- Maa again

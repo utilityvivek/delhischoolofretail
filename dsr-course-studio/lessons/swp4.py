@@ -76,19 +76,20 @@ SHOTS = [
  shot(A('d2', pad=-.40), 'diary', (1.03, 1.05), '50% 45%', [st('d1', A('d2', 'दोनों', -.05)), thing('pen', 0, 0, [A('d2', 'दोनों', -.1, x=60, y=20, dur=.5)])]),
  shot(A('d2', 'कम', -.30), 'shelf2', (1.10, 1.18), '85% 65%'),
  shot(A('d3', pad=-.45), 'diary', (1.0, 1.03), '50% 50%', [st('d1', far('d3'), A('d3', 'difference', -.05)), st('d2', A('d3', 'difference', -.05)), thing('pen', 60, 20, [A('d3', pad=-.25, x=0, y=315, dur=.5), A('d3', 'difference', -.1, x=70, y=335, dur=.5)])]),
- shot(A('d4', pad=-.45), 'diary', (1.03, 1.06), '50% 55%', [st('d2', far('d4'), A('d4', 'ख़ुद', -.05)), st('d3', A('d4', 'ख़ुद', -.05)), thing('pen', 70, 335, [A('d4', pad=-.25, x=30, y=630, dur=.5), A('d4', E, .1, x=1100, y=640, dur=.8)])]),
+ shot(A('d4', pad=-.45), 'diary', (1.03, 1.06), '50% 55%', [st('d2', far('d4'), A('d4', 'ख़ुद', -.05)), st('d3', A('d4', 'ख़ुद', -.05)), thing('pen', 70, 335, [A('d4', pad=-.25, x=30, y=630, dur=.5), A('d4', 'ख़ुद', -.05, x=230, y=650, dur=.5), A('d4', E, .1, x=1100, y=640, dur=.8)])]),
  # both models
  shot(A('e1', pad=-.75), 'saleM', (1, 1.04), '50% 45%', [RO((far('e1'), 'smile')), MR((far('e1'), 'warm'))], [chip(A('e1', pad=-.5), 'Agle din')], fade=True),
  shot(A('e1', 'दोनों', -.30), 'bothm', (1, 1.04), '50% 50%'),
  shot(A('r3', pad=-.30), 'saleM', (1.05, 1.08), '40% 42%', [RO((far('r3'), 'warm')), MR((far('r3'), 'calm'))]),
  shot(A('r3', 'छोटी', -.45), 'bothm', (1.08, 1.13), '15% 60%', [st('c5', A('r3', 'छोटी', -.05))]),
- shot(A('r4', pad=-.25), 'bothm', (1.08, 1.13), '85% 60%', [st('c5', far('r4')), st('c7', A('r4', 'price', -.35))]),
+ shot(A('r4', pad=-.25), 'bothm', (1.08, 1.13), '85% 60%', [st('c5', far('r4')), st('c7', A('r4', 'seven', -.05))]),
  shot(A('r4', 'बड़ी', -.35), 'rohc', (1, 1.04), '50% 42%', [RO((far('r4'), 'warm'))]),
  shot(A('r5', pad=-.25), 'saleM', (1.02, 1.05), '50% 42%', [RO((far('r5'), 'warm')), MR((far('r5'), 'calm'), (A('r5', 'choose', .0), 'warm'))]),
  shot(A('v1', pad=-.40), 'meec', (1, 1.06), '50% 42%', [MR((far('v1'), 'warm'))]),
  shot(A('e2', pad=-.45), 'saleM', (1.05, 1.09), '50% 42%', [RO((far('e2'), 'smile')), MR((far('e2'), 'smile'))]),
  # the tiffin box goes home
  shot(A('e3', pad=-.55), 'exch', (1, 1.07), '50% 55%', [st('tf', A('e3', 'tiffin', -.05))]),
+ shot(A('e3', 'उनके', -.25), 'sunc', (1, 1.05), '50% 42%', [SJ((far('e3'), 'warm'))]),
  # the practice
  shot(A('f1', pad=-.75), 'plan', (1, 1.05), '50% 48%', [st('p1', A('f1', 'product', -.05), A('f1', 'good', -.05)), st('p2', A('f1', 'good', -.05), A('f1', 'better', -.05)), st('p3', A('f1', 'better', -.05), A('f1', 'तीस', -.05)), st('p4', A('f1', 'तीस', -.05))], fade=True),
  # Maa calls again

@@ -33,6 +33,7 @@ Things to know about the kit:
 - Choose the store first: `GOODS = 'electronics'` (or another kind) near the top of the kit file, so that every background fits the product.
 - `s.thing(name, root, states, catch=..., full=True)` is a hand or object that moves. It is photographed where its arm shows most. In the edit it may only move **towards** the edge it comes from (an arm from the right: x of 0 or more).
 - `s.state(name, objects, fn)` changes something in the set. Give it every object when a shadow changes. List `thing` before the `state` that puts the same object down.
+- A `state` that brings in an object with a soft shadow: give it the whole set (`s.all()`), or a faint square shows around the object.
 - `s.gone = {objects}` hides things completely. Drafts ignore it.
 - An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
@@ -40,6 +41,10 @@ Things to know about the kit:
 - A speaking mouth takes its smile from the FIRST mood in the list of `s.person`. For a sad or serious line, make a set-up of its own that starts with `sad` (`niks` in `kit/swp3.py`), or the person smiles while saying sorry.
 - A `state` that is listed before `s.background` also changes the background. List it after, or photograph `bg` again on its own.
 - When a picture has another name than the voice (`nikhilstaff` speaks with `nikhil`), add it to `tools/voice-of.json`. Without that the lips stay shut.
+
+**Faster from Lesson 5 of "Selling Without Pressure"** (pictures are about 30 of the minutes a lesson takes):
+- The owner allowed 2 helper sessions ("Use 2 helpers"). Push the drafted kit file first. Each helper gets its own list of set-ups, works from that commit, runs only `setup.sh` and `lane.sh`, and pushes only its own `videos/shots/<slug>/<shot>` folders to a branch of its own. It records no voices, writes no story, and never touches `main` or another Claude's branch. Fetch the folders from those branches, then look at every picture as usual.
+- Eyes, mouths and heads are 40% of the picture time and do not depend on the background. For a close-up that exists with today's body and the same camera, link the folder and photograph only `bg` again.
 
 ## 5. Edit
 - Write `SHOTS` in the lesson script. Everything hangs on words, so the timing follows the voice. The words of `lessonkit.py` are explained at its top.

@@ -274,3 +274,26 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `serve` | **ritu** (speaks, warm, smile, calm) | w49 | - | ritu-g (12) |
 | `sneha` | **sneha** (speaks, worry, sad, warm) | - | - | - |
 | `sound3` | - | on | - | - |
+
+## upselling-without-pushing
+
+![upselling-without-pushing](shots/upselling-without-pushing.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bothm` | - | c5, c7 | - | - |
+| `chutc` | - | - | - | - |
+| `diary` | - | d1, d2, d3, pen | - | - |
+| `exch` | - | tf | - | - |
+| `maah` | **maa** (speaks, warm, smile, calm) | - | - | - |
+| `maas` | **maa** (speaks, calm, warm, worry, sad) | - | - | - |
+| `meec` | **meera** (speaks, warm, calm, smile) | - | - | - |
+| `phn` | - | talk | - | - |
+| `plan` | - | p1, p2, p3, p4 | - | - |
+| `rohc` | **rohit** (speaks, warm, calm, smile, worry) | - | - | - |
+| `rohp` | **rohit** (speaks, calm, worry, sad, warm, smile) | - | - | - |
+| `saleM` | **rohit** (speaks, warm, smile, calm); **meera** (speaks, calm, warm, smile) | - | - | - |
+| `saleU` | **rohit** (speaks, warm, calm, smile); **sunita** (speaks, warm, calm, smile) | - | - | - |
+| `shelf2` | - | - | - | - |
+| `sunc` | **sunita** (speaks, calm, warm, worry) | - | - | - |
+| `tifs` | - | on, put | - | - |

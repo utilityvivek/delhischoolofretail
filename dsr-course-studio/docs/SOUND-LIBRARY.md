@@ -169,6 +169,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **boxslide**: A small cardboard product box slid slowly across a smooth wooden counter and stopped, close-mic
 - effect **train**: Very distant Indian train horn, far away through a glass door, single soft note
 
+## upselling-without-pushing
+
+- music **oneline** (42 s): Curious, elegant, slightly secretive instrumental, G minor, 90 bpm. Pizzicato strings, soft marimba, warm upright bass, light brushes. A kind mistake is being made and nobody notices. Starts immediately at full level, no silent intro. Restrained. Leaves room for a speaking voice. No vocals.
+- music **maacall** (36 s): Tender, intimate instrumental about a mother far away, G major, 76 bpm. Felt piano, nylon guitar, soft bansuri flute, warm cello. A simple melody that is easy to remember, homely, a little longing, hopeful ending with one clear final chord. Starts immediately at full level, no silent intro. No vocals.
+- music **bothmodels** (58 s): Clear, honest, warm modern instrumental, C major, 100 bpm. Clean electric guitar, soft electric piano, round bass, light hand percussion, a little tabla. Two choices, calmly explained. Starts immediately at full level, no silent intro. Premium, tidy, light. Leaves room for a speaking voice. No vocals.
+- effect **mixer**: A small kitchen mixer grinder runs for two seconds and stops cleanly, heard from inside a home kitchen, soft, not harsh, no voices
+- effect **phonebuzz**: A mobile phone vibrating twice on a wooden table, short soft buzz, close, dry, no melody
+- effect **boxput**: A small steel lunch box is put down gently on a wooden shelf, one short soft metallic tap, close, dry
+
 ## first-customer
 
 - music: evening, her-view, learning, morning
