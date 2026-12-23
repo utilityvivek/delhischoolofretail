@@ -27,9 +27,9 @@ export const Shots: React.FC<{ scene: S }> = ({ scene }) => {
   const track = (keys: (ShotCue & { to: number; dur?: number })[] | undefined, start = 0) => { let v = start; for (const q of keys ?? []) { const s = secs(q); if (T >= s) v = mix(v, q.to, ease((T - s) / Math.max(0.01, q.dur ?? 0.5))); } return v; };
 
   const item = (it: ShotItem, i: number) => {
-    if (it.k === 'state') { // something in the set changed: a tick, a screen, a light
+    if (it.k === 'state') { // something in the set changed: a tick, a screen, a light. from, to: the part of its width that is wiped while a pen writes along
       if (T < secs(it.on) || (it.off && T >= secs(it.off))) return null;
-      const w = it.wipe ? out(c01((T - secs(it.on)) / it.wipe)) : 1; return <div key={i} style={plane(0.6)}>{part(it.n, w < 1 ? { clipPath: `inset(0 ${(1 - w) * 100}% 0 0)` } : undefined)}</div>;
+      const u = it.wipe ? c01((T - secs(it.on)) / it.wipe) : 1, w = u < 1 ? mix(it.from ?? 0, it.to ?? 1, out(u)) : 1; return <div key={i} style={plane(0.6)}>{part(it.n, w < 1 ? { clipPath: `inset(0 ${(1 - w) * 100}% 0 0)` } : undefined)}</div>;
     }
     if (it.k === 'num') { // counting things on the counter, out loud
       const s = cueF(it.on), q = info.pts?.[it.pt]; if (frame < s || !q || (it.off && frame >= cueF(it.off))) return null; const p = spring({ frame: frame - s, fps, config: SPRING.snappy });
