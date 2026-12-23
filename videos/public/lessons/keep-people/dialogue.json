@@ -520,15 +520,7 @@
        ]
       }
      ],
-     "over": [
-      {
-       "at": "c1",
-       "w": "Lunch",
-       "pad": 0.0,
-       "kind": "chip",
-       "text": "3. Akele lunch"
-      }
-     ]
+     "over": []
     },
     {
      "at": "c1",

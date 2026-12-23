@@ -148,6 +148,34 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `two1` | **nehasup** (speaks, worry, sad, calm, warm, smile); **priya** (speaks, sad, calm, warm, smile) | - | - | - |
 | `work` | - | put | - | - |
 
+## hard-talk
+
+![hard-talk](shots/hard-talk.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `call6` | **nehasup** (worry, smile); **rohit** (speaks, worry, smile) | - | - | - |
+| `card6` | - | fl0, fl1, fl2, fl3, fl4, nono, pen, wr0, wr1, wr2, wr3 | - | - |
+| `lock6` | - | ph | - | - |
+| `mirr6` | **harpreet** (speaks, warm, calm); **nehasup** (speaks, calm, worry, stern, sad) | two | - | - |
+| `neh6` | **nehasup** (calm, worry) | - | - | - |
+| `phon6` | **rohit** (calm, worry); **kavita** (calm, worry, sad) | - | - | - |
+| `talk6` | **nehasup** (speaks, calm, warm, sad); **rohit** (speaks, calm, sad, worry, warm) | - | - | - |
+
+## keep-people
+
+![keep-people](shots/keep-people.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bag9` | - | - | - | - |
+| `card9` | - | ic0, ic1, ic2, ic3, ie0, ie1, ie2, ie3, lt0, lt1, nd47, nd90, pen, qu0, qu1, qu2, sg0, sg1, sg2, sg3, sg4, up0, up1, up2, up3, we0, we1, we2, we3 | - | - |
+| `give9` | **nehasup** (worry, calm, warm, smile); **simran** (speaks, smile, warm, calm) | - | - | - |
+| `harp9` | **nehasup** (speaks, calm); **harpreet** (calm, warm) | - | - | - |
+| `sim9` | **simran** (calm, sad, worry) | - | - | - |
+| `stop9` | **simran** (worry, sad, smile) | cab | - | - |
+| `tea9` | **nehasup** (speaks, warm, calm); **simran** (speaks, calm, sad, worry, smile) | - | - | - |
+
 ## mrp-rounding-discounts
 
 ![mrp-rounding-discounts](shots/mrp-rounding-discounts.jpg)
@@ -271,6 +299,36 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `size` | - | m1 | - | - |
 | `stacks` | - | six, zero | - | - |
 | `ten` | **priya** (calm, warm, smile); **rohit** (calm, smile) | - | - | - |
+
+## tempers-rise
+
+![tempers-rise](shots/tempers-rise.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card7` | - | ca0, ca1, ca2, ca3, cr2, cr3, dc0, dc1, dc2, pen, sp0, sp1, sp2, sp3, sp4 | - | - |
+| `exit7` | **sharmaji** (worry, calm); **nikhilstaff** (calm); **anjali** (worry, calm) | - | - | - |
+| `fallen7` | - | up | - | - |
+| `fight7` | **priya** (speaks, stern, sad, calm, smile); **nikhilstaff** (speaks, stern, sad, calm, smile) | - | - | - |
+| `lis7` | **nehasup** (calm); **priya** (sad, calm) | - | - | - |
+| `man7` | **nehasup** (worry, calm) | man | - | - |
+| `nikb7` | **nikhilstaff** (calm, smile) | - | - | - |
+| `pair7` | **nehasup** (warm, calm); **priya** (smile, calm); **nikhilstaff** (smile, calm) | - | - | - |
+| `pcall7` | **priya** (speaks, worry, calm) | - | - | - |
+
+## three-numbers
+
+![three-numbers](shots/three-numbers.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bord8` | **nehasup** (speaks, calm, warm) | bd1, bd2 | - | - |
+| `call8` | **nehasup** (speaks, calm, worry, smile, warm) | - | - | - |
+| `card8` | - | ab1, ac1, ac2, cn0, cn1, dk0, dk1, dk2, dk3, dk4, ib1, pen, qq, sa0, sa1, sa2, sa3, sa4, th1 | - | - |
+| `hosp8` | **papa** (calm, smile); **nehasup** (speaks, calm, warm); **doctor** (calm, smile) | - | - | - |
+| `moni8` | - | mo1, mo2, mo3, mo4 | - | - |
+| `serve8` | **priya** (smile, warm); **anjali** (calm, smile) | better, match | - | - |
+| `trial8` | **rohit** (smile, calm); **meera** (calm, smile, worry) | - | - | - |
 
 ## trust-your-own-screen
 

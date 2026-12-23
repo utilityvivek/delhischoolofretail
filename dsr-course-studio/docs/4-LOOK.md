@@ -10,6 +10,7 @@ Warm, clean, premium 3D, like a good animated film set in an Indian mall store. 
 - **Hospital room, store board, bus stop at night:** `ward()` and `monitor()` and `bord8` in `sup8.py`, `stop9` in `sup9.py` (the staff cab is a state of it).
 - **No half bodies:** where a frame ends below the hips, use `person(..., full=True)`, or start the shot at zoom 1.11 with the origin at 14% height.
 - **A thing in the hand on the viewer's left:** mirror the pose first (`np.array(q) * (-1, 1, 1)`, side -1), see `phon6` in `sup6.py`; otherwise it floats beside the hand.
+- **Signs in a set** (bus stop, stock room) never sit under the logo at the top left or under a chip at the top right. A label chip never covers the DSR poster.
 - **Props we have (`kit/sets.py`):** billing screen `pos`, sound box, QR stand, card machine `edc`, tablet, phone, printer, scanner, notes, coins, cash drawer `tray`, order card, packs, bottles, folded clothes, paper bag, desk lamp, kettle, cup, lockers, pen.
 
 ## Which store? (owner rule: the background fits the topic)

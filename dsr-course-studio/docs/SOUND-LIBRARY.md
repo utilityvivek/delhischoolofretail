@@ -81,6 +81,23 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **cupdown**: A ceramic tea cup set down gently on a wooden table, one soft clink
 - effect **lockerdoor**: A small metal locker door closes softly in a quiet staff room, close-mic
 
+## hard-talk
+
+- music **mirror** (46 s): Instrumental, no vocals. Someone rehearsing words they are afraid to say: light nervous pizzicato, muted electric piano, soft clock-like marimba, in G minor, 92 bpm. A little awkward and human, never comic, never dark. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fourlines** (40 s): Instrumental, no vocals. Calm courage: steady muted guitar, warm bass, soft brushes, in E-flat major, 90 bpm, simple and clear. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **notalone** (54 s): Instrumental, no vocals. Relief after a long worry: felt piano, warm strings and nylon guitar, in B-flat major, 76 bpm, tender, slowly growing, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **curtain**: a trial room curtain slides open on metal rings, close, clean, no voices
+- effect **landline**: an office desk telephone rings twice in a shop, clear and close, no voices
+- effect **handset**: a telephone handset is lifted from its cradle, small plastic click, close
+
+## keep-people
+
+- music **letterbag** (50 s): Instrumental, no vocals. A secret nobody notices: sparse felt piano, soft low cello, very light pulse, in F-sharp minor, 70 bpm. Lonely but gentle. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **twocups** (50 s): Instrumental, no vocals. An honest talk over tea: warm acoustic guitar, soft bass, light brushes and marimba, in C major, 86 bpm. Friendly and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **ninety** (48 s): Instrumental, no vocals. Someone decided to stay: warm piano, strings and nylon guitar slowly growing, light brushes, in E major, 82 bpm, moving and hopeful, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **letter**: a folded paper letter is taken out of a cloth bag and unfolded, close, soft, no voices
+- effect **busnight**: a quiet road at night, one bus drives past in the distance and fades away, no voices, no music
+
 ## mrp-rounding-discounts
 
 - music **unfair** (50 s): Curious, slightly uneasy, elegant instrumental, D minor, 96 bpm. Pizzicato strings, muted piano, soft bass, a small ticking woodblock. Two things that should be equal are not. Starts immediately at full level, no silent intro. Restrained, premium. Leaves room for a speaking voice. No vocals.
@@ -168,6 +185,23 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **pen**: Ballpoint pen writing on paper, calm steady strokes, close-mic, dry
 - effect **bottle_open**: Plastic water bottle cap twisted open, small crisp crack, close-mic
 - effect **morning**: Calm outdoor morning ambience in a city, soft birds and very distant traffic, steady
+
+## tempers-rise
+
+- music **heated** (40 s): Instrumental, no vocals. Two people in a heated argument inside a store: tense low strings pulse, quick muted percussion, short piano notes, in C minor, 108 bpm. Tight and controlled, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **calmsteps** (50 s): Instrumental, no vocals. Cooling down, step by step: soft bass, slow warm guitar chords, light brushes and marimba, in F major, 88 bpm. Calm authority. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **night9** (44 s): Instrumental, no vocals. Quiet danger late in the evening: low sustained synth, slow heartbeat-like kick, muted strings, in D minor, 70 bpm. Restrained, no horror, no jump scares. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **safe** (46 s): Instrumental, no vocals. Everyone is safe: warm piano, nylon guitar and gentle strings slowly growing, in A major, 84 bpm, relieved and proud, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **crash**: a shop display stand falls over and plastic bottles roll across a hard floor, close, no voices
+- effect **dial**: three soft phone keypad tones, then one ring and a connecting click, close, clean, no voices
+
+## three-numbers
+
+- music **threeq** (44 s): Instrumental, no vocals. Someone hiding that they do not understand: light curious pizzicato, soft electric piano, muted bass, in A minor, 90 bpm. Gentle and human, a little embarrassed, never comic. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **onething** (58 s): Instrumental, no vocals. Things become clear one by one: marimba, clean guitar plucks, warm bass and light brushes, in D major, 102 bpm. Bright, precise, confident. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **samecrowd** (44 s): Instrumental, no vocals. Quiet pride and a smile at the end: felt piano, nylon guitar, soft strings slowly growing, in G major, 88 bpm, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **monitor**: a hospital heart monitor beeping slowly and calmly, quiet room, no voices
+- effect **pegs**: a handful of small wooden game pieces click softly as they are turned over on a table, close, no voices
 
 ## trust-your-own-screen
 

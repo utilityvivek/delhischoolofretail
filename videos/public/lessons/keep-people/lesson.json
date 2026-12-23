@@ -2120,16 +2120,7 @@
        ]
       }
      ],
-     "over": [
-      {
-       "at": "c1",
-       "w": "Lunch",
-       "pad": 0.0,
-       "kind": "chip",
-       "text": "3. Akele lunch",
-       "delay": 6.6
-      }
-     ],
+     "over": [],
      "delay": 6.35
     },
     {

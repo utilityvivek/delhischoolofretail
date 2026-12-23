@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Store के बीच में, दो लोग, ज़ोर-ज़ोर से बहस कर रहे थे। [pause] [calm] और सबसे मुश्किल बात यह थी, कि दोनों सही थे। [pause] [serious] Customers, shopping छोड़कर, उन्हें देख रहे थे। दो लोग, store से चले गए। [pause] [calm] नेहा ने ज़ोर से नहीं कहा, चुप रहिए। उसने अपनी आवाज़, और धीमी कर दी।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[serious] वो मेरे customer थे! मैंने उन्हें, पूरा एक घंटा दिया था!"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[serious] पर bill मैंने बनाया है! यह मेरी sale है!"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] प्रिया, आप stock room में जाइए। निखिल, आप break room में। मैं दोनों से मिलूँगी।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Step one. Separate. दोनों को, customers से दूर, अलग-अलग जगह भेजिए। [pause] [confident] Step two. Listen. पहले एक की, फिर दूसरे की, पूरी बात सुनिए। बीच में मत बोलिए। [pause] [calm] सुबह प्रिया ने, customer को सब कुछ दिखाया था। दोपहर को वो वापस आए, और निखिल ने bill बनाया। दोनों, सच बोल रहे थे। [pause] [confident] Step three. Decide. नेहा ने sale का credit, दोनों को आधा-आधा दिया। और आगे के लिए, एक clear rule बनाया। [pause] [confident] Step four. Record. क्या हुआ, और क्या decide हुआ, उसी दिन लिखिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] पर उस दिन का असली test, अभी बाकी था। [pause] [serious] रात नौ बजे, एक आदमी billing counter पर आया। और उसने, एक display stand गिरा दिया। [pause] [confident] Customer नाराज़ हो, तो उनकी बात सुनिए। Decision आपके हाथ में न हो, तो manager को बुलाइए। [pause] [serious] पर अगर कोई धमकी दे, किसी को मारे, या सामान तोड़े, तो बहस मत कीजिए। सबको दूर कीजिए। और एक सौ बारह पर, call कीजिए।"
+  },
+  "stranger": {
+   "voice": "WeK8ylKjTV2trMlayizC",
+   "text": "[serious] पैसे अभी चाहिए! नहीं तो, यहाँ से कोई बाहर नहीं जाएगा!"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] निखिल, customers को दूसरे door से बाहर ले गया। और प्रिया ने, call किया। [pause] [confident] एक सौ बारह को, तीन बातें बताइए। कहाँ। क्या हुआ। और कितने लोग। [pause] [calm] Help, time पर आ गई। और किसी को, चोट नहीं लगी। [pause] [warmly] दोपहर को, जो दो लोग बहस कर रहे थे, रात को उन्होंने, साथ मिलकर, सबको safe रखा।"
+  },
+  "priya2": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[serious] मैं DSR Store से बोल रही हूँ। Main Market, shop number बारह। एक आदमी, धमकी दे रहा है। Store में, पाँच लोग हैं।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इस हफ़्ते, अपने दो colleagues के साथ, role play कीजिए। Separate, listen, decide, record. [pause] [warmly] और अपने store का address, इतना अच्छे से याद रखिए, कि डर में भी, एक line में बता सकें।"
+  }
+ },
+ "sfx": {
+  "crash": {
+   "text": "a shop display stand falls over and plastic bottles roll across a hard floor, close, no voices",
+   "seconds": 2.6
+  },
+  "dial": {
+   "text": "three soft phone keypad tones, then one ring and a connecting click, close, clean, no voices",
+   "seconds": 2.6
+  }
+ },
+ "music": {
+  "heated": {
+   "text": "Instrumental, no vocals. Two people in a heated argument inside a store: tense low strings pulse, quick muted percussion, short piano notes, in C minor, 108 bpm. Tight and controlled, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 40
+  },
+  "calmsteps": {
+   "text": "Instrumental, no vocals. Cooling down, step by step: soft bass, slow warm guitar chords, light brushes and marimba, in F major, 88 bpm. Calm authority. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "night9": {
+   "text": "Instrumental, no vocals. Quiet danger late in the evening: low sustained synth, slow heartbeat-like kick, muted strings, in D minor, 70 bpm. Restrained, no horror, no jump scares. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "safe": {
+   "text": "Instrumental, no vocals. Everyone is safe: warm piano, nylon guitar and gentle strings slowly growing, in A major, 84 bpm, relieved and proud, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 46
+  }
+ }
+}
