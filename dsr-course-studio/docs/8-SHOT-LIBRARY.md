@@ -280,6 +280,35 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `three` | - | t1, t2, t3 | - | - |
 | `work5` | - | pen, w1, w2, w3, w4, w5 | - | - |
 
+## soft-closing
+
+![soft-closing](shots/soft-closing.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `arjc` | **arjun** (speaks, calm, worry, warm) | - | - | - |
+| `ben2` | **arjun** (speaks, calm, warm, worry, smile); **snehan** (speaks, warm, calm, sad, smile) | - | - | - |
+| `benA` | **arjun** (speaks, calm, worry, warm, smile) | - | - | - |
+| `benB` | - | g, open | - | - |
+| `benS` | **snehan** (speaks, warm, calm, sad, smile) | - | - | - |
+| `bigq` | - | big | - | - |
+| `boxes` | - | hb, hr, in, ing | - | - |
+| `cofa` | **rohit** (speaks, warm, calm, smile, worry) | - | - | - |
+| `cofh` | **rohit** (calm, ask, warm, smile) | - | - | - |
+| `cofm` | - | - | - | - |
+| `cups7` | - | cold, hot, reg, sz | - | - |
+| `hosp` | **snehan** (warm, smile) | - | - | - |
+| `plan` | - | p1, p2, p3 | - | - |
+| `qcards` | - | k1, k2, k3 | - | - |
+| `ringS` | - | g | - | - |
+| `ringt` | - | eg, eh, mg, mh, mo, put | - | - |
+| `rohc` | **rohit** (speaks, warm, calm, smile, worry) | - | - | - |
+| `saleA` | **rohit** (speaks, calm, warm, smile, ask); **arjun** (speaks, calm, warm, worry, smile) | - | - | - |
+| `saleS` | **rohit** (speaks, calm, warm, ask); **snehan** (speaks, warm, calm, sad) | - | - | - |
+| `sneh` | **snehan** (speaks, calm, warm, sad, smile) | - | - | - |
+| `snej` | **snehan** (speaks, warm, calm, sad, smile) | - | - | - |
+| `veeh` | **veerh** (speaks, warm, calm, smile) | - | - | - |
+
 ## suggest-the-right-product
 
 ![suggest-the-right-product](shots/suggest-the-right-product.jpg)
