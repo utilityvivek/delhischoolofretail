@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शर्मा जी के कार्ड का PIN, सिर्फ़ दो लोगों को पता था। शर्मा जी को, और कैशियर निखिल को। [pause] [serious] और उस रात, किसी ने उसी कार्ड से, बीस हज़ार रुपये withdraw कर लिए। [pause] अब सारे सवाल, निखिल से पूछे जाएँगे। [pause] [calm] उस सुबह, निखिल सिर्फ़ help करना चाहता था। [pause] [calm] शर्मा जी ने अपना PIN, पूरी क्यू के सामने बोलकर बता दिया। और निखिल ने, PIN enter कर दिया। [pause] [serious] शाम को मार्केट में, शर्मा जी का वॉलेट चोरी हो गया। रात तक, अकाउंट से बीस हज़ार रुपये जा चुके थे।"
+  },
+  "sharmaji": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[calm] बेटा, मुझे यह keypad ठीक से दिखता नहीं। मेरा PIN, आप ही enter कर दीजिए। [pause] [serious] सॉरी बेटा। मेरी वजह से, आपको बहुत परेशानी हुई।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[serious] सर, मैंने कुछ ग़लत नहीं किया। मैं तो सिर्फ़ उनकी help कर रहा था। [pause] [warmly] कोई बात नहीं, सर। इस बार PIN आप enter करेंगे, और मैं आपकी help करूँगा। [pause] [calm] सर, एक मिनट। मशीन पर बासठ हज़ार लिखा है। एक ज़ीरो extra है।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] मुझे पता है, निखिल। पर आप यह prove कैसे करेंगे? [pause] [confident] कस्टमर अपना PIN, हमेशा ख़ुद enter करते हैं। यह rule सिर्फ़ कस्टमर को नहीं, आपको भी protect करता है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] दो दिन बाद, CCTV की recording चेक हुई। वही सुबह। वही काउंटर। [pause] [serious] और शर्मा जी के ठीक पीछे, एक आदमी। उसने भी PIN सुन लिया था। [pause] [calm] निखिल innocent था। पर वो दो दिन, वो कभी नहीं भूल पाया। [pause] [calm] अगले हफ़्ते, शर्मा जी अपने नए कार्ड के साथ वापस आए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] बिल था, आठ हज़ार दो सौ रुपये का। शर्मा जी ने दो हज़ार कैश दिए, और बाक़ी कार्ड से। इसे split payment कहते हैं। [pause] Split payment में, हर पार्ट अलग enter कीजिए। पहले, दो हज़ार कैश। फिर, छह हज़ार दो सौ कार्ड। [pause] [confident] PIN से पहले, मशीन का अमाउंट बोलकर चेक कीजिए। [pause] [confident] अमाउंट सही होने पर, मशीन कस्टमर के सामने रखिए। और PIN के टाइम, अपनी नज़र दूसरी तरफ़ रखिए। [pause] पाँच हज़ार रुपये तक, कस्टमर कार्ड tap कर सकते हैं। उससे ऊपर, PIN ज़रूरी है। [pause] [confident] मशीन पर approved आए, तो स्लिप का अमाउंट बिल से match कीजिए। उसके बाद ही, बिल close कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] दो दिन बाद, शर्मा जी वही प्रोडक्ट return करने आए। [pause] [confident] दो हज़ार, कैश में। छह हज़ार दो सौ, उसी कार्ड पर। जिस mode से payment आया, refund उसी mode में जाता है। [pause] [warmly] उस रात closing में, कैश match हुआ। कार्ड match हुआ। और निखिल, आराम से सोया। [pause] [confident] अपनी अगली शिफ़्ट पर, supervisor के साथ एक training bill बनाइए। उसमें, एक split payment enter कीजिए। [pause] [calm] और अगर कोई कस्टमर, आपको अपना PIN बताने लगें, तो politely कहिए।"
+  },
+  "sharmaji2": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[calm] बेटा, सारे पैसे कैश में ही दे दीजिए।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] सर, कार्ड का refund, कार्ड पर ही जाता है। हरप्रीत सर के approval के बाद, मैं आपको स्लिप देता हूँ। [pause] [warmly] सर, PIN आप ख़ुद enter कीजिए। मैं यहीं हूँ।"
+  }
+ },
+ "sfx": {
+  "keybeep": {
+   "text": "One short soft key press beep on a card payment terminal keypad, very close, clean",
+   "seconds": 0.5
+  },
+  "cardin": {
+   "text": "A plastic bank card slides into a card payment machine slot and clicks, close-mic",
+   "seconds": 0.8
+  },
+  "approve": {
+   "text": "Card payment machine: a pleasant two-tone approval beep, then a short paper slip prints",
+   "seconds": 2.2
+  },
+  "cctv": {
+   "text": "Old security monitor switches on, faint electronic hum and a tiny static flicker, quiet room",
+   "seconds": 1.6
+  }
+ },
+ "music": {
+  "accused": {
+   "text": "Tense, quiet investigative underscore, E minor, 88 bpm. Muted piano ostinato, soft pulsing low synth, dry finger clicks, a lonely cello note. An innocent person is under suspicion. Starts immediately at a steady level, no silent intro. Restrained, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 52
+  },
+  "method": {
+   "text": "Bright, precise, confident modern instrumental, G major, 104 bpm. Plucked electric guitar, marimba, round bass, light shaker and soft kick. One clear step after another. Starts straight away at full arrangement. Premium, tidy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 60
+  },
+  "forgiven": {
+   "text": "Warm, tender, quietly happy instrumental, G major, 76 bpm. Felt piano, nylon guitar, soft cello. An older man says sorry and is forgiven. Starts straight away. Gentle, hopeful, resolves softly at the end. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  }
+ }
+}
