@@ -21,6 +21,10 @@
 # (HTML already gets this by default on Pages).
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate
+# Font files never change under the same name
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 /js/*
   Cache-Control: public, max-age=0, must-revalidate
 

@@ -213,6 +213,7 @@ The page for the POS, stockroom, CRM and work-email practice tools: the flow, wh
 Three tabs: **Courses**, **Certificates** and **Me**. On a phone each screen fits without scrolling where it can, and has one main button at the thumb (`.dock` in `assets/style.css`).
 
 - **The look** is `assets/kit.css`, in our own colours from the tokens in `assets/style.css`. Three rules: lime is only for the one main button and "you are here"; one big thing per screen; related rows share one box. A page uses it with `<html class="kit">` and the two extra stylesheet links. The website and blog use `assets/style.css` alone.
+- **Fonts** (Poppins in the app, Bricolage Grotesque on the website) are our own files in `assets/fonts/`. Don't link a font or stylesheet from another server: the page stays blank until that server answers.
 - **Courses** (`courses.html`): the learner's next step is the big card (carry on, start here, or see the certificate), the other courses follow. Search, filters and the cards/list switch appear from five courses (`MANY`). `learn.html`, the old home, only forwards here.
 - **A course** (`course.html`): the *journey* (every lesson as one line of steps, ending in the certificate), then the *lesson* (`&lesson=<id>`: video, PDF or quick check), then the *results* with the certificate. Back goes from a lesson to the journey.
 - **Certificates and Me** (`dashboard.html`, with `?tab=completed`, `badges` or `settings`): level, streak, badges, resume, leaderboard, practice lab, settings and sign out.
