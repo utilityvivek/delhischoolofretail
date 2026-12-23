@@ -47,7 +47,72 @@ VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'kavita': 'EPxOXSi3HI8SSCmHimu3', 'roh
 C, W_, F_ = '[calm] ', '[warmly] ', '[friendly] '
 TAG = dict(a1=C, a2=C, a3=C, b1=W_, b2=W_, k1=C, r1='[quickly] ', c1=C, c2=W_, c3=C, v1='[cheerfully] ', k2='[surprised] ', v2=W_, v3=W_, k3=F_, v4=W_, v5=W_, p1='[curious] ', v6=F_, k4=W_, e1=F_, e2=F_, e3=F_, e4=F_, f1=W_, r2='[softly] ', k5=W_, r3=W_, g1=F_, h1=W_, k6=F_, u1='[surprised] ')
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'saleK', (1, 1.05))]
+KA, RO, DE, DO, PI, MO = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('kavita', 'rohit', 'dev', 'devo', 'pihu', 'monu')]
+ck = lambda a: st('ck', far(a))
+SHOTS = [
+ # the most regular customer has no name
+ shot({'at': 'a1'}, 'saleK', (1, 1.05), '50% 40%', [RO((far('a1'), 'calm')), KA((far('a1'), 'warm'))]),
+ shot(A('a2', pad=-.30), 'kavc', (1, 1.05), '50% 40%', [KA((far('a2'), 'calm'))]),
+ shot(A('a3', pad=-.30), 'devc', (1, 1.05), '50% 40%', [DE((far('a3'), 'warm'), (A('a3', 'पहला', .0), 'smile'))]),
+ # Rohit knows everything but this
+ shot(A('b1', pad=-.55), 'rohc', (1, 1.05), '50% 42%', [RO((far('b1'), 'warm'))], fade=True),
+ shot(A('b1', 'shopping', -.30), 'saleK', (1.34, 1.42), '50% 96%', [RO((far('b1'), 'calm')), KA((far('b1'), 'calm'))]),
+ shot(A('b1', 'बस', -.20), 'rohs', (1.02, 1.06), '50% 42%', [RO((far('b1'), 'calm'), (A('b1', 'नहीं', .0), 'worry'))]),
+ shot(A('b2', 'embarrassing', -.90), 'rohs', (1.16, 1.22), '50% 30%', [RO((far('b2'), 'worry'), (A('b2', 'embarrassing', .1), 'sad'))]),
+ shot(A('k1', pad=-.35), 'saleK', (1.02, 1.05), '50% 40%', [RO((far('k1'), 'calm')), KA((far('k1'), 'calm'), (A('k1', 'cookies', .0), 'ask'))]),
+ shot(A('k1', E, .10), 'shlf', (1, 1.05), '50% 60%'),
+ shot(A('r1', 'Next', -.15), 'saleK', (1.06, 1.09), '45% 40%', [RO((far('r1'), 'calm')), KA((far('r1'), 'calm'))]),
+ shot(A('c1', pad=-.30), 'kavc', (1.03, 1.06), '50% 40%', [KA((far('c1'), 'ask'), (A('c1', 'question', .2), 'calm'))]),
+ shot(A('c1', 'और', -.15), 'shlf', (1.06, 1.13), '50% 60%'),
+ shot(A('c2', pad=-.30), 'rohc', (1.03, 1.08), '50% 42%', [RO((far('c2'), 'warm'), (A('c2', 'हमेशा', .0), 'smile'))]),
+ shot(A('c3', pad=-.40), 'nst9', (1, 1.06), '50% 50%', fade=True),
+ shot(A('c3', 'आज', -.25), 'kavc', (1.05, 1.12), '50% 40%', [KA((far('c3'), 'calm'), (A('c3', 'last', .0), 'sad'))]),
+ # the first day of the new salesman
+ shot(A('v1', pad=-.75), 'saleD', (1, 1.03), '50% 35%', [DE((far('v1'), 'warm')), KA((far('v1'), 'calm'))], fade=True),
+ shot(A('v1', E, .15), 'kavc', (1, 1.05), '50% 40%', [KA((far('v1'), 'calm'), (A('k2', pad=-.35), 'ask'))]),
+ shot(A('k2', E, .15), 'rohs', (1.04, 1.09), '50% 42%', [RO((far('k2'), 'calm'), (A('k2', E, .50), 'worry'))]),
+ shot(A('k2', E, 1.25), 'devc', (1.04, 1.07), '50% 40%', [DE((far('k2'), 'calm'), (A('v2', pad=-.15), 'warm'))]),
+ # until yesterday
+ shot(A('v2', 'कल', -.20), 'trow', (1, 1.06), '45% 35%', [DO((far('v2'), 'warm'))], tone='flash'),
+ shot(A('v3', pad=-.35), 'devc', (1.05, 1.09), '50% 40%', [DE((far('v3'), 'calm'), (A('v3', 'सिर्फ़', .0), 'warm'))]),
+ shot(A('v3', 'सिर्फ़', -.18), 'kavc', (1.02, 1.07), '50% 40%', [KA((far('v3'), 'calm'), (A('v3', 'नाम', .0), 'warm'))]),
+ shot(A('k3', pad=-.55), 'parkD', (1, 1.05), '50% 40%', [KA((far('k3'), 'warm')), DO((far('k3'), 'calm'), (A('k3', 'देव', .0), 'smile'))], tone='flash'),
+ shot(A('v4', pad=-.35), 'saleD', (1.03, 1.06), '50% 35%', [DE((far('v4'), 'warm')), KA((far('v4'), 'warm'), (A('v4', 'नाम', .0), 'smile'))]),
+ shot(A('v5', pad=-.35), 'devc', (1, 1.04), '50% 40%', [DE((far('v5'), 'warm'))]),
+ shot(A('v5', 'parking', -.25), 'parkP', (1, 1.08), '45% 35%', [KA((far('v5'), 'warm'), (A('p1', E, .15), 'sad')), PI((far('v5'), 'calm'), (A('p1', pad=-.2), 'ask'), (A('p1', E, .35), 'sad'))], tone='flash'),
+ shot(A('v6', pad=-.35), 'saleD', (1.05, 1.08), '45% 35%', [DE((far('v6'), 'warm')), KA((far('v6'), 'calm'), (A('v6', 'Friday', .1), 'ask'))]),
+ shot(A('v6', 'मैंने', -.20), 'stok', (1, 1.05), '50% 55%', [st('d', far('v6'), A('v6', 'confirm', -.10)), st('ok', A('v6', 'confirm', -.10))]),
+ shot(A('k4', pad=-.35), 'kavc', (1.02, 1.07), '50% 40%', [KA((far('k4'), 'calm'), (A('k4', 'पहली', .0), 'warm'), (A('k4', E, .05), 'smile'))]),
+ shot(A('k4', E, .35), 'rohs', (1.06, 1.12), '50% 42%', [RO((far('k4'), 'calm'), (A('k4', E, .70), 'sad'))]),
+ # three small things
+ shot(A('e1', pad=-.50), 'saleD', (1, 1.03), '50% 35%', [DE((far('e1'), 'smile')), KA((far('e1'), 'smile'))], fade=True),
+ shot(A('e1', 'सिर्फ़', -.25), 'devc', (1.04, 1.08), '50% 40%', [DE((far('e1'), 'warm'), (A('e1', E, -.2), 'smile'))], [term(A('e1', 'तीन', -.10), 'Repeat customer', '3 chhoti baatein', A('e2', pad=-.35))]),
+ shot(A('e2', pad=-.35), 'note9', (1, 1.06), '50% 40%', [st('n1', A('e2', 'एक', -.10), A('e2', 'private', -.10)), st('n2', A('e2', 'private', -.10))]),
+ shot(A('e3', pad=-.35), 'saleD', (1.08, 1.12), '50% 35%', [DE((far('e3'), 'warm')), KA((far('e3'), 'calm'), (A('e3', 'thank', .1), 'smile'))]),
+ shot(A('e3', 'thank', .55), 'devc', (1, 1.03), '50% 40%', [DE((far('e3'), 'warm'))], [chip(A('e3', 'thank', .60), 'Naam + thank you', A('e3', 'पता', .30))]),
+ shot(A('e3', 'तो', -.15), 'kavc', (1.03, 1.07), '50% 40%', [KA((far('e3'), 'warm'), (A('e3', 'पूछ', .0), 'smile'))]),
+ shot(A('e4', pad=-.35), 'stok', (1, 1.08), '50% 50%', [st('d', A('e4', 'date', -.10), A('e4', 'confirm', -.10)), st('ok', A('e4', 'confirm', -.10))]),
+ # Friday
+ shot(A('f1', pad=-.60), 'shlf', (1, 1.05), '50% 60%', [st('full', far('f1'))], [chip(A('f1', pad=-.35), 'Friday', A('f1', 'कविता', -.25))], fade=True),
+ shot(A('f1', 'कविता', -.25), 'saleK', (1, 1.03), '50% 40%', [ck('f1'), RO((far('f1'), 'calm')), KA((far('f1'), 'smile'))]),
+ shot(A('r2', pad=-.35), 'rohs', (1, 1.03), '50% 42%', [RO((far('r2'), 'calm'))]),
+ shot(A('r2', 'और', -.20), 'rohs', (1.17, 1.23), '50% 30%', [RO((far('r2'), 'calm'), (A('r2', 'नाम', .0), 'sad'))]),
+ shot(A('r2', E, .20), 'kavc', (1, 1.06), '50% 40%', [KA((far('r2'), 'calm'), (A('k5', 'पहले', .0), 'warm'))]),
+ shot(A('k5', 'रोहित', -.20), 'rohc', (1.02, 1.05), '50% 42%', [RO((far('k5'), 'calm'), (A('k5', 'रोहित', .25), 'worry'))]),
+ shot(A('k5', 'आपके', -.18), 'bdg9', (1, 1.07), '50% 55%'),
+ shot(A('k5', E, .20), 'rohc', (1.06, 1.11), '50% 42%', [RO((far('k5'), 'worry'), (A('k5', E, .75), 'warm'), (A('k5', E, 1.25), 'smile'))]),
+ shot(A('r3', pad=-.30), 'saleK', (1.03, 1.06), '50% 40%', [ck('r3'), RO((far('r3'), 'warm')), KA((far('r3'), 'warm'), (A('r3', 'कविता', .1), 'smile'))]),
+ shot(A('r3', 'पीहू', -.20), 'cook', (1, 1.03), '45% 60%'),
+ shot(A('r3', 'और', -.15), 'rohc', (1, 1.03), '50% 42%', [RO((far('r3'), 'warm'))]),
+ shot(A('r3', 'family', -.25), 'cook', (1.04, 1.09), '60% 60%', [st('fam', A('r3', 'family', -.05))]),
+ # the practice
+ shot(A('g1', pad=-.45), 'plan', (1, 1.05), '50% 40%', [st('p1', A('g1', 'एक-एक', -.10), A('g1', 'note', .0)), st('p2', A('g1', 'note', .0), A('g1', 'उनका', -.10)), st('p3', A('g1', 'उनका', -.10))], fade=True),
+ # the car park again
+ shot(A('h1', pad=-.65), 'parkM', (1, 1.05), '55% 40%', [KA((far('h1'), 'calm')), MO((far('h1'), 'calm'))], fade=True),
+ shot(A('k6', pad=-.30), 'parkM', (1.16, 1.21), '35% 30%', [KA((far('k6'), 'warm'), (A('k6', E, .0), 'smile')), MO((far('k6'), 'calm'), (A('k6', E, .1), 'ask'))]),
+ shot(A('u1', pad=-.35), 'parkM', (1.02, 1.05), '70% 40%', [KA((far('u1'), 'smile')), MO((far('u1'), 'ask'))]),
+ shot(A('u1', E, .45), 'devc', (1, 1.07), '50% 40%', [DE((far('u1'), 'warm'), (A('u1', E, .85), 'smile'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.06 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "Turning Shoppers into Repeat Customers", "course": "Sales", "lessonLabel": "Selling Without Pressure", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Kavita": "Kavita", "Rohit": "Niraj", "Dev": "Ketan M", "Pihu": "Mini", "Monu": "Lone", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

@@ -97,3 +97,19 @@ def trolley(loc, yaw=0, k=1., fill=()): # a supermarket trolley, its handle towa
     for i, n in enumerate(fill): o = ggoods((-.62 + .62 * (i % 3), -.20 + .42 * (i // 3), 1.50), n, 1.25, 14 * (-1) ** i); o.parent = g
     return g
 def plate_(a, file, x=.250, z=.590): namebadge(a, file, x, z); return a   # a small name plate on somebody's shirt
+# ---- figures without a face
+def muffler(a, c='#D9A441'): # a warm muffler around somebody's neck, one end in front
+    m = M('muf' + c, c, .95, sheen=.5, bumps=CLOTH); S = skinof(a, ('body', 'jacket')); [tube([(r * math.cos(t), .03 + r * .92 * math.sin(t), z + .035 * math.sin(t)) for t in [2 * math.pi * i / 28 for i in range(28)]], th, m, a['R'], True) for r, z, th in ((.375, .875, .120), (.315, 1.000, .100))]; P = []
+    for i in range(12): u = i / 11; x = .20 + .06 * u; z = .84 - 1.10 * u; P.append((x, min(q.at(x, z, .045)[0][1] for q in S) - .10 * (1 - u) ** 2, z))
+    ribbon(P, .250, m, a['R'], .055); return a
+def faceless(a, neck=True): # a mannequin: a smooth head without a face; neck=False: only a bust
+    for o in [q for q in kids(a['H']) if q.type != 'EMPTY']: bpy.data.objects.remove(o, do_unlink=True)
+    G = empty('mqh', a['H'], (0, 0, 0)); m = M('mqs', SKINS[3], .35, .25); neck and lathe('mqe', sm([(0, .02), (.17, .04), (.30, .13), (.42, .34), (.455, .56), (.42, .80), (.30, .98), (.15, 1.06), (0, 1.075)], 8), m, G, 64); neck or lathe('mqn', sm([(.02, -.06), (.165, -.05), (.165, .05), (.10, .085), (0, .09)], 5), OAK, G, 40); return a
+def foldwear(loc, kind, c, k=1., yaw=0, tilt=-24): # folded clothes on a stand, turned to us: 'shirt', 'sweater', 'coat', 'muffler'. About .95 wide
+    g = empty('fw'); turn_(g, loc, yaw); p = empty('fwp', g); p.rotation_euler = (math.radians(tilt), 0, 0); g.scale = (k,) * 3; C = M('fw' + c, c, .92, sheen=.45, bumps=CLOTH); D = tuple(q * .72 for q in lin(c)[:3]); S = M('fwd' + c, '#%02X%02X%02X' % tuple(int(int(c[i:i + 2], 16) * .82) for i in (1, 3, 5)), .92, sheen=.4); B = M('fwb', '#F6F1E6', .4, .3)
+    if kind == 'muffler': [box('m%d' % i, (.92 - .03 * i, .16, .20), (0, 0, .11 + .205 * i), C, .085, p, 6) for i in range(3)]; [box('mf', (.028, .03, .16), (-.40 + .066 * i, -.10, .02), S, .008, p) for i in range(13)]; return g
+    box('fw1', (.95, .15, 1.10), (0, 0, .55), C, .065, p, 6); q = lambda n, P, y, m=C, th=.022: setattr(mesh(n, [(x, y, z) for x, z in P], [tuple(range(len(P)))], m, p, False).modifiers.new('s', 'SOLIDIFY'), 'thickness', th)
+    if kind == 'shirt': box('fw2', (.115, .02, .92), (0, -.080, .46), S, .006, p); [disc(p, (0, -.094, .16 + .20 * i), (0, -1, 0), .020, .012, B, 20) for i in range(4)]; [q('fwc', [(0, .93), (s * .30, .80), (s * .34, 1.06), (s * .16, 1.13), (0, 1.06)][::s], -.098, S, .034) for s in (-1, 1)]; box('fwp2', (.24, .02, .24), (.26, -.080, .52), S, .012, p)
+    if kind == 'sweater': tube([(.20 * math.cos(a), -.085, 1.07 + .16 * math.sin(a)) for a in [math.pi + math.pi * i / 16 for i in range(17)]], .030, S, p); [box('fws', (.95, .012, .018), (0, -.078, .12 + .055 * i), S, .003, p) for i in range(3)]
+    if kind == 'coat': [q('fwl', [(s * .02, .40), (s * .30, .78), (s * .24, .90), (s * .36, .98), (s * .22, 1.12), (0, 1.02)][::s], -.095, S, .030) for s in (-1, 1)]; box('fw2', (.02, .02, .42), (0, -.080, .21), S, .004, p); [disc(p, (s * .11, -.090, .14 + .17 * i), (0, -1, 0), .034, .018, GOLD, 24) for s in (-1, 1) for i in range(2)]
+    return g
