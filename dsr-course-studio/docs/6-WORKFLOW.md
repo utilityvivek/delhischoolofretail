@@ -45,6 +45,7 @@ Things to know about the kit:
 
 **Faster from Lesson 5 of "Selling Without Pressure"** (pictures are about 30 of the minutes a lesson takes):
 - The owner allowed 2 helper sessions ("Use 2 helpers"). Push the drafted kit file first. Each helper gets its own list of set-ups, works from that commit, runs only `setup.sh` and `lane.sh`, and pushes only its own `videos/shots/<slug>/<shot>` folders to a branch of its own. It records no voices, writes no story, and never touches `main` or another Claude's branch. Fetch the folders from those branches, then look at every picture as usual.
+- Lesson 6 (3:12, 68 shots, 17 new set-ups): 41 minutes from the request to the sent film. Story, voices, sets and drafts 17, pictures with 2 helpers 18 (edit and score written meanwhile), render and checks 5.
 - Eyes, mouths and heads are 40% of the picture time and do not depend on the background. For a close-up that exists with today's body and the same camera, copy it with `tools/reuse.sh`, photograph only `bg` again, and look at `tools/facecheck.py <slug> <shot>:<person>:<mood>` (the person put together, and the neck and chest large).
 - `bash tools/fetchshots.sh <slug> "saleN chota nik" <helper branch> <helper branch>` brings every finished set here, once. A set-up is pushed only when it is complete, so a long gesture (36 frames of waving took 11 minutes) should be the first of its lane, not the last.
 - `bash tools/early.sh <slug>` shows the edit while some sets are still missing. In lesson 6 it found four faults ten minutes before the last picture arrived.
