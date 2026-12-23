@@ -6,6 +6,7 @@ Warm, clean, premium 3D, like a good animated film set in an Indian mall store. 
 - **Sets we have:** counter with shelves and the DSR poster (`behind`, `counter`), the sales floor (`storefloor`), two counters with a queue (`same_order.py`), the staff **break room with lockers** (`breakroom`), a home at night (`kavn` in `returns_fight.py`), a child's study table, a medicine shop (`pharm` in `cash_notes.py`), a restaurant table (`rest` in `mrp_round.py`). New in `kit/sets.py`: the **shop front from the mall** (`shopfront`, with a glass door that opens and a two-sided sign), the **door from inside** (`indoor`), the **stock room** (`stockroom`), a trial room and chair (`trialr` in `sup2.py`). Rain: `shopfront(rain=True)`, `indoor(rain=True)` and the moving `dict(k='rain', box=[left, top, right, bottom])` in the edit. Umbrellas open and closed: `umbrella()`. A camera can walk: `walk` in `sup2.py` (60 pictures at 1280). Build a new place when the story needs one and add it to `kit/sets.py`.
 - **Electronics store:** `electro()` for the wall (TVs, laptops, headphones, speakers, phones), `demotable()` for the counter, single pieces `tv, laptop, headphones, speaker, phonestand, boxed`. Pictures on the screens: `kit/tex-electro.mjs` (run it once).
 - **At home:** `homeroom()` (day or `night=True`), steel plates `thali()`. **Night ride:** `cabcar()`. Headphones on a head: `headset()` in `sup5.py`.
+- **Fashion store:** `fashion()` with rails and folded stacks, the trial room mirror with lights (`mirr6` in `sup6.py`), the store's telephone `landline()`. A person who threatens is only ever seen from the back (`man7` in `sup7.py`).
 - **Props we have (`kit/sets.py`):** billing screen `pos`, sound box, QR stand, card machine `edc`, tablet, phone, printer, scanner, notes, coins, cash drawer `tray`, order card, packs, bottles, folded clothes, paper bag, desk lamp, kettle, cup, lockers, pen.
 
 ## Which store? (owner rule: the background fits the topic)
@@ -14,7 +15,7 @@ Decide it before the first shot, write it in the first line of the shot file, an
 | The lesson talks about | The store around it | What must be visible |
 |---|---|---|
 | phones, headphones, TV, laptop, charger | electronics store (`electro()` in `kit/sets.py`) | TV wall, laptops, headphones, speakers, cool light |
-| kurta, shirt, jeans, trial room | fashion store (`storefloor`, `trialr`) | rails, folded stacks, trial room, mirror |
+| kurta, shirt, jeans, trial room | fashion store (`fashion()`, `trialr`, mirror in `mirr6`) | rails, folded stacks, trial room, mirror |
 | oil, dal, tea, soap, biscuits | supermarket | long shelves with packs and bottles, baskets |
 | cream, lipstick, perfume | beauty store | small bottles, lit shelves, mirror |
 | shoes, socks | footwear store | shoe wall, stool, boxes |

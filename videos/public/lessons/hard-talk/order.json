@@ -1,0 +1,76 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हर सुबह, नेहा trial room के mirror से, एक बात कहती थी। [pause] [calm] और फिर पूरे दिन, वो रोहित से, कुछ नहीं कहती थी। [pause] [calm] यह, दो हफ़्तों से चल रहा था। [pause] [calm] Duty पर, रोहित बार-बार phone देखता था। कल शाम, एक customer ने उसके सामने, चार minute wait किया। [pause] [serious] और फिर वो, बिना shopping किए, चली गईं। [pause] [calm] नेहा ने सब देखा। पर उसे डर था, कि रोहित नाराज़ हो जाएगा।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] रोहित, मुझे आपसे, कुछ बात करनी है। [pause] [serious] आप हमेशा, phone पर रहते हैं! पिछले महीने भी, यही हुआ था!"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] आज mirror के सामने, नेहा का patience ख़त्म हो गया। [pause] [calm] और तभी, पीछे से, एक आवाज़ आई।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] नेहा, mirror को तो सब पता चल गया। अब, रोहित को बताइए। [pause] [calm] पर हमेशा मत कहिए। और पुरानी बातें भी मत लाइए। सिर्फ़ चार lines."
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Line one. क्या हुआ। Line two. उसका impact क्या था। Line three. आप क्या expect करते हैं। और line four. कब से। [pause] [confident] कोई insult नहीं। कोई पुरानी story नहीं। [pause] [calm] दस minute बाद, stock room में।"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] रोहित, कल शाम, एक customer आपके सामने थीं, और आप phone देख रहे थे। [pause] [calm] उन्होंने चार minute wait किया, और बिना shopping किए चली गईं। [pause] [confident] Duty पर, phone locker में रहेगा। आज से।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] बात, बीस seconds में पूरी हो गई। और फिर नेहा ने, सबसे मुश्किल काम किया। वो चुप रही। [pause] [calm] दो हफ़्तों से नेहा, जिसे careless समझ रही थी, वो असल में, डरा हुआ था। [pause] [warmly] Rule नहीं बदला। पर रोहित, अब अकेला नहीं था।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] मेरे पापा, hospital में हैं। मैं हर घंटे, doctor के message का wait करता हूँ।"
+  },
+  "neha3": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] Hospital को, store का number दे दीजिए। Call आते ही, मैं ख़ुद आपको बताऊँगी।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] फिर नेहा ने, तीन चीज़ें लिखीं। Date, क्या बात हुई, और क्या decide हुआ। [pause] [calm] और शाम छह बजे, store का phone बजा। [pause] [confident] जो बात आप टाल रहे हैं, उसे आज चार lines में लिखिए। और अपने manager के साथ, practice कीजिए। [pause] [warmly] फिर वो बात, mirror से नहीं, उसी person से कहिए।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Report, normal है।"
+  }
+ },
+ "sfx": {
+  "curtain": {
+   "text": "a trial room curtain slides open on metal rings, close, clean, no voices",
+   "seconds": 1.2
+  },
+  "landline": {
+   "text": "an office desk telephone rings twice in a shop, clear and close, no voices",
+   "seconds": 3.0
+  },
+  "handset": {
+   "text": "a telephone handset is lifted from its cradle, small plastic click, close",
+   "seconds": 0.7
+  }
+ },
+ "music": {
+  "mirror": {
+   "text": "Instrumental, no vocals. Someone rehearsing words they are afraid to say: light nervous pizzicato, muted electric piano, soft clock-like marimba, in G minor, 92 bpm. A little awkward and human, never comic, never dark. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 46
+  },
+  "fourlines": {
+   "text": "Instrumental, no vocals. Calm courage: steady muted guitar, warm bass, soft brushes, in E-flat major, 90 bpm, simple and clear. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 40
+  },
+  "notalone": {
+   "text": "Instrumental, no vocals. Relief after a long worry: felt piano, warm strings and nylon guitar, in B-flat major, 76 bpm, tender, slowly growing, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 54
+  }
+ }
+}

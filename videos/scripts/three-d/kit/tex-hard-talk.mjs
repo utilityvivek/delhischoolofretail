@@ -1,0 +1,15 @@
+// everything the camera reads in "The Talk You Are Avoiding"
+import {createRequire} from 'module'; import fs from 'fs'; const r=createRequire('/opt/node22/lib/node_modules/'); const pw=r('playwright'); const V=new URL('../../../',import.meta.url).pathname, K=new URL('./',import.meta.url).pathname; fs.mkdirSync(K+'tex',{recursive:true}); const T=K+'tex/', b64=(f)=>fs.readFileSync(f).toString('base64'), font=b64(V+'public/fonts/BricolageGrotesque.ttf'), logo=b64(V+'public/brand/logo.png');
+const css=`@font-face{font-family:B;src:url(data:font/ttf;base64,${font});font-weight:200 800}*{box-sizing:border-box;margin:0}body{font-family:B;color:#17191E;letter-spacing:-.03em;background:transparent}`;
+const b=await pw.chromium.launch(); const jobs=[]; const shot=(n,h,w,hh)=>jobs.push(async p=>{await p.setViewportSize({width:w,height:hh}); await p.setContent(`<style>${css}</style>${h}`); await p.evaluate(()=>document.fonts.ready); await p.screenshot({path:`${T}${n}.png`})});
+const G='#2E9B57',R='#D9452F',L='#CDF85A',I='#17191E',P='#FBFAF5',M='#EFECE1',S6='#6B6E76';
+const page=(b,w=1000,h=1040)=>`<div style="width:${w}px;height:${h}px;background:${P};padding:50px 54px">${b}</div>`; const head=(a,b='')=>`<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:88px;font-weight:840">${a}</b><span style="font-size:50px;font-weight:660;color:${S6}">${b}</span></div>`;
+
+
+const rowsP=(title,sub,R_,k,h=196)=>page(head(title,sub)+R_.map(([a,b],i)=>`<div style="height:${h}px;margin-top:22px;border-radius:28px;padding:${h>230?36:24}px 36px;background:${i<k?(i===k-1?L:M):'#F5F3EB'}"><div style="font-size:${h>230?56:50}px;font-weight:660;color:#464852">${a}</div><b style="display:block;font-size:${h>230?92:76}px;line-height:1.08;font-weight:840;margin-top:4px;opacity:${i<k?1:0}">${b}</b></div>`).join(''));
+
+const F=[['1. Kya hua','4 minute wait'],['2. Impact','Customer chali gayin'],['3. Expectation','Phone locker mein'],['4. Kab se','Aaj se']]; const F0=[['Line 1','Kya hua'],['Line 2','Impact kya tha'],['Line 3','Kya expect karte hain'],['Line 4','Kab se']];
+[0,1,2,3,4].forEach(k=>shot('fl'+k,rowsP('4 lines','20 seconds',F0,k),1000,1040)); [1,2,3,4].forEach(k=>shot('fx'+k,rowsP('4 lines','Rohit',F,k),1000,1040));
+shot('nono',page(head('Kabhi nahi')+[['"Aap hamesha..."'],['Purani story'],['Insult']].map(([a])=>`<div style="display:flex;align-items:center;gap:34px;height:236px;margin-top:30px;border-radius:30px;padding:0 40px;background:${M}"><b style="width:112px;height:112px;border-radius:50%;background:${R};color:#fff;font-size:92px;line-height:100px;text-align:center;font-weight:800">×</b><b style="font-size:84px;font-weight:840">${a}</b></div>`).join('')),1000,1040);
+const W=[['Date','23 December'],['Kya baat hui','Duty par phone'],['Kya decide hua','Phone locker mein']]; [0,1,2,3].forEach(k=>shot('wr'+k,rowsP('Record','Neha',W,k,262),1000,1040));
+const pages=await Promise.all([1,2,3,4].map(()=>b.newPage())); let k=0; await Promise.all(pages.map(async p=>{while(k<jobs.length) await jobs[k++](p)})); await b.close(); console.log(jobs.length,'pictures');
