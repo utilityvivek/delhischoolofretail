@@ -56,7 +56,7 @@ SHOTS = [
  shot(A('a3', pad=-.30), 'devc', (1, 1.05), '50% 40%', [DE((far('a3'), 'warm'), (A('a3', 'पहला', .0), 'smile'))]),
  # Rohit knows everything but this
  shot(A('b1', pad=-.55), 'rohc', (1, 1.05), '50% 42%', [RO((far('b1'), 'warm'))], fade=True),
- shot(A('b1', 'shopping', -.30), 'saleK', (1.34, 1.42), '50% 96%', [RO((far('b1'), 'calm')), KA((far('b1'), 'calm'))]),
+ shot(A('b1', 'shopping', -.30), 'saleK', (1.12, 1.18), '50% 45%', [RO((far('b1'), 'calm')), KA((far('b1'), 'calm'))]),
  shot(A('b1', 'बस', -.20), 'rohs', (1.02, 1.06), '50% 42%', [RO((far('b1'), 'calm'), (A('b1', 'नहीं', .0), 'worry'))]),
  shot(A('b2', 'embarrassing', -.90), 'rohs', (1.16, 1.22), '50% 30%', [RO((far('b2'), 'worry'), (A('b2', 'embarrassing', .1), 'sad'))]),
  shot(A('k1', pad=-.35), 'saleK', (1.02, 1.05), '50% 40%', [RO((far('k1'), 'calm')), KA((far('k1'), 'calm'), (A('k1', 'cookies', .0), 'ask'))]),
@@ -65,7 +65,7 @@ SHOTS = [
  shot(A('c1', pad=-.30), 'kavc', (1.03, 1.06), '50% 40%', [KA((far('c1'), 'ask'), (A('c1', 'question', .2), 'calm'))]),
  shot(A('c1', 'और', -.15), 'shlf', (1.06, 1.13), '50% 60%'),
  shot(A('c2', pad=-.30), 'rohc', (1.03, 1.08), '50% 42%', [RO((far('c2'), 'warm'), (A('c2', 'हमेशा', .0), 'smile'))]),
- shot(A('c3', pad=-.40), 'nst9', (1, 1.06), '50% 50%', fade=True),
+ shot(A('c3', pad=-.40), 'nst9', (1.33, 1.39), '50% 2%', fade=True),
  shot(A('c3', 'आज', -.25), 'kavc', (1.05, 1.12), '50% 40%', [KA((far('c3'), 'calm'), (A('c3', 'last', .0), 'sad'))]),
  # the first day of the new salesman
  shot(A('v1', pad=-.75), 'saleD', (1, 1.03), '50% 35%', [DE((far('v1'), 'warm')), KA((far('v1'), 'calm'))], fade=True),
