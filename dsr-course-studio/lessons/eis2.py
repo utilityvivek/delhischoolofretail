@@ -58,7 +58,7 @@ SHOTS = [
  shot({'at': 'a1'}, 'rohe', (1, 1.03), '50% 40%', [RO((far('a1'), 'smile'))]),
  shot(A('a1', 'saari' if False else 'specifications', -.35), 'phn', (1, 1.04), '55% 45%', [st('n1', A('a1', 'specifications', -.05), A('a1', 'बताईं', .0)), st('n2', A('a1', 'बताईं', .0), A('a1', 'एक', .1, 2)), st('n3', A('a1', 'एक', .1, 2), A('a1', 'mistake', .0)), st('n4', A('a1', 'mistake', .0))]),
  shot(A('a2', pad=-.35), 'sharma', (1, 1.03), '50% 40%', [SH((far('a2'), 'warm'))]),
- shot(A('a3', pad=-.45), 'phn', (1.10, 1.18), '22% 60%', [st('n4', far('a3'))]),
+ shot(A('a3', pad=-.45), 'phn', (1, 1.05), '40% 20%', [st('n4', far('a3'))]),
  # his mother comes to see him work
  shot(A('b1', pad=-.70), 'saleR', (1, 1.04), '50% 42%', [RO((far('b1'), 'warm')), MA((far('b1'), 'smile'))], fade=True),
  shot(A('b1', 'अपने', -.25), 'maas', (1, 1.04), '50% 40%', [MA((far('b1'), 'warm'))]),

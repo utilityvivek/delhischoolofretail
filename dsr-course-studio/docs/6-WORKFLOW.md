@@ -80,3 +80,13 @@ Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should b
 ## 8. Hand over and remember
 - To the owner: what viewers learn, moments to look for, what to confirm, credits (an estimate). Say plainly what you could not check.
 - Add the lesson to `docs/7-LESSON-LOG.md`, new voices or facts about people to `docs/3-CHARACTERS.md`, run `python3 tools/library.py`, commit and push.
+
+## Several lessons at once (learnt in December 2026)
+- **Write stories as a list:** `tools/mk.py` has `build(n, slug, title, about, L, sfx, music)`. `L` holds one line per sentence: `(id, who, take number, tag, Hindi spelling, English letters, gap)`, tag `c` calm, `w` warm, `f` confident, `s` serious. It writes the lesson file and the order for voices, effects and music. Never run it again after the shot list is written: it starts the file anew. Change `eis` in it to the prefix of your course.
+- **ElevenLabs answers at most 5 requests at the same time:** two lessons at once at most. Run the command again, only missing files are ordered.
+- **One picture file for several lessons:** cards are written with the short words of `kit/texkit-cards.txt` (`tall`, `wide`, `rows`, `plan`, `fone`) between `texkit-head.txt` and `texkit-tail.txt`.
+- **The toolboxes:** `kit/swpkit.py` (two people, close-ups, phones in a hand, counter) and `kit/eiskit.py` (fridge, stove, iron, TV, cricket things, living room, call centre, store phone, wall clock, rows of cards). A new kit file is then 40 lines.
+- **Faces first from the library:** copy a finished folder without `bg.webp` and `done`, photograph only `bg`, then `touch done`. 25 seconds in place of 4 minutes. `tools/facecheck.py` before you use it.
+- **Render queue:** `tools/queue.sh` renders the lines "`slug crf`" of `work/q2.txt` one after the other while you go on with the next lesson. Results in `work/q2.done`.
+- A lesson of 25 to 31 lines has a voice track of 145 to 165 seconds. Under 141 seconds the film is shorter than 2:30: add a real sentence, never longer pauses.
+
