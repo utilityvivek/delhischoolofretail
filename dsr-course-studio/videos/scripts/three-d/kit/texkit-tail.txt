@@ -1,0 +1,1 @@
+let q=0; await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage(); while(q<jobs.length) await jobs[q++](p)})); await b.close(); console.log(jobs.length,'pictures');

@@ -1,0 +1,94 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] एक customer ने, fridge खोला। और अंदर, अपने हाथ से, कुछ नापा। [pause] [calm] निखिल ने देखा। पर कुछ पूछा नहीं। [pause] [calm] तीन दिन बाद, रात के नौ बजे, उन्हें समझ आया, कि वह क्या नाप रही थीं। [pause] [warmly] यह मीरा हैं। Regular customer। निखिल को पता था, कि उनके घर में, छह लोग हैं। बस, इतना काफ़ी लगा। [pause] [warmly] पंद्रह minute तक, निखिल ने, हर feature explain किया। बहुत अच्छे से। [pause] [calm] तीन दिन बाद। रात के नौ बजे। Store, close होने वाला था।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[confident] Ma'am, family के लिए, यह best है। Three hundred forty litre। Double door। Inverter compressor। और convertible भी!"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] आप इतना सब जानते हैं। तो, सही ही होगा।"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[calm] निखिल, यह, fridge में नहीं आ रहा है। [pause] [calm] यह मेरा, पहला wedding order है। [pause] [calm] आपने, पूछा नहीं।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] एक wedding cake। Three layers। और delivery, कल सुबह। [pause] [calm] उस दिन, मीरा अपने हाथ से, cake की height नाप रही थीं। [pause] [calm] Fridge, family के लिए था ही नहीं। उनके नए business के लिए था। [pause] [calm] Manager से permission लेकर, निखिल ने, सबसे बड़े display fridge के, सारे shelves निकाल दिए। [pause] [warmly] और उस रात, store में, एक wedding cake रुका।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] Ma'am, आपने बताया नहीं, कि fridge, cake के लिए चाहिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, explain करने से पहले, four questions पूछिए। [pause] [confident] इसे कौन use करेगा? किस काम के लिए? कहाँ रखेंगे? और budget, कितना है? [pause] [confident] AC के लिए, room का size पूछिए। Fridge के लिए, family का size। और वह काम, जो सिर्फ़ customer जानते हैं। [pause] [confident] आज, three customers से, यह four questions पूछिए। और explain, उसके बाद कीजिए। [pause] [warmly] Wedding cake, time पर पहुँचा। और कुछ दिन बाद, निखिल ने, मीरा को call किया।"
+  },
+  "nikhil3": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Ma'am, AC, किस room के लिए चाहिए? [pause] [warmly] Thank you, ma'am। Top floor के room को, थोड़ी ज़्यादा cooling चाहिए। अब मैं, सही AC दिखा सकता हूँ। [pause] [warmly] Ma'am, मुझे, एक cake order करना है।"
+  },
+  "sunita": {
+   "voice": "JSZ6mrlwqYAjKBo9OVaS",
+   "text": "[warmly] दस by बारह feet का room है। पर बेटा, top floor पर है। दोपहर में, बहुत गरम हो जाता है।"
+  },
+  "meera3": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] ज़रूर, निखिल। पर पहले, four questions।"
+  }
+ },
+ "sfx": {
+  "fridgeopen": {
+   "text": "A large refrigerator door opens: soft rubber seal pop, quiet, close, dry, then a faint hum, no voices, no music",
+   "seconds": 1.6
+  },
+  "fridgeclose": {
+   "text": "A large refrigerator door closes softly: rubber seal thud, close, dry, no voices",
+   "seconds": 1.2
+  },
+  "electronicsstore": {
+   "text": "Quiet modern electronics store in a mall, soft air conditioning, faint hum of appliances, very distant footsteps, no voices, no music, steady",
+   "seconds": 16,
+   "loop": true
+  },
+  "storenight": {
+   "text": "Large electronics store after closing time at night, almost silent, low refrigerator hum, one far away shutter, no voices, no music, steady",
+   "seconds": 16,
+   "loop": true
+  },
+  "shelfout": {
+   "text": "A glass refrigerator shelf is slid out of its rails and put down gently, close, dry, no voices",
+   "seconds": 1.6
+  },
+  "cakeput": {
+   "text": "A heavy cake board is put down carefully on a glass shelf, soft, close, no voices",
+   "seconds": 1.2
+  }
+ },
+ "music": {
+  "fifteenminutes": {
+   "text": "Bright, slightly too eager instrumental for a proud young salesman who explains everything, D major, 108 bpm. Pizzicato strings, marimba, hand claps, light santoor, a playful curious note that never resolves. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "threelayers": {
+   "text": "Quiet, worried night instrumental, B minor, 70 bpm. Soft felt piano, one low cello line, a slow clock-like pluck, much space. Human, never dramatic, no drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "cakenight": {
+   "text": "Tender, hopeful instrumental: a helpful idea at night, B minor opening into D major, 76 bpm. Piano, warm strings, a small santoor figure. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  },
+  "fourquestions": {
+   "text": "Clear, light, friendly instrumental for four simple questions, D major, 100 bpm. Plucked strings, marimba, soft claps, warm bass, a little santoor. Tidy and confident. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "cakeorder": {
+   "text": "Warm, smiling finale, D major, 88 bpm. Santoor melody, piano, warm strings, soft dholak, a charming light ending. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  }
+ }
+}
