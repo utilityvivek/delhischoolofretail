@@ -1,0 +1,90 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] मोहन जी ने, अपना पहला smartphone ख़रीदा। साथ में, पाँच accessories। [pause] [calm] Cover। Screen guard। Ring holder। Selfie stick। और, car holder। [pause] [calm] मोहन जी के पास, car नहीं है। [pause] [warmly] उनकी बेटी अंजलि, नई job के लिए, Chennai shift हो गई थी। आज रात नौ बजे, दोनों की, पहली video call थी। [pause] [warmly] रोहित को लगता था, जितनी ज़्यादा accessories, उतनी अच्छी service। [pause] [calm] रात के, आठ बजकर पचास minute। Battery, सिर्फ़ three percent। [pause] [calm] मोहन जी ने, phone का box check किया। Charging cable थी। पर charger, नहीं था। [pause] [calm] पाँच accessories। और उनमें से कोई भी, phone charge नहीं कर सकती थी। [pause] [calm] अगली सुबह, mall के gate पर, रोहित रुका। [pause] [calm] पर phone, उनकी table पर, switched off था।"
+  },
+  "mohan": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] बेटा, इस box में, सब कुछ है ना? [pause] [warmly] मैं भी, बेटा। मैं"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] जी, sir! सब कुछ ready है।"
+  },
+  "anjali": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Papa! Finally, मैं आपको देख सकती हूँ! [pause] [calm] Papa? Hello? Papa? [pause] [warmly] Papa, आज screen से, ग़ायब मत हो जाइएगा!"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Good morning, sir! नया phone, कैसा चल रहा है? [pause] [calm] Sir? आपका phone, switched off क्यों है? [pause] [calm] Sorry, sir। मुझे लगा, charger, आपके घर पर होगा।"
+  },
+  "mohan2": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] बहुत अच्छा है, बेटा। [pause] [warmly] Box में, सब कुछ था, बेटा। बस, charger नहीं था। [pause] [warmly] और मुझे लगा, box में होगा।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] दोनों ने, सिर्फ़ guess किया। Check, किसी ने नहीं किया। [pause] [confident] इसलिए सबसे पहले, box की list पढ़िए। आजकल, कई phones के box में, charger नहीं होता। [pause] [confident] फिर सोचिए, कि day one पर, इस phone को, क्या चाहिए। सही charger। और safety के लिए, cover, और screen guard। [pause] [confident] और जो ज़रूरी नहीं है, वह भी, customer को clearly बताइए।"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Sir, आपका phone, twenty-five watt तक support करता है। तो यह twenty-five watt का charger, आपके लिए सही है। [pause] [warmly] Hundred watt का charger, आपके phone को, और fast charge नहीं करेगा। [pause] [calm] Sir, sorry। Car holder की, आपको ज़रूरत नहीं थी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उस रात, नौ बजे, call फिर आई। [pause] [confident] आज, एक phone चुनिए। और उसकी, honest accessory list बनाइए। Day one पर, क्या चाहिए। और क्या, नहीं चाहिए।"
+  },
+  "mohan3": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] नहीं, बेटा। आज, battery full है। [pause] [warmly] ज़रूरत थी, बेटा। [pause] [warmly] अब अंजलि, रोज़ मेरे साथ, dinner करती है।"
+  }
+ },
+ "sfx": {
+  "phoneoff": {
+   "text": "A smartphone runs out of battery and switches off: one short soft descending electronic tone, then a tiny vibration and silence, close, dry, no voices",
+   "seconds": 1.8
+  },
+  "videoring": {
+   "text": "A gentle modern video call ringtone from a phone on a wooden table, two soft marimba phrases, warm, close, no voices",
+   "seconds": 4
+  },
+  "homenight": {
+   "text": "Quiet Indian home at night, a slow ceiling fan, a very far scooter, one distant dog, no voices, no music, steady",
+   "seconds": 10,
+   "loop": true
+  },
+  "mallmorning11": {
+   "text": "Entrance of an Indian shopping mall in the morning, sliding glass doors, a few footsteps, light birds outside, no clear words, no music, steady",
+   "seconds": 10,
+   "loop": true
+  },
+  "dinnerplate": {
+   "text": "A steel plate and a spoon are set down softly on a wooden dining table, close, warm, no voices",
+   "seconds": 1.6
+  },
+  "boxopen": {
+   "text": "A new smartphone box is opened slowly, the cardboard lid slides off with a soft air sound, close, dry, no voices",
+   "seconds": 2.2
+  }
+ },
+ "music": {
+  "fiveaccessories": {
+   "text": "Light, witty, warm instrumental about an old man with his first smartphone and five shiny accessories he does not need, G major with a small question in it, 104 bpm. Pizzicato strings, clarinet, glockenspiel, light acoustic guitar, soft hand percussion. Friendly, never clownish. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "threepercent": {
+   "text": "Tender, slightly tense Indian instrumental: a father waits at night for his daughter's first video call while his battery is running out, D minor, 72 bpm. Felt piano in slow pulses like a clock, one cello line, distant santoor. Quiet, hopeful, fragile. Starts immediately at full level, no silent intro. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "dayone": {
+   "text": "Clear, helpful, optimistic instrumental for a simple checklist, C major, 98 bpm. Clean electric guitar plucks, warm electric piano, round bass, light brushes, small vibraphone answers. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 42
+  },
+  "dinnercall": {
+   "text": "Warm, happy, intimate Indian acoustic instrumental about a father and a daughter in two cities who have dinner together on a video call every day, D major, 86 bpm. Nylon guitar, bansuri with one simple melody, felt piano, soft strings in the second half, one clear happy final chord. Starts immediately with the melody at full level, no silent intro. No vocals.",
+   "seconds": 44
+  }
+ }
+}
