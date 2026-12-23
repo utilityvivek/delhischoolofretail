@@ -28,6 +28,10 @@ detail of the bodies; never change a face or hair.
 **Narrator:** Viraj `FmBhnvP58BK0vz65OOj7`, always. **Sound box:** Riya `ZI6I4a3UGgs1DXxqWjBV` with `radio=True`. **A stranger who cheats:** Srikant `WeK8ylKjTV2trMlayizC`,
 only ever a hand or a back, never one of the cast.
 
+## Bodies
+- **Men have one flat, broad chest and straight sides (owner rule, December 2026).** It is built into `torso()` in `kit/people.py`. Never use an older copy of that file, and look at men in light clothes and side light before a render.
+- People with a phone: arm pose `P` in `nehaph` (`kit/sup2.py`), the phone at the ear on the same side as the hand.
+
 ## Casting
 - Give the mistake to somebody whose nature explains it, and spread the mistakes: everyone has had one, nobody is "the bad one".
 - A person who failed in one lesson is wiser in the next.
