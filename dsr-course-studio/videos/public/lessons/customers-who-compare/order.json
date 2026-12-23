@@ -1,0 +1,73 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] बचपन से, निखिल को, एक ही person से compare किया गया। [pause] [calm] शर्मा जी के बेटे से। [pause] [calm] Exam हो, या cricket match, घर पर, एक ही बात होती थी। शर्मा जी का बेटा, फिर से first आया है। [pause] [calm] आज निखिल, electronics store में काम करता है। पर जब भी कोई customer कहता है, online price कम है, निखिल को, वही feeling आती है। [pause] [serious] जैसे किसी ने, फिर से कह दिया हो, कि वो कम है। [pause] [calm] फिर वो, अपने store को defend करने के लिए, दूसरे stores को, ग़लत बताने लगता है। [pause] [warmly] उस दिन, सुनीता जी को, यह speaker पसंद आया।"
+  },
+  "sunita": {
+   "voice": "JSZ6mrlwqYAjKBo9OVaS",
+   "text": "[calm] Beta, यही speaker, online, पाँच सौ रुपये कम में मिल रहा है। [pause] [calm] सामने वाले store में भी, price कम है। [pause] [calm] मेरी बेटी, उसी store में काम करती है। [pause] [calm] और उसी ने मुझे, यहाँ भेजा है। [pause] [warmly] उसने कहा, हमारे पास, demo speaker नहीं है। आप वहाँ, sound सुनकर, decide कीजिए।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[confident] Ma'am, online पर, अक्सर duplicate product मिलता है। [pause] [confident] Ma'am, वहाँ के staff को, products की knowledge ही नहीं है। [pause] [calm] उन्होंने, आपको यहाँ क्यों भेजा? [pause] [serious] Sorry, ma'am. मुझे, ऐसा नहीं कहना चाहिए था।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] जो reason, निखिल को बताना चाहिए था, वो reason, दूसरे store ने बता दिया।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] याद रखिए। Customer, price को compare करता है। आपको नहीं। [pause] [confident] इसलिए, दूसरे store को, ग़लत मत बताइए। अगर वहाँ price कम है, तो सच बोलिए। [pause] [confident] फिर बताइए, कि customer को यहाँ, ऐसा क्या मिलेगा, जो वहाँ नहीं मिलेगा। [pause] [warmly] निखिल ने, अपने store से ख़रीदने के, तीन true reasons लिखे। [pause] [confident] पहला, customer यहाँ, product को try कर सकते हैं। [pause] [confident] दूसरा, product को, आज ही घर ले जा सकते हैं। [pause] [calm] और तीसरा reason, निखिल ने, अपने regular customer से पूछा।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] शर्मा जी, आप हमेशा, यहाँ क्यों आते हैं? [pause] [warmly] आप सही कह रहे हैं, sir. Online price कम है। पर यहाँ आप, sound सुनकर देखिए। Speaker, आज ही घर ले जाइए। और कोई problem हो, तो मैं, आपकी help करूँगा। [pause] [warmly] आप compare कीजिए। जो option सही लगे, वही choose कीजिए। [pause] [calm] जी sir. आप, मुझे जानते हैं?"
+  },
+  "sharmaji": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] Beta, online price, कम हो सकता है। पर यहाँ, कोई मेरी बात सुनता है।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले हफ़्ते, store में, एक नए customer आए। [pause] [confident] आज, अपने store से ख़रीदने के, तीन true reasons लिखिए। फिर, अपने supervisor से पूछिए, क्या यह तीनों reasons, हमारे store में, सच हैं?"
+  },
+  "sbeta": {
+   "voice": "H9oourY5nVeVuzarh4D5",
+   "text": "[calm] यही speaker, online, पाँच सौ रुपये कम में मिल रहा है।"
+  },
+  "sbeta2": {
+   "voice": "H9oourY5nVeVuzarh4D5",
+   "text": "[warmly] तो आप हैं, निखिल। [pause] [calm] मैं, शर्मा जी का बेटा हूँ। [pause] [warmly] पापा मुझे, रोज़, आपसे compare करते हैं।"
+  }
+ },
+ "sfx": {
+  "spkon": {
+   "text": "A small portable speaker is switched on: one soft button click, then a short warm two-note start-up chime, close, clean, no voices",
+   "seconds": 2
+  },
+  "mall": {
+   "text": "Quiet shopping mall corridor on a weekday, soft distant footsteps and very low far away murmur, no clear words, no music, steady",
+   "seconds": 10,
+   "loop": true
+  },
+  "trophyput": {
+   "text": "A small metal trophy cup is placed on a wooden shelf, one soft bright metallic clink, close, dry, no voices",
+   "seconds": 1.5
+  }
+ },
+ "music": {
+  "alwayssecond": {
+   "text": "Nostalgic, gentle, bittersweet instrumental about a boy who is always compared with somebody else, D minor moving to F major, 86 bpm. Solo clarinet with a simple melody, nylon guitar, soft pizzicato cello, felt piano, light brushes. A small smile and a small sting at the same time. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "truereasons": {
+   "text": "Clear, honest, quietly confident modern instrumental, F major, 98 bpm. Clean muted electric guitar pattern, marimba, warm electric piano, round upright bass, light brushed drums. A person finds good reasons one after another and stands a little taller. Starts immediately at full level, no silent intro. Even energy, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "speakersong": {
+   "text": "Beautiful warm Indian acoustic instrumental that people fall in love with in the first second, F major, 92 bpm. Sitar and bansuri flute share one simple joyful melody that is easy to remember, nylon guitar, soft tabla, warm bass, light strings that open up in the second half, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Hopeful, friendly, slightly smiling. No vocals.",
+   "seconds": 46
+  }
+ }
+}
