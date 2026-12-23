@@ -1,0 +1,2077 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Cards, Split Payments and Refunds",
+  "course": "Operations",
+  "lessonLabel": "Billing Without Losses",
+  "tail": 2.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/cards-split-refunds/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Nikhil": "Dishant",
+  "Harpreet": "Jiten",
+  "Sharma ji": "Sanjay",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "nikhil": "sd5bV3QomAJtiGe812sZ",
+   "harpreet": "jY0hmAM0C7rB85PzKWFO",
+   "sharmaji": "PboFIQ6kckfADmG3UQYF"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शर्मा जी के कार्ड का PIN, सिर्फ़ दो लोगों को पता था। शर्मा जी को, और कैशियर निखिल को।",
+   "text": "Sharma ji ke card ka PIN, sirf 2 logon ko pata tha. Sharma ji ko, aur cashier Nikhil ko.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और उस रात, किसी ने उसी कार्ड से, बीस हज़ार रुपये withdraw कर लिए।",
+   "text": "Aur us raat, kisi ne usi card se, 20,000 rupaye withdraw kar liye.",
+   "gap": 0.8
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अब सारे सवाल, निखिल से पूछे जाएँगे।",
+   "text": "Ab saare sawaal, Nikhil se pooche jaayenge.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस सुबह, निखिल सिर्फ़ help करना चाहता था।",
+   "text": "Us subah, Nikhil sirf help karna chahta tha.",
+   "gap": 1.3
+  },
+  {
+   "id": "x1",
+   "who": "sharmaji",
+   "take": "sharmaji",
+   "say": "बेटा, मुझे यह keypad ठीक से दिखता नहीं। मेरा PIN, आप ही enter कर दीजिए।",
+   "text": "Beta, mujhe yeh keypad theek se dikhta nahi. Mera PIN, aap hi enter kar dijiye.",
+   "gap": 0.7,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शर्मा जी ने अपना PIN, पूरी क्यू के सामने बोलकर बता दिया। और निखिल ने, PIN enter कर दिया।",
+   "text": "Sharma ji ne apna PIN, poori queue ke saamne bolkar bata diya. Aur Nikhil ne, PIN enter kar diya.",
+   "gap": 0.7
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शाम को मार्केट में, शर्मा जी का वॉलेट चोरी हो गया। रात तक, अकाउंट से बीस हज़ार रुपये जा चुके थे।",
+   "text": "Shaam ko market mein, Sharma ji ka wallet chori ho gaya. Raat tak, account se 20,000 rupaye ja chuke the.",
+   "gap": 1.0
+  },
+  {
+   "id": "n1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "सर, मैंने कुछ ग़लत नहीं किया। मैं तो सिर्फ़ उनकी help कर रहा था।",
+   "text": "Sir, maine kuch galat nahi kiya. Main toh sirf unki help kar raha tha.",
+   "gap": 1.0,
+   "name": "Nikhil"
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "मुझे पता है, निखिल। पर आप यह prove कैसे करेंगे?",
+   "text": "Mujhe pata hai, Nikhil. Par aap yeh prove kaise karenge?",
+   "gap": 0.8,
+   "name": "Harpreet"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "दो दिन बाद, CCTV की recording चेक हुई। वही सुबह। वही काउंटर।",
+   "text": "2 din baad, CCTV ki recording check hui. Wahi subah. Wahi counter.",
+   "gap": 2.0
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और शर्मा जी के ठीक पीछे, एक आदमी। उसने भी PIN सुन लिया था।",
+   "text": "Aur Sharma ji ke theek peechhe, ek aadmi. Usne bhi PIN sun liya tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "निखिल innocent था। पर वो दो दिन, वो कभी नहीं भूल पाया।",
+   "text": "Nikhil innocent tha. Par woh 2 din, woh kabhi nahi bhool paaya.",
+   "gap": 0.9
+  },
+  {
+   "id": "h2",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "कस्टमर अपना PIN, हमेशा ख़ुद enter करते हैं। यह rule सिर्फ़ कस्टमर को नहीं, आपको भी protect करता है।",
+   "text": "Customer apna PIN, hamesha khud enter karte hain. Yeh rule sirf customer ko nahi, aapko bhi protect karta hai.",
+   "gap": 1.1,
+   "name": "Harpreet"
+  },
+  {
+   "id": "d0",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "अगले हफ़्ते, शर्मा जी अपने नए कार्ड के साथ वापस आए।",
+   "text": "Agle hafte, Sharma ji apne naye card ke saath wapas aaye.",
+   "gap": 1.5
+  },
+  {
+   "id": "x2",
+   "who": "sharmaji",
+   "take": "sharmaji",
+   "say": "सॉरी बेटा। मेरी वजह से, आपको बहुत परेशानी हुई।",
+   "text": "Sorry beta. Meri wajah se, aapko bahut pareshani hui.",
+   "gap": 0.8,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "n2",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "कोई बात नहीं, सर। इस बार PIN आप enter करेंगे, और मैं आपकी help करूँगा।",
+   "text": "Koi baat nahi, sir. Is baar PIN aap enter karenge, aur main aapki help karunga.",
+   "gap": 0.8,
+   "name": "Nikhil"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "बिल था, आठ हज़ार दो सौ रुपये का। शर्मा जी ने दो हज़ार कैश दिए, और बाक़ी कार्ड से। इसे split payment कहते हैं।",
+   "text": "Bill tha, 8,200 rupaye ka. Sharma ji ne 2,000 cash diye, aur baaki card se. Ise split payment kehte hain.",
+   "gap": 1.3
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Split payment में, हर पार्ट अलग enter कीजिए। पहले, दो हज़ार कैश। फिर, छह हज़ार दो सौ कार्ड।",
+   "text": "Split payment mein, har part alag enter kijiye. Pehle, 2,000 cash. Phir, 6,200 card.",
+   "gap": 0.7
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "PIN से पहले, मशीन का अमाउंट बोलकर चेक कीजिए।",
+   "text": "PIN se pehle, machine ka amount bolkar check kijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "n3",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "सर, एक मिनट। मशीन पर बासठ हज़ार लिखा है। एक ज़ीरो extra है।",
+   "text": "Sir, ek minute. Machine par 62,000 likha hai. Ek zero extra hai.",
+   "gap": 0.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अमाउंट सही होने पर, मशीन कस्टमर के सामने रखिए। और PIN के टाइम, अपनी नज़र दूसरी तरफ़ रखिए।",
+   "text": "Amount sahi hone par, machine customer ke saamne rakhiye. Aur PIN ke time, apni nazar doosri taraf rakhiye.",
+   "gap": 1.0
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पाँच हज़ार रुपये तक, कस्टमर कार्ड tap कर सकते हैं। उससे ऊपर, PIN ज़रूरी है।",
+   "text": "5,000 rupaye tak, customer card tap kar sakte hain. Usse upar, PIN zaroori hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "d7",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "मशीन पर approved आए, तो स्लिप का अमाउंट बिल से match कीजिए। उसके बाद ही, बिल close कीजिए।",
+   "text": "Machine par approved aaye, toh slip ka amount bill se match kijiye. Uske baad hi, bill close kijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "दो दिन बाद, शर्मा जी वही प्रोडक्ट return करने आए।",
+   "text": "2 din baad, Sharma ji wahi product return karne aaye.",
+   "gap": 1.5
+  },
+  {
+   "id": "x3",
+   "who": "sharmaji",
+   "take": "sharmaji2",
+   "say": "बेटा, सारे पैसे कैश में ही दे दीजिए।",
+   "text": "Beta, saare paise cash mein hi de dijiye.",
+   "gap": 0.7,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "n4",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "सर, कार्ड का refund, कार्ड पर ही जाता है। हरप्रीत सर के approval के बाद, मैं आपको स्लिप देता हूँ।",
+   "text": "Sir, card ka refund, card par hi jaata hai. Harpreet sir ke approval ke baad, main aapko slip deta hoon.",
+   "gap": 0.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "दो हज़ार, कैश में। छह हज़ार दो सौ, उसी कार्ड पर। जिस mode से payment आया, refund उसी mode में जाता है।",
+   "text": "2,000, cash mein. 6,200, usi card par. Jis mode se payment aaya, refund usi mode mein jaata hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "उस रात closing में, कैश match हुआ। कार्ड match हुआ। और निखिल, आराम से सोया।",
+   "text": "Us raat closing mein, cash match hua. Card match hua. Aur Nikhil, aaraam se soya.",
+   "gap": 1.3
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अपनी अगली शिफ़्ट पर, supervisor के साथ एक training bill बनाइए। उसमें, एक split payment enter कीजिए।",
+   "text": "Apni agli shift par, supervisor ke saath ek training bill banaiye. Usmein, ek split payment enter kijiye.",
+   "gap": 1.4
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और अगर कोई कस्टमर, आपको अपना PIN बताने लगें, तो politely कहिए।",
+   "text": "Aur agar koi customer, aapko apna PIN bataane lagein, toh politely kahiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "n5",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "सर, PIN आप ख़ुद enter कीजिए। मैं यहीं हूँ।",
+   "text": "Sir, PIN aap khud enter kijiye. Main yahin hoon.",
+   "gap": 0.8,
+   "name": "Nikhil"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "pinpad",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 30%",
+     "items": [
+      {
+       "k": "state",
+       "n": "m0",
+       "on": {
+        "at": "a1",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "m1",
+       "on": {
+        "at": "a1",
+        "w": "PIN",
+        "pad": 0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "m2",
+       "on": {
+        "at": "a1",
+        "w": "PIN",
+        "pad": 0.39
+       }
+      },
+      {
+       "k": "state",
+       "n": "m3",
+       "on": {
+        "at": "a1",
+        "w": "PIN",
+        "pad": 0.73
+       }
+      },
+      {
+       "k": "state",
+       "n": "m4",
+       "on": {
+        "at": "a1",
+        "w": "PIN",
+        "pad": 1.07
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "शर्मा",
+     "pad": -0.2,
+     "n": 2,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "nik",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "delay": -0.45,
+     "shot": "bankph",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "phone",
+       "x": 880,
+       "y": 120,
+       "r": 0,
+       "keys": [
+        {
+         "at": "a2",
+         "delay": -0.45,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a3",
+     "delay": -0.4,
+     "shot": "nik",
+     "z": [
+      1.06,
+      1.14
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "a3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.8,
+     "shot": "serve5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "state",
+       "n": "m",
+       "on": {
+        "at": "b1",
+        "delay": -3
+       }
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "x1",
+     "delay": -0.4,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "x1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "x1",
+     "w": "मेरा",
+     "pad": -0.18,
+     "shot": "pinpad",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 30%",
+     "items": [
+      {
+       "k": "state",
+       "n": "m0",
+       "on": {
+        "at": "x1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.4,
+     "shot": "cctv",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "pinpad",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "50% 30%",
+     "items": [
+      {
+       "k": "state",
+       "n": "m0",
+       "on": {
+        "at": "b2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "m1",
+       "on": {
+        "at": "b2",
+        "w": "PIN",
+        "pad": 0.0,
+        "n": 2
+       }
+      },
+      {
+       "k": "state",
+       "n": "m2",
+       "on": {
+        "at": "b2",
+        "w": "PIN",
+        "pad": 0.34,
+        "n": 2
+       }
+      },
+      {
+       "k": "state",
+       "n": "m3",
+       "on": {
+        "at": "b2",
+        "w": "PIN",
+        "pad": 0.68,
+        "n": 2
+       }
+      },
+      {
+       "k": "state",
+       "n": "m4",
+       "on": {
+        "at": "b2",
+        "w": "PIN",
+        "pad": 1.02,
+        "n": 2
+       }
+      },
+      {
+       "k": "thing",
+       "n": "nfinger",
+       "x": 760,
+       "y": 420,
+       "r": 0,
+       "keys": [
+        {
+         "at": "b2",
+         "w": "और",
+         "pad": -0.1,
+         "x": 60,
+         "y": 40,
+         "dur": 0.7
+        },
+        {
+         "at": "b2",
+         "w": "PIN",
+         "pad": -0.12,
+         "n": 2,
+         "x": 0,
+         "y": 0,
+         "dur": 0.16
+        },
+        {
+         "at": "b2",
+         "w": "PIN",
+         "pad": 0.22,
+         "n": 2,
+         "x": 150,
+         "y": 96,
+         "dur": 0.16
+        },
+        {
+         "at": "b2",
+         "w": "PIN",
+         "pad": 0.56,
+         "n": 2,
+         "x": 6,
+         "y": 100,
+         "dur": 0.16
+        },
+        {
+         "at": "b2",
+         "w": "PIN",
+         "pad": 0.9,
+         "n": 2,
+         "x": 150,
+         "y": 4,
+         "dur": 0.16
+        }
+       ],
+       "states": [],
+       "still": true,
+       "d": 0.6
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "delay": -0.6,
+     "shot": "sharma",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "b3",
+       "delay": -0.4,
+       "kind": "chip",
+       "text": "Usi shaam"
+      }
+     ]
+    },
+    {
+     "at": "b3",
+     "w": "रात",
+     "pad": -0.2,
+     "shot": "bankph",
+     "z": [
+      1.02,
+      1.09
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "phone",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n1",
+     "delay": -0.6,
+     "shot": "duohn",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "52% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h1",
+     "delay": -0.4,
+     "shot": "harsolo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h1",
+     "w": "$end",
+     "pad": 0.12,
+     "shot": "nik",
+     "z": [
+      1.04,
+      1.09
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -0.35,
+     "shot": "cctv",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "cam",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "delay": -0.35,
+     "shot": "cctv",
+     "z": [
+      1.3,
+      1.62
+     ],
+     "o": "74% 46%",
+     "items": [
+      {
+       "k": "state",
+       "n": "cam",
+       "on": {
+        "at": "c2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "mark",
+       "on": {
+        "at": "c2",
+        "w": "एक",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "delay": -0.4,
+     "shot": "nik",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "sad"
+        },
+        {
+         "at": "c3",
+         "w": "innocent",
+         "pad": 0.1,
+         "m": "calm"
+        },
+        {
+         "at": "c3",
+         "w": "पर",
+         "pad": 0.1,
+         "m": "sad"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h2",
+     "delay": -0.55,
+     "shot": "duohn",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "h2",
+         "delay": -3,
+         "m": "sad"
+        },
+        {
+         "at": "h2",
+         "w": "आपको",
+         "pad": 0.1,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": [
+      {
+       "at": "h2",
+       "w": "protect",
+       "pad": -0.15,
+       "kind": "term",
+       "text": "PIN sirf customer ka",
+       "sub": "Customer bhi safe, aap bhi safe",
+       "side": "right"
+      }
+     ]
+    },
+    {
+     "at": "d0",
+     "delay": -0.8,
+     "shot": "meet5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "d0",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "d0",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "x2",
+     "delay": -0.35,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "x2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n2",
+     "delay": -0.4,
+     "shot": "meet5",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "40% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "n2",
+         "delay": -3,
+         "m": "sad"
+        },
+        {
+         "at": "n2",
+         "w": "मैं",
+         "pad": 0.2,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.75,
+     "shot": "possplit",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "d1",
+     "w": "शर्मा",
+     "pad": -0.2,
+     "shot": "cashx",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 35%",
+     "items": [],
+     "over": [
+      {
+       "at": "d1",
+       "w": "दो",
+       "pad": -0.1,
+       "n": 2,
+       "kind": "chip",
+       "text": "Cash ₹2,000"
+      }
+     ]
+    },
+    {
+     "at": "d1",
+     "w": "इसे",
+     "pad": -0.2,
+     "shot": "meet5",
+     "z": [
+      1.05,
+      1.08
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "d1",
+       "w": "split",
+       "pad": -0.1,
+       "kind": "term",
+       "text": "Split payment",
+       "sub": "Ek bill, 2 payment modes",
+       "side": "left"
+      }
+     ]
+    },
+    {
+     "at": "d2",
+     "delay": -0.35,
+     "shot": "possplit",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s1",
+       "on": {
+        "at": "d2",
+        "w": "दो",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "s2",
+       "on": {
+        "at": "d2",
+        "w": "छह",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "delay": -0.4,
+     "shot": "pinpad",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 28%",
+     "items": [
+      {
+       "k": "state",
+       "n": "62",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n3",
+     "delay": -0.35,
+     "shot": "serve5",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 36%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s1",
+       "on": {
+        "at": "n3",
+        "delay": -3
+       }
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "n3",
+         "w": "एक",
+         "pad": -0.15,
+         "n": "g",
+         "dur": 0.55
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n3",
+     "w": "मशीन",
+     "pad": -0.2,
+     "shot": "pinpad",
+     "z": [
+      1.12,
+      1.22
+     ],
+     "o": "50% 14%",
+     "items": [
+      {
+       "k": "state",
+       "n": "62",
+       "on": {
+        "at": "n3",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "62x",
+       "on": {
+        "at": "n3",
+        "w": "एक",
+        "pad": -0.05,
+        "n": 2
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d5",
+     "delay": -0.45,
+     "shot": "pinpad",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 25%",
+     "items": [
+      {
+       "k": "state",
+       "n": "62x",
+       "on": {
+        "at": "d5",
+        "delay": -3
+       },
+       "off": {
+        "at": "d5",
+        "w": "सही",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d5",
+     "w": "मशीन",
+     "pad": -0.2,
+     "shot": "meet5",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "52% 60%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "d5",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "d5",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d5",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "away",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "d5",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "d5",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d6",
+     "delay": -0.4,
+     "shot": "pinpad",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 35%",
+     "items": [
+      {
+       "k": "state",
+       "n": "tap",
+       "on": {
+        "at": "d6",
+        "delay": -3
+       }
+      },
+      {
+       "k": "thing",
+       "n": "tapc",
+       "x": 760,
+       "y": 300,
+       "r": 0,
+       "keys": [
+        {
+         "at": "d6",
+         "w": "कस्टमर",
+         "pad": -0.15,
+         "x": 30,
+         "y": 20,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": [
+      {
+       "at": "d6",
+       "delay": -0.2,
+       "kind": "chip",
+       "text": "₹5,000 tak: tap"
+      }
+     ]
+    },
+    {
+     "at": "d6",
+     "w": "उससे",
+     "pad": -0.2,
+     "shot": "pinpad",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 35%",
+     "items": [
+      {
+       "k": "state",
+       "n": "p0",
+       "on": {
+        "at": "d6",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "p1",
+       "on": {
+        "at": "d6",
+        "w": "PIN",
+        "pad": 0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "p2",
+       "on": {
+        "at": "d6",
+        "w": "PIN",
+        "pad": 0.35
+       }
+      },
+      {
+       "k": "state",
+       "n": "p3",
+       "on": {
+        "at": "d6",
+        "w": "PIN",
+        "pad": 0.65
+       }
+      },
+      {
+       "k": "state",
+       "n": "p4",
+       "on": {
+        "at": "d6",
+        "w": "PIN",
+        "pad": 0.95
+       }
+      },
+      {
+       "k": "thing",
+       "n": "sfinger",
+       "x": 760,
+       "y": 420,
+       "r": 0,
+       "keys": [
+        {
+         "at": "d6",
+         "w": "उससे",
+         "pad": -0.1,
+         "x": 50,
+         "y": 30,
+         "dur": 0.6
+        },
+        {
+         "at": "d6",
+         "w": "PIN",
+         "pad": -0.07,
+         "x": 0,
+         "y": 0,
+         "dur": 0.16
+        },
+        {
+         "at": "d6",
+         "w": "PIN",
+         "pad": 0.23,
+         "x": 150,
+         "y": 96,
+         "dur": 0.16
+        },
+        {
+         "at": "d6",
+         "w": "PIN",
+         "pad": 0.53,
+         "x": 6,
+         "y": 100,
+         "dur": 0.16
+        },
+        {
+         "at": "d6",
+         "w": "PIN",
+         "pad": 0.83,
+         "x": 150,
+         "y": 4,
+         "dur": 0.16
+        }
+       ],
+       "states": [],
+       "still": true,
+       "d": 0.6
+      }
+     ],
+     "over": [
+      {
+       "at": "d6",
+       "w": "उससे",
+       "pad": -0.05,
+       "kind": "chip",
+       "text": "₹5,000 se upar: PIN"
+      }
+     ]
+    },
+    {
+     "at": "d7",
+     "delay": -0.4,
+     "shot": "pinpad",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "50% 22%",
+     "items": [
+      {
+       "k": "state",
+       "n": "p4",
+       "on": {
+        "at": "d7",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "ok",
+       "on": {
+        "at": "d7",
+        "w": "approved",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d7",
+     "w": "स्लिप",
+     "pad": -0.25,
+     "shot": "slips",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "state",
+       "n": "m1",
+       "on": {
+        "at": "d7",
+        "w": "अमाउंट",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "m2",
+       "on": {
+        "at": "d7",
+        "w": "बिल",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d7",
+     "w": "उसके",
+     "pad": -0.2,
+     "shot": "possplit",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s2",
+       "on": {
+        "at": "d7",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.8,
+     "shot": "meet5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "e1",
+       "delay": -0.5,
+       "kind": "chip",
+       "text": "2 din baad"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "x3",
+     "delay": -0.35,
+     "shot": "sharma",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "x3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "delay": -0.4,
+     "shot": "serve5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "state",
+       "n": "r0",
+       "on": {
+        "at": "n4",
+        "delay": -3
+       }
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "n4",
+         "w": "refund",
+         "pad": -0.15,
+         "n": "g",
+         "dur": 0.55,
+         "back": {
+          "at": "n4",
+          "w": "हरप्रीत",
+          "pad": -0.5
+         }
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "w": "हरप्रीत",
+     "pad": -0.2,
+     "shot": "harsolo",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "w": "मैं",
+     "pad": -0.2,
+     "shot": "give5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "slip",
+       "x": -900,
+       "y": 60,
+       "r": 0,
+       "keys": [
+        {
+         "at": "n4",
+         "w": "मैं",
+         "pad": -0.2,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "delay": -0.4,
+     "shot": "possplit",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "r0",
+       "on": {
+        "at": "e2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "r1",
+       "on": {
+        "at": "e2",
+        "w": "दो",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "r2",
+       "on": {
+        "at": "e2",
+        "w": "छह",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "w": "जिस",
+     "pad": -0.2,
+     "shot": "give5",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "slip",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [],
+       "states": []
+      }
+     ],
+     "over": [
+      {
+       "at": "e2",
+       "w": "refund",
+       "pad": -0.15,
+       "kind": "term",
+       "text": "Same mode refund",
+       "sub": "Cash ka cash, card ka card",
+       "side": "right"
+      }
+     ]
+    },
+    {
+     "at": "f1",
+     "delay": -0.7,
+     "shot": "closing",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "c1",
+       "on": {
+        "at": "f1",
+        "w": "match",
+        "pad": 0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "c2",
+       "on": {
+        "at": "f1",
+        "w": "match",
+        "pad": 0.05,
+        "n": 2
+       }
+      },
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 700,
+       "y": 360,
+       "r": 0,
+       "keys": [
+        {
+         "at": "f1",
+         "delay": -0.2,
+         "x": 60,
+         "y": -110,
+         "dur": 0.8
+        },
+        {
+         "at": "f1",
+         "w": "कार्ड",
+         "pad": -0.1,
+         "x": 40,
+         "y": 10,
+         "dur": 0.5
+        },
+        {
+         "at": "f1",
+         "w": "और",
+         "pad": -0.3,
+         "x": 800,
+         "y": 420,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "f1",
+     "w": "और",
+     "pad": -0.05,
+     "shot": "nik",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "f1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.7,
+     "shot": "duohn",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "g1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "g1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "w": "उसमें",
+     "pad": -0.2,
+     "shot": "possplit",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s1",
+       "on": {
+        "at": "g1",
+        "w": "split",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "s2",
+       "on": {
+        "at": "g1",
+        "w": "enter",
+        "pad": 0.0
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "delay": -0.45,
+     "shot": "cctv",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "n5",
+     "delay": -0.5,
+     "shot": "serve5",
+     "z": [
+      1,
+      1.09
+     ],
+     "o": "50% 37%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n5",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "n5",
+         "w": "$end",
+         "pad": 0.1,
+         "m": "smile"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "n5",
+         "w": "आप",
+         "pad": -0.15,
+         "n": "g",
+         "dur": 0.55,
+         "back": {
+          "at": "n5",
+          "w": "मैं",
+          "pad": -0.2
+         }
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

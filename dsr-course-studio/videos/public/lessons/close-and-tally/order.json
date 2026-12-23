@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] छब्बीस दिन तक, इस ड्रॉअर का कैश बिल्कुल match हुआ। [pause] एक रुपया भी कम नहीं। एक रुपया भी ज़्यादा नहीं। [pause] [serious] और इसी बात से, हरप्रीत सर को doubt हुआ। [pause] [calm] यह काउंटर, रितु का था। पहले दिन closing में, दो सौ रुपये कम निकले। [pause] [calm] रितु डर गई। उसने अपने पर्स से दो सौ रुपये, ड्रॉअर में रख दिए। [pause] फिर डेढ़ सौ। फिर तीन सौ पचास। हर बार, पैसे उसकी salary से गए। [pause] [serious] उस महीने रितु ने, अपना lunch लाना भी बंद कर दिया था।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] रितु, कोई भी काउंटर, हर दिन perfect नहीं होता। सच बताइए, क्या हुआ है? [pause] [warmly] अगर आप पहले दिन ही बता देतीं, तो यह mistake उसी दिन मिल जाती।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] सर, मुझे डर था, कि सब मुझ पर doubt करेंगे। [pause] [calm] सर, मैंने भी, कुल तीन हज़ार चार सौ ही रखे थे।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस रात, हरप्रीत सर ने पूरे महीने की reports चेक कीं। कैश, UPI और card, तीनों अलग-अलग। [pause] [serious] कैश match था। Card भी match था। पर UPI में, तीन हज़ार चार सौ रुपये extra थे। [pause] [calm] पैसे कभी कम हुए ही नहीं थे। कुछ UPI payments, POS में ग़लती से cash mode में enter हुए थे। [pause] [serious] जो पैसे कभी गुम ही नहीं हुए, रितु वो अपनी salary से भर रही थी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Closing के चार rules याद रखिए। Rule number one. पहले कैश count कीजिए। POS का expected अमाउंट, उसके बाद देखिए। [pause] [confident] Rule number two. कैश, UPI और card को, POS से अलग-अलग match कीजिए। अगर कैश कम है, और UPI उतना ही ज़्यादा, तो payment mode चेक कीजिए। [pause] [confident] Rule number three. जो भी difference हो, उसी दिन लिखिए, और supervisor को बताइए। [pause] [serious] Rule number four. अपने पैसों से, difference कभी पूरा मत कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Approval के बाद, हरप्रीत सर ने रितु को, उसके तीन हज़ार चार सौ रुपये वापस दिए। [pause] [calm] और अगली रात, ड्रॉअर में सौ रुपये कम निकले। [pause] [confident] अपनी अगली शिफ़्ट पर, supervisor के साथ एक काउंटर close कीजिए। और एक difference, उन्हें समझाइए। [pause] [calm] Billing without losses का मतलब, हर दिन perfect होना नहीं है। [pause] [warmly] इसका मतलब है, हर difference को, सच के साथ लिखना।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[confident] सर, आज सौ रुपये कम हैं। मैंने sheet में लिख दिया है।"
+  },
+  "harpreet2": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] बहुत अच्छा, रितु। यह इस महीने की, सबसे सही closing है।"
+  }
+ },
+ "sfx": {
+  "zip": {
+   "text": "A small handbag zip opened slowly, close-mic, quiet room",
+   "seconds": 1.0
+  },
+  "tiffin": {
+   "text": "A small empty steel lunch box closed gently, one light metallic clink, close-mic",
+   "seconds": 0.8
+  },
+  "lightsoff": {
+   "text": "Store lights switched off one row after another, three soft heavy clicks with a faint hum fading out",
+   "seconds": 2.2
+  }
+ },
+ "music": {
+  "perfect": {
+   "text": "Neat, quiet, slightly too perfect instrumental, B minor, 80 bpm. A small clockwork piano pattern repeating exactly, soft plucked strings, low cello, faint ticking. Everything matches and that is what feels wrong. Starts immediately at a steady level, no silent intro. Elegant, intimate. Leaves room for a speaking voice. No vocals.",
+   "seconds": 52
+  },
+  "fourrules": {
+   "text": "Clear, steady, confident modern instrumental, D major, 100 bpm. Clean electric guitar, warm electric piano, round bass, light kit, small hand claps. Four rules, one after another. Starts straight away at full arrangement. Premium. Leaves room for a speaking voice. No vocals.",
+   "seconds": 52
+  },
+  "finale": {
+   "text": "Warm, proud, gently cinematic closing theme, D major, 84 bpm. Felt piano, nylon guitar, soft strings and light brushes, growing slowly and opening into a full hopeful chorus in the last twenty seconds, then one clear final chord. The end of a journey, honest and human. Starts straight away, no silent parts. Leaves room for a speaking voice. No vocals.",
+   "seconds": 54
+  }
+ }
+}

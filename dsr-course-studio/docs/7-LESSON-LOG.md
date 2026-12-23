@@ -1,0 +1,29 @@
+# Every story so far
+
+Read this before writing. A new lesson may not use the same hook, twist, object or last line. The last column shows what is getting tired.
+
+## Billing Without Losses (Operations, 8 lessons, finished December 2026)
+| # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
+|---|---|---|---|---|---|---|---|
+| 1 | Open the Counter (`open-the-counter`) | Rohit, Neha | a payment "succeeds", the sound box is silent | the store's QR code is a sticker put there at night | QR sticker | the opening check as a habit | crime at night, a sixth check |
+| 2 | The Same Order, Every Bill (`same-order-every-bill`) | Rohit | the fastest cashier has an empty counter | Sharma ji was charged twice and never complained: "Unhone sirf queue badal li" | bottle of oil | the queue has moved | the silent customer |
+| 3 | UPI: Trust Your Own Screen (`trust-your-own-screen`) | Ritu | the phone says paid, the sound box says nothing | the next day she doubts an honest customer | screenshot | "Tab aap kya kahenge?" | two opposite mistakes, the same man returns |
+| 4 | Cash and Suspect Notes (`cash-and-suspect-notes`) | Neha, Harpreet | "In 5 notes mein se, ek note fake hai" | the note Harpreet passed on reached his own mother | ₹500 note, envelope "School fees" | "Taaki fake note ki journey, aapke counter par khatm ho jaaye" | a puzzle answered later, a confession |
+| 5 | Cards, Split Payments and Refunds (`cards-split-refunds`) | Nikhil, Sharma ji | only two people knew the PIN | the queue we saw returns as a CCTV recording | card machine | "Sir, PIN aap khud enter kijiye. Main yahin hoon." | an innocent under suspicion, a scene seen twice |
+| 6 | MRP, Rounding and Discounts (`mrp-rounding-discounts`) | Rohit, Meera | same product, same minute, two prices | "Toh discount, sirf friends ke liye hai?" | 50 paise coin | "Same product. Same counter. Same price. Har customer ke liye." | the opening repeated and put right |
+| 7 | Returns Without a Fight (`returns-without-a-fight`) | Priya, Vikram | "Yeh lamp, 2 baar bika" | the lamp is on a child's study table right now | desk lamp | "Problem kya hai?" | a phone call at night, a sign that changes |
+| 8 | Close and Tally (`close-and-tally`) | Ritu, Harpreet | 26 perfect days make the supervisor doubt | the money she paid in was never missing | calendar of zeros, empty lunch box | "...har difference ko, sach ke saath likhna." | too perfect to be true, everybody returns |
+
+## First-Time Supervisor (Management, 9 lessons, being made)
+| # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
+|---|---|---|---|---|---|---|---|
+| 1 | From Friend to Supervisor (`friend-to-supervisor`) | Neha, Priya | everyone laughs, she comes in, everyone is silent | "Aap meri help nahi kar rahin. Aap mujhe, team se alag kar rahi hain." | two cups of tea | "Chai ke time par, friend. Duty ke time par, supervisor." | protecting a friend hurts the friend |
+
+## Your First Week in a Store (2D, 8 lessons, finished): `know-your-store`, `ten-words`, `first-customer`, `shelf-ready`, `billing-counter`, `speak-up`, `pay-slip`, `day-1-walk-in-ready`
+Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer, a father's shelf, a rush, an unsafe ladder, a first salary.
+
+## Getting tired: avoid for a while
+- a customer or colleague asking whether a rule is only for some people (used in MRP and in From Friend to Supervisor)
+- somebody returning with a small object to put things right (coin, tea)
+- a supervisor's gentle one-line lesson in front of the poster
+- "26 days / 2 times / 5 notes" as an opening number

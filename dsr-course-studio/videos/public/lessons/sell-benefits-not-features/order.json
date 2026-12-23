@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] निखिल ने इस kettle के बारे में, सब कुछ सही बताया। [pause] एक भी बात ग़लत नहीं थी। [pause] [serious] फिर भी, शर्मा जी kettle ख़रीदे बिना चले गए। [pause] [calm] पहले हफ़्ते में, एक customer ने निखिल से एक question पूछा था। निखिल के पास, उसका answer नहीं था। [pause] [warmly] उस दिन से वो हर रात, product brochures याद करने लगा। ताकि कोई भी customer, answer के बिना वापस न जाए। [pause] [calm] निखिल ने उन्हें brochure भी दिया। शर्मा जी smile करते रहे। निखिल को लगा, वो सब समझ गए हैं।"
+  },
+  "sharmaji": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] बेटा, मुझे घर के लिए, एक electric kettle चाहिए। [pause] [calm] अच्छा। मैं, सोचकर बताऊँगा।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[confident] सर, यह kettle पंद्रह सौ watt की है। Capacity, डेढ़ litre। Food grade steel body। Concealed heating element। और, auto cut-off। [pause] [serious] मैंने kettle के बारे में, सब बता दिया। पर उनके काम की बात, नहीं बताई।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस शाम निखिल को, kettle के पास, वही brochure मिला। [pause] [serious] Auto cut-off पर, pen से एक circle बना था। और साथ में, एक question mark। [pause] [serious] उसी सुबह, शर्मा जी के घर पर, चाय का बर्तन जल गया था। वो, gas बंद करना भूल गए थे। [pause] [calm] जो feature उन्हें चाहिए था, निखिल ने वो बताया था। पर उसका मतलब, नहीं बताया था।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Feature बताता है, कि product में क्या है। Benefit बताता है, कि customer को उससे क्या मिलेगा। [pause] [confident] दोनों को जोड़ने के लिए, यह line याद रखिए। So you can. यानी, जिससे आप। [pause] [confident] Step number one. Feature को, आसान words में बताइए। पानी boil होते ही, kettle अपने आप off हो जाती है। [pause] [confident] Step number two. उसका benefit बताइए। जिससे आपको, बार-बार check नहीं करना पड़ता। [pause] [confident] Step number three. पूरी list मत बताइए। वही benefit बताइए, जो इस customer के काम का है। [pause] [warmly] और हर दिन, सिर्फ़ तीन products सीखिए। हर product की, एक benefit line के साथ।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] दो दिन बाद, शर्मा जी फिर से store में आए। इस बार निखिल ने, brochure नहीं दिया। [pause] [confident] अपनी अगली शिफ़्ट पर, पाँच products चुनिए। और हर product के लिए, एक benefit line लिखिए।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] सर, पानी boil होते ही, यह kettle अपने आप off हो जाती है। जिससे आपको, बार-बार check नहीं करना पड़ता। [pause] [warmly] पानी जल्दी boil होता है, सर। जिससे आपको, चाय के लिए ज़्यादा wait नहीं करना पड़ता।"
+  },
+  "sharmaji2": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[calm] बेटा, परसों मेरी चाय का बर्तन जल गया था। मैंने घर पर, किसी को नहीं बताया। [pause] [warmly] मुझे, यही kettle चाहिए। [pause] [warmly] बेटा, एक question और। यह पंद्रह सौ watt का मतलब, क्या है?"
+  }
+ },
+ "sfx": {
+  "kettleclick": {
+   "text": "Electric kettle: water at a gentle rolling boil for one second, then one clear mechanical click as it switches itself off and the bubbling calms down, close-mic, quiet kitchen",
+   "seconds": 3.5
+  },
+  "gasflame": {
+   "text": "Small gas stove burner flame, soft steady hiss in a quiet home kitchen, close-mic",
+   "seconds": 5
+  },
+  "pencircle": {
+   "text": "Ballpoint pen draws one circle on glossy paper, a single slow round stroke, close-mic, dry",
+   "seconds": 1.2
+  }
+ },
+ "music": {
+  "specs": {
+   "text": "Light, neat, slightly nervous instrumental, A minor, 90 bpm. Muted electric guitar, small marimba pattern, soft felt piano, round low bass. A sincere young person tries very hard to know every answer. Starts immediately at full level, no silent intro. Elegant, restrained, never comic. Leaves room for a speaking voice. No vocals.",
+   "seconds": 54
+  },
+  "soyoucan": {
+   "text": "Clear, friendly, confident modern instrumental, E major, 102 bpm. Clean muted electric guitar, marimba, warm electric piano, round bass, light brushed drums. One simple idea clicks into place, step by step. Starts immediately at full level, no silent intro. Premium. Leaves room for a speaking voice. No vocals.",
+   "seconds": 54
+  },
+  "understood": {
+   "text": "Warm, tender, quietly happy instrumental, E major, 78 bpm. Felt piano and nylon guitar, soft cello underneath, light brushes in the second half. An older man finally feels understood. Starts immediately at full level, no silent intro, continuous melody, resolves softly at the end. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  }
+ }
+}

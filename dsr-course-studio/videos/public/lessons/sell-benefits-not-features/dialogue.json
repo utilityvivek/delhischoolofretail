@@ -1,0 +1,1826 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Sell Benefits, Not Features",
+  "course": "Sales",
+  "lessonLabel": "Selling Without Pressure",
+  "tail": 3.0,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/sell-benefits-not-features/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Nikhil": "Dishant",
+  "Sharma ji": "Sanjay",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "nikhil": "sd5bV3QomAJtiGe812sZ",
+   "sharmaji": "PboFIQ6kckfADmG3UQYF"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "निखिल ने इस kettle के बारे में, सब कुछ सही बताया।",
+   "text": "Nikhil ne is kettle ke baare mein, sab kuch sahi bataya.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "एक भी बात ग़लत नहीं थी।",
+   "text": "Ek bhi baat galat nahi thi.",
+   "gap": 0.5
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फिर भी, शर्मा जी kettle ख़रीदे बिना चले गए।",
+   "text": "Phir bhi, Sharma ji kettle khareede bina chale gaye.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पहले हफ़्ते में, एक customer ने निखिल से एक question पूछा था। निखिल के पास, उसका answer नहीं था।",
+   "text": "Pehle hafte mein, ek customer ne Nikhil se ek question poocha tha. Nikhil ke paas, uska answer nahi tha.",
+   "gap": 1.4
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस दिन से वो हर रात, product brochures याद करने लगा। ताकि कोई भी customer, answer के बिना वापस न जाए।",
+   "text": "Us din se woh har raat, product brochures yaad karne laga. Taaki koi bhi customer, answer ke bina wapas na jaaye.",
+   "gap": 0.8
+  },
+  {
+   "id": "s1",
+   "who": "sharmaji",
+   "take": "sharmaji",
+   "say": "बेटा, मुझे घर के लिए, एक electric kettle चाहिए।",
+   "text": "Beta, mujhe ghar ke liye, ek electric kettle chahiye.",
+   "gap": 1.5,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "n1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "सर, यह kettle पंद्रह सौ watt की है। Capacity, डेढ़ litre। Food grade steel body। Concealed heating element। और, auto cut-off।",
+   "text": "Sir, yeh kettle 1,500 watt ki hai. Capacity, 1.5 litre. Food grade steel body. Concealed heating element. Aur, auto cut-off.",
+   "gap": 0.6,
+   "name": "Nikhil"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "निखिल ने उन्हें brochure भी दिया। शर्मा जी smile करते रहे। निखिल को लगा, वो सब समझ गए हैं।",
+   "text": "Nikhil ne unhe brochure bhi diya. Sharma ji smile karte rahe. Nikhil ko laga, woh sab samajh gaye hain.",
+   "gap": 0.8
+  },
+  {
+   "id": "s2",
+   "who": "sharmaji",
+   "take": "sharmaji",
+   "say": "अच्छा। मैं, सोचकर बताऊँगा।",
+   "text": "Achha. Main, sochkar bataunga.",
+   "gap": 0.8,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उस शाम निखिल को, kettle के पास, वही brochure मिला।",
+   "text": "Us shaam Nikhil ko, kettle ke paas, wahi brochure mila.",
+   "gap": 1.8
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Auto cut-off पर, pen से एक circle बना था। और साथ में, एक question mark।",
+   "text": "Auto cut-off par, pen se ek circle bana tha. Aur saath mein, ek question mark.",
+   "gap": 0.8
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उसी सुबह, शर्मा जी के घर पर, चाय का बर्तन जल गया था। वो, gas बंद करना भूल गए थे।",
+   "text": "Usi subah, Sharma ji ke ghar par, chai ka bartan jal gaya tha. Woh, gas band karna bhool gaye the.",
+   "gap": 2.4
+  },
+  {
+   "id": "c5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "जो feature उन्हें चाहिए था, निखिल ने वो बताया था। पर उसका मतलब, नहीं बताया था।",
+   "text": "Jo feature unhe chahiye tha, Nikhil ne woh bataya tha. Par uska matlab, nahi bataya tha.",
+   "gap": 1.2
+  },
+  {
+   "id": "n2",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "मैंने kettle के बारे में, सब बता दिया। पर उनके काम की बात, नहीं बताई।",
+   "text": "Maine kettle ke baare mein, sab bata diya. Par unke kaam ki baat, nahi batayi.",
+   "gap": 1.3,
+   "name": "Nikhil"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Feature बताता है, कि product में क्या है। Benefit बताता है, कि customer को उससे क्या मिलेगा।",
+   "text": "Feature batata hai, ki product mein kya hai. Benefit batata hai, ki customer ko usse kya milega.",
+   "gap": 1.6
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "दोनों को जोड़ने के लिए, यह line याद रखिए। So you can. यानी, जिससे आप।",
+   "text": "Dono ko jodne ke liye, yeh line yaad rakhiye. So you can. Yaani, jisse aap.",
+   "gap": 0.9
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step number one. Feature को, आसान words में बताइए। पानी boil होते ही, kettle अपने आप off हो जाती है।",
+   "text": "Step number one. Feature ko, aasaan words mein bataiye. Paani boil hote hi, kettle apne aap off ho jaati hai.",
+   "gap": 1.0
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step number two. उसका benefit बताइए। जिससे आपको, बार-बार check नहीं करना पड़ता।",
+   "text": "Step number two. Uska benefit bataiye. Jisse aapko, baar-baar check nahi karna padta.",
+   "gap": 0.9
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step number three. पूरी list मत बताइए। वही benefit बताइए, जो इस customer के काम का है।",
+   "text": "Step number three. Poori list mat bataiye. Wahi benefit bataiye, jo is customer ke kaam ka hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और हर दिन, सिर्फ़ तीन products सीखिए। हर product की, एक benefit line के साथ।",
+   "text": "Aur har din, sirf 3 products seekhiye. Har product ki, ek benefit line ke saath.",
+   "gap": 1.0
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "दो दिन बाद, शर्मा जी फिर से store में आए। इस बार निखिल ने, brochure नहीं दिया।",
+   "text": "2 din baad, Sharma ji phir se store mein aaye. Is baar Nikhil ne, brochure nahi diya.",
+   "gap": 1.6
+  },
+  {
+   "id": "n3",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "सर, पानी boil होते ही, यह kettle अपने आप off हो जाती है। जिससे आपको, बार-बार check नहीं करना पड़ता।",
+   "text": "Sir, paani boil hote hi, yeh kettle apne aap off ho jaati hai. Jisse aapko, baar-baar check nahi karna padta.",
+   "gap": 0.9,
+   "name": "Nikhil"
+  },
+  {
+   "id": "s3",
+   "who": "sharmaji",
+   "take": "sharmaji2",
+   "say": "बेटा, परसों मेरी चाय का बर्तन जल गया था। मैंने घर पर, किसी को नहीं बताया।",
+   "text": "Beta, parson meri chai ka bartan jal gaya tha. Maine ghar par, kisi ko nahi bataya.",
+   "gap": 2.2,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "s4",
+   "who": "sharmaji",
+   "take": "sharmaji2",
+   "say": "मुझे, यही kettle चाहिए।",
+   "text": "Mujhe, yahi kettle chahiye.",
+   "gap": 1.3,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अपनी अगली शिफ़्ट पर, पाँच products चुनिए। और हर product के लिए, एक benefit line लिखिए।",
+   "text": "Apni agli shift par, 5 products chuniye. Aur har product ke liye, ek benefit line likhiye.",
+   "gap": 1.8
+  },
+  {
+   "id": "s5",
+   "who": "sharmaji",
+   "take": "sharmaji2",
+   "say": "बेटा, एक question और। यह पंद्रह सौ watt का मतलब, क्या है?",
+   "text": "Beta, ek question aur. Yeh 1,500 watt ka matlab, kya hai?",
+   "gap": 1.5,
+   "name": "Sharma ji"
+  },
+  {
+   "id": "n4",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "पानी जल्दी boil होता है, सर। जिससे आपको, चाय के लिए ज़्यादा wait नहीं करना पड़ता।",
+   "text": "Paani jaldi boil hota hai, sir. Jisse aapko, chai ke liye zyada wait nahi karna padta.",
+   "gap": 0.9,
+   "name": "Nikhil"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "ket",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "सब",
+     "pad": -0.2,
+     "shot": "servek",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "a1",
+         "w": "सब",
+         "pad": -0.05,
+         "n": "g",
+         "dur": 0.55
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a3",
+     "delay": -0.4,
+     "shot": "leave",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "40% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "a3",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "a3",
+         "w": "बिना",
+         "pad": -0.1,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "a3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.75,
+     "shot": "servek",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 36%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "b1",
+         "w": "question",
+         "pad": 0.1,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "b1",
+       "delay": -0.4,
+       "kind": "chip",
+       "text": "Pehla hafta"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "b1",
+     "w": "निखिल",
+     "pad": -0.2,
+     "n": 2,
+     "shot": "nik",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.45,
+     "shot": "night1",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhome",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b2",
+     "w": "product",
+     "pad": -0.15,
+     "shot": "bnight",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "finger",
+       "x": 620,
+       "y": 420,
+       "r": 0,
+       "keys": [
+        {
+         "at": "b2",
+         "w": "product",
+         "pad": -0.1,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "b2",
+         "w": "लगा",
+         "pad": 0.1,
+         "x": 20,
+         "y": 95,
+         "dur": 0.9
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "ताकि",
+     "pad": -0.2,
+     "shot": "night1",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhome",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s1",
+     "delay": -0.85,
+     "shot": "meetk",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "s1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "n1",
+     "delay": -0.3,
+     "shot": "servek",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "n1",
+         "w": "यह",
+         "pad": -0.1,
+         "n": "g",
+         "dur": 0.55
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n1",
+     "w": "Food",
+     "pad": -0.2,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "n1",
+         "w": "Concealed",
+         "pad": 0.1,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n1",
+     "w": "और",
+     "pad": -0.25,
+     "shot": "nik",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -0.4,
+     "shot": "giveb",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "br",
+       "x": -1250,
+       "y": 60,
+       "r": 0,
+       "keys": [
+        {
+         "at": "c1",
+         "delay": -0.35,
+         "x": 0,
+         "y": 0,
+         "dur": 0.9
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "w": "शर्मा",
+     "pad": -0.25,
+     "shot": "meetk",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "55% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s2",
+     "delay": -0.45,
+     "shot": "sharma",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s2",
+     "w": "$end",
+     "pad": -0.1,
+     "shot": "leave",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "55% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "s2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "delay": -0.5,
+     "shot": "shelfe",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "52% 50%",
+     "items": [],
+     "over": [
+      {
+       "at": "c2",
+       "delay": -0.3,
+       "kind": "chip",
+       "text": "Usi shaam"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "c2",
+     "w": "वही",
+     "pad": -0.2,
+     "shot": "nik",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "c2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "delay": -0.45,
+     "shot": "broch",
+     "z": [
+      1,
+      1.1
+     ],
+     "o": "45% 84%",
+     "items": [
+      {
+       "k": "state",
+       "n": "c",
+       "on": {
+        "at": "c3",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "q",
+       "on": {
+        "at": "c3",
+        "w": "एक",
+        "pad": -0.05,
+        "n": 2
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "w": "$end",
+     "pad": 0.15,
+     "shot": "nik",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c4",
+     "delay": -0.8,
+     "shot": "burn",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "burnt",
+       "on": {
+        "at": "c4",
+        "w": "बर्तन",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "c4",
+       "delay": -0.5,
+       "kind": "chip",
+       "text": "Usi subah"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "c4",
+     "w": "$end",
+     "pad": -0.95,
+     "shot": "burn",
+     "z": [
+      1.1,
+      1.18
+     ],
+     "o": "46% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "burnt",
+       "on": {
+        "at": "c4",
+        "delay": -3
+       },
+       "off": {
+        "at": "c4",
+        "w": "$end",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "off",
+       "on": {
+        "at": "c4",
+        "w": "$end",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c5",
+     "delay": -0.45,
+     "shot": "broch",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "50% 70%",
+     "items": [
+      {
+       "k": "state",
+       "n": "q",
+       "on": {
+        "at": "c5",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c5",
+     "w": "पर",
+     "pad": -0.2,
+     "shot": "sharma",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "c5",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n2",
+     "delay": -0.55,
+     "shot": "nik",
+     "z": [
+      1.04,
+      1.1
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n2",
+         "delay": -3,
+         "m": "sad"
+        },
+        {
+         "at": "n2",
+         "w": "पर",
+         "pad": 0.0,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.8,
+     "shot": "fb",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "f",
+       "on": {
+        "at": "d1",
+        "w": "Feature",
+        "pad": 0.0
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "d1",
+        "w": "Benefit",
+        "pad": 0.0
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "d2",
+     "delay": -0.4,
+     "shot": "servek",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "d2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "w": "So",
+     "pad": -0.45,
+     "shot": "fb",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "50% 62%",
+     "items": [
+      {
+       "k": "state",
+       "n": "f",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "j",
+       "on": {
+        "at": "d2",
+        "w": "So",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "delay": -0.6,
+     "shot": "kline",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 760,
+       "y": 420,
+       "r": 0,
+       "keys": [
+        {
+         "at": "d3",
+         "w": "आसान",
+         "pad": -0.45,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "d3",
+         "w": "आसान",
+         "pad": 0.9,
+         "x": 860,
+         "y": 300,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      },
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "d3",
+        "w": "बताइए",
+        "pad": 0.1
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d3",
+       "w": "Step",
+       "pad": 0.05,
+       "kind": "chip",
+       "text": "Step 1: Aasaan words"
+      }
+     ]
+    },
+    {
+     "at": "d3",
+     "w": "पानी",
+     "pad": -0.2,
+     "shot": "ket",
+     "z": [
+      1.02,
+      1.09
+     ],
+     "o": "60% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "on",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       },
+       "off": {
+        "at": "d3",
+        "w": "off",
+        "pad": -0.02
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "delay": -0.6,
+     "shot": "kline",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "d4",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "l2",
+       "on": {
+        "at": "d4",
+        "w": "जिससे",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d4",
+       "w": "Step",
+       "pad": 0.05,
+       "kind": "chip",
+       "text": "Step 2: Benefit"
+      }
+     ]
+    },
+    {
+     "at": "d5",
+     "delay": -0.6,
+     "shot": "broch",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 55%",
+     "items": [
+      {
+       "k": "state",
+       "n": "one",
+       "on": {
+        "at": "d5",
+        "w": "वही",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d5",
+       "w": "Step",
+       "pad": 0.05,
+       "kind": "chip",
+       "text": "Step 3: Sirf ek benefit"
+      }
+     ]
+    },
+    {
+     "at": "d5",
+     "w": "इस",
+     "pad": -0.1,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "d5",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "d5",
+         "w": "काम",
+         "pad": 0.0,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d6",
+     "delay": -0.6,
+     "shot": "three",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 52%",
+     "items": [
+      {
+       "k": "state",
+       "n": "t1",
+       "on": {
+        "at": "d6",
+        "w": "तीन",
+        "pad": 0.0
+       }
+      },
+      {
+       "k": "state",
+       "n": "t2",
+       "on": {
+        "at": "d6",
+        "w": "products",
+        "pad": 0.2
+       }
+      },
+      {
+       "k": "state",
+       "n": "t3",
+       "on": {
+        "at": "d6",
+        "w": "हर",
+        "pad": -0.05,
+        "n": 2
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d6",
+       "w": "तीन",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "Har din 3 products"
+      }
+     ]
+    },
+    {
+     "at": "e1",
+     "delay": -0.85,
+     "shot": "aisle",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "e1",
+       "delay": -0.5,
+       "kind": "chip",
+       "text": "2 din baad"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "e1",
+     "w": "इस",
+     "pad": -0.2,
+     "shot": "meetk",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n3",
+     "delay": -0.4,
+     "shot": "nik",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n3",
+     "w": "यह",
+     "pad": -0.2,
+     "shot": "ket",
+     "z": [
+      1.04,
+      1.09
+     ],
+     "o": "60% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "on",
+       "on": {
+        "at": "n3",
+        "delay": -3
+       },
+       "off": {
+        "at": "n3",
+        "w": "off",
+        "pad": -0.02
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n3",
+     "w": "जिससे",
+     "pad": -0.25,
+     "shot": "aisle",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n3",
+     "w": "$end",
+     "pad": 0.15,
+     "shot": "sharma",
+     "z": [
+      1,
+      1.09
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "s3",
+         "delay": -0.3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s3",
+     "w": "मैंने",
+     "pad": -0.25,
+     "shot": "aisle",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "62% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "s3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "s4",
+     "delay": -0.7,
+     "shot": "meetk",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "55% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "s4",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "s4",
+         "w": "kettle",
+         "pad": 0.0,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s4",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "s4",
+         "w": "$end",
+         "pad": 0.0,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "f1",
+     "delay": -0.7,
+     "shot": "work5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 760,
+       "y": 300,
+       "r": 0,
+       "keys": [
+        {
+         "at": "f1",
+         "w": "हर",
+         "pad": -0.55,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "f1",
+         "w": "line",
+         "pad": 0.1,
+         "x": 860,
+         "y": 260,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      },
+      {
+       "k": "state",
+       "n": "w1",
+       "on": {
+        "at": "f1",
+        "w": "product",
+        "pad": 0.0
+       },
+       "off": {
+        "at": "f1",
+        "w": "एक",
+        "pad": 0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "w3",
+       "on": {
+        "at": "f1",
+        "w": "एक",
+        "pad": 0.1
+       },
+       "off": {
+        "at": "f1",
+        "w": "line",
+        "pad": 0.0
+       }
+      },
+      {
+       "k": "state",
+       "n": "w5",
+       "on": {
+        "at": "f1",
+        "w": "line",
+        "pad": 0.0
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "f1",
+       "w": "पाँच",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "5 products, 5 lines"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "s5",
+     "delay": -0.75,
+     "shot": "aisle",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "55% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "s5",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s5",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "s5",
+     "w": "यह",
+     "pad": -0.25,
+     "shot": "sharma",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "s5",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "delay": -0.45,
+     "shot": "nik",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "w": "जिससे",
+     "pad": -0.25,
+     "shot": "aisle",
+     "z": [
+      1.02,
+      1.09
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "n4",
+         "w": "$end",
+         "pad": 0.1,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "n4",
+         "w": "wait",
+         "pad": 0.1,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

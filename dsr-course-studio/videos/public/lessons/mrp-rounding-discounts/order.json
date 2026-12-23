@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Same प्रोडक्ट। Same काउंटर। Same मिनट। [pause] पर दो कस्टमर्स ने, दो अलग price दिए। एक सौ अस्सी रुपये, और दो सौ रुपये। [pause] [serious] इस प्रोडक्ट का MRP था, एक सौ निन्यानवे रुपये पचास पैसे। यानी, दोनों बिल ग़लत थे। [pause] [calm] रोहित ने कोई पैसा, अपने पास नहीं रखा था। उससे सिर्फ़, दो छोटी mistakes हुईं। [pause] पहले, अर्जुन आया। रोहित का पुराना friend. [pause] [warmly] अगली कस्टमर, मीरा जी थीं। तीन साल से, इसी store की कस्टमर।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] आप मेरे friend हैं। मैं आपका बिल, एक सौ अस्सी कर देता हूँ। [pause] [confident] मैडम, सिर्फ़ पचास पैसे का round off है। इतना तो सब करते हैं।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[calm] मेरा बिल दो सौ कैसे हुआ? MRP तो एक सौ निन्यानवे पचास है। [pause] [serious] तो discount, सिर्फ़ friends के लिए है?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] मीरा जी ने कुछ नहीं कहा। उन्होंने सिर्फ़, अर्जुन के बिल की तरफ़ देखा। [pause] [calm] जयपुर में, एक restaurant का बिल था, एक हज़ार छह सौ अड़तालीस रुपये पचास पैसे। कस्टमर से, एक हज़ार छह सौ उनचास रुपये लिए गए। [pause] [serious] मामला consumer commission तक पहुँचा। अक्टूबर दो हज़ार छब्बीस में order आया। पचास पैसे वापस कीजिए। और साथ में, दस हज़ार रुपये।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] रोहित, पचास पैसे छोटा अमाउंट है। पर कस्टमर का trust, छोटा नहीं होता।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Rule number one. MRP से ज़्यादा, कभी charge मत कीजिए। Rounding से भी नहीं। [pause] [confident] UPI और card पर, exact अमाउंट लीजिए। कैश में change न हो, तो अमाउंट नीचे round होता है, ऊपर नहीं। [pause] और पचास पैसे का coin, आज भी valid है। कस्टमर दें, तो accept कीजिए। [pause] [confident] Rule number two. सिर्फ़ approved discount दीजिए। Friend हों, family हो, या regular कस्टमर। अपनी तरफ़ से, price कभी change मत कीजिए। [pause] [confident] Rule number three. हर कस्टमर को बिल दीजिए। बिल पर MRP, discount, और total, तीनों साफ़ दिखते हैं।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले दिन, मीरा जी फिर आईं। रोहित ने उनके लिए, एक coin संभालकर रखा था। [pause] [confident] अपनी अगली शिफ़्ट पर, store के तीन offers चेक कीजिए। हर offer की conditions, अपने कलीग को बोलकर समझाइए। [pause] [calm] Same प्रोडक्ट। Same काउंटर। Same price. [pause] [warmly] हर कस्टमर के लिए।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[serious] मैडम, कल मुझसे mistake हुई थी। यह आपके पचास पैसे। और यह, आपका सही बिल। [pause] [warmly] आज इस प्रोडक्ट पर, दस percent का offer है, मैडम। और यह offer, सबके लिए है।"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[calm] मुझे पचास पैसे नहीं चाहिए थे। मुझे सिर्फ़, same price चाहिए था।"
+  }
+ },
+ "sfx": {
+  "coindrop": {
+   "text": "One small light steel coin dropped on a wooden counter, spins briefly and settles, close-mic, quiet room",
+   "seconds": 1.6
+  },
+  "coinput": {
+   "text": "A small coin placed gently into an open palm, one tiny soft metallic click",
+   "seconds": 0.5
+  },
+  "restaurant": {
+   "text": "Quiet restaurant room tone, soft cutlery and low distant murmur, no clear words, no music",
+   "seconds": 8
+  }
+ },
+ "music": {
+  "unfair": {
+   "text": "Curious, slightly uneasy, elegant instrumental, D minor, 96 bpm. Pizzicato strings, muted piano, soft bass, a small ticking woodblock. Two things that should be equal are not. Starts immediately at full level, no silent intro. Restrained, premium. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  },
+  "rules": {
+   "text": "Clear, upbeat, confident modern instrumental, F major, 106 bpm. Clean muted electric guitar, marimba, claps on two and four very soft, round bass, light drums. Three simple rules, one after another. Starts straight away at full arrangement. Leaves room for a speaking voice. No vocals.",
+   "seconds": 56
+  },
+  "fair": {
+   "text": "Warm, sincere, gently uplifting instrumental, F major, 80 bpm. Felt piano, nylon guitar, soft strings, light brushes. Trust slowly returns between two people. Continuous melody without long silences, starts straight away, resolves at the end. Leaves room for a speaking voice. No vocals.",
+   "seconds": 48
+  }
+ }
+}

@@ -1,0 +1,2075 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Cash and Suspect Notes",
+  "course": "Operations",
+  "lessonLabel": "Billing Without Losses",
+  "tail": 2.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/cash-and-suspect-notes/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Neha": "Pooja",
+  "Harpreet": "Jiten",
+  "Kavita": "Kavita",
+  "Arjun": "Yash M",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "neha": "Kst5kC1XP2R4S1YqEtCL",
+   "harpreet": "jY0hmAM0C7rB85PzKWFO",
+   "kavita": "EPxOXSi3HI8SSCmHimu3",
+   "arjun": "hC0z6DOwpu8grDLQlXgI"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इन पाँच नोट्स में से, एक नोट फ़ेक है।",
+   "text": "In 5 notes mein se, ek note fake hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "क्या आप उसे पहचान सकते हैं? नेहा भी नहीं पहचान पाई थी।",
+   "text": "Kya aap use pehchaan sakte hain? Neha bhi nahi pehchaan paayi thi.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कल शाम के रश में, नेहा ने सारे नोट्स बिना चेक किए, ड्रॉअर में रख दिए थे। रात को काउंटिंग के टाइम, एक नोट अलग लगा।",
+   "text": "Kal shaam ke rush mein, Neha ne saare notes bina check kiye, drawer mein rakh diye the. Raat ko counting ke time, ek note alag laga.",
+   "gap": 1.1
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पाँच सौ रुपये। लगभग उसकी एक दिन की सैलरी।",
+   "text": "500 rupaye. Lagbhag uski ek din ki salary.",
+   "gap": 0.7
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "सुबह, कविता जी ने दो हज़ार रुपये दिए। बिल था, चौदह सौ रुपये का।",
+   "text": "Subah, Kavita ji ne 2,000 rupaye diye. Bill tha, 1,400 rupaye ka.",
+   "gap": 1.2
+  },
+  {
+   "id": "k1",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "बाक़ी के पैसे, मेरी बेटी की स्कूल फ़ीस में जाएँगे।",
+   "text": "Baaki ke paise, meri beti ki school fees mein jaayenge.",
+   "gap": 0.6,
+   "name": "Kavita"
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "नेहा का हाथ, उसी नोट पर रुक गया।",
+   "text": "Neha ka haath, usi note par ruk gaya.",
+   "gap": 0.7
+  },
+  {
+   "id": "n1",
+   "who": "neha",
+   "take": "neha",
+   "say": "किसी को पता नहीं चलेगा।",
+   "text": "Kisi ko pata nahi chalega.",
+   "gap": 0.7,
+   "name": "Neha"
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "नेहा। वो नोट मुझे दे दीजिए।",
+   "text": "Neha. Woh note mujhe de dijiye.",
+   "gap": 0.9,
+   "name": "Harpreet"
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "कविता जी को दूसरा नोट मिला। और हरप्रीत सर ने, नेहा को अपनी एक पुरानी मिस्टेक बताई।",
+   "text": "Kavita ji ko doosra note mila. Aur Harpreet sir ne, Neha ko apni ek puraani mistake bataayi.",
+   "gap": 1.2
+  },
+  {
+   "id": "h2",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "दस साल पहले, मैंने भी एक फ़ेक नोट आगे पास कर दिया था। उस पर, ब्लू इंक का एक मार्क था।",
+   "text": "10 saal pehle, maine bhi ek fake note aage pass kar diya tha. Us par, blue ink ka ek mark tha.",
+   "gap": 0.9,
+   "name": "Harpreet"
+  },
+  {
+   "id": "h3",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "तीन दिन बाद, वही नोट मेरी माँ के पास था। वो मेडिकल स्टोर पर, अपनी दवाई ख़रीद रही थीं।",
+   "text": "3 din baad, wahi note meri Maa ke paas tha. Woh medical store par, apni dawaai khareed rahi thin.",
+   "gap": 0.9,
+   "name": "Harpreet"
+  },
+  {
+   "id": "h4",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "कैशियर ने सबके सामने कहा, यह नोट फ़ेक है। माँ, उस शॉप पर फिर कभी नहीं गईं।",
+   "text": "Cashier ne sabke saamne kaha, yeh note fake hai. Maa, us shop par phir kabhi nahi gayin.",
+   "gap": 0.8,
+   "name": "Harpreet"
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "फ़ेक नोट आगे पास करने से, लॉस ख़त्म नहीं होता। वो बस, किसी और के घर पहुँच जाता है।",
+   "text": "Fake note aage pass karne se, loss khatm nahi hota. Woh bas, kisi aur ke ghar pahunch jaata hai.",
+   "gap": 1.6
+  },
+  {
+   "id": "c5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और जानबूझकर ऐसा करना, एक क्राइम है।",
+   "text": "Aur jaanboojhkar aisa karna, ek crime hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "c6",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "नेहा का वो नोट, बैंक भेजा गया। बैंक ने रिसीट दी, पर उसके बदले पैसे नहीं मिले। नेहा ने, पाँच सौ रुपये का डिफ़रेंस, क्लोज़िंग शीट में लिख दिया।",
+   "text": "Neha ka woh note, bank bheja gaya. Bank ne receipt di, par uske badle paise nahi mile. Neha ne, 500 rupaye ka difference, closing sheet mein likh diya.",
+   "gap": 0.8
+  },
+  {
+   "id": "h5",
+   "who": "harpreet",
+   "take": "harpreet2",
+   "say": "नोट चेक करने के लिए, तीन वर्ड्स याद रखिए। Look, feel, और tilt.",
+   "text": "Note check karne ke liye, 3 words yaad rakhiye. Look, feel, aur tilt.",
+   "gap": 1.4,
+   "name": "Harpreet"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पहला, look. नोट को लाइट के सामने रखिए। ब्लैंक एरिया में, गांधी जी की फ़ोटो और पाँच सौ का वॉटरमार्क दिखना चाहिए। और लेफ़्ट साइड पर, आधा दिखने वाला पाँच सौ, पूरा दिखना चाहिए।",
+   "text": "Pehla, look. Note ko light ke saamne rakhiye. Blank area mein, Gandhi ji ki photo aur 500 ka watermark dikhna chahiye. Aur left side par, aadha dikhne wala 500, poora dikhna chahiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "दूसरा, feel. गांधी जी की फ़ोटो की प्रिंटिंग, अपनी फ़िंगर से चेक कीजिए। असली नोट पर, यह थोड़ी उभरी हुई फ़ील होती है।",
+   "text": "Doosra, feel. Gandhi ji ki photo ki printing, apni finger se check kijiye. Asli note par, yeh thodi ubhri hui feel hoti hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "तीसरा, tilt. नोट को थोड़ा तिरछा कीजिए। सिक्योरिटी थ्रेड का कलर, ग्रीन से ब्लू हो जाना चाहिए।",
+   "text": "Teesra, tilt. Note ko thoda tirchha kijiye. Security thread ka colour, green se blue ho jaana chahiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अब, उन पाँच नोट्स को फिर से देखिए।",
+   "text": "Ab, un 5 notes ko phir se dekhiye.",
+   "gap": 1.0
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "चार थ्रेड्स ब्लू हो गए। एक, ग्रीन ही रहा। यही है, वो फ़ेक नोट।",
+   "text": "4 threads blue ho gaye. Ek, green hi raha. Yahi hai, woh fake note.",
+   "gap": 2.2
+  },
+  {
+   "id": "d6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पर एक बात याद रखिए। सिर्फ़ पुराना या गंदा होने से, कोई नोट फ़ेक नहीं हो जाता।",
+   "text": "Par ek baat yaad rakhiye. Sirf puraana ya ganda hone se, koi note fake nahi ho jaata.",
+   "gap": 0.9
+  },
+  {
+   "id": "h6",
+   "who": "harpreet",
+   "take": "harpreet2",
+   "say": "और नोट चेक करने की सही जगह, ड्रॉअर नहीं, काउंटर है।",
+   "text": "Aur note check karne ki sahi jagah, drawer nahi, counter hai.",
+   "gap": 1.2,
+   "name": "Harpreet"
+  },
+  {
+   "id": "n2",
+   "who": "neha",
+   "take": "neha2",
+   "say": "मैडम, आपने मुझे दो हज़ार रुपये दिए हैं।",
+   "text": "Madam, aapne mujhe 2,000 rupaye diye hain.",
+   "gap": 0.8,
+   "name": "Neha"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अमाउंट बोलकर कन्फ़र्म कीजिए। नोट्स दो बार काउंट कीजिए। और जब तक कस्टमर अपना चेंज काउंट न कर लें, उनके नोट्स काउंटर पर सामने ही रखिए। फिर कोई डिस्प्यूट नहीं होता।",
+   "text": "Amount bolkar confirm kijiye. Notes 2 baar count kijiye. Aur jab tak customer apna change count na kar lein, unke notes counter par saamne hi rakhiye. Phir koi dispute nahi hota.",
+   "gap": 0.6
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "एक हफ़्ते बाद, अर्जुन के नोट का थ्रेड, ग्रीन ही रहा।",
+   "text": "Ek hafte baad, Arjun ke note ka thread, green hi raha.",
+   "gap": 1.6
+  },
+  {
+   "id": "n3",
+   "who": "neha",
+   "take": "neha2",
+   "say": "सर, यह नोट हमारे चेक में क्लियर नहीं हो रहा है। क्या आप दूसरा नोट दे सकते हैं?",
+   "text": "Sir, yeh note hamare check mein clear nahi ho raha hai. Kya aap doosra note de sakte hain?",
+   "gap": 0.9,
+   "name": "Neha"
+  },
+  {
+   "id": "j1",
+   "who": "arjun",
+   "take": "arjun",
+   "say": "मुझे पता नहीं था। यह नोट मुझे कल ही मिला है।",
+   "text": "Mujhe pata nahi tha. Yeh note mujhe kal hi mila hai.",
+   "gap": 0.6,
+   "name": "Arjun"
+  },
+  {
+   "id": "n4",
+   "who": "neha",
+   "take": "neha2",
+   "say": "यह किसी के साथ भी हो सकता है, सर। आप इसे अपने बैंक में चेक करवा लीजिए।",
+   "text": "Yeh kisi ke saath bhi ho sakta hai, sir. Aap ise apne bank mein check karwa lijiye.",
+   "gap": 0.6,
+   "name": "Neha"
+  },
+  {
+   "id": "f2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "नेहा ने यह बात इतनी politely कही, कि क्यू में किसी को पता भी नहीं चला।",
+   "text": "Neha ne yeh baat itni politely kahi, ki queue mein kisi ko pata bhi nahi chala.",
+   "gap": 0.8
+  },
+  {
+   "id": "h7",
+   "who": "harpreet",
+   "take": "harpreet2",
+   "say": "काश उस दिन, मेरी माँ को भी एक नेहा मिली होती।",
+   "text": "Kaash us din, meri Maa ko bhi ek Neha mili hoti.",
+   "gap": 1.1,
+   "name": "Harpreet"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "RBI की रिपोर्ट के हिसाब से, एक साल में, पाँच सौ रुपये के एक लाख इकतालीस हज़ार से ज़्यादा फ़ेक नोट मिले हैं।",
+   "text": "RBI ki report ke hisaab se, ek saal mein, 500 rupaye ke 1,41,000 se zyada fake note mile hain.",
+   "gap": 3.0
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अपनी अगली शिफ़्ट पर, अपने कलीग के साथ प्रैक्टिस कीजिए। पाँच असली नोट्स चेक कीजिए। Look. Feel. Tilt.",
+   "text": "Apni agli shift par, apne colleague ke saath practice kijiye. 5 asli notes check kijiye. Look. Feel. Tilt.",
+   "gap": 1.0
+  },
+  {
+   "id": "g3",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "ताकि फ़ेक नोट की जर्नी, आपके काउंटर पर ख़त्म हो जाए।",
+   "text": "Taaki fake note ki journey, aapke counter par khatm ho jaaye.",
+   "gap": 0.9
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "five",
+     "z": [
+      1,
+      1.12
+     ],
+     "o": "50% 52%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "w": "नेहा",
+     "pad": -0.18,
+     "shot": "neha",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.55,
+     "shot": "line4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "sharmaji"
+      },
+      {
+       "k": "who",
+       "n": "meera"
+      },
+      {
+       "k": "who",
+       "n": "sneha"
+      },
+      {
+       "k": "who",
+       "n": "anjali"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "w": "ड्रॉअर",
+     "pad": -0.35,
+     "shot": "drawer",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "40% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "w": "रात",
+     "pad": -0.18,
+     "shot": "drawer",
+     "z": [
+      1.35,
+      1.65
+     ],
+     "o": "8% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.35,
+     "shot": "neha",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "b2",
+       "w": "लगभग",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "1 din ki salary"
+      }
+     ]
+    },
+    {
+     "at": "c1",
+     "delay": -0.6,
+     "shot": "kav",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kavita"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "w": "दो",
+     "pad": -0.18,
+     "shot": "cashx",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [],
+     "over": [
+      {
+       "at": "c1",
+       "w": "दो",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "₹2,000",
+       "off": {
+        "at": "c1",
+        "w": "बिल",
+        "pad": -0.15
+       }
+      },
+      {
+       "at": "c1",
+       "w": "बिल",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "Bill ₹1,400"
+      }
+     ]
+    },
+    {
+     "at": "k1",
+     "delay": -0.35,
+     "shot": "kav",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kavita",
+       "moods": [
+        {
+         "at": "k1",
+         "w": "मेरी",
+         "pad": 0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "w": "स्कूल",
+     "pad": -0.2,
+     "shot": "envc",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "env",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [],
+       "states": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "n": "no"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "delay": -0.35,
+     "shot": "drawer",
+     "z": [
+      1.02,
+      1.09
+     ],
+     "o": "30% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": 1150,
+       "y": 420,
+       "r": 0,
+       "keys": [
+        {
+         "at": "c2",
+         "w": "हाथ",
+         "pad": -0.35,
+         "x": 0,
+         "y": 0,
+         "dur": 1.5
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n1",
+     "delay": -0.35,
+     "shot": "neha",
+     "z": [
+      1.06,
+      1.12
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h1",
+     "delay": -0.45,
+     "shot": "harsolo",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h1",
+     "w": "वो",
+     "pad": -0.2,
+     "shot": "drawer",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "45% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "ask",
+       "x": 1200,
+       "y": -120,
+       "r": 0,
+       "keys": [
+        {
+         "at": "h1",
+         "w": "वो",
+         "pad": -0.15,
+         "x": 0,
+         "y": 0,
+         "dur": 1.0
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "delay": -0.7,
+     "shot": "envc",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "env",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "w": "और",
+     "pad": -0.18,
+     "shot": "duo4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h2",
+     "delay": -0.5,
+     "shot": "harsolo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h2",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "h2",
+         "w": "फ़ेक",
+         "pad": -0.1,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h2",
+     "w": "उस",
+     "pad": -0.2,
+     "shot": "past",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "45% 45%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "note",
+       "x": 900,
+       "y": -60,
+       "r": 0,
+       "keys": [
+        {
+         "at": "h2",
+         "w": "उस",
+         "pad": -0.2,
+         "x": 0,
+         "y": 0,
+         "dur": 0.9
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": [
+      {
+       "at": "h2",
+       "w": "उस",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "10 saal pehle"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "h3",
+     "delay": -0.55,
+     "shot": "maa",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harmaa",
+       "moods": [
+        {
+         "at": "h3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "h3",
+       "delay": -0.45,
+       "kind": "chip",
+       "text": "3 din baad"
+      }
+     ]
+    },
+    {
+     "at": "h3",
+     "w": "वो",
+     "pad": -0.2,
+     "shot": "past",
+     "z": [
+      1.04,
+      1.1
+     ],
+     "o": "45% 45%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "note",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [
+        {
+         "at": "h3",
+         "w": "दवाई",
+         "pad": 0.0,
+         "x": -60,
+         "y": 24,
+         "dur": 1.2
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h4",
+     "delay": -0.4,
+     "shot": "maa",
+     "z": [
+      1.12,
+      1.2
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harmaa",
+       "moods": [
+        {
+         "at": "h4",
+         "delay": -3,
+         "m": "worry"
+        },
+        {
+         "at": "h4",
+         "w": "फ़ेक",
+         "pad": -0.05,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h4",
+     "w": "माँ",
+     "pad": -0.25,
+     "shot": "harsolo",
+     "z": [
+      1.06,
+      1.13
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h4",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "c4",
+     "delay": -0.95,
+     "shot": "drawer",
+     "z": [
+      1.35,
+      1.45
+     ],
+     "o": "8% 45%",
+     "items": [],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "c4",
+     "w": "वो",
+     "pad": -0.18,
+     "shot": "envc",
+     "z": [
+      1.02,
+      1.09
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "env",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c5",
+     "delay": -0.35,
+     "shot": "neha",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "c5",
+         "delay": -3,
+         "m": "sad"
+        },
+        {
+         "at": "c5",
+         "w": "क्राइम",
+         "pad": 0.2,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "c5",
+       "w": "क्राइम",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "Yeh ek crime hai"
+      }
+     ]
+    },
+    {
+     "at": "c6",
+     "delay": -0.5,
+     "shot": "papers",
+     "z": [
+      1.3,
+      1.4
+     ],
+     "o": "0% 48%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "c6",
+     "w": "नेहा",
+     "pad": -0.2,
+     "n": 2,
+     "shot": "papers",
+     "z": [
+      1.25,
+      1.32
+     ],
+     "o": "100% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "diff",
+       "on": {
+        "at": "c6",
+        "w": "डिफ़रेंस",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 640,
+       "y": 380,
+       "r": 0,
+       "keys": [
+        {
+         "at": "c6",
+         "w": "नेहा",
+         "pad": -0.1,
+         "n": 2,
+         "x": 30,
+         "y": 24,
+         "dur": 0.9
+        },
+        {
+         "at": "c6",
+         "w": "डिफ़रेंस",
+         "pad": 0.1,
+         "x": 760,
+         "y": 420,
+         "dur": 0.9
+        }
+       ],
+       "states": []
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h5",
+     "delay": -0.95,
+     "shot": "duo4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h5",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "h5",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "h5",
+       "w": "Look",
+       "pad": -0.1,
+       "kind": "term",
+       "text": "Look, feel, tilt",
+       "sub": "Note check karne ke 3 steps",
+       "side": "right"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "d1",
+     "delay": -0.5,
+     "shot": "look",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "lit",
+       "on": {
+        "at": "d1",
+        "w": "लाइट",
+        "pad": 0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d1",
+       "w": "look",
+       "pad": -0.05,
+       "kind": "chip",
+       "text": "1  Look",
+       "off": {
+        "at": "d1",
+        "w": "ब्लैंक",
+        "pad": -0.2
+       }
+      }
+     ]
+    },
+    {
+     "at": "d1",
+     "w": "ब्लैंक",
+     "pad": -0.2,
+     "shot": "look",
+     "z": [
+      1.95,
+      2.1
+     ],
+     "o": "100% 44%",
+     "items": [
+      {
+       "k": "state",
+       "n": "lit",
+       "on": {
+        "at": "d1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d1",
+       "w": "वॉटरमार्क",
+       "pad": -0.15,
+       "side": "left",
+       "kind": "chip",
+       "text": "Watermark"
+      }
+     ]
+    },
+    {
+     "at": "d1",
+     "w": "और",
+     "pad": -0.2,
+     "n": 2,
+     "shot": "look",
+     "z": [
+      1.95,
+      2.1
+     ],
+     "o": "0% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "lit",
+       "on": {
+        "at": "d1",
+        "w": "पूरा",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "delay": -0.45,
+     "shot": "feel",
+     "z": [
+      1,
+      1.12
+     ],
+     "o": "45% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "up",
+       "on": {
+        "at": "d2",
+        "w": "उभरी",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "thing",
+       "n": "finger",
+       "x": 420,
+       "y": 380,
+       "r": 0,
+       "keys": [
+        {
+         "at": "d2",
+         "w": "फ़ोटो",
+         "pad": -0.1,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "d2",
+         "w": "असली",
+         "pad": 0.0,
+         "x": 70,
+         "y": 22,
+         "dur": 0.7
+        },
+        {
+         "at": "d2",
+         "w": "थोड़ी",
+         "pad": 0.0,
+         "x": -30,
+         "y": -10,
+         "dur": 0.9
+        },
+        {
+         "at": "d2",
+         "w": "होती",
+         "pad": 0.0,
+         "x": 40,
+         "y": 14,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": [
+      {
+       "at": "d2",
+       "w": "feel",
+       "pad": -0.05,
+       "kind": "chip",
+       "text": "2  Feel"
+      }
+     ]
+    },
+    {
+     "at": "d3",
+     "delay": -0.45,
+     "shot": "tilt",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "52% 48%",
+     "items": [
+      {
+       "k": "seq",
+       "n": "tilt",
+       "layer": true,
+       "keys": [
+        {
+         "at": "d3",
+         "w": "तिरछा",
+         "pad": -0.05,
+         "to": 0.32,
+         "dur": 0.9
+        },
+        {
+         "at": "d3",
+         "w": "ग्रीन",
+         "pad": 0.15,
+         "to": 1,
+         "dur": 1.5
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "d3",
+       "w": "tilt",
+       "pad": -0.05,
+       "kind": "chip",
+       "text": "3  Tilt"
+      }
+     ]
+    },
+    {
+     "at": "d4",
+     "delay": -0.55,
+     "shot": "five",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 52%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "w": "$end",
+     "pad": 0.15,
+     "shot": "fivet",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "48% 58%",
+     "items": [
+      {
+       "k": "state",
+       "n": "blue",
+       "on": {
+        "at": "d5",
+        "w": "ब्लू",
+        "pad": -0.45
+       }
+      },
+      {
+       "k": "state",
+       "n": "pick",
+       "on": {
+        "at": "d5",
+        "w": "ग्रीन",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d6",
+     "delay": -0.5,
+     "shot": "feel",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "old",
+       "on": {
+        "at": "d6",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d6",
+       "w": "पुराना",
+       "pad": -0.1,
+       "side": "left",
+       "kind": "chip",
+       "text": "Purana note bhi asli hota hai"
+      }
+     ]
+    },
+    {
+     "at": "h6",
+     "delay": -0.6,
+     "shot": "harsolo",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h6",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h6",
+     "w": "ड्रॉअर",
+     "pad": -0.18,
+     "shot": "drawer",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "40% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "h6",
+     "w": "काउंटर",
+     "pad": -0.3,
+     "shot": "serve4",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "h6",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n2",
+     "delay": -0.35,
+     "shot": "serve4",
+     "z": [
+      1.08,
+      1.13
+     ],
+     "o": "50% 34%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "n2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "n2",
+         "w": "आपने",
+         "pad": -0.15,
+         "n": "g",
+         "dur": 0.55,
+         "back": {
+          "at": "n2",
+          "w": "$end",
+          "pad": 0.1
+         }
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.4,
+     "shot": "cashx",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "num",
+       "pt": "n1",
+       "text": "1",
+       "on": {
+        "at": "e1",
+        "w": "दो",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "num",
+       "pt": "n2",
+       "text": "2",
+       "on": {
+        "at": "e1",
+        "w": "दो",
+        "pad": 0.12
+       }
+      },
+      {
+       "k": "num",
+       "pt": "n3",
+       "text": "3",
+       "on": {
+        "at": "e1",
+        "w": "दो",
+        "pad": 0.33999999999999997
+       }
+      },
+      {
+       "k": "num",
+       "pt": "n4",
+       "text": "4",
+       "on": {
+        "at": "e1",
+        "w": "दो",
+        "pad": 0.56
+       }
+      },
+      {
+       "k": "thing",
+       "n": "change",
+       "x": 900,
+       "y": 520,
+       "r": 0,
+       "keys": [
+        {
+         "at": "e1",
+         "w": "अपना",
+         "pad": -0.35,
+         "x": 0,
+         "y": 0,
+         "dur": 1.0
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": [
+      {
+       "at": "e1",
+       "w": "अमाउंट",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "₹2,000"
+      }
+     ]
+    },
+    {
+     "at": "e1",
+     "w": "फिर",
+     "pad": -0.18,
+     "shot": "kav",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kavita",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "f1",
+     "delay": -0.95,
+     "shot": "tilt",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "52% 48%",
+     "items": [
+      {
+       "k": "seq",
+       "n": "fake",
+       "layer": true,
+       "keys": [
+        {
+         "at": "f1",
+         "w": "अर्जुन",
+         "pad": 0.0,
+         "to": 0.4,
+         "dur": 0.8
+        },
+        {
+         "at": "f1",
+         "w": "थ्रेड",
+         "pad": 0.0,
+         "to": 1,
+         "dur": 1.2
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "f1",
+       "delay": -0.4,
+       "side": "left",
+       "kind": "chip",
+       "text": "1 hafte baad"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "n3",
+     "delay": -0.5,
+     "shot": "serve4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "n3",
+         "w": "क्या",
+         "pad": -0.1,
+         "m": "warm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "n3",
+         "w": "क्या",
+         "pad": -0.15,
+         "n": "g",
+         "dur": 0.55,
+         "back": {
+          "at": "n3",
+          "w": "$end",
+          "pad": 0.1
+         }
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "j1",
+     "delay": -0.4,
+     "shot": "arjun",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "arjun",
+       "moods": [
+        {
+         "at": "j1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "delay": -0.35,
+     "shot": "neha",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "w": "$end",
+     "pad": 0.02,
+     "shot": "arjun",
+     "z": [
+      1.05,
+      1.08
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "arjun",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "n4",
+         "w": "$end",
+         "pad": 0.2,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "f2",
+     "w": "politely",
+     "pad": -0.05,
+     "shot": "line4",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhil",
+       "moods": [
+        {
+         "at": "f2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "f2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "meera",
+       "moods": [
+        {
+         "at": "f2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "sneha",
+       "moods": [
+        {
+         "at": "f2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "anjali",
+       "moods": [
+        {
+         "at": "f2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h7",
+     "delay": -0.6,
+     "shot": "harsolo",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "48% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h7",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "h7",
+         "w": "मेरी",
+         "pad": -0.1,
+         "m": "sad"
+        },
+        {
+         "at": "h7",
+         "w": "नेहा",
+         "pad": 0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h7",
+     "w": "$end",
+     "pad": 0.2,
+     "shot": "maa",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harmaa",
+       "moods": [
+        {
+         "at": "h7",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "delay": -0.45,
+     "shot": "fivet",
+     "z": [
+      1.03,
+      1.09
+     ],
+     "o": "35% 70%",
+     "items": [
+      {
+       "k": "state",
+       "n": "blue",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       }
+      },
+      {
+       "k": "state",
+       "n": "pick",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "g1",
+       "w": "एक",
+       "pad": -0.1,
+       "n": 2,
+       "kind": "term",
+       "text": "1,41,907",
+       "sub": "Fake ₹500 notes, 2025-26 (RBI)",
+       "side": "right"
+      }
+     ]
+    },
+    {
+     "at": "g2",
+     "delay": -0.55,
+     "shot": "duo4",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g2",
+     "w": "Look",
+     "pad": -0.22,
+     "shot": "look",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "lit",
+       "on": {
+        "at": "g2",
+        "w": "Look",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "w": "Feel",
+     "pad": -0.22,
+     "shot": "feel",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "45% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "up",
+       "on": {
+        "at": "g2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "thing",
+       "n": "finger",
+       "x": 12,
+       "y": 10,
+       "r": 0,
+       "keys": [],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "w": "Tilt",
+     "pad": -0.22,
+     "shot": "tilt",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "52% 48%",
+     "items": [
+      {
+       "k": "seq",
+       "n": "tilt",
+       "layer": true,
+       "keys": [
+        {
+         "at": "g2",
+         "w": "Tilt",
+         "pad": -0.15,
+         "to": 1,
+         "dur": 0.9
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g3",
+     "delay": -0.45,
+     "shot": "serve4",
+     "z": [
+      1,
+      1.1
+     ],
+     "o": "50% 36%",
+     "items": [
+      {
+       "k": "who",
+       "n": "neha",
+       "moods": [
+        {
+         "at": "g3",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

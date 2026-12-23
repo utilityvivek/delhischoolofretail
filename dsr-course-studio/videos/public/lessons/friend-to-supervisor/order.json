@@ -1,0 +1,80 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Break room में, सब हँस रहे थे। नेहा अंदर आई, और सब चुप हो गए। [pause] कल तक, सबसे ज़्यादा वही हँसती थी। [pause] [calm] फ़र्क़ सिर्फ़ इतना था, कि आज सुबह, नेहा उनकी supervisor बन गई थी। [pause] [warmly] नेहा और प्रिया ने, तीन साल पहले एक ही दिन join किया था। रोज़ शाम पाँच बजे, दोनों साथ में चाय पीती थीं। [pause] [calm] पहले दिन, प्रिया पच्चीस मिनट late आई। नेहा ने कुछ नहीं कहा। प्रिया का काम भी, उसने ख़ुद कर दिया। [pause] दूसरे दिन भी यही हुआ। और तीसरे दिन भी। [pause] [serious] चौथे दिन, निखिल दस मिनट late आया।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[serious] निखिल, आप late हैं। आपका नाम, register में लिखा जाएगा।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] मैडम, क्या यह register, सबके लिए है?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस शाम पाँच बजे, नेहा ने दो कप चाय बनाई। पर प्रिया नहीं आई। [pause] [calm] वो locker room में, अकेली बैठी थी।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[serious] नेहा, तीन दिन से कोई मुझसे बात नहीं कर रहा। सबको लगता है, कि मुझे special treatment मिल रहा है। [pause] [calm] आप मेरी help नहीं कर रहीं। आप मुझे, team से अलग कर रही हैं।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] नेहा, supervisor बनने से, friendship ख़त्म नहीं होती। पर duty पर, rule सबसे पहले आता है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Supervisor बनते ही, तीन चीज़ें बंद कर दीजिए। [pause] [confident] Number one. Friends के लिए, rule बदलना। [pause] [confident] Number two. Team का सारा काम, ख़ुद करते रहना। अब आपका role है, team को काम सिखाना। [pause] [confident] Number three. Team की gossip में शामिल होना। अब आपकी हर बात, supervisor की बात मानी जाती है। [pause] [calm] अगली सुबह, नेहा ने team से, सिर्फ़ पाँच lines कहीं।"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] आप सबने मुझे बहुत कुछ सिखाया है। Thank you. [pause] [confident] आज से, इस shift की responsibility मेरी है। [pause] [confident] Rules, सबके लिए same रहेंगे। मेरे लिए भी। [pause] [warmly] कोई भी problem हो, तो सबसे पहले मुझे बताइए। [pause] [calm] और अगर मैं ग़लत हूँ, तो मुझे private में ज़रूर बताइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] फिर नेहा ने, प्रिया से अकेले में बात की। [pause] [warmly] अगले दिन, प्रिया नौ बजकर पचपन मिनट पर आई। उसके हाथ में, दो कप चाय थी। [pause] [confident] अपनी team के लिए, आज ही पाँच lines लिखिए। Thank you, responsibility, same rules, help, और feedback. [pause] [warmly] चाय के time पर, friend. Duty के time पर, supervisor."
+  },
+  "neha3": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] प्रिया, कल से दस बजे का मतलब, दस बजे है। आपके लिए भी।"
+  },
+  "priya2": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] मुझे पता है। मैं इसी बात का wait कर रही थी।"
+  }
+ },
+ "sfx": {
+  "laugh": {
+   "text": "Four young Indian colleagues laughing together softly in a small break room, natural, warm, no words, stops suddenly",
+   "seconds": 2.2
+  },
+  "chaipour": {
+   "text": "Hot tea poured slowly into a ceramic cup, close-mic, quiet room",
+   "seconds": 2.0
+  },
+  "cupdown": {
+   "text": "A ceramic tea cup set down gently on a wooden table, one soft clink",
+   "seconds": 0.6
+  },
+  "lockerdoor": {
+   "text": "A small metal locker door closes softly in a quiet staff room, close-mic",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "distance": {
+   "text": "Tender, slightly lonely instrumental, A minor moving towards C major, 82 bpm. Nylon guitar, felt piano, soft cello, very light brushes. Someone is promoted and suddenly stands outside her own group of friends. Warm, human, restrained. Starts immediately at a steady level, no silent parts. Leaves room for a speaking voice. No vocals.",
+   "seconds": 56
+  },
+  "newrole": {
+   "text": "Clear, encouraging, modern instrumental, C major, 100 bpm. Clean electric guitar, warm electric piano, round bass, light kit, soft finger snaps. Someone learns a new role step by step. Starts straight away at full arrangement. Premium. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "together": {
+   "text": "Warm, dignified, quietly joyful closing instrumental, C major, 84 bpm. Felt piano, nylon guitar, soft strings that rise in the second half, light brushes, one clear final chord. A team listens, a friendship survives. Starts straight away, no silent parts. Leaves room for a speaking voice. No vocals.",
+   "seconds": 58
+  }
+ }
+}
