@@ -1,20 +1,20 @@
 /* =========================================================
-   The app's layout kit. The parts (number tiles, picture cards, rows, text
-   filters, one solid main button) and the Poppins face follow SolarDraft's
-   app; every colour is our own, from the tokens in style.css: paper, ink and
-   lime. Lime marks one thing: where the learner is, or what to press next.
-   Used by pages with <html class="kit">, after style.css.
+   The app's look, for pages with <html class="kit">, after style.css.
+   Colours are our own tokens (paper, ink, lime). Three rules keep it calm:
+   1. Lime is for the one main button and for "you are here". Nothing else.
+   2. One big thing per screen (.hero, the course cover, the video); the rest is quiet.
+   3. Related rows share one box (.is-group), they don't each get their own.
    ========================================================= */
 .kit {
   --font-body: 'Poppins', system-ui, sans-serif;
-  --fill: var(--ink);                          /* progress: ink on paper, lime on dark */
-  --done: #15171C; --done-ink: #C5F82A;        /* finished steps */
+  --fill: var(--ink);
+  --done: #15171C; --done-ink: #FFFFFF;
   --bad: #FBE6E1; --bad-ink: #A92E1A;
   --edge: 0 0 0 1px var(--border);
 }
 .kit[data-theme="dark"] {
-  --fill: #C5F82A;
-  --done: #26300C; --done-ink: #C5F82A;
+  --fill: #F2F2EC;
+  --done: #F2F2EC; --done-ink: #15171C;
   --bad: #3A1D17; --bad-ink: #FF9A87;
 }
 .kit :is(h1, h2, h3) { letter-spacing: -.02em; }
@@ -31,20 +31,26 @@
 
 /* ---- header: title on the left, round search, square main action */
 .k-top { display: flex; align-items: center; gap: 12px; min-height: 48px; }
-.k-top h1 { flex: 1; min-width: 0; font-size: 28px; line-height: 1.15; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.k-ic, .k-go { flex: none; width: 46px; height: 46px; display: grid; place-items: center; }
-.k-ic { border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
-.k-go { border-radius: 14px; background: #C5F82A; color: #15171C; }
+.k-top h1 { flex: 1; min-width: 0; font-size: 26px; line-height: 1.2; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); box-shadow: var(--edge); color: var(--ink); }
 
-/* ---- number tiles */
-.k-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.k-tile { display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 14px 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--edge); }
-.k-tile b { font-size: 30px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
-.k-tile span { min-width: 0; font-size: 14px; line-height: 1.3; color: var(--ink-soft); }
+/* Back to Me: only for signed-in learners, who came from there */
+.k-back { display: none; }
+body.has-tabbar .k-back { display: grid; }
+.pl-top { margin-bottom: 14px; }
+.pl-top p { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; }
+@media (max-width: 880px) { .kit .mk-hero { padding-top: 12px; } .kit .mk-hero h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; } .kit .mk-hero .lede { font-size: 16px; } }
+
+/* ---- a row of numbers inside a card */
+.k-nums { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.k-nums > * { padding: 0 6px 0 16px; border-left: 1px solid var(--border); }
+.k-nums > :first-child { padding-left: 0; border-left: 0; }
+.k-nums b { display: block; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+.k-nums span { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); }
 
 /* ---- list heading, grid/list switch, text filters */
 .k-lh { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.k-lh h2, .k-lh select { font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.k-lh h2, .k-lh select { font-size: 19px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
 .k-pick { position: relative; display: inline-flex; align-items: center; min-width: 0; }
 .k-pick select { -webkit-appearance: none; appearance: none; min-height: 44px; max-width: 100%; padding: 0 28px 0 0; border: 0; background: none; color: var(--ink); cursor: pointer; text-overflow: ellipsis; field-sizing: content; }
 .k-pick option { font-size: 16px; font-weight: 400; background: var(--bg); color: var(--ink); }
@@ -57,43 +63,80 @@
 .k-tabs button { flex: none; min-height: 44px; font-size: 15px; color: var(--muted); white-space: nowrap; }
 .k-tabs button[aria-pressed="true"] { font-weight: 600; color: var(--ink); }
 
-/* ---- picture card */
-.k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
-.k-card { position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); }
-.k-img { display: grid; place-items: center; height: 172px; border-radius: 14px; background: center / cover no-repeat; overflow: hidden; }
-.k-chip { display: inline-flex; align-items: center; flex: none; height: 26px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 13px; background: var(--bg); color: var(--ink); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-.k-chip.dk { border-color: transparent; background: #FFFFFF; color: #15171C; }
-.k-chip.gr { border-color: transparent; background: var(--done); color: var(--done-ink); }
-.k-img + .k-chip { position: absolute; left: 20px; top: 20px; }
-.k-body { flex: 1; display: flex; flex-direction: column; padding: 12px 4px 2px; }
-.k-name { font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.k-name a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }  /* the whole card opens the course */
-.k-meta { margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-.k-meta b { font-weight: 600; color: var(--ink); }
-.k-two { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 12px; }
-.k-two .btn { height: 46px; padding: 0 10px; }
-.k-bar { display: block; height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; }
-.k-bar i { display: block; height: 100%; border-radius: 4px; background: var(--fill); }
+/* ---- pictures and progress */
+.k-pic { background: var(--sunken) center / cover no-repeat; }
+.k-bar { display: block; height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
+.k-bar i { display: block; height: 100%; border-radius: 3px; background: var(--fill); }
+.k-segs { display: flex; gap: 5px; }
+.k-segs i { flex: 1; height: 6px; border-radius: 3px; background: var(--sunken); box-shadow: inset 0 0 0 1px rgba(127,130,138,.14); }
+.k-segs i.is-on { background: var(--fill); }
+.k-segs i.is-now { background: #C5F82A; box-shadow: inset 0 0 0 1px rgba(21,23,28,.3); }
+.k-chip { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--sunken); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.k-chip.is-done { background: var(--done); color: var(--done-ink); }
 
-/* ---- course picture: a lime drawing on ink, like the logo; the course in progress is the other way round */
-.kit .look { background-color: #15171C; color: #C5F82A; --pic: #15171C; }
-.kit[data-theme="dark"] .look { background-color: #0A0B0E; --pic: #0A0B0E; }
-.kit .look.is-now, .kit[data-theme="dark"] .look.is-now { background-color: #C5F82A; color: #15171C; --pic: #FFFFFF; }
+/* ---- the one big thing on the screen */
+.hero { position: relative; border-radius: 24px; background: var(--surface); box-shadow: var(--edge); overflow: hidden; }
+.hero-pic { aspect-ratio: 16 / 10; }
+.hero-in { padding: 18px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+.hero h2 { font-size: 23px; line-height: 1.2; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+.hero h2 a::after { content: ""; position: absolute; inset: 0; }  /* anywhere on it opens the course */
+.hero p { font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.hero .k-segs, .hero .k-bar { margin: 8px 0 2px; }
+.hero .btn { position: relative; margin-top: 10px; height: 54px; justify-content: center; }
+@media (min-width: 881px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .hero-pic { aspect-ratio: auto; min-height: 340px; }
+  .hero-in { padding: 36px 40px; justify-content: center; }
+  .hero h2 { font-size: 32px; }
+  .hero p { font-size: 16px; }
+  .hero .btn { align-self: flex-start; min-width: 220px; margin-top: 18px; }
+}
+
+/* ---- course cards: two across on a phone */
+.k-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 700px) { .k-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; } }
+.k-card { position: relative; display: flex; flex-direction: column; border-radius: 18px; background: var(--surface); box-shadow: var(--edge); overflow: hidden; }
+.k-card .k-pic { aspect-ratio: 4 / 3; }
+.k-body { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 11px 12px 12px; }
+.k-name { font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.k-name a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.k-meta { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.k-body .k-chip { margin-top: auto; align-self: flex-start; }
+.k-body .k-meta { padding-bottom: 10px; }
+@media (min-width: 700px) { .k-card .k-pic { aspect-ratio: 16 / 10; } .k-body { padding: 16px 18px 18px; } .k-name { font-size: 18px; } .k-meta { font-size: 14px; } }
+@media (hover: hover) { .k-card, .hero { transition: box-shadow .15s; } .k-card:hover, .hero:hover { box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-lift); } }
+@media (hover: none) { .k-card, .k-row { transition: transform .12s ease-out; } .k-card:active { transform: scale(.98); } }
+
+/* ---- while it loads: the shape of what is coming */
+.k-wait { background: var(--sunken); border-radius: 24px; animation: k-wait 1.2s ease-in-out infinite alternate; }
+@keyframes k-wait { to { opacity: .5; } }
 
 /* ---- rows */
 .k-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .k-row { width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 18px; background: var(--surface); box-shadow: var(--edge); display: flex; align-items: center; gap: 14px; text-align: left; }
 @media (hover: hover) { .k-row:hover { box-shadow: 0 0 0 1px var(--border-strong); } }
 .k-row > svg { flex: none; }
-.k-av { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--sunken) center / cover no-repeat; display: grid; place-items: center; overflow: hidden; }
+.k-av { flex: none; width: 52px; height: 52px; border-radius: 14px; background-color: var(--sunken); display: grid; place-items: center; overflow: hidden; }
 .k-rt { flex: 1; min-width: 0; }
 .k-rt > b { display: block; font-size: 16px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
 .k-rt small { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .k-row em { flex: none; font-style: normal; font-size: 14px; color: var(--muted); }
 
+/* Rows that belong together: one box, thin lines between */
+.is-group { gap: 0; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); overflow: hidden; }
+.is-group .k-row { position: relative; min-height: 56px; border-radius: 0; background: none; box-shadow: none; }
+.is-group li + li .k-row::before { content: ""; position: absolute; left: 50px; right: 0; top: 0; height: 1px; background: var(--border); }
+.is-group.has-pics li + li .k-row::before { left: 80px; }
+.is-group .k-rt > b { font-weight: 500; }
+.is-group.has-pics .k-rt > b { font-weight: 600; }
+.is-group .k-row > svg:last-child { color: var(--muted); }
+@media (hover: hover) { .is-group .k-row:hover { box-shadow: none; background: var(--sunken); } }
+
 /* ---- menus */
 .kit .brand { font-size: 16px; font-weight: 600; white-space: nowrap; }
 .kit .nav-cta .btn-ghost { background: none; border-color: transparent; }
 @media (max-width: 880px) { .kit .nav { padding: 0 16px; } .kit .brand { gap: 8px; font-size: 15px; } .kit .nav-cta { gap: 2px; } .kit .nav-cta .nav-signin { padding: 0 6px; } }
-.kit .tab-item.is-current .tab-icon { color: #15171C; }
+.kit .tab-item.is-current .tab-icon { background: var(--sunken); color: var(--ink); }
+.kit :is(.xp-chip, .nav-avatar, .mobile-avatar) { background: var(--sunken); color: var(--ink); }
+@media (max-width: 880px) { body.app.has-tabbar .site-footer { display: none; } body.app.has-tabbar:has(.set) .site-footer { display: flex; } }  /* the policy links live under Settings */
 .kit[data-theme] .tabbar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }

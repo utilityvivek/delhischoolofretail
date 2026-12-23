@@ -18,13 +18,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261223-a" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="assets/kit.css?v=20261224-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261225-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 .lb { max-width: 880px; margin: 0 auto; padding: 0 28px 64px; }
-.lb-head { padding: 36px 0 20px; }
-.lb-head h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1; letter-spacing: -.04em; font-weight: 750; }
+.lb-head { padding: 16px 0 18px; }
 .lb-head p { color: var(--ink-soft); margin-top: 10px; font-size: 16px; }
 
 .lb-controls { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -77,7 +76,7 @@
 
 @media (max-width: 700px) {
   .lb { padding: 0 16px 48px; }
-  .lb-head { padding: 24px 4px 16px; }
+  .lb-head { padding: 12px 0 14px; }
   .me { grid-template-columns: auto 1fr; padding: 16px; }
   .me-side { grid-column: 1 / -1; text-align: left; display: flex; gap: 8px; align-items: baseline; }
   .me-side b { font-size: 20px; }
@@ -89,7 +88,7 @@
 :root[data-theme="dark"] :is(.me, .me-rank, .row:nth-child(-n+3) .rk, .row:nth-child(1) .rk, .row.is-me .av) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
-<body>
+<body class="app">
 <div class="page">
   <nav class="nav">
     <a href="index.html" class="brand">
@@ -103,7 +102,7 @@
 
   <main class="lb">
     <header class="lb-head">
-      <h1>Leaderboard</h1>
+      <div class="k-top"><a href="dashboard.html" class="k-ic k-back" aria-label="Back to Me"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Leaderboard</h1></div>
       <p>Earn XP for every lesson, quiz and course. The weekly board starts fresh every Monday.</p>
     </header>
     <div id="lb-root"><div class="page-loader"><span class="spinner"></span></div></div>
@@ -115,12 +114,12 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { paintNavEarly } from './js/util.js?v=20261224-a';
+  import { paintNavEarly } from './js/util.js?v=20261225-a';
   paintNavEarly({ currentPage: 'leaderboard' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261224-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, weekKey } from './js/util.js?v=20261225-a';
   import { loadGame, syncLeaderboard, levelFor, storeKeyFor } from './js/game.js?v=20261021-a';
 
   setupNav();

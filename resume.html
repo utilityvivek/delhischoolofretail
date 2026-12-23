@@ -17,13 +17,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261223-a" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="assets/kit.css?v=20261224-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261225-a" />
 <link rel="stylesheet" href="assets/resume.css?v=20261016-d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-.rb-head { max-width: var(--max-w); margin: 0 auto; padding: 32px 28px 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-.rb-head h1 { font-size: clamp(34px, 4.6vw, 48px); line-height: 1; letter-spacing: -.04em; font-weight: 750; }
+.rb-head { max-width: var(--max-w); margin: 0 auto; padding: 16px 28px 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .rb-head p { color: var(--ink-soft); margin-top: 8px; }
 .rb-status { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 .rb-id { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 7px 11px; font-size: 13px; }
@@ -90,6 +89,7 @@
 }
 @media (max-width: 700px) {
   .rb-head, .rb-bar, .rb { padding-left: 16px; padding-right: 16px; }
+  .rb-head { padding-top: 12px; }
   .rb-two { grid-template-columns: 1fr; }
   .rb-stage { padding: 10px; border-radius: 14px; }
   .tpl-pick { width: 100%; }
@@ -102,7 +102,7 @@
 :root[data-theme="dark"] :is(.rb-dot, .rb-chip) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
 </style>
 </head>
-<body>
+<body class="app">
 <div class="page">
   <nav class="nav">
     <a href="index.html" class="brand">
@@ -116,7 +116,7 @@
 
   <header class="rb-head">
     <div>
-      <h1>My resume</h1>
+      <div class="k-top"><a href="dashboard.html" class="k-ic k-back" aria-label="Back to Me"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>My resume</h1></div>
       <p>Your certificates are added for you. Employers can check them with your Resume ID.</p>
     </div>
     <div class="rb-status" id="rb-status"></div>
@@ -131,12 +131,12 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { paintNavEarly } from './js/util.js?v=20261224-a';
+  import { paintNavEarly } from './js/util.js?v=20261225-a';
   paintNavEarly({ currentPage: 'resume' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, query, where, getDocs } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261224-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, formatCertId, generateCertId } from './js/util.js?v=20261225-a';
   import { levelFor } from './js/game.js?v=20261021-a';
   import { renderResume, TEMPLATES, qrSvg, loadQrLibrary, verifyUrl, paginate } from './js/resume.js?v=20261021-a';
 

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261223-a" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="assets/kit.css?v=20261224-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261225-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -37,15 +37,17 @@
    ========================================================== */
 
 /* ---------- 1. Journey ---------- */
-.cj { max-width: 1080px; margin: 0 auto; padding: 8px 28px 48px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 12px 32px; align-items: start; }
-.cj > .k-top { grid-column: 1 / -1; }
-.cj-card { position: sticky; top: 16px; width: 100%; margin: 0; }
-.cj-card .k-img { height: 190px; }
-.cj-card h1 { font-size: 22px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
-.cj-desc { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.cj-card .k-bar { margin-top: 12px; }
-.cj-card .dock { margin-top: 14px; }
-.cj-card .dock .btn { width: 100%; }
+.cj { max-width: 1080px; margin: 0 auto; padding: 16px 28px 48px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 16px 40px; align-items: start; }
+.cj-card { position: sticky; top: 16px; width: 100%; margin: 0; padding: 0; border-radius: 24px; background: var(--surface); box-shadow: var(--edge); overflow: hidden; }
+.cj-cover { aspect-ratio: 16 / 10; padding: 12px; }
+.cj-cover .k-ic { box-shadow: 0 1px 4px rgba(21,23,28,.18); }
+.cj-body { padding: 18px 20px 20px; }
+.cj-card h1 { font-size: 24px; line-height: 1.2; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+.cj-meta { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.cj-desc { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.cj-card :is(.k-segs, .k-bar) { margin-top: 14px; }
+.cj-card .dock { margin-top: 18px; }
+.cj-card .dock .btn { width: 100%; height: 54px; }
 
 .steps { list-style: none; display: flex; flex-direction: column; }
 .step { position: relative; }
@@ -59,9 +61,9 @@
 @media (hover: hover) { button.step-row:hover .step-name { text-decoration: underline; text-underline-offset: 3px; } }
 .step.is-now > .step-row, .step.is-open > .step-row { background: var(--surface); box-shadow: var(--edge); }
 .step::before, .step::after { z-index: 1; }
-.step-dot { position: relative; z-index: 2; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--sunken); color: var(--ink-soft); display: grid; place-items: center; font-size: 15px; font-weight: 600; }
-.step.is-done .step-dot { background: var(--done); color: var(--done-ink); }
-.step.is-now .step-dot { background: #C5F82A; color: #15171C; box-shadow: 0 0 0 1.5px #15171C; }
+.step-dot { position: relative; z-index: 2; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border-strong); color: var(--ink-soft); display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+.step.is-done .step-dot { background: var(--done); color: var(--done-ink); box-shadow: none; }
+.step.is-now .step-dot { background: #C5F82A; color: #15171C; box-shadow: none; }
 .step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .step-name { font-size: 16px; line-height: 1.3; font-weight: 500; overflow-wrap: anywhere; }
 .step.is-now .step-name, .step.is-open .step-name { font-weight: 600; }
@@ -69,15 +71,16 @@
 
 /* ---------- 2. Lesson ---------- */
 .lp { max-width: var(--max-w); margin: 0 auto; padding: 8px 28px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
-.lp .k-top, .completed-only-wrap .k-top { margin-bottom: 12px; }
+.lp .k-top, .completed-only-wrap .k-top { margin-bottom: 10px; }
+.lp main > .k-segs, .lp main > .k-bar { margin-bottom: 14px; }
 .lp-stage { border-radius: 20px; overflow: hidden; background: var(--surface); }
 .player-frame { width: 100%; aspect-ratio: 16/9; max-height: 60vh; background: #15171C; border: 0; display: block; }
 .player-frame.is-tall { aspect-ratio: auto; height: min(60vh, 640px); }  /* filmed upright */
 .lp-where { flex: 1; min-width: 0; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lp-info { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 16px; }
-.lp-info p { font-size: 14px; color: var(--muted); }
+.lp-info p { margin-top: 2px; font-size: 15px; color: var(--muted); }
 .lp-info h1 { font-size: 24px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
-.lp .k-list { margin-top: 16px; }
+.lp .k-list { margin-top: 18px; }
 .lp-side { padding: 14px 6px 6px; border-radius: 24px; background: var(--surface); box-shadow: var(--edge); }
 .lp-side h2 { padding: 0 14px; font-size: 18px; line-height: 1.25; font-weight: 600; }
 .lp-side > p { padding: 0 14px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
@@ -90,7 +93,7 @@
 .qz-bars { display: flex; gap: 6px; }
 .qz-bars i { flex: 1; height: 8px; border-radius: 4px; background: var(--sunken); }
 .qz-bars i.is-past { background: var(--ink); }
-.qz-bars i.is-now { background: #C5F82A; box-shadow: inset 0 0 0 1px rgba(21,23,28,.25); }
+.qz-bars i.is-now { background: #C5F82A; box-shadow: inset 0 0 0 1px rgba(21,23,28,.3); }
 .qz-count { font-size: 14px; color: var(--muted); }
 .qz h1 { font-size: 28px; line-height: 1.2; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
 .qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
@@ -102,7 +105,7 @@
 .qz-opt small { font-size: 14px; }
 .qz-opt.is-right { background: #C5F82A; border-color: #15171C; color: #15171C; box-shadow: none; }
 .qz-opt.is-wrong { background: var(--bad); border-color: transparent; color: var(--bad-ink); box-shadow: none; }
-.qz-opt.is-right > i { background: #15171C; color: #C5F82A; }
+.qz-opt.is-right > i { background: #15171C; color: #FFFFFF; }
 .qz-opt.is-wrong > i { background: var(--bg); }
 .qz .dock { display: flex; justify-content: flex-end; }
 .qz .dock .btn { min-width: 220px; }
@@ -124,17 +127,14 @@
   .lp-side { display: none; }  /* the journey is one tap back */
 }
 @media (max-width: 880px) {
-  .cj { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 16px 16px; }
-  /* A flat card on phones: small picture beside the title */
-  .cj-card { position: static; flex-direction: row; align-items: center; gap: 12px; }
-  .cj-card .k-img { flex: none; width: 92px; height: 92px; }
-  .cj-card .k-img svg { width: 62px; height: 62px; }
-  .cj-card .k-chip { display: none; }
-  .cj-card .k-body { padding: 0 6px 0 0; min-width: 0; }
-  .cj-card h1 { font-size: 19px; }
-  .cj-card .k-bar { margin-top: 8px; }
-  .cj-desc { grid-column: 1 / -1; -webkit-line-clamp: 2; margin-top: 4px; font-size: 13.5px; }
-  .lp { padding: 12px 16px 20px; }
+  /* The picture runs edge to edge, like the video on the next screen */
+  .cj { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 16px 16px; }
+  .cj-card { position: static; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .cj-cover { margin: 0 -16px; aspect-ratio: auto; height: min(56vw, 260px); }
+  .cj-body { padding: 16px 0 0; }
+  .lp { padding: 8px 16px 20px; }
+  .lp-stage { margin: 0 -16px; border-radius: 0; }
+  .lp:has(.qz) .lp-stage { margin: 0; }
   .qz { padding: 0; min-height: calc(100dvh - 160px); }
   .lp-stage:has(.qz) { background: none; border-radius: 0; }
   .qz-opts { grid-template-columns: 1fr; margin-top: auto; }
@@ -263,47 +263,36 @@ body.no-scroll { overflow: hidden; }
   .pdf-wrap:fullscreen .pdfr-stage, .pdf-fake-fullscreen .pdfr-stage { height: calc(100vh - 150px); }
 }
 
-/* ---------- Completion scoreboard ---------- */
-.scoreboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.scoreboard > section { margin: 0; }
-.sb-score {
-  background: var(--surface); color: var(--ink); box-shadow: var(--edge);
-  border-radius: 24px; padding: 30px;
-  display: flex; flex-direction: column; gap: 18px;
-}
-.sb-eyebrow { align-self: flex-start; height: 26px; padding: 0 11px; border-radius: 13px; background: var(--done); color: var(--done-ink); font-size: 12.5px; font-weight: 600; line-height: 26px; }
-.sb-score h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.02; font-weight: 600; }
-.sb-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sb-tile { background: var(--bg); border-radius: 16px; padding: 14px 16px; }
-.sb-tile b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
-.sb-tile span { font-size: 13px; color: var(--muted); }
+/* ---------- Certificate and results ---------- */
+.scoreboard { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.scoreboard > section { margin: 0; border-radius: 24px; padding: 24px; background: var(--surface); box-shadow: var(--edge); display: flex; flex-direction: column; gap: 18px; }
+.sb-cert h1 { font-size: 26px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.sb-sub { margin-top: 2px; font-size: 16px; color: var(--ink-soft); }
 .sb-level { display: flex; flex-direction: column; gap: 8px; }
-.sb-level-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
-.sb-level-row b { color: var(--ink); font-weight: 650; }
-.sb-bar { height: 8px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.sb-level-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+.sb-level-row b { color: var(--ink); font-weight: 600; }
+.sb-bar { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
 .sb-bar span { display: block; height: 100%; background: var(--fill); border-radius: 99px; transition: width .8s cubic-bezier(.2,.9,.3,1); }
-.sb-badge { display: flex; gap: 14px; align-items: center; background: var(--bg); border-radius: 16px; padding: 14px; }
-.sb-badge b { display: block; font-size: 15px; font-weight: 650; }
+.sb-badge { display: flex; gap: 14px; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
+.sb-badge b { display: block; font-size: 15px; font-weight: 600; }
 .sb-badge p { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.sb-score .btn-accent { justify-content: center; white-space: normal; text-align: center; height: auto; min-height: 52px; padding: 12px 18px; }
-.sb-cert { background: var(--surface); box-shadow: var(--edge); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.sb-score .btn-lg { justify-content: center; white-space: normal; text-align: center; height: auto; min-height: 52px; padding: 12px 18px; }
 .sb-cert-img {
   aspect-ratio: 1600 / 1131; border-radius: 10px; background: var(--sunken);
   box-shadow: 0 2px 4px rgba(21,23,28,.05), 0 24px 48px -28px rgba(21,23,28,.45);
   overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 13px;
 }
 .sb-cert-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sb-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sb-cert .btn-lg { height: 54px; justify-content: center; }
+.sb-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: -8px; }
 .sb-actions .btn { justify-content: center; min-width: 0; padding-left: 10px; padding-right: 10px; }
 @media (max-width: 420px) { .sb-actions .btn { font-size: 14px; } }
-.btn-wa { background: #1FAF5A; color: #fff; border-color: #1FAF5A; }
-.btn-wa:hover { background: #18994e; border-color: #18994e; }
-.sb-id { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-top: 1px dashed var(--border-strong); padding-top: 14px; }
+.sb-id { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 .sb-id code { font-family: ui-monospace, monospace; font-weight: 700; color: var(--ink); letter-spacing: .04em; }
 @media (max-width: 860px) {
   .scoreboard { grid-template-columns: minmax(0, 1fr); }
-  .sb-score { padding: 22px; }
-  .sb-cert { padding: 16px; }
+  .scoreboard { gap: 14px; }
+  .scoreboard > section { padding: 18px; }
 }
 
 /* ---------- 3. Results ---------- */
@@ -365,12 +354,12 @@ body.no-scroll { overflow: hidden; }
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261224-a';
+  import { paintNavEarly } from './js/util.js?v=20261225-a';
   paintNavEarly({ currentPage: 'course' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261224-a';
+  import { setupNav } from './js/util.js?v=20261225-a';
   setupNav();
 </script>
 <script type="module">
@@ -380,10 +369,10 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr, icon } from './js/util.js?v=20261224-a';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr, icon } from './js/util.js?v=20261225-a';
 import { sendLead } from './js/forms.js?v=20261021-a';
 import { mountVideo } from './js/video.js?v=20261223-b';
-import { courseLook } from './js/course-look.js?v=20261223-b';
+import { coursePicture, progressHtml } from './js/course-look.js?v=20261225-a';
 import { loadGame, completeLesson, issueCertificate, legacyRecordProgress, levelFor, nextBadgeHint, badgeHtml, showXpPop, BADGES, XP } from './js/game.js?v=20261021-a';
 
 setupNav();
@@ -649,20 +638,17 @@ function renderJourney() {
   } else if (total) {
     action = `<button type="button" id="enroll-btn" class="btn btn-accent btn-lg">${price ? `Buy for ${formatInr(price)}` : 'Enroll free'}</button>`;
   }
-  const facts = [`<b>${total} lesson${total === 1 ? '' : 's'}</b>`, mins ? `${mins} min` : '', price ? `${formatInr(price)} once` : 'Free'].filter(Boolean).join(' · ');
+  const facts = [`${total} lesson${total === 1 ? '' : 's'}`, mins ? `${mins} min` : '', price ? `${formatInr(price)} once` : 'Free'].filter(Boolean).join(' · ');
 
-  const look = courseLook(course, { size: 116, now: isEnrolled() && !enrollment.completed });
-  const chip = enrollment?.completed ? ['gr', 'Finished'] : isEnrolled() ? ['dk', 'In progress'] : ['', price ? formatInr(price) : 'Free'];
   root.innerHTML = `
     <div class="cj">
-      <header class="k-top"><a href="courses.html" class="k-ic" aria-label="Back to courses">${icon('back')}</a></header>
-      <section class="k-card cj-card" aria-label="About this course">
-        <div class="k-img ${look.cls}" ${look.attrs} aria-hidden="true">${look.html}</div><span class="k-chip ${chip[0]}">${chip[1]}</span>
-        <div class="k-body">
+      <section class="cj-card" aria-label="About this course">
+        <div class="cj-cover k-pic" ${coursePicture(course)}><a href="courses.html" class="k-ic" aria-label="Back to courses">${icon('back')}</a></div>
+        <div class="cj-body">
           <h1>${escapeHtml(course.title || 'Untitled course')}</h1>
-          <p class="k-meta">${isEnrolled() ? `<b>${doneCount} of ${total} done</b>${mins ? ` · ${mins} min` : ''}` : facts}</p>
-          ${isEnrolled() ? `<span class="k-bar" aria-hidden="true"><i style="width:${progress()}%"></i></span>`
-            : course.description ? `<p class="cj-desc">${escapeHtml(course.description)}</p>` : ''}
+          <p class="cj-meta">${enrollment?.completed ? 'Finished' : isEnrolled() ? `${doneCount} of ${total} lessons done` : facts}</p>
+          ${isEnrolled() && total ? progressHtml(doneCount, total, now) : ''}
+          ${course.description && !doneCount ? `<p class="cj-desc">${escapeHtml(course.description)}</p>` : ''}
           ${action ? `<div class="dock">${action}</div>` : ''}
         </div>
       </section>
@@ -696,19 +682,19 @@ function renderLesson() {
   const action = !done ? `<button type="button" id="mark-done-btn" class="btn btn-accent btn-lg">${icon('check', 22)}Mark as done</button>`
     : next ? `<button type="button" class="btn btn-accent btn-lg" data-open="${activeLessonIdx + 1}">Next lesson</button>`
     : '<button type="button" class="btn btn-accent btn-lg" data-journey>Back to the course</button>';
-  const rows = lessonResourcesHtml(lesson) + (next && !done && !isQuiz
+  const rows = lessonResourcesHtml(lesson) + (next && !isQuiz
     ? `<li><button type="button" class="k-row" data-open="${activeLessonIdx + 1}"><span class="k-av" aria-hidden="true">${icon('play', 22)}</span><span class="k-rt"><b>${escapeHtml(next.title || 'Untitled lesson')}</b><small>Up next</small></span>${icon('next', 18)}</button></li>` : '');
 
   root.innerHTML = `
     <div class="lp${lesson.type === 'pdf' ? ' is-pdf' : ''}">
       <main>
-        <div class="k-top"><button type="button" class="k-ic" data-journey aria-label="Back to the course">${icon('back')}</button><p class="lp-where">${isQuiz ? escapeHtml(lesson.title || 'Quick check') : `Lesson ${activeLessonIdx + 1} of ${total}`}</p>${done ? '<span class="k-chip gr">Done</span>' : ''}</div>
+        <div class="k-top"><button type="button" class="k-ic" data-journey aria-label="Back to the course">${icon('back')}</button><p class="lp-where">${isQuiz ? escapeHtml(lesson.title || 'Quick check') : `Lesson ${activeLessonIdx + 1} of ${total}`}</p>${done ? `<span class="k-chip is-done">${icon('check', 14)}Done</span>` : ''}</div>
         <div class="lp-stage">${stage}</div>
         ${isQuiz ? '' : `<div class="lp-info">
-          <div><h1>${escapeHtml(lesson.title || 'Untitled lesson')}</h1><p>${escapeHtml(course.title || '')}</p></div>
+          <div><h1>${escapeHtml(lesson.title || 'Untitled lesson')}</h1><p>${[KIND[lesson.type || 'video'] || 'Lesson', lesson.duration ? `${lesson.duration} min` : ''].filter(Boolean).join(', ')}</p></div>
           <div class="dock">${action}</div>
         </div>`}
-        ${rows ? `<ul class="k-list">${rows}</ul>` : ''}
+        ${rows ? `<ul class="k-list is-group has-pics">${rows}</ul>` : ''}
       </main>
       <aside class="lp-side" aria-label="Lessons in this course">
         <h2>${escapeHtml(course.title || '')}</h2>
@@ -882,7 +868,6 @@ function renderScoreboard() {
   const level = levelFor(xpTotal);
   const streak = activeStreak(gameState?.user?.streak, game);
   const quiz = quizTotals();
-  const mins = courseMinutes(course);
   const fresh = lastCompletion?.newBadges?.[0];
   const certId = enrollment?.certId;
 
@@ -899,32 +884,30 @@ function renderScoreboard() {
 
   return `
     <div class="scoreboard">
+      <section class="sb-cert" aria-label="Your certificate">
+        <div><h1>You earned a certificate</h1><p class="sb-sub">${escapeHtml(title)}</p></div>
+        <div class="sb-cert-img" id="sb-cert-img">Preparing your certificate…</div>
+        <button id="download-cert-btn" class="btn btn-accent btn-lg">Download certificate</button>
+        <div class="sb-actions">
+          <a id="sb-wa" class="btn btn-light" target="_blank" rel="noopener" href="#" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a id="sb-li" class="btn btn-light" target="_blank" rel="noopener" href="#" aria-label="Add to LinkedIn">LinkedIn</a>
+          <a id="sb-verify" class="btn btn-light" target="_blank" rel="noopener" href="verify.html" aria-label="Check it online">Verify</a>
+        </div>
+        <div class="sb-id"><span>Certificate ID <code id="sb-cert-id">${certId ? formatCertId(certId) : '…'}</code></span><span id="sb-issued"></span></div>
+      </section>
+
       <section class="sb-score" aria-label="Your results">
-        <span class="sb-eyebrow">Finished</span>
-        <h1>${escapeHtml(title)}</h1>
-        <div class="sb-tiles">
-          <div class="sb-tile"><b>+${courseXp()}</b><span>XP earned · ${xpTotal} total</span></div>
-          <div class="sb-tile"><b>${quiz ? `${quiz.correct}/${quiz.total}` : course.lessons.length}</b><span>${quiz ? 'Quiz score, first try' : 'Lessons finished'}</span></div>
-          <div class="sb-tile"><b>${mins ? `${mins} min` : course.lessons.length}</b><span>${mins ? 'Learning time' : 'Lessons'}</span></div>
-          <div class="sb-tile"><b>${streak || 1} day${(streak || 1) === 1 ? '' : 's'}</b><span>Streak</span></div>
+        <div class="k-nums">
+          <div><b>+${courseXp()}</b><span>XP earned</span></div>
+          <div><b>${quiz ? `${quiz.correct}/${quiz.total}` : course.lessons.length}</b><span>${quiz ? 'Quiz, first try' : `Lesson${course.lessons.length === 1 ? '' : 's'} done`}</span></div>
+          <div><b>${streak || 1}</b><span>Day streak</span></div>
         </div>
         <div class="sb-level">
-          <div class="sb-level-row"><b>Level ${level.n} · ${escapeHtml(level.name)}</b><span>${level.next ? `${level.toNext} XP to ${escapeHtml(level.next.name)}` : 'Top level'}</span></div>
+          <div class="sb-level-row"><b>${escapeHtml(level.name)}</b><span>${level.next ? `${level.toNext} XP to ${escapeHtml(level.next.name)}` : 'Top level'}</span></div>
           <div class="sb-bar"><span style="width:0" data-w="${Math.round(level.progress * 100)}"></span></div>
         </div>
         ${badgeBlock}
-        <a id="sb-next" href="courses.html" class="btn btn-accent btn-lg">Find your next course</a>
-      </section>
-
-      <section class="sb-cert" aria-label="Your certificate">
-        <div class="sb-cert-img" id="sb-cert-img">Preparing your certificate…</div>
-        <div class="sb-actions">
-          <button id="download-cert-btn" class="btn btn-dark">Download</button>
-          <a id="sb-wa" class="btn btn-wa" target="_blank" rel="noopener" href="#">Share on WhatsApp</a>
-          <a id="sb-li" class="btn btn-light" target="_blank" rel="noopener" href="#">Add to LinkedIn</a>
-          <a id="sb-verify" class="btn btn-light" target="_blank" rel="noopener" href="verify.html">Verify online</a>
-        </div>
-        <div class="sb-id"><span>Certificate ID <code id="sb-cert-id">${certId ? formatCertId(certId) : '…'}</code></span><span id="sb-issued"></span></div>
+        <a id="sb-next" href="courses.html" class="btn btn-dark btn-lg">Find your next course</a>
       </section>
     </div>`;
 }

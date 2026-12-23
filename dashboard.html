@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261223-a" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="assets/kit.css?v=20261224-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261225-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -25,17 +25,15 @@
 .me-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 32px; align-items: start; }
 .me-home > section { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .me-who { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.me-av { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #C5F82A; color: #15171C; display: grid; place-items: center; font-size: 22px; font-weight: 600; overflow: hidden; }
+.me-av { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 22px; font-weight: 600; overflow: hidden; }
 .me-av img { width: 100%; height: 100%; object-fit: cover; }
 .me h1 { font-size: 24px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
 .me-who p { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
-.me-level { padding: 16px 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--edge); }
-.me-level > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.me-level b { font-size: 18px; font-weight: 600; }
-.me-level span { font-size: 15px; font-weight: 600; }
-.me-level .k-bar { margin: 12px 0 10px; }
-.me-level p { font-size: 14px; color: var(--muted); }
-.me .k-row { min-height: 58px; }
+.me-level { padding: 18px; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); }
+.me-level-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.me-level-row b { font-size: 18px; font-weight: 600; }
+.me-level-row span { font-size: 14px; color: var(--muted); }
+.me-level .k-bar { margin: 12px 0 16px; }
 .me .k-top { margin-bottom: 14px; }
 .me-sub { max-width: 640px; margin: 0 auto; }
 .me-empty { padding: 20px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; font-size: 16px; color: var(--ink-soft); }
@@ -50,8 +48,6 @@
 @media (max-width: 880px) {
   .me { padding: 14px 16px 20px; }
   .me-home { grid-template-columns: minmax(0, 1fr); }
-  .me .k-list { gap: 7px; }
-  .me-home .k-row { min-height: 52px; padding: 6px 14px; }
 }
 </style>
 </head>
@@ -89,12 +85,12 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261224-a';
+  import { paintNavEarly } from './js/util.js?v=20261225-a';
   paintNavEarly({ currentPage: 'dashboard' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261224-a';
+  import { setupNav } from './js/util.js?v=20261225-a';
   setupNav();
 </script>
 <script type="module">
@@ -103,9 +99,9 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, activeStreak, freezesAvailable, weekKey, icon, themeSeg } from './js/util.js?v=20261224-a';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, activeStreak, freezesAvailable, weekKey, icon, themeSeg } from './js/util.js?v=20261225-a';
 import { loadGame, levelFor, BADGES, badgeHtml, nextBadgeHint, syncLeaderboard } from './js/game.js?v=20261021-a';
-import { courseLook } from './js/course-look.js?v=20261223-b';
+import { coursePicture } from './js/course-look.js?v=20261225-a';
 
 setupNav();
 
@@ -222,16 +218,16 @@ function meHtml() {
           <div style="min-width:0"><h1>${escapeHtml(name)}</h1><p>${escapeHtml(sub)}</p></div>
         </div>
         <div class="me-level">
-          <div><b>${escapeHtml(lvl.name)}</b><span>${Math.round(game.xp || 0)} XP</span></div>
+          <div class="me-level-row"><b>${escapeHtml(lvl.name)}</b><span>${lvl.next ? `${lvl.toNext} XP to ${escapeHtml(lvl.next.name)}` : 'Top level'}</span></div>
           <div class="k-bar" aria-hidden="true"><i style="width:${Math.round(lvl.progress * 100)}%"></i></div>
-          <p>${lvl.next ? `${lvl.toNext} XP more to become a ${escapeHtml(lvl.next.name)}` : 'You are at the top level'}</p>
-        </div>
-        <div class="k-tiles">
-          <div class="k-tile" title="${freezes ? `${freezes} streak freeze${freezes === 1 ? '' : 's'} ready: a missed day won't break your streak` : 'You get a streak freeze every Monday'}"><b>${days}</b><span>Day streak</span></div>
-          <a class="k-tile" href="dashboard.html?tab=completed"><b>${certs.length}</b><span>Certificate${certs.length === 1 ? '' : 's'}</span></a>
+          <div class="k-nums">
+            <div><b>${Math.round(game.xp || 0)}</b><span>XP</span></div>
+            <div title="${freezes ? `${freezes} streak freeze${freezes === 1 ? '' : 's'} ready: a missed day won't break your streak` : 'You get a streak freeze every Monday'}"><b>${days}</b><span>Day streak</span></div>
+            <a href="dashboard.html?tab=completed"><b>${certs.length}</b><span>Certificate${certs.length === 1 ? '' : 's'}</span></a>
+          </div>
         </div>
       </section>
-      <ul class="k-list" aria-label="More">
+      <ul class="k-list is-group" aria-label="More">
         ${row('resume.html', 'pen', 'My resume', userDoc.resumeId ? '' : 'Create')}
         ${row('leaderboard.html', 'trophy', 'Leaderboard', weekXp ? `${weekXp} XP this week` : '')}
         ${row('dashboard.html?tab=badges', 'grid', 'Badges', `${Object.keys(game.badges || {}).length} of ${BADGES.length}`)}
@@ -249,16 +245,15 @@ function certificatesHtml() {
       ${nextUp ? `<a class="btn btn-accent btn-lg" href="course.html?id=${encodeURIComponent(nextUp.courseId)}">Continue ${escapeHtml(nextUp.courseTitle || 'your course')}</a>` : '<a class="btn btn-accent btn-lg" href="courses.html">See courses</a>'}</div></div>`;
   }
   return `<div class="me-sub"><div class="k-top"><h1>Certificates</h1></div>
-    <ul class="k-list cert-list">
+    <ul class="k-list is-group has-pics cert-list">
       ${certs.map(e => {
-        const look = courseLook(e.course || { category: e.courseCategory }, { size: 34 });
         // A deleted course has no page any more: open the certificate check instead
         const to = e.gone && e.certId ? `verify.html?id=${encodeURIComponent(e.certId)}` : `course.html?id=${encodeURIComponent(e.courseId)}`;
-        return `<li><a class="k-row" href="${to}"><span class="k-av ${look.cls}" ${look.attrs} aria-hidden="true">${look.html}</span>
+        return `<li><a class="k-row" href="${to}"><span class="k-av k-pic" ${coursePicture(e.course || { category: e.courseCategory }, true)}></span>
           <span class="k-rt"><b>${escapeHtml(e.courseTitle || 'Course')}</b><small>${e.completedAt ? `Finished ${formatDate(e.completedAt)}` : 'Finished'}</small></span>${icon('next', 18)}</a></li>`;
       }).join('')}
-      ${row('resume.html', 'pen', userDoc.resumeId ? 'Your resume lists these certificates' : 'Put these on a resume')}
-    </ul></div>`;
+    </ul>
+    <ul class="k-list is-group" style="margin-top:14px">${row('resume.html', 'pen', userDoc.resumeId ? 'Your resume lists these certificates' : 'Put these on a resume')}</ul></div>`;
 }
 
 function badgesHtml() {

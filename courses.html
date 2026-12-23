@@ -27,22 +27,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261223-a" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="assets/kit.css?v=20261224-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261225-a" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-.c { max-width: var(--max-w); margin: 0 auto; padding: 12px 28px 48px; display: flex; flex-direction: column; gap: 16px; }
-.c-lede { margin-top: -8px; font-size: 16px; color: var(--ink-soft); }
+.c { max-width: 1120px; margin: 0 auto; padding: 16px 28px 48px; display: flex; flex-direction: column; gap: 18px; }
+.c-lede { margin-top: -12px; font-size: 16px; color: var(--ink-soft); }
 .c .search { max-width: none; }
-.c .k-tiles { max-width: 560px; }
-.c .k-tabs { margin-top: -10px; }
+.c .k-lh { margin-top: 10px; min-height: 44px; }
+.c .k-tabs { margin-top: -14px; }
+.c-end { font-size: 15px; color: var(--muted); }
 /* Install strip: signed-in learners, when the browser offers it */
-.install { padding: 8px 8px 8px 12px; border-radius: 18px; background: var(--accent-soft); display: flex; align-items: center; gap: 12px; }
+.install { padding: 8px 6px 8px 12px; border-radius: 18px; background: var(--sunken); display: flex; align-items: center; gap: 12px; }
 .install img { width: 40px; height: 40px; border-radius: 10px; }
 .install p { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
 .install .install-no { width: 44px; height: 44px; flex: none; font-size: 18px; color: var(--muted); }
-#install-slot:empty { display: none; }
-@media (max-width: 700px) { .c { padding: 14px 16px 24px; gap: 14px; } }
+#hero { width: 100%; max-width: none; margin: 0; padding: 0; }
+#install-slot:empty, #hero:empty { display: none; }
+@media (max-width: 700px) { .c { padding: 12px 16px 24px; gap: 14px; } .c-lede { margin-top: -8px; } }
 </style>
 </head>
 <body class="app">
@@ -61,9 +63,8 @@
 
   <main class="c">
     <header class="k-top">
-      <h1>Courses</h1>
-      <button type="button" class="k-ic" id="search-btn" aria-label="Search courses" aria-expanded="false" aria-controls="search-box"></button>
-      <a class="k-go" id="go-btn" hidden></a>
+      <h1 id="hello">Courses</h1>
+      <button type="button" class="k-ic" id="search-btn" aria-label="Search courses" aria-expanded="false" aria-controls="search-box" hidden></button>
     </header>
     <p class="c-lede" id="lede" hidden>Short lessons in Hinglish for the shop floor. Each course ends with a certificate.</p>
     <div class="search" id="search-box" hidden>
@@ -71,9 +72,9 @@
       <label for="search-input" class="sr-only">Search courses</label>
       <input id="search-input" type="search" placeholder="Search courses" />
     </div>
+    <section id="hero" aria-label="Your next step"><div class="k-wait" style="height:min(440px, 100vw)"></div></section>
     <div id="install-slot"></div>
-    <div class="k-tiles" id="tiles" hidden></div>
-    <div class="k-lh">
+    <div class="k-lh" id="list-head" hidden>
       <h2 id="list-title">All courses</h2>
       <div class="k-pick" id="role-box" hidden>
         <label for="role-select" class="sr-only">Show courses for</label>
@@ -86,9 +87,7 @@
       </div>
     </div>
     <div class="k-tabs" id="tabs" role="group" aria-label="Filter courses" hidden></div>
-    <div id="grid-area">
-      <div class="page-loader"><span class="spinner"></span></div>
-    </div>
+    <div id="grid-area"></div>
   </main>
 
   <footer class="site-footer"></footer>
@@ -99,14 +98,15 @@
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
   // Public page: render the signed-out nav now; Firebase swaps it if signed in.
-  import { paintNavEarly } from './js/util.js?v=20261224-a';
+  import { paintNavEarly } from './js/util.js?v=20261225-a';
   paintNavEarly({ currentPage: 'courses' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, collection, getDocs, query, orderBy, where, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav, escapeHtml, toast, categoriesFrom, courseMinutes, coursePrice, formatInr, icon, ROLES } from './js/util.js?v=20261224-a';
+  import { setupNav, applyAuthToNav, escapeHtml, toast, categoriesFrom, courseMinutes, coursePrice, formatInr, icon, ROLES } from './js/util.js?v=20261225-a';
 
-  import { courseLook } from './js/course-look.js?v=20261223-b';
+  import { coursePicture, progressHtml } from './js/course-look.js?v=20261225-a';
+  import { listCourses } from './js/public-db.js?v=20261021-a';
 
   setupNav();
 
@@ -128,6 +128,8 @@
   let layout = 'grid';
   try { if (localStorage.getItem(VIEW_KEY) === 'list') layout = 'list'; } catch {}
   let enrollmentsByCourse = new Map();
+  // Draw once we know the courses and the learner, so "Start" never flips to "Continue" under a thumb
+  let coursesKnown = false, learnerKnown = false;
 
   // ---------- role: '' shows every course, a role shows its path in order
   const ROLE_KEY = 'dsr-role';
@@ -153,24 +155,26 @@
 
   onAuthStateChanged(auth, async (user) => {
     document.getElementById('lede').hidden = !!user;
-    if (user) showInstall();
+    if (user) {
+      const first = (user.displayName || '').trim().split(/\s+/)[0];
+      document.getElementById('hello').textContent = first ? `Namaste, ${first}` : 'Namaste';
+      showInstall();
+    }
     let role = 'learner';
     let userData = {};
     if (user) {
-      try {
-        const snap = await getDoc(doc(db, 'users', user.uid));
-        userData = snap.exists() ? snap.data() : {};
-        if (userData.role) role = userData.role;
-      } catch {}
+      const [profile] = await Promise.all([
+        getDoc(doc(db, 'users', user.uid)).catch(() => null),
+        // Which courses this learner has started or finished
+        getDocs(query(collection(db, 'enrollments'), where('userId', '==', user.uid)))
+          .then(snap => { enrollmentsByCourse = new Map(snap.docs.map(d => [d.data().courseId, d.data()])); })
+          .catch(err => console.warn('[enrollments]', err.code))
+      ]);
+      userData = profile?.exists() ? profile.data() : {};
+      if (userData.role) role = userData.role;
     }
-    // Show progress and Continue on courses this learner already started
-    if (user) {
-      try {
-        const eSnap = await getDocs(query(collection(db, 'enrollments'), where('userId', '==', user.uid)));
-        enrollmentsByCourse = new Map(eSnap.docs.map(d => [d.data().courseId, d.data()]));
-        if (allCourses.length) render();
-      } catch (err) { console.warn('[enrollments]', err.code); }
-    }
+    learnerKnown = true;
+    render();
     applyAuthToNav(user, {
       role,
       streak: userData.streak,
@@ -208,16 +212,13 @@
   window.addEventListener('dsr-install-ready', showInstall);
 
   async function loadCourses() {
-    let snap;
+    // Straight from the public list: about twice as fast as waiting for the Firebase library to connect
+    try { return await listCourses(); } catch (err) { console.warn('[courses]', err.message); }
     try {
-      snap = await getDocs(query(collection(db, 'courses'), orderBy('createdAt', 'desc')));
-    } catch {
-      try { snap = await getDocs(collection(db, 'courses')); }
-      catch (err) { toast(err.message, 'error'); return []; }
-    }
-    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const snap = await getDocs(query(collection(db, 'courses'), orderBy('createdAt', 'desc')));
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (err) { toast(err.message, 'error'); return []; }
   }
-
 
   // Started courses first, then new ones, finished ones last
   const stateOf = (c) => { const e = enrollmentsByCourse.get(c.id); return !e ? 'new' : e.completed ? 'done' : 'now'; };
@@ -225,58 +226,72 @@
   const at = (c, lesson) => `course.html?id=${encodeURIComponent(c.id)}${lesson ? `&lesson=${encodeURIComponent(lesson.id)}` : ''}`;
   const isDemo = (c) => String(c.id).startsWith('demo-');
 
-  /** Everything a card or row says about a course. */
+  /** Everything a card says about a course. */
   function facts(c) {
     const state = stateOf(c);
     const price = coursePrice(c);
     const total = c.lessons.length;
     const done = new Set(enrollmentsByCourse.get(c.id)?.completedLessons || []);
     const doneCount = c.lessons.filter(l => done.has(l.id)).length;
+    const nextIdx = c.lessons.findIndex(l => !done.has(l.id));
     const mins = courseMinutes(c);
-    const lessons = `${total} lesson${total === 1 ? '' : 's'}`;
     return {
-      state, total, doneCount,
-      next: c.lessons.find(l => !done.has(l.id)),
+      state, total, doneCount, nextIdx, price,
+      next: c.lessons[nextIdx],
       href: isDemo(c) ? 'login.html?signup=1' : at(c),
-      price,
-      chip: state === 'now' ? ['dk', 'In progress'] : state === 'done' ? ['gr', 'Finished'] : ['', price ? formatInr(price) : 'Free'],
-      meta: [state === 'now' ? `<b>${doneCount} of ${total} done</b>` : `<b>${lessons}</b>`, mins ? `${mins} min` : ''].filter(Boolean).join(' · ')
+      chip: state === 'done' ? `<span class="k-chip is-done">${icon('check', 14)}Finished</span>`
+        : `<span class="k-chip">${state === 'now' ? `${doneCount} of ${total} done` : price ? formatInr(price) : 'Free'}</span>`,
+      meta: [`${total} lesson${total === 1 ? '' : 's'}`, mins ? `${mins} min` : ''].filter(Boolean).join(' · ')
     };
   }
-  const chipHtml = ([cls, label]) => `<span class="k-chip ${cls}">${label}</span>`;
+  const titleOf = (c) => escapeHtml(c.title || 'Untitled course');
+
+  /** The big one: carry on, or start here, or the certificate when everything is finished. */
+  function heroHtml(c) {
+    const f = facts(c);
+    const [line, label, to] =
+      f.state === 'now' ? [f.next ? `Next: ${escapeHtml(f.next.title || 'Untitled lesson')}` : f.meta, `${icon('play', 20)}${f.doneCount ? 'Continue' : 'Start'} lesson ${f.nextIdx + 1}`, at(c, f.next)]
+      : f.state === 'done' ? ['Finished. Your certificate is ready.', 'See my certificate', f.href]
+      : [[f.meta, f.price ? formatInr(f.price) : 'Free'].join(' · '), f.price ? `Buy for ${formatInr(f.price)}` : 'Start free', isDemo(c) ? f.href : `${f.href}&${f.price ? 'buy' : 'enroll'}=1`];
+    return `<div class="hero">
+      <div class="hero-pic k-pic" ${coursePicture(c)}></div>
+      <div class="hero-in">
+        <h2><a href="${f.href}">${titleOf(c)}</a></h2>
+        ${f.state === 'new' && c.description ? `<p>${escapeHtml(c.description)}</p>` : ''}
+        <p>${line}</p>
+        ${f.state === 'now' ? progressHtml(f.doneCount, f.total) + `<span class="sr-only">${f.doneCount} of ${f.total} lessons done</span>` : ''}
+        <a class="btn btn-accent btn-lg" href="${to}">${label}</a>
+      </div></div>`;
+  }
+
   function cardHtml(c) {
     const f = facts(c);
-    const [main, second] = f.state === 'now' ? [[at(c, f.next), 'Continue'], [f.href, 'Lessons']]
-      : f.state === 'done' ? [[f.href, 'Certificate'], [at(c, c.lessons[0]), 'Lessons']]
-      : [[isDemo(c) ? f.href : `${f.href}&${f.price ? 'buy' : 'enroll'}=1`, f.price ? `Buy ${formatInr(f.price)}` : 'Enroll free'], [f.href, 'Preview']];
-    const look = courseLook(c, { size: 104, now: f.state === 'now' });
     return `<article class="k-card">
-      <div class="k-img ${look.cls}" ${look.attrs} aria-hidden="true">${look.html}</div>${chipHtml(f.chip)}
-      <div class="k-body">
-        <h3 class="k-name"><a href="${f.href}">${escapeHtml(c.title || 'Untitled course')}</a></h3>
-        <p class="k-meta">${f.meta}${c.category ? ` · ${escapeHtml(c.category)}` : ''}</p>
-        ${f.state === 'now' ? `<span class="k-bar" style="margin-top:10px" aria-hidden="true"><i style="width:${Math.round(f.doneCount / f.total * 100)}%"></i></span>` : ''}
-        <div class="k-two"><a class="btn ${f.state === 'now' ? 'btn-accent' : 'btn-dark'}" href="${main[0]}">${main[1]}</a><a class="btn btn-light" href="${second[0]}">${second[1]}</a></div>
-      </div></article>`;
+      <div class="k-pic" ${coursePicture(c)}></div>
+      <div class="k-body"><h3 class="k-name"><a href="${f.href}">${titleOf(c)}</a></h3><p class="k-meta">${f.meta}</p>${f.chip}</div></article>`;
   }
 
   function rowHtml(c) {
     const f = facts(c);
-    const look = courseLook(c, { size: 34, now: f.state === 'now' });
-    return `<li><a class="k-row" href="${f.href}"><span class="k-av ${look.cls}" ${look.attrs} aria-hidden="true">${look.html}</span>
-      <span class="k-rt"><b>${escapeHtml(c.title || 'Untitled course')}</b><small>${f.meta}</small></span>${f.state === 'now' ? '' : chipHtml(f.chip)}${icon('next', 18)}</a></li>`;
+    return `<li><a class="k-row" href="${f.href}"><span class="k-av k-pic" ${coursePicture(c, true)}></span>
+      <span class="k-rt"><b>${titleOf(c)}</b><small>${f.meta}</small></span>${f.chip}</a></li>`;
   }
 
+  const MANY = 5;  // search, filters and the cards/list switch only appear from this many courses
   function render() {
+    if (!coursesKnown || !learnerKnown) return;
+    renderRoles();
     const base = [...(activeRole ? inRole(activeRole) : allCourses)];
     if (activeRole) base.sort((a, b) => (Number(a.level) || 1) - (Number(b.level) || 1) || (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
     base.sort((a, b) => RANK[stateOf(a)] - RANK[stateOf(b)]);
     const inCat = (c) => (c.category || '').toLowerCase() === category.toLowerCase();
     const count = (s) => base.filter(c => stateOf(c) === s).length;
+    const many = allCourses.length >= MANY;
+    document.getElementById('search-btn').hidden = !many && !searchTerm;
 
-    // Filters: only the ones that would show something, and none at all when there's nothing to choose
+    // Filters: only the ones that would show something
     const tabs = [['all', 'All', base.length], ['now', 'In progress', count('now')], ['new', 'New', count('new')], ['done', 'Finished', count('done')], ['cat', category, category ? base.filter(inCat).length : 0]]
-      .filter(([id, , n]) => id === 'all' || (n && (id === 'cat' || n < base.length)));
+      .filter(([id, , n]) => id === 'all' || (n && (id === 'cat' || (many && n < base.length))));
     if (!tabs.some(([id]) => id === filter)) filter = 'all';
     const box = document.getElementById('tabs');
     box.hidden = tabs.length < 2;
@@ -287,26 +302,24 @@
       const t = searchTerm.toLowerCase();
       courses = courses.filter(c => [c.title, c.description, c.category].some(x => (x || '').toLowerCase().includes(t)));
     }
+    // Looking for something: plain results. Otherwise the next step is big and the rest follow.
+    const browsing = filter === 'all' && !searchTerm && courses.length;
+    let big = browsing ? courses[0] : null;
+    // Nothing started yet: begin with the easiest course, the oldest first (the list itself is newest first)
+    if (big && stateOf(big) === 'new') big = courses.filter(c => stateOf(c) === 'new').sort((a, b) => (Number(a.level) || 1) - (Number(b.level) || 1) || (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0))[0];
+    if (big) courses = courses.filter(c => c !== big);
+    document.getElementById('hero').innerHTML = big ? heroHtml(big) : '';
+    document.getElementById('list-head').hidden = !courses.length && !!browsing && !activeRole;
+    document.getElementById('list-title').textContent = browsing ? 'More courses' : 'Courses';
+    document.getElementById('view-tog').hidden = !many;
     document.querySelectorAll('#view-tog button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === layout)));
-    document.getElementById('grid-area').innerHTML = !courses.length ? '<div class="empty"><h3>No courses match</h3><p>Try another word or filter.</p></div>'
-      : layout === 'list' ? `<ul class="k-list">${courses.map(rowHtml).join('')}</ul>`
-      : `<div class="k-grid">${courses.map(cardHtml).join('')}</div>`;
-
-    // Numbers and the "carry on" button: for learners who have started something, whatever the filter
-    const mine = allCourses.filter(c => enrollmentsByCourse.has(c.id));
-    const now = mine.filter(c => stateOf(c) === 'now');
-    const certs = [...enrollmentsByCourse.values()].filter(e => e.completed).length;
-    const tiles = document.getElementById('tiles');
-    tiles.hidden = !now.length && !certs;
-    tiles.innerHTML = `<div class="k-tile"><b>${now.length}</b><span>In progress</span></div>
-      <a class="k-tile" href="dashboard.html?tab=completed"><b>${certs}</b><span>Certificate${certs === 1 ? '' : 's'}</span></a>`;
-    const go = document.getElementById('go-btn');
-    go.hidden = !now.length;
-    if (now.length) { go.href = at(now[0], facts(now[0]).next); go.setAttribute('aria-label', `Continue ${now[0].title || 'your course'}`); }
+    document.getElementById('grid-area').innerHTML = courses.length
+      ? layout === 'list' && many ? `<ul class="k-list is-group has-pics">${courses.map(rowHtml).join('')}</ul>` : `<div class="k-grid">${courses.map(cardHtml).join('')}</div>`
+      : browsing ? '<p class="c-end">New courses will appear here.</p>'
+      : '<div class="empty"><h3>No courses match</h3><p>Try another word or filter.</p></div>';
   }
 
   document.getElementById('search-btn').innerHTML = icon('search', 20);
-  document.getElementById('go-btn').innerHTML = icon('play', 22);
   document.querySelector('[data-view="grid"]').innerHTML = icon('grid', 20);
   document.querySelector('[data-view="list"]').innerHTML = icon('list', 20);
   document.getElementById('view-tog').addEventListener('click', (e) => {
@@ -343,8 +356,10 @@
     const wanted = (params.get('cat') || '').toLowerCase();
     category = (wanted && categoriesFrom(allCourses).find(x => x.toLowerCase() === wanted)) || '';
     if (category) filter = 'cat';
-    renderRoles();
+    coursesKnown = true;
     render();
+    // Sign-in is taking long: show the courses anyway
+    setTimeout(() => { if (!learnerKnown) { learnerKnown = true; render(); } }, 3000);
   })();
 </script>
 
