@@ -3,10 +3,20 @@ import json
 from bpy_extras.object_utils import world_to_camera_view as wcv
 MOOD = {'calm': (0, 0, .35), 'smile': (.15, 0, .95), 'warm': (.1, 0, .65), 'worry': (.35, .95, -.35), 'sad': (0, .85, -.55), 'stern': (-.35, -.75, -.05), 'ask': (.7, .25, .15), 'up': (1., 0, .45)} # brow, worry, happy
 OPS = (.14, .28, .45, .66, .92)
+def needed(slug, shot): # what the finished edit asks of a shot: {person: (moods, speaks)}; None when there is no edit yet. Write the edit first, then photograph only this
+    try:
+        J = next(json.load(open(q)) for q in (HERE + f'/../lesson/videos/public/lessons/{slug}/lesson.json', HERE + f'/../../../public/lessons/{slug}/lesson.json') if os.path.exists(q)); S = J['scenes'][0]['shots']; L = {l['id']: l for l in J['lines']}
+        t = [max(0, L[q['at']]['start'] + q.get('delay', 0)) for q in S]; t[0] = 0; t.append(1e9); R = {}
+        for i, q in enumerate(S):
+            if q['shot'] != shot: continue
+            for it in q.get('items', []):
+                if it['k'] == 'who': m, sp = R.setdefault(it['n'], (set(), [])); m.update(x['m'] for x in it.get('moods', [])); sp.append(any(l.get('who') == it.get('as', it['n']) and l['start'] < t[i + 1] + .4 and l['end'] > t[i] - .4 for l in J['lines']))
+        return {k: (v[0], any(v[1])) for k, v in R.items()} or None
+    except Exception as e: print('no edit yet:', repr(e)[:80]); return None
 def kids(o): return [o] + sum([kids(c) for c in o.children], [])
 class Shot:
     def __init__(s, slug, id, spp=14, W=1920, draft=False, bgw=1920):
-        s.id, s.draft, s.W, s.H = id, draft, W, round(W * 9 / 16); s.out = OUT + f'{slug}/{id}/'; os.makedirs(s.out, exist_ok=True); s.spp, s.bgw = spp, bgw; s.m = dict(rects={}, people={}, pts={}); globals().get('ONLY') and os.path.exists(s.out + 'shot.json') and s.m.update(json.load(open(s.out + 'shot.json'))); s.layers = []; s.gone = set(); s.t0 = time.time(); setup(s.W, s.H, spp, True, THREADS); sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.quality = 92; s.todo = []
+        s.slug = slug; s.id, s.draft, s.W, s.H = id, draft, W, round(W * 9 / 16); s.out = OUT + f'{slug}/{id}/'; os.makedirs(s.out, exist_ok=True); s.spp, s.bgw = spp, bgw; s.m = dict(rects={}, people={}, pts={}); globals().get('ONLY') and os.path.exists(s.out + 'shot.json') and s.m.update(json.load(open(s.out + 'shot.json'))); s.layers = []; s.gone = set(); s.t0 = time.time(); setup(s.W, s.H, spp, True, THREADS); sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.quality = 92; s.todo = []
     def all(s): return [o for o in col.objects if o.type in ('MESH', 'CURVE')]
     def shoot(s, name, see, hold=(), crop=None, catch=(), solid=False, w=None, hide=(), spp=None): # hide: not there at all, not even as a shadow
         r = sc.render; see, hold, catch = set(see), set(hold), set(catch); w = w or s.W; h = round(w * 9 / 16); r.resolution_x, r.resolution_y = w, h
@@ -22,7 +32,10 @@ class Shot:
     def frect(s, p, x0, x1, z0, z1): bpy.context.view_layer.update(); M_ = p['H'].matrix_world; q = [s.xy(M_ @ Vector((x, -.42, z - 1.10))) for x in (x0, x1) for z in (z0, z1)]; return [min(v[0] for v in q), min(v[1] for v in q), max(v[0] for v in q), max(v[1] for v in q)]
     # what is in front of what: people and movable things are listed from back to front; the rest is the background
     def background(s, w=None, hide=()): s.layers.append(('bg', w, list(hide)))
-    def person(s, p, talks=False, moods=('calm',), looks=None, seqs=None): s.layers.append(('person', p, talks, moods, seqs or {}))
+    def person(s, p, talks=False, moods=('calm',), looks=None, seqs=None):
+        q = (needed(s.slug, s.id) or {}).get(p['who']) if not s.draft and not os.environ.get('ALL') else None # ALL=1: every mood, for the library
+        if q: moods = tuple(m for i, m in enumerate(moods) if m in q[0] or i == 0); talks = talks and q[1]; print('ONLY', s.id, p['who'], moods, 'speaks' if talks else '', flush=True)
+        s.layers.append(('person', p, talks, moods, seqs or {}))
     def thing(s, name, root, states=None, catch=(), full=False, sharp=False): s.layers.append(('thing', name, root, states or {}, list(catch), full, sharp)) # states: name -> function
     def peelseq(s, name, root, n, fn, catch=()): s.layers.append(('lseq', name, root, n, fn, list(catch))) # frames of a moving thing on its own, with its shadow
     def state(s, name, objs, fn, solid=True): s.layers.append(('state', name, objs, fn))
