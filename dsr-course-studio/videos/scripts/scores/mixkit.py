@@ -10,7 +10,7 @@ db = lambda v: 10 ** (v / 20)
 
 class Mix:
     def __init__(self, slug, tail, intro=2.5, outro=2.8, shared=('first-customer', 'shelf-ready')):
-        self.d = Path(__file__).resolve().parents[2] / 'public/lessons' / slug; self.libs = [self.d] + [self.d.parent / x for x in shared]   # sounds not in the lesson's own folder come from earlier lessons
+        self.d = Path(__file__).resolve().parents[2] / 'public/lessons' / slug; self.libs = [self.d] + [self.d.parent / x for x in shared] + sorted(x for x in self.d.parent.iterdir() if x.is_dir())   # sounds not in the lesson's own folder come from earlier lessons
         self.lines = {l['id']: l for l in json.loads((self.d / 'lesson.json').read_text())['lines']}
         say = {l['id']: l for l in json.loads((self.d / 'dialogue.json').read_text())['lines']}
         self.say = {i: (l.get('say') or say[l['same']]['say']).split() for i, l in say.items()}

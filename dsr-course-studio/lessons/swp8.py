@@ -83,8 +83,7 @@ SHOTS = [
  shot(A('r3', pad=-.20), 'ritu', (1.02, 1.05), '50% 50%', [RI((far('r3'), 'warm'))]),
  shot(A('c2', pad=-.35), 'pts', (1, 1.05), '40% 60%', [st('t1', A('c2', 'हर', -.05)), st('t2', A('c2', 'customer', .0)), st('t3', A('c2', 'points', -.05))]),
  shot(A('c2', 'इसलिए', -.25), 'saleM', (1.04, 1.08), '50% 40%', [RI((far('c2'), 'calm'), (A('c2', 'insist', -.1), 'warm')), ME((far('c2'), 'calm'), (A('c2', 'insist', .0), 'worry'))]),
- shot(A('c3', pad=-.35), 'scr', (1, 1.03), '50% 50%', [st('a', A('c3', 'नाम', .15), A('c3', 'Birthday', .15)), st('b', A('c3', 'Birthday', .15), A('c3', 'number', .0)), st('c', A('c3', 'number', .0), A('c3', 'digit', -1.0))]),
- shot(A('c3', 'last', -.25), 'scr', (1.36, 1.42), '62% 100%', [st('c', far('c3'), A('c3', 'ग़लत', -.05)), st('d', A('c3', 'ग़लत', -.05))]),
+ shot(A('c3', pad=-.35), 'scr', (1, 1.09), '50% 50%', [st('a', A('c3', 'नाम', .15), A('c3', 'Birthday', .15)), st('b', A('c3', 'Birthday', .15), A('c3', 'number', .0)), st('c', A('c3', 'number', .0), A('c3', 'ग़लत', -.05)), st('d', A('c3', 'ग़लत', -.05))]),
  shot(A('j3', pad=-.40), 'joc', (1, 1.04), '50% 30%', [JC((far('j3'), 'calm'), (A('j3', 'wait', .0), 'warm'))]),
  shot(A('j3', 'Postman', -.25), 'wait', (1, 1.05), '55% 30%', [JC((far('j3'), 'calm'), (A('j3', 'घर', .0), 'warm')), st('w2', A('j3', E, .25), A('j3', E, .70)), st('w3', A('j3', E, .70))]),
  # her birthday
@@ -95,7 +94,7 @@ SHOTS = [
  shot(A('m2', pad=-.25), 'meec', (1, 1.03), '50% 40%', [ME((far('m2'), 'smile'))]),
  shot(A('m2', 'पर', -.15), 'meera', (1.04, 1.08), '50% 40%', [ME((far('m2'), 'calm'), (A('m2', 'कैसे', .0), 'ask'))]),
  shot(A('j5', pad=-.25), 'duoJ', (1.08, 1.12), '30% 30%', [JC((far('j5'), 'calm'), (A('j5', 'सिर्फ़', .0), 'warm')), ME((far('j5'), 'worry'))]),
- shot(A('j5', 'सिर्फ़', -.15), 'scr', (1.36, 1.41), '62% 100%', [st('d', far('j5'))]),
+ shot(A('j5', 'सिर्फ़', -.15), 'scr', (1.03, 1.08), '50% 50%', [st('d', far('j5'))]),
  shot(A('j5', E, .15), 'ritu', (1.03, 1.05), '50% 50%', [RI((far('j5'), 'worry'))]),
  # an unknown number. No music from here
  shot(A('m3', pad=-1.45), 'phm', (1, 1.04), '50% 50%', [st('r1', far('m3')), st('r2', A('m3', pad=-1.25), A('m3', pad=-1.0)), st('r2', A('m3', pad=-.75), A('m3', pad=-.45))]),
@@ -122,7 +121,7 @@ SHOTS = [
  shot(A('r5', 'कोई', -.18), 'meec', (1.04, 1.08), '50% 40%', [ME((far('r5'), 'calm'), (A('r5', 'नहीं', .15), 'warm'))]),
  shot(A('r5', 'क्या', -.18), 'ritw', (1.06, 1.09), '50% 50%', [RI((far('r5'), 'warm'), (A('r5', 'join', .0), 'smile'))]),
  shot(A('m8', pad=-.85), 'meec', (1, 1.04), '50% 40%', [ME((far('m8'), 'calm'), (A('m8', pad=-.35), 'warm'), (A('m8', 'Nine', .0), 'smile'))]),
- shot(A('m8', 'Nine', -.10), 'scr', (1.36, 1.42), '62% 100%', [st('d', far('m8'), A('m8', 'Nine', .10)), st('e', A('m8', 'Nine', .10))]),
+ shot(A('m8', 'Nine', -.10), 'scr', (1.03, 1.08), '50% 50%', [st('d', far('m8'), A('m8', 'Nine', .10)), st('e', A('m8', 'Nine', .10))]),
  # a message he wants to keep
  shot(A('r6', pad=-.40), 'ritu', (1.02, 1.06), '50% 50%', [RI((far('r6'), 'calm'))]),
  shot(A('j7', pad=-.55), 'saleJ', (1.03, 1.05), '55% 40%', [RI((far('j7'), 'worry')), JC((far('j7'), 'calm'))]),

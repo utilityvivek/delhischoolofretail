@@ -1,0 +1,340 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05
+ },
+ "lesson": {
+  "title": "Beauty: One Step in a Routine",
+  "course": "Sales",
+  "lessonLabel": "Selling Without Pressure",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/one-step-routine/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Ritu": "Shivani",
+  "Sneha": "Kanika",
+  "Arjun": "Yash M",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "sneha": "xccfcojYYGnqTTxwZEDU",
+   "arjun": "hC0z6DOwpu8grDLQlXgI"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Engagement की photos में, सब लोग, सबसे पहले, ring देखते हैं।",
+   "text": "Engagement ki photos mein, sab log, sabse pehle, ring dekhte hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "j1",
+   "who": "arjun",
+   "take": "arjun",
+   "say": "स्नेहा, camera को, अपनी ring दिखाइए।",
+   "text": "Sneha, camera ko, apni ring dikhaiye.",
+   "gap": 0.6,
+   "name": "Arjun"
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "स्नेहा ने smile की। पर अपने हाथ, hide कर लिए।",
+   "text": "Sneha ne smile ki. Par apne haath, hide kar liye.",
+   "gap": 0.9
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "हर photo में, उसकी smile है। Ring, किसी photo में नहीं है।",
+   "text": "Har photo mein, uski smile hai. Ring, kisi photo mein nahi hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दो दिन बाद, स्नेहा, एक beauty store गई।",
+   "text": "2 din baad, Sneha, ek beauty store gayi.",
+   "gap": 1.2
+  },
+  {
+   "id": "s1",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "मेरी skin, बहुत dry हो गई है।",
+   "text": "Meri skin, bahut dry ho gayi hai.",
+   "gap": 0.7,
+   "name": "Sneha"
+  },
+  {
+   "id": "r1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "कोई special occasion है, ma'am?",
+   "text": "Koi special occasion hai, ma'am?",
+   "gap": 0.7,
+   "name": "Ritu"
+  },
+  {
+   "id": "s2",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "जी। अगले महीने, मेरी शादी है।",
+   "text": "Ji. Agle mahine, meri shaadi hai.",
+   "gap": 0.6,
+   "name": "Sneha"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "ऋतु, ख़ुश हो गई। वह चाहती थी, कि शादी के दिन, स्नेहा का face, glow करे।",
+   "text": "Ritu, khush ho gayi. Woh chahti thi, ki shaadi ke din, Sneha ka face, glow kare.",
+   "gap": 0.8
+  },
+  {
+   "id": "r2",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "तो आपको चाहिए, face wash, toner, serum, cream, और mask। रोज़, five steps। और seven days में, आपका face, glow करेगा!",
+   "text": "Toh aapko chahiye, face wash, toner, serum, cream, aur mask. Roz, 5 steps. Aur 7 days mein, aapka face, glow karega!",
+   "gap": 0.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "s3",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "मैं, सोच कर बताऊँगी।",
+   "text": "Main, soch kar bataungi.",
+   "gap": 1.6,
+   "name": "Sneha"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पाँच products। और bill पर, zero।",
+   "text": "5 products. Aur bill par, zero.",
+   "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "ऋतु को लगा, price ज़्यादा था।",
+   "text": "Ritu ko laga, price zyada tha.",
+   "gap": 0.6
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उसी हफ़्ते, एक carton open करते हुए, ऋतु की finger पर, cut लग गया। Hospital में, night duty पर, एक nurse थी।",
+   "text": "Usi hafte, ek carton open karte hue, Ritu ki finger par, cut lag gaya. Hospital mein, night duty par, ek nurse thi.",
+   "gap": 1.4
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "स्नेहा।",
+   "text": "Sneha.",
+   "gap": 1.1
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उसने हाथ wash किए। Bandage लगाया। और फिर से, हाथ wash किए।",
+   "text": "Usne haath wash kiye. Bandage lagaya. Aur phir se, haath wash kiye.",
+   "gap": 1.0
+  },
+  {
+   "id": "r3",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "Ma'am, आप, एक रात में, कितनी बार, hand wash करती हैं?",
+   "text": "Ma'am, aap, ek raat mein, kitni baar, hand wash karti hain?",
+   "gap": 0.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "s4",
+   "who": "sneha",
+   "take": "sneha2",
+   "say": "हर patient से पहले। और हर patient के बाद।",
+   "text": "Har patient se pehle. Aur har patient ke baad.",
+   "gap": 0.7,
+   "name": "Sneha"
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "तब ऋतु ने, पहली बार, स्नेहा के हाथ देखे।",
+   "text": "Tab Ritu ne, pehli baar, Sneha ke haath dekhe.",
+   "gap": 1.1
+  },
+  {
+   "id": "r4",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "Ma'am, आपने कहा था, आपकी skin, dry है।",
+   "text": "Ma'am, aapne kaha tha, aapki skin, dry hai.",
+   "gap": 1.9,
+   "name": "Ritu"
+  },
+  {
+   "id": "s5",
+   "who": "sneha",
+   "take": "sneha2",
+   "say": "जी। पर आप, सिर्फ़ मेरा face, देख रही थीं।",
+   "text": "Ji. Par aap, sirf mera face, dekh rahi thin.",
+   "gap": 1.0,
+   "name": "Sneha"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उस दिन भी, उसके हाथ, hidden थे। और ऋतु ने, एक question, नहीं पूछा था। Skin dry है, पर कहाँ?",
+   "text": "Us din bhi, uske haath, hidden the. Aur Ritu ne, ek question, nahi poocha tha. Skin dry hai, par kahan?",
+   "gap": 2.4
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "इसलिए पहले, customer का concern समझिए। Problem क्या है? कहाँ है? और कब से है?",
+   "text": "Isliye pehle, customer ka concern samjhiye. Problem kya hai? Kahan hai? Aur kab se hai?",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "फिर, routine में, सिर्फ़ one step suggest कीजिए। Five नहीं। एक step, customer रोज़ follow कर सकता है। और अगर वह product, skin को suit न करे, तो reason भी, clear रहता है।",
+   "text": "Phir, routine mein, sirf 1 step suggest kijiye. 5 nahi. Ek step, customer roz follow kar sakta hai. Aur agar woh product, skin ko suit na kare, toh reason bhi, clear rehta hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और बताइए, कि result में, कितना time लग सकता है। पर guarantee, कभी मत दीजिए।",
+   "text": "Aur bataiye, ki result mein, kitna time lag sakta hai. Par guarantee, kabhi mat dijiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "r5",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "Ma'am, सिर्फ़ एक product। Hand cream। हर hand wash के बाद, इसे use कीजिए।",
+   "text": "Ma'am, sirf ek product. Hand cream. Har hand wash ke baad, ise use kijiye.",
+   "gap": 1.3,
+   "name": "Ritu"
+  },
+  {
+   "id": "s6",
+   "who": "sneha",
+   "take": "sneha3",
+   "say": "और seven days में, result?",
+   "text": "Aur 7 days mein, result?",
+   "gap": 0.7,
+   "name": "Sneha"
+  },
+  {
+   "id": "r6",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "नहीं, ma'am। कुछ weeks लग सकते हैं। हर skin, अलग होती है। मैं, guarantee नहीं दे सकती।",
+   "text": "Nahi, ma'am. Kuch weeks lag sakte hain. Har skin, alag hoti hai. Main, guarantee nahi de sakti.",
+   "gap": 0.9,
+   "name": "Ritu"
+  },
+  {
+   "id": "s7",
+   "who": "sneha",
+   "take": "sneha3",
+   "say": "Thank you। One step, मैं follow कर सकती हूँ।",
+   "text": "Thank you. 1 step, main follow kar sakti hoon.",
+   "gap": 1.4,
+   "name": "Sneha"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक customer से, उनका concern पूछिए। और उस एक concern के लिए, सिर्फ़ एक product, suggest कीजिए।",
+   "text": "Aaj, ek customer se, unka concern poochiye. Aur us ek concern ke liye, sirf ek product, suggest kijiye.",
+   "gap": 1.8
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अगले महीने, शादी की photos आईं। स्नेहा के हाथ, अभी भी, perfect नहीं थे।",
+   "text": "Agle mahine, shaadi ki photos aayin. Sneha ke haath, abhi bhi, perfect nahi the.",
+   "gap": 1.9
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पर इस बार, उसने, hide नहीं किए।",
+   "text": "Par is baar, usne, hide nahi kiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "s8",
+   "who": "sneha",
+   "take": "sneha3",
+   "say": "ऋतु, आपने हमारी photo देखी?",
+   "text": "Ritu, aapne hamari photo dekhi?",
+   "gap": 1.4,
+   "name": "Sneha"
+  },
+  {
+   "id": "r7",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "जी, ma'am। और इस बार, मैंने सबसे पहले, आपके हाथ देखे।",
+   "text": "Ji, ma'am. Aur is baar, maine sabse pehle, aapke haath dekhe.",
+   "gap": 0.8,
+   "name": "Ritu"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "pho",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
