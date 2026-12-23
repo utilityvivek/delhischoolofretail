@@ -52,6 +52,7 @@ Things to know about the kit:
 - Write `SHOTS` in the lesson script. Everything hangs on words, so the timing follows the voice. The words of `lessonkit.py` are explained at its top.
 - `python3 lessons/<kit name>.py && (cd videos && python3 scripts/dialogue.py <slug>)`, then `bash tools/timing.sh <slug>`.
 - How a zoom works: the set and its states grow by .6 of the zoom, people by 1, a moving hand by 1.25. So a product in a hand looks bigger than the same product on the table: give `thing(..., d=.6)` when the two are compared. A person **behind a counter**: put the zoom's centre on the counter's edge (`'50% 79%'` in `veep`), or the shirt slides over the counter.
+- Never cut from a set-up to the same set-up with nearly the same framing: it looks like a hiccup. Put a listening face of 1 to 1.5 s between them.
 - `bash tools/stills.sh <slug>`: one still per shot. Look for: hidden text, wrong amounts, a face that does not fit the line, © over text.
 - `bash tools/moments.sh <slug> b2+0.3 b2+0.6 ...` for **every moving hand**: arrival, work, leaving. This is where the flaws are.
 
