@@ -4,7 +4,23 @@ Warm, clean, premium 3D, like a good animated film set in an Indian mall store. 
 
 - **Light:** warm key from the front left, soft fill, a gentle glow on the wall. After hours: dimmer and slightly cool (`evening` in `close_tally.py`). A memory or a different place gets its own light (the pale medicine shop, the blue night in `study`).
 - **Sets we have:** counter with shelves and the DSR poster (`behind`, `counter`), the sales floor (`storefloor`), two counters with a queue (`same_order.py`), the staff **break room with lockers** (`breakroom`), a home at night (`kavn` in `returns_fight.py`), a child's study table, a medicine shop (`pharm` in `cash_notes.py`), a restaurant table (`rest` in `mrp_round.py`). New in `kit/sets.py`: the **shop front from the mall** (`shopfront`, with a glass door that opens and a two-sided sign), the **door from inside** (`indoor`), the **stock room** (`stockroom`), a trial room and chair (`trialr` in `sup2.py`). Rain: `shopfront(rain=True)`, `indoor(rain=True)` and the moving `dict(k='rain', box=[left, top, right, bottom])` in the edit. Umbrellas open and closed: `umbrella()`. A camera can walk: `walk` in `sup2.py` (60 pictures at 1280). Build a new place when the story needs one and add it to `kit/sets.py`.
+- **Electronics store:** `electro()` for the wall (TVs, laptops, headphones, speakers, phones), `demotable()` for the counter, single pieces `tv, laptop, headphones, speaker, phonestand, boxed`. Pictures on the screens: `kit/tex-electro.mjs` (run it once).
 - **Props we have (`kit/sets.py`):** billing screen `pos`, sound box, QR stand, card machine `edc`, tablet, phone, printer, scanner, notes, coins, cash drawer `tray`, order card, packs, bottles, folded clothes, paper bag, desk lamp, kettle, cup, lockers, pen.
+
+## Which store? (owner rule: the background fits the topic)
+Decide it before the first shot, write it in the first line of the shot file, and keep it for the whole lesson: wall, shelves, tables, products in the hands, sounds.
+
+| The lesson talks about | The store around it | What must be visible |
+|---|---|---|
+| phones, headphones, TV, laptop, charger | electronics store (`electro()` in `kit/sets.py`) | TV wall, laptops, headphones, speakers, cool light |
+| kurta, shirt, jeans, trial room | fashion store (`storefloor`, `trialr`) | rails, folded stacks, trial room, mirror |
+| oil, dal, tea, soap, biscuits | supermarket | long shelves with packs and bottles, baskets |
+| cream, lipstick, perfume | beauty store | small bottles, lit shelves, mirror |
+| shoes, socks | footwear store | shoe wall, stool, boxes |
+| lamp, cup, bedsheet, umbrella | home or department store (`behind`, `storefloor`) | mixed shelves |
+| roster, huddle, talk with staff | break room, stock room, or the store of the story | lockers, notice board, racks |
+
+The framed DSR poster hangs in all of them. If a store in this table has no set yet, build it once, add it to `kit/sets.py` with its own name, and write it here.
 
 ## Colour
 Paper `#F6F6F2`, ink `#17191E`, lime `#B9EA2B` (highlight on paper `#CDF85A`), red `#D9452F` for what is wrong, green `#2E9B57` for "approved".

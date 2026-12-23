@@ -173,3 +173,28 @@ def umbrella(c, parent=None, open_=True, k=1.): # its handle is at 0, it stands 
         N = n * 6; F = [(0, 1 + i, 1 + (i + 1) % N) for i in range(N)] + [(1 + (j - 1) * N + i, 1 + j * N + i, 1 + j * N + (i + 1) % N, 1 + (j - 1) * N + (i + 1) % N) for j in range(1, q) for i in range(N)]; o = mesh('umc', V, F, m, g); o.modifiers.new('so', 'SOLIDIFY').thickness = .02; blob((0, 0, 2.06), (.04, .04, .07), STEEL, g)
     else: lathe('umr', [(.030, .10), (.105, .16), (.120, .34), (.100, .80), (.055, 1.22), (.030, 1.32)], m, g, 28); cuff(g, (0, 0, .46), (0, 0, 1), .118, .05, LIME, .008)
     return g
+# ---- the electronics store
+def glow(name, file, k=1.1): return screen(name, file, k) # a lit screen
+def tv(loc, file, w=2.3, yaw=0): g = empty('tv'); turn_(g, loc, yaw); h = w * 9 / 16; box('tvb', (w + .07, .07, h + .07), (0, 0, 0), BLACK, .018, g); c = card('tvs' + file, w, h, glow('s' + file, file), g, .004, .010); c.location = (0, -.039, 0); return g
+def laptop(loc, yaw=0, k=1., c='#B9BDC4'): g = empty('lp'); turn_(g, loc, yaw); g.scale = (k,) * 3; m = M('lpm' + c, c, .28, .3, metal=.6); box('lpb', (.86, .58, .032), (0, 0, .016), m, .014, g); box('lpk', (.74, .26, .006), (0, .06, .034), M('lpk', '#2A2D34', .6), .004, g); box('lpt', (.24, .15, .004), (0, -.17, .034), M('lpt', '#9A9EA6', .4), .004, g); q = empty('lps', g, (0, .27, .03)); q.rotation_euler = (math.radians(-16), 0, 0); box('lpl', (.86, .022, .56), (0, 0, .28), m, .012, q); d = card('lpc', .80, .50, glow('lap', 'lap', 1.), q, .003, .008); d.location = (0, -.013, .285); return g
+def headphones(loc, c='#24262C', yaw=0, k=1.): # on a small stand
+    g = empty('hp'); turn_(g, loc, yaw); g.scale = (k,) * 3; m = M('hpm' + c, c, .35, .4); p = M('hpp', '#33363F', .8); lathe('hps', [(0, 0), (.17, 0), (.17, .025), (.03, .04), (.025, .60), (0, .61)], M('hpst', '#C9CDD3', .25, .2, metal=1), g, 28); a = [(-.23 * math.cos(t), 0, .42 + .25 * math.sin(t)) for t in np.linspace(-.25, math.pi + .25, 22)]; tube(a, .032, m, g); [(cuff(g, (s * .235, 0, .33), (1, 0, 0), .115, .085, m, .02), cuff(g, (s * .185, 0, .33), (1, 0, 0), .100, .06, p, .02), disc(g, (s * .282, 0, .33), (s, 0, 0), .070, .008, LIME if c == '#24262C' else STEEL)) for s in (-1, 1)]; return g
+def speaker(loc, c='#5FA89B', k=1.): g = empty('spk'); g.location = loc; g.scale = (k,) * 3; lathe('spb', [(0, 0), (.17, .0), (.19, .03), (.19, .50), (.17, .54), (0, .545)], M('spm' + c, c, .75), g, 36); [cuff(g, (0, 0, z), (0, 0, 1), .191, .012, INK, .004) for z in (.07, .47)]; disc(g, (0, 0, .548), (0, 0, 1), .10, .006, LIME); return g
+def phonestand(loc, yaw=0, k=1., file='phn'): g = empty('phs_'); turn_(g, loc, yaw); g.scale = (k,) * 3; box('pst', (.20, .20, .02), (0, .02, .01), M('hpst', '#C9CDD3', .25, .2, metal=1), .006, g); q = empty('phq', g, (0, 0, .03)); q.rotation_euler = (math.radians(-18), 0, 0); box('phb2', (.250, .028, .515), (0, 0, .26), BLACK, .013, q, 5); c = card('phc', .232, .480, glow('phn', 'phn', 1.), q, .003, .02); c.location = (0, -.0155, .26); return g
+def boxed(loc, c, w=.42, h=.52, d=.20, yaw=0): g = empty('bxd'); turn_(g, loc, yaw); box('bxb', (w, d, h), (0, 0, h / 2), M('bxd' + c, c, .6), .012, g); box('bxw', (w * .72, .006, h * .50), (0, -d / 2 - .003, h * .56), WHITE, .006, g); box('bxl', (w * .40, .006, .035), (0, -d / 2 - .003, h * .16), M('bxt', '#EDE9DF', .6), .004, g); return g
+def electro(y=3.4, poster=-1.75, tvs=((1.65, 'tv_hill'), (4.35, 'tv_sea'), (-4.55, 'tv_city')), table=True, k=1.): # an electronics store: TV wall, demo shelf, cool light
+    box('w', (30, .2, 16), (0, y + .1, 1.5), M('elw', '#C4CBD6', .9), 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, y, FLOOR), (-15, y, FLOOR)], [(0, 1, 2, 3)], M('elf', '#8E96A3', .22, .25), None, False); D = M('els', '#2B3140', .5, .1); box('elp', (30, .06, 3.0), (0, y - .03, 2.15), M('elpn', '#39425A', .75), 0); [box('elsl', (.05, .05, 3.0), (-9 + .75 * i, y - .07, 2.15), M('elsl', '#2F374C', .7), .004) for i in range(25)]
+    if poster is not None: framed(1.36, 1.75, (poster, y - .16, 1.98), picture('poster', 'poster', .4))
+    [tv((x, y - .17, 2.02), f) for x, f in tvs]; box('esh', (30, .80, .08), (0, y - .42, .22), D, .01); box('esg', (30, .02, .035), (0, y - .83, .175), M('lime+', '#B9EA2B', .4), 0); box('esb', (30, .72, 2.6), (0, y - .38, -1.14), M('elb', '#232836', .6), .01)
+    P = ['hp', 'lap', 'spk', 'box', 'hp', 'phn', 'box', 'lap', 'spk', 'hp', 'phn', 'box']; C = ('#24262C', '#B0573A', '#3C6FB0', '#F1EDE2', '#5FA89B')
+    for i in range(14):
+        x, q, Y = -6.6 + 1.02 * i, P[i % 12], y - .46; c = C[i % 5]
+        if poster is not None and abs(x - poster) < .2: continue
+        if q == 'hp': headphones((x, Y, .26), c, 8 * (-1) ** i, 1.05)
+        elif q == 'lap': laptop((x, Y - .04, .26), 6 * (-1) ** i, .98)
+        elif q == 'spk': speaker((x - .14, Y, .26), C[(i + 2) % 5], .95); speaker((x + .28, Y + .04, .26), C[(i + 3) % 5], .70)
+        elif q == 'phn': [phonestand((x + d, Y, .26), 0, .98) for d in (-.20, .20)]
+        else: [boxed((x + .23 * (j - .5) * 2, Y, .26), C[(i + j) % 5], .40, .50 - .06 * j) for j in range(2)]
+    area((0, -1.2, 5.6), (0, y, 1.2), 5, 230 * k, '#EAF1FF', 2.5); area((0, y - 2.4, 4.4), (0, y, .3), 6, 120 * k, '#F2F6FF', 3.); [area((x, y - .5, 3.75), (x, y - .1, 1.4), .8, 14 * k, '#DCE8FF', 1.) for x in (-4.5, -1.6, 1.6, 4.4)]
+def demotable(y=-1.15): # what lies on the counter of an electronics store
+    counter(-5, 5, y - .55, y + .55); [phonestand((x, y + .08, TOP), a, 1.1) for x, a in ((-1.75, 10), (-1.35, 4))]; laptop((1.55, y + .02, TOP), -10, 1.05); headphones((-.92, y + .16, TOP), '#24262C', 12, 1.05)

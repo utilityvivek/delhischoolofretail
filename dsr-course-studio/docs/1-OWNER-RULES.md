@@ -41,6 +41,7 @@ These are decisions of the owner, in their own words where possible. They win ov
 
 ## Picture
 - **Full screen**, completely 3D, premium. Rejected by the owner: painted style, stick figures, plastic "doll" faces, faces that differ from the original drawings.
+- **The background fits the topic (owner rule, December 2026).** "keep the background as per the topic we are talking about like for electronics product show a electronic store's atmosphere". A lesson about headphones or phones happens in an electronics store, a kurta in a fashion store, oil and dal in a supermarket, a lipstick in a beauty store. See the table in `4-LOOK.md`. Never put a product into a store that would not sell it.
 - **No running subtitles.** Only a difficult word, a number or a rule name appears on screen.
 - "while talking the head bounces too much": heads stay calm; life comes from mouth, eyes and hands.
 - "© Delhi School of Retail" on every frame, the logo top left. The framed DSR poster hangs in every one of our stores.

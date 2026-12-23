@@ -68,6 +68,7 @@ The pipeline lives in `videos/` (read `videos/README.md` first). One
   likewise customer (not grahak), billing (not hisaab), store (never dukaan), staff / team (not log). Pick the
   simple, professional word an organised-retail team uses on the floor and in its SOPs. Check every `text` and
   `say` line, every on-screen label and the ebook before voicing.
+- **The background fits the topic (owner rule).** Electronics are shown in an electronics store, clothes in a fashion store, groceries in a supermarket, and so on (table in `dsr-course-studio/docs/4-LOOK.md`).
 - **Never mention the next topic (owner rule)** anywhere: no "agle lesson mein…",
   "next module", or teaser line at the end of a video, and nothing about the next
   lesson in the ebook. Each lesson stands alone and ends on its recap.

@@ -23,6 +23,7 @@ Most of the time is rendering in the background. A normal machine here has 4 cor
 Screens, papers, labels, signs: HTML in `videos/scripts/three-d/kit/tex-<slug>.mjs`, big and simple. `node` it, then `python3 tools/texsheet.py name1 name2 ...` and look.
 
 ## 4. Shots
+- First decide the store that fits the topic (table in `docs/4-LOOK.md`). Reuse only shots from that kind of store.
 - One function per camera set-up in `videos/scripts/three-d/kit/<kit name>.py`. Copy from the nearest earlier lesson.
 - First see what can be used again: `docs/8-SHOT-LIBRARY.md`, then `bash tools/reuse.sh <slug> cash-and-suspect-notes/harsolo ...`.
 - `bash tools/draft.sh <kit name> shot1 shot2 ...` (four at a time, 15 s each). Look at **every** draft. Fix. Draft again.
