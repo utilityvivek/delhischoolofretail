@@ -176,6 +176,30 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `stacks` | - | six, zero | - | - |
 | `ten` | **priya** (calm, warm, smile); **rohit** (calm, smile) | - | - | - |
 
+## sell-benefits-not-features
+
+![sell-benefits-not-features](shots/sell-benefits-not-features.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `aisle` | **nikhilstaff** (speaks, calm, warm, smile); **sharmaji** (speaks, calm, sad, warm, smile) | - | - | - |
+| `bnight` | - | finger | - | - |
+| `broch` | - | c, one, q | - | - |
+| `burn` | - | burnt, off | - | - |
+| `fb` | - | b, f, j | - | - |
+| `giveb` | - | - | br | - |
+| `ket` | - | on | - | - |
+| `kline` | - | l1, l2, pen | - | - |
+| `leave` | **nikhilstaff** (warm, calm, worry, sad); **sharmaji** (sad, calm) | - | - | - |
+| `meetk` | **nikhilstaff** (speaks, calm, warm, sad, smile); **sharmaji** (speaks, warm, calm, sad, smile) | - | - | - |
+| `night1` | **nikhome** (calm, worry, warm) | - | - | - |
+| `nik` | **nikhilstaff** (speaks, calm, sad, worry, warm) | - | - | - |
+| `servek` | **nikhilstaff** (speaks, calm, warm, smile, worry, sad) | - | - | nikhilstaff-g (12) |
+| `sharma` | **sharmaji** (speaks, warm, calm, sad) | - | - | - |
+| `shelfe` | - | - | - | - |
+| `three` | - | t1, t2, t3 | - | - |
+| `work5` | - | pen, w1, w2, w3, w4, w5 | - | - |
+
 ## trust-your-own-screen
 
 ![trust-your-own-screen](shots/trust-your-own-screen.jpg)

@@ -27,3 +27,10 @@ Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer,
 - somebody returning with a small object to put things right (coin, tea)
 - a supervisor's gentle one-line lesson in front of the poster
 - "26 days / 2 times / 5 notes" as an opening number
+
+## Selling Without Pressure (Sales, 12 lessons, being made by the second Claude; lead: Nikhil)
+| # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
+|---|---|---|---|---|---|---|---|
+| 1 | Sell Benefits, Not Features (`sell-benefits-not-features`) | Nikhil, Sharma ji | everything he said was right, and the customer still left | a pen circle and a question mark on the brochure; that same morning Sharma ji had burnt his tea pan | brochure, electric kettle | "Paani jaldi boil hota hai, sir. Jisse aapko, chai ke liye zyada wait nahi karna padta." | a perfect answer that hides the need, a customer too shy to ask, a secret told at the end |
+
+Getting tired here too: Sharma ji coming back days later (UPI, Cards, and this lesson). Use another customer next.

@@ -105,6 +105,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **papers**: Thick stack of paper receipts squared and tapped twice on a wooden desk, close-mic
 - effect **error**: Single soft low muted wooden knock, gentle negative cue, short, dry
 
+## sell-benefits-not-features
+
+- music **specs** (54 s): Light, neat, slightly nervous instrumental, A minor, 90 bpm. Muted electric guitar, small marimba pattern, soft felt piano, round low bass. A sincere young person tries very hard to know every answer. Starts immediately at full level, no silent intro. Elegant, restrained, never comic. Leaves room for a speaking voice. No vocals.
+- music **soyoucan** (54 s): Clear, friendly, confident modern instrumental, E major, 102 bpm. Clean muted electric guitar, marimba, warm electric piano, round bass, light brushed drums. One simple idea clicks into place, step by step. Starts immediately at full level, no silent intro. Premium. Leaves room for a speaking voice. No vocals.
+- music **understood** (50 s): Warm, tender, quietly happy instrumental, E major, 78 bpm. Felt piano and nylon guitar, soft cello underneath, light brushes in the second half. An older man finally feels understood. Starts immediately at full level, no silent intro, continuous melody, resolves softly at the end. Leaves room for a speaking voice. No vocals.
+- effect **kettleclick**: Electric kettle: water at a gentle rolling boil for one second, then one clear mechanical click as it switches itself off and the bubbling calms down, close-mic, quiet kitchen
+- effect **gasflame**: Small gas stove burner flame, soft steady hiss in a quiet home kitchen, close-mic
+- effect **pencircle**: Ballpoint pen draws one circle on glossy paper, a single slow round stroke, close-mic, dry
+
 ## shelf-ready
 
 - music **work** (78 s): Light, busy, tidy acoustic instrumental, D major, 104 bpm. Muted nylon guitar pattern, soft marimba, pizzicato strings, finger snaps and brushed hand percussion. Neat, focused and cheerful, like small careful work getting done. Starts straight away, even energy throughout, sparse melody, soft clean production that leaves room for a speaking voice. No vocals.

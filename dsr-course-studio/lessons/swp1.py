@@ -74,12 +74,12 @@ SHOTS = [
  # one line
  shot(A('d1', pad=-.80), 'fb', (1, 1.05), '50% 48%', [st('f', A('d1', 'Feature', .0)), st('b', A('d1', 'Benefit', .0))], fade=True),
  shot(A('d2', pad=-.40), 'servek', (1, 1.03), '50% 40%', [NI((far('d2'), 'calm'))]),
- shot(A('d2', 'So', -.45), 'fb', (1.05, 1.10), '50% 62%', [st('f', far('d2')), st('b', far('d2')), st('j', A('d2', 'So', -.05))]),
- shot(A('d3', pad=-.60), 'kline', (1, 1.05), '50% 45%', [thing('pen', 760, 420, [A('d3', 'आसान', -.45, x=0, y=0, dur=.8), A('d3', 'आसान', .9, x=860, y=300, dur=.8)], d=.6), st('l1', A('d3', 'बताइए', .1))], [chip(A('d3', 'Step', .05), 'Step 1: Aasaan words')]),
+ shot(A('d2', 'So', -.45), 'fb', (1, 1.04), '50% 55%', [st('f', far('d2')), st('b', far('d2')), st('j', A('d2', 'So', -.05))]),
+ shot(A('d3', pad=-.60), 'kline', (1, 1.05), '50% 45%', [st('l1', A('d3', 'बताइए', .1)), thing('pen', 760, 420, [A('d3', 'आसान', -.45, x=0, y=0, dur=.8), A('d3', 'आसान', .9, x=860, y=300, dur=.8)], d=.6)], [chip(A('d3', 'Step', .05), 'Step 1: Aasaan words')]),
  shot(A('d3', 'पानी', -.20), 'ket', (1.02, 1.09), '60% 48%', [st('on', far('d3'), A('d3', 'off', -.02))]),
  shot(A('d4', pad=-.60), 'kline', (1.02, 1.07), '50% 60%', [st('l1', far('d4')), st('l2', A('d4', 'जिससे', -.05))], [chip(A('d4', 'Step', .05), 'Step 2: Benefit')]),
- shot(A('d5', pad=-.60), 'broch', (1, 1.05), '50% 55%', [st('one', A('d5', 'वही', -.05))], [chip(A('d5', 'Step', .05), 'Step 3: Sirf ek benefit')]),
- shot(A('d5', 'इस', -.10), 'sharma', (1, 1.04), '50% 42%', [SH((far('d5'), 'calm'), (A('d5', 'काम', .0), 'warm'))]),
+ shot(A('d5', pad=-.60), 'broch', (1, 1.05), '50% 55%', [st('one', A('d5', 'वही', -.05))], [chip(A('d5', 'Step', .05), 'Step 3: Ek benefit')]),
+ shot(A('d5', 'काम', -.15), 'sharma', (1, 1.04), '50% 42%', [SH((far('d5'), 'calm'), (A('d5', 'काम', .15), 'warm'))]),
  shot(A('d6', pad=-.60), 'three', (1, 1.05), '50% 52%', [st('t1', A('d6', 'तीन', .0)), st('t2', A('d6', 'products', .2)), st('t3', A('d6', 'हर', -.05, n=2))], [chip(A('d6', 'तीन', -.1), 'Har din 3 products')]),
  # he comes back
  shot(A('e1', pad=-.85), 'aisle', (1, 1.04), '50% 42%', [NI((far('e1'), 'calm')), SH((far('e1'), 'calm'))], [chip(A('e1', pad=-.5), '2 din baad')], fade=True),
@@ -91,7 +91,7 @@ SHOTS = [
  shot(A('s3', 'मैंने', -.25), 'aisle', (1.05, 1.10), '62% 42%', [NI((far('s3'), 'calm')), SH((far('s3'), 'sad'))]),
  shot(A('s4', pad=-.70), 'meetk', (1.02, 1.07), '55% 45%', [NI((far('s4'), 'warm'), (A('s4', 'kettle', .0), 'smile')), SH((far('s4'), 'warm'), (A('s4', E, .0), 'smile'))]),
  # your shift
- shot(A('f1', pad=-.70), 'work5', (1, 1.05), '50% 48%', [thing('pen', 760, 300, [A('f1', 'हर', -.55, x=0, y=0, dur=.8), A('f1', 'line', .1, x=860, y=260, dur=.8)], d=.6), st('w1', A('f1', 'product', .0), A('f1', 'एक', .1)), st('w3', A('f1', 'एक', .1), A('f1', 'line', .0)), st('w5', A('f1', 'line', .0))], [chip(A('f1', 'पाँच', -.1), '5 products, 5 lines')], fade=True),
+ shot(A('f1', pad=-.70), 'work5', (1, 1.05), '50% 48%', [st('w1', A('f1', 'product', .15, n=2), A('f1', 'एक', .1)), st('w3', A('f1', 'एक', .1), A('f1', 'line', .0)), st('w5', A('f1', 'line', .0)), thing('pen', 760, 300, [A('f1', 'हर', -.55, x=0, y=0, dur=.8), A('f1', 'एक', -.25, x=15, y=230, dur=.5), A('f1', 'line', -.2, x=30, y=430, dur=.4), A('f1', 'लिखिए', .3, x=900, y=560, dur=.8)], d=.6)], [chip(A('f1', 'पाँच', -.1), '5 products, 5 lines')], fade=True),
  # one more question
  shot(A('s5', pad=-.75), 'aisle', (1, 1.04), '55% 42%', [NI((far('s5'), 'calm')), SH((far('s5'), 'warm'))], fade=True),
  shot(A('s5', 'यह', -.25), 'sharma', (1.02, 1.07), '50% 42%', [SH((far('s5'), 'warm'))]),

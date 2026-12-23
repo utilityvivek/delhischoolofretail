@@ -33,3 +33,7 @@ only ever a hand or a back, never one of the cast.
 - A person who failed in one lesson is wiser in the next.
 - Neha as a supervisor wears the badge with the lime "Supervisor" band (`nehasup`). In courses about other jobs she wears the old badge.
 - Someone's hand must be theirs: watch for Rohit, Ritu, Nikhil; bangles for Neha, Priya, Kavita, Meera.
+
+## New facts from "Selling Without Pressure"
+- **Nikhil** (lead of the course): in his first week a customer asked something he could not answer; since then he learnt product brochures by heart every night. Now he says one benefit that fits the customer. At home: `nikhome` in `kit/swp1.py` (green T-shirt, no badge).
+- **Sharma ji**: forgets the tea on the gas; burnt a pan, and told nobody at home but Nikhil. Bought the electric kettle.
