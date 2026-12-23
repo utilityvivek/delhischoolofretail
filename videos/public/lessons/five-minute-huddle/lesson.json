@@ -2407,7 +2407,7 @@
        "w": "ग्यारह",
        "pad": 0.0,
        "kind": "chip",
-       "text": "11 sales lose",
+       "text": "11 sales lost",
        "delay": 3.08
       }
      ]
@@ -2945,6 +2945,7 @@
        "at": "c2",
        "w": "अगले",
        "pad": 0.0,
+       "side": "left",
        "kind": "chip",
        "text": "Agla din",
        "delay": 0.09

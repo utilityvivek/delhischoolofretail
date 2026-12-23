@@ -1,0 +1,73 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस huddle में, निखिल ने hand raise किया था। उसे एक ज़रूरी बात बतानी थी। [pause] [serious] पर किसी ने, उसकी तरफ़ नहीं देखा। [pause] [serious] और उस एक बात के बिना, store ने उसी दिन, ग्यारह sales lose कीं। [pause] [calm] उस सुबह, बाहर बारिश हो रही थी। Huddle, नौ बजकर पचास मिनट पर start हुई। [pause] [calm] पाँच मिनट। फिर दस मिनट। फिर बाईस मिनट।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[serious] कल का target miss हुआ। Display ठीक नहीं था। और billing भी, बहुत slow थी। [pause] [calm] तो बताइए, आज का goal क्या है?"
+  },
+  "narrator6": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Store के बाहर, customers बारिश में wait कर रहे थे। [pause] [serious] किसी के पास, कोई answer नहीं था।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] नेहा को डर था, कि कोई point miss न हो जाए। इसलिए उसने सब कुछ कहा। और team को, कुछ भी याद नहीं रहा। [pause] [calm] अगले दिन, delivery late आई। Store open होने में, सिर्फ़ पाँच मिनट बचे थे। [pause] [calm] अब लंबी बात का time नहीं था। नेहा ने, सिर्फ़ चार चीज़ें कहीं।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] पहली। कल का number. [pause] [confident] दूसरी। आज का goal. [pause] [confident] तीसरी। सिर्फ़ एक focus. [pause] [confident] और चौथी। एक thank you. नाम लेकर, और काम बताकर।"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[confident] कल हमने, चालीस bills बनाए। [pause] [confident] आज का goal है, पैंतालीस bills. [pause] [confident] आज हर customer को, door पर welcome कीजिए। [pause] [warmly] निखिल, कल आपने पूरा stock room, अकेले organise किया। Thank you."
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] सबने निखिल की तरफ़ देखा। और इस बार, निखिल ने अपनी बात कही। [pause] [calm] कल ग्यारह customers ने, umbrella माँगी थी। और हर बार team ने कहा था, stock नहीं है। [pause] [calm] यही बात, निखिल कल बताना चाहता था। [pause] [confident] Huddle, चार मिनट चालीस second में ख़त्म हुई। और शाम तक, इक्यावन bills बने।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] मैडम, बाहर बारिश है। और umbrellas, shelf पर नहीं हैं। दो carton, stock room में रखे हैं।"
+  },
+  "neha3": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] तो आज का focus, umbrella है। Thank you, निखिल।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Huddle के तीन rules याद रखिए। Standing. On time. Every day. [pause] [calm] और end में, एक question ज़रूर पूछिए। क्या किसी को, कुछ बताना है? [pause] [confident] अपनी अगली shift पर, एक huddle lead कीजिए। और phone पर, पाँच मिनट का timer set कीजिए। [pause] [warmly] और अपनी team में, उस person की तरफ़ ज़रूर देखिए, जो सबसे कम बोलता है।"
+  }
+ },
+ "sfx": {
+  "rain": {
+   "text": "steady monsoon rain falling on a city street heard from just inside a shop door, soft and even, no thunder, no voices",
+   "seconds": 10.0,
+   "loop": true
+  },
+  "umbrella": {
+   "text": "an umbrella opens with a soft quick fabric snap and click, close, clean, no voices",
+   "seconds": 1.2
+  },
+  "timer": {
+   "text": "a phone timer finishes with three short soft digital beeps, close, clean",
+   "seconds": 1.4
+  }
+ },
+ "music": {
+  "rainyday": {
+   "text": "Instrumental, no vocals. Quiet tension on a rainy morning: soft felt piano, muted cello, a slow steady pulse like a waiting clock, in D minor, 76 bpm. Patient and slightly heavy, never dramatic. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 52
+  },
+  "fourthings": {
+   "text": "Instrumental, no vocals. Brisk, bright and focused: pizzicato strings, clean muted guitar, light brushes and warm bass, in C major, 112 bpm. Feels like a team getting ready together. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "heard": {
+   "text": "Instrumental, no vocals. Warm feeling of finally being heard: fingerpicked nylon guitar and felt piano, gentle strings growing slowly, soft brushes, in F major, 90 bpm, hopeful, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

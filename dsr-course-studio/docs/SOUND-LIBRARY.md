@@ -45,6 +45,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **tiffin**: A small empty steel lunch box closed gently, one light metallic clink, close-mic
 - effect **lightsoff**: Store lights switched off one row after another, three soft heavy clicks with a faint hum fading out
 
+## five-minute-huddle
+
+- music **rainyday** (52 s): Instrumental, no vocals. Quiet tension on a rainy morning: soft felt piano, muted cello, a slow steady pulse like a waiting clock, in D minor, 76 bpm. Patient and slightly heavy, never dramatic. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fourthings** (44 s): Instrumental, no vocals. Brisk, bright and focused: pizzicato strings, clean muted guitar, light brushes and warm bass, in C major, 112 bpm. Feels like a team getting ready together. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **heard** (56 s): Instrumental, no vocals. Warm feeling of finally being heard: fingerpicked nylon guitar and felt piano, gentle strings growing slowly, soft brushes, in F major, 90 bpm, hopeful, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **rain**: steady monsoon rain falling on a city street heard from just inside a shop door, soft and even, no thunder, no voices
+- effect **umbrella**: an umbrella opens with a soft quick fabric snap and click, close, clean, no voices
+- effect **timer**: a phone timer finishes with three short soft digital beeps, close, clean
+
 ## friend-to-supervisor
 
 - music **distance** (56 s): Tender, slightly lonely instrumental, A minor moving towards C major, 82 bpm. Nylon guitar, felt piano, soft cello, very light brushes. Someone is promoted and suddenly stands outside her own group of friends. Warm, human, restrained. Starts immediately at a steady level, no silent parts. Leaves room for a speaking voice. No vocals.

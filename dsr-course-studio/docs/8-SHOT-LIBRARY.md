@@ -74,6 +74,23 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sheet8` | - | pen, pen2, s1, s2, s3, s4 | - | - |
 | `tiffin` | - | full | - | - |
 
+## five-minute-huddle
+
+![five-minute-huddle](shots/five-minute-huddle.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `cart` | - | - | - | - |
+| `clock3` | - | - | - | go (22) |
+| `hcard` | - | dy0, dy1, hc1, hc2, hc3, hc4, hc5, pen | - | - |
+| `hud` | **rohit** (smile, calm, worry, warm); **ritu** (smile, calm, worry, warm); **priya** (smile, calm, worry, warm); **nikhilstaff** (smile, calm, worry, warm) | - | - | nikhilstaff-h (12) |
+| `hud2` | **rohit** (warm, smile); **ritu** (warm, smile); **priya** (warm, smile); **nikhilstaff** (speaks, calm, warm, smile) | - | - | - |
+| `nikh` | **nikhilstaff** (speaks, calm, worry, smile) | - | - | nikhilstaff-h (12) |
+| `parade` | **kavita** (smile, warm); **sharmaji** (smile, warm); **meera** (smile, warm) | - | - | - |
+| `tim` | - | - | phone, phone-done | - |
+| `umbs` | - | u2, u4, u6 | - | - |
+| `wait` | - | people | - | - |
+
 ## friend-to-supervisor
 
 ![friend-to-supervisor](shots/friend-to-supervisor.jpg)
