@@ -50,6 +50,7 @@ C, W_, F_ = '[calm] ', '[warmly] ', '[confident] '
 TAG = dict(a1=C, j1=W_, a2=C, a3=C, b1=C, s1=C, r1=W_, s2=W_, b2=W_, r2=F_, s3=C, b3=C, b4=C, c1=C, c2=C, c3=C, r3=C, s4=C, c4=C, r4=C, s5=C, d1=C, e1=F_, e2=F_, e3=F_, r5=W_, s6=W_, r6=C, s7=W_, g1=F_, h1=C, h2=W_, s8=W_, r7=W_)
 record(SLUG, lines, VO, TAG)
 RI, SE, SB, SN, SW, AR = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('ritu', 'snehe', 'sneha', 'snehan', 'snehw', 'arjune')]
+SV, AV = [(lambda *m, n=n: who(n, [(c, q) for c, q in m])) for n in ('snehv', 'arjunv')]
 SHOTS = [
  # the engagement: a smile, and no ring
  shot({'at': 'a1'}, 'eng', (1, 1.05), '50% 45%', [AR((far('a1'), 'warm')), SE((far('a1'), 'smile'))]),
@@ -103,9 +104,9 @@ SHOTS = [
  # the practice
  shot(A('g1', pad=-.60), 'plan', (1, 1.05), '50% 45%', [st('p1', A('g1', 'customer', -.10), A('g1', 'concern', -.10)), st('p2', A('g1', 'concern', -.10), A('g1', 'product', -.15)), st('p3', A('g1', 'product', -.15))], fade=True),
  # the wedding
- shot(A('h1', pad=-.75), 'wedp', (1, 1.05), '50% 45%', fade=True),
+ shot(A('h1', pad=-.75), 'wedp', (1, 1.05), '50% 45%', [AV((far('h1'), 'smile')), SV((far('h1'), 'smile'))], fade=True),
  shot(A('h1', 'स्नेहा', -.30), 'hndw', (1, 1.07), '45% 55%'),
- shot(A('h2', pad=-.35), 'wedp', (1.22, 1.34), '92% 58%'),
+ shot(A('h2', pad=-.35), 'wedp', (1.22, 1.34), '92% 58%', [AV((far('h2'), 'warm')), SV((far('h2'), 'smile'))]),
  shot(A('s8', pad=-.70), 'saleD', (1, 1.03), '60% 42%', [RI((far('s8'), 'warm')), SW((far('s8'), 'smile'))], fade=True),
  shot(A('r7', pad=-.35), 'ritv', (1, 1.04), '50% 40%', [RI((far('r7'), 'warm'))]),
  shot(A('r7', 'आपके', -.30), 'saleD', (1.10, 1.24), '96% 62%', [RI((far('r7'), 'warm')), SW((far('r7'), 'warm'), (A('r7', E, .2), 'smile'))]),

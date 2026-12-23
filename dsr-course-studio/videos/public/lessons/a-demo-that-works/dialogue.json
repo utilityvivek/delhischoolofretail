@@ -1,0 +1,304 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "A Demo That Works",
+  "course": "Electronics",
+  "lessonLabel": "Electronics: Explain It Simply",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/a-demo-that-works/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Dev": "Dev",
+  "Joshi ji": "Joshi",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "dev": "ejEbxInt9RlLEamjv6DW",
+   "joshi": "iBRcUZbbi4hxPMzDCm71"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "देव का demo, perfect था।",
+   "text": "Dev ka demo, perfect tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इतना perfect, कि customer ने, phone ख़रीदा ही नहीं।",
+   "text": "Itna perfect, ki customer ne, phone khareeda hi nahi.",
+   "gap": 0.8
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "जोशी जी, retired postman हैं। पैंतीस साल तक, उन्होंने दूसरों के letters deliver किए। अब वह, ख़ुद message भेजना, सीखना चाहते थे।",
+   "text": "Joshi ji, retired postman hain. 35 saal tak, unhone doosron ke letters deliver kiye. Ab woh, khud message bhejna, seekhna chahte the.",
+   "gap": 1.3
+  },
+  {
+   "id": "d1",
+   "who": "dev",
+   "take": "dev",
+   "say": "Sir, यह देखिए। Triple camera। Gaming mode। Split screen। और यह, AI editing!",
+   "text": "Sir, yeh dekhiye. Triple camera. Gaming mode. Split screen. Aur yeh, AI editing!",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दस minute तक, देव की fingers, screen पर चलती रहीं। जोशी जी, बस, देखते रहे।",
+   "text": "10 minute tak, Dev ki fingers, screen par chalti rahin. Joshi ji, bas, dekhte rahe.",
+   "gap": 0.8
+  },
+  {
+   "id": "j1",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "बेटा, आप बहुत अच्छा चला लेते हैं।",
+   "text": "Beta, aap bahut achha chala lete hain.",
+   "gap": 0.9,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "d2",
+   "who": "dev",
+   "take": "dev",
+   "say": "Thank you, sir!",
+   "text": "Thank you, sir!",
+   "gap": 0.5,
+   "name": "Dev"
+  },
+  {
+   "id": "j2",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "पर मैं, नहीं चला पाऊँगा।",
+   "text": "Par main, nahi chala paunga.",
+   "gap": 1.2,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "देव के demo ने, सिर्फ़ एक चीज़ prove की थी। कि phone, देव चला सकता है।",
+   "text": "Dev ke demo ne, sirf ek cheez prove ki thi. Ki phone, Dev chala sakta hai.",
+   "gap": 2.4
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Phone, पूरे ten minute, देव के हाथ में ही रहा।",
+   "text": "Phone, poore 10 minute, Dev ke haath mein hi raha.",
+   "gap": 0.8
+  },
+  {
+   "id": "c2b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और जोशी जी ने, उसे, एक बार भी touch नहीं किया था।",
+   "text": "Aur Joshi ji ne, use, ek baar bhi touch nahi kiya tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "दो दिन बाद, जोशी जी, groceries लेने आए।",
+   "text": "2 din baad, Joshi ji, groceries lene aaye.",
+   "gap": 1.4
+  },
+  {
+   "id": "d3",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Sir, सिर्फ़ two minute दीजिए। इस बार, मैं phone को, हाथ नहीं लगाऊँगा।",
+   "text": "Sir, sirf 2 minute dijiye. Is baar, main phone ko, haath nahi lagaunga.",
+   "gap": 0.7,
+   "name": "Dev"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Demo से पहले, three चीज़ें check कीजिए। Phone charged हो। Clean हो। और internet से connected हो।",
+   "text": "Demo se pehle, 3 cheezein check kijiye. Phone charged ho. Clean ho. Aur internet se connected ho.",
+   "gap": 1.2
+  },
+  {
+   "id": "e1b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Battery low हो, तो demo, वहीं ख़त्म।",
+   "text": "Battery low ho, toh demo, wahin khatam.",
+   "gap": 0.6
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर phone, customer के हाथ में दीजिए। और अपने हाथ, पीछे रखिए।",
+   "text": "Phir phone, customer ke haath mein dijiye. Aur apne haath, peeche rakhiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "सिर्फ़ three चीज़ें दिखाइए। वही, जो इस customer के काम की हैं।",
+   "text": "Sirf 3 cheezein dikhaiye. Wahi, jo is customer ke kaam ki hain.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Student को, gaming mode। Travel करने वाले को, battery। और जोशी जी को? बड़ा text, photo वाले contacts, और voice।",
+   "text": "Student ko, gaming mode. Travel karne wale ko, battery. Aur Joshi ji ko? Bada text, photo wale contacts, aur voice.",
+   "gap": 0.7
+  },
+  {
+   "id": "d4",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Sir, यहाँ, text का size, बड़ा कीजिए।",
+   "text": "Sir, yahan, text ka size, bada kijiye.",
+   "gap": 1.2,
+   "name": "Dev"
+  },
+  {
+   "id": "j3",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "अरे वाह। यह तो, साफ़ दिख रहा है।",
+   "text": "Arey waah. Yeh toh, saaf dikh raha hai.",
+   "gap": 0.9,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "d5",
+   "who": "dev",
+   "take": "dev2",
+   "say": "अब, इस photo पर tap कीजिए। यह, मीरा जी का number है।",
+   "text": "Ab, is photo par tap kijiye. Yeh, Meera ji ka number hai.",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "d6",
+   "who": "dev",
+   "take": "dev2",
+   "say": "और यह mic दबाकर, बस, बोलिए। Phone, ख़ुद लिख देगा।",
+   "text": "Aur yeh mic dabakar, bas, boliye. Phone, khud likh dega.",
+   "gap": 0.7,
+   "name": "Dev"
+  },
+  {
+   "id": "j4",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "मैं बोलूँगा, और यह लिखेगा?",
+   "text": "Main bolunga, aur yeh likhega?",
+   "gap": 0.8,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और demo को, एक question से, finish कीजिए।",
+   "text": "Aur demo ko, ek question se, finish kijiye.",
+   "gap": 1.0
+  },
+  {
+   "id": "d7",
+   "who": "dev",
+   "take": "dev3",
+   "say": "Sir, सबसे पहला message, आप किसे भेजना चाहेंगे?",
+   "text": "Sir, sabse pehla message, aap kise bhejna chahenge?",
+   "gap": 0.7,
+   "name": "Dev"
+  },
+  {
+   "id": "j5",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "आपको, बेटा।",
+   "text": "Aapko, beta.",
+   "gap": 1.8,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक colleague को, two minute का demo दीजिए। Phone, उनके हाथ में। और आपके हाथ, पीछे।",
+   "text": "Aaj, ek colleague ko, 2 minute ka demo dijiye. Phone, unke haath mein. Aur aapke haath, peeche.",
+   "gap": 1.7
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "उस शाम, देव के phone पर, जोशी जी का, पहला message आया।",
+   "text": "Us shaam, Dev ke phone par, Joshi ji ka, pehla message aaya.",
+   "gap": 1.7
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "बस, छोटे से words। वही, जो वह, पैंतीस साल तक, हर घर के बाहर बोलते थे।",
+   "text": "Bas, chhote se words. Wahi, jo woh, 35 saal tak, har ghar ke bahar bolte the.",
+   "gap": 0.8
+  },
+  {
+   "id": "j6",
+   "who": "joshi",
+   "take": "joshi3",
+   "say": "डाक, आ गई है!",
+   "text": "Daak, aa gayi hai!",
+   "gap": 1.2,
+   "name": "Joshi ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] देव का demo, perfect था। [pause] [calm] इतना perfect, कि customer ने, phone ख़रीदा ही नहीं। [pause] [warmly] जोशी जी, retired postman हैं। पैंतीस साल तक, उन्होंने दूसरों के letters deliver किए। अब वह, ख़ुद message भेजना, सीखना चाहते थे। [pause] [calm] दस minute तक, देव की fingers, screen पर चलती रहीं। जोशी जी, बस, देखते रहे।"
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[confident] Sir, यह देखिए। Triple camera। Gaming mode। Split screen। और यह, AI editing! [pause] [warmly] Thank you, sir!"
+  },
+  "joshi": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] बेटा, आप बहुत अच्छा चला लेते हैं। [pause] [calm] पर मैं, नहीं चला पाऊँगा।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] देव के demo ने, सिर्फ़ एक चीज़ prove की थी। कि phone, देव चला सकता है। [pause] [calm] Phone, पूरे ten minute, देव के हाथ में ही रहा। [pause] [warmly] दो दिन बाद, जोशी जी, groceries लेने आए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] और जोशी जी ने, उसे, एक बार भी touch नहीं किया था। [pause] [confident] Battery low हो, तो demo, वहीं ख़त्म। [pause] [confident] Student को, gaming mode। Travel करने वाले को, battery। और जोशी जी को? बड़ा text, photo वाले contacts, और voice।"
+  },
+  "dev2": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Sir, सिर्फ़ two minute दीजिए। इस बार, मैं phone को, हाथ नहीं लगाऊँगा। [pause] [warmly] Sir, यहाँ, text का size, बड़ा कीजिए। [pause] [warmly] अब, इस photo पर tap कीजिए। यह, मीरा जी का number है। [pause] [warmly] और यह mic दबाकर, बस, बोलिए। Phone, ख़ुद लिख देगा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Demo से पहले, three चीज़ें check कीजिए। Phone charged हो। Clean हो। और internet से connected हो। [pause] [confident] फिर phone, customer के हाथ में दीजिए। और अपने हाथ, पीछे रखिए। [pause] [confident] सिर्फ़ three चीज़ें दिखाइए। वही, जो इस customer के काम की हैं। [pause] [confident] और demo को, एक question से, finish कीजिए। [pause] [confident] आज, एक colleague को, two minute का demo दीजिए। Phone, उनके हाथ में। और आपके हाथ, पीछे। [pause] [warmly] उस शाम, देव के phone पर, जोशी जी का, पहला message आया। [pause] [warmly] बस, छोटे से words। वही, जो वह, पैंतीस साल तक, हर घर के बाहर बोलते थे।"
+  },
+  "joshi2": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] अरे वाह। यह तो, साफ़ दिख रहा है। [pause] [warmly] मैं बोलूँगा, और यह लिखेगा? [pause] [warmly] आपको, बेटा।"
+  },
+  "dev3": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Sir, सबसे पहला message, आप किसे भेजना चाहेंगे?"
+  },
+  "joshi3": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] डाक, आ गई है!"
+  }
+ },
+ "sfx": {
+  "screentap": {
+   "text": "Fast finger taps and swipes on a phone screen, eight quick soft taps, close, dry, no voices",
+   "seconds": 2.5
+  },
+  "softtap": {
+   "text": "One slow careful fingertip tap on a phone glass screen, close, dry, no voices",
+   "seconds": 0.7
+  },
+  "micon": {
+   "text": "A gentle short phone sound: voice recording starts, one soft friendly tone, no voices",
+   "seconds": 0.8
+  },
+  "messagein": {
+   "text": "A soft friendly message notification on a phone, two warm notes, no voices",
+   "seconds": 1.0
+  },
+  "cloth": {
+   "text": "A soft cloth wipes a phone screen twice, close, dry, no voices",
+   "seconds": 1.4
+  }
+ },
+ "music": {
+  "perfectdemo": {
+   "text": "Fast, clever, slightly breathless instrumental for a young salesman who shows everything, D major, 118 bpm. Pizzicato, muted electric guitar plucks, claps, glockenspiel, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "cannotuse": {
+   "text": "Quiet, honest instrumental: an old postman puts a phone back, B minor, 66 bpm. Soft harmonium, felt piano, one low cello note, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  },
+  "handsbehind": {
+   "text": "Light, patient, playful instrumental: hands behind the back, D major, 96 bpm. Plucked strings, marimba, soft claps, bansuri phrases, warm bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 60
+  },
+  "daak": {
+   "text": "Moving, joyful finale: a retired postman sends his first message, D major, 86 bpm. Bansuri and santoor melody, bicycle bell once at the start, piano, warm strings growing, soft dholak. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  }
+ }
+}

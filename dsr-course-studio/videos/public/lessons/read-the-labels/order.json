@@ -1,0 +1,88 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Mall के staff gate पर, मोहन जी, हर इंसान का, ID card check करते हैं। [pause] [calm] आज, उन्होंने एक iron का, ID card माँगा। [pause] [calm] और आज, पहली बार, उनकी uniform, press नहीं थी। [pause] [calm] निखिल ने, iron को, उल्टा किया। MRP था। Model number था। पर BIS mark की जगह, ख़ाली थी। [pause] [calm] निखिल ने, पूरा stock check किया। बीस iron आए थे। किसी पर भी, BIS mark नहीं था। और shelf पर, सिर्फ़ उन्नीस थे।"
+  },
+  "mohan": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] निखिल बेटा, इस iron का, ID card दिखाइए। [pause] [warmly] हर चीज़ का होता है, बेटा। देखिए।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Sir, iron का भी, ID card होता है?"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] Sir, यह new stock है। शायद, printing में रह गया होगा। [pause] [calm] एक iron, कल शाम बिक गया। पता नहीं, किसने ख़रीदा।"
+  },
+  "mohan2": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[calm] बेटा, मैं gate पर, शायद बोलने पर, किसी को अंदर नहीं आने देता। [pause] [calm] मैंने, बेटा।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] कल रात, मोहन जी ने, label पढ़ा। और iron, switch on नहीं किया। [pause] [calm] उसी दिन, सारे iron, shelf से हट गए। Company को वापस गए। और मोहन जी को, पूरा refund मिला।"
+  },
+  "nikhil3": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] Sorry, sir। मुझे, shelf पर रखने से पहले, check करना चाहिए था। [pause] [warmly] Sir, यह नया iron। और यह, इसका ID card।"
+  },
+  "mohan3": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] आप store के gate हैं, बेटा। मैं, mall का। [pause] [warmly] BIS mark। MRP। Model। Warranty card। [pause] [warmly] ठीक है। यह, अंदर आ सकता है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Electronics को, shelf पर रखने से पहले, five चीज़ें check कीजिए। [pause] [confident] One। BIS mark, या registration number। Two। Energy star label। Three। MRP। Four। Model और year। Five। Warranty card। [pause] [confident] Star label, हर product पर नहीं होता। पर TV, fridge और AC पर, ज़रूर देखिए। [pause] [serious] और जिस product के लिए, BIS ज़रूरी है, उसे BIS mark के बिना बेचना, illegal है। [pause] [confident] आज, three products चुनिए। और हर एक पर, यह five चीज़ें ढूँढिए। [pause] [warmly] अगली सुबह, मोहन जी की uniform, फिर से, perfect थी।"
+  },
+  "mohan4": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] Good morning, बेटा। ID card दिखाइए। [pause] [warmly] हाँ, बेटा। पर check भी, रोज़ करता हूँ।"
+  },
+  "nikhil4": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Sir, आप तो मुझे, रोज़ देखते हैं!"
+  }
+ },
+ "sfx": {
+  "ironput": {
+   "text": "An electric iron is put down on a wooden counter, one solid soft sound, close, dry, no voices",
+   "seconds": 1.0
+  },
+  "ironturn": {
+   "text": "An electric iron with its cable is turned over in two hands, soft plastic and metal, close, dry, no voices",
+   "seconds": 1.4
+  },
+  "steam": {
+   "text": "A steam iron presses a shirt once: soft hiss of steam and a glide over cotton, close, no voices",
+   "seconds": 2.0
+  },
+  "boxstack": {
+   "text": "Cardboard product boxes are taken off a shelf and stacked into a carton, three soft thuds, close, dry, no voices",
+   "seconds": 2.6
+  },
+  "badgebeep": {
+   "text": "One short friendly beep of an ID card reader at a gate, close, dry, no voices",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "gatecheck": {
+   "text": "Dry, charming instrumental: a strict and kind security guard at a gate, D major with a wink, 100 bpm. Clarinet, pizzicato, snare brushes like a small march, light harmonium. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "missingmark": {
+   "text": "Quiet investigation instrumental, B minor, 78 bpm. Low plucked bass, soft ticking percussion, felt piano, much space, never scary. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "fivethings": {
+   "text": "Clear, tidy, confident instrumental for a list of five, D major, 102 bpm. Plucked strings, marimba, soft claps, warm bass, a little santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 56
+  },
+  "pressed": {
+   "text": "Smiling morning finale with a small proud march, D major, 96 bpm. Clarinet and santoor melody, pizzicato, brushes, warm strings, a light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  }
+ }
+}
