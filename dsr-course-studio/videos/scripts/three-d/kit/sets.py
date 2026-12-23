@@ -57,6 +57,25 @@ def bigwhite(loc, kind, k=1., yaw=0): # a fridge (0) or a washing machine (1) on
     if kind == 0: box('fr1', (1.5, 1.2, 3.7), (0, 0, 1.87), ST, .05, g); box('fr2', (1.44, .03, .02), (0, -.60, 2.55), BLACK, .004, g); [box('fr3', (.05, .06, h), (-.62, -.64, z), BLACK, .015, g) for h, z in ((.7, 3.05), (1.2, 1.75))]
     else: box('wm1', (1.35, 1.2, 1.85), (0, 0, .93), PL, .05, g); cuff(g, (0, -.605, .85), (0, -1, 0), .46, .06, ST, .05); disc(g, (0, -.61, .85), (0, -1, 0), .41, .03, M('egw', '#1C2740', .1, .8)); box('wm2', (1.2, .02, .22), (0, -.605, 1.62), DARK, .01, g); disc(g, (.42, -.62, 1.62), (0, -1, 0), .07, .04, ST)
     return g
+BC = ('#E7A9A0', '#F2E6D8', '#B98BB0', '#8FB3A6', '#D9A566', '#C75B62', '#F6F1E8', '#7E9CC0')
+def bgoods(loc, kind, k=1., yaw=0): # a thing for the shelf of a beauty store, under .62 wide and .80 high
+    kind %= 8; g = empty('bg'); turn_(g, loc, yaw); g.scale = (k,) * 3; P = lambda c, q=.35, z=.3: M('bgc' + c, c, q, z); G_ = M('bgg', '#D8B06A', .25, .4, metal=.9); C = BC[int(abs(loc[0] * 7 + loc[2] * 3)) % 8]; D_ = BC[(int(abs(loc[0] * 7 + loc[2] * 3)) + 3) % 8]
+    def pump(x, c, h=.50, r=.10): o = lathe('bp1', [(0, 0), (r, 0), (r, h * .9), (r * .85, h), (r * .35, h + .01), (r * .35, h + .07), (0, h + .07)], P(c), g, 40); o.location = (x, 0, 0); tube([(x, 0, h + .06), (x, 0, h + .13), (x - .02, -.02, h + .14), (x - .02, -.13, h + .13)], .018, P('#F6F1E8'), g, res=4); l = lathe('bp2', [(r + .003, h * .30), (r + .003, h * .62)], P('#FBF8F1', .6), g, 40); l.location = (x, 0, 0)
+    def jar(x, c, k_=1., y=0): o = lathe('bj1', [(0, 0), (.13 * k_, 0), (.14 * k_, .02), (.14 * k_, .11 * k_), (0, .11 * k_)], P(c), g, 44); o.location = (x, y, 0); o = lathe('bj2', [(.145 * k_, .11 * k_), (.145 * k_, .18 * k_), (.13 * k_, .19 * k_), (0, .19 * k_)], G_, g, 44); o.location = (x, y, 0)
+    def tubeb(x, c, h=.44): v = []; n = 24; Z = ((.06, .080, .080), (.10, .095, .080), (h * .6, .100, .055), (h, .105, .012)); v = [(x + a * math.cos(q), b * math.sin(q), z) for z, a, b in Z for q in [2 * math.pi * i / n for i in range(n)]]; mesh('bt1', v, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(3) for j in range(n)] + [tuple(3 * n + i for i in range(n))], P(c), g); o = lathe('bt2', [(0, 0), (.075, 0), (.078, .06), (0, .065)], G_ if c != '#D9A566' else P('#F6F1E8'), g, 32); o.location = (x, 0, 0); box('bt3', (.12, .012, .10), (x, -.075, h * .42), P('#FBF8F1', .6), .01, g)
+    def perf(x, c): box('bf1', (.26, .13, .28), (x, 0, .14), P(c, .10, .9), .035, g, 5); box('bf2', (.10, .08, .10), (x, 0, .345), G_, .012, g); box('bf3', (.13, .01, .10), (x, -.068, .14), P('#FBF8F1', .6), .008, g)
+    def lips(x, c): [(lathe('bl1', [(0, 0), (.042, 0), (.042, .16), (0, .16)], P('#2A2228', .3, .5), g, 24).__setattr__('location', (x + q, 0, 0)), lathe('bl2', [(.034, .16), (.034, .21), (0, .21)], G_, g, 24).__setattr__('location', (x + q, 0, 0)), lathe('bl3', [(.026, .21), (.026, .29), (.012, .32), (0, .325)], P(cc, .4), g, 20).__setattr__('location', (x + q, 0, 0))) for q, cc in ((-.11, '#B5303C'), (0, '#D9707A'), (.11, '#8E3B46'))]
+    if kind == 0: pump(-.13, C); pump(.14, D_, .40, .085)
+    if kind == 1: jar(-.02, D_, 1.25); jar(.02, C, .95, .02) if False else None
+    if kind == 2: tubeb(-.13, C); tubeb(.13, D_, .36)
+    if kind == 3: perf(0, C)
+    if kind == 4: lips(0, C)
+    if kind == 5: pump(-.15, D_, .56, .09); jar(.13, C, .95)
+    if kind == 6: [(lathe('bn1', [(0, 0), (.055, 0), (.055, .10), (.02, .125), (0, .125)], P(c, .12, .8), g, 28).__setattr__('location', (x, 0, 0)), lathe('bn2', [(.024, .12), (.018, .25), (0, .25)], P('#2A2228', .3, .5), g, 20).__setattr__('location', (x, 0, 0))) for x, c in ((-.20, '#C75B62'), (-.07, '#E7A9A0'), (.06, '#7E9CC0'), (.19, '#B98BB0'))]
+    if kind == 7: [box('bx%d' % i, (.36 - .06 * i, .20, .15), (0, 0, .076 + .152 * i), P((C, D_)[i], .6, .1), .012, g) for i in (0, 1)]
+    return g
+def vanity(loc, r=1.25): # a big round mirror with a ring of small lights
+    m = M('vmir', '#DCE4E6', .12, .6, metal=.55); disc(None, loc, (0, -1, 0), r, .05, m, 72); tube([(loc[0] + (r + .10) * math.cos(a), loc[1] - .05, loc[2] + (r + .10) * math.sin(a)) for a in [2 * math.pi * i / 60 for i in range(60)]], .10, M('vfr', '#F6EEE6', .5, .2), None, True); L = M('vlb', '#FFF1D6', .5); glow(L, 3.2); [blob((loc[0] + (r + .10) * math.cos(a), loc[1] - .17, loc[2] + (r + .10) * math.sin(a)), (.075,) * 3, L, None, seg=16, rings=10) for a in [2 * math.pi * i / 16 for i in range(16)]]
 def behind(y=3.4, poster=0., clock=None, cx=2.1, shelves=True, sign=None, spans=((-4.6, -1.35), (1.35, 4.6)), boards=()): # the wall behind the cashier
     box('w', (30, .2, 16), (0, y + .1, 1.5), WALL, 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, y, FLOOR), (-15, y, FLOOR)], [(0, 1, 2, 3)], M('floor', '#C9B69C', .35, .10), None, False)
     if poster is not None: framed(1.36, 1.75, (poster, y - .06, 1.86), picture('poster', 'poster', .4))
@@ -71,6 +90,7 @@ def behind(y=3.4, poster=0., clock=None, cx=2.1, shelves=True, sign=None, spans=
                 if GOODS == 'electronics': egoods((xx, y - .34, .06), i * 2 + (x0 > 0) * 3, 1.02); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or egoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 2, 1.02); continue
                 if GOODS == 'jewellery': jgoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or jgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
                 if GOODS == 'fashion': fgoods((xx, y - .34, .06), i * 2 + (x0 > 0) * 3, 1.0); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or fgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 2, 1.0); continue
+                if GOODS == 'beauty': bgoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.15); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or bgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.15); continue
                 if GOODS == 'grocery': ggoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or ggoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
                 if GOODS == 'home': hgoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or hgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
                 if (i + (x0 > 0)) % 3 == 2: bag(xx, y - .32, .06, ['#D8C6A6', '#24262C'][i % 2], .82)
@@ -92,6 +112,12 @@ def storefloor(y=0.): # the shop, seen from the counter; y moves it
         for z, L_, c0 in ((3.95, 1.9, 0), (.55, 2.5, 3)): box('rail', (6.2, .08, .08), (5.0, 9.6 + y, z + .20), GOLD, .03); [garment((2.25 + .46 * i, 9.6 + .04 * (i % 2) + y, z), (i // 2 + c0) % 6, L_, 62) for i in range(13)]
         box('tb', (3.6, 1.8, .12), (.0, 12.2 + y, -1.5), OAK); [fgoods((-1.15 + i * 1.15, 12.0 + y, -1.44), (0, 1, 3)[i], 1.7) for i in range(3)]; [lamp(x, 11.0 + y, 3.62) for x in (-5.2, -1.75, 1.75, 5.2)]
         area((-3, 2 + y, 6.2), (-2, 10 + y, 0), 6, 900, '#FFEFD8', 4); area((5, 3 + y, 5.5), (4, 10 + y, 0), 5, 520, '#FFF3E2', 4); area((0, 13 + y, 6.3), (0, 15.9 + y, 2.0), 5, 260, '#FFE3B8', 1.); return
+    if GOODS == 'beauty':
+        [bgoods((-7.05 + j * .92, 8.95 + y, z + .045), i * 3 + j, 1.6) for i, z in enumerate((-3.0, -1.4, .2, 1.8, 3.4)) for j in range(6)]; box('pnw', (6.8, .12, 6.8), (5.0, 10.3 + y, 1.5), M('pnwb', '#C98F8C', .85), .03); vanity((3.55, 10.18 + y, 2.75), 1.30)
+        for q, z in enumerate((3.35, 1.75)): box('jsh', (2.5, .85, .09), (6.75, 9.80 + y, z), M('bshf', '#F6EEE6', .5, .2), .01); [bgoods((5.95 + .82 * i, 9.68 + y, z + .045), i * 2 + q * 3, 1.6) for i in range(3)]
+        box('jsh', (6.3, .95, .09), (5.0, 9.80 + y, .10), M('bshf', '#F6EEE6', .5, .2), .01); [bgoods((2.45 + 1.02 * i, 9.68 + y, .145), i * 3, 1.75) for i in range(6)]
+        box('pt2', (6.6, 1.5, .12), (5.0, 9.6 + y, -1.95), OAK); [bgoods((2.35 + 1.1 * i, 9.5 + y, -1.89), i * 5 + 1, 1.95) for i in range(6)]; box('tb', (3.6, 1.8, .12), (.0, 12.2 + y, -1.5), OAK); [bgoods((-1.15 + i * 1.15, 12.0 + y, -1.44), (5, 1, 2)[i], 2.0) for i in range(3)]
+        [lamp(x, 11.0 + y, 3.62) for x in (-5.2, -1.75, 1.75, 5.2)]; area((-3, 2 + y, 6.2), (-2, 10 + y, 0), 6, 900, '#FFEFE2', 4); area((5, 3 + y, 5.5), (4, 10 + y, 0), 5, 560, '#FFF1EA', 4); area((0, 13 + y, 6.3), (0, 15.9 + y, 2.0), 5, 260, '#FFE3B8', 1.); return
     if GOODS == 'grocery':
         [ggoods((-7.05 + j * .92, 8.95 + y, z + .045), i * 3 + j, 1.42) for i, z in enumerate((-3.0, -1.4, .2, 1.8, 3.4)) for j in range(6)]; box('pnw', (6.8, .12, 6.6), (5.0, 10.3 + y, 1.5), M('pnwg', '#6F8F72', .85), .03); box('fsb', (5.2, .12, .98), (5.0, 10.16 + y, 3.72), M('fsb', '#2F5B41', .6), .03); c = card('fsg', 5.0, .86, picture('frs', 'frs', .5)); c.location = (5.0, 10.08 + y, 3.72)
         [crate((2.75 + 1.52 * i, 9.75 + y - .95 * j, 1.62 - 1.72 * j), (i + 2 * j) % 6, 1.12, 0, i + 4 * j) for i in range(4) for j in range(3)]; [box('crs', (6.4, .9, .10), (5.0, 9.80 + y - .95 * j, 1.50 - 1.72 * j), OAK, .01) for j in range(3)]

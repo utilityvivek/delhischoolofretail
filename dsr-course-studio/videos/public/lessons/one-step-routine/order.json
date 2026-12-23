@@ -1,0 +1,91 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Engagement की photos में, सब लोग, सबसे पहले, ring देखते हैं। [pause] [calm] स्नेहा ने smile की। पर अपने हाथ, hide कर लिए। [pause] [calm] हर photo में, उसकी smile है। Ring, किसी photo में नहीं है। [pause] [calm] दो दिन बाद, स्नेहा, एक beauty store गई। [pause] [warmly] ऋतु, ख़ुश हो गई। वह चाहती थी, कि शादी के दिन, स्नेहा का face, glow करे। [pause] [calm] पाँच products। और bill पर, zero। [pause] [calm] ऋतु को लगा, price ज़्यादा था।"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[warmly] स्नेहा, camera को, अपनी ring दिखाइए।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[calm] मेरी skin, बहुत dry हो गई है। [pause] [warmly] जी। अगले महीने, मेरी शादी है। [pause] [calm] मैं, सोच कर बताऊँगी।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] कोई special occasion है, ma'am? [pause] [confident] तो आपको चाहिए, face wash, toner, serum, cream, और mask। रोज़, five steps। और seven days में, आपका face, glow करेगा!"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उसी हफ़्ते, एक carton open करते हुए, ऋतु की finger पर, cut लग गया। Hospital में, night duty पर, एक nurse थी। [pause] [calm] स्नेहा। [pause] [calm] उसने हाथ wash किए। Bandage लगाया। और फिर से, हाथ wash किए। [pause] [calm] तब ऋतु ने, पहली बार, स्नेहा के हाथ देखे। [pause] [calm] उस दिन भी, उसके हाथ, hidden थे। और ऋतु ने, एक question, नहीं पूछा था। Skin dry है, पर कहाँ? [pause] [confident] इसलिए पहले, customer का concern समझिए। Problem क्या है? कहाँ है? और कब से है? [pause] [confident] फिर, routine में, सिर्फ़ one step suggest कीजिए। Five नहीं। एक step, customer रोज़ follow कर सकता है। और अगर वह product, skin को suit न करे, तो reason भी, clear रहता है। [pause] [confident] और बताइए, कि result में, कितना time लग सकता है। पर guarantee, कभी मत दीजिए।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] Ma'am, आप, एक रात में, कितनी बार, hand wash करती हैं? [pause] [calm] Ma'am, आपने कहा था, आपकी skin, dry है।"
+  },
+  "sneha2": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[calm] हर patient से पहले। और हर patient के बाद। [pause] [calm] जी। पर आप, सिर्फ़ मेरा face, देख रही थीं।"
+  },
+  "ritu3": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, सिर्फ़ एक product। Hand cream। हर hand wash के बाद, इसे use कीजिए। [pause] [calm] नहीं, ma'am। कुछ weeks लग सकते हैं। हर skin, अलग होती है। मैं, guarantee नहीं दे सकती। [pause] [warmly] जी, ma'am। और इस बार, मैंने सबसे पहले, आपके हाथ देखे।"
+  },
+  "sneha3": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] और seven days में, result? [pause] [warmly] Thank you। One step, मैं follow कर सकती हूँ। [pause] [warmly] ऋतु, आपने हमारी photo देखी?"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, एक customer से, उनका concern पूछिए। और उस एक concern के लिए, सिर्फ़ एक product, suggest कीजिए। [pause] [calm] अगले महीने, शादी की photos आईं। स्नेहा के हाथ, अभी भी, perfect नहीं थे। [pause] [warmly] पर इस बार, उसने, hide नहीं किए।"
+  }
+ },
+ "sfx": {
+  "cameraclick": {
+   "text": "One professional photo camera shutter click, close, crisp, dry, no voices, no music",
+   "seconds": 1.0
+  },
+  "party": {
+   "text": "Small happy Indian engagement party in a decorated hall, soft distant chatter without clear words, light clinking of glasses, warm room, steady, no music",
+   "seconds": 16,
+   "loop": true
+  },
+  "beautystore": {
+   "text": "Quiet elegant cosmetics store in a mall, soft air conditioning, very distant footsteps, now and then a tiny glass bottle being put down, no voices, no music, steady",
+   "seconds": 16,
+   "loop": true
+  },
+  "hospitalnight": {
+   "text": "Hospital ward at night, very quiet, soft air conditioning, one distant slow monitor beep, a far away trolley, no voices, no music, steady",
+   "seconds": 16,
+   "loop": true
+  },
+  "handwash": {
+   "text": "Hands being washed under a tap in a steel basin: water starts, runs over hands, stops, close, clean, no voices",
+   "seconds": 3.5
+  },
+  "creamcap": {
+   "text": "Small plastic cap of a hand cream tube is opened with one soft click, close, dry",
+   "seconds": 1.0
+  }
+ },
+ "music": {
+  "hiddenring": {
+   "text": "Tender, curious instrumental: an engagement party and a small secret behind a smile, D major with a hidden minor chord, 92 bpm. Soft piano, light santoor, warm strings, a gentle shaker. Modern Indian feeling, elegant, never sad. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 48
+  },
+  "nightduty": {
+   "text": "Very quiet, intimate night instrumental in a hospital, B minor turning to D major, 66 bpm. Single felt piano notes, soft low cello, a lot of space. Honest and human, never dramatic. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "onestep": {
+   "text": "Clear, light, confident instrumental for three simple ideas, D major, 100 bpm. Plucked strings, marimba, soft claps, warm bass, a little santoor. Friendly and tidy. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "weddingphoto": {
+   "text": "Warm, moving finale of a story: a wedding photograph and two hands that no longer hide, D major, 84 bpm. Santoor melody, piano, warm strings growing slowly, soft dholak far behind, a hopeful open ending. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  }
+ }
+}
