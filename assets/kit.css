@@ -143,9 +143,11 @@ body.has-tabbar .k-back { display: grid; }
 .is-group .k-rt > b { font-weight: 500; }
 .is-group.has-pics .k-rt > b { font-weight: 600; }
 .is-group .k-row > svg:last-child { color: var(--muted); }
+.is-group .k-row:focus-visible { outline-offset: -3px; border-radius: 18px; }
 @media (hover: hover) { .is-group .k-row:hover { box-shadow: none; background: var(--sunken); } }
 
 /* ---- menus */
+.kit .toast { width: max-content; max-width: calc(100vw - 32px); }
 .kit .brand { font-size: 16px; font-weight: 600; white-space: nowrap; }
 .kit .nav-cta .btn-ghost { background: none; border-color: transparent; }
 @media (max-width: 880px) { .kit .nav { padding: 0 16px; } .kit .brand { gap: 8px; font-size: 15px; } .kit .nav-cta { gap: 2px; } .kit .nav-cta .nav-signin { padding: 0 6px; } }

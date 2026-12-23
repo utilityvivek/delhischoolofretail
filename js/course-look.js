@@ -1,6 +1,6 @@
 // A picture for each course: the instructor's own course image, or a store scene
 // picked from the course's category (assets/scenes: our staff wear the lime apron).
-import { escapeHtml } from './util.js?v=20261225-a';
+import { escapeHtml } from './util.js?v=20261226-a';
 
 // name, then where the person's face is, for small square pictures (% across, % down)
 const SCENES = [

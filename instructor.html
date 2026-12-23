@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="kit">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
@@ -16,380 +16,151 @@
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261225-a" />
-<link rel="preload" href="/assets/fonts/bricolage-400-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/kit.css?v=20261226-a" />
+<link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-.inst-hero {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 36px 28px 24px;
+/* ---------- 1. My courses ---------- */
+.in { max-width: 1080px; margin: 0 auto; padding: 16px 28px 56px; display: flex; flex-direction: column; gap: 14px; }
+.in section { margin: 0; padding: 0; max-width: none; }
+.in .k-top .btn { height: 44px; padding: 0 16px; }
+.in-sum { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.in-card { padding: 16px 18px; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); }
+.in-next { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; }
+.in-next b { display: block; font-size: 16px; line-height: 1.3; font-weight: 600; }
+.in-next small { display: block; font-size: 14px; color: var(--muted); }
+.in-ring { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: radial-gradient(closest-side, var(--surface) 78%, transparent 80%), conic-gradient(var(--fill) calc(var(--p) * 1%), var(--sunken) 0); }
+.in-cols { display: none; }
+.in-rows { margin-top: 8px; }
+.in-first .hero-pic { min-height: 0; }
+@media (min-width: 881px) { .in-first { display: block; } .in-first .hero-pic { aspect-ratio: 16 / 8; } }
+/* ---------- 2. One course ---------- */
+.in-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: var(--sunken); }
+.in-tabs button { min-height: 44px; border-radius: 11px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.in-tabs button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--edge); }
+.in-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.in-two h2 { display: none; color: var(--ink); }
+.in-title h1 { font-size: 19px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.sheet textarea.input { min-height: 84px; resize: none; line-height: 1.45; }
+.in-sub { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--muted); }
+.in-sub .only-phone { display: flex; align-items: center; gap: 10px; }
+.in-link { min-height: 44px; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.in-link.is-bad { align-self: center; color: var(--bad-ink); }
+.in-none { padding: 32px 20px; text-align: center; }
+.in-none b { font-size: 17px; font-weight: 600; }
+.in-lessons .in-bar { margin-top: 14px; }
+.in-order { flex: none; display: flex; gap: 6px; }
+.in-order button { width: 44px; height: 44px; border-radius: 12px; background: var(--sunken); display: grid; place-items: center; }
+.in-order button:disabled { opacity: .35; }
+.in .is-group.is-set .k-row { min-height: 58px; }
+.in .is-group.is-set li + li .k-row::before { left: 16px; }
+.is-set .k-rt { flex: none; }
+.is-set em { flex: 1; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.is-set em.is-todo { color: var(--ink); font-weight: 600; }
+.is-set .k-av { width: 60px; height: 40px; border-radius: 10px; margin-left: auto; }
+/* ---------- 3. One lesson, and Me ---------- */
+.in-form { max-width: 560px; width: 100%; margin: 0 auto; }
+.in-form label:not(.uploader-btn), .sheet label:not(.uploader-btn), .in-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.in-form .input, .sheet .input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.in-form textarea.input { min-height: 84px; resize: none; line-height: 1.45; }
+.in-form h1 { font-size: 22px; }
+.in-who { display: flex; align-items: center; gap: 14px; }
+.in-who b { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+.in-who p { font-size: 14px; color: var(--muted); }
+.in-face { flex: none; width: 60px; height: 60px; border-radius: 50%; background-color: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 24px; font-weight: 600; }
+/* choosing a file */
+.kit .uploader { margin: 0; gap: 10px; }
+.uploader-drop { position: relative; width: 100%; min-height: 168px; padding: 20px; border: 1.5px dashed var(--border-strong); border-radius: 20px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+.uploader-drop i { width: 52px; height: 52px; margin-bottom: 6px; border-radius: 50%; background: var(--sunken); display: grid; place-items: center; }
+.uploader-drop b { font-size: 17px; font-weight: 600; }
+.uploader-drop small { font-size: 14px; color: var(--muted); }
+.uploader.is-busy .uploader-drop { display: none; }
+.uploader:has(.uploader-drop).is-busy { padding: 18px; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); }
+.kit .uploader-file { width: 100%; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); }
+.kit .uploader-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--sunken); color: var(--ink); display: grid; place-items: center; }
+.kit[data-theme="dark"] .uploader-icon { background: #262A31; color: #F2F2EC; }
+.kit .uploader[data-keep] .uploader-file { flex-wrap: nowrap; }
+.kit .uploader[data-keep] .uploader-actions { flex-basis: auto; }
+.kit .uploader-meta strong { font-size: 16px; }
+.kit .uploader-meta a { font-size: 14px; }
+.kit .uploader .btn { position: relative; height: 44px; }
+.kit .uploader-status { font-size: 14px; }
+.kit .uploader-progress { border-radius: 3px; }
+.sheet .uploader { margin-top: 12px; }
+.sheet .uploader-file { padding: 0; box-shadow: none; }
+.sheet .uploader-thumb { display: none; }
+.sheet .uploader .btn.btn { width: auto; margin: 0; }
+.in-pic { aspect-ratio: 16 / 10; border-radius: 16px; }
+/* quick check */
+.in-qs { display: grid; gap: 14px; }
+.in-q { display: grid; gap: 10px; }
+.in-q header { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 14px; color: var(--muted); }
+.in-ans { display: flex; align-items: center; gap: 10px; }
+.in-ans button { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: transparent; box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+.in-ans button[aria-pressed="true"] { background: #C5F82A; color: #15171C; box-shadow: none; }
+.in-ans .input { flex: 1; min-width: 0; }
+.in-hint { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.in-bar { display: flex; }
+.in-bar .btn { justify-content: center; }
+.btn.is-off, .btn.is-off:hover { background: var(--sunken); border-color: transparent; color: var(--muted); }
+.kit[data-theme="dark"] .btn.is-off, .kit[data-theme="dark"] .btn.is-off:hover { background: #1C2026; color: #9A9FAA; }
+/* ---------- Sheets ---------- */
+/* from the bottom on a phone, in the middle on a computer */
+.sheet { width: min(460px, 100vw); max-height: 92dvh; margin: auto; padding: 22px 20px 20px; border: 0; border-radius: 24px; background: var(--surface); color: var(--ink); overflow: auto; }
+.sheet::backdrop { background: rgba(0,0,0,.55); }
+.sheet h2 { margin-bottom: 14px; font-size: 20px; font-weight: 600; }
+.sheet p { font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.sheet p.in-hint { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.sheet label:not(.uploader-btn), .sheet .in-label { margin-top: 14px; }
+.sheet-say { margin-top: 10px; font-weight: 500; }
+.sheet-say:empty { display: none; }
+.sheet-say.is-bad { color: var(--bad-ink); }
+.in-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sheet .in-pair .btn.btn { position: relative; margin-top: 16px; padding: 0 8px; }
+.in-extras { list-style: none; margin: 12px 0 4px; }
+.in-extras li { min-height: 56px; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); }
+.in-extras svg { flex: none; }
+.is-uploading { opacity: .6; pointer-events: none; }
+.sheet .btn { width: 100%; height: 52px; margin-top: 14px; justify-content: center; }
+.sheet .btn + .btn { margin-top: 8px; }
+.sheet .is-group { background: none; box-shadow: none; margin: 0 -14px; border-radius: 0; }
+.sheet .is-group .k-row { min-height: 64px; }
+.sheet .is-group li + li .k-row::before { left: 80px; }
+.sheet .is-menu .k-row { min-height: 54px; } .sheet .is-menu li + li .k-row::before { left: 50px; }
+.sheet .k-row.is-bad { color: var(--bad-ink); } .sheet .k-row.is-bad svg { color: inherit; }
+.btn.is-bad, .btn.is-bad:hover { background: var(--bad); border-color: transparent; color: var(--bad-ink); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.picks button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--sunken); font-size: 15px; font-weight: 500; }
+.picks button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 880px) {
+  .in { padding: 12px 16px 24px; }
+  .sheet { margin-bottom: 0; width: 100vw; max-width: 100vw; border-radius: 24px 24px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .sheet[open] { animation: in-up .26s cubic-bezier(.2,.8,.2,1); } @keyframes in-up { from { transform: translateY(60px); opacity: 0; } }
+  .in-two[data-tab="lessons"] > .in-details, .in-two[data-tab="details"] > .in-lessons { display: none; }
+  .only-wide { display: none !important; }
 }
-@media (max-width: 700px) { .inst-hero { padding: 24px 20px 20px; } }
-.inst-hero .eyebrow { display: inline-block; margin-bottom: 12px; }
-.inst-hero h1 {
-  font-weight: 800;
-  font-size: clamp(34px, 5.4vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  margin-bottom: 10px;
+@media (min-width: 881px) {
+  .in { gap: 20px; padding-top: 24px; }
+  .in .k-top h1 { font-size: 28px; }
+  .in-sum { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .in-tabs, .only-phone { display: none !important; }
+  .in-two { grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; align-items: start; }
+  .in-two h2 { display: block; font-size: 19px; font-weight: 600; }
+  .in-sub { margin-bottom: 8px; }
+  .in-two .in-details > h2 { min-height: 44px; margin-bottom: 8px; display: flex; align-items: center; }
+  .in-cols { display: grid; padding: 0 16px; font-size: 14px; color: var(--muted); }
+  .in-cols, .in-rows .k-row { grid-template-columns: minmax(0, 1fr) 90px 90px 90px 80px 18px; gap: 14px; }
+  .in-form .in-bar { margin-top: 4px; }
+  .in-rows .k-row { display: grid; min-height: 76px; }
+  .in-rows .k-row > .in-name { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .in-rows .k-row > em { font-size: 15px; color: var(--ink); }
+  .in-rows small { display: none !important; }
+  .in-bar .btn { min-width: 200px; height: 50px; }
 }
-.inst-hero h1 .hl { padding: 0 0.18em; }
-.inst-hero p { font-size: 17px; color: var(--muted); max-width: 56ch; }
-.inst-hero .profile-nudge {
-  margin-top: 14px;
-  font-size: 14px;
-  color: var(--ink);
-  font-weight: 500;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-deep);
-  padding: 10px 14px;
-  border-radius: 12px;
-  display: inline-block;
-  max-width: none;
-}
-
-/* Instructor profile collapsible panel */
-.instructor-profile-panel {
-  max-width: var(--max-w);
-  margin: 0 auto 8px;
-  padding: 0 28px;
-}
-@media (max-width: 700px) { .instructor-profile-panel { padding: 0 20px; } }
-
-.profile-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 28px 30px;
-}
-@media (max-width: 600px) { .profile-card { padding: 22px 20px; } }
-.profile-card-head {
-  margin-bottom: 22px;
-}
-.profile-card-head h3 {
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-}
-.profile-card-head p {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.profile-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 4px;
-}
-@media (max-width: 600px) { .profile-grid { grid-template-columns: 1fr; } }
-
-.profile-choice-row {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-@media (max-width: 500px) { .profile-choice-row { grid-template-columns: 1fr; } }
-.profile-choice {
-  position: relative;
-  display: flex; flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px 14px 44px;
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  cursor: pointer;
-  transition: border-color .15s, background .15s;
-}
-.profile-choice:hover { border-color: var(--ink); }
-.profile-choice.active {
-  border-color: var(--ink);
-  background: var(--bg);
-}
-.profile-choice input[type="radio"] {
-  position: absolute;
-  top: 50%; left: 16px;
-  transform: translateY(-50%);
-  width: 18px; height: 18px;
-  accent-color: var(--ink);
-  cursor: pointer;
-}
-.profile-choice-title {
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: -0.01em;
-}
-.profile-choice-sub {
-  font-size: 13px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.profile-choice.active .profile-choice-sub {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-/* CSS for the multi-question quiz form (instructor side) */
-.quiz-q-row {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 18px;
-  margin-bottom: 12px;
-}
-.quiz-q-row-head {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 10px;
-}
-.quiz-q-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  
-  color: var(--muted);
-  font-weight: 600;
-}
-.quiz-q-remove {
-  background: transparent;
-  border: 1px solid var(--border);
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 13px;
-  display: grid; place-items: center;
-  transition: background .15s, color .15s;
-}
-.quiz-q-remove:hover {
-  background: var(--danger);
-  color: var(--surface);
-  border-color: var(--danger);
-}
-
-/* instructor home: stats, getting started, course status */
-.inst-stats { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.inst-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; }
-.inst-stat b { display: block; font-size: 30px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
-.inst-stat span { font-size: 13px; color: var(--muted); }
-.inst-stat small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-soft); }
-.inst-start { max-width: var(--max-w); margin: 8px auto 0; padding: 0 28px; }
-.inst-start > div { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
-.inst-start h2 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.inst-start h2 span { font-size: 13px; color: var(--muted); font-weight: 600; }
-.inst-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.inst-steps li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: var(--bg); font-size: 14px; line-height: 1.35; }
-.inst-steps li i { width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid var(--border-strong); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); }
-.inst-steps li.done { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--border-strong); }
-.inst-steps li.done i { background: var(--ink); border-color: var(--ink); color: var(--accent); }
-.inst-steps a, .inst-steps button { font: inherit; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-.inst-list-head { max-width: var(--max-w); margin: 0 auto; padding: 28px 28px 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.inst-list-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
-.inst-list-head span { font-size: 14px; color: var(--muted); }
-.tile-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-.tile-chip { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--sunken); color: var(--ink-soft); }
-.tile-chip.live { background: var(--accent); color: var(--ink); }
-.tile-chip.paid { background: var(--ink); color: var(--accent); }
-.tile-stats { font-size: 13px; color: var(--ink-soft); margin: -6px 0 14px; min-height: 18px; }
-@media (max-width: 960px) { .inst-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) {
-  .inst-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 20px 8px; }
-  .inst-start, .inst-list-head { padding-left: 20px; padding-right: 20px; }
-  .inst-steps { grid-template-columns: 1fr; }
-}
-
-.courses-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 8px 28px 64px;
-}
-@media (max-width: 940px) { .courses-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .courses-grid { grid-template-columns: 1fr; padding: 8px 20px 48px; } }
-
-.course-tile {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 22px;
-  display: flex; flex-direction: column;
-  cursor: pointer;
-  transition: transform .25s, box-shadow .25s;
-}
-.course-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-.course-tile-thumb {
-  width: 100%; aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  margin-bottom: 14px;
-  display: grid; place-items: center;
-  overflow: hidden;
-  font-size: 13px; font-weight: 600; color: var(--muted);
-}
-.course-tile-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.course-tile-thumb.has-img { background: var(--sunken); }
-.course-tile-thumb.v1:not(.has-img) { color: rgba(255,255,255,.6); }
-.course-tile-thumb.v0 { background: var(--accent); }
-.course-tile-thumb.v1 { background: var(--ink); }
-.course-tile-thumb.v2 { background: var(--sunken); }
-.course-tile-thumb.v3 { background: var(--bg); }
-.course-tile h3 { margin-bottom: 6px; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
-.course-tile .meta { font-size: 12px; color: var(--muted); font-family: var(--font-mono); margin-bottom: 14px; }
-.course-tile-actions { margin-top: auto; display: flex; gap: 8px; }
-
-.add-tile {
-  background: transparent;
-  border: 1.5px dashed var(--border);
-  border-radius: var(--radius-card);
-  padding: 22px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center;
-  cursor: pointer;
-  min-height: 240px;
-  color: var(--muted);
-  transition: all .15s;
-}
-.add-tile:hover { border-color: var(--ink); color: var(--ink); background: var(--surface); }
-.add-tile-plus {
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--accent);
-  display: grid; place-items: center;
-  font-size: 28px;
-  margin-bottom: 14px;
-}
-
-/* Editor */
-.editor-wrap {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 24px 28px 64px;
-}
-@media (max-width: 700px) { .editor-wrap { padding: 20px 20px 48px; } }
-
-.editor-bar {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
-  flex-wrap: wrap;
-}
-.editor-bar h2 {
-  font-weight: 800;
-  font-size: clamp(28px, 4vw, 44px);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  flex: 1;
-  min-width: 200px;
-}
-
-.editor-grid {
-  display: grid; grid-template-columns: 1fr 1.4fr; gap: 22px;
-  align-items: start;
-}
-@media (max-width: 980px) { .editor-grid { grid-template-columns: 1fr; } }
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 26px;
-}
-.panel h3 {
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-}
-.panel .lede {
-  font-size: 13px; margin-bottom: 18px;
-}
-
-/* Lessons list in editor */
-.lesson-row {
-  background: var(--bg);
-  border-radius: 16px;
-  padding: 14px 16px;
-  display: flex; gap: 12px; align-items: flex-start;
-  margin-bottom: 10px;
-}
-.lesson-row .num {
-  width: 28px; height: 28px;
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: 50%;
-  display: grid; place-items: center;
-  font-size: 12px; font-weight: 700;
-  flex-shrink: 0;
-}
-.lesson-row .body { flex: 1; min-width: 0; }
-.lesson-row .body .title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
-.lesson-row .body .type {
-  font-family: var(--font-mono); font-size: 11px;
-  color: var(--muted); 
-}
-.lesson-row .actions { display: flex; gap: 6px; }
-.icon-btn {
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: grid; place-items: center;
-  cursor: pointer;
-  font-size: 14px;
-  transition: all .15s;
-}
-.icon-btn:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.icon-btn.danger:hover { background: var(--danger); border-color: var(--danger); color: var(--surface); }
-
-/* Add lesson form */
-.add-lesson-card {
-  border-radius: 16px;
-  padding: 18px;
-  border: 1.5px dashed var(--border);
-  margin-top: 10px;
-}
-.lesson-type-tabs {
-  display: flex; gap: 6px; padding: 4px; background: var(--bg); border-radius: 999px;
-  width: fit-content; margin-bottom: 16px;
-}
-.lesson-type-tabs button {
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 13px; font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-}
-.lesson-type-tabs button.active { background: var(--ink); color: var(--surface); }
-
-/* Modal */
-.modal-back {
-  position: fixed; inset: 0;
-  background: rgba(10,10,10,0.5);
-  display: none;
-  z-index: 200;
-  padding: 20px;
-  align-items: center; justify-content: center;
-  backdrop-filter: blur(4px);
-}
-.modal-back.show { display: flex; animation: fade-in .2s ease-out; }
-.modal-back.show .modal { animation: dlg-in .26s cubic-bezier(.2,.8,.2,1); }
-.modal {
-  background: var(--surface);
-  border-radius: var(--radius-card);
-  padding: 32px;
-  max-width: 440px; width: 100%;
-  max-height: 90vh; overflow-y: auto;
-}
-.modal h3 { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
-.modal .lede { margin-bottom: 22px; }
-.role-checks { display: flex; flex-wrap: wrap; gap: 8px; }
-.role-check { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; background: var(--surface); }
-.role-check:has(input:checked) { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.role-check input { accent-color: var(--accent); }
-/* Dark theme: ink and lime panels keep their light-theme colours */
-:root[data-theme="dark"] :is(.inst-steps li.done i, .tile-chip.live, .tile-chip.paid, .course-tile-thumb.v0, .course-tile-thumb.v1, .add-tile-plus, .lesson-row .num) { --bg: #F6F6F2; --surface: #FFFFFF; --sunken: #EEEEE8; --ink: #15171C; --ink-soft: #464852; --muted: #6A6C75; --muted-soft: #9A9CA3; --border: #E4E4DE; --border-strong: #D6D6CF; --accent-soft: #EDFBC4; --danger: #D9412A; color-scheme: light; }
+@media (max-width: 880px) { .in-rows .in-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; } .in-rows .k-row > em { display: none; } .in-rows .k-row > svg { display: none; } }
 </style>
 </head>
-<body>
+<body class="app">
 
 <div class="page">
   <nav class="nav">
@@ -397,1166 +168,728 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <span>Delhi School of Retail</span>
     </a>
-    <ul class="nav-links">
-      <li><a href="courses.html">Courses (live)</a></li>
-      <li><a href="instructor.html" class="is-current">My courses</a></li>
-    </ul>
-    <div class="nav-cta">
-      <a href="login.html" class="btn btn-ghost">Sign in</a>
-      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span></button>
-    </div>
+    <ul class="nav-links"></ul>
+    <div class="nav-cta"></div>
   </nav>
-  <div class="mobile-menu">
-    <button class="mobile-close" aria-label="Close menu">✕</button>
-    <a href="index.html">Home</a>
-    <a href="courses.html">All courses</a>
-    <a href="instructor.html">My courses</a>
-    <button id="mobile-signout" class="btn btn-accent">Sign out</button>
-  </div>
+  <div class="mobile-menu"></div>
 
   <div id="root">
-    <div class="page-loader"><div class="spinner"></div></div>
+    <main class="in" aria-busy="true"><div class="k-wait" style="height:48px;border-radius:14px"></div><div class="k-wait" style="height:84px"></div><div class="k-wait" style="height:220px"></div></main>
   </div>
 
   <footer class="site-footer"></footer>
 </div>
 
-<!-- New course modal -->
-<div class="modal-back" id="new-course-modal">
-  <div class="modal">
-    <h3>New course</h3>
-    <p class="lede">Give it a title and category to start. You can add lessons next.</p>
-    <div class="field">
-      <label>Title</label>
-      <input class="input" id="nc-title" placeholder="Handling difficult customers" />
-    </div>
-    <div class="field">
-      <label>Category</label>
-      <input class="input" id="nc-category" list="category-list" maxlength="40" autocomplete="off" placeholder="Pick one or type a new category" />
-      <datalist id="category-list"></datalist>
-      <span class="hint">Type a new name to create a category.</span>
-    </div>
-    <div class="field">
-      <label>Short description</label>
-      <textarea class="textarea" id="nc-description" placeholder="One or two lines about what learners will get."></textarea>
-    </div>
-    <div class="row" style="justify-content: flex-end; gap: 8px; margin-top: 6px;">
-      <button class="btn btn-light" data-close-modal>Cancel</button>
-      <button class="btn btn-dark" id="nc-create">Create course</button>
-    </div>
-  </div>
-</div>
+<dialog class="sheet" id="sheet"></dialog>
+<div class="toast" id="toast"></div>
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261225-a';
-  paintNavEarly({ currentPage: 'instructor' });
-</script>
-<script type="module">
-  // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261225-a';
+  import { paintNavEarly, setupNav } from './js/util.js?v=20261226-a';
+  paintNavEarly({ currentPage: new URLSearchParams(location.search).has('me') ? 'instructor-me' : 'instructor' });
   setupNav();
 </script>
 <script type="module">
 import {
   auth, db,
   onAuthStateChanged, signOut,
-  doc, getDoc, setDoc, updateDoc, addDoc, collection,
+  doc, getDoc, updateDoc, addDoc, collection,
   query, where, orderBy, getDocs, serverTimestamp, deleteDoc
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, getQueryParam, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261225-a';
-import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261223-b';
+import { applyAuthToNav, escapeHtml, toast, icon, themeSeg, formatInr, DEFAULT_CATEGORIES, normalizeCategory, categoriesFrom, ROLES, LEVELS } from './js/util.js?v=20261226-a';
+import { coursePicture } from './js/course-look.js?v=20261225-a';
+import { mountUploaders, commitMediaChanges, discardMediaChanges, deleteMediaQuietly, uploadFile } from './js/upload.js?v=20261226-a';
 
-// Upload buttons are declared as [data-upload] slots in the rendered forms;
-// mount them whenever the editor re-renders.
+// Upload buttons are declared as [data-upload] slots in the screens; mount them whenever a screen is drawn
 new MutationObserver(() => mountUploaders()).observe(document.body, { childList: true, subtree: true });
 
-setupNav();
+const $ = (id) => document.getElementById(id);
+const root = $('root');
+const sheet = $('sheet');
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const lessonsOf = (c) => (Array.isArray(c?.lessons) ? c.lessons : []);
+const KIND = { video: ['play', 'Video'], pdf: ['doc', 'PDF'], quiz: ['help', 'Quick check'] };
+const kindOf = (l) => (KIND[l?.type] ? l.type : 'video');
 
 let user = null;
 let userDoc = null;
-let myCourses = [];
+let myCourses = null;     // newest first; null until loaded
+let courseStats = null;   // { [courseId]: { enrolled, completed } } from the server
+let course = null;        // the course that is open
+let tab = 'lessons';      // on phones a course shows its lessons or its details
+let ordering = false;
+let form = null;          // the lesson being written
 
+/* ============================================================
+   WHERE WE ARE. Every screen has an address, so the phone's Back button works:
+     (none)                      my courses
+     ?course=ID                  one course
+     ?course=ID&lesson=new-video a new lesson (new-video, new-pdf, new-quiz) or a lesson's id
+     ?me  ?me=profile            Me, and the profile form
+   ============================================================ */
+let shownAt = location.href;
+
+function go(q, { replace = false } = {}) {
+  const n = history.state?.n || 0;
+  history[replace ? 'replaceState' : 'pushState']({ n: replace ? n : n + 1 }, '', location.pathname + (q ? `?${q}` : ''));
+  return show();
+}
+/** One screen back, or to q when this screen was opened directly. */
+function back(q) {
+  if (history.state?.n) history.back();
+  else go(q, { replace: true });
+}
+
+window.addEventListener('popstate', () => {
+  const stay = () => history.pushState({ n: (history.state?.n || 0) + 1 }, '', shownAt);
+  // Back closes an open sheet first, and asks before throwing a half-written lesson away
+  if (sheet.open) { stay(); closeSheet(); return; }
+  if (isUnsaved()) { stay(); askLeave(); return; }
+  show();
+});
+window.addEventListener('beforeunload', (e) => { if (isUnsaved()) { e.preventDefault(); e.returnValue = ''; } });
+
+let turn = 0;
+async function show() {
+  const p = new URLSearchParams(location.search);
+  const mine = ++turn;
+  if (form) dropForm();
+  shownAt = location.href;
+  const me = p.has('me') || p.has('profile');
+  drawNav(me);
+  try {
+    if (me) return draw(p.get('me') === 'profile' || p.has('profile') ? profileHtml() : meHtml());
+    const id = p.get('course');
+    if (id) {
+      if (course?.id !== id) {
+        wait();
+        loadCategories();
+        const snap = await getDoc(doc(db, 'courses', id));
+        if (mine !== turn) return;
+        if (!snap.exists()) { toast('Course not found', 'error'); return go('', { replace: true }); }
+        course = { id: snap.id, ...snap.data(), lessons: lessonsOf(snap.data()) };
+        tab = 'lessons';
+        ordering = false;
+      }
+      const lesson = p.get('lesson');
+      return lesson ? openLesson(lesson) : draw(courseHtml());
+    }
+    if (!myCourses) { wait(); await loadCourses(); if (mine !== turn) return; }
+    draw(listHtml());
+    if (!courseStats) loadStats();
+  } catch (err) {
+    if (mine !== turn) return;
+    console.error('[instructor]', err.code, err.message);
+    draw(`<main class="in"><div class="empty"><h3>Couldn't load this page</h3><p>${escapeHtml(err.message)}</p><button class="btn btn-dark" data-do="retry" style="margin-top:16px">Try again</button></div></main>`);
+  }
+}
+function draw(html) { root.innerHTML = html; window.scrollTo(0, 0); }
+function wait() { root.innerHTML = '<main class="in" aria-busy="true"><div class="k-wait" style="height:48px;border-radius:14px"></div><div class="k-wait" style="height:84px"></div><div class="k-wait" style="height:220px"></div></main>'; }
+/** Draw the open screen again where it is, keeping the reader's place. */
+function redraw() { const y = window.scrollY; draw(courseHtml()); window.scrollTo(0, y); }
+
+function drawNav(me) {
+  applyAuthToNav(user, { role: 'instructor', currentPage: me ? 'instructor-me' : 'instructor', onSignOut: doSignOut });
+}
+async function doSignOut() {
+  await signOut(auth);
+  window.location.href = 'instructor-login.html';
+}
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) { window.location.href = 'instructor-login.html'; return; }
+  user = u;
+  let snap;
+  try { snap = await getDoc(doc(db, 'users', user.uid)); }
+  catch (err) { root.innerHTML = `<main class="in"><div class="empty"><h3>Couldn't load your account</h3><p>${escapeHtml(err.message)}</p></div></main>`; return; }
+  if (!snap.exists() || snap.data().role !== 'instructor') {
+    toast('You need an instructor account to open this page', 'error');
+    setTimeout(doSignOut, 1500);
+    return;
+  }
+  userDoc = snap.data();
+  show();
+});
+
+/* ============================================================
+   DATA
+   ============================================================ */
 // Categories offered in the category fields: the starters plus every one in use
 let knownCategories = [...DEFAULT_CATEGORIES];
 async function loadCategories() {
   try {
     const snap = await getDocs(collection(db, 'courses'));
     const used = categoriesFrom(snap.docs.map(d => d.data()));
-    knownCategories = [...new Set([...used, ...DEFAULT_CATEGORIES])];
-  } catch (err) {
-    console.warn('[categories]', err.message);
-  }
-  const list = document.getElementById('category-list');
-  if (list) list.innerHTML = knownCategories.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+    const have = new Set(used.map(c => c.toLowerCase()));
+    knownCategories = [...used, ...DEFAULT_CATEGORIES.filter(c => !have.has(c.toLowerCase()))];
+  } catch (err) { console.warn('[categories]', err.message); }
 }
-let view = 'list'; // 'list' | 'editor'
-let editingCourseId = null;
-let editingCourse = null;
-
-async function doSignOut() {
-  await signOut(auth);
-  window.location.href = 'instructor-login.html';
-}
-
-// modal
-const modal = document.getElementById('new-course-modal');
-modal.addEventListener('click', (e) => {
-  if (e.target === modal || e.target.matches('[data-close-modal]')) modal.classList.remove('show');
-});
-
-onAuthStateChanged(auth, async (u) => {
-  if (!u) { window.location.href = 'instructor-login.html'; return; }
-  user = u;
-  // Verify role
-  const snap = await getDoc(doc(db, 'users', user.uid));
-  if (!snap.exists() || snap.data().role !== 'instructor') {
-    toast('You need an instructor account to access this page', 'error');
-    setTimeout(async () => {
-      await signOut(auth);
-      window.location.href = 'instructor-login.html';
-    }, 1500);
-    return;
-  }
-  userDoc = snap.data();
-
-  applyAuthToNav(u, {
-    role: 'instructor',
-    currentPage: 'instructor',
-    onSignOut: doSignOut
-  });
-
-  // deep link to course editor via ?course=ID
-  const cid = getQueryParam('course');
-  if (cid) {
-    await openEditor(cid);
-  } else {
-    await loadCourses();
-  }
-});
 
 async function loadCourses() {
-  view = 'list';
-  editingCourseId = null;
-  editingCourse = null;
+  let snap;
   try {
-    let snap;
-    try {
-      snap = await getDocs(query(
-        collection(db, 'courses'),
-        where('instructorId', '==', user.uid),
-        orderBy('createdAt', 'desc')
-      ));
-    } catch {
-      snap = await getDocs(query(collection(db, 'courses'), where('instructorId', '==', user.uid)));
-    }
-    myCourses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    render();
-  } catch (err) {
-    console.error('[instructor load]', err.code, err.message, err);
-    const isPerm = err.code === 'permission-denied' || /insufficient permissions/i.test(err.message || '');
-    document.getElementById('root').innerHTML = `<div style="padding:40px"><div class="empty"><h3>Couldn't load</h3><p>${escapeHtml(err.message)}</p>${isPerm ? `<p style="margin-top:12px;font-size:13px;">Deploy the Firestore rules: <code style="background:var(--bg);padding:2px 6px;border-radius:4px;">firebase deploy --only firestore:rules</code></p>` : ''}</div></div>`;
+    snap = await getDocs(query(collection(db, 'courses'), where('instructorId', '==', user.uid), orderBy('createdAt', 'desc')));
+  } catch {
+    snap = await getDocs(query(collection(db, 'courses'), where('instructorId', '==', user.uid)));
   }
-}
-
-function render() {
-  if (view === 'editor' && editingCourse) return renderEditor();
-  renderList();
-}
-
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-}
-const lessonsOf = (c) => (Array.isArray(c?.lessons) ? c.lessons : []);
-let courseStats = null;   // { [courseId]: { enrolled, completed } } from the server
-
-/** Steps a new instructor works through; the card hides once all are done. */
-function startSteps() {
-  let previewed = false;
-  try { previewed = localStorage.getItem('dsr-inst-previewed') === '1'; } catch {}
-  const first = myCourses[0];
-  return [
-    { done: profileIsComplete(), html: '<button type="button" data-open-profile>Set up your profile</button> so learners know who made the course' },
-    { done: myCourses.length > 0, html: '<button type="button" data-new-course>Create your first course</button>' },
-    { done: myCourses.some(c => lessonsOf(c).length >= 3), html: 'Add at least 3 lessons, with a quiz' },
-    { done: myCourses.some(c => c.heroImageUrl), html: 'Add a course image' },
-    { done: previewed, html: first ? `<a href="course.html?id=${encodeURIComponent(first.id)}" data-preview>See your course as a learner</a>` : 'See your course as a learner' }
-  ];
-}
-
-function renderList() {
-  const root = document.getElementById('root');
-  const live = myCourses.filter(c => lessonsOf(c).length > 0).length;
-  const lessons = myCourses.reduce((n, c) => n + lessonsOf(c).length, 0);
-  const steps = startSteps();
-  const doneCount = steps.filter(x => x.done).length;
-  const name = (effectiveDisplayName() === 'Instructor' ? (user.displayName || '').split(' ')[0] : effectiveDisplayName()) || '';
-  root.innerHTML = `
-    <section class="inst-hero">
-      <span class="eyebrow">Instructor portal</span>
-      <h1>${greeting()}${name ? `, ${escapeHtml(name)}` : ''}</h1>
-      <p>Build and improve courses for retail teams across India.</p>
-      <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-        <button id="new-course-btn" class="btn btn-dark">New course</button>
-        <button id="toggle-profile-btn" class="btn btn-light">${profileIsComplete() ? 'Edit profile' : 'Set up your profile'}</button>
-        <a href="courses.html" class="btn btn-light">See the course catalogue</a>
-      </div>
-    </section>
-
-    <section class="inst-stats" aria-label="Your numbers">
-      <div class="inst-stat"><span>Courses</span><b>${myCourses.length}</b><small>${live} live · ${myCourses.length - live} draft${myCourses.length - live === 1 ? '' : 's'}</small></div>
-      <div class="inst-stat"><span>Lessons</span><b>${lessons}</b><small>Across all your courses</small></div>
-      <div class="inst-stat"><span>Learners</span><b id="st-enrolled">–</b><small>Joined your courses</small></div>
-      <div class="inst-stat"><span>Certificates</span><b id="st-completed">–</b><small>Learners who finished</small></div>
-    </section>
-
-    ${doneCount < steps.length ? `
-    <section class="inst-start" aria-labelledby="start-h">
-      <div>
-        <h2 id="start-h">Getting started <span>${doneCount} of ${steps.length} done</span></h2>
-        <ol class="inst-steps">${steps.map((x, i) => `<li class="${x.done ? 'done' : ''}"><i>${x.done ? '✓' : i + 1}</i><span>${x.html}</span></li>`).join('')}</ol>
-      </div>
-    </section>` : ''}
-
-    <div id="instructor-profile-panel" class="instructor-profile-panel" style="display: none;">
-      ${renderProfileForm()}
-    </div>
-
-    <div class="inst-list-head"><h2>Your courses</h2><span>Live courses have at least one lesson. Drafts stay hidden from learners until then.</span></div>
-    <div class="courses-grid">
-      ${myCourses.map((c, i) => renderCourseTile(c, i)).join('')}
-      <button class="add-tile" id="add-tile-btn">
-        <div class="add-tile-plus">+</div>
-        <div style="font-weight: 600;">Create a course</div>
-        <div style="font-size: 12px; margin-top: 4px;">Title, lessons, quiz — all from one screen.</div>
-      </button>
-    </div>
-  `;
-  document.getElementById('new-course-btn').addEventListener('click', openNewCourseModal);
-  document.getElementById('add-tile-btn').addEventListener('click', openNewCourseModal);
-  document.getElementById('toggle-profile-btn').addEventListener('click', toggleProfilePanel);
-  document.querySelector('[data-open-profile]')?.addEventListener('click', toggleProfilePanel);
-  document.querySelector('[data-new-course]')?.addEventListener('click', openNewCourseModal);
-  document.querySelectorAll('[data-preview]').forEach(a => a.addEventListener('click', (e) => {
-    e.stopPropagation();
-    try { localStorage.setItem('dsr-inst-previewed', '1'); } catch {}
-  }));
-  document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openEditor(b.dataset.edit);
-  }));
-  document.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', (e) => {
-    e.stopPropagation();
-    deleteCourse(b.dataset.delete);
-  }));
-  document.querySelectorAll('.course-tile').forEach(t => t.addEventListener('click', () => {
-    openEditor(t.dataset.id);
-  }));
-  wireProfileForm();
-  if (getQueryParam('profile') === '1') {
-    history.replaceState(null, '', 'instructor.html');
-    toggleProfilePanel();
-  }
-  paintStats();
-  if (!courseStats) loadStats();
+  myCourses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 }
 
 /** Learners and certificates per course, counted on the server (learners' records stay private). */
 async function loadStats() {
-  if (!myCourses.length) { courseStats = {}; paintStats(); return; }
+  if (!myCourses.length) return;
   try {
     const res = await fetch('/api/instructor/stats', { method: 'POST', headers: { Authorization: `Bearer ${await user.getIdToken()}` } });
     if (!res.ok) return;
     courseStats = (await res.json()).courses || {};
-    paintStats();
-  } catch (err) {
-    console.warn('[instructor stats]', err.message);
-  }
+    if (!location.search && !sheet.open) { const y = window.scrollY; draw(listHtml()); window.scrollTo(0, y); }
+  } catch (err) { console.warn('[instructor stats]', err.message); }
 }
 
-function paintStats() {
-  if (!courseStats) return;
-  const all = Object.values(courseStats);
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set('st-enrolled', all.reduce((n, x) => n + (x.enrolled || 0), 0));
-  set('st-completed', all.reduce((n, x) => n + (x.completed || 0), 0));
-  document.querySelectorAll('[data-tile-stats]').forEach(el => {
-    const x = courseStats[el.dataset.tileStats];
-    if (x) el.textContent = `${x.enrolled} learner${x.enrolled === 1 ? '' : 's'} · ${x.completed} finished`;
+/** Save some of the open course's fields. Throws when it didn't work. */
+async function saveCourse(update) {
+  await updateDoc(doc(db, 'courses', course.id), update);
+  Object.assign(course, update);
+  if (myCourses) myCourses = myCourses.map(c => (c.id === course.id ? { ...c, ...update } : c));
+}
+
+/** Learners see this name on courses. */
+function displayName() {
+  const u = userDoc || {};
+  return (u.displayChoice === 'company' && u.companyName) || u.instructorName || u.displayName || 'Instructor';
+}
+const hasProfile = () => !!(userDoc?.instructorName || userDoc?.companyName || userDoc?.displayName);
+
+/* ============================================================
+   MY COURSES
+   ============================================================ */
+const chipHtml = (c) => (lessonsOf(c).length ? '<span class="k-chip is-done">Live</span>' : '<span class="k-chip">Draft</span>');
+
+/** What would make a course better, in order: [what to do, done?, where]. */
+function stepsFor(c) {
+  const lessons = lessonsOf(c), at = `course=${encodeURIComponent(c.id)}`;
+  return [
+    ['Add your name', hasProfile(), 'me=profile'],
+    ['Add a second lesson', lessons.length > 1, at],
+    ['Add a quick check', lessons.some(l => l.type === 'quiz'), `${at}&lesson=new-quiz`],
+    ['Write a one-line description', !!c.description, at, 'description'],
+    ['Say who it is for', !!c.roles?.length, at, 'roles']
+  ];
+}
+
+function listHtml() {
+  if (!myCourses.length) {
+    return `<main class="in in-form"><header class="k-top"><h1>My courses</h1></header>
+      <div class="hero in-first"><div class="hero-pic k-pic" style="background-image:url('/assets/scenes/lead.svg')"></div><div class="hero-in"><h2>Make your first course</h2><p>Give it a name, then add a short video, a PDF or a quick check.</p><button class="btn btn-accent btn-lg" data-do="new-course">${icon('plus', 22)}New course</button></div></div></main>`;
+  }
+  const sum = (key) => (courseStats ? myCourses.reduce((n, c) => n + (courseStats[c.id]?.[key] || 0), 0) : '–');
+  const live = myCourses.filter(c => lessonsOf(c).length).length;
+  // One nudge at a time, and only while someone is still finding their way
+  const first = live < 3 ? myCourses.find(c => stepsFor(c).some(s => !s[1])) : null;
+  const steps = first ? stepsFor(first) : [];
+  const next = steps.find(s => !s[1]);
+  const done = steps.filter(s => s[1]).length;
+  return `<main class="in">
+    <header class="k-top"><h1>My courses</h1><button class="btn btn-accent" data-do="new-course">${icon('plus', 20)}New course</button></header>
+    <div class="in-sum">
+      <div class="in-card k-nums"><div><b>${sum('enrolled')}</b><span>Learner${sum('enrolled') === 1 ? '' : 's'}</span></div><div><b>${sum('completed')}</b><span>Finished</span></div><div><b>${live}</b><span>Live</span></div></div>
+      ${next ? `<a class="in-card in-next" href="instructor.html?${next[2]}"${next[3] ? ` data-field="${next[3]}"` : ''}><span class="in-ring" style="--p:${done / steps.length * 100}" aria-hidden="true">${done}/${steps.length}</span><span class="k-rt"><b>${next[0]}</b><small>Next step for ${escapeHtml(first.title || 'your course')}</small></span>${icon('next', 18)}</a>` : ''}
+    </div>
+    <div>
+      <div class="in-cols" aria-hidden="true"><span>Course</span><span>Lessons</span><span>Learners</span><span>Finished</span></div>
+      <ul class="k-list is-group has-pics in-rows">${myCourses.map((c) => {
+        const n = lessonsOf(c).length, x = courseStats?.[c.id] || {}, known = !!courseStats;
+        return `<li><a class="k-row" href="instructor.html?course=${encodeURIComponent(c.id)}">
+          <span class="in-name"><span class="k-av k-pic" ${coursePicture(c, true)}></span><span class="k-rt"><b>${escapeHtml(c.title || 'Untitled course')}</b><small>${plural(n, 'lesson')}${x.enrolled ? ` · ${plural(x.enrolled, 'learner')}` : ''}</small></span></span>
+          <em>${n}</em><em>${known ? x.enrolled || 0 : '–'}</em><em>${known ? x.completed || 0 : '–'}</em><span>${chipHtml(c)}</span>${icon('next', 18)}</a></li>`;
+      }).join('')}</ul>
+    </div>
+    ${live < myCourses.length ? '<p class="in-hint">Learners can\'t see a draft. It goes live with its first lesson.</p>' : ''}
+  </main>`;
+}
+
+/* ============================================================
+   ONE COURSE
+   ============================================================ */
+const lessonKey = (l, i) => l.id || `at-${i}`;
+const rolesText = (ids = []) => (ids.length > 1 ? `${ids.length} roles` : ROLES.find(r => r.id === ids[0])?.label || '');
+
+function courseHtml() {
+  const c = course, lessons = c.lessons, n = lessons.length, x = courseStats?.[c.id];
+  const at = `instructor.html?course=${encodeURIComponent(c.id)}`;
+  const price = Math.round(Number(c.price) || 0);
+  const row = (key, label, value, todo = '') => `<li><button type="button" class="k-row" data-do="field" data-key="${key}"><span class="k-rt"><b>${label}</b></span>${key === 'picture'
+    ? `<span class="k-av k-pic" ${coursePicture(c)}></span>` : `<em${value ? '' : ' class="is-todo"'}>${escapeHtml(value || todo)}</em>`}${icon('next', 18)}</button></li>`;
+  const lessonRow = (l, i) => {
+    const k = kindOf(l), name = escapeHtml(l.title || 'Untitled lesson');
+    if (ordering) return `<li><div class="k-row"><span class="k-av" aria-hidden="true">${i + 1}</span><span class="k-rt"><b>${name}</b></span><span class="in-order">
+      <button type="button" data-do="move" data-i="${i}" data-by="-1" aria-label="Move ${name} up"${i ? '' : ' disabled'}>${icon('up', 20)}</button>
+      <button type="button" data-do="move" data-i="${i}" data-by="1" aria-label="Move ${name} down"${i < n - 1 ? '' : ' disabled'}>${icon('down', 20)}</button></span></div></li>`;
+    const about = [k === 'quiz' ? plural(questionsOf(l).length, 'question') : l.duration ? `${l.duration} min` : '', l.resources?.length ? `${l.resources.length} attached` : ''].filter(Boolean).join(', ');
+    return `<li><a class="k-row" href="${at}&lesson=${encodeURIComponent(lessonKey(l, i))}"><span class="k-av" aria-hidden="true">${icon(KIND[k][0], 22)}</span><span class="k-rt"><b>${name}</b><small>${KIND[k][1]}${about ? `, ${about}` : ''}</small></span>${icon('next', 18)}</a></li>`;
+  };
+  return `<main class="in">
+    <header class="k-top in-title">
+      <button type="button" class="k-ic" data-do="back" aria-label="Back to my courses">${icon('back')}</button>
+      <h1>${escapeHtml(c.title || 'Untitled course')}</h1>
+      <a class="btn btn-light only-wide" href="course.html?id=${encodeURIComponent(c.id)}">${icon('eye', 20)}View as learner</a>
+      <button type="button" class="k-ic" data-do="menu" aria-label="More">${icon('dots')}</button>
+    </header>
+    <div class="in-tabs" role="group" aria-label="Show">${[['lessons', `Lessons ${n}`], ['details', 'Details']].map(([k, label]) => `<button type="button" data-do="tab" data-tab="${k}" aria-pressed="${tab === k}">${label}</button>`).join('')}</div>
+    <div class="in-two" data-tab="${tab}">
+      <section class="in-lessons" aria-label="Lessons">
+        <div class="in-sub"><h2>Lessons</h2><span class="only-phone">${n ? `${chipHtml(c)} ${x ? plural(x.enrolled || 0, 'learner') : ''}` : 'Add a lesson to make it live'}</span>${n > 1 ? `<button type="button" class="in-link" data-do="order">${ordering ? 'Done' : 'Change order'}</button>` : ''}</div>
+        ${n ? `<ul class="k-list is-group has-pics">${lessons.map(lessonRow).join('')}</ul>`
+          : '<div class="in-card in-none"><b>No lessons yet</b><p class="in-hint">Start with a short video of 2 to 5 minutes.</p></div>'}
+        ${ordering ? '' : `<div class="dock in-bar"><button type="button" class="btn btn-accent btn-lg" data-do="add">${icon('plus', 22)}Add a lesson</button></div>`}
+      </section>
+      <section class="in-details" aria-label="Details"><h2>Details</h2><ul class="k-list is-group is-set">
+        ${row('picture', 'Picture')}${row('title', 'Name', c.title)}${row('description', 'Description', c.description, 'Add one line')}${row('category', 'Category', c.category, 'Choose')}
+        ${row('roles', 'For', rolesText(c.roles), 'Choose roles')}${row('level', 'Level', LEVELS.find(l => l.id === Number(c.level || 1))?.label)}${row('price', 'Price', price ? formatInr(price) : 'Free')}
+      </ul></section>
+    </div></main>`;
+}
+
+let orderSaves = Promise.resolve();
+function moveLesson(i, by) {
+  const to = i + by;
+  if (to < 0 || to >= course.lessons.length) return;
+  const id = course.id, list = [...course.lessons];
+  [list[i], list[to]] = [list[to], list[i]];
+  course.lessons = list;   // show it at once, save behind it, one save after the other
+  redraw();
+  (root.querySelector(`[data-do=move][data-i="${to}"][data-by="${by}"]:not(:disabled)`) || root.querySelector(`[data-do=move][data-i="${to}"]:not(:disabled)`))?.focus({ preventScroll: true });
+  orderSaves = orderSaves.then(async () => {
+    try { if (course?.id === id) await saveCourse({ lessons: list }); }
+    catch (err) { toast(`Order not saved. ${err.message}`, 'error'); course = null; show(); }
+  });
+}
+
+async function createCourse() {
+  const title = $('sf').value.trim();
+  if (!title) return say('Give the course a name');
+  const category = normalizeCategory($('sf-cat').value || picked()[0], knownCategories);
+  const button = busyButton('Creating…');
+  try {
+    const data = { title: title.slice(0, 80), category, description: '', heroImageUrl: '', instructorId: user.uid, instructorName: displayName(), lessons: [] };
+    const ref = await addDoc(collection(db, 'courses'), { ...data, createdAt: serverTimestamp() });
+    course = { id: ref.id, ...data };
+    if (myCourses) myCourses = [{ ...course }, ...myCourses];
+    tab = 'lessons';
+    ordering = false;
+    closeSheet();
+    go(`course=${encodeURIComponent(ref.id)}`);
+  } catch (err) { button.reset(); say(err.message); }
+}
+
+async function deleteCourse() {
+  const { id } = course;
+  const button = busyButton('Deleting…');
+  try {
+    const snap = await getDoc(doc(db, 'courses', id));
+    const saved = snap.exists() ? snap.data() : {};
+    await deleteDoc(doc(db, 'courses', id));
+    lessonsOf(saved).forEach(deleteLessonFiles);
+    if (saved.heroImageUrl) deleteMediaQuietly(saved.heroImageUrl);
+    if (myCourses) myCourses = myCourses.filter(c => c.id !== id);
+    course = null;
+    closeSheet();
+    toast('Course deleted', 'success');
+    back('');
+  } catch (err) { button.reset(); say(err.message); }
+}
+function deleteLessonFiles(l) {
+  if (l.bunnyUrl) deleteMediaQuietly(l.bunnyUrl);
+  (l.resources || []).filter(r => r.type === 'pdf').forEach(r => deleteMediaQuietly(r.url));
+}
+
+/* ============================================================
+   ONE LESSON
+   ============================================================ */
+const questionsOf = (l) => {
+  const quiz = l?.quiz || {};
+  return Array.isArray(quiz.questions) ? quiz.questions : quiz.question ? [{ question: quiz.question, optionA: quiz.optionA || '', optionB: quiz.optionB || '', correct: quiz.correct || 'A' }] : [];
+};
+const blankQuestion = () => ({ question: '', optionA: '', optionB: '', correct: 'A' });
+
+// Links and PDFs attached to the lesson
+let extras = [];               // the draft list
+let savedExtras = new Set();   // PDFs already saved on this lesson
+let extraDeletes = [];         // saved PDFs taken off in the form; deleted once the lesson is saved
+
+/** commit: the lesson was saved, so delete the PDFs taken off it; otherwise delete uploads that were never saved. */
+function resetExtras({ commit = false } = {}) {
+  if (commit) extraDeletes.forEach(deleteMediaQuietly);
+  else extras.filter(r => r.type === 'pdf' && !savedExtras.has(r.url)).forEach(r => deleteMediaQuietly(r.url));
+  extras = [];
+  savedExtras = new Set();
+  extraDeletes = [];
+}
+
+function openLesson(key) {
+  const isNew = /^new-(video|pdf|quiz)$/.exec(key);
+  const i = isNew ? null : course.lessons.findIndex((l, n) => lessonKey(l, n) === key);
+  if (i === -1) return go(`course=${encodeURIComponent(course.id)}`, { replace: true });
+  const old = isNew ? {} : course.lessons[i];
+  form = { i, type: isNew ? isNew[1] : kindOf(old), questions: questionsOf(old).map(q => ({ ...blankQuestion(), ...q })), file: '' };
+  if (form.type === 'quiz' && !form.questions.length) form.questions = [blankQuestion()];
+  extras = (old.resources || []).map(r => ({ ...r }));
+  savedExtras = new Set(extras.filter(r => r.type === 'pdf').map(r => r.url));
+  draw(lessonHtml(old));
+  form.saved = formState();
+  paintForm();
+}
+
+function lessonHtml(old) {
+  const { type, i } = form, name = KIND[type][1], isQuiz = type === 'quiz';
+  return `<main class="in in-form">
+    <header class="k-top"><button type="button" class="k-ic" data-do="back-course" aria-label="Back to the course">${icon('back')}</button><h1>${i === null ? 'New' : 'Edit'} ${type === 'pdf' ? 'PDF' : name.toLowerCase()}</h1></header>
+    ${isQuiz ? '' : `<div><input type="hidden" id="lf-url" value="${escapeHtml(old.bunnyUrl || '')}" /><input type="hidden" id="lf-duration" value="${escapeHtml(old.duration || '')}" />
+      <div data-upload="${type}" data-target="lf-url" data-title-from="lf-title" data-duration-target="lf-duration" data-keep data-hint="${type === 'pdf' ? 'Up to 50 MB' : 'MP4 or MOV, up to 4 GB'}"></div></div>`}
+    <div><label for="lf-title">Lesson name</label><input class="input" id="lf-title" maxlength="80" autocomplete="off" value="${escapeHtml(old.title || (isQuiz && i === null ? 'Quick check' : ''))}" placeholder="Dress code and grooming" /></div>
+    ${isQuiz ? '<div id="quiz-questions" class="in-qs"></div>'
+      : `<ul class="k-list is-group"><li><button type="button" class="k-row" data-do="length">${icon('clock', 22)}<span class="k-rt"><b>${type === 'pdf' ? 'Reading time' : 'Length'}</b></span><em id="length-now"></em>${icon('next', 18)}</button></li>
+         <li><button type="button" class="k-row" data-do="extras">${icon('clip', 22)}<span class="k-rt"><b>Checklist or link</b></span><em id="extras-now"></em>${icon('next', 18)}</button></li></ul>`}
+    <div class="dock in-bar"><button type="button" class="btn btn-accent btn-lg" id="add-lesson-btn" data-do="save-lesson">Save lesson</button></div>
+    ${i === null ? '' : '<button type="button" class="in-link is-bad" data-do="ask-delete-lesson">Delete this lesson</button>'}
+  </main>`;
+}
+
+function questionHtml(q, i) {
+  const answer = (o) => `<div class="in-ans"><button type="button" data-do="right" data-i="${i}" data-o="${o}" aria-pressed="${q.correct === o}" aria-label="Answer ${o} is right">${icon('check', 20)}</button>
+    <input class="input" data-q="${i}" data-key="option${o}" maxlength="120" autocomplete="off" aria-label="Question ${i + 1}, answer ${o}" value="${escapeHtml(q[`option${o}`])}" placeholder="${o === 'A' ? 'Greet with a smile' : 'Wait for them to ask'}" /></div>`;
+  return `<div class="in-card in-q"><header><span>Question ${i + 1}</span>${form.questions.length > 1 ? `<button type="button" class="in-link" data-do="drop-question" data-i="${i}">Remove</button>` : ''}</header>
+    <textarea class="input" rows="2" data-q="${i}" data-key="question" aria-label="Question ${i + 1}" placeholder="A customer walks in. What do you do first?">${escapeHtml(q.question)}</textarea>
+    ${answer('A')}${answer('B')}<p class="in-hint">Tap the circle beside the right answer.</p></div>`;
+}
+
+const isUploading = () => !!document.querySelector('.uploader.is-busy, .is-uploading');
+const formState = () => JSON.stringify([$('lf-title')?.value.trim(), $('lf-url')?.value, $('lf-duration')?.value, extras, form.questions]);
+const isUnsaved = () => !!form && (isUploading() || (form.saved !== undefined && formState() !== form.saved));
+
+/** Why the lesson can't be saved yet, or '' when it can. */
+function missing() {
+  if (form.type === 'quiz') {
+    const n = form.questions.findIndex(q => !q.question.trim() || !q.optionA.trim() || !q.optionB.trim());
+    if (n >= 0) return `Question ${n + 1} needs its text and both answers`;
+  } else {
+    if (isUploading()) return 'Wait for the upload to finish';
+    if (!$('lf-url').value) return `Choose a ${form.type === 'pdf' ? 'PDF' : 'video'} first`;
+  }
+  return $('lf-title').value.trim() ? '' : 'Give the lesson a name';
+}
+/** Bring the rows and the Save button up to date with what is filled in. */
+function paintForm() {
+  if (!form) return;
+  if (form.type === 'quiz' && !$('quiz-questions').children.length) $('quiz-questions').innerHTML = form.questions.map(questionHtml).join('') + `<button type="button" class="btn btn-light btn-lg" data-do="add-question">${icon('plus', 20)}Add a question</button>`;
+  if (form.type !== 'quiz') {
+    const mins = $('lf-duration').value;
+    $('length-now').textContent = mins ? `${mins} min` : form.type === 'video' ? 'Fills in by itself' : 'Optional';
+    $('extras-now').textContent = extras.length ? `${extras.length} added` : 'Optional';
+  }
+  $('add-lesson-btn').classList.toggle('is-off', !!missing());
+}
+function drawQuestions(focus) { $('quiz-questions').innerHTML = ''; paintForm(); if (focus) root.querySelector(focus)?.focus(); }
+
+/** Throw the draft away: uploads that were never saved are deleted, saved files stay. */
+function dropForm() {
+  discardMediaChanges(root);
+  resetExtras();
+  form = null;
+}
+function askLeave() {
+  openSheet(`<h2>Leave without saving?</h2><p>${isUploading() ? 'The upload will stop and this lesson will be lost.' : 'What you changed in this lesson will be lost.'}</p>
+    <button type="button" class="btn btn-accent btn-lg" data-do="close">Keep editing</button><button type="button" class="btn btn-light btn-lg" data-do="leave">Leave</button>`);
+}
+function leaveLesson() { if (isUnsaved()) askLeave(); else back(`course=${encodeURIComponent(course.id)}`); }
+
+async function saveLesson() {
+  const why = missing();
+  if (why) return toast(why, 'error');
+  const lesson = { ...(form.i === null ? { id: 'l_' + Math.random().toString(36).slice(2, 10) } : course.lessons[form.i]), type: form.type, title: $('lf-title').value.trim() };
+  if (form.type === 'quiz') {
+    lesson.quiz = { questions: form.questions.map(q => ({ question: q.question.trim(), optionA: q.optionA.trim(), optionB: q.optionB.trim(), correct: q.correct })) };
+    ['bunnyUrl', 'duration', 'resources'].forEach(k => delete lesson[k]);
+  } else {
+    lesson.bunnyUrl = $('lf-url').value.trim();
+    if (extras.length) lesson.resources = extras.map(r => ({ ...r })); else delete lesson.resources;
+    const mins = Number($('lf-duration').value);
+    if (mins > 0) lesson.duration = mins; else delete lesson.duration;
+    delete lesson.quiz;
+  }
+  const button = $('add-lesson-btn');
+  button.disabled = true;
+  button.textContent = 'Saving…';
+  try {
+    await saveCourse({ lessons: form.i === null ? [...course.lessons, lesson] : course.lessons.map((l, i) => (i === form.i ? lesson : l)) });
+  } catch (err) {
+    button.disabled = false;
+    button.textContent = 'Save lesson';
+    return toast(err.message, 'error');
+  }
+  commitMediaChanges(root);
+  resetExtras({ commit: true });
+  form = null;
+  tab = 'lessons';
+  toast('Lesson saved', 'success');
+  back(`course=${encodeURIComponent(course.id)}`);
+}
+
+async function deleteLesson() {
+  const lesson = course.lessons[form.i];
+  const button = busyButton('Deleting…');
+  try { await saveCourse({ lessons: course.lessons.filter((_, i) => i !== form.i) }); }
+  catch (err) { button.reset(); return say(err.message); }
+  dropForm();
+  deleteLessonFiles(lesson);
+  closeSheet();
+  toast('Lesson deleted', 'success');
+  back(`course=${encodeURIComponent(course.id)}`);
+}
+
+/* ---- links and PDFs that go with the lesson */
+function extrasHtml() {
+  return `<h2>Checklist or link</h2><p>Learners can open these from the lesson.</p>
+    ${extras.length ? `<ul class="in-extras">${extras.map((r, i) => {
+      let where = 'PDF';
+      if (r.type !== 'pdf') { try { where = new URL(r.url).hostname.replace(/^www\./, ''); } catch { where = 'Link'; } }
+      return `<li>${icon(r.type === 'pdf' ? 'doc' : 'link', 22)}<span class="k-rt"><b>${escapeHtml(r.title)}</b><small>${escapeHtml(where)}</small></span><button type="button" class="in-link" data-do="drop-extra" data-i="${i}" aria-label="Remove ${escapeHtml(r.title)}">Remove</button></li>`;
+    }).join('')}</ul>` : ''}
+    <label for="res-title">Name</label><input class="input" id="res-title" maxlength="80" autocomplete="off" placeholder="Store opening checklist" />
+    <label for="res-url">Link</label><input class="input" id="res-url" maxlength="500" inputmode="url" autocomplete="off" placeholder="https://" />
+    <div class="in-pair"><label class="btn btn-light btn-lg uploader-btn"><input type="file" id="res-pdf" accept="application/pdf" class="sr-only" /><span>Upload a PDF</span></label><button type="button" class="btn btn-dark btn-lg" data-do="add-link">Add link</button></div>
+    <p class="sheet-say" id="sheet-say" role="status"></p>`;
+}
+function drawExtras() { if (sheet.open && $('res-url')) sheet.innerHTML = extrasHtml(); paintForm(); }
+function addLink() {
+  let url = $('res-url').value.trim();
+  if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+  let host;
+  try { host = new URL(url).hostname; if (!host.includes('.')) throw 0; } catch { return say('Enter a full link, like https://example.com'); }
+  if (extras.length >= 10) return say('Up to 10 per lesson');
+  extras.push({ type: 'link', title: $('res-title').value.trim().slice(0, 80) || host.replace(/^www\./, ''), url: url.slice(0, 500) });
+  drawExtras();
+}
+async function addPdf(input) {
+  const file = input.files?.[0], mine = form;
+  input.value = '';
+  if (!file) return;
+  if (extras.length >= 10) return say('Up to 10 per lesson');
+  if (file.size > 50 * 1024 * 1024) return say('That PDF is over 50 MB');
+  const label = input.closest('label'), title = $('res-title').value.trim().slice(0, 80) || file.name.replace(/\.pdf$/i, '').slice(0, 80);
+  label.classList.add('is-uploading');
+  try {
+    const url = await uploadFile(file, 'pdf', p => say(`Uploading ${Math.round(p * 100)}%`, true));
+    if (form !== mine) return deleteMediaQuietly(url);   // the lesson was left meanwhile
+    extras.push({ type: 'pdf', title, url });
+    drawExtras();
+    say('Added. Save the lesson to keep it.', true);
+  } catch (err) { label.classList.remove('is-uploading'); say(err.message); }
+}
+
+/* ============================================================
+   SHEETS: one small question at a time
+   ============================================================ */
+let onSave = null;
+function openSheet(html, save = null) {
+  sheet.innerHTML = html + (html.includes('id="sheet-say"') ? '' : '<p class="sheet-say" id="sheet-say" role="alert"></p>');
+  onSave = save;
+  if (!sheet.open) sheet.showModal();
+  sheet.querySelector('.input')?.focus();
+}
+function closeSheet() {
+  if (sheet.querySelector('.is-busy, .is-uploading')) { say('Wait for the upload to finish'); return false; }
+  sheet.close();
+  return true;
+}
+sheet.addEventListener('cancel', (e) => { e.preventDefault(); closeSheet(); });
+sheet.addEventListener('close', () => { if (sheet.open) return; discardMediaChanges(sheet); sheet.innerHTML = ''; onSave = null; });
+/** A message inside the open sheet (a toast would be hidden behind it). */
+function say(text, calm = false) {
+  const p = $('sheet-say');
+  if (!sheet.open || !p) return calm ? null : toast(text, 'error');
+  p.textContent = text;
+  p.classList.toggle('is-bad', !calm);
+}
+function busyButton(text) {
+  const b = sheet.querySelector('[data-do=ok]') || {}, was = b.innerHTML;
+  b.disabled = true;
+  b.textContent = text;
+  return { reset() { b.disabled = false; b.innerHTML = was; } };
+}
+
+const ok = (label = 'Save', cls = 'btn-accent') => `<button type="button" class="btn ${cls} btn-lg" data-do="ok">${label}</button>`;
+const keep = (label = 'Keep it') => `<button type="button" class="btn btn-light btn-lg" data-do="close">${label}</button>`;
+const picks = (list, on, many = false) => `<div class="picks"${many ? ' data-many' : ''}>${list.map(([id, label]) => `<button type="button" data-pick="${escapeHtml(id)}" aria-pressed="${on.includes(id)}">${escapeHtml(label)}</button>`).join('')}</div>`;
+const picked = () => [...sheet.querySelectorAll('[data-pick][aria-pressed=true]')].map(b => b.dataset.pick);
+const catPicks = (now) => `${picks(knownCategories.slice(0, 10).map(c => [c, c]), [knownCategories.find(c => c.toLowerCase() === (now || '').toLowerCase()) || ''])}
+  <label for="sf-cat">Or a new one</label><input class="input" id="sf-cat" maxlength="40" autocomplete="off" placeholder="Type a name" />`;
+
+const picHtml = (c) => `<div class="in-pic k-pic" id="pic-now" ${coursePicture(c)}></div>`;
+
+/** Each detail of a course: what its sheet shows, and what it saves. */
+const FIELDS = {
+  title: (c) => [`<h2>Name</h2><input class="input" id="sf" aria-label="Name" maxlength="80" autocomplete="off" value="${escapeHtml(c.title || '')}" />`,
+    () => { const title = $('sf').value.trim(); if (!title) throw new Error('Give the course a name'); return { title }; }],
+  description: (c) => [`<h2>Description</h2><textarea class="input" id="sf" aria-label="Description" rows="3" maxlength="300" placeholder="What to do, say and wear in your first week">${escapeHtml(c.description || '')}</textarea><p class="in-hint">One or two lines. Learners see it on the course card.</p>`,
+    () => ({ description: $('sf').value.trim() })],
+  category: (c) => [`<h2>Category</h2>${catPicks(c.category)}<p class="in-hint">The category also picks the store drawing.</p>`,
+    () => ({ category: normalizeCategory($('sf-cat').value || picked()[0] || c.category, knownCategories) })],
+  roles: (c) => [`<h2>Who is it for?</h2>${picks(ROLES.map(r => [r.id, r.label]), c.roles || [], true)}<p class="in-hint">It appears in the learning path of each role you choose.</p>`,
+    () => ({ roles: picked() })],
+  level: (c) => [`<h2>Level</h2>${picks(LEVELS.map(l => [String(l.id), l.label]), [String(Number(c.level) || 1)])}<p class="in-hint">Learners see Starter courses first.</p>`,
+    () => ({ level: Number(picked()[0]) || 1 })],
+  price: (c) => [`<h2>Price in ₹</h2><input class="input" id="sf" aria-label="Price in rupees" type="number" min="0" max="100000" step="1" inputmode="numeric" value="${Math.max(0, Math.round(Number(c.price) || 0))}" /><p class="in-hint">0 means free. Learners pay once for 12 months. Buying opens once online payment is switched on.</p>`,
+    () => ({ price: Math.min(100000, Math.max(0, Math.round(Number($('sf').value) || 0))) })],
+  picture: (c) => [`<h2>Picture</h2>${picHtml(c)}<input type="hidden" id="ed-hero" value="${escapeHtml(c.heroImageUrl || '')}" /><div data-upload="image" data-target="ed-hero"></div><p class="in-hint">Your own photo replaces the store drawing. Wide photos work best, up to 10 MB.</p>`,
+    () => ({ heroImageUrl: $('ed-hero').value.trim() })]
+};
+function openField(key) {
+  const [html, read] = FIELDS[key](course);
+  openSheet(html + ok(), async () => {
+    if (sheet.querySelector('.is-busy')) return say('Wait for the upload to finish');
+    let update;
+    try { update = read(); } catch (err) { return say(err.message); }
+    const button = busyButton('Saving…');
+    try { await saveCourse(update); } catch (err) { button.reset(); return say(err.message); }
+    commitMediaChanges(sheet);
+    closeSheet();
+    redraw();
+    toast('Saved', 'success');
   });
 }
 
 /* ============================================================
-   INSTRUCTOR PROFILE
-   Stored on users/{uid}:
-     instructorName  — personal name
-     companyName     — company/org name
-     displayChoice   — 'name' | 'company'  (which to use as instructor name on courses)
-     companyLogoUrl  — URL to a logo image (any HTTPS host)
-     bio             — short text (max 280 chars)
+   ME
+   Stored on users/{uid}: instructorName, companyName, displayChoice ('name' | 'company'), companyLogoUrl, bio
    ============================================================ */
-function profileIsComplete() {
-  if (!userDoc) return false;
-  // Profile is "complete" if at least one display name is set
-  return !!(userDoc.instructorName || userDoc.companyName || userDoc.displayName);
+const logoHtml = () => (userDoc.companyLogoUrl ? `<span class="in-face k-pic" style="background-image:url('${escapeHtml(userDoc.companyLogoUrl)}')"></span>` : `<span class="in-face" aria-hidden="true">${escapeHtml(displayName()[0]?.toUpperCase() || 'I')}</span>`);
+function meHtml() {
+  const row = (href, ic, label) => `<li><a class="k-row" href="${href}">${icon(ic, 22)}<span class="k-rt"><b>${label}</b></span>${icon('next', 18)}</a></li>`;
+  return `<main class="in in-form set"><header class="k-top"><h1>Me</h1></header>
+    <div class="in-who">${logoHtml()}<div><b>${escapeHtml(displayName())}</b><p>Shown on your courses</p></div></div>
+    <ul class="k-list is-group">${row('instructor.html?me=profile', 'user', 'Name, logo and bio')}${row('contact.html?topic=instructor', 'help', 'Help')}
+      <li><button type="button" class="k-row" data-do="sign-out">${icon('out', 22)}<span class="k-rt"><b>Sign out</b></span></button></li></ul>
+    <div><p class="in-label">Appearance</p>${themeSeg()}</div></main>`;
 }
 
-function effectiveDisplayName() {
-  if (!userDoc) return 'Instructor';
-  if (userDoc.displayChoice === 'company' && userDoc.companyName) return userDoc.companyName;
-  if (userDoc.instructorName) return userDoc.instructorName;
-  if (userDoc.displayName) return userDoc.displayName;
-  return 'Instructor';
+function profileHtml() {
+  const u = userDoc;
+  return `<main class="in in-form"><header class="k-top"><button type="button" class="k-ic" data-do="back-me" aria-label="Back">${icon('back')}</button><h1>Name, logo and bio</h1></header>
+    <div><label for="pf-name">Your name</label><input class="input" id="pf-name" maxlength="80" value="${escapeHtml(u.instructorName || u.displayName || '')}" placeholder="Priya Sharma" /></div>
+    <div><label for="pf-company">Company or school</label><input class="input" id="pf-company" maxlength="80" value="${escapeHtml(u.companyName || '')}" placeholder="Optional" /></div>
+    <div><p class="in-label">Show on new courses</p>${picks([['name', 'My name'], ['company', 'Company or school']], [u.displayChoice === 'company' ? 'company' : 'name'])}</div>
+    <div><p class="in-label">Logo</p><input type="hidden" id="pf-logo" value="${escapeHtml(u.companyLogoUrl || '')}" /><div data-upload="image" data-target="pf-logo"></div></div>
+    <div><label for="pf-bio">Short bio</label><textarea class="input" id="pf-bio" rows="3" maxlength="280" placeholder="Optional. A line or two about you.">${escapeHtml(u.bio || '')}</textarea></div>
+    <div class="dock in-bar"><button type="button" class="btn btn-accent btn-lg" id="save-profile-btn" data-do="save-profile">Save</button></div></main>`;
 }
 
-function toggleProfilePanel() {
-  const panel = document.getElementById('instructor-profile-panel');
-  if (!panel) return;
-  const isOpen = panel.style.display !== 'none';
-  panel.style.display = isOpen ? 'none' : 'block';
-  document.getElementById('toggle-profile-btn').textContent =
-    isOpen ? (profileIsComplete() ? 'Edit profile' : 'Set up your profile') : 'Hide profile';
-  if (!isOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-function renderProfileForm() {
-  const u = userDoc || {};
-  const choice = u.displayChoice || 'name';
-  return `
-    <div class="profile-card">
-      <div class="profile-card-head">
-        <div>
-          <h3>Your instructor profile</h3>
-          <p>This is what learners see on your course pages.</p>
-        </div>
-      </div>
-
-      <div class="profile-grid">
-        <div class="field">
-          <label>Your name</label>
-          <input class="input" id="pf-name" value="${escapeHtml(u.instructorName || u.displayName || '')}" placeholder="e.g. Priya Sharma" maxlength="80" />
-          <span class="hint">Your personal name. Visible on courses if you choose "Use my name" below.</span>
-        </div>
-        <div class="field">
-          <label>Company / organisation</label>
-          <input class="input" id="pf-company" value="${escapeHtml(u.companyName || '')}" placeholder="e.g. Bharat Retail Academy" maxlength="80" />
-          <span class="hint">Optional. Use this if you teach on behalf of a company or training institute.</span>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Display on courses as</label>
-        <div class="profile-choice-row">
-          <label class="profile-choice ${choice === 'name' ? 'active' : ''}">
-            <input type="radio" name="pf-choice" value="name"${choice === 'name' ? ' checked' : ''} />
-            <span class="profile-choice-title">My name</span>
-            <span class="profile-choice-sub" id="pf-preview-name">${escapeHtml(u.instructorName || u.displayName || 'e.g. Priya Sharma')}</span>
-          </label>
-          <label class="profile-choice ${choice === 'company' ? 'active' : ''}">
-            <input type="radio" name="pf-choice" value="company"${choice === 'company' ? ' checked' : ''} />
-            <span class="profile-choice-title">Company name</span>
-            <span class="profile-choice-sub" id="pf-preview-company">${escapeHtml(u.companyName || 'e.g. Bharat Retail Academy')}</span>
-          </label>
-        </div>
-        <span class="hint">Note: this only applies to courses you create after saving. To change the display name on existing courses, edit each course individually.</span>
-      </div>
-
-      <div class="field">
-        <label>Company logo <span class="hint">(optional)</span></label>
-        <input type="hidden" id="pf-logo" value="${escapeHtml(u.companyLogoUrl || '')}" />
-        <div data-upload="image" data-target="pf-logo"></div>
-        <span class="hint">PNG, JPG or WebP, up to 10 MB. Leave it out if you don't have one.</span>
-      </div>
-
-      <div class="field">
-        <label>Short bio <span class="hint">(optional, max 280 chars)</span></label>
-        <textarea class="textarea" id="pf-bio" maxlength="280" placeholder="A few sentences about you or your company. Visible to learners.">${escapeHtml(u.bio || '')}</textarea>
-        <span class="hint" id="pf-bio-count">${(u.bio || '').length} / 280</span>
-      </div>
-
-      <button class="btn btn-dark" id="save-profile-btn">Save profile</button>
-    </div>
-  `;
-}
-
-function wireProfileForm() {
-  const saveBtn = document.getElementById('save-profile-btn');
-  if (!saveBtn) return;
-  saveBtn.addEventListener('click', saveInstructorProfile);
-
-  // Live preview of the display-name choice
-  const nameInput = document.getElementById('pf-name');
-  const companyInput = document.getElementById('pf-company');
-  const previewName = document.getElementById('pf-preview-name');
-  const previewCompany = document.getElementById('pf-preview-company');
-  nameInput?.addEventListener('input', () => {
-    if (previewName) previewName.textContent = nameInput.value || 'e.g. Priya Sharma';
-  });
-  companyInput?.addEventListener('input', () => {
-    if (previewCompany) previewCompany.textContent = companyInput.value || 'e.g. Bharat Retail Academy';
-  });
-
-  // Highlight active radio
-  document.querySelectorAll('input[name="pf-choice"]').forEach(r => {
-    r.addEventListener('change', () => {
-      document.querySelectorAll('.profile-choice').forEach(el => el.classList.remove('active'));
-      r.closest('.profile-choice')?.classList.add('active');
-    });
-  });
-
-  // Bio character count
-  const bioField = document.getElementById('pf-bio');
-  const bioCount = document.getElementById('pf-bio-count');
-  bioField?.addEventListener('input', () => {
-    if (bioCount) bioCount.textContent = `${bioField.value.length} / 280`;
-  });
-}
-
-async function saveInstructorProfile() {
-  if (!user) return;
-  const btn = document.getElementById('save-profile-btn');
-  btn.disabled = true; btn.textContent = 'Saving…';
-
-  // Collect + validate
-  const instructorName = document.getElementById('pf-name').value.trim().slice(0, 80);
-  const companyName = document.getElementById('pf-company').value.trim().slice(0, 80);
-  const choiceEl = document.querySelector('input[name="pf-choice"]:checked');
-  const displayChoice = choiceEl ? choiceEl.value : 'name';
-  const companyLogoUrl = document.getElementById('pf-logo').value.trim().slice(0, 500);
-  const bio = document.getElementById('pf-bio').value.trim().slice(0, 280);
-
-  // Sanity validation
-  if (displayChoice === 'name' && !instructorName) {
-    toast('Add your name first, or switch the display choice to "Company name"', 'error');
-    btn.disabled = false; btn.textContent = 'Save profile';
-    return;
-  }
-  if (displayChoice === 'company' && !companyName) {
-    toast('Add your company name first, or switch the display choice to "My name"', 'error');
-    btn.disabled = false; btn.textContent = 'Save profile';
-    return;
-  }
-  if (companyLogoUrl && !/^https?:\/\//i.test(companyLogoUrl)) {
-    toast('Logo URL must start with https://', 'error');
-    btn.disabled = false; btn.textContent = 'Save profile';
-    return;
-  }
-
+async function saveProfile() {
+  if (isUploading()) return toast('Wait for the upload to finish', 'error');
+  const update = {
+    instructorName: $('pf-name').value.trim().slice(0, 80),
+    companyName: $('pf-company').value.trim().slice(0, 80),
+    displayChoice: root.querySelector('[data-pick][aria-pressed=true]')?.dataset.pick || 'name',
+    companyLogoUrl: $('pf-logo').value.trim().slice(0, 500),
+    bio: $('pf-bio').value.trim().slice(0, 280)
+  };
+  if (update.displayChoice === 'name' && !update.instructorName) return toast('Add your name first', 'error');
+  if (update.displayChoice === 'company' && !update.companyName) return toast('Add your company or school first', 'error');
+  const button = $('save-profile-btn');
+  button.disabled = true;
   try {
-    const update = {
-      instructorName,
-      companyName,
-      displayChoice,
-      companyLogoUrl,
-      bio
-    };
     await updateDoc(doc(db, 'users', user.uid), update);
     Object.assign(userDoc, update);
-    commitMediaChanges(document.getElementById('pf-logo').parentElement);
-    toast('Profile saved', 'success');
-    btn.disabled = false; btn.textContent = 'Save profile';
-  } catch (err) {
-    console.error('[profile save]', err.code, err.message);
-    toast(err.message || 'Could not save profile', 'error');
-    btn.disabled = false; btn.textContent = 'Save profile';
-  }
-}
-
-function renderCourseTile(c, i) {
-  const v = `v${i % 4}`;
-  const lessonCount = lessonsOf(c).length;
-  const price = Math.round(Number(c.price) || 0);
-  return `
-    <div class="course-tile" data-id="${escapeHtml(c.id)}">
-      <div class="course-tile-thumb ${v}${c.heroImageUrl ? ' has-img' : ''}">${c.heroImageUrl
-        ? `<img src="${escapeHtml(c.heroImageUrl)}" alt="" loading="lazy" />`
-        : 'Add a course image'}</div>
-      <div class="tile-chips">
-        ${lessonCount ? '<span class="tile-chip live">Live</span>' : '<span class="tile-chip">Draft</span>'}
-        ${price ? `<span class="tile-chip paid">₹${price.toLocaleString('en-IN')}</span>` : '<span class="tile-chip">Free</span>'}
-      </div>
-      <h3 class="h3">${escapeHtml(c.title)}</h3>
-      <div class="meta">${escapeHtml(c.category || 'General')} · ${lessonCount} lesson${lessonCount === 1 ? '' : 's'}</div>
-      <div class="tile-stats" data-tile-stats="${escapeHtml(c.id)}"></div>
-      <div class="course-tile-actions">
-        <button class="btn btn-dark btn-sm" data-edit="${escapeHtml(c.id)}">Edit</button>
-        <a class="btn btn-light btn-sm" href="course.html?id=${encodeURIComponent(c.id)}" data-preview>View as learner</a>
-        <button class="btn btn-light btn-sm" data-delete="${escapeHtml(c.id)}" aria-label="Delete ${escapeHtml(c.title)}">Delete</button>
-      </div>
-    </div>
-  `;
-}
-
-function openNewCourseModal() {
-  document.getElementById('nc-title').value = '';
-  document.getElementById('nc-description').value = '';
-  document.getElementById('nc-category').value = '';
-  loadCategories();
-  document.getElementById('nc-create').onclick = createCourse;
-  modal.classList.add('show');
-  setTimeout(() => document.getElementById('nc-title').focus(), 50);
-}
-
-async function createCourse() {
-  const title = document.getElementById('nc-title').value.trim();
-  const category = normalizeCategory(document.getElementById('nc-category').value, knownCategories);
-  const description = document.getElementById('nc-description').value.trim();
-  if (!title) { toast('Title is required', 'error'); return; }
-
-  const btn = document.getElementById('nc-create');
-  btn.disabled = true; btn.textContent = 'Creating…';
-  try {
-    const ref = await addDoc(collection(db, 'courses'), {
-      title, category, description,
-      heroImageUrl: '',
-      instructorId: user.uid,
-      instructorName: effectiveDisplayName(),
-      lessons: [],
-      createdAt: serverTimestamp()
-    });
-    toast('Course created', 'success');
-    modal.classList.remove('show');
-    await openEditor(ref.id);
-  } catch (err) {
-    toast(err.message, 'error');
-    btn.disabled = false; btn.textContent = 'Create course';
-  }
-}
-
-async function deleteCourse(id) {
-  if (!confirm('Delete this course? Its videos, PDFs and image are deleted too. This cannot be undone.')) return;
-  try {
-    const snap = await getDoc(doc(db, 'courses', id));
-    const course = snap.exists() ? snap.data() : {};
-    await deleteDoc(doc(db, 'courses', id));
-    (course.lessons || []).forEach(l => {
-      if (l.bunnyUrl) deleteMediaQuietly(l.bunnyUrl);
-      (l.resources || []).filter(r => r.type === 'pdf').forEach(r => deleteMediaQuietly(r.url));
-    });
-    if (course.heroImageUrl) deleteMediaQuietly(course.heroImageUrl);
-    toast('Course deleted', 'success');
-    await loadCourses();
-  } catch (err) {
-    toast(err.message, 'error');
-  }
-}
-
-async function openEditor(id) {
-  loadCategories();
-  view = 'editor';
-  editingCourseId = id;
-  document.getElementById('root').innerHTML = `<div class="page-loader"><div class="spinner"></div></div>`;
-  try {
-    const snap = await getDoc(doc(db, 'courses', id));
-    if (!snap.exists()) { toast('Course not found', 'error'); await loadCourses(); return; }
-    editingCourse = { id: snap.id, ...snap.data() };
-    if (!Array.isArray(editingCourse.lessons)) editingCourse.lessons = [];
-    render();
-  } catch (err) {
-    toast(err.message, 'error');
-    await loadCourses();
-  }
-}
-
-function renderEditor() {
-  const c = editingCourse;
-  const root = document.getElementById('root');
-  root.innerHTML = `
-    <div class="editor-wrap" style="padding-top: 36px;">
-      <div class="editor-bar">
-        <button class="btn btn-light btn-sm" id="back-btn">← All courses</button>
-        <h2>${escapeHtml(c.title)}</h2>
-        <a href="course.html?id=${encodeURIComponent(c.id)}" target="_blank" class="btn btn-ghost btn-sm">Preview ↗</a>
-      </div>
-
-      <div class="editor-grid">
-        <!-- LEFT: course details -->
-        <div class="panel">
-          <h3>Course details</h3>
-          <p class="lede">Update the basics. Changes save instantly.</p>
-
-          <div class="field">
-            <label>Title</label>
-            <input class="input" id="ed-title" value="${escapeHtml(c.title || '')}" />
-          </div>
-          <div class="field">
-            <label>Category</label>
-            <input class="input" id="ed-category" list="category-list" maxlength="40" autocomplete="off" value="${escapeHtml(c.category || '')}" placeholder="Pick one or type a new category" />
-          </div>
-          <div class="field">
-            <label>Who is it for?</label>
-            <div class="role-checks">
-              ${ROLES.map(r => `<label class="role-check"><input type="checkbox" name="ed-roles" value="${r.id}" ${(c.roles || []).includes(r.id) ? 'checked' : ''} /><span>${r.label}</span></label>`).join('')}
-            </div>
-            <span class="hint">The course appears in the learning path for each role you tick.</span>
-          </div>
-          <div class="field">
-            <label for="ed-level">Level</label>
-            <select class="select" id="ed-level">
-              ${LEVELS.map(l => `<option value="${l.id}" ${Number(c.level || 1) === l.id ? 'selected' : ''}>${l.label}</option>`).join('')}
-            </select>
-            <span class="hint">Paths list Starter courses first, then Core, then Advanced.</span>
-          </div>
-          <div class="field">
-            <label for="ed-price">Price (₹)</label>
-            <input class="input" id="ed-price" type="number" min="0" max="100000" step="1" inputmode="numeric" value="${Math.max(0, Math.round(Number(c.price) || 0))}" />
-            <span class="hint">0 means free. Learners pay once for 12 months of access. Buying opens once online payment is switched on.</span>
-          </div>
-          <div class="field">
-            <label>Description</label>
-            <textarea class="textarea" id="ed-description">${escapeHtml(c.description || '')}</textarea>
-          </div>
-          <div class="field">
-            <label>Course image <span class="hint" style="font-weight: 400; color: var(--muted)">(optional)</span></label>
-            <input type="hidden" id="ed-hero" value="${escapeHtml(c.heroImageUrl || '')}" />
-            <div data-upload="image" data-target="ed-hero"></div>
-            <span class="hint">Shown on the course page and course cards. Best at 1600×900, JPG, PNG or WebP, up to 10 MB.</span>
-          </div>
-          <button class="btn btn-dark" id="save-meta-btn">Save details</button>
-        </div>
-
-        <!-- RIGHT: lessons -->
-        <div class="panel">
-          <h3>Lessons</h3>
-          <p class="lede">Upload a video or PDF for each lesson, or add a quiz.</p>
-
-          <div id="lessons-list">
-            ${c.lessons.length ?
-              c.lessons.map((l, i) => renderLessonRow(l, i)).join('')
-              : `<div class="empty" style="padding: 28px;"><p style="color: var(--muted); font-size: 14px;">No lessons yet — add the first one below.</p></div>`}
-          </div>
-
-          <div class="add-lesson-card">
-            <div class="lesson-type-tabs" id="ltype-tabs">
-              <button data-type="video" class="active">🎬 Video</button>
-              <button data-type="pdf">📄 PDF</button>
-              <button data-type="quiz">❓ Quiz</button>
-            </div>
-
-            <div id="lesson-form">
-              ${renderLessonForm('video')}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-
-  document.getElementById('back-btn').addEventListener('click', loadCourses);
-  document.getElementById('save-meta-btn').addEventListener('click', saveMeta);
-
-  // type tabs
-  document.querySelectorAll('#ltype-tabs button').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('#ltype-tabs button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      discardMediaChanges('lesson-form');
-      resetResourceDraft();
-      document.getElementById('lesson-form').innerHTML = renderLessonForm(b.dataset.type);
-      wireLessonForm();
-    });
-  });
-
-  // lesson row delete
-  document.querySelectorAll('[data-delete-lesson]').forEach(b => {
-    b.addEventListener('click', () => deleteLesson(Number(b.dataset.deleteLesson)));
-  });
-  document.querySelectorAll('[data-move-up]').forEach(b => {
-    b.addEventListener('click', () => moveLesson(Number(b.dataset.moveUp), -1));
-  });
-  document.querySelectorAll('[data-move-down]').forEach(b => {
-    b.addEventListener('click', () => moveLesson(Number(b.dataset.moveDown), 1));
-  });
-  document.querySelectorAll('[data-edit-lesson]').forEach(b => {
-    b.addEventListener('click', () => editLesson(Number(b.dataset.editLesson)));
-  });
-
-  wireLessonForm();
-}
-
-let editingLessonIdx = null;
-
-function editLesson(idx) {
-  const lesson = (editingCourse.lessons || [])[idx];
-  if (!lesson) return;
-  editingLessonIdx = idx;
-
-  // Switch the lesson type tab
-  const type = lesson.type || 'video';
-  document.querySelectorAll('#ltype-tabs button').forEach(b => {
-    b.classList.toggle('active', b.dataset.type === type);
-  });
-
-  // Re-render the form for that type
-  discardMediaChanges('lesson-form');
-  resetResourceDraft();
-  document.getElementById('lesson-form').innerHTML = renderLessonForm(type);
-  wireLessonForm();
-
-  // Pre-populate the form fields
-  document.getElementById('lf-title').value = lesson.title || '';
-
-  if (type === 'quiz') {
-    // Clear default question row
-    const container = document.getElementById('quiz-questions');
-    if (container) {
-      container.innerHTML = '';
-      const questions = Array.isArray(lesson.quiz?.questions)
-        ? lesson.quiz.questions
-        : (lesson.quiz?.question ? [{
-            question: lesson.quiz.question,
-            optionA: lesson.quiz.optionA || '',
-            optionB: lesson.quiz.optionB || '',
-            correct: lesson.quiz.correct || 'A'
-          }] : [{}]);
-      questions.forEach((q, i) => {
-        const wrap = document.createElement('div');
-        wrap.innerHTML = renderQuizQuestionRow(i, q);
-        container.appendChild(wrap.firstElementChild);
-      });
-      // Re-wire after replacing the rows
-      wireQuizForm();
-    }
-  } else {
-    document.getElementById('lf-url').value = lesson.bunnyUrl || '';
-    lessonResources = (lesson.resources || []).map(r => ({ ...r }));
-    savedResourceUrls = new Set(lessonResources.filter(r => r.type === 'pdf').map(r => r.url));
-    drawResources();
-    document.getElementById('lf-duration').value = lesson.duration || '';
-  }
-
-  // Change the action button to "Save changes"
-  const addBtn = document.getElementById('add-lesson-btn');
-  if (addBtn) {
-    addBtn.textContent = 'Save changes';
-    // Replace handler
-    const newBtn = addBtn.cloneNode(true);
-    addBtn.replaceWith(newBtn);
-    newBtn.addEventListener('click', saveEditedLesson);
-  }
-
-  // Add a "Cancel edit" button next to it
-  const formArea = document.getElementById('lesson-form');
-  if (formArea && !document.getElementById('cancel-edit-btn')) {
-    const cancel = document.createElement('button');
-    cancel.id = 'cancel-edit-btn';
-    cancel.className = 'btn btn-light';
-    cancel.style.marginLeft = '10px';
-    cancel.textContent = 'Cancel';
-    cancel.addEventListener('click', cancelEditLesson);
-    document.getElementById('add-lesson-btn').after(cancel);
-  }
-
-  // Scroll to form
-  formArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function cancelEditLesson() {
-  editingLessonIdx = null;
-  discardMediaChanges('lesson-form');
-  resetResourceDraft();
-  // Re-render the lesson form with default add behavior
-  const activeType = document.querySelector('#ltype-tabs button.active').dataset.type;
-  document.getElementById('lesson-form').innerHTML = renderLessonForm(activeType);
-  wireLessonForm();
-}
-
-async function saveEditedLesson() {
-  if (editingLessonIdx === null) return;
-  const activeType = document.querySelector('#ltype-tabs button.active').dataset.type;
-  const title = document.getElementById('lf-title').value.trim();
-  if (!title) { toast('Title is required', 'error'); return; }
-
-  const existing = editingCourse.lessons[editingLessonIdx];
-  const updated = {
-    ...existing,
-    type: activeType,
-    title
-  };
-
-  if (activeType === 'quiz') {
-    const questions = collectQuizQuestions();
-    if (questions === null) { toast('Each question needs text and both options', 'error'); return; }
-    if (!questions.length) { toast('Add at least one question', 'error'); return; }
-    updated.quiz = { questions };
-    // Clear old single-question fields if present
-    delete updated.bunnyUrl;
-    delete updated.duration;
-    delete updated.resources;
-  } else {
-    const urlEl = document.getElementById('lf-url');
-    const url = urlEl.value.trim();
-    if (!url) { toast(`Upload a ${activeType === 'pdf' ? 'PDF' : 'video'} first`, 'error'); return; }
-    updated.bunnyUrl = url;
-    if (lessonResources.length) updated.resources = lessonResources.map(r => ({ ...r }));
-    else delete updated.resources;
-    const dur = document.getElementById('lf-duration').value;
-    if (dur) updated.duration = Number(dur);
-    else delete updated.duration;
-    delete updated.quiz;
-  }
-
-  const newLessons = [...editingCourse.lessons];
-  newLessons[editingLessonIdx] = updated;
-  editingLessonIdx = null;
-  await persistLessons(newLessons, 'Lesson updated', { commitMedia: true });
-}
-
-function renderLessonRow(l, i) {
-  const labels = { video: 'Video', pdf: 'PDF', quiz: 'Quiz' };
-  const questionCount = l.type === 'quiz' ? getQuizQuestionsCount(l) : null;
-  const subInfo = questionCount !== null
-    ? `${questionCount} question${questionCount === 1 ? '' : 's'}`
-    : [l.duration ? `${l.duration} min` : '', l.resources?.length ? `${l.resources.length} resource${l.resources.length === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ');
-  return `
-    <div class="lesson-row">
-      <div class="num">${i + 1}</div>
-      <div class="body">
-        <div class="title">${escapeHtml(l.title || 'Untitled')}</div>
-        <div class="type">${labels[l.type] || 'Lesson'}${subInfo ? ', ' + subInfo : ''}</div>
-      </div>
-      <div class="actions">
-        <button class="icon-btn" data-edit-lesson="${i}" title="Edit">✎</button>
-        <button class="icon-btn" data-move-up="${i}" title="Move up">↑</button>
-        <button class="icon-btn" data-move-down="${i}" title="Move down">↓</button>
-        <button class="icon-btn danger" data-delete-lesson="${i}" title="Delete">✕</button>
-      </div>
-    </div>
-  `;
-}
-
-function getQuizQuestionsCount(lesson) {
-  const quiz = lesson.quiz || {};
-  if (Array.isArray(quiz.questions)) return quiz.questions.length;
-  if (quiz.question) return 1;
-  return 0;
-}
-
-function renderLessonForm(type) {
-  if (type === 'quiz') {
-    return `
-      <div class="field">
-        <label>Lesson title</label>
-        <input class="input" id="lf-title" placeholder="Quick check: customer service basics" />
-      </div>
-      <div id="quiz-questions">
-        ${renderQuizQuestionRow(0)}
-      </div>
-      <button type="button" class="btn btn-light btn-sm" id="add-question-btn" style="margin-bottom: 16px;">+ Add another question</button>
-      <div style="border-top: 1px solid var(--border); padding-top: 14px;">
-        <button class="btn btn-dark" id="add-lesson-btn">+ Add quiz lesson</button>
-      </div>
-    `;
-  }
-  const hint = type === 'pdf'
-    ? 'PDF files up to 50 MB.'
-    : 'MP4 or MOV, up to 4 GB. The length fills in automatically.';
-  return `
-    <div class="field">
-      <label>Lesson title</label>
-      <input class="input" id="lf-title" placeholder="Welcome & introduction" />
-    </div>
-    <div class="field">
-      <label>${type === 'pdf' ? 'PDF' : 'Video'}</label>
-      <input type="hidden" id="lf-url" />
-      <div data-upload="${type === 'pdf' ? 'pdf' : 'video'}" data-target="lf-url" data-title-from="lf-title" data-duration-target="lf-duration"></div>
-      <span class="hint">${hint}</span>
-    </div>
-    <div class="field">
-      <label>Duration (minutes) <span class="hint">(optional)</span></label>
-      <input class="input" id="lf-duration" type="number" min="1" placeholder="6" />
-    </div>
-    <div class="field">
-      <label>Resources <span class="hint">(optional)</span></label>
-      <span class="hint" style="margin:0 0 8px">Links or PDFs learners can open from this lesson, like a checklist or a reading.</span>
-      <div id="res-list" class="res-list"></div>
-      <div class="res-add">
-        <input class="input" id="res-title" placeholder="Title, e.g. Store opening checklist" maxlength="80" />
-        <input class="input" id="res-url" placeholder="https://…" maxlength="500" inputmode="url" />
-        <button type="button" class="btn btn-light btn-sm" id="res-add-link">Add link</button>
-      </div>
-      <div class="res-pdf-row">
-        <label class="btn btn-light btn-sm uploader-btn"><input type="file" id="res-pdf" accept="application/pdf" hidden /><span>Upload PDF</span></label>
-        <span class="hint" id="res-status">PDF up to 50 MB.</span>
-      </div>
-    </div>
-    <button class="btn btn-dark" id="add-lesson-btn">+ Add ${type} lesson</button>
-  `;
-}
-
-function renderQuizQuestionRow(idx, existing = {}) {
-  const q = existing.question || '';
-  const a = existing.optionA || '';
-  const b = existing.optionB || '';
-  const correct = existing.correct || 'A';
-  return `
-    <div class="quiz-q-row" data-idx="${idx}">
-      <div class="quiz-q-row-head">
-        <span class="quiz-q-num">Question ${idx + 1}</span>
-        ${idx > 0 ? `<button type="button" class="quiz-q-remove" data-remove="${idx}" aria-label="Remove question">✕</button>` : ''}
-      </div>
-      <div class="field">
-        <label>Question text</label>
-        <textarea class="textarea quiz-q-text" placeholder="What's the right move when a customer asks for a discount...">${escapeHtml(q)}</textarea>
-      </div>
-      <div class="row" style="gap: 12px; align-items: stretch;">
-        <div class="field" style="flex: 1; margin-bottom: 12px;">
-          <label>Option A</label>
-          <input class="input quiz-q-a" placeholder="Politely decline" value="${escapeHtml(a)}" />
-        </div>
-        <div class="field" style="flex: 1; margin-bottom: 12px;">
-          <label>Option B</label>
-          <input class="input quiz-q-b" placeholder="Make one up" value="${escapeHtml(b)}" />
-        </div>
-      </div>
-      <div class="field">
-        <label>Correct answer</label>
-        <select class="select quiz-q-correct">
-          <option value="A"${correct === 'A' ? ' selected' : ''}>A is correct</option>
-          <option value="B"${correct === 'B' ? ' selected' : ''}>B is correct</option>
-        </select>
-      </div>
-    </div>
-  `;
-}
-
-function wireQuizForm() {
-  const container = document.getElementById('quiz-questions');
-  const addBtn = document.getElementById('add-question-btn');
-  if (!container || !addBtn) return;
-
-  let nextIdx = container.querySelectorAll('.quiz-q-row').length;
-
-  addBtn.addEventListener('click', () => {
-    const newRow = document.createElement('div');
-    newRow.innerHTML = renderQuizQuestionRow(nextIdx);
-    container.appendChild(newRow.firstElementChild);
-    nextIdx++;
-    renumberQuestions();
-  });
-
-  container.addEventListener('click', (e) => {
-    const rm = e.target.closest('[data-remove]');
-    if (rm) {
-      rm.closest('.quiz-q-row').remove();
-      renumberQuestions();
-    }
-  });
-}
-
-function renumberQuestions() {
-  const rows = document.querySelectorAll('#quiz-questions .quiz-q-row');
-  rows.forEach((row, i) => {
-    row.dataset.idx = i;
-    const num = row.querySelector('.quiz-q-num');
-    if (num) num.textContent = `Question ${i + 1}`;
-    // First question can't be removed
-    const rmBtn = row.querySelector('.quiz-q-remove');
-    if (i === 0 && rmBtn) rmBtn.remove();
-  });
-}
-
-function collectQuizQuestions() {
-  const rows = document.querySelectorAll('#quiz-questions .quiz-q-row');
-  const questions = [];
-  for (const row of rows) {
-    const question = row.querySelector('.quiz-q-text').value.trim();
-    const optionA = row.querySelector('.quiz-q-a').value.trim();
-    const optionB = row.querySelector('.quiz-q-b').value.trim();
-    const correct = row.querySelector('.quiz-q-correct').value;
-    if (!question || !optionA || !optionB) return null; // signal validation fail
-    questions.push({ question, optionA, optionB, correct });
-  }
-  return questions;
-}
-
-// ---- Lesson resources (links and PDFs attached to a lesson)
-let lessonResources = [];        // draft list shown in the form
-let savedResourceUrls = new Set(); // PDFs already saved on the lesson being edited
-let pendingResourceDeletes = [];   // saved PDFs removed in the form; deleted once saved
-
-/** Clear the draft. commit: the lesson was saved, so delete removed PDFs; otherwise delete unsaved uploads. */
-function resetResourceDraft({ commit = false } = {}) {
-  if (commit) {
-    pendingResourceDeletes.forEach(url => deleteMediaQuietly(url));
-  } else {
-    lessonResources.filter(r => r.type === 'pdf' && !savedResourceUrls.has(r.url)).forEach(r => deleteMediaQuietly(r.url));
-  }
-  pendingResourceDeletes = [];
-  lessonResources = [];
-  savedResourceUrls = new Set();
-}
-
-function drawResources() {
-  const list = document.getElementById('res-list');
-  if (!list) return;
-  list.innerHTML = lessonResources.map((r, i) => {
-    let where = '';
-    try { where = r.type === 'pdf' ? 'PDF' : new URL(r.url).hostname.replace(/^www\./, ''); } catch {}
-    return `<div class="res-item">
-      <span class="res-icon">${r.type === 'pdf' ? 'PDF' : 'Link'}</span>
-      <div class="res-meta"><strong>${escapeHtml(r.title)}</strong><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(where)}</a></div>
-      <button type="button" class="icon-btn danger" data-remove-res="${i}" title="Remove" aria-label="Remove ${escapeHtml(r.title)}">✕</button>
-    </div>`;
-  }).join('');
-  list.querySelectorAll('[data-remove-res]').forEach(b => b.addEventListener('click', () => {
-    const [r] = lessonResources.splice(Number(b.dataset.removeRes), 1);
-    if (r?.type === 'pdf') {
-      if (savedResourceUrls.has(r.url)) pendingResourceDeletes.push(r.url);
-      else deleteMediaQuietly(r.url);
-    }
-    drawResources();
-  }));
-}
-
-function wireResources() {
-  const addBtn = document.getElementById('res-add-link');
-  if (!addBtn) return;
-  addBtn.addEventListener('click', () => {
-    const titleEl = document.getElementById('res-title');
-    const urlEl = document.getElementById('res-url');
-    let url = urlEl.value.trim();
-    if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
-    let host;
-    try { host = new URL(url).hostname; } catch { toast('Enter a valid link, like https://example.com', 'error'); return; }
-    if (lessonResources.length >= 10) { toast('Up to 10 resources per lesson', 'error'); return; }
-    lessonResources.push({ type: 'link', title: titleEl.value.trim().slice(0, 80) || host.replace(/^www\./, ''), url: url.slice(0, 500) });
-    titleEl.value = ''; urlEl.value = '';
-    drawResources();
-  });
-  document.getElementById('res-url').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addBtn.click(); } });
-
-  const pdfInput = document.getElementById('res-pdf');
-  const status = document.getElementById('res-status');
-  pdfInput.addEventListener('change', async () => {
-    const file = pdfInput.files?.[0];
-    pdfInput.value = '';
-    if (!file) return;
-    if (lessonResources.length >= 10) { toast('Up to 10 resources per lesson', 'error'); return; }
-    if (file.size > 50 * 1024 * 1024) { toast('That PDF is over 50 MB', 'error'); return; }
-    const label = pdfInput.closest('label');
-    label.classList.add('is-busy');
-    try {
-      const url = await uploadFile(file, 'pdf', p => { status.textContent = `Uploading ${file.name}: ${Math.round(p * 100)}%`; });
-      const titleEl = document.getElementById('res-title');
-      const title = titleEl.value.trim().slice(0, 80) || file.name.replace(/\.pdf$/i, '').slice(0, 80);
-      titleEl.value = '';
-      lessonResources.push({ type: 'pdf', title, url });
-      drawResources();
-      status.textContent = 'PDF added. Save the lesson to keep it.';
-    } catch (err) {
-      status.textContent = err.message;
-      toast(err.message, 'error');
-    } finally {
-      label.classList.remove('is-busy');
-    }
-  });
-  drawResources();
-}
-
-function wireLessonForm() {
-  document.getElementById('add-lesson-btn').addEventListener('click', addLesson);
-  wireResources();
-  // If quiz form, also wire up question add/remove buttons
-  wireQuizForm();
-}
-
-async function saveMeta() {
-  const btn = document.getElementById('save-meta-btn');
-  btn.disabled = true; btn.textContent = 'Saving…';
-  try {
-    const update = {
-      title: document.getElementById('ed-title').value.trim(),
-      category: normalizeCategory(document.getElementById('ed-category').value, knownCategories),
-      description: document.getElementById('ed-description').value.trim(),
-      heroImageUrl: document.getElementById('ed-hero').value.trim(),
-      roles: [...document.querySelectorAll('input[name="ed-roles"]:checked')].map(i => i.value),
-      level: Number(document.getElementById('ed-level').value) || 1,
-      price: Math.min(100000, Math.max(0, Math.round(Number(document.getElementById('ed-price').value) || 0)))
-    };
-    if (!update.title) { toast('Title required', 'error'); btn.disabled = false; btn.textContent = 'Save details'; return; }
-    await updateDoc(doc(db, 'courses', editingCourseId), update);
-    Object.assign(editingCourse, update);
-    commitMediaChanges(document.getElementById('ed-hero').parentElement);
+    commitMediaChanges(root);
     toast('Saved', 'success');
-    document.querySelector('.editor-bar h2').textContent = update.title;
-  } catch (err) {
-    toast(err.message, 'error');
+    back('me');
+  } catch (err) { toast(err.message || 'Could not save', 'error'); button.disabled = false; }
+}
+
+/* ============================================================
+   TAPS AND TYPING
+   ============================================================ */
+const here = () => `course=${encodeURIComponent(course.id)}`;
+const ACTIONS = {
+  retry: () => show(),
+  back: () => back(''),
+  'back-course': leaveLesson,
+  'back-me': () => { discardMediaChanges(root); back('me'); },
+  'sign-out': doSignOut,
+  tab: (d) => { tab = d.tab; redraw(); },
+  order: () => { ordering = !ordering; redraw(); },
+  move: (d) => moveLesson(Number(d.i), Number(d.by)),
+  field: (d) => openField(d.key),
+  close: closeSheet,
+  ok: () => onSave?.(),
+  menu: () => openSheet(`<ul class="k-list is-group is-menu"><li><a class="k-row" href="course.html?id=${encodeURIComponent(course.id)}">${icon('eye', 22)}<span class="k-rt"><b>View as learner</b></span></a></li>
+    <li><button type="button" class="k-row is-bad" data-do="ask-delete">${icon('bin', 22)}<span class="k-rt"><b>Delete course</b></span></button></li></ul>`),
+  'ask-delete': () => openSheet(`<h2>Delete ${escapeHtml(course.title || 'this course')}?</h2><p>Its lessons, videos, PDFs and picture are deleted too. This can't be undone. Certificates already earned stay valid.</p>${ok('Delete course', 'is-bad')}${keep()}`, deleteCourse),
+  'new-course': () => { loadCategories(); openSheet(`<h2>New course</h2><label for="sf">Name</label><input class="input" id="sf" maxlength="80" autocomplete="off" placeholder="Handling difficult customers" /><p class="in-label">Category</p>${catPicks('')}${ok('Create course')}`, createCourse); },
+  add: () => openSheet(`<h2>Add a lesson</h2><ul class="k-list is-group">${[['video', 'Upload a short video'], ['pdf', 'Notes, a checklist or a policy'], ['quiz', 'Questions with two answers']]
+    .map(([k, about]) => `<li><button type="button" class="k-row" data-do="new-lesson" data-type="${k}"><span class="k-av" aria-hidden="true">${icon(KIND[k][0], 22)}</span><span class="k-rt"><b>${KIND[k][1]}</b><small>${about}</small></span>${icon('next', 18)}</button></li>`).join('')}</ul>`),
+  'new-lesson': (d) => { closeSheet(); go(`${here()}&lesson=new-${d.type}`); },
+  length: () => openSheet(`<h2>${form.type === 'pdf' ? 'Reading time' : 'Length'} in minutes</h2><input class="input" id="sf" aria-label="Minutes" type="number" min="1" max="600" inputmode="numeric" value="${escapeHtml($('lf-duration').value)}" />${ok('Done')}`,
+    () => { const n = Math.round(Number($('sf').value)); $('lf-duration').value = n > 0 ? Math.min(600, n) : ''; closeSheet(); paintForm(); }),
+  extras: () => openSheet(extrasHtml()),
+  'add-link': addLink,
+  'drop-extra': (d) => { const [r] = extras.splice(Number(d.i), 1); if (r?.type === 'pdf') { if (savedExtras.has(r.url)) extraDeletes.push(r.url); else deleteMediaQuietly(r.url); } drawExtras(); },
+  right: (d) => { form.questions[Number(d.i)].correct = d.o; root.querySelectorAll(`[data-do=right][data-i="${d.i}"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.o === d.o))); },
+  'add-question': () => { form.questions.push(blankQuestion()); drawQuestions(`[data-q="${form.questions.length - 1}"]`); },
+  'drop-question': (d) => { form.questions.splice(Number(d.i), 1); drawQuestions(); },
+  'save-lesson': saveLesson,
+  'ask-delete-lesson': () => openSheet(`<h2>Delete this lesson?</h2><p>Its video or PDF is deleted too. This can't be undone.</p>${ok('Delete lesson', 'is-bad')}${keep()}`, deleteLesson),
+  leave: () => { const to = here(); dropForm(); sheet.close(); back(to); },
+  'save-profile': saveProfile
+};
+
+document.addEventListener('click', (e) => {
+  if (e.target === sheet) return closeSheet();
+  const pick = e.target.closest('[data-pick]');
+  if (pick) {
+    const many = 'many' in pick.parentNode.dataset;
+    pick.parentNode.querySelectorAll('button').forEach(b => { if (b === pick) b.setAttribute('aria-pressed', String(!many || b.getAttribute('aria-pressed') !== 'true')); else if (!many) b.setAttribute('aria-pressed', 'false'); });
+    if ($('sf-cat')) $('sf-cat').value = '';
+    return;
   }
-  btn.disabled = false; btn.textContent = 'Save details';
-}
+  const b = e.target.closest('[data-do]');
+  if (b) { if (!b.disabled) ACTIONS[b.dataset.do]?.(b.dataset); return; }
+  // Links between this page's own screens switch without loading the page again
+  const a = e.target.closest('a[href]');
+  if (!a || !userDoc || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
+  const to = new URL(a.href, location.href), page = (p) => p.replace(/\.html$/, '');
+  if (to.origin !== location.origin || page(to.pathname) !== page(location.pathname)) return;
+  e.preventDefault();
+  if (sheet.open && !closeSheet()) return;
+  if (isUnsaved()) return askLeave();
+  const field = a.dataset.field;
+  Promise.resolve(go(to.search.slice(1))).then(() => { if (field) { tab = 'details'; redraw(); openField(field); } });
+});
 
-async function addLesson() {
-  const activeType = document.querySelector('#ltype-tabs button.active').dataset.type;
-  const title = document.getElementById('lf-title').value.trim();
-  if (!title) { toast('Title is required', 'error'); return; }
-
-  const lesson = {
-    id: 'l_' + Math.random().toString(36).slice(2, 10),
-    type: activeType,
-    title
-  };
-
-  if (activeType === 'quiz') {
-    const questions = collectQuizQuestions();
-    if (questions === null) {
-      toast('Each question needs text and both options', 'error');
-      return;
-    }
-    if (!questions.length) {
-      toast('Add at least one question', 'error');
-      return;
-    }
-    lesson.quiz = { questions };
-  } else {
-    const urlEl = document.getElementById('lf-url');
-    const url = urlEl.value.trim();
-    if (!url) { toast(`Upload a ${activeType === 'pdf' ? 'PDF' : 'video'} first`, 'error'); return; }
-    lesson.bunnyUrl = url;
-    if (lessonResources.length) lesson.resources = lessonResources.map(r => ({ ...r }));
-    const dur = document.getElementById('lf-duration').value;
-    if (dur) lesson.duration = Number(dur);
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'sf-cat' && t.value) sheet.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  if (sheet.open && $('sheet-say')?.classList.contains('is-bad')) say('', true);
+  if (t.id === 'ed-hero') $('pic-now').outerHTML = picHtml({ ...course, heroImageUrl: t.value });
+  if (!form) return;
+  if (t.dataset.q) form.questions[Number(t.dataset.q)][t.dataset.key] = t.value;
+  // A lesson without a name takes its file's name, unless the phone made that name up
+  if (t.id === 'lf-url' && t.value && !$('lf-title').value.trim() && form.file) {
+    const name = form.file.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim().slice(0, 80);
+    if (!/\d{4,}|^(vid|img|mov|dsc|pxl|wa|whatsapp|screen)\b/i.test(name)) $('lf-title').value = name.charAt(0).toUpperCase() + name.slice(1);
   }
-
-  const newLessons = [...(editingCourse.lessons || []), lesson];
-  await persistLessons(newLessons, 'Lesson added', { commitMedia: true });
-}
-
-async function deleteLesson(idx) {
-  const lesson = editingCourse.lessons[idx];
-  if (!confirm('Delete this lesson? Its uploaded video or PDF is deleted too.')) return;
-  const newLessons = editingCourse.lessons.filter((_, i) => i !== idx);
-  if (await persistLessons(newLessons, 'Lesson deleted') && lesson) {
-    if (lesson.bunnyUrl) deleteMediaQuietly(lesson.bunnyUrl);
-    (lesson.resources || []).filter(r => r.type === 'pdf').forEach(r => deleteMediaQuietly(r.url));
-  }
-}
-
-async function moveLesson(idx, dir) {
-  const target = idx + dir;
-  if (target < 0 || target >= editingCourse.lessons.length) return;
-  const arr = [...editingCourse.lessons];
-  [arr[idx], arr[target]] = [arr[target], arr[idx]];
-  await persistLessons(arr, '');
-}
-
-async function persistLessons(newLessons, msg, { commitMedia = false } = {}) {
-  try {
-    await updateDoc(doc(db, 'courses', editingCourseId), { lessons: newLessons });
-    editingCourse.lessons = newLessons;
-    // The lesson form is redrawn below: finalise its media changes, or drop them
-    if (commitMedia) commitMediaChanges('lesson-form');
-    else discardMediaChanges('lesson-form');
-    resetResourceDraft({ commit: commitMedia });
-    if (msg) toast(msg, 'success');
-    render();
-    return true;
-  } catch (err) {
-    toast(err.message, 'error');
-    return false;
-  }
-}
+  paintForm();
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'res-pdf') return addPdf(e.target);
+  if (form && e.target.type === 'file') { form.file = e.target.files?.[0]?.name || ''; setTimeout(paintForm, 0); }
+}, true);
+document.addEventListener('uploader-idle', paintForm);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  if (e.target.id === 'res-url' || e.target.id === 'res-title') { e.preventDefault(); addLink(); }
+  else if (e.target.id === 'sf' || e.target.id === 'sf-cat') { e.preventDefault(); onSave?.(); }
+});
 </script>
 
 </body>

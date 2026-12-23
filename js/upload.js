@@ -6,7 +6,7 @@
 //   <input id="x"> <div data-upload="video|pdf|image" data-target="x"
 //        data-title-from="lf-title" data-duration-target="lf-duration"></div>
 import { auth } from './firebase.js?v=20261016-a';
-import { toast } from './util.js?v=20261225-a';
+import { toast, icon } from './util.js?v=20261226-a';
 import { isMux, mountVideo } from './video.js?v=20261223-b';
 
 const CHUNK = 8 * 1024 * 1024;  // Mux needs a multiple of 256 KB
@@ -200,14 +200,13 @@ export function mountUploaders(root = document) {
 
     function draw(statusText = '') {
       const url = target.value;
-      const picker = (label, cls) => `
-        <label class="btn ${cls} btn-sm uploader-btn">
-          <input type="file" accept="${ACCEPT[kind]}" hidden />
-          <span>${label}</span>
-        </label>`;
+      const input = `<input type="file" accept="${ACCEPT[kind]}" class="sr-only" />`;
+      const picker = (label, cls) => `<label class="btn ${cls} btn-sm uploader-btn">${input}<span>${label}</span></label>`;
+      // data-hint: the big "choose a file" area, with what is allowed. data-keep: no Delete, only Replace.
+      const drop = `<label class="uploader-btn uploader-drop">${input}<i>${icon('upload', 24)}</i><b>Choose a ${NOUN[kind]}</b><small>${slot.dataset.hint || ''}</small></label>`;
       const thumb = kind === 'image' && url
         ? `<img class="uploader-thumb" src="${url.replace(/"/g, '&quot;')}" alt="" />`
-        : `<span class="uploader-icon">${kind === 'video' ? '▶' : kind === 'pdf' ? 'PDF' : ''}</span>`;
+        : `<span class="uploader-icon">${icon(kind === 'video' ? 'play' : 'doc', 22)}</span>`;
       slot.innerHTML = url
         ? `<div class="uploader-file">
              ${thumb}
@@ -217,12 +216,12 @@ export function mountUploaders(root = document) {
              </div>
              <div class="uploader-actions">
                ${picker('Replace', 'btn-light')}
-               <button type="button" class="btn btn-light btn-sm uploader-delete">Delete</button>
+               ${'keep' in slot.dataset ? '' : `<button type="button" class="btn btn-light btn-sm uploader-delete">${kind === 'image' ? 'Remove' : 'Delete'}</button>`}
              </div>
            </div>
            <div class="uploader-progress" hidden><span></span></div>
            <span class="uploader-status" role="status"></span>`
-        : `${picker(`Upload ${NOUN[kind]}`, 'btn-dark')}
+        : `${slot.dataset.hint ? drop : picker(kind === 'image' ? 'Choose a photo' : `Upload ${NOUN[kind]}`, 'btn-light')}
            <div class="uploader-progress" hidden><span></span></div>
            <span class="uploader-status" role="status"></span>`;
       const name = slot.querySelector('.uploader-meta strong');
@@ -302,6 +301,8 @@ export function mountUploaders(root = document) {
         } else {
           done = await uploadFile(file, kind, setProgress);
         }
+        // The form was closed meanwhile: nothing will ever use this file
+        if (!slot.isConnected) { deleteMediaQuietly(done); return; }
         await retire(previous).catch(err => console.warn('[upload] old file kept', err.message));
         busy = false;
         setValue(done);
@@ -315,6 +316,7 @@ export function mountUploaders(root = document) {
       } finally {
         window.removeEventListener('beforeunload', guard);
         slot.classList.remove('is-busy');
+        slot.dispatchEvent(new Event('uploader-idle', { bubbles: true }));
       }
     }
 

@@ -28,7 +28,7 @@
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261225-a" />
-<link rel="stylesheet" href="assets/kit.css?v=20261225-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261226-a" />
 <style>
 .pl-pos { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 18px; box-shadow: var(--shadow-lift); display: flex; flex-direction: column; gap: 14px; }
 .pl-pos-bar { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -210,15 +210,15 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261225-a';
+  import { paintNavEarly } from './js/util.js?v=20261226-a';
   paintNavEarly({ currentPage: 'practice' });
 </script>
 <script type="module">
   import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase.js?v=20261016-a';
-  import { setupNav, applyAuthToNav } from './js/util.js?v=20261225-a';
+  import { setupNav, applyAuthToNav } from './js/util.js?v=20261226-a';
   import { fillBusiness } from './js/business.js?v=20261016-a';
   import { sendLead } from './js/forms.js?v=20261021-a';
-  import { toast, getQueryParam } from './js/util.js?v=20261225-a';
+  import { toast, getQueryParam } from './js/util.js?v=20261226-a';
   setupNav();
   fillBusiness();
 

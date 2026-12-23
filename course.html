@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261225-a" />
-<link rel="stylesheet" href="assets/kit.css?v=20261225-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261226-a" />
 <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
@@ -353,12 +353,12 @@ body.no-scroll { overflow: hidden; }
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261225-a';
+  import { paintNavEarly } from './js/util.js?v=20261226-a';
   paintNavEarly({ currentPage: 'course' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261225-a';
+  import { setupNav } from './js/util.js?v=20261226-a';
   setupNav();
 </script>
 <script type="module">
@@ -368,7 +368,7 @@ import {
   doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp,
   collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr, icon } from './js/util.js?v=20261225-a';
+import { setupNav, applyAuthToNav, getQueryParam, escapeHtml, toast, href, confettiBurst, generateCertId, formatCertId, courseMinutes, activeStreak, coursePrice, formatInr, icon } from './js/util.js?v=20261226-a';
 import { sendLead } from './js/forms.js?v=20261021-a';
 import { mountVideo } from './js/video.js?v=20261223-b';
 import { coursePicture, progressHtml } from './js/course-look.js?v=20261225-a';

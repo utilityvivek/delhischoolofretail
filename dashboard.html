@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="DSR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" href="assets/style.css?v=20261225-a" />
-<link rel="stylesheet" href="assets/kit.css?v=20261225-b" />
+<link rel="stylesheet" href="assets/kit.css?v=20261226-a" />
 <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
@@ -84,12 +84,12 @@
 
 <script type="module">
   // Draw the right menu straight away; sign-in is confirmed a moment later
-  import { paintNavEarly } from './js/util.js?v=20261225-a';
+  import { paintNavEarly } from './js/util.js?v=20261226-a';
   paintNavEarly({ currentPage: 'dashboard' });
 </script>
 <script type="module">
   // Separate module so the menu works before (or without) Firebase loading
-  import { setupNav } from './js/util.js?v=20261225-a';
+  import { setupNav } from './js/util.js?v=20261226-a';
   setupNav();
 </script>
 <script type="module">
@@ -98,7 +98,7 @@ import {
   onAuthStateChanged, signOut,
   doc, getDoc, setDoc, collection, query, where, getDocs
 } from './js/firebase.js?v=20261016-a';
-import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, activeStreak, freezesAvailable, weekKey, icon, themeSeg } from './js/util.js?v=20261225-a';
+import { setupNav, applyAuthToNav, escapeHtml, toast, formatDate, activeStreak, freezesAvailable, weekKey, icon, themeSeg } from './js/util.js?v=20261226-a';
 import { loadGame, levelFor, BADGES, badgeHtml, nextBadgeHint, syncLeaderboard } from './js/game.js?v=20261021-a';
 import { coursePicture } from './js/course-look.js?v=20261225-a';
 

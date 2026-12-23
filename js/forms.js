@@ -1,7 +1,7 @@
 // Sends the site's forms to our server (/api/lead), which saves them for the
 // team. Before the server is set up, the person's email app opens instead
 // with everything filled in, so no message is lost.
-import { toast } from './util.js?v=20261225-a';
+import { toast } from './util.js?v=20261226-a';
 
 /**
  * POST one form. Returns { ok } or { notConfigured: true }; throws with a readable message.

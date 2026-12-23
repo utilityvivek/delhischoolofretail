@@ -168,7 +168,7 @@ Until step 4, the server answers "not-configured" and the site saves progress th
 |---|---|---|
 | Visitor (signed out) | `index.html` on the website; `courses.html` at `app.delhischoolofretail.com/` | `index.html` on the website; `courses.html` in the app |
 | Learner | `courses.html`: courses in progress first, then new ones | `courses.html` |
-| Instructor | `instructor.html`: numbers, getting-started checklist, courses with Live/Draft status | `instructor.html` |
+| Instructor | `instructor.html`: numbers, one next step, courses with Live/Draft status | `instructor.html` |
 
 `index.html` (the website) looks the same for everyone and has no sign-in. On the app, `login.html` sends learners to `courses.html` and instructors to `instructor.html` after sign-in (or back to the page they came from); `app.delhischoolofretail.com/` opens the Courses page (with Sign in and Join free in the menu) for visitors and learners, and `instructor.html` for instructors. It tells them apart by the `dsr_app` cookie set at sign-in; each page still checks sign-in itself.
 
@@ -218,6 +218,14 @@ Three tabs: **Courses**, **Certificates** and **Me**. On a phone each screen fit
 - **A course** (`course.html`): the *journey* (every lesson as one line of steps, ending in the certificate), then the *lesson* (`&lesson=<id>`: video, PDF or quick check), then the *results* with the certificate. Back goes from a lesson to the journey.
 - **Certificates and Me** (`dashboard.html`, with `?tab=completed`, `badges` or `settings`): level, streak, badges, resume, leaderboard, practice lab, settings and sign out.
 - **Course pictures** are store scenes in `assets/scenes/`, picked from the course's category (`SCENES` in `js/course-look.js`). An instructor's course image replaces the scene.
+
+## The instructor app
+
+`instructor.html` is one page with a screen per address, so the phone's Back button works: nothing (my courses), `?course=ID` (lessons and details), `&lesson=new-video|new-pdf|new-quiz` or a lesson's ID, `?me` and `?me=profile`. Tabs: **My courses**, **Catalogue**, **Me**.
+
+- **Details** of a course are short rows; each opens a sheet that saves only its own field (`FIELDS`).
+- **A lesson** is saved in one go. Leaving a changed one asks first, and uploads that were never saved are deleted (`dropForm`). Files replaced or removed in the form are deleted only after saving.
+- **Change order** shows each move at once and saves it behind the screen, one after the other.
 
 ## Menu, dark mode and motion
 
