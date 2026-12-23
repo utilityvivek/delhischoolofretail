@@ -7,6 +7,9 @@ Warm, clean, premium 3D, like a good animated film set in an Indian mall store. 
 - **Electronics store:** `electro()` for the wall (TVs, laptops, headphones, speakers, phones), `demotable()` for the counter, single pieces `tv, laptop, headphones, speaker, phonestand, boxed`. Pictures on the screens: `kit/tex-electro.mjs` (run it once).
 - **At home:** `homeroom()` (day or `night=True`), steel plates `thali()`. **Night ride:** `cabcar()`. Headphones on a head: `headset()` in `sup5.py`.
 - **Fashion store:** `fashion()` with rails and folded stacks, the trial room mirror with lights (`mirr6` in `sup6.py`), the store's telephone `landline()`. A person who threatens is only ever seen from the back (`man7` in `sup7.py`).
+- **Hospital room, store board, bus stop at night:** `ward()` and `monitor()` and `bord8` in `sup8.py`, `stop9` in `sup9.py` (the staff cab is a state of it).
+- **No half bodies:** where a frame ends below the hips, use `person(..., full=True)`, or start the shot at zoom 1.11 with the origin at 14% height.
+- **A thing in the hand on the viewer's left:** mirror the pose first (`np.array(q) * (-1, 1, 1)`, side -1), see `phon6` in `sup6.py`; otherwise it floats beside the hand.
 - **Props we have (`kit/sets.py`):** billing screen `pos`, sound box, QR stand, card machine `edc`, tablet, phone, printer, scanner, notes, coins, cash drawer `tray`, order card, packs, bottles, folded clothes, paper bag, desk lamp, kettle, cup, lockers, pen.
 
 ## Which store? (owner rule: the background fits the topic)

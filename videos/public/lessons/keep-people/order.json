@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सिमरन के bag में, एक letter था। Resignation letter. [pause] [serious] और store में, यह बात किसी को पता नहीं थी। [pause] [calm] सिमरन को join किए, सैंतालीस दिन हुए थे। कोई एक बड़ी problem नहीं थी। छोटी-छोटी बातें थीं। [pause] [calm] पहले हफ़्ते, किसी ने उसका नाम नहीं पूछा। दूसरे हफ़्ते, shift timing, रात को बताई गई। और महीने के end में, incentive समझ नहीं आया। [pause] [serious] नए लोग, सबसे ज़्यादा, पहले नब्बे दिनों में job छोड़ते हैं। एक दिन में नहीं। धीरे-धीरे।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] पर उस दिन नेहा ने, चार signs notice किए। सिमरन late आने लगी थी। चुप रहने लगी थी। Lunch अकेले करती थी। और phone पर बात करने, बाहर जाती थी। [pause] [calm] नेहा ने, उसे office में नहीं बुलाया। वो दो cup चाय लेकर, break room में आई।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] सिमरन, इस हफ़्ते, क्या अच्छा रहा? [pause] [calm] और आपके काम में, क्या problem आ रही है?"
+  },
+  "simran": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[calm] मुझे आज तक, समझ नहीं आया, कि मेरा incentive, बनता कैसे है। [pause] [calm] और closing के बाद, घर जाने के लिए, bus नहीं मिलती।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] पहली problem, नेहा ने उसी time solve की। एक bill का example लेकर, सिर्फ़ पाँच minute में। [pause] [confident] दूसरी problem, उसके हाथ में नहीं थी। इसलिए नेहा ने, वो problem, हरप्रीत सर तक पहुँचाई। [pause] [confident] क्या problem है। कितने लोगों की है। और answer, कब तक चाहिए। Problem, ऐसे ऊपर तक पहुँचाइए।"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[confident] सर, closing के बाद, सिमरन को bus नहीं मिलती। दो और लोगों की भी, यही problem है। Friday तक, cab का answer चाहिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] नब्बेवें दिन, सिमरन ने नेहा को, एक letter दिया। [pause] [warmly] उसी letter के पीछे, सिमरन ने, store के लिए, तीन नए ideas लिखे थे।"
+  },
+  "simran2": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[warmly] Ma'am, date देखिए। यह मैंने, सैंतालीसवें दिन लिखा था।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इस हफ़्ते, अपनी team में, दो लोगों से, दो questions पूछिए। क्या अच्छा रहा? और क्या problem आ रही है? [pause] [warmly] क्योंकि letter लिखने से पहले, हर कोई, कुछ दिन चुप रहता है।"
+  }
+ },
+ "sfx": {
+  "letter": {
+   "text": "a folded paper letter is taken out of a cloth bag and unfolded, close, soft, no voices",
+   "seconds": 1.6
+  },
+  "busnight": {
+   "text": "a quiet road at night, one bus drives past in the distance and fades away, no voices, no music",
+   "seconds": 5.0
+  }
+ },
+ "music": {
+  "letterbag": {
+   "text": "Instrumental, no vocals. A secret nobody notices: sparse felt piano, soft low cello, very light pulse, in F-sharp minor, 70 bpm. Lonely but gentle. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "twocups": {
+   "text": "Instrumental, no vocals. An honest talk over tea: warm acoustic guitar, soft bass, light brushes and marimba, in C major, 86 bpm. Friendly and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "ninety": {
+   "text": "Instrumental, no vocals. Someone decided to stay: warm piano, strings and nylon guitar slowly growing, light brushes, in E major, 82 bpm, moving and hopeful, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 48
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Area manager ने phone पर, नेहा से, तीन numbers पूछे। [pause] [calm] सच यह था, कि नेहा को, इनमें से एक भी number समझ नहीं आता था। [pause] [calm] और यह बात, उसने किसी को बताई भी नहीं थी।"
+  },
+  "manager": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[confident] नेहा, कल का conversion, average bill, और items per bill, क्या था?"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] जी Ma'am. मैं अभी check करके बताती हूँ। [pause] [calm] हमारा store भी, ऐसा ही है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उसी शाम, वो रोहित के पापा से मिलने, hospital गई। [pause] [calm] वहाँ doctor ने, तीन numbers देखे। Pulse. Blood pressure. और temperature. [pause] [calm] दो numbers ठीक थे। एक ठीक नहीं था। और doctor ने, सिर्फ़ उसी एक की medicine दी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Number one. Conversion. सौ लोग store में आए। उनमें से कितनों ने, कुछ ख़रीदा? [pause] [confident] Conversion कम है, तो लोग आ रहे हैं, पर ख़ाली हाथ जा रहे हैं। Action. हर customer को, एक minute के अंदर, help offer कीजिए। [pause] [confident] Number two. Average bill. एक bill, average कितने रुपये का है? कम है, तो customer को, एक better option भी दिखाइए। [pause] [confident] Number three. Items per bill. एक bill में, average कितने products हैं? कम हैं, तो एक matching product, suggest कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] नेहा ने, कल के numbers लिखे। चार सौ लोग आए। अड़तालीस bills बने। Conversion, बारह percent. पिछले हफ़्ते, पंद्रह था। [pause] [confident] बाकी दोनों numbers, ठीक थे। तो action भी, सिर्फ़ एक था। [pause] [calm] अगले Saturday, फिर चार सौ लोग आए। पर इस बार, चौंसठ bills बने। [pause] [warmly] सोलह bills ज़्यादा। बत्तीस हज़ार रुपये की, extra sale. और customers, उतने ही थे।"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[confident] आज, सिर्फ़ एक काम। Trial room के बाहर, कोई customer, अकेले wait नहीं करेगा।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज अपने store का, एक number चुनिए। और उसका एक action, board पर लिखिए।"
+  },
+  "manager2": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[warmly] बहुत अच्छा, नेहा। यह सब, आपने कहाँ सीखा?"
+  },
+  "neha3": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] Hospital में, Ma'am."
+  }
+ },
+ "sfx": {
+  "monitor": {
+   "text": "a hospital heart monitor beeping slowly and calmly, quiet room, no voices",
+   "seconds": 6.0,
+   "loop": true
+  },
+  "pegs": {
+   "text": "a handful of small wooden game pieces click softly as they are turned over on a table, close, no voices",
+   "seconds": 1.4
+  }
+ },
+ "music": {
+  "threeq": {
+   "text": "Instrumental, no vocals. Someone hiding that they do not understand: light curious pizzicato, soft electric piano, muted bass, in A minor, 90 bpm. Gentle and human, a little embarrassed, never comic. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "onething": {
+   "text": "Instrumental, no vocals. Things become clear one by one: marimba, clean guitar plucks, warm bass and light brushes, in D major, 102 bpm. Bright, precise, confident. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 58
+  },
+  "samecrowd": {
+   "text": "Instrumental, no vocals. Quiet pride and a smile at the end: felt piano, nylon guitar, soft strings slowly growing, in G major, 88 bpm, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 44
+  }
+ }
+}

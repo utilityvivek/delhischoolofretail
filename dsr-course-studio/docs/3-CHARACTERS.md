@@ -23,6 +23,9 @@ detail of the bodies; never change a face or hair.
 | **Kavita** (`kavita`) | mother of a schoolgirl | Kavita `EPxOXSi3HI8SSCmHimu3` |
 | **Arjun** (`arjun`) | Rohit's old friend | Yash M `hC0z6DOwpu8grDLQlXgI` |
 | **Anjali** (`anjali`), **Nikhil** as a customer (`nikhil`) | in queues | Shivani / Dishant |
+| **Simran** (`simran` in `sup9.py`) | new in the team, quiet, full of ideas; long braid, black polo | Riya `ZI6I4a3UGgs1DXxqWjBV` |
+| **Rohit's father** (`papa`), **the doctor** (`doctor`), both in `sup8.py` | have not spoken yet; the father was in hospital in Supervisor 6 and is getting better in Supervisor 8 | |
+| **Area manager** | only a voice on the phone, with `radio=True` | Kavita `EPxOXSi3HI8SSCmHimu3` |
 | **Maa** (`maa`; Harpreet's mother `harmaa` in `cash_notes.py`) | | Usha `0ZjDCKQAZkSKq2ixUh7h` |
 
 **Narrator:** Viraj `FmBhnvP58BK0vz65OOj7`, always. **Sound box:** Riya `ZI6I4a3UGgs1DXxqWjBV` with `radio=True`. **A stranger who cheats:** Srikant `WeK8ylKjTV2trMlayizC`,
