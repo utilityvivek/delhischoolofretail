@@ -39,7 +39,7 @@ def rack(x0, x1, y, zs, depth=1.4):
     [box('sh', (x1 - x0, depth, .09), ((x0 + x1) / 2, y, z), OAK) for z in zs]; box('bk', (x1 - x0 + .16, .08, zs[-1] - zs[0] + 1.9), ((x0 + x1) / 2, y + depth / 2 + .02, (zs[0] + zs[-1]) / 2 + .7), WALL, .01); [box('post', (.10, depth, zs[-1] - zs[0] + 2.0), (x, y, (zs[0] + zs[-1]) / 2 + .7), INK) for x in (x0 - .05, x1 + .05)]; [box('rl', (x1 - x0, .03, .26), ((x0 + x1) / 2, y - depth / 2 - .015, z - .11), INK, .006) for z in zs]
 def bag(x, y, z, c, k=1.):
     m = M('bag' + c, c, .8); e = empty('bag', None, (x, y, z)); e.scale = (k,) * 3; box('b', (.62, .26, .78), (0, 0, .39), m, .012, e); [tube([(-.13, s * .10, .77), (-.12, s * .10, .93), (0, s * .10, .985), (.12, s * .10, .93), (.13, s * .10, .77)], .012, m, e, res=3) for s in (-1, 1)]; c2 = card('lg', .24, .24, LIME, e, .006, .06); c2.location = (0, -.134, .40)
-GOODS = 'general'   # what the store sells: 'general' (bottles, bags, clothes), 'electronics' or 'home' (home and kitchen). A lesson sets it right after loading the kit; the background must fit the product (owner)
+GOODS = 'general'   # what the store sells: 'general' (bottles, bags, clothes), 'electronics', 'home' (home and kitchen) or 'jewellery'. A lesson sets it right after loading the kit; the background must fit the product (owner)
 def tvset(loc, w=1.5, pic='tvA', yaw=0, stand=False): # a television; the picture glows
     g = empty('tvs'); turn_(g, loc, yaw); h = w * .5625; box('tvb', (w + .06, .07, h + .06), (0, 0, h / 2 + .05), BLACK, .018, g); c = card('tvc', w, h, screen(pic, pic, .85), g, .006, .012); c.location = (0, -.040, h / 2 + .05); stand and [box('tvf', (.05, .30, .05), (s * w * .32, 0, .0), BLACK, .01, g) for s in (-1, 1)]; return g
 def egoods(loc, kind, k=1., yaw=0): # a small electric thing for a shelf, under .62 wide and .80 high
@@ -69,6 +69,7 @@ def behind(y=3.4, poster=0., clock=None, cx=2.1, shelves=True, sign=None, spans=
             for i in range(int((x1 - x0 - .05) / .64)):
                 xx = x0 + .36 + i * .64
                 if GOODS == 'electronics': egoods((xx, y - .34, .06), i * 2 + (x0 > 0) * 3, 1.02); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or egoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 2, 1.02); continue
+                if GOODS == 'jewellery': jgoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or jgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
                 if GOODS == 'home': hgoods((xx, y - .34, .06), i * 3 + (x0 > 0) * 2, 1.05); (clock and abs(xx - cx) < .9) or (poster is not None and abs(xx - poster) < 1.2) or hgoods((xx, y - .34, 1.06), i * 3 + 1 + (x0 > 0) * 4, 1.05); continue
                 if (i + (x0 > 0)) % 3 == 2: bag(xx, y - .32, .06, ['#D8C6A6', '#24262C'][i % 2], .82)
                 else: [stock(xx - .12 + .27 * j, y - .34, .06, i + (x0 > 0) * 2, .40) for j in range(2)]
@@ -79,6 +80,11 @@ def storefloor(y=0.): # the shop, seen from the counter; y moves it
         [egoods((-7.05 + j * .92, 8.95 + y, z + .045), i * 2 + j, 1.42) for i, z in enumerate((-3.0, -1.4, .2, 1.8, 3.4)) for j in range(6)]; box('tvw', (6.8, .12, 6.2), (5.0, 10.3 + y, 1.6), M('tvwm', '#5B6675', .8), .03); [tvset((3.35 + 3.2 * i, 10.18 + y, .75 + 2.05 * j), 2.85, 'tvABC'[:2] + 'ABC'[(i + 2 * j) % 3]) for i in (0, 1) for j in (0, 1)]
         [bigwhite((x, 9.5 + y, Z0), k_, 1.18) for x, k_ in ((2.5, 1), (4.3, 1), (6.2, 0), (8.2, 0))]; box('tb', (3.6, 1.8, .12), (.0, 12.2 + y, -1.5), OAK); [egoods((-1.15 + i * 1.15, 12.0 + y, -1.42), 1, 1.75) for i in range(3)]
         [lamp(x, 11.0 + y, 3.62) for x in (-5.2, -1.75, 1.75, 5.2)]; area((-3, 2 + y, 6.2), (-2, 10 + y, 0), 6, 900, '#FFF3E4', 4); area((5, 3 + y, 5.5), (4, 10 + y, 0), 5, 380, '#F2F4FF', 4); area((0, 13 + y, 6.3), (0, 15.9 + y, 2.0), 5, 260, '#FFE3B8', 1.); return
+    if GOODS == 'jewellery':
+        [jgoods((-7.05 + j * .92, 8.95 + y, z + .045), i * 3 + j, 1.42) for i, z in enumerate((-3.0, -1.4, .2, 1.8, 3.4)) for j in range(6)]; box('pnw', (6.8, .12, 6.6), (5.0, 10.3 + y, 1.5), M('pnwj', '#5E3444', .85), .03); BR = M('jgbr', '#C79A4E', .3, .3, metal=1.)
+        for q, z in enumerate((2.75, .72, -1.31)): box('jsh', (6.3, .95, .09), (5.0, 9.80 + y, z), BR, .01); [jgoods((2.50 + 1.25 * i, 9.68 + y, z + .045), (0, 1, 0, 4, 0, 6, 0, 3, 0, 2)[(i + q * 5) % 10], 1.95) for i in range(5)]
+        box('pt2', (6.6, 1.5, .12), (5.0, 9.6 + y, -3.35), OAK); [jgoods((2.35 + 1.32 * i, 9.5 + y, -3.29), i * 2 + 1, 1.9) for i in range(5)]; box('tb', (3.6, 1.8, .12), (.0, 12.2 + y, -1.5), OAK); [jgoods((-1.15 + i * 1.15, 12.0 + y, -1.44), (0, 6, 1)[i], 1.8) for i in range(3)]
+        [lamp(x, 11.0 + y, 3.62) for x in (-5.2, -1.75, 1.75, 5.2)]; area((-3, 2 + y, 6.2), (-2, 10 + y, 0), 6, 900, '#FFEFD8', 4); area((5, 3 + y, 5.5), (4, 10 + y, 0), 5, 560, '#FFF3E2', 4); area((0, 13 + y, 6.3), (0, 15.9 + y, 2.0), 5, 260, '#FFE3B8', 1.); return
     if GOODS == 'home':
         [hgoods((-7.05 + j * .92, 8.95 + y, z + .045), i * 3 + j, 1.42) for i, z in enumerate((-3.0, -1.4, .2, 1.8, 3.4)) for j in range(6)]; box('pnw', (6.8, .12, 6.6), (5.0, 10.3 + y, 1.5), M('pnwm', '#8A9A8C', .85), .03); [fpan((2.75 + 1.52 * i, 10.18 + y, 3.35 - 2.35 * j), .56 - .06 * ((i + j) % 2), i + j) for i in range(4) for j in range(2)]
         box('pt', (6.6, 1.5, .12), (5.0, 9.6 + y, -1.35), OAK); box('pt2', (6.6, 1.5, .12), (5.0, 9.6 + y, -3.35), OAK); [hgoods((2.35 + 1.32 * i, 9.5 + y, z), i * 3 + q, 1.9) for q, z in ((0, -1.29), (1, -3.29)) for i in range(5)]; box('tb', (3.6, 1.8, .12), (.0, 12.2 + y, -1.5), OAK); [hgoods((-1.15 + i * 1.15, 12.0 + y, -1.44), (0, 7, 4)[i], 1.8) for i in range(3)]
@@ -191,3 +197,24 @@ def hgoods(loc, kind, k=1., yaw=0): # a thing for the kitchen, for a shelf, unde
     return g
 def fpan(loc, r=.55, i=0): # a frying pan hanging on the wall
     x, y, z = loc; m = M('fpn%d' % (i % 2), ('#23262E', '#B5562E')[i % 2], .4, .3); cuff(None, (x, y - .02, z), (0, -1, 0), r, .10, m, .035); disc(None, (x, y - .01, z), (0, -1, 0), r * .97, .02, M('fpin', '#3A3D45', .3, .4)); box('fph', (.10, .05, .72), (x, y - .04, z + r + .34), BLACK, .02); blob((x, y - .05, z + r + .74), (.035, .05, .035), STEEL, None, seg=16, rings=10)
+# ---------------------------------------------------------------- a jewellery store (GOODS = 'jewellery')
+def jgoods(loc, kind, k=1., yaw=0): # a thing for a jewellery shelf, under .62 wide and .80 high
+    g = empty('jg'); turn_(g, loc, yaw); g.scale = (k,) * 3; kind %= 7; G_ = M('jggd', '#E0AE55', .22, .3, metal=1.); VL = M('jgvl', '#EFE7D8', .9, sheen=.4); PL = M('jgpl', '#5E3444', .9, sheen=.5); at = lambda o, x, y=0, z=0: setattr(o, 'location', (x, y, z)); C = lambda r, n=40, z=0., kx=1., ky=1.: [(r * kx * math.cos(a), r * ky * math.sin(a), z) for a in [2 * math.pi * i / n for i in range(n)]]
+    if kind == 0: # a necklace on a velvet bust
+        b = lathe('jb1', [(0, 0), (.150, 0), (.155, .02), (.110, .05), (.075, .10), (.150, .17), (.235, .27), (.245, .36), (.190, .46), (.110, .53), (.085, .60), (.085, .66), (0, .67)], VL, g, 48); b.scale = (1, .55, 1); N = [(.205 * math.sin(a), -.135 - .012 * math.cos(a), .435 - .175 * math.cos(a)) for a in [math.radians(q) for q in range(-118, 119, 12)]]; tube(N, .013, G_, g, res=4); [blob((N[i][0], N[i][1] - .012, N[i][2] - .018), (.017, .014, .017), G_, g, seg=14, rings=8) for i in range(5, len(N) - 5, 2)]; blob((0, -.158, .232), (.036, .020, .046), G_, g, seg=24, rings=12); blob((0, -.176, .232), (.018, .010, .024), M('jgrd', '#A3263A', .12, .8), g, seg=20, rings=10)
+    if kind == 1: # gold bangles on a stand
+        box('jn1', (.44, .20, .035), (0, 0, .018), PL, .010, g); [box('jn2', (.03, .03, .30), (s * .19, 0, .17), G_, .006, g) for s in (-1, 1)]; o = tube([(-.21, 0, .33), (.21, 0, .33)], .062, PL, g, res=8)
+        for i in range(6): tube([(-.130 + .052 * i, .128 * math.cos(a), .262 + .128 * math.sin(a)) for a in [2 * math.pi * j / 36 for j in range(36)]], .013, G_, g, True, res=4)
+    if kind == 2: # three rings on velvet fingers
+        box('jr1', (.50, .24, .04), (0, 0, .02), PL, .012, g)
+        for i, h in enumerate((.24, .34, .24)): x = -.16 + .16 * i; at(lathe('jr2', [(0, 0), (.052, 0), (.050, .02), (.026, h), (0, h + .012)], VL, g, 28), x, 0, .04); r = .044 - .010 * (h > .3); tube([(x + a, b, c) for a, b, c in C(r, 24, .04 + h * .52)], .009, G_, g, True, res=4); blob((x, -r - .008, .04 + h * .52), (.017, .013, .017), M('jgdi', '#EAF4FA', .06, 1.), g, seg=14, rings=8)
+    if kind == 3: # an open box with a ring
+        box('jo1', (.34, .30, .13), (0, 0, .065), PL, .022, g, 5); l = empty('jol', g, (0, .15, .13)); l.rotation_euler = (math.radians(-22), 0, 0); box('jo2', (.34, .055, .27), (0, 0, .135), PL, .022, l, 5); box('jo3', (.28, .008, .21), (0, -.030, .135), VL, .008, l); box('jo4', (.28, .24, .012), (0, 0, .132), VL, .006, g); tube([(a, 0, .195 + b) for a, b, _ in C(.060, 28)], .010, G_, g, True, res=4); blob((0, 0, .268), (.024, .020, .022), M('jgdi', '#EAF4FA', .06, 1.), g, seg=16, rings=8)
+    if kind == 4: # earrings on a small tree
+        lathe('je1', [(0, 0), (.14, 0), (.14, .02), (.02, .035), (.016, .52), (0, .53)], G_, g, 36); tube([(-.24, 0, .44), (-.12, 0, .485), (0, 0, .50), (.12, 0, .485), (.24, 0, .44)], .013, G_, g, res=5)
+        for x, z in ((-.23, .44), (-.12, .485), (.12, .485), (.23, .44)): tube([(x, -.012, z), (x, -.018, z - .075)], .005, G_, g, res=2); at(lathe('je2', [(0, .075), (.020, .062), (.046, .010), (.050, 0), (0, 0)], G_, g, 24), x, -.018, z - .150); [blob((x + .040 * math.cos(a), -.018 + .040 * math.sin(a), z - .160), (.011, .011, .011), M('jgpr', '#F6F0E4', .2, .6), g, seg=10, rings=6) for a in [2 * math.pi * i / 6 for i in range(6)]]
+    if kind == 5: # closed gift boxes
+        [(box('jc1', (w, .26, h), (x, 0, z + h / 2), M('jgc' + c, c, .7, sheen=.3), .018, g, 4), box('jc2', (.045, .268, h + .006), (x, 0, z + h / 2), G_, .003, g)) for w, h, x, z, c in ((.46, .16, 0, 0, '#2F4F7A'), (.34, .13, -.03, .16, '#EFE7D8'), (.22, .11, .02, .29, '#8E2F3A'))]
+    if kind == 6: # a round mirror
+        lathe('jm1', [(0, 0), (.15, 0), (.15, .02), (.022, .035), (.018, .22), (0, .22)], G_, g, 36); cuff(g, (0, 0, .43), (0, -1, 0), .215, .035, G_, .022); disc(g, (0, 0, .43), (0, -1, 0), .205, .012, M('jgmi', '#C9D6DC', .05, 1., metal=.6))
+    return g
