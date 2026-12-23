@@ -15,7 +15,7 @@ hit('tapepull', W('c1', 'मोहन', .75), -23)
 hit('fold', S('d2', -.4), -27, .6); hit('marker', W('d3', 'यह', -.05), -25, .5); hit('marker', W('d4', 'वो', -.05), -25, .5); hit('put', W('d5', 'दो', .0), -25); hit('put', W('d5', 'options', .1), -25); hit('tag', W('d6', 'recommend', -.03), -23)
 # ---- the box comes back
 hit('steps', S('e1', -.6), -30, 1.4); hit('boxslide', S('e1', 1.2), -27, 1.2); hit('put', S('n7', -.1), -26); hit('tag', W('n7', 'cushioned', -.03), -25); hit('papers', W('e3', 'bill', .1), -30, .9); hit('stamp', W('e3', 'approve', .1), -29, .6)
-[hit('pen', W('f1', *q), -27, .7) for q in (('suggestion', -.3), ('customer', -.1), ('questions', -.1))]
+[hit('pen', W('f1', *q), -27, .7) for q in (('suggestion', -.3), ('customer', -.1, 2), ('questions', -.1))]
 hit('steps', S('m5', -.95), -31, 1.0)
 # ---- music
 tune('unworn', .2, E('b3', .7), -24, fin=.3, fout=1.6); tune('twoquestions', S('d1', -.7), E('d6', .6), -26, fin=.3, fout=1.3)

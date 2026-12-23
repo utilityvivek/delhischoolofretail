@@ -55,7 +55,7 @@ SHOTS = [
  # new shoes that nobody wears
  shot({'at': 'a1'}, 'sbox', (1, 1.06), '50% 55%'),
  shot(A('a2', pad=-.40), 'sbox', (1.12, 1.18), '48% 60%'),
- shot(A('a3', pad=-.35), 'sbox', (1.02, 1.06), '50% 55%', [thing('lid', 1250, -420, [A('a3', 'box', -.45, x=0, y=0, dur=1.1)])]),
+ shot(A('a3', pad=-.35), 'sbox', (1.02, 1.06), '50% 55%', [thing('lid', 2300, -420, [A('a3', 'box', -.45, x=0, y=0, dur=1.1)])]),
  # the guard, every morning
  shot(A('m1', pad=-.90), 'gate', (1, 1.04), '50% 45%', [NI((far('m1'), 'warm')), MJ((far('m1'), 'warm'))], [chip(A('m1', pad=-.6), 'Kuch din pehle')], fade=True),
  shot(A('b1', pad=-.25), 'mohanc', (1, 1.05), '50% 42%', [MJ((far('b1'), 'warm'), (A('b1', 'guard', .3), 'smile'))]),
@@ -66,7 +66,7 @@ SHOTS = [
  shot(A('n1', pad=-.30), 'shoea', (1.03, 1.07), '45% 42%', [NI((far('n1'), 'warm')), AN((far('n1'), 'warm'))]),
  shot(A('n2', pad=-.35), 'serves', (1, 1.05), '50% 40%', [NI((far('n2'), 'warm'), seqs=[G('g', 'n2', 'यह', -.1)])]),
  shot(A('n2', 'मुझे', -.25), 'nik', (1, 1.04), '50% 42%', [NI((far('n2'), 'warm'))]),
- shot(A('b3', pad=-.45), 'whitep', (1, 1.06), '45% 52%'),
+ shot(A('b3', pad=-.45), 'whitep', (1, 1.05), '100% 55%'),
  shot(A('b3', 'अंजलि', -.25), 'givebx', (1, 1.04), '50% 50%', [thing('bx', -1300, 40, [A('b3', 'अंजलि', -.20, x=0, y=0, dur=.9)])]),
  shot(A('b3', E, -.35), 'shoea', (1.02, 1.05), '55% 42%', [NI((far('b3'), 'smile')), AN((far('b3'), 'smile'))]),
  # tape on the old shoes
@@ -80,7 +80,7 @@ SHOTS = [
  shot(A('m4', pad=-.45), 'mohanc', (1.05, 1.12), '50% 42%', [MJ((far('m4'), 'calm'), (A('m4', 'वो', .0), 'sad'))]),
  shot(A('n4', pad=-1.30), 'nikg', (1.02, 1.11), '50% 42%', [NI((far('n4'), 'worry'), (A('n4', 'सिर्फ़', -.1), 'sad'))]),
  # two questions, two options, one recommendation
- shot(A('d1', pad=-.80), 'whitep', (1.04, 1.09), '45% 52%', fade=True),
+ shot(A('d1', pad=-.80), 'whitep', (1, 1.04), '100% 55%', fade=True),
  shot(A('d1', 'पर', -.20), 'nik', (1, 1.04), '50% 42%', [NI((far('d1'), 'calm'))]),
  shot(A('d2', pad=-.45), 'qcard', (1, 1.03), '50% 45%', over=[chip(A('d2', 'दो', -.1), 'Pehle 2 questions')]),
  shot(A('d3', pad=-.50), 'qcard', (1.03, 1.07), '50% 45%', [st('q1', A('d3', 'यह', -.05))]),
@@ -105,7 +105,7 @@ SHOTS = [
  shot(A('n7', 'जिससे', -.25), 'meets', (1.02, 1.07), '50% 42%', [NI((far('n7'), 'warm')), AN((far('n7'), 'calm'), (A('n7', 'आराम', .0), 'smile'))]),
  shot(A('e3', pad=-.45), 'harsolo', (1, 1.04), '50% 42%', [who_('harpreet', (far('e3'), 'calm'), (A('e3', 'exchange', .0), 'warm'))]),
  # your shift
- shot(A('f1', pad=-.75), 'work3', (1, 1.05), '50% 48%', [st('w3', A('f1', 'suggestion', -.1), A('f1', 'customer', -.1)), st('w6', A('f1', 'customer', -.1), A('f1', 'questions', -.1)), st('w9', A('f1', 'questions', -.1)), thing('pen', 900, 420, [A('f1', 'suggestion', -1.2, x=0, y=0, dur=.8), A('f1', 'suggestion', .25, x=20, y=150, dur=.6), A('f1', 'customer', .2, x=40, y=300, dur=.6), A('f1', 'questions', .3, x=950, y=520, dur=.8)], d=.6)], [chip(A('f1', 'तीन', -.1), '3 customers')], fade=True),
+ shot(A('f1', pad=-.75), 'work3', (1, 1.05), '50% 48%', [st('w3', A('f1', 'suggestion', -.1), A('f1', 'customer', -.1, n=2)), st('w6', A('f1', 'customer', -.1, n=2), A('f1', 'questions', -.1)), st('w9', A('f1', 'questions', -.1)), thing('pen', 900, 420, [A('f1', 'suggestion', -1.2, x=0, y=0, dur=.8), A('f1', 'suggestion', .25, x=20, y=150, dur=.6), A('f1', 'customer', .2, n=2, x=40, y=300, dur=.6), A('f1', 'questions', .3, x=950, y=520, dur=.8)], d=.6)], fade=True),
  # one evening at the gate
  shot(A('m5', pad=-1.0), 'gateev', (1, 1.04), '50% 45%', [NI((far('m5'), 'warm')), MJ((far('m5'), 'calm'))], fade=True),
  shot(A('n8', pad=-.45), 'gateev', (1.06, 1.11), '35% 42%', [NI((far('n8'), 'calm'), (A('n8', 'questions', .0), 'warm')), MJ((far('n8'), 'calm'))]),

@@ -200,6 +200,32 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `three` | - | t1, t2, t3 | - | - |
 | `work5` | - | pen, w1, w2, w3, w4, w5 | - | - |
 
+## suggest-the-right-product
+
+![suggest-the-right-product](shots/suggest-the-right-product.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `anj` | **anjali** (speaks, calm, warm, sad, smile, worry) | - | - | - |
+| `feet` | - | - | - | - |
+| `gate` | **nikhilstaff** (speaks, calm, warm, smile, worry, sad); **mohan** (speaks, warm, calm, smile, sad) | - | - | - |
+| `gateev` | **nikhilstaff** (speaks, calm, warm, smile, worry, sad); **mohan** (speaks, warm, calm, smile, sad) | - | - | - |
+| `givebx` | - | bx | - | - |
+| `harsolo` | **harpreet** (speaks, calm, sad, warm) | - | - | - |
+| `meets` | **nikhilstaff** (speaks, calm, warm, smile); **anjali** (speaks, calm, sad, warm, smile) | - | - | - |
+| `moev` | **mohan** (speaks, calm, warm, smile) | - | - | - |
+| `mohanc` | **mohan** (speaks, warm, calm, sad, smile) | - | - | - |
+| `nik` | **nikhilstaff** (speaks, calm, sad, worry, warm) | - | - | - |
+| `nikg` | **nikhilstaff** (speaks, calm, warm, worry, sad) | - | - | - |
+| `oldsh` | - | hand | - | - |
+| `opts` | - | one, rec, two | - | - |
+| `qcard` | - | q1, q2 | - | - |
+| `sbox` | - | lid | - | - |
+| `serves` | **nikhilstaff** (speaks, warm, calm, smile) | - | - | nikhilstaff-g (12) |
+| `shoea` | **nikhilstaff** (speaks, warm, calm, smile); **anjali** (speaks, warm, calm, smile, sad) | - | - | - |
+| `whitep` | - | - | - | - |
+| `work3` | - | pen, w1, w2, w3, w6, w9 | - | - |
+
 ## trust-your-own-screen
 
 ![trust-your-own-screen](shots/trust-your-own-screen.jpg)

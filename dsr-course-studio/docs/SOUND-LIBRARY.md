@@ -142,6 +142,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **bottle_open**: Plastic water bottle cap twisted open, small crisp crack, close-mic
 - effect **morning**: Calm outdoor morning ambience in a city, soft birds and very distant traffic, steady
 
+## suggest-the-right-product
+
+- music **unworn** (52 s): Tender, curious instrumental, F sharp minor moving to A major, 80 bpm. Nylon guitar, soft felt piano, light marimba, low warm bass. A gift given with love stays in its box and nobody knows why. Starts immediately at full level, no silent intro. Restrained, elegant, never sad for long. Leaves room for a speaking voice. No vocals.
+- music **twoquestions** (44 s): Clear, warm, confident modern instrumental, A major, 100 bpm. Clean electric guitar, soft electric piano, marimba, round bass, light brushed drums and finger snaps. Two simple questions make everything clear. Starts immediately at full level, no silent intro. Premium, tidy. Leaves room for a speaking voice. No vocals.
+- music **rightpair** (56 s): Warm, quiet, deeply human instrumental, A major, 76 bpm. Felt piano and nylon guitar, soft cello, gentle strings growing in the second half, one clear final chord. A daughter understands her father. Starts immediately at full level, no silent intro, continuous melody, resolves at the end. Leaves room for a speaking voice. No vocals.
+- effect **shoebox**: A cardboard shoe box lid placed slowly on its box and pressed shut, soft cardboard, close-mic, quiet room
+- effect **tapepull**: Adhesive cloth tape pulled off a roll, one short pull, then pressed down by hand, close-mic, dry
+- effect **mallmorning**: Large shopping mall entrance in the morning, very soft distant footsteps and air, calm, no words, no music, steady
+
 ## trust-your-own-screen
 
 - music **doubt** (46 s): Quiet, tense, polite underscore, A minor, 92 bpm. Soft ticking muted guitar, low pizzicato bass, a thin glassy synth note, tiny woodblock like a clock. Ten seconds to decide while everyone is watching. Restrained and elegant, no big hits. Leaves room for a speaking voice. No vocals.
