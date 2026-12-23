@@ -1497,6 +1497,7 @@ export type Scene = SceneBase &
 export type ShotCue = { at?: string; w?: string; pad?: number; n?: number; end?: boolean; delay?: number };
 export type ShotItem =
   | { k: 'state'; n: string; on: ShotCue; off?: ShotCue; wipe?: number }
+  | { k: 'rain'; box?: [number, number, number, number]; count?: number }
   | { k: 'num'; pt: string; text: string; on: ShotCue; off?: ShotCue }
   | { k: 'seq'; n: string; layer?: boolean; away?: ShotCue; keys: (ShotCue & { to: number; dur?: number })[] }
   | { k: 'thing'; n: string; x?: number; y?: number; r?: number; d?: number; still?: boolean; under?: boolean; keys?: (ShotCue & { x?: number; y?: number; r?: number; dur?: number; spring?: boolean })[]; states?: (ShotCue & { n: string })[] }

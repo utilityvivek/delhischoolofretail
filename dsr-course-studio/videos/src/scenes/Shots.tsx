@@ -31,6 +31,10 @@ export const Shots: React.FC<{ scene: S }> = ({ scene }) => {
       if (T < secs(it.on) || (it.off && T >= secs(it.off))) return null;
       const w = it.wipe ? out(c01((T - secs(it.on)) / it.wipe)) : 1; return <div key={i} style={plane(0.6)}>{part(it.n, w < 1 ? { clipPath: `inset(0 ${(1 - w) * 100}% 0 0)` } : undefined)}</div>;
     }
+    if (it.k === 'rain') { // rain outside a window or over a street; box: left, top, right, bottom, in fractions of the width
+      const [l, u, r, d] = it.box ?? [0, 0, 1, 0.5625], W = (r - l) * 1920, H = (d - u) * 1920, N = it.count ?? 70;
+      return <div key={i} style={plane(0.6)}><div style={{ position: 'absolute', left: l * 1920, top: u * 1920, width: W, height: H, overflow: 'hidden' }}>{Array.from({ length: N }, (_, q) => { const h = hash(`r${q}`), g = hash(`s${q}`), len = 46 + 70 * g, y = (((T * (1.15 + 0.5 * g) + h * 7) % 1) + 1) % 1; return <div key={q} style={{ position: 'absolute', left: ((h * 13.7 + q * 0.618) % 1) * (W + 60) - 30, top: y * (H + 2 * len) - len, width: 1.6 + 1.6 * g, height: len, borderRadius: 3, background: 'linear-gradient(rgba(226,236,248,0), rgba(226,236,248,.62))', transform: 'rotate(7deg)' }} />; })}</div></div>;
+    }
     if (it.k === 'num') { // counting things on the counter, out loud
       const s = cueF(it.on), q = info.pts?.[it.pt]; if (frame < s || !q || (it.off && frame >= cueF(it.off))) return null; const p = spring({ frame: frame - s, fps, config: SPRING.snappy });
       return <div key={i} style={plane(0.6)}><div style={{ position: 'absolute', left: q[0] * 1920 - 46, top: q[1] * 1920 - 46, width: 92, height: 92, borderRadius: 46, background: C.lime, color: C.ink, fontSize: 60, fontWeight: 800, textAlign: 'center', lineHeight: '86px', transform: `scale(${p})`, boxShadow: '0 14px 26px -12px rgba(21,23,28,0.55)' }}>{it.text}</div></div>;

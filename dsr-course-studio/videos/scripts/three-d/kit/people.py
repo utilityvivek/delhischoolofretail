@@ -227,17 +227,23 @@ def disc(R, c, d, r, h, m, n=48):
 def fabric(L): return printed(L['top'], L['print_']) if L.get('print_') else cloth(L['top'])
 def skin2(L): return M('skp%d' % L['skin'], SKINS[L['skin']], .47, .06, sss=.25)
 def nail_(L): return M('nail%d' % L['skin'], {0: '#DDB39A', 1: '#BE907A', 2: '#EBC6B0'}[L['skin']], .35, .3)
-def torso(L, off=0.):
+def torso(L, off=0., hole=True):
     f, fit = L['f'], L['fit']; w = .55 if f else .645
     def fn(P):
         A = P.copy(); A[..., 0] = np.abs(A[..., 0]); q = np.abs(P - np.array((0, .02, .0))) - (np.array((w * (.80 if not f else .77), .27, .74)) - .22); d = np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(-1), 0) - .22; d = smin(d, cone(A, (.10, .05, .93), (w - .07, .03, .66), .13, .195), .12); d = smin(d, ell(A, (.20, -.12, .46), (.27, .22, .24)), .12) if f else smin(d, ell(P, (0, -.015, .50), (.56, .262, .40)), .16) # men: one flat, broad chest
         if fit in ('kurti', 'kurta'):
             z = P[..., 2]; t = np.clip((-.10 - z) / 1.5, 0, 1); fl = .19 if fit == 'kurti' else .10; th = np.arctan2(P[..., 1], P[..., 0]); rx = w * .77 + fl * t + .014 * np.sin(th * 9) * t; ry = .27 + fl * .7 * t + .014 * np.sin(th * 9) * t; e = (np.sqrt((P[..., 0] / rx) ** 2 + ((P[..., 1] - .02) / ry) ** 2) - 1) * ry; e = np.maximum(np.maximum(e, z + .02), -1.60 - z); d = smin(d, e, .10)
         d = d - off
+        if not hole: return d
         if fit == 'kurti': d = smax(d, -ell(P, (0, -.30, .92), (.135, .30, .27)), .02)
         if fit in ('tee', 'kurta'): d = smax(smin(d, cone(P, (0, .03, .78), (0, -.015, 1.0), .25, .212), .06), P[..., 2] + .22 * P[..., 1] - .965, .012); return smax(d, -cone(P, (0, .01, .80), (0, -.03, 1.4), .178, .178), .012)
         return smax(d, -cone(P, (0, .0, .80), (0, -.03, 1.4), .195 - off * .3, .195), .03)
     return fn
+def neckline(base): # the edge of a kurti's opening, all the way round: rays from inside the chest, wider and wider, until they leave through cloth
+    C = np.array((0, .03, .56)); A, U, V = unit((0, -.42, .90)), np.array((1., 0, 0)), None; V = np.cross(A, U); op = lambda P: np.minimum(ell(P, (0, -.30, .92), (.135, .30, .27)), cone(P, (0, .0, .80), (0, -.03, 1.4), .195, .195)); th = np.linspace(.05, 1.75, 120); r = np.linspace(.02, .75, 220); out = []
+    for f in np.linspace(0, 2 * math.pi, 40, endpoint=False):
+        D = np.cos(th)[:, None] * A + np.sin(th)[:, None] * (math.cos(f) * U + math.sin(f) * V); P = C + D[:, None, :] * r[None, :, None]; b = base(P); k = np.argmax(b > 0, 1); E = P[np.arange(len(th)), k]; o = op(E) > 0; out.append(E[int(np.argmax(o))] if o.any() else E[-1])
+    out = np.array(out); g = np.stack([base(out + e) - base(out - e) for e in np.eye(3) * .01], 1); g /= np.linalg.norm(g, axis=1, keepdims=True); out = out + g * np.where(out[:, 1:2] < -.05, .020, .006); out = (np.roll(out, 1, 0) + 2 * out + np.roll(out, -1, 0)) / 4; return list(out) + [out[0]]
 def collar(R, m, th=.026):
     inner = [(0, .205, 1.055), (.12, .175, 1.055), (.205, .06, 1.04), (.200, -.10, .995), (.12, -.225, .935), (.018, -.285, .87)]; outer = [(0, .285, .955), (.17, .245, .950), (.300, .07, .925), (.310, -.13, .865), (.255, -.30, .775), (.150, -.385, .690)]
     def sp(P, u): i = min(int(u * 5), 4); k = u * 5 - i; g = lambda j: np.array(P[max(0, min(5, j))]); return .5 * (2 * g(i) + (g(i + 1) - g(i - 1)) * k + (2 * g(i - 1) - 5 * g(i) + 4 * g(i + 1) - g(i + 2)) * k * k + (3 * g(i) - g(i - 1) - 3 * g(i + 1) + g(i + 2)) * k ** 3)
@@ -286,7 +292,8 @@ def person(who, loc=(0, 0, 0), yaw=0, scale=1., arms=('down', 'down'), head=(0, 
         T = M('tie' + L['tie'], L['tie'], .5, sheen=.3); p = B.at(0, .80, .05)[0]; blob((0, p[1] - .005, .80), (.058, .040, .062), T, R); V = [B.at(x, z, .034 + .010 * (1 - abs(x) / (ww + 1e-6)))[0] for z, ww in ((.76, .042), (.68, .047), (.58, .054), (.49, .060), (.40, .066), (.22, .078), (.05, .088), (-.18, .098), (-.30, .002)) for x in (-ww, 0, ww)]; o = mesh('tie', V, [(i * 3 + j, i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3) for i in range(8) for j in range(2)], T, R); o.modifiers.new('so', 'SOLIDIFY').thickness = .012; ring(B, -.665, .085, M('belt', '#3A2A22', .45, .2), R, .01); ring(B, -.735, .055, cloth(L['leg']), R, .006); plate(R, .055, .045, -.665, B.at(0, -.66, .035)[0][1], STEEL, .015)
     if fit in ('kurti', 'kurta'): ring(B, -1.53, .11, CO, R, .006)
     if fit == 'kurti':
-        blob((0, -.055, .80), (.22, .22, .26), SKP, R); P = [B.at(s * x, z, .010)[0] for s, q in ((-1, 1), (1, -1)) for x, z in [(.195, .960), (.165, .86), (.125, .76), (.070, .68), (0, .635)][::q]]; P = P[:5] + P[6:]; tube(P, .021, CO, R); ribbon([B.at(0, z, .008)[0] for z in np.linspace(.63, .20, 10)], .070, CO, R, .010)
+        q_ = torso({**L, 'fit': 'skin'}, 0., False); f_ = lambda P: smax(smin(q_(P) + .020, cone(P, (0, .035, .70), (0, -.02, 1.32), .172, .165), .085), np.maximum(np.abs(P[..., 0]) - .27, .54 - P[..., 2]), .01); v, t = iso(f_, (-.31, -.52, .50), (.31, .36, 1.30), .014); soft(mesh('neck', v, t, SKP, R), 6) # the neck runs flat into the collar bones (owner rule: never a round lump)
+        P = neckline(q_); tube([tuple(q) for q in P], .019, CO, R); ribbon([B.at(0, z, .008)[0] for z in np.linspace(.645, .20, 10)], .070, CO, R, .010)
     if fit == 'kurta': cuff(R, (0, -.012, .965), (0, .22, 1), .200, .080, CO, .020); ribbon([B.at(0, z, .008)[0] for z in np.linspace(.90, .12, 20)], .105, CO, R, .012); [blob(B.at(0, z, .018)[0], (.019, .010, .019), GOLD, R, seg=20, rings=10) for z in (.74, .54, .34)]
     if L.get('dupatta'):
         D = M('dup' + L['dupatta'], L['dupatta'], .78, sheen=.4, bumps=((60, 60, 60, .12, .01),)); n, c = 46, 14; V = []

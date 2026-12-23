@@ -19,6 +19,7 @@ Read this before writing. A new lesson may not use the same hook, twist, object 
 |---|---|---|---|---|---|---|---|
 | 1 | From Friend to Supervisor (`friend-to-supervisor`) | Neha, Priya | everyone laughs, she comes in, everyone is silent | "Aap meri help nahi kar rahin. Aap mujhe, team se alag kar rahi hain." | two cups of tea | "Chai ke time par, friend. Duty ke time par, supervisor." | protecting a friend hurts the friend |
 | 2 | Run the Shift (`run-the-shift`) | Neha, Meera | a perfect store, and nobody comes for two hours | the door sign has two sides: inside "Open", outside "Closed" | door sign | "Aur kal subah, apne store ka door sign, ek baar baahar se zaroor dekhiye." | a riddle answered by changing the side we look from, a phone call from outside the door |
+| 3 | The Five-Minute Huddle (`five-minute-huddle`) | Neha, Nikhil | a raised hand that nobody sees costs 11 sales | he only wanted to say that the umbrellas are in the stock room, on a rainy day | umbrellas | "...us person ki taraf zaroor dekhiye, jo sabse kam bolta hai." | one question held from the first second to the last half minute; too little time makes the talk good |
 
 ## Your First Week in a Store (2D, 8 lessons, finished): `know-your-store`, `ten-words`, `first-customer`, `shelf-ready`, `billing-counter`, `speak-up`, `pay-slip`, `day-1-walk-in-ready`
 Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer, a father's shelf, a rush, an unsafe ladder, a first salary.

@@ -30,6 +30,7 @@ only ever a hand or a back, never one of the cast.
 
 ## Bodies
 - **Men have one flat, broad chest and straight sides (owner rule, December 2026).** It is built into `torso()` in `kit/people.py`. Never use an older copy of that file, and look at men in light clothes and side light before a render.
+- **Women's necks are natural (owner rule, December 2026: "it looks like tumor").** The neck runs flat into the collar bones, with a neat border round the neckline of a kurti (`neckline()` in `kit/people.py`). Never fill a neckline with a round ball of skin. This matters most for the customers Meera, Kavita and Maa.
 - People with a phone: arm pose `P` in `nehaph` (`kit/sup2.py`), the phone at the ear on the same side as the hand.
 
 ## Casting
