@@ -1,0 +1,320 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "When It Stops Working",
+  "course": "Electronics",
+  "lessonLabel": "Electronics: Explain It Simply",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/when-it-stops-working/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Nikhil": "Dishant",
+  "Rohit": "Niraj",
+  "Dev": "Dev",
+  "Ritu": "Shivani",
+  "Kavita": "Kavita",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "nikhil": "sd5bV3QomAJtiGe812sZ",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "dev": "ejEbxInt9RlLEamjv6DW",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "kavita": "EPxOXSi3HI8SSCmHimu3"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कविता ने, store को, four बार call किया।",
+   "text": "Kavita ne, store ko, 4 baar call kiya.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Four बार, उन्हें, सही answer मिला।",
+   "text": "4 baar, unhein, sahi answer mila.",
+   "gap": 0.7
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और उनका नया TV, five दिन से, बंद था।",
+   "text": "Aur unka naya TV, 5 din se, band tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पहला call, निखिल ने उठाया।",
+   "text": "Pehla call, Nikhil ne uthaya.",
+   "gap": 1.3
+  },
+  {
+   "id": "n1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "Ma'am, TV warranty में है। आप, company को call कीजिए।",
+   "text": "Ma'am, TV warranty mein hai. Aap, company ko call kijiye.",
+   "gap": 0.6,
+   "name": "Nikhil"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दूसरा, रोहित ने।",
+   "text": "Doosra, Rohit ne.",
+   "gap": 0.7
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "Ma'am, helpline का number, warranty card पर है।",
+   "text": "Ma'am, helpline ka number, warranty card par hai.",
+   "gap": 0.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तीसरा, देव ने।",
+   "text": "Teesra, Dev ne.",
+   "gap": 0.7
+  },
+  {
+   "id": "d1",
+   "who": "dev",
+   "take": "dev",
+   "say": "Ma'am, यह तो, service center वाले ही देखेंगे।",
+   "text": "Ma'am, yeh toh, service center wale hi dekhenge.",
+   "gap": 0.5,
+   "name": "Dev"
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "किसी ने, कुछ ग़लत नहीं कहा। और किसी ने, कुछ किया भी नहीं।",
+   "text": "Kisi ne, kuch galat nahi kaha. Aur kisi ne, kuch kiya bhi nahi.",
+   "gap": 0.9
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "चौथा call, ऋतु ने उठाया। और उसने, पहली बार, एक question पूछा।",
+   "text": "Chautha call, Ritu ne uthaya. Aur usne, pehli baar, ek question poocha.",
+   "gap": 1.1
+  },
+  {
+   "id": "t1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Ma'am, company ने, क्या कहा?",
+   "text": "Ma'am, company ne, kya kaha?",
+   "gap": 0.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "k1",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "वह, serial number माँग रहे हैं। वह TV के पीछे लिखा है। और TV, wall पर लगा है।",
+   "text": "Woh, serial number maang rahe hain. Woh TV ke peeche likha hai. Aur TV, wall par laga hai.",
+   "gap": 0.9,
+   "name": "Kavita"
+  },
+  {
+   "id": "k2",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "Five दिन से, मैं, वही number पढ़ने की कोशिश कर रही हूँ।",
+   "text": "5 din se, main, wahi number padhne ki koshish kar rahi hoon.",
+   "gap": 0.8,
+   "name": "Kavita"
+  },
+  {
+   "id": "k2b",
+   "who": "kavita",
+   "take": "kavita3",
+   "say": "मेरी बेटी, रोज़ पूछती है, Mumma, TV कब चलेगा?",
+   "text": "Meri beti, roz poochti hai, Mumma, TV kab chalega?",
+   "gap": 0.7,
+   "name": "Kavita"
+  },
+  {
+   "id": "t2",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "Ma'am, आपका serial number, हमारे bill में है।",
+   "text": "Ma'am, aapka serial number, hamare bill mein hai.",
+   "gap": 1.9,
+   "name": "Ritu"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Five दिन। Four calls। और answer, पूरे time, store के computer में था।",
+   "text": "5 din. 4 calls. Aur answer, poore time, store ke computer mein tha.",
+   "gap": 2.0
+  },
+  {
+   "id": "c1b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "सही answer देना, और help करना, same चीज़ नहीं है।",
+   "text": "Sahi answer dena, aur help karna, same cheez nahi hai.",
+   "gap": 1.2
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Product बंद हो जाए, तो कभी मत कहिए, कि यह हमारा problem नहीं है।",
+   "text": "Product band ho jaaye, toh kabhi mat kahiye, ki yeh hamara problem nahi hai.",
+   "gap": 1.9
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "One। Bill और serial number, check कीजिए। Two। Brand की service process, simple words में समझाइए। Three। Service request, book करवाने में help कीजिए। और four। Follow up कीजिए।",
+   "text": "One. Bill aur serial number, check kijiye. Two. Brand ki service process, simple words mein samjhaiye. Three. Service request, book karwane mein help kijiye. Aur four. Follow up kijiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e2b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "सिर्फ़ helpline number मत दीजिए। Next step, customer के साथ, पूरा कीजिए।",
+   "text": "Sirf helpline number mat dijiye. Next step, customer ke saath, poora kijiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "t3",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "Ma'am, आप line पर रहिए। मैं, request अभी book करवा देती हूँ।",
+   "text": "Ma'am, aap line par rahiye. Main, request abhi book karwa deti hoon.",
+   "gap": 1.4,
+   "name": "Ritu"
+  },
+  {
+   "id": "t4",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "Engineer, कल eleven बजे आएँगे। और twelve बजे, मैं, आपको call करूँगी।",
+   "text": "Engineer, kal 11 baje aayenge. Aur 12 baje, main, aapko call karungi.",
+   "gap": 0.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "k3",
+   "who": "kavita",
+   "take": "kavita2",
+   "say": "आप, मुझे call करेंगी?",
+   "text": "Aap, mujhe call karengi?",
+   "gap": 1.0,
+   "name": "Kavita"
+  },
+  {
+   "id": "t4b",
+   "who": "ritu",
+   "take": "ritu4",
+   "say": "जी, ma'am। TV चलने तक, यह मेरा काम है।",
+   "text": "Ji, ma'am. TV chalne tak, yeh mera kaam hai.",
+   "gap": 0.9,
+   "name": "Ritu"
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अगले दिन। Twelve बजे।",
+   "text": "Agle din. 12 baje.",
+   "gap": 1.6
+  },
+  {
+   "id": "t5",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "Ma'am, TV चल गया?",
+   "text": "Ma'am, TV chal gaya?",
+   "gap": 1.4,
+   "name": "Ritu"
+  },
+  {
+   "id": "k4",
+   "who": "kavita",
+   "take": "kavita2",
+   "say": "चल गया, ऋतु जी। और आपकी call भी आ गई।",
+   "text": "Chal gaya, Ritu ji. Aur aapki call bhi aa gayi.",
+   "gap": 0.9,
+   "name": "Kavita"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, role play कीजिए। Customer का नया TV, बंद हो गया है। Four steps, पूरे कीजिए।",
+   "text": "Aaj, role play kijiye. Customer ka naya TV, band ho gaya hai. 4 steps, poore kijiye.",
+   "gap": 1.6
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अब store में, phone के पास, एक छोटा सा card रखा है। उस पर, सिर्फ़ एक line है।",
+   "text": "Ab store mein, phone ke paas, ek chhota sa card rakha hai. Us par, sirf ek line hai.",
+   "gap": 1.7
+  },
+  {
+   "id": "n2",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "Ma'am, line पर रहिए। मैं, करवा देता हूँ।",
+   "text": "Ma'am, line par rahiye. Main, karwa deta hoon.",
+   "gap": 1.6,
+   "name": "Nikhil"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

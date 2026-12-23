@@ -50,7 +50,55 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'dev': 'ejEbxInt9RlLEamjv6DW', 'joshi': 'iBRcUZbbi4hxPMzDCm71'}
 TAG = {'a1': '[calm] ', 'a2': '[calm] ', 'b1': '[warmly] ', 'd1': '[confident] ', 'b2': '[calm] ', 'j1': '[warmly] ', 'd2': '[warmly] ', 'j2': '[calm] ', 'c1': '[calm] ', 'c2': '[calm] ', 'c2b': '[calm] ', 'c3': '[warmly] ', 'd3': '[warmly] ', 'e1': '[confident] ', 'e1b': '[confident] ', 'e2': '[confident] ', 'e3': '[confident] ', 'e3b': '[confident] ', 'd4': '[warmly] ', 'j3': '[warmly] ', 'd5': '[warmly] ', 'd6': '[warmly] ', 'j4': '[warmly] ', 'e4': '[confident] ', 'd7': '[warmly] ', 'j5': '[warmly] ', 'g1': '[confident] ', 'h1': '[warmly] ', 'h2': '[warmly] ', 'j6': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'todo', (1, 1.05))]
+DE, JO = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('dev', 'joshi')]
+SHOTS = [
+ # a perfect demo
+ shot({'at': 'a1'}, 'dph', (1, 1.04), '45% 45%', [st('b', A('a1', 'demo', .1), A('a1', 'perfect', .1)), st('c', A('a1', 'perfect', .1))]),
+ shot(A('a2', pad=-.40), 'devc', (1, 1.03), '50% 40%', [DE((far('a2'), 'smile'), (A('a2', 'ख़रीदा', -.1), 'calm'))]),
+ # a retired postman
+ shot(A('b1', pad=-.75), 'josc', (1, 1.03), '50% 40%', [JO((far('b1'), 'warm'))], fade=True),
+ shot(A('b1', 'पैंतीस', -.25), 'post', (1, 1.05), '55% 50%', fade=True),
+ shot(A('b1', 'अब', -.20), 'josc', (1.02, 1.05), '50% 40%', [JO((far('b1'), 'smile'))]),
+ shot(A('d1', pad=-.45), 'saleJ', (1, 1.03), '45% 42%', [DE((far('d1'), 'smile')), JO((far('d1'), 'calm'))]),
+ shot(A('d1', 'Triple', -.25), 'dph', (1, 1.04), '45% 45%', [st('b', A('d1', 'Gaming', -.05), A('d1', 'Split', -.05)), st('c', A('d1', 'Split', -.05), A('d1', 'AI', -.35)), st('d', A('d1', 'AI', -.35))]),
+ shot(A('b2', pad=-.35), 'saleJ', (1.03, 1.07), '50% 42%', [DE((far('b2'), 'smile')), JO((far('b2'), 'calm'), (A('b2', 'जोशी', .0), 'sad'))]),
+ shot(A('j1', pad=-.50), 'josc', (1, 1.03), '50% 40%', [JO((far('j1'), 'warm'))]),
+ shot(A('d2', pad=-.25), 'devc', (1, 1.03), '50% 40%', [DE((far('d2'), 'smile'))]),
+ shot(A('j2', pad=-.65), 'josc', (1.04, 1.08), '50% 40%', [JO((far('j2'), 'calm'), (A('j2', 'नहीं', .0), 'sad'))]),
+ # what the demo proved
+ shot(A('j2', E, .55), 'devc', (1.04, 1.10), '50% 40%', [DE((far('j2'), 'calm'))]),
+ shot(A('c1', 'कि', -.25), 'dph', (1.04, 1.10), '45% 45%', [st('d', far('c1'))], tone='flash'),
+ shot(A('c2', pad=-.40), 'saleJ', (1.06, 1.12), '40% 45%', [DE((far('c2'), 'smile')), JO((far('c2'), 'sad'))], tone='flash'),
+ shot(A('c2b', pad=-.40), 'devc', (1.06, 1.12), '50% 40%', [DE((far('c2b'), 'calm'))]),
+ # two minutes
+ shot(A('c3', pad=-.75), 'josc', (1, 1.03), '50% 40%', [JO((far('c3'), 'warm'))], fade=True),
+ shot(A('d3', pad=-.40), 'devc', (1, 1.04), '50% 40%', [DE((far('d3'), 'warm'), (A('d3', 'हाथ', .0), 'smile'))]),
+ # the method
+ shot(A('e1', pad=-.60), 'c3', (1, 1.03), '50% 50%', [st('a', A('e1', 'charged', -.10), A('e1', 'Clean', -.10)), st('b', A('e1', 'Clean', -.10), A('e1', 'connected', -.30)), st('c', A('e1', 'connected', -.30))], fade=True),
+ shot(A('e1b', pad=-.35), 'low', (1, 1.05), '30% 55%'),
+ shot(A('e2', pad=-.40), 'saleK', (1, 1.05), '50% 45%', [DE((far('e2'), 'warm')), JO((far('e2'), 'calm'), (A('e2', 'अपने', .0), 'warm'))]),
+ shot(A('e3', pad=-.40), 'devc', (1, 1.03), '50% 40%', [DE((far('e3'), 'smile'))]),
+ shot(A('e3b', pad=-.40), 't3', (1, 1.03), '50% 50%', [st('a', A('e3b', 'Student', -.05), A('e3b', 'Travel', -.10)), st('b', A('e3b', 'Travel', -.10), A('e3b', 'और', -.10)), st('c', A('e3b', 'और', -.10))]),
+ # the phone is in his hand
+ shot(A('d4', pad=-.65), 'saleK', (1.02, 1.05), '50% 42%', [DE((far('d4'), 'warm')), JO((far('d4'), 'ask'))]),
+ shot(A('d4', 'बड़ा', -.30), 'jph', (1, 1.05), '45% 45%', [st('b', A('d4', 'बड़ा', .10))]),
+ shot(A('j3', pad=-.45), 'josc', (1, 1.04), '50% 40%', [JO((far('j3'), 'smile'))]),
+ shot(A('d5', pad=-.45), 'jph', (1.02, 1.07), '45% 40%', [st('c', far('d5'))]),
+ shot(A('d6', pad=-.40), 'devc', (1, 1.02), '50% 40%', [DE((far('d6'), 'warm'))]),
+ shot(A('d6', 'बस', -.25), 'jph', (1.02, 1.07), '45% 50%', [st('m', far('d6'), A('d6', 'बोलिए', .0)), st('r', A('d6', 'बोलिए', .0))]),
+ shot(A('j4', pad=-.40), 'josc', (1, 1.04), '50% 40%', [JO((far('j4'), 'ask'), (A('j4', 'यह', .0), 'smile'))]),
+ shot(A('e4', pad=-.45), 'low', (1, 1.04), '60% 55%', [st('q', far('e4'))]),
+ shot(A('d7', pad=-.40), 'saleK', (1, 1.05), '45% 42%', [DE((far('d7'), 'warm')), JO((far('d7'), 'calm'), (A('d7', E, .2), 'warm'))]),
+ shot(A('j5', pad=-.55), 'josc', (1.03, 1.06), '50% 40%', [JO((far('j5'), 'smile'))]),
+ # the practice
+ shot(A('g1', pad=-.70), 'plan', (1, 1.05), '50% 45%', [st('p1', A('g1', 'उनके', .1), A('g1', 'और', .0)), st('p2', A('g1', 'और', .0), A('g1', 'पीछे', .0)), st('p3', A('g1', 'पीछे', .0))], fade=True),
+ # that evening
+ shot(A('h1', pad=-.80), 'dph', (1, 1.05), '45% 45%', [st('n', far('h1'))], fade=True),
+ shot(A('h2', pad=-.35), 'devc', (1, 1.03), '50% 40%', [DE((far('h2'), 'warm'))]),
+ shot(A('h2', 'पैंतीस', -.40), 'post', (1.03, 1.08), '55% 50%', fade=True),
+ shot(A('j6', pad=-.75), 'homv', (1, 1.05), '40% 40%', [JO((far('j6'), 'warm'), (A('j6', 'आ', .0), 'smile'))], fade=True),
+ shot(A('j6', E, .60), 'dph', (1.02, 1.12), '45% 40%', [st('m', far('j6'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "A Demo That Works", "course": "Electronics", "lessonLabel": "Electronics: Explain It Simply", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Dev": "Dev", "Joshi ji": "Joshi", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

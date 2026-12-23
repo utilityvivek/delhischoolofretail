@@ -34,7 +34,7 @@ def record(slug, lines, VO, TAG):
         if 'say' in l: takes.setdefault(l['take'], []).append(TAG.get(l['id'], '') + l['say'])
     if 'order' in sys.argv:
         f = D / 'order.json'; old = json.loads(f.read_text()) if f.exists() else {}
-        o = {'takes': {k: {'voice': VO[k.rstrip('1234')], 'text': ' [pause] '.join(v)} for k, v in takes.items()}, 'sfx': old.get('sfx', {}), 'music': old.get('music', {})}
+        o = {'takes': {k: {'voice': VO[k.rstrip('123456789')], 'text': ' [pause] '.join(v)} for k, v in takes.items()}, 'sfx': old.get('sfx', {}), 'music': old.get('music', {})}
         f.write_text(json.dumps(o, ensure_ascii=False, indent=1)); print({k: len(v['text']) for k, v in o['takes'].items()}, 'letters =', sum(len(v['text']) for v in o['takes'].values()), 'credits')
 def save(slug, spec):
     (LESSONS / slug / 'dialogue.json').write_text(json.dumps(spec, ensure_ascii=False, indent=1)); L = spec['lines']; print(len(L), 'lines', sum(len(l.get('say', '').split()) for l in L), 'words')

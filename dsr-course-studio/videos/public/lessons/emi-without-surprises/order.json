@@ -1,0 +1,81 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] TV की price थी, twenty-four thousand rupees। [pause] [calm] पर customer का trust, सिर्फ़, two hundred thirty-six rupees में टूटा। [pause] [warmly] कविता, घर के लिए, नया TV ले रही थीं। Budget, थोड़ा tight था। [pause] [warmly] ऋतु ने, यह दिल से कहा था। Customer, पैसों की tension में हो, तो उसे अच्छा नहीं लगता। [pause] [calm] एक month बाद, EMI का statement आया। Four thousand, two hundred thirty-six।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, इस पर no cost EMI है। Six months, सिर्फ़ four thousand हर month। [pause] [warmly] नहीं, ma'am। No cost, मतलब zero!"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] और कोई charge तो नहीं?"
+  },
+  "kavita2": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] ऋतु जी, यह two hundred thirty-six rupees, क्या हैं? [pause] [calm] तो zero, zero नहीं था? [pause] [calm] नहीं, ऋतु जी। बात, two hundred thirty-six rupees की नहीं है। [pause] [calm] मैं, एक EMI company की helpline पर काम करती हूँ। रोज़, यही call आती है। Store ने तो, zero बोला था। [pause] [warmly] आप पूरा बता देतीं, तो भी मैं, यही TV लेती।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] Ma'am, यह, processing fee है। और उस पर GST। [pause] [calm] Sorry, ma'am। यह amount, मैं दे देती हूँ।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] मतलब, fee के बारे में, कविता को, पहले से पता था। उस दिन वह, सिर्फ़ देख रही थीं, कि store क्या बताता है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] EMI में, five चीज़ें, पहले ही बता दीजिए। [pause] [confident] Price। कितने months। हर month कितना। Total कितना। और processing fee, GST के साथ। [pause] [confident] No cost का मतलब है, कि interest जितना, discount मिल जाता है। यह मतलब नहीं, कि हर charge zero है। [pause] [serious] Card EMI पर, RBI का rule है। Principal, interest और discount, clear दिखना चाहिए। [pause] [confident] Lender के papers, customer ख़ुद पढ़ें। और OTP भी, customer ख़ुद enter करें। [pause] [confident] आज, offer sheet से, एक EMI चुनिए। और एक colleague को, total के साथ, समझाइए। [pause] [warmly] अगले week, कविता की helpline पर, एक call आई।"
+  },
+  "ritu3": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, price twenty-four thousand। Six months, four thousand हर month। Processing fee, GST के साथ, two hundred thirty-six। Total, twenty-four thousand, two hundred thirty-six।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] अच्छा है। अब, कोई surprise नहीं।"
+  },
+  "kavita3": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] Hello? जी? Store ने, सब कुछ, पहले ही बता दिया था? [pause] [warmly] यह तो, मैंने, पहली बार सुना है।"
+  }
+ },
+ "sfx": {
+  "calcbeep": {
+   "text": "Five quick soft key presses on a desk calculator, close, dry, no voices",
+   "seconds": 1.4
+  },
+  "papersheet": {
+   "text": "One sheet of paper is laid on a wooden counter and turned around, close, dry, no voices",
+   "seconds": 1.2
+  },
+  "headsetring": {
+   "text": "A soft call centre ringtone in a headset, one gentle double tone, no voices",
+   "seconds": 1.4
+  },
+  "helplineroom": {
+   "text": "Quiet call centre room tone: soft air conditioning, distant keyboards, no clear voices, steady, seamless loop",
+   "seconds": 12,
+   "loop": true
+  }
+ },
+ "music": {
+  "nocostzero": {
+   "text": "Light, friendly, slightly too happy shop instrumental, D major, 104 bpm. Pizzicato, glockenspiel, ukulele, soft claps, santoor sparkle. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "zerowasnot": {
+   "text": "Quiet, disappointed, polite instrumental, B minor, 68 bpm. Felt piano, low clarinet, one soft cello line, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "fullamount": {
+   "text": "Clear, honest, tidy instrumental for five simple numbers, D major, 100 bpm. Plucked strings, marimba, warm bass, soft claps, a little santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 62
+  },
+  "firsttimeheard": {
+   "text": "Smiling, surprised finale, D major, 92 bpm. Clarinet and santoor melody, pizzicato, warm strings, soft dholak, a light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  }
+ }
+}
