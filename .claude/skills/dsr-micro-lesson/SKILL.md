@@ -474,6 +474,7 @@ Everything on screen is 3D: products and hands close up, the store, and the cast
    The card machine is `edc` in `kit/sets.py`. `kit/cctv.py <shot folder>` turns a finished picture into a security recording: show a scene once in colour, then again as the recording.
    Every amount on every screen must fit its scene: check the billing screen behind people too.
    Before any render: `python3 scripts/three-d/checkparts.py public/lessons/<slug>/lesson.json <shot folder>` finds a picture the edit asks for that does not exist.
+   When a thing is put down or picked up: list `thing` before the `state` that shows it standing there (or it is photographed twice), give that `state` every object so its shadow has no edge, and put the state before the hand in the edit.
 4. **Edit**: a `shots` scene in `dialogue.json` (`src/scenes/Shots.tsx`): cuts, taps, ticks, moods and gestures each hang on a word. A set-up can be used many times.
    Copy the finished shot folders to `public/lessons/<slug>/3d/` (not in git) before rendering.
 5. About 60% of the time shows the job through the employee's eyes, the rest shows faces. Lime only marks where to look.

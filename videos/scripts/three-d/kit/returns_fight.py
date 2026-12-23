@@ -22,9 +22,9 @@ def study(): # a child's table at night
     s.state('off', B, off); s.run(ONLY)
 def shelf7(): # back on the shelf
     s = S_(); box('w7', (14, .1, 9), (0, .3, 1.2), WALL); [box('sh7', (6, .62, .07), (0, -.05, z), OAK, .01) for z in (-.62, .62)]; X = (-1.18, -.59, 0, .59, 1.18); L7 = [turn_(desklamp(None, wire=False), (x, -.06, -.585), 8 - 4 * i) for i, x in enumerate(X)]; [o.__setattr__('scale', (1.12,) * 3) for o in L7]; [stock(-1.3 + .30 * i, -.05, .66, i % 3, .40) for i in range(10)]; box('tg7', (6, .02, .075), (0, -.37, -.62), M('tg7', '#F4F1E8', .7), .004); area((-1.6, -2.6, 1.8), (0, 0, -.2), 1.4, 62, '#FFF1DC'); area((2.0, -2.2, .8), (0, 0, -.2), 1.6, 20, '#DCE8FF'); world(.40)
-    me = kids(L7[2]); s.gone = set(me); look((.0, -3.4, .02), (.0, -.05, -.20), 52); s.background(1920); s.state('back', me, lambda: setattr(s, 'gone', set()))
+    me = kids(L7[2]); s.gone = set(me); look((.0, -3.4, .02), (.0, -.05, -.20), 52); s.background(1920)
     def hand7(who): r = empty('h7'); l = desklamp(r, wire=False); l.scale = (1.12,) * 3; l.location = (0, -.06, -.585); l.rotation_euler = (0, 0, 0); X_, N_ = (-.93, .22, -.10), (.18, -.40, .90); h = handrig(who, 'hold', X_, N_, -1, bend=(.0, .1, .18)); h.parent = r; h.location = (.21, -.10, -.36); return r, {'e': lambda: setattr(l, 'location', (0, 0, -9))}
-    LOOK['anystaff'] = {k: v for k, v in LOOK['rohit'].items() if k not in ('watch', 'glasses')}; [s.thing(n, *hand7(q), sharp=True) for n, q in (('put', 'anystaff'), ('take', 'kavita'))]; s.run(ONLY)
+    LOOK['anystaff'] = {k: v for k, v in LOOK['rohit'].items() if k not in ('watch', 'glasses')}; [s.thing(n, *hand7(q), sharp=True) for n, q in (('put', 'anystaff'), ('take', 'kavita'))]; s.state('back', [o for o in s.all()], lambda: setattr(s, 'gone', set())); s.run(ONLY)
 # ---- the paper, the wall, the lots
 def notice():
     s = S_(); behind(y=.6, poster=None, spans=((-6, -2.0), (2.0, 6))); f = box('nf', (1.86, .05, 1.20), (0, .44, .32), M('nf', '#2A2D35', .4), .014); c = card('nt', 1.80, 1.14, picture('nt', 'nt0', .6), None, .006, .010); c.location = (0, .405, .32); area((-1.8, -2.6, 2.2), (0, .4, .3), 1.4, 90, '#FFF1DC'); area((2.2, -2.4, .8), (0, .4, .3), 1.6, 26, '#DCE8FF'); world(.40); look((.0, -3.4, .30), (.0, .4, .30), 55); s.background(1920); s.state('new', [c, f], lambda: swap(MATS['nt'], 'nt1')); s.run(ONLY)
