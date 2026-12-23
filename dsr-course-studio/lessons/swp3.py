@@ -75,7 +75,7 @@ SHOTS = [
  # one question
  shot(A('d1', pad=-.75), 'saleK', (1, 1.03), '50% 45%', [NI((far('d1'), 'warm'), (A('d1', 'आईं', .1), 'calm')), KA((far('d1'), 'calm'))], fade=True),
  shot(A('k2', pad=-.45), 'kavs', (1.03, 1.09), '50% 42%', [KA((far('k2'), 'calm'), (A('k2', 'memory', .0), 'sad'))]),
- shot(A('n2', pad=-1.10), 'nik', (1.03, 1.12), '50% 42%', [NI((far('n2'), 'worry'))]),
+ shot(A('n2', pad=-1.10), 'niks', (1.03, 1.12), '50% 42%', [NI((far('n2'), 'worry'), (A('n2', 'मुझे', .0), 'sad'))]),
  # why he said nothing
  shot(A('e1', pad=-.75), 'rackm', (1.04, 1.10), '50% 55%', fade=True),
  shot(A('e1', 'क्योंकि', -.25), 'saleA', (1, 1.04), '50% 45%', [NI((far('e1'), 'warm')), AJ((far('e1'), 'warm'))], [chip(A('e1', 'सुबह', -.1), 'Usi din, subah')]),
@@ -86,7 +86,7 @@ SHOTS = [
  shot(A('e3', pad=-.40), 'nik', (1, 1.06), '50% 42%', [NI((far('e3'), 'calm'), (A('e3', 'अब', .0), 'worry'))]),
  shot(A('e4', pad=-.50), 'saleA', (1.02, 1.05), '50% 48%', [st('b3', far('e4')), NI((far('e4'), 'smile')), AJ((far('e4'), 'worry'))]),
  shot(A('e4', 'और', -.25), 'rackm', (1.08, 1.15), '50% 55%'),
- shot(A('n5', pad=-.60), 'nik', (1.05, 1.11), '50% 42%', [NI((far('n5'), 'worry'))]),
+ shot(A('n5', pad=-.60), 'niks', (1.05, 1.11), '50% 42%', [NI((far('n5'), 'sad'))]),
  shot(A('n5', E, .15), 'kavs', (1.04, 1.07), '50% 42%', [KA((far('n5'), 'calm'), (A('n5', E, .5), 'warm'))]),
  # one add-on, one reason, one time
  shot(A('f1', pad=-.55), 'ques', (1, 1.05), '50% 45%', [st('q1', A('f1', 'क्या', -.05))], fade=True),

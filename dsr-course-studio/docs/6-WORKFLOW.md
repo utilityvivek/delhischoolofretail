@@ -36,6 +36,8 @@ Things to know about the kit:
 - An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
 - `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (40 s), with its gestures. For a shot copied from an older lesson, link that lesson's name to your own shot folder and set `SHOTS` to the folder with the link, so the old lesson is not touched.
+- A speaking mouth takes its smile from the FIRST mood in the list of `s.person`. For a sad or serious line, make a set-up of its own that starts with `sad` (`niks` in `kit/swp3.py`), or the person smiles while saying sorry.
+- A `state` that is listed before `s.background` also changes the background. List it after, or photograph `bg` again on its own.
 - When a picture has another name than the voice (`nikhilstaff` speaks with `nikhil`), add it to `tools/voice-of.json`. Without that the lips stay shut.
 
 ## 5. Edit

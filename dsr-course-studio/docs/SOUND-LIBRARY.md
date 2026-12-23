@@ -2,6 +2,16 @@
 
 In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` and `hit("name", ...)`. Written by `tools/library.py`.
 
+## add-ons-that-help
+
+- music **firststage** (40 s): Tender, hopeful, slightly nervous instrumental, D major, 84 bpm. Felt piano, soft nylon guitar, light glockenspiel, warm low bass, a hint of sitar. A mother prepares for her small daughter's first dance on a stage. Starts immediately at full level, no silent intro. Restrained, elegant. Leaves room for a speaking voice. No vocals.
+- music **stagedance** (38 s): Joyful, graceful Indian classical style dance instrumental for a small girl on a school stage, D major, 104 bpm. Sitar, bansuri flute, tabla, light ankle bells, soft santoor. Sweet, clear melody that is easy to remember. Starts immediately at full level, no silent intro, continuous, one clear final chord. No vocals.
+- music **onehelp** (58 s): Clear, warm, confident modern instrumental, G major, 98 bpm. Clean electric guitar, soft electric piano, round bass, light brushed drums, small hand percussion. One honest suggestion makes everything simple. Starts immediately at full level, no silent intro. Premium, tidy, light. Leaves room for a speaking voice. No vocals.
+- effect **nocard**: A small digital camera error signal, two short soft electronic beeps, close, dry, quiet
+- effect **recbeep**: A small digital camera record button pressed, one soft click and one short gentle beep, close, dry
+- effect **applause**: Warm applause of parents in a small school auditorium, starts at once, natural, no shouting, no words, no music, fading at the end
+- effect **torchclick**: A small metal torch switch pressed once, one short soft click, close-mic, dry
+
 ## billing-counter
 
 - music **chase** (22 s): Urgent chase underscore, B minor, 132 bpm. Fast staccato strings, muted nylon guitar strums, deep soft hand drums and a ticking pulse. Racing against time, hopeful not dark. Full energy from the first beat and steady to the end. Clean mix that leaves room for a speaking voice. No vocals.

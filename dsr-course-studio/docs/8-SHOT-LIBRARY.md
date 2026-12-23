@@ -3,6 +3,36 @@
 Use one with `bash tools/reuse.sh <your slug> <slug>/<shot>`. **People** can speak when marked "speaks"; moods are switched in the edit. **States** are changes of the set, **things** are hands and objects that move.
 Written by `python3 tools/library.py`: run it again after every lesson.
 
+## add-ons-that-help
+
+![add-ons-that-help](shots/add-ons-that-help.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `arjc` | **arjun** (speaks, calm, worry, warm) | - | - | - |
+| `camb` | - | no, rec | - | - |
+| `camh` | - | - | - | - |
+| `camrec` | - | r1 | - | - |
+| `homek` | **kavita** (speaks, warm, smile, calm) | - | - | - |
+| `homep` | **pihu** (speaks, warm, smile, calm) | - | - | - |
+| `homew` | **kavita** (warm, smile); **pihu** (smile, warm) | - | - | pihu-d (12) |
+| `kava` | **kavita** (warm, smile, worry, sad) | - | - | - |
+| `kavs` | **kavita** (speaks, calm, warm, smile, sad) | - | - | - |
+| `list5` | - | l1, l2, l3, l4, l5, pen | - | - |
+| `nik` | **nikhilstaff** (speaks, calm, sad, worry, warm) | - | - | - |
+| `niks` | **nikhilstaff** (speaks, sad, worry) | - | - | - |
+| `offer` | - | o1, o2, o3 | - | - |
+| `pick` | - | ok, pk | - | - |
+| `ques` | - | q1 | - | - |
+| `rackm` | - | - | - | - |
+| `saleA` | **nikhilstaff** (speaks, warm, smile, worry, calm); **arjun** (speaks, warm, calm, worry) | b1, b2, b3 | - | - |
+| `saleK` | **nikhilstaff** (speaks, calm, warm, smile, worry, sad); **kavita** (speaks, calm, warm, smile, sad) | - | - | - |
+| `saleS` | **nikhilstaff** (speaks, calm, warm, smile); **sneha** (speaks, calm, warm, smile) | - | - | - |
+| `snec` | **sneha** (speaks, calm, warm, smile) | - | - | - |
+| `stagec` | **pihu** (smile, warm, calm) | - | - | pihu-d (12), pihu-n (8) |
+| `stagew` | **pihu** (smile, warm) | - | - | pihu-d (12), pihu-n (8) |
+| `torchc` | - | - | - | - |
+
 ## cards-split-refunds
 
 ![cards-split-refunds](shots/cards-split-refunds.jpg)

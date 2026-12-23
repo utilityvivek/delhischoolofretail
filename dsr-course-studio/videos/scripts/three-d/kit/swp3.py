@@ -74,6 +74,8 @@ def stagec(): # closer
 def kava(): # Kavita in the audience
     s = S_(); audseat(); area((-2.2, -4.6, 2.2), (0, 0, 1.2), 1.6, 250, '#FFE2C0'); area((2.8, -3.0, 1.2), (0, 0, 1.2), 1.8, 50, '#C2CEFF'); area((1.4, 2.0, 3.0), (0, 0, 1.4), 1.2, 60, '#FFB79C'); world(.22, '#AEB0CC'); a = person('kavita', (.06, 0, 0), -9); look((0, -8.6, 1.42), (.05, 0, 1.22), 88, (.1, -.45, 1.5), 1.3); s.background(1280); s.person(a, False, ('warm', 'smile', 'worry', 'sad')); s.run(ONLY)
 # ---- the store
+def niks():
+    s = S_(); back(poster=-1.05); studio((0, 0, 1.4)); a = person(NK, (.14, 0, 0), -9); look((0, -8.6, 1.45), (.10, 0, 1.44), 100, (.1, -.45, 1.5), 1.1); s.background(1280); s.person(a, True, ('sad', 'worry')); s.run(ONLY)
 def kavs(): # Kavita, close
     s = S_(); storefloor(-3); studio((0, 0, 1.4)); world(.34); a = person('kavita', (.10, 0, 0), -11); look((0, -8.6, 1.42), (.07, 0, 1.38), 100, (.1, -.45, 1.5), 1.1); s.background(1280); s.person(a, True, ('calm', 'warm', 'smile', 'sad')); s.run(ONLY)
 def arjc():
@@ -110,4 +112,4 @@ def homek(): # Kavita, close
     s = S_(); home(); studio((0, 0, 1.4), 1.15); a = person('kavita', (-.10, 0, 0), 11); a['look'] = .2; look((0, -8.6, 1.42), (-.07, 0, 1.38), 98, (.1, -.45, 1.5), 1.1); s.background(1280); s.person(a, True, ('warm', 'smile', 'calm')); s.run(ONLY)
 def homep(): # Pihu, close
     s = S_(); home(); studio((0, 0, .1), .75); a = child((.06, 0, 0), -8, arms=('down', 'down')); look((0, -8.6, .02), (.04, 0, -.14), 112, (0, -.3, 0), 1.2); s.background(1280); s.person(a, True, ('warm', 'smile', 'calm')); s.run(ONLY)
-{f.__name__: f for f in (camh, camb, camrec, stagew, stagec, kava, kavs, arjc, snec, saleK, saleA, saleS, rackm, pick, ques, offer, list5, torchc, homew, homek, homep)}[ID]()
+{f.__name__: f for f in (camh, camb, camrec, stagew, stagec, kava, niks, kavs, arjc, snec, saleK, saleA, saleS, rackm, pick, ques, offer, list5, torchc, homew, homek, homep)}[ID]()
