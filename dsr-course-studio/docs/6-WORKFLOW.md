@@ -1,0 +1,56 @@
+# Making a lesson, step by step
+
+Most of the time is rendering in the background. A normal machine here has 4 cores: two lanes at once is the most it can do.
+**Model lesson to copy from:** `lessons/billing_8_close_and_tally.py` with `kit/close_tally.py`, `kit/tex-close-and-tally.mjs` and `scores/close-and-tally.py`. All commands run from the top of this folder.
+
+**Once per machine:** `bash tools/setup.sh`. ElevenLabs needs a key: if a call answers 401 or 403, ask for it with the secure credential form
+(host `api.elevenlabs.io`, header `xi-api-key`), never in chat. The key is added by the network; it is never written into a file.
+
+## 1. Read, check, think
+- Read the course PDF (`pdftotext -layout`). Take the lesson's teaching points and its practice task word for word.
+- Check every fact at its source. Prefer the regulator's own text. Keep the link for the hand-off.
+- Read `docs/7-LESSON-LOG.md`, then find the human reason (see `docs/2-STORY.md`).
+
+## 2. Write and record
+- `bash tools/new.sh <slug> <kit name> "<Title>" "<Course>"` makes the empty lesson script, shot file, pictures file and score.
+- Fill the `lines`, voices and tags in `lessons/<kit name>.py`. Do the script checks at the end of `docs/2-STORY.md`.
+- `python3 lessons/<kit name>.py order`, then add `sfx` and `music` to `videos/public/lessons/<slug>/order.json`.
+- `python3 videos/scripts/elevenlabs.py <slug>` records everything once.
+- `bash tools/voicecheck.sh <slug> <music...>`: read the text that comes back, line by line; look at the music levels; note the line times.
+- To add a pause inside a recorded line, split it into two lines of the same take with a bigger `gap`; nothing is recorded again.
+
+## 3. Pictures the camera reads
+Screens, papers, labels, signs: HTML in `videos/scripts/three-d/kit/tex-<slug>.mjs`, big and simple. `node` it, then `python3 tools/texsheet.py name1 name2 ...` and look.
+
+## 4. Shots
+- One function per camera set-up in `videos/scripts/three-d/kit/<kit name>.py`. Copy from the nearest earlier lesson.
+- First see what can be used again: `docs/8-SHOT-LIBRARY.md`, then `bash tools/reuse.sh <slug> cash-and-suspect-notes/harsolo ...`.
+- `bash tools/draft.sh <kit name> shot1 shot2 ...` (four at a time, 15 s each). Look at **every** draft. Fix. Draft again.
+- Full quality in the background, two lanes: `bash tools/lane.sh <kit name> <slug> a people1 people2 ...` and `... b closeup1 closeup2 ...`. 30 to 60 minutes.
+- `bash tools/soften.sh <slug> <shot> <hand>` for hands that move over a table.
+
+Things to know about the kit:
+- `s.thing(name, root, states, catch=..., full=True)` is a hand or object that moves. It is photographed where its arm shows most. In the edit it may only move **towards** the edge it comes from (an arm from the right: x of 0 or more).
+- `s.state(name, objects, fn)` changes something in the set. Give it every object when a shadow changes. List `thing` before the `state` that puts the same object down.
+- `s.gone = {objects}` hides things completely. Drafts ignore it.
+- An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
+- Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
+- `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (40 s).
+
+## 5. Edit
+- Write `SHOTS` in the lesson script. Everything hangs on words, so the timing follows the voice. The words of `lessonkit.py` are explained at its top.
+- `python3 lessons/<kit name>.py && (cd videos && python3 scripts/dialogue.py <slug>)`, then `bash tools/timing.sh <slug>`.
+- `bash tools/stills.sh <slug>`: one still per shot. Look for: hidden text, wrong amounts, a face that does not fit the line, © over text.
+- `bash tools/moments.sh <slug> b2+0.3 b2+0.6 ...` for **every moving hand**: arrival, work, leaving. This is where the flaws are.
+
+## 6. Sound
+Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should be near -33 dB, the hard line near -45 or lower, the end above -30.
+
+## 7. Render and check
+- In the background: `bash tools/render.sh <slug>` (about 7 minutes). It prints the loudness, black or frozen parts, and what a listener hears.
+- `bash tools/strips.sh <slug> a1+0 b2+1 ...`: look at the important moments in the finished file.
+- The file is `videos/out/<slug>-landscape.mp4`. Send it as `<Course>-<number>-<Title>.mp4`.
+
+## 8. Hand over and remember
+- To the owner: what viewers learn, moments to look for, what to confirm, credits (an estimate). Say plainly what you could not check.
+- Add the lesson to `docs/7-LESSON-LOG.md`, new voices or facts about people to `docs/3-CHARACTERS.md`, run `python3 tools/library.py`, commit and push.

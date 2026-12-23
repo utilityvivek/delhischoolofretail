@@ -1,0 +1,2410 @@
+{
+ "tempo": {
+  "narrator": 0.97,
+  "narrator2": 0.97,
+  "narrator3": 0.97
+ },
+ "lesson": {
+  "title": "Keep Your Shelf Ready",
+  "course": "Operations",
+  "lessonLabel": "Your First Week in a Store",
+  "tail": 1.9,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/shelf-ready/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj FmBhnvP58BK0vz65OOj7",
+  "Rohit": "Niraj e7ZLhtmSbbkWc2nP51X6",
+  "Harpreet": "Jiten jY0hmAM0C7rB85PzKWFO",
+  "Neha": "Pooja Kst5kC1XP2R4S1YqEtCL",
+  "Customer": "Kavita EPxOXSi3HI8SSCmHimu3",
+  "Papa": "Sanjay PboFIQ6kckfADmG3UQYF",
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह बिस्किट का पैकेट, छह दिन पहले एक्सपायर हो चुका है।",
+   "text": "Yeh biscuit ka packet, chhe din pehle expire ho chuka hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "n2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इसे यहाँ होना ही नहीं था।",
+   "text": "Ise yahan hona hi nahi tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "n3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह कहानी सुबह शुरू हुई थी।",
+   "text": "Yeh kahani subah shuru hui thi.",
+   "gap": 1.5
+  },
+  {
+   "id": "n4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "चौथा दिन। रोहित को किसी का इंतज़ार था।",
+   "text": "Chautha din. Rohit ko kisi ka intezaar tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "k0",
+   "who": "kavita",
+   "take": "kavita4",
+   "say": "कल पापा को साथ लाऊँगी।",
+   "text": "Kal papa ko saath laungi.",
+   "gap": 2.9,
+   "name": "Customer"
+  },
+  {
+   "id": "n5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और उसके पीछे, शेल्फ़ आधी ख़ाली थी।",
+   "text": "Aur uske peeche, shelf aadhi khaali thi.",
+   "gap": 0.9
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "रोहित, किसी का इंतज़ार है?",
+   "text": "Rohit, kisi ka intezaar hai?",
+   "gap": 1.2,
+   "name": "Harpreet"
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "जी नहीं, सर।",
+   "text": "Ji nahi, sir.",
+   "gap": 0.45,
+   "name": "Rohit"
+  },
+  {
+   "id": "h2",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "तो तीन काम। भरो। आगे लाओ। मिलाओ।",
+   "text": "Toh teen kaam. Bharo. Aage lao. Milao.",
+   "gap": 0.7,
+   "name": "Harpreet"
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "सर, अगर कस्टमर आ जाए?",
+   "text": "Sir, agar customer aa jaaye?",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "h3",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "तो शेल्फ़ छोड़ दीजिए। पहले कस्टमर। शेल्फ़ कहीं नहीं जाएगी।",
+   "text": "Toh shelf chhod dijiye. Pehle customer. Shelf kahin nahi jaayegi.",
+   "gap": 0.4,
+   "name": "Harpreet"
+  },
+  {
+   "id": "n6",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पहला, भरो। जहाँ जगह ख़ाली है, वहाँ स्टॉक रूम से स्टॉक लाइए। जो दिखता नहीं, वो बिकता नहीं।",
+   "text": "Pehla, bharo. Jahan jagah khaali hai, wahan stock room se stock laaiye. Jo dikhta nahi, woh bikta nahi.",
+   "gap": 1.3
+  },
+  {
+   "id": "n7",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फ़ीफ़ो याद रखिए। पुराना आगे, नया पीछे। खाने की चीज़ हो, तो डेट देखिए। जिसकी एक्सपायरी पहले है, वो आगे।",
+   "text": "FIFO yaad rakhiye. Purana aage, naya peeche. Khaane ki cheez ho, toh date dekhiye. Jiski expiry pehle hai, woh aage.",
+   "gap": 0.7
+  },
+  {
+   "id": "n8",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तभी एक पैकेट मिला। इसकी डेट निकल चुकी थी।",
+   "text": "Tabhi ek packet mila. Iski date nikal chuki thi.",
+   "gap": 0.9
+  },
+  {
+   "id": "n9",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "एक्सपायर्ड या फटा हुआ पैकेट, शेल्फ़ से हटाकर सुपरवाइज़र को दीजिए। वापस कभी मत रखिए।",
+   "text": "Expired ya phata hua packet, shelf se hataakar supervisor ko dijiye. Wapas kabhi mat rakhiye.",
+   "gap": 0.609
+  },
+  {
+   "id": "n10",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "रोहित यह जानता था। पर तभी दरवाज़ा खुला।",
+   "text": "Rohit yeh jaanta tha. Par tabhi darwaza khula.",
+   "gap": 0.8
+  },
+  {
+   "id": "n11",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उसने पैकेट वापस रख दिया। सिर्फ़ एक मिनट के लिए।",
+   "text": "Usne packet wapas rakh diya. Sirf ek minute ke liye.",
+   "gap": 1.1
+  },
+  {
+   "id": "n12",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "वो नहीं आए थे।",
+   "text": "Woh nahi aaye the.",
+   "gap": 2.2
+  },
+  {
+   "id": "n13",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "दूसरा, आगे लाओ। आइटम शेल्फ़ के किनारे तक। सीधा। लेबल कस्टमर की तरफ़।",
+   "text": "Doosra, aage lao. Item shelf ke kinaare tak. Seedha. Label customer ki taraf.",
+   "gap": 1.4
+  },
+  {
+   "id": "n14",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "बिस्किट के बीच शैंपू? कस्टमर चीज़ें कहीं भी छोड़ देते हैं। उसे उसकी सही जगह रखिए।",
+   "text": "Biscuit ke beech shampoo? Customer cheezein kahin bhi chhod dete hain. Use uski sahi jagah rakhiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "n15",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "अब सब पैकेट आगे थे। वो वाला भी।",
+   "text": "Ab sab packet aage the. Woh wala bhi.",
+   "gap": 1.0
+  },
+  {
+   "id": "n16",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "तीसरा, मिलाओ। शेल्फ़ का टैग और पैकेट का एम आर पी। नाम वही है? दाम एम आर पी से ज़्यादा तो नहीं?",
+   "text": "Teesra, milao. Shelf ka tag aur packet ka MRP. Naam wahi hai? Daam MRP se zyada toh nahi?",
+   "gap": 1.3
+  },
+  {
+   "id": "n17",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "टैग पर एक सौ निन्यानवे। बोतल पर एक सौ नवासी।",
+   "text": "Tag par 199. Bottle par 189.",
+   "gap": 0.7
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "नेहा जी, यह टैग ग़लत है।",
+   "text": "Neha ji, yeh tag galat hai.",
+   "gap": 1.1,
+   "name": "Rohit"
+  },
+  {
+   "id": "m1",
+   "who": "neha",
+   "take": "neha",
+   "say": "आपने बदला तो नहीं?",
+   "text": "Aapne badla toh nahi?",
+   "gap": 0.6,
+   "name": "Neha"
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "नहीं। पहले आपको बताया।",
+   "text": "Nahi. Pehle aapko bataya.",
+   "gap": 0.45,
+   "name": "Rohit"
+  },
+  {
+   "id": "m2",
+   "who": "neha",
+   "take": "neha",
+   "say": "बिल्कुल सही। सिस्टम चेक करके मैं बदलवाती हूँ।",
+   "text": "Bilkul sahi. System check karke main badalvaati hoon.",
+   "gap": 0.45,
+   "name": "Neha"
+  },
+  {
+   "id": "m3",
+   "who": "neha",
+   "take": "neha",
+   "say": "और कुछ मिला?",
+   "text": "Aur kuch mila?",
+   "gap": 1.6,
+   "name": "Neha"
+  },
+  {
+   "id": "r5",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "जी, एक पैकेट।",
+   "text": "Ji, ek packet.",
+   "gap": 0.7,
+   "name": "Rohit",
+   "drop": true
+  },
+  {
+   "id": "r5x",
+   "same": "r5",
+   "first": 2,
+   "drop": false,
+   "text": "Ji, ek",
+   "gap": 0.8
+  },
+  {
+   "id": "n18",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "वो आ गए थे।",
+   "text": "Woh aa gaye the.",
+   "gap": 2.1
+  },
+  {
+   "id": "k1",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "पापा, यही हैं। रोहित।",
+   "text": "Papa, yahi hain. Rohit.",
+   "gap": 1.7,
+   "name": "Customer"
+  },
+  {
+   "id": "r6",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "नमस्ते, सर।",
+   "text": "Namaste, sir.",
+   "gap": 0.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "k2",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "कॉटन वाले कुर्ते दिखाएँगे?",
+   "text": "Cotton wale kurte dikhayenge?",
+   "gap": 3.0,
+   "name": "Customer"
+  },
+  {
+   "id": "r7",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "जी, आइए।",
+   "text": "Ji, aaiye.",
+   "gap": 0.4,
+   "name": "Rohit"
+  },
+  {
+   "id": "n19",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और फिर, वही पैकेट।",
+   "text": "Aur phir, wahi packet.",
+   "gap": 1.6
+  },
+  {
+   "id": "n20",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "रोहित चुपचाप पैकेट बदल सकता था। किसी को पता नहीं चलता।",
+   "text": "Rohit chupchaap packet badal sakta tha. Kisi ko pata nahi chalta.",
+   "gap": 1.2
+  },
+  {
+   "id": "r8",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "सर, रुकिए।",
+   "text": "Sir, rukiye.",
+   "gap": 1.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "r9",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "यह एक्सपायर हो चुका है। मुझे इसे सुबह ही हटाना था। ग़लती मेरी है।",
+   "text": "Yeh expire ho chuka hai. Mujhe ise subah hi hataana tha. Galti meri hai.",
+   "gap": 1.0,
+   "name": "Rohit"
+  },
+  {
+   "id": "p1",
+   "who": "papa",
+   "take": "papa",
+   "say": "छह दिन।",
+   "text": "Chhe din.",
+   "gap": 2.6,
+   "name": "Papa"
+  },
+  {
+   "id": "p2",
+   "who": "papa",
+   "take": "papa",
+   "say": "डेट मैंने देख ली थी। मैं देख रहा था, आप बताते हैं या नहीं।",
+   "text": "Date maine dekh li thi. Main dekh raha tha, aap bataate hain ya nahi.",
+   "gap": 1.4,
+   "name": "Papa"
+  },
+  {
+   "id": "p3",
+   "who": "papa",
+   "take": "papa",
+   "say": "तीस साल, शेल्फ़ मैंने भी भरी है।",
+   "text": "Tees saal, shelf maine bhi bhari hai.",
+   "gap": 1.7,
+   "name": "Papa"
+  },
+  {
+   "id": "p4",
+   "who": "papa",
+   "take": "papa",
+   "say": "अब कुर्ता दिखाइए। वो, सौ परसेंट वाला।",
+   "text": "Ab kurta dikhaiye. Woh, 100 percent wala.",
+   "gap": 1.5,
+   "name": "Papa"
+  },
+  {
+   "id": "n21",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज का काम: एक शेल्फ़ चुनिए। दस मिनट लगाइए। भरो, आगे लाओ, मिलाओ। और स्टोर में अलाउड हो, तो पहले और बाद की फ़ोटो अपने सीनियर को दिखाइए।",
+   "text": "Aaj ka kaam: ek shelf chuniye. 10 minute lagaiye. Bharo, aage lao, milao. Aur store mein allowed ho, toh pehle aur baad ki photo apne senior ko dikhaiye.",
+   "gap": 5.0
+  }
+ ],
+ "scenes": [
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n1",
+   "set": "pack",
+   "actors": [],
+   "fx": {
+    "hand": [
+     {
+      "at": "n1",
+      "w": "छह",
+      "pad": -0.2,
+      "v": 1,
+      "dur": 2.0
+     }
+    ],
+    "ring": [
+     {
+      "at": "n1",
+      "w": "एक्सपायर",
+      "pad": 0.05,
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "lift": [
+     {
+      "at": "n2",
+      "w": "होना",
+      "pad": -0.1,
+      "v": 1,
+      "dur": 0.8
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 960,
+     "cy": 520,
+     "vh": 1060
+    },
+    {
+     "at": "n1",
+     "w": "एक्सपायर",
+     "pad": -0.2,
+     "cx": 960,
+     "cy": 790,
+     "vh": 600,
+     "dur": 0.9
+    },
+    {
+     "at": "n2",
+     "cx": 1000,
+     "cy": 560,
+     "vh": 1000,
+     "delay": -0.15
+    }
+   ],
+   "over": []
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n3",
+   "lead": 0.55,
+   "set": "aisle",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1050,
+     "y": 34,
+     "turn": -0.7,
+     "happy": 0.45,
+     "arms": "clasp",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "n4",
+       "w": "$end",
+       "pad": 0.45,
+       "happy": 1.05,
+       "brow": 3,
+       "arms": "down"
+      },
+      {
+       "at": "n4",
+       "w": "$end",
+       "pad": 1.9,
+       "happy": -0.15,
+       "brow": 0
+      },
+      {
+       "at": "n5",
+       "turn": -0.4,
+       "happy": 0,
+       "down": 0.3
+      },
+      {
+       "at": "h1",
+       "delay": -0.05,
+       "turn": 0.75,
+       "down": 0,
+       "brow": 5,
+       "happy": 0.1
+      },
+      {
+       "at": "r1",
+       "brow": 2,
+       "happy": 0.3
+      },
+      {
+       "at": "h2",
+       "w": "आगे",
+       "pad": 0,
+       "nod": 5
+      },
+      {
+       "at": "h2",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0
+      },
+      {
+       "at": "r2",
+       "delay": -0.05,
+       "turn": 0.6,
+       "arms": "explain"
+      },
+      {
+       "at": "r2",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "h3",
+       "w": "पहले",
+       "pad": 0,
+       "happy": 0.8,
+       "nod": 5
+      },
+      {
+       "at": "h3",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0
+      }
+     ]
+    },
+    {
+     "id": "arjun",
+     "x": -480,
+     "y": 22,
+     "show": {
+      "at": "n4",
+      "w": "$end",
+      "pad": 0.6
+     },
+     "turn": 0.7,
+     "happy": 0.5,
+     "arms": "down",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "n4",
+       "w": "$end",
+       "pad": 0.6,
+       "x": -150,
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "id": "harpreet",
+     "manager": true,
+     "x": 1900,
+     "y": 20,
+     "turn": -0.75,
+     "happy": 0.4,
+     "arms": "down",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "n5",
+       "w": "$end",
+       "pad": -0.2,
+       "x": 1262,
+       "dur": 1.35
+      },
+      {
+       "at": "h1",
+       "arms": "clasp"
+      },
+      {
+       "at": "r1",
+       "w": "$end",
+       "pad": 0,
+       "happy": 0.9
+      },
+      {
+       "at": "h2",
+       "w": "तीन",
+       "pad": 0,
+       "arms": "emphasis"
+      },
+      {
+       "at": "h2",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "h3",
+       "arms": "explain"
+      },
+      {
+       "at": "h3",
+       "w": "शेल्फ़",
+       "pad": 0,
+       "n": 2,
+       "arms": "chest",
+       "happy": 1
+      },
+      {
+       "at": "h3",
+       "w": "$end",
+       "pad": 0.3,
+       "arms": "down"
+      }
+     ]
+    },
+    {
+     "id": "kav0",
+     "look": "kavita",
+     "as": "kavita",
+     "x": 2215,
+     "y": 18,
+     "turn": -0.6,
+     "happy": 1,
+     "arms": "down",
+     "only": [
+      "flash"
+     ]
+    },
+    {
+     "id": "roh0",
+     "look": "rohit",
+     "as": "nobody",
+     "x": 2030,
+     "y": 26,
+     "turn": 0.7,
+     "happy": 0.9,
+     "arms": "down",
+     "only": [
+      "flash"
+     ]
+    }
+   ],
+   "fx": {
+    "door": [
+     {
+      "at": "n4",
+      "w": "$end",
+      "pad": 0.5,
+      "v": 1,
+      "dur": 0.6
+     },
+     {
+      "at": "n4",
+      "w": "$end",
+      "pad": 2.3,
+      "v": 0,
+      "dur": 0.6
+     }
+    ],
+    "evening": [
+     {
+      "at": "k0",
+      "dur": 0.01,
+      "delay": -0.4,
+      "v": 1
+     },
+     {
+      "at": "n5",
+      "dur": 0.01,
+      "delay": -0.45,
+      "v": 0
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": -330,
+     "cy": 480,
+     "vh": 900
+    },
+    {
+     "at": "n4",
+     "cx": 1050,
+     "cy": 452,
+     "vh": 410,
+     "delay": -0.35,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "n4",
+     "w": "$end",
+     "pad": 0.55,
+     "cx": -330,
+     "cy": 480,
+     "vh": 760
+    },
+    {
+     "at": "n4",
+     "w": "$end",
+     "pad": 1.75,
+     "cx": 1050,
+     "cy": 452,
+     "vh": 380,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "k0",
+     "cx": 2120,
+     "cy": 468,
+     "vh": 480,
+     "delay": -0.4,
+     "tone": "flash"
+    },
+    {
+     "at": "n5",
+     "cx": 1050,
+     "cy": 455,
+     "vh": 430,
+     "delay": -0.45
+    },
+    {
+     "at": "n5",
+     "w": "पीछे",
+     "pad": -0.1,
+     "cx": 1045,
+     "cy": 480,
+     "vh": 900,
+     "dur": 1.4
+    },
+    {
+     "at": "h1",
+     "cx": 1160,
+     "cy": 478,
+     "vh": 560,
+     "delay": -0.25
+    },
+    {
+     "at": "h2",
+     "cx": 1240,
+     "cy": 462,
+     "vh": 470,
+     "delay": -0.3
+    },
+    {
+     "at": "r2",
+     "cx": 1160,
+     "cy": 478,
+     "vh": 540,
+     "delay": -0.15
+    }
+   ],
+   "over": [
+    {
+     "at": "h2",
+     "kind": "jargon",
+     "off": {
+      "at": "r2",
+      "delay": 0.35
+     },
+     "items": [
+      {
+       "at": "h2",
+       "w": "भरो",
+       "pad": 0,
+       "text": "Bharo",
+       "icon": "store",
+       "x": 22,
+       "y": 84
+      },
+      {
+       "at": "h2",
+       "w": "आगे",
+       "pad": 0,
+       "text": "Aage lao",
+       "icon": "tag",
+       "x": 50,
+       "y": 84
+      },
+      {
+       "at": "h2",
+       "w": "मिलाओ",
+       "pad": 0,
+       "text": "Milao",
+       "icon": "check",
+       "x": 79,
+       "y": 84
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n6",
+   "lead": 0.75,
+   "set": "aisle",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 905,
+     "y": 40,
+     "turn": 0.3,
+     "happy": 0.5,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "n6",
+       "w": "भरो",
+       "pad": -0.1,
+       "arms": "carry",
+       "item": ""
+      },
+      {
+       "at": "n6",
+       "w": "स्टॉक",
+       "pad": -0.2,
+       "n": 2,
+       "arms": "reach",
+       "turn": 0.6
+      },
+      {
+       "at": "n6",
+       "w": "स्टॉक",
+       "pad": 0.9,
+       "n": 2,
+       "arms": "carry"
+      },
+      {
+       "at": "n8",
+       "dur": 0.01,
+       "delay": -0.45,
+       "x": 1050,
+       "arms": "text",
+       "item": "packet",
+       "turn": 0
+      },
+      {
+       "at": "n8",
+       "delay": -0.4,
+       "down": 1,
+       "happy": 0.1
+      },
+      {
+       "at": "n8",
+       "w": "मिला",
+       "pad": 0,
+       "happy": -0.35,
+       "brow": 3
+      },
+      {
+       "at": "n10",
+       "dur": 0.01,
+       "delay": -0.35,
+       "x": 1050,
+       "arms": "text",
+       "item": "packet",
+       "down": 0.7,
+       "happy": -0.1
+      },
+      {
+       "at": "n10",
+       "w": "तभी",
+       "pad": 0.35,
+       "down": 0,
+       "turn": -0.9,
+       "brow": 4,
+       "happy": 0.9
+      },
+      {
+       "at": "n11",
+       "w": "सिर्फ़",
+       "pad": -0.25,
+       "dur": 0.01,
+       "x": 1010,
+       "arms": "down",
+       "item": "",
+       "down": 0,
+       "turn": -0.8,
+       "happy": 0.9
+      },
+      {
+       "at": "n11",
+       "w": "सिर्फ़",
+       "pad": -0.2,
+       "x": 180,
+       "dur": 2.1
+      },
+      {
+       "at": "n12",
+       "delay": -0.55,
+       "x": -20,
+       "dur": 0.6
+      },
+      {
+       "at": "n12",
+       "w": "नहीं",
+       "pad": 0,
+       "happy": -0.6,
+       "brow": 0,
+       "down": 0.4
+      },
+      {
+       "at": "n12",
+       "w": "$end",
+       "pad": 0.1,
+       "down": 0.8
+      }
+     ]
+    },
+    {
+     "id": "anjali",
+     "x": -480,
+     "y": 18,
+     "show": {
+      "at": "n12",
+      "delay": -1.35
+     },
+     "turn": 0.7,
+     "happy": 0.6,
+     "arms": "bag",
+     "keys": [
+      {
+       "at": "n12",
+       "delay": -1.3,
+       "x": -235,
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "cart": [
+     {
+      "at": "n6",
+      "w": "स्टॉक",
+      "pad": -0.3,
+      "v": 1,
+      "dur": 0.9
+     }
+    ],
+    "fill": [
+     {
+      "at": "n6",
+      "w": "स्टॉक",
+      "pad": 0.1,
+      "n": 2,
+      "v": 0.4,
+      "dur": 1.2
+     },
+     {
+      "at": "n6",
+      "w": "जो",
+      "pad": 0.05,
+      "v": 1,
+      "dur": 2.0
+     }
+    ],
+    "new": [
+     {
+      "at": "n7",
+      "w": "नया",
+      "pad": -0.15,
+      "v": 1,
+      "dur": 1.5
+     }
+    ],
+    "old": [
+     {
+      "at": "n7",
+      "w": "पुराना",
+      "pad": 0,
+      "v": 1,
+      "dur": 0.4
+     },
+     {
+      "at": "n7",
+      "w": "खाने",
+      "pad": 0,
+      "v": 0,
+      "dur": 0.3
+     },
+     {
+      "at": "n7",
+      "w": "डेट",
+      "pad": 0,
+      "v": 1,
+      "dur": 0.4
+     }
+    ],
+    "sell": [
+     {
+      "at": "n7",
+      "w": "जिसकी",
+      "pad": 0.35,
+      "v": 1,
+      "dur": 1.4
+     }
+    ],
+    "hold": [
+     {
+      "at": "n8",
+      "dur": 0.01,
+      "delay": -2,
+      "v": 1
+     }
+    ],
+    "ring": [
+     {
+      "at": "n8",
+      "w": "डेट",
+      "pad": 0.1,
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "torn": [
+     {
+      "at": "n9",
+      "w": "फटा",
+      "pad": -0.1,
+      "v": 1,
+      "dur": 0.4
+     }
+    ],
+    "drop": [
+     {
+      "at": "n9",
+      "w": "हटाकर",
+      "pad": -0.1,
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "back": [
+     {
+      "at": "n11",
+      "w": "वापस",
+      "pad": -0.15,
+      "v": 1,
+      "dur": 0.45
+     }
+    ],
+    "door": [
+     {
+      "at": "n10",
+      "w": "दरवाज़ा",
+      "pad": -0.1,
+      "v": 1,
+      "dur": 0.6
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 960,
+     "cy": 490,
+     "vh": 840
+    },
+    {
+     "at": "n6",
+     "w": "जो",
+     "pad": -0.1,
+     "cx": 960,
+     "cy": 540,
+     "vh": 1080,
+     "set": "bay"
+    },
+    {
+     "at": "n7",
+     "cx": 950,
+     "cy": 540,
+     "vh": 1075,
+     "delay": -0.3,
+     "set": "fifo"
+    },
+    {
+     "at": "n7",
+     "w": "जिसकी",
+     "pad": -0.1,
+     "cx": 760,
+     "cy": 560,
+     "vh": 900,
+     "set": "fifo",
+     "dur": 0.9
+    },
+    {
+     "at": "n8",
+     "cx": 1050,
+     "cy": 455,
+     "vh": 400,
+     "delay": -0.45
+    },
+    {
+     "at": "n8",
+     "w": "इसकी",
+     "pad": -0.12,
+     "cx": 900,
+     "cy": 790,
+     "vh": 640,
+     "set": "pack"
+    },
+    {
+     "at": "n9",
+     "cx": 960,
+     "cy": 560,
+     "vh": 1040,
+     "delay": -0.3,
+     "set": "crate"
+    },
+    {
+     "at": "n10",
+     "cx": 1050,
+     "cy": 452,
+     "vh": 380,
+     "delay": -0.35,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "n11",
+     "cx": 700,
+     "cy": 320,
+     "vh": 640,
+     "delay": -0.3,
+     "set": "bay"
+    },
+    {
+     "at": "n11",
+     "w": "सिर्फ़",
+     "pad": -0.25,
+     "cx": 860,
+     "cy": 480,
+     "vh": 820
+    },
+    {
+     "at": "n12",
+     "cx": -170,
+     "cy": 480,
+     "vh": 780,
+     "delay": -1.35
+    },
+    {
+     "at": "n12",
+     "w": "नहीं",
+     "pad": -0.3,
+     "cx": -20,
+     "cy": 455,
+     "vh": 430
+    }
+   ],
+   "over": [
+    {
+     "at": "n7",
+     "delay": 0.1,
+     "kind": "term",
+     "text": "FIFO",
+     "sub": "First In, First Out",
+     "side": "right",
+     "y": 22,
+     "off": {
+      "at": "n7",
+      "w": "खाने",
+      "pad": -0.15
+     }
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n13",
+   "lead": 0.75,
+   "set": "bay",
+   "actors": [],
+   "fx": {
+    "fill": [
+     {
+      "at": "n13",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "back": [
+     {
+      "at": "n13",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "front": [
+     {
+      "at": "n13",
+      "w": "किनारे",
+      "pad": -0.2,
+      "v": 0.6,
+      "dur": 0.9
+     },
+     {
+      "at": "n13",
+      "w": "सीधा",
+      "pad": -0.05,
+      "v": 1,
+      "dur": 0.7
+     }
+    ],
+    "odd": [
+     {
+      "at": "n14",
+      "w": "उसे",
+      "pad": -0.1,
+      "v": 1,
+      "dur": 1.2
+     }
+    ],
+    "glow": [
+     {
+      "at": "n15",
+      "w": "वाला",
+      "pad": -0.15,
+      "v": 1,
+      "dur": 0.4
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 960,
+     "cy": 540,
+     "vh": 1080
+    },
+    {
+     "at": "n14",
+     "cx": 1450,
+     "cy": 330,
+     "vh": 640,
+     "delay": -0.15
+    },
+    {
+     "at": "n15",
+     "cx": 960,
+     "cy": 560,
+     "vh": 1060,
+     "delay": -0.25
+    },
+    {
+     "at": "n15",
+     "w": "वो",
+     "pad": -0.12,
+     "cx": 670,
+     "cy": 335,
+     "vh": 560
+    }
+   ],
+   "over": []
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n16",
+   "lead": 0.65,
+   "set": "price",
+   "actors": [
+    {
+     "id": "rohit",
+     "x": 1070,
+     "y": 34,
+     "turn": 0.75,
+     "happy": 0.4,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "r3",
+       "delay": -0.05,
+       "arms": "explain"
+      },
+      {
+       "at": "r3",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "m1",
+       "w": "$end",
+       "pad": 0,
+       "happy": 0.8
+      },
+      {
+       "at": "m2",
+       "happy": 1,
+       "nod": 5
+      },
+      {
+       "at": "m2",
+       "w": "$end",
+       "pad": 0,
+       "nod": 0
+      },
+      {
+       "at": "m3",
+       "w": "$end",
+       "pad": 0.15,
+       "happy": -0.2,
+       "brow": 4
+      },
+      {
+       "at": "r5x",
+       "w": "$end",
+       "pad": 0.12,
+       "turn": -0.95,
+       "brow": 5,
+       "happy": 0.3
+      },
+      {
+       "at": "r5x",
+       "w": "$end",
+       "pad": 0.75,
+       "happy": 1.1
+      }
+     ]
+    },
+    {
+     "id": "neha",
+     "x": 1255,
+     "y": 18,
+     "turn": -0.75,
+     "happy": 0.45,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "r3",
+       "w": "$end",
+       "pad": 0,
+       "down": 0.3
+      },
+      {
+       "at": "m1",
+       "down": 0,
+       "happy": 0.2
+      },
+      {
+       "at": "r4",
+       "w": "पहले",
+       "pad": 0,
+       "happy": 0.9
+      },
+      {
+       "at": "m2",
+       "arms": "explain"
+      },
+      {
+       "at": "m2",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "m3",
+       "arms": "clasp"
+      },
+      {
+       "at": "m3",
+       "w": "$end",
+       "pad": 0,
+       "arms": "down"
+      },
+      {
+       "at": "r5x",
+       "w": "$end",
+       "pad": 0.4,
+       "turn": -0.85
+      }
+     ]
+    },
+    {
+     "id": "kavita",
+     "x": -480,
+     "y": 18,
+     "show": {
+      "at": "r5x",
+      "w": "$end",
+      "pad": 0.95
+     },
+     "turn": 0.7,
+     "happy": 0.9,
+     "arms": "bag",
+     "keys": [
+      {
+       "at": "r5x",
+       "w": "$end",
+       "pad": 1.0,
+       "x": -120,
+       "dur": 1.7
+      }
+     ]
+    },
+    {
+     "id": "papa",
+     "look": "sharmaji",
+     "x": -520,
+     "y": 30,
+     "show": {
+      "at": "r5x",
+      "w": "$end",
+      "pad": 1.45
+     },
+     "turn": 0.7,
+     "happy": 0.5,
+     "arms": "down",
+     "keys": [
+      {
+       "at": "r5x",
+       "w": "$end",
+       "pad": 1.5,
+       "x": -300,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "fill": [
+     {
+      "at": "n16",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "front": [
+     {
+      "at": "n16",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "odd": [
+     {
+      "at": "n16",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "back": [
+     {
+      "at": "n16",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "name": [
+     {
+      "at": "n16",
+      "w": "नाम",
+      "pad": -0.1,
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "p1": [
+     {
+      "at": "n17",
+      "w": "निन्यानवे",
+      "pad": -0.2,
+      "v": 1,
+      "dur": 0.5
+     }
+    ],
+    "p2": [
+     {
+      "at": "n17",
+      "w": "नवासी",
+      "pad": -0.2,
+      "v": 1,
+      "dur": 0.5
+     }
+    ],
+    "fix": [
+     {
+      "at": "m2",
+      "w": "बदलवाती",
+      "pad": 0.1,
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "door": [
+     {
+      "at": "r5x",
+      "w": "$end",
+      "pad": 0.5,
+      "v": 1,
+      "dur": 0.7
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 1000,
+     "cy": 540,
+     "vh": 1060
+    },
+    {
+     "at": "n17",
+     "cx": 560,
+     "cy": 800,
+     "vh": 560,
+     "delay": -0.12
+    },
+    {
+     "at": "n17",
+     "w": "बोतल",
+     "pad": -0.12,
+     "cx": 1440,
+     "cy": 600,
+     "vh": 800
+    },
+    {
+     "at": "r3",
+     "cx": 1165,
+     "cy": 478,
+     "vh": 560,
+     "delay": -0.45,
+     "set": "aisle"
+    },
+    {
+     "at": "m2",
+     "w": "बदलवाती",
+     "pad": -0.1,
+     "cx": 560,
+     "cy": 800,
+     "vh": 560,
+     "set": "price"
+    },
+    {
+     "at": "m3",
+     "cx": 1165,
+     "cy": 478,
+     "vh": 540,
+     "delay": -0.45,
+     "set": "aisle"
+    },
+    {
+     "at": "r5x",
+     "cx": 1070,
+     "cy": 455,
+     "vh": 400,
+     "delay": -0.2,
+     "set": "aisle",
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "r5x",
+     "w": "$end",
+     "pad": 0.8,
+     "cx": -260,
+     "cy": 480,
+     "vh": 760,
+     "set": "aisle"
+    }
+   ],
+   "over": []
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "k1",
+   "lead": 0.8,
+   "set": "aisle",
+   "actors": [
+    {
+     "id": "kavita",
+     "x": 775,
+     "y": 18,
+     "turn": 0.7,
+     "happy": 0.9,
+     "arms": "bag",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "k1",
+       "w": "यही",
+       "pad": 0,
+       "arms": "invite"
+      },
+      {
+       "at": "k1",
+       "w": "$end",
+       "pad": 0,
+       "arms": "bag"
+      },
+      {
+       "at": "k2",
+       "turn": 0.8
+      },
+      {
+       "at": "r7",
+       "w": "$end",
+       "pad": 0.15,
+       "y": 52,
+       "x": 1600,
+       "dur": 2.7
+      },
+      {
+       "at": "n20",
+       "w": "$end",
+       "pad": 0.2,
+       "turn": -0.9,
+       "happy": 0.3
+      },
+      {
+       "at": "r9",
+       "w": "ग़लती",
+       "pad": 0,
+       "happy": 0
+      },
+      {
+       "at": "p2",
+       "w": "$end",
+       "pad": 0,
+       "happy": 0.8
+      },
+      {
+       "at": "p3",
+       "w": "$end",
+       "pad": 0,
+       "happy": 1.1
+      }
+     ]
+    },
+    {
+     "id": "papa",
+     "look": "sharmaji",
+     "x": 950,
+     "y": 30,
+     "turn": 0.7,
+     "happy": 0.4,
+     "arms": "down",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "k1",
+       "w": "$end",
+       "pad": 0.1,
+       "happy": 0.7
+      },
+      {
+       "at": "r6",
+       "w": "$end",
+       "pad": 0.05,
+       "arms": "namaste",
+       "nod": 5
+      },
+      {
+       "at": "r6",
+       "w": "$end",
+       "pad": 0.85,
+       "arms": "down",
+       "nod": 0,
+       "turn": 0.3,
+       "happy": 0.3
+      },
+      {
+       "at": "r6",
+       "w": "$end",
+       "pad": 1.25,
+       "arms": "reach",
+       "turn": 0.6
+      },
+      {
+       "at": "r6",
+       "w": "$end",
+       "pad": 2.35,
+       "arms": "down",
+       "turn": 0.5
+      },
+      {
+       "at": "r7",
+       "w": "$end",
+       "pad": 0.4,
+       "x": 1010,
+       "dur": 0.7
+      },
+      {
+       "at": "r8",
+       "dur": 0.01,
+       "delay": 0.6,
+       "arms": "text",
+       "item": "packet",
+       "down": 0.6,
+       "turn": 0.2,
+       "happy": 0.1
+      },
+      {
+       "at": "r9",
+       "delay": -0.3,
+       "down": 0,
+       "turn": 0.75,
+       "happy": 0
+      },
+      {
+       "at": "r9",
+       "w": "$end",
+       "pad": 0.6,
+       "down": 0.9,
+       "turn": 0.1
+      },
+      {
+       "at": "p1",
+       "w": "$end",
+       "pad": 0.4,
+       "down": 0,
+       "turn": 0.75
+      },
+      {
+       "at": "p2",
+       "happy": 0.1
+      },
+      {
+       "at": "p2",
+       "w": "$end",
+       "pad": 0.15,
+       "happy": 0.85
+      },
+      {
+       "at": "p3",
+       "turn": 0.3,
+       "happy": 0.6
+      },
+      {
+       "at": "p4",
+       "delay": -0.35,
+       "turn": 0.75,
+       "happy": 0.95
+      },
+      {
+       "at": "p4",
+       "w": "अब",
+       "pad": 0,
+       "item": "",
+       "arms": "invite"
+      },
+      {
+       "at": "p4",
+       "w": "$end",
+       "pad": 0.1,
+       "arms": "down",
+       "happy": 1.1
+      }
+     ]
+    },
+    {
+     "id": "rohit",
+     "x": 1215,
+     "y": 34,
+     "turn": -0.75,
+     "happy": 0.9,
+     "arms": "down",
+     "only": [
+      "day"
+     ],
+     "keys": [
+      {
+       "at": "r6",
+       "delay": -0.15,
+       "arms": "namaste",
+       "nod": 5
+      },
+      {
+       "at": "r6",
+       "w": "$end",
+       "pad": 0.5,
+       "arms": "down",
+       "nod": 0
+      },
+      {
+       "at": "r7",
+       "arms": "invite"
+      },
+      {
+       "at": "r7",
+       "w": "$end",
+       "pad": 0.1,
+       "arms": "down",
+       "x": 1420,
+       "dur": 1.0
+      },
+      {
+       "at": "n19",
+       "delay": -0.3,
+       "turn": -0.9
+      },
+      {
+       "at": "n19",
+       "w": "फिर",
+       "pad": 0,
+       "happy": -0.5,
+       "brow": 5
+      },
+      {
+       "at": "n20",
+       "happy": -0.6,
+       "brow": 3
+      },
+      {
+       "at": "n20",
+       "w": "किसी",
+       "pad": 0,
+       "down": 0.7,
+       "turn": -0.2
+      },
+      {
+       "at": "n20",
+       "w": "$end",
+       "pad": 0.5,
+       "down": 0,
+       "turn": -0.9,
+       "brow": 1,
+       "happy": -0.2
+      },
+      {
+       "at": "r8",
+       "delay": -0.55,
+       "x": 1195,
+       "dur": 0.75
+      },
+      {
+       "at": "r9",
+       "delay": -0.2,
+       "arms": "clasp",
+       "happy": -0.35,
+       "brow": 3
+      },
+      {
+       "at": "r9",
+       "w": "ग़लती",
+       "pad": 0,
+       "arms": "chest",
+       "down": 0.35
+      },
+      {
+       "at": "r9",
+       "w": "$end",
+       "pad": 0.2,
+       "arms": "down",
+       "down": 0.7
+      },
+      {
+       "at": "p1",
+       "w": "$end",
+       "pad": 0.2,
+       "down": 0,
+       "brow": 4,
+       "happy": -0.3
+      },
+      {
+       "at": "p2",
+       "w": "मैं",
+       "pad": 0,
+       "brow": 5
+      },
+      {
+       "at": "p2",
+       "w": "$end",
+       "pad": 0.2,
+       "brow": 2,
+       "happy": 0.2
+      },
+      {
+       "at": "p3",
+       "w": "$end",
+       "pad": 0.1,
+       "happy": 0.8,
+       "brow": 0
+      },
+      {
+       "at": "p4",
+       "w": "अब",
+       "pad": 0,
+       "arms": "text",
+       "item": "packet"
+      },
+      {
+       "at": "p4",
+       "w": "$end",
+       "pad": -0.1,
+       "happy": 1.15,
+       "nod": 5
+      }
+     ]
+    },
+    {
+     "id": "papaF",
+     "look": "sharmaji",
+     "as": "nobody",
+     "x": 950,
+     "y": 30,
+     "turn": 0.6,
+     "happy": 0.3,
+     "arms": "reach",
+     "only": [
+      "flash"
+     ]
+    },
+    {
+     "id": "k9",
+     "look": "kavita",
+     "as": "nobody",
+     "x": 1880,
+     "y": 18,
+     "turn": 0.8,
+     "happy": 1,
+     "arms": "bag",
+     "only": [
+      "evening"
+     ],
+     "keys": [
+      {
+       "at": "p4",
+       "w": "$end",
+       "pad": 3.2,
+       "x": 2080,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "p9",
+     "look": "sharmaji",
+     "as": "nobody",
+     "x": 1700,
+     "y": 30,
+     "turn": 0.8,
+     "happy": 1,
+     "arms": "down",
+     "only": [
+      "evening"
+     ],
+     "keys": [
+      {
+       "at": "p4",
+       "w": "$end",
+       "pad": 3.2,
+       "x": 1930,
+       "dur": 2.6
+      }
+     ]
+    },
+    {
+     "id": "r9b",
+     "look": "rohit",
+     "as": "nobody",
+     "x": 2050,
+     "y": 36,
+     "turn": -0.6,
+     "happy": 1.1,
+     "arms": "invite",
+     "only": [
+      "evening"
+     ],
+     "keys": [
+      {
+       "at": "p4",
+       "w": "$end",
+       "pad": 3.2,
+       "x": 2290,
+       "dur": 2.2
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "fill": [
+     {
+      "at": "k1",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "front": [
+     {
+      "at": "k1",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "odd": [
+     {
+      "at": "k1",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "back": [
+     {
+      "at": "k1",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     }
+    ],
+    "crook": [
+     {
+      "at": "k1",
+      "dur": 0.01,
+      "delay": -3,
+      "v": 1
+     },
+     {
+      "at": "r6",
+      "w": "$end",
+      "pad": 1.55,
+      "v": 0,
+      "dur": 0.35
+     },
+     {
+      "at": "p3",
+      "w": "मैंने",
+      "pad": -0.2,
+      "dur": 0.01,
+      "v": 1
+     },
+     {
+      "at": "p3",
+      "w": "मैंने",
+      "pad": 0.45,
+      "v": 0,
+      "dur": 0.35
+     }
+    ],
+    "hand": [
+     {
+      "at": "n19",
+      "w": "वही",
+      "pad": -0.35,
+      "v": 1,
+      "dur": 1.5
+     }
+    ],
+    "hold": [
+     {
+      "at": "r8",
+      "w": "रुकिए",
+      "pad": -0.12,
+      "v": 1,
+      "dur": 0.28
+     }
+    ],
+    "lift": [
+     {
+      "at": "n19",
+      "w": "$end",
+      "pad": 0.1,
+      "v": 1,
+      "dur": 0.8
+     }
+    ],
+    "ring": [
+     {
+      "at": "p1",
+      "delay": -0.9,
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "drop": [
+     {
+      "at": "p4",
+      "w": "$end",
+      "pad": 1.5,
+      "v": 1,
+      "dur": 0.55
+     }
+    ],
+    "torn": [
+     {
+      "at": "p4",
+      "w": "$end",
+      "pad": 0.5,
+      "dur": 0.01,
+      "v": 1
+     }
+    ]
+   },
+   "cams": [
+    {
+     "cx": 985,
+     "cy": 480,
+     "vh": 640
+    },
+    {
+     "at": "r6",
+     "w": "$end",
+     "pad": 0.75,
+     "cx": 1000,
+     "cy": 440,
+     "vh": 470
+    },
+    {
+     "at": "k2",
+     "cx": 985,
+     "cy": 480,
+     "vh": 640,
+     "delay": -0.35
+    },
+    {
+     "at": "r7",
+     "w": "$end",
+     "pad": 0.5,
+     "cx": 1230,
+     "cy": 480,
+     "vh": 720,
+     "dur": 1.1
+    },
+    {
+     "at": "n19",
+     "cx": 1420,
+     "cy": 452,
+     "vh": 400,
+     "delay": -0.35,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "n19",
+     "w": "वही",
+     "pad": -0.15,
+     "cx": 1020,
+     "cy": 520,
+     "vh": 1000,
+     "set": "pack"
+    },
+    {
+     "at": "n20",
+     "cx": 1420,
+     "cy": 452,
+     "vh": 390,
+     "delay": -0.3,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "n20",
+     "w": "किसी",
+     "pad": -0.1,
+     "cx": 1420,
+     "cy": 455,
+     "vh": 330,
+     "dur": 2.0,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "r8",
+     "cx": 980,
+     "cy": 540,
+     "vh": 1000,
+     "delay": -0.35,
+     "set": "pack"
+    },
+    {
+     "at": "r9",
+     "cx": 1100,
+     "cy": 470,
+     "vh": 500,
+     "delay": -0.4
+    },
+    {
+     "at": "r9",
+     "w": "ग़लती",
+     "pad": -0.12,
+     "cx": 1195,
+     "cy": 452,
+     "vh": 360,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "r9",
+     "w": "$end",
+     "pad": 0.55,
+     "cx": 1010,
+     "cy": 455,
+     "vh": 380,
+     "focus": [
+      "papa"
+     ]
+    },
+    {
+     "at": "p1",
+     "cx": 900,
+     "cy": 790,
+     "vh": 640,
+     "delay": -1.0,
+     "set": "pack"
+    },
+    {
+     "at": "p1",
+     "cx": 1010,
+     "cy": 455,
+     "vh": 360,
+     "delay": -0.12,
+     "focus": [
+      "papa"
+     ]
+    },
+    {
+     "at": "p2",
+     "cx": 1100,
+     "cy": 470,
+     "vh": 480,
+     "delay": -0.5
+    },
+    {
+     "at": "p2",
+     "w": "मैं",
+     "pad": -0.1,
+     "cx": 1010,
+     "cy": 452,
+     "vh": 350,
+     "focus": [
+      "papa"
+     ]
+    },
+    {
+     "at": "p2",
+     "w": "$end",
+     "pad": 0.3,
+     "cx": 1195,
+     "cy": 452,
+     "vh": 360,
+     "focus": [
+      "rohit"
+     ]
+    },
+    {
+     "at": "p3",
+     "cx": 1010,
+     "cy": 455,
+     "vh": 380,
+     "delay": -0.35,
+     "focus": [
+      "papa"
+     ]
+    },
+    {
+     "at": "p3",
+     "w": "मैंने",
+     "pad": -0.2,
+     "cx": 1000,
+     "cy": 440,
+     "vh": 470,
+     "tone": "flash"
+    },
+    {
+     "at": "p3",
+     "w": "$end",
+     "pad": 0.15,
+     "cx": 1010,
+     "cy": 452,
+     "vh": 360,
+     "focus": [
+      "papa"
+     ]
+    },
+    {
+     "at": "p4",
+     "w": "वो",
+     "pad": -0.35,
+     "cx": 1100,
+     "cy": 470,
+     "vh": 500
+    },
+    {
+     "at": "p4",
+     "w": "$end",
+     "pad": 1.1,
+     "cx": 960,
+     "cy": 560,
+     "vh": 1000,
+     "set": "crate"
+    },
+    {
+     "at": "p4",
+     "w": "$end",
+     "pad": 2.9,
+     "cx": 1900,
+     "cy": 480,
+     "vh": 900,
+     "tone": "evening"
+    }
+   ],
+   "over": []
+  },
+  {
+   "type": "film",
+   "quiet": true,
+   "from": "n21",
+   "lead": 0.7,
+   "set": "diary",
+   "actors": [],
+   "pages": [
+    {
+     "at": "n21",
+     "delay": -6,
+     "word": "Aaj ka kaam",
+     "hand": "rohit",
+     "title": true,
+     "right": [
+      "Ek shelf, 10 minute",
+      "Bharo, aage lao, milao",
+      "Pehle / baad ki photo"
+     ],
+     "live": [
+      {
+       "at": "n21",
+       "delay": -0.1
+      },
+      {
+       "at": "n21"
+      },
+      {
+       "at": "n21",
+       "w": "एक",
+       "pad": 0
+      },
+      {
+       "at": "n21",
+       "w": "भरो",
+       "pad": 0
+      },
+      {
+       "at": "n21",
+       "w": "पहले",
+       "pad": 0
+      }
+     ]
+    }
+   ],
+   "cams": [
+    {
+     "cx": 1000,
+     "cy": 540,
+     "vh": 1060
+    },
+    {
+     "at": "n21",
+     "w": "एक",
+     "pad": -0.3,
+     "cx": 1250,
+     "cy": 520,
+     "vh": 900,
+     "set": "diary",
+     "dur": 1.6
+    }
+   ],
+   "over": []
+  }
+ ]
+}

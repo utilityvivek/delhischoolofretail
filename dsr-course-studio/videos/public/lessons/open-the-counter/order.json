@@ -1,0 +1,81 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सुबह से इस QR कोड पर नौ कस्टमर्स ने पेमेंट किया। [pause] नौ के नौ पेमेंट सफल हुए। पर स्टोर के अकाउंट में एक भी रुपया नहीं आया। [pause] और काउंटर पर जो शीट रखी थी, उस पर लिखा था कि QR कोड की जाँच पूरी हुई। नीचे रोहित के साइन थे। [pause] [confident] उसी सुबह, नौ बजकर चालीस मिनट। आज पहली बार, पूरा काउंटर रोहित की ज़िम्मेदारी था। [pause] रोहित ने कई बार देखा था कि नेहा हर सुबह QR स्टैंड को बहुत पास से देखती हैं। उसे लगता था कि वो धूल देखती हैं। [pause] [serious] स्टोर खुलने में पंद्रह मिनट थे। बाहर कस्टमर्स इंतज़ार कर रहे थे। रोहित ने शीट पर छह टिक लगा दिए। [pause] उसने असल में एक भी जाँच नहीं की थी।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] रोहित, ओपनिंग शीट में छह जाँच हैं। मैं पाँच मिनट में आती हूँ, फिर हम साथ में कैश गिनेंगे। [pause] [calm] दो साल पहले, मैंने भी बिना जाँच के टिक लगाया था। उस दिन भी QR कोड बदला हुआ था। [pause] तब से मैं हर सुबह इस स्टैंड को पास से देखती हूँ। [pause] [confident] पहली जाँच, कैश। दिन की शुरुआत में काउंटर पर जो कैश रखा जाता है, उसे फ़्लोट कहते हैं। [pause] पहले मैं गिनूँगी, फिर आप गिनेंगे। दोनों की गिनती बराबर होगी, तभी दोनों साइन करेंगे। [pause] मेरी गिनती भी पाँच हज़ार रुपये है। [pause] छठी जाँच, QR कोड। देखिए कि उसके ऊपर कोई दूसरा स्टिकर तो नहीं है। फिर अपने फ़ोन से स्कैन कीजिए, और स्टोर का नाम पढ़िए।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] दोपहर के सवा बारह बजे, एक कस्टमर काउंटर पर वापस आईं। [pause] रोहित ने साउंड बॉक्स की तरफ़ देखा। वो सुबह से एक बार भी नहीं बोला था। [pause] [serious] नेहा ने QR स्टैंड को रोशनी में देखा। स्टोर के QR कोड के ऊपर, किसी ने अपना QR कोड चिपका दिया था। [pause] [calm] रोहित हाँ कह सकता था। किसी को पता नहीं चलता। [pause] नेहा कभी धूल नहीं देख रही थीं।"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[serious] मैंने यहाँ बारह सौ चालीस रुपये का पेमेंट किया था। मेरे फ़ोन में आपके स्टोर का नाम नहीं है। यहाँ किसी और का नाम दिख रहा है।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[serious] मुझे लगा कि साउंड बॉक्स की आवाज़ कम है। हर कस्टमर के फ़ोन पर पेमेंट सफल दिख रहा था। [pause] नहीं सर। मैंने जाँच नहीं की थी। मैंने सिर्फ़ टिक लगाया था। [pause] [confident] मेरी गिनती पाँच हज़ार रुपये है। [pause] स्क्रीन पर हमारे ही स्टोर का नाम है।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[serious] इस शीट पर QR कोड के सामने टिक है। रोहित, क्या आपने यह जाँच की थी?"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] अगली सुबह, नौ बजकर तीस मिनट। इस बार हर टिक से पहले, एक जाँच हुई। [pause] दूसरी जाँच, POS। रोहित ने अपने ही यूज़र ID से लॉगिन किया। आपके लॉगिन से बना हर बिल, आपके नाम पर दर्ज होता है। [pause] तीसरी जाँच, प्रिंटर। एक टेस्ट बिल साफ़ प्रिंट होना चाहिए। [pause] चौथी जाँच, स्कैनर। एक प्रोडक्ट स्कैन कीजिए, और स्क्रीन पर उसका नाम देखिए। [pause] पाँचवीं जाँच, साउंड बॉक्स। एक रुपये का टेस्ट पेमेंट कीजिए। [pause] दोनों ने साइन किया। और स्टोर खुल गया।"
+  },
+  "soundbox": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[confident] एक रुपया प्राप्त हुआ।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] वो स्टिकर किसने लगाया था, यह कभी पता नहीं चला। [pause] कुछ महीने बाद, निखिल ने देखा कि रोहित हर सुबह QR स्टैंड को बहुत पास से देखते हैं। निखिल को लगा, कि वो धूल देखते हैं। [pause] [serious] ऐसा सच में हुआ है। जनवरी दो हज़ार पच्चीस में, खजुराहो की क़रीब दस दुकानों के QR कोड, एक ही रात में बदल दिए गए थे। [pause] [confident] अपनी अगली शिफ़्ट पर, एक सीनियर के साथ यही छह जाँच कीजिए। फ़्लोट दोनों गिनिए, और शीट पर दोनों साइन कीजिए। [pause] और टिक तभी लगाइए, जब आपने ख़ुद देखा हो।"
+  }
+ },
+ "sfx": {
+  "peel": {
+   "text": "A paper sticker slowly peeled off a smooth plastic surface, close-mic, dry adhesive sound, one continuous peel",
+   "seconds": 2
+  },
+  "soundbox": {
+   "text": "Short cheerful two-note electronic chime from a small shop payment speaker, slightly tinny, clean",
+   "seconds": 1
+  },
+  "keys": {
+   "text": "Eight quick soft key presses on a small computer keyboard, close-mic, even rhythm, no voices",
+   "seconds": 2
+  },
+  "tap": {
+   "text": "Single soft finger tap on a glass touch screen, close, dry",
+   "seconds": 0.5
+  },
+  "nightst": {
+   "text": "Quiet small-town Indian market street late at night, very distant dog, faint crickets, soft air, no people, steady",
+   "seconds": 12,
+   "loop": true
+  },
+  "shutter": {
+   "text": "Small soft paper slap, a sticker pressed flat on metal, single hit, close",
+   "seconds": 0.5
+  }
+ },
+ "music": {
+  "trace": {
+   "text": "Quiet, tense, curious underscore, D minor, 84 bpm. Muted plucked strings and soft low marimba ticking like a clock, warm sub bass pulse, a thin held string note. Something is wrong and nobody has noticed yet. Restrained, elegant, never loud, no big hits. Leaves room for a speaking voice. No vocals.",
+   "seconds": 54
+  },
+  "check": {
+   "text": "Confident, clean, modern instrumental, D major, 100 bpm. Light plucked guitar, soft finger snaps, round upright bass, small bright marimba answers, brushed drums. Two people doing a job properly, step by step. Premium, warm, tidy. Starts straight away. Leaves room for a speaking voice. No vocals.",
+   "seconds": 68
+  },
+  "mirror": {
+   "text": "Warm, honest, reflective instrumental, D major, 76 bpm. Felt piano, soft cello, gentle nylon guitar, a little space between phrases. Someone remembering a mistake kindly, then quiet pride. Ends resolved. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  }
+ }
+}

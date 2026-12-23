@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] यह lamp, दो बार बिका। [pause] पहली बार, यह स्नेहा के घर गया। दूसरी बार, एक बच्ची के study table पर। [pause] [serious] और दोनों बार, इसमें एक ही problem थी। [pause] [calm] शनिवार की शाम, स्नेहा यह lamp return करने आईं। [pause] [calm] Argument बढ़ता गया, और क्यू भी। आख़िर में प्रिया ने पैसे लौटा दिए। पर return form में, reason नहीं लिखा। [pause] [serious] Lamp दिखने में नया था। किसी ने उसे, वापस शेल्फ़ पर रख दिया।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[serious] यह lamp बार-बार बंद हो जाता है। और इसकी wire, बहुत गर्म हो जाती है।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[confident] सॉरी मैडम। वो notice देखिए। No exchange, no refund. [pause] [calm] सर, उसकी wire गर्म हो रही थी। [pause] [serious] कविता मैडम, please उस lamp को अभी switch off कर दीजिए।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले दिन, कविता जी ने वही lamp ख़रीदा। अपनी बेटी के exams के लिए। [pause] [calm] रात को, विक्रम सर returns चेक कर रहे थे। [pause] [serious] कुछ सेकंड, phone पर कोई आवाज़ नहीं आई। [pause] [calm] उस रात, सब safe रहे। पर एक reason न लिखने से, बहुत बड़ा नुक़सान हो सकता था।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] प्रिया, स्नेहा जी ने वो lamp क्यों return किया था? [pause] [serious] तो वो lamp, अभी कहाँ है?"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] मेरी बेटी, अभी उसी lamp से पढ़ रही थी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Return का सही तरीक़ा याद रखिए। Step one. बिल और प्रोडक्ट, दोनों माँगिए। बिल न हो, तो mobile number से POS में search कीजिए। [pause] [confident] Step two. Problem पूछिए, और reason form में लिखिए। Step three. Supervisor का approval लीजिए। [pause] [confident] Step four. Return आए हुए प्रोडक्ट, तीन अलग lots में रखिए। Sell again. Damaged. और back to supplier. Defective प्रोडक्ट, शेल्फ़ पर कभी नहीं जाता। [pause] [serious] और वो notice? कस्टमर का सिर्फ़ मन बदल जाए, तो store की policy चलती है। पर प्रोडक्ट defective हो, तो consumer law के हिसाब से, उसे वापस लेने से मना करना ग़लत है।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] एक महीने बाद, स्नेहा फिर आईं। एक kettle के साथ, पर बिल के बिना। [pause] [warmly] पाँच मिनट में, return पूरा हो गया। और दीवार का notice भी, अब बदल चुका था। [pause] [confident] अपनी अगली शिफ़्ट पर, कलीग के साथ role play कीजिए। एक return, बिल के साथ। और एक, बिल के बिना। [pause] [warmly] और हर बार, यह ज़रूर पूछिए। Problem क्या है?"
+  },
+  "priya2": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] कोई बात नहीं, मैडम। अपना mobile number बता दीजिए। और यह बताइए, problem क्या है?"
+  },
+  "sneha2": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] आज तो मैं, argument के लिए ready होकर आई थी।"
+  }
+ },
+ "sfx": {
+  "flicker": {
+   "text": "A small electric desk lamp flickering, faint buzzing and two tiny electrical crackles, close-mic, quiet room",
+   "seconds": 1.6
+  },
+  "ring": {
+   "text": "Mobile phone outgoing call ring tone heard through the earpiece, two rings, India style",
+   "seconds": 2.6
+  },
+  "switch": {
+   "text": "One firm click of a lamp switch, close-mic",
+   "seconds": 0.5
+  }
+ },
+ "music": {
+  "dread": {
+   "text": "Quiet, slow building unease, C minor, 70 bpm. Low warm synth pulse, single muted piano notes, a soft bowed cello, very faint ticking. Something ordinary is not safe and nobody has noticed. Starts immediately at a steady level, no silent intro, no jump scares. Elegant, restrained. Leaves room for a speaking voice. No vocals.",
+   "seconds": 56
+  },
+  "steps4": {
+   "text": "Clear, friendly, organised modern instrumental, E flat major, 102 bpm. Soft plucked synth, clean guitar, marimba, round bass, light kit. Four steps, one after another. Starts straight away at full arrangement. Premium. Leaves room for a speaking voice. No vocals.",
+   "seconds": 56
+  },
+  "relief": {
+   "text": "Relieved, warm, lightly smiling instrumental, E flat major, 84 bpm. Felt piano, nylon guitar, soft brushes, a small string line. Two people who expected an argument end up smiling. Continuous melody, starts straight away, resolves at the end. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  }
+ }
+}

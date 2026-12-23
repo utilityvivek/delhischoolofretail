@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रोहित का बिलिंग काउंटर ख़ाली था। प्रिया के काउंटर पर चार कस्टमर्स इंतज़ार कर रहे थे। [pause] फिर भी, शर्मा जी प्रिया की क्यू में गए। लगातार तीसरी बार। [pause] [confident] रोहित इस स्टोर का सबसे तेज़ कैशियर था। उसे समझ नहीं आया कि शर्मा जी उसके काउंटर पर क्यों नहीं आते। [pause] [confident] रोहित एक बिल चालीस सेकंड में बनाता था। प्रिया को सत्तर सेकंड लगते थे। [pause] प्रिया हर प्रोडक्ट का नाम बोलती थीं, और कस्टमर के सामने गिनती करती थीं। रोहित को लगता था कि इसमें समय ख़राब होता है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस शाम, हरप्रीत सर ने दोनों के सौ-सौ बिल जाँचे। [pause] [confident] पहली ग़लती, डबल स्कैन। एक प्रोडक्ट दो बार स्कैन हुआ, और कस्टमर ने उसके पैसे दो बार दिए। [pause] दूसरी ग़लती, मिस्ड आइटम। एक प्रोडक्ट स्कैन ही नहीं हुआ, और सीधे बैग में चला गया। [pause] तीसरी ग़लती, ग़लत साइज़ कोड। कुर्ता लार्ज साइज़ का था, पर स्क्रीन पर मीडियम लिखा था।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[serious] प्रिया के सौ बिल में एक भी ग़लती नहीं है। रोहित, आपके सौ बिल में छह ग़लतियाँ हैं। [pause] [serious] डबल स्कैन वाला यह बिल शर्मा जी का है। तेल की एक बोतल के तीन सौ चालीस रुपये, दो बार। [pause] [calm] हाँ। उन्होंने शिकायत नहीं की। उन्होंने सिर्फ़ क्यू बदल ली।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[serious] पर शर्मा जी ने मुझसे कभी शिकायत नहीं की। [pause] [calm] प्रिया जी, क्या आप मुझे अपना तरीक़ा सिखाएँगी? [pause] [serious] शर्मा जी, मैंने आपसे तेल की एक बोतल के पैसे दो बार लिए थे। यह आपका रिफ़ंड है। [pause] [calm] तो आपने मुझे बताया क्यों नहीं?"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] तरीक़ा बहुत आसान है। हर बिल का क्रम एक ही रहता है। [pause] [confident] पहले नमस्ते। फिर स्कैन। एक प्रोडक्ट, एक बीप। [pause] फिर गिनती। काउंटर पर पाँच प्रोडक्ट हैं, तो स्क्रीन पर भी पाँच होने चाहिए। [pause] फिर ऑफ़र जाँचिए, और टोटल साफ़ आवाज़ में बताइए। [pause] फिर पेमेंट कन्फ़र्म कीजिए। बिल कस्टमर को दीजिए। और आख़िर में, पैकिंग। [pause] [calm] पेमेंट से पहले मिली ग़लती, हम ठीक कर लेते हैं। पेमेंट के बाद की ग़लती, कस्टमर घर ले जाता है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उस दिन रोहित ने दस बिल इसी क्रम में बनाए। प्रिया साथ में देखती रहीं। [pause] पहला बिल अस्सी सेकंड में बना। दसवाँ बिल, पचास सेकंड में। [pause] [calm] शाम को शर्मा जी आए। रोहित, हरप्रीत सर की मंज़ूरी लेकर, उनके पास गया।"
+  },
+  "sharmaji": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] मुझे पता था, बेटा। [pause] [calm] मुझे लगा, कि मेरी बात कोई नहीं मानेगा।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले हफ़्ते, प्रिया का काउंटर ख़ाली था। [pause] शर्मा जी, रोहित की क्यू में खड़े थे। [pause] [confident] अपनी अगली शिफ़्ट पर, दस बिल इसी क्रम में बनाइए। और एक सीनियर से कहिए, कि वो आपका काम देखें। [pause] नमस्ते, स्कैन, गिनती, ऑफ़र, टोटल, पेमेंट, बिल, और पैकिंग। [pause] हर बिल में, यही क्रम।"
+  }
+ },
+ "sfx": {
+  "bagdrop": {
+   "text": "A plastic bottle gently placed inside a stiff paper shopping bag, soft paper rustle and light thud, close-mic",
+   "seconds": 1
+  },
+  "papers": {
+   "text": "Thick stack of paper receipts squared and tapped twice on a wooden desk, close-mic",
+   "seconds": 1.5
+  },
+  "error": {
+   "text": "Single soft low muted wooden knock, gentle negative cue, short, dry",
+   "seconds": 0.6
+  }
+ },
+ "music": {
+  "puzzle": {
+   "text": "Light, curious, slightly comic instrumental, G major, 96 bpm. Pizzicato strings, soft clarinet phrases, brushed snare, round double bass. Someone confident cannot understand a small mystery in a busy store. Elegant, premium, never silly. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "order": {
+   "text": "Clean, steady, satisfying instrumental, G major, 104 bpm. Marimba and muted guitar in a repeating eight-step pattern, soft finger snaps, warm bass, light shaker. The feeling of doing something in the right order until it becomes easy. Modern, premium. Starts straight away. Leaves room for a speaking voice. No vocals.",
+   "seconds": 62
+  },
+  "trust": {
+   "text": "Tender, honest, quiet instrumental, G major, 70 bpm. Solo felt piano, then soft cello and a little nylon guitar. An old man is finally believed. Restrained, never sentimental, a small warm smile at the end, resolves. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  }
+ }
+}

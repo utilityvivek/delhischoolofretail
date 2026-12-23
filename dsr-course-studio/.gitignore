@@ -1,0 +1,11 @@
+work/
+.venv/
+node_modules/
+__pycache__/
+videos/out/
+videos/shots/draft/
+videos/shots/*/*/done
+videos/shots/*/*/soft
+videos/scripts/three-d/kit/tex/
+videos/public/lessons/*/takes/
+*.mp4
