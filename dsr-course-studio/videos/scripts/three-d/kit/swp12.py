@@ -95,10 +95,10 @@ def hndw(): # the same hand on her wedding day, with the ring
     s = S_(); party(); X, N = (-.86, .06, .50), (.10, -1., .20); h = handrig('snehv', 'flat', X, N, 1, bend=(-.05, .10, .10), length=1.7); h.scale = (3.0,) * 3; wear(h, 'flat', 2, X, N, 1); h.location = (.66, -.9, -.44); dryskin(h); studio((0, -.6, .2), .55); look((.0, -4.6, .35), (.0, -.8, .12), 46, (0, -1.0, .1), 2.4); s.background(1920); s.run(ONLY)
 # ---- people
 def eng(): # the engagement: he shows her to the camera, she hides her hands
-    two_('arjune', 'snehe', ('smile', 'warm', 'calm'), ('smile', 'warm', 'worry'), al=('down', 'down'), ar=(HIDE, HIDE), speak=(True, False), place=lambda: (party(), studio((0, 0, 1.2), .55)), tgt=.98, dx=.86, yaw=(16, -10), lens=66)
+    two_('arjune', 'snehe', ('smile', 'warm', 'calm'), ('smile', 'warm', 'worry'), al=('down', 'down'), ar=(HIDE, HIDE), speak=(True, False), place=lambda: (party(), studio((0, 0, 1.2), .55)), tgt=.98, dx=1.02, yaw=(16, -10), lens=66)
 def wedp(): # the wedding photo: her hand is in front
     def ex(s, a, b, q): garland_(a, .33, .88, .84); garland_(b, .28, .84, .80); wearp(b, SHOWR)
-    two_('arjunv', 'snehv', ('smile', 'warm'), ('smile', 'warm'), al=('down', 'down'), ar=('down', SHOWR), speak=(False, False), place=lambda: (party('#8A5A2E', '#6E4322'), studio((0, 0, 1.2), .6)), hold=lambda a, b: ex(None, a, b, None), tgt=.98, dx=.86, yaw=(14, -12), lens=66)
+    two_('arjunv', 'snehv', ('smile', 'warm'), ('smile', 'warm'), al=('down', 'down'), ar=('down', SHOWR), speak=(False, False), place=lambda: (party('#8A5A2E', '#6E4322'), studio((0, 0, 1.2), .6)), hold=lambda a, b: ex(None, a, b, None), tgt=.98, dx=1.02, yaw=(14, -12), lens=66)
 def saleB(): two_(RI, SN, ('warm', 'smile', 'calm', 'worry'), ('calm', 'warm', 'worry', 'smile'), put=row5, ar=(HIDE, HIDE), tgt=.92, lens=60)
 def saleC(): two_(RI, SN, ('warm', 'calm', 'smile'), ('warm', 'calm', 'smile'), put=lambda: [handcream((0, -.86, TOP), .66, 6)], tgt=.92, lens=60, hold=lambda a, b: wearp(b, POSE(.55)['clasp'], -1))
 def saleD(): two_(RI, 'snehw', ('warm', 'smile', 'calm'), ('smile', 'warm', 'calm'), put=lambda: [handcream((0, -.86, TOP), .66, 6)], tgt=.92, lens=60, hold=lambda a, b: wearp(b, POSE(.55)['clasp'], -1))

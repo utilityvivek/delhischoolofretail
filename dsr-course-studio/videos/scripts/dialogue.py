@@ -69,8 +69,16 @@ VOWEL = {'ा': (.95, .1, 1.2), 'आ': (.95, .1, 1.2), 'ि': (.35, .8, .7), '�
          'ु': (.35, -.8, .7), 'उ': (.35, -.8, .7), 'ू': (.35, -1, 1.2), 'ऊ': (.35, -1, 1.2), 'े': (.55, .7, 1.1), 'ए': (.55, .7, 1.1),
          'ै': (.7, .6, 1.1), 'ऐ': (.7, .6, 1.1), 'ो': (.55, -.8, 1.1), 'ओ': (.55, -.8, 1.1), 'ौ': (.7, -.5, 1.1), 'औ': (.7, -.5, 1.1),
          'ॉ': (.8, -.3, 1.1), 'ऑ': (.8, -.3, 1.1), 'अ': (.5, 0, .8), 'ृ': (.35, .5, .7)}
+LATIN = {'a': (.9, .1, 1.1), 'e': (.55, .7, .9), 'i': (.4, .9, .8), 'o': (.65, -.8, 1.1), 'u': (.4, -.9, .9), 'y': (.35, .6, .6)}
 def shapes(word):
     out, w = [], strip(word).replace('़', '').replace('ं', '').replace('ँ', '').replace('ः', '')
+    if w[:1].isascii() and w[:1].isalpha():   # an English word written in Latin letters: its own vowels, not the inherent "a" of Devanagari
+        for i, c in enumerate(w.lower()):
+            if c in LATIN: out.append(LATIN[c])
+            elif c in 'pbm': out.append((0, 0, .6))
+            elif i and c == w.lower()[i - 1]: continue
+            else: out.append((.12, .1, .45))
+        return out
     for i, c in enumerate(w):
         if c in VOWEL: out.append(VOWEL[c]); continue
         if c == '्': continue
