@@ -1,0 +1,2114 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05,
+  "narrator5": 1.05
+ },
+ "lesson": {
+  "title": "Rosters That Are Fair",
+  "course": "Management",
+  "lessonLabel": "First-Time Supervisor",
+  "tail": 2.8,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/fair-roster/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Neha": "Pooja",
+  "Ritu": "Shivani",
+  "Rohit": "Niraj",
+  "Priya": "Tarini",
+  "Nikhil": "Dishant",
+  "Maa": "Usha",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "priya": "FFmp1h1BMl0iVHA0JxrI",
+   "nikhil": "sd5bV3QomAJtiGe812sZ",
+   "maa": "0ZjDCKQAZkSKq2ixUh7h"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "हर Sunday, रितु की माँ, table पर दो plates रखती थीं।",
+   "text": "Har Sunday, Ritu ki Maa, table par 2 plates rakhti thin.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और छह Sundays से, एक plate ख़ाली रहती थी।",
+   "text": "Aur 6 Sundays se, ek plate khaali rehti thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इसका reason, घर पर नहीं था। एक roster पर लिखा था।",
+   "text": "Iska reason, ghar par nahi tha. Ek roster par likha tha.",
+   "gap": 1.0
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "हर हफ़्ते, नेहा नया roster बनाती थी। और हर हफ़्ते, एक ही सवाल आता था। Sunday को duty पर कौन रहेगा?",
+   "text": "Har hafte, Neha naya roster banati thi. Aur har hafte, ek hi sawaal aata tha. Sunday ko duty par kaun rahega?",
+   "gap": 1.4
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "Sunday को, मेरा match है।",
+   "text": "Sunday ko, mera match hai.",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "p1",
+   "who": "priya",
+   "take": "priya",
+   "say": "मेरे घर पर, एक function है।",
+   "text": "Mere ghar par, ek function hai.",
+   "gap": 0.35,
+   "name": "Priya"
+  },
+  {
+   "id": "k1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "और मेरा, exam है।",
+   "text": "Aur mera, exam hai.",
+   "gap": 0.35,
+   "name": "Nikhil"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और हर बार, रितु यही बोलती थी।",
+   "text": "Aur har baar, Ritu yahi bolti thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "i1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "कोई बात नहीं। Sunday को, मैं duty पर रहूँगी।",
+   "text": "Koi baat nahi. Sunday ko, main duty par rahungi.",
+   "gap": 0.6,
+   "name": "Ritu"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "नेहा को लगा, रितु को कोई problem नहीं है। इसलिए हर बार, वही नाम लिखा गया।",
+   "text": "Neha ko laga, Ritu ko koi problem nahi hai. Isliye har baar, wahi naam likha gaya.",
+   "gap": 0.9
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "सातवें Sunday को, रितु की माँ, ख़ुद store पर आईं।",
+   "text": "Saatve Sunday ko, Ritu ki Maa, khud store par aayin.",
+   "gap": 1.5
+  },
+  {
+   "id": "m1",
+   "who": "maa",
+   "take": "maa",
+   "say": "बेटा, घर पर रितु की plate, हर Sunday ख़ाली रहती है। इसलिए आज, मैं दोनों plates यहीं ले आई।",
+   "text": "Beta, ghar par Ritu ki plate, har Sunday khaali rehti hai. Isliye aaj, main dono plates yahin le aayi.",
+   "gap": 0.9,
+   "name": "Maa"
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उस शाम नेहा ने, पिछले सात rosters, एक साथ रखे।",
+   "text": "Us shaam Neha ne, pichhle 7 rosters, ek saath rakhe.",
+   "gap": 2.6
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "सातों Sundays पर, एक ही नाम था। और पिछले हफ़्ते, रितु ने पूरे छप्पन घंटे काम किया था।",
+   "text": "Saaton Sundays par, ek hi naam tha. Aur pichhle hafte, Ritu ne poore 56 ghante kaam kiya tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "c4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "रितु ने कभी शिकायत नहीं की थी। पर नेहा ने, कभी पूछा भी नहीं था।",
+   "text": "Ritu ne kabhi complaint nahi ki thi. Par Neha ne, kabhi poocha bhi nahi tha.",
+   "gap": 1.0
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Fair roster के चार steps हैं। Step one. POS report में देखिए, customers किस time पर सबसे ज़्यादा आते हैं। उसी time पर, सबसे ज़्यादा staff रखिए।",
+   "text": "Fair roster ke 4 steps hain. Step one. POS report mein dekhiye, customers kis time par sabse zyada aate hain. Usi time par, sabse zyada staff rakhiye.",
+   "gap": 1.6
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step two. Sunday, closing, और weekly off, पूरी team में rotate कीजिए। और हर shift swap, roster पर लिखिए।",
+   "text": "Step two. Sunday, closing, aur weekly off, poori team mein rotate kijiye. Aur har shift swap, roster par likhiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step three. एक दिन में आठ घंटे, और एक हफ़्ते में अड़तालीस घंटे। इससे ज़्यादा काम, overtime है। और central rules में, overtime का rate, double है।",
+   "text": "Step three. Ek din mein 8 ghante, aur ek hafte mein 48 ghante. Isse zyada kaam, overtime hai. Aur central rules mein, overtime ka rate, double hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step four. Women staff की night shift के लिए, उनकी written consent, और safe transport, दोनों ज़रूरी हैं।",
+   "text": "Step four. Women staff ki night shift ke liye, unki written consent, aur safe transport, dono zaroori hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "d5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "हर state के rules अलग हो सकते हैं। इसलिए roster final करने से पहले, HR से ज़रूर check कीजिए।",
+   "text": "Har state ke rules alag ho sakte hain. Isliye roster final karne se pehle, HR se zaroor check kijiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "नया roster, team को एक हफ़्ता पहले मिल गया।",
+   "text": "Naya roster, team ko ek hafta pehle mil gaya.",
+   "gap": 1.4
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "इस Sunday, रितु के नाम के सामने लिखा था, weekly off.",
+   "text": "Is Sunday, Ritu ke naam ke saamne likha tha, weekly off.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और Sunday की duty पर, नेहा ने, अपना नाम लिखा था।",
+   "text": "Aur Sunday ki duty par, Neha ne, apna naam likha tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "आज अपने store का, पिछला roster देखिए। और एक ऐसा नाम ढूँढिए, जो हर Sunday पर लिखा है।",
+   "text": "Aaj apne store ka, pichhla roster dekhiye. Aur ek aisa naam dhoondhiye, jo har Sunday par likha hai.",
+   "gap": 2.8
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "हो सकता है, उनके घर पर भी, एक plate ख़ाली हो।",
+   "text": "Ho sakta hai, unke ghar par bhi, ek plate khaali ho.",
+   "gap": 1.2
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "tabl",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "रितु",
+     "pad": -0.15,
+     "shot": "homepair",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "delay": -0.45,
+     "shot": "tabl",
+     "z": [
+      1.04,
+      1.12
+     ],
+     "o": "62% 55%",
+     "items": [
+      {
+       "k": "state",
+       "n": "one",
+       "on": {
+        "at": "a2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "w": "ख़ाली",
+     "pad": -0.25,
+     "shot": "homepair",
+     "z": [
+      1.06,
+      1.1
+     ],
+     "o": "40% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a3",
+     "delay": -0.45,
+     "shot": "tabl",
+     "z": [
+      1.16,
+      1.22
+     ],
+     "o": "72% 58%",
+     "items": [
+      {
+       "k": "state",
+       "n": "one",
+       "on": {
+        "at": "a3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a3",
+     "w": "एक",
+     "pad": -0.25,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ro1",
+       "on": {
+        "at": "a3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.75,
+     "shot": "speech",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b1",
+     "w": "roster",
+     "pad": -0.3,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "45% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ro0",
+       "on": {
+        "at": "b1",
+        "delay": -3
+       }
+      },
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 760,
+       "y": 460,
+       "r": 0,
+       "keys": [
+        {
+         "at": "b1",
+         "w": "roster",
+         "pad": -0.3,
+         "x": 60,
+         "y": -20,
+         "dur": 0.7
+        },
+        {
+         "at": "b1",
+         "w": "एक",
+         "pad": -0.1,
+         "x": 860,
+         "y": 420,
+         "dur": 0.8
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "w": "Sunday",
+     "pad": -0.2,
+     "shot": "askteam",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r1",
+     "delay": -0.3,
+     "shot": "askteam",
+     "z": [
+      1.3,
+      1.33
+     ],
+     "o": "36% 30%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "p1",
+     "delay": -0.15,
+     "shot": "askteam",
+     "z": [
+      1.3,
+      1.33
+     ],
+     "o": "8% 34%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "p1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "p1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "p1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "p1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "delay": -0.15,
+     "shot": "askteam",
+     "z": [
+      1.3,
+      1.33
+     ],
+     "o": "94% 34%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.4,
+     "shot": "askteam",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "62% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "i1",
+     "delay": -0.35,
+     "shot": "askteam",
+     "z": [
+      1.32,
+      1.38
+     ],
+     "o": "64% 30%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "i1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "i1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "i1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "i1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "delay": -0.5,
+     "shot": "speech",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "w": "इसलिए",
+     "pad": -0.25,
+     "shot": "sheet4",
+     "z": [
+      1.03,
+      1.1
+     ],
+     "o": "78% 72%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ro0",
+       "on": {
+        "at": "b3",
+        "delay": -3
+       },
+       "off": {
+        "at": "b3",
+        "w": "नाम",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "ro1",
+       "on": {
+        "at": "b3",
+        "w": "नाम",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -0.85,
+     "shot": "maastore",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "40% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "c1",
+       "w": "सातवें",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "7th Sunday"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "m1",
+     "delay": -0.45,
+     "shot": "maastore",
+     "z": [
+      1.04,
+      1.08
+     ],
+     "o": "34% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "m1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "m1",
+     "w": "इसलिए",
+     "pad": -0.25,
+     "shot": "tabl",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "m1",
+     "w": "दोनों",
+     "pad": -0.05,
+     "shot": "maastore",
+     "z": [
+      1.1,
+      1.14
+     ],
+     "o": "28% 36%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "m1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "m1",
+     "w": "$end",
+     "pad": 0.2,
+     "shot": "maastore",
+     "z": [
+      1.12,
+      1.18
+     ],
+     "o": "82% 36%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "m1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "m1",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "delay": -0.65,
+     "shot": "seven4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "c3",
+     "delay": -0.45,
+     "shot": "seven4",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "red",
+       "on": {
+        "at": "c3",
+        "w": "एक",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "w": "रितु",
+     "pad": -0.25,
+     "shot": "askteam",
+     "z": [
+      1.34,
+      1.4
+     ],
+     "o": "64% 30%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "c3",
+       "w": "छप्पन",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "56 ghante"
+      }
+     ]
+    },
+    {
+     "at": "c4",
+     "delay": -0.55,
+     "shot": "askteam",
+     "z": [
+      1.28,
+      1.32
+     ],
+     "o": "64% 30%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "c4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "c4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "c4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "c4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c4",
+     "w": "पर",
+     "pad": -0.2,
+     "shot": "nehab",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "c4",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.8,
+     "shot": "speech",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": [
+      {
+       "at": "d1",
+       "w": "चार",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "4 steps"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "d1",
+     "w": "POS",
+     "pad": -0.35,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ft0",
+       "on": {
+        "at": "d1",
+        "delay": -3
+       },
+       "off": {
+        "at": "d1",
+        "w": "सबसे",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "ft1",
+       "on": {
+        "at": "d1",
+        "w": "सबसे",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d1",
+       "delay": -3,
+       "kind": "chip",
+       "text": "1. Peak time"
+      }
+     ]
+    },
+    {
+     "at": "d1",
+     "w": "उसी",
+     "pad": -0.25,
+     "shot": "askteam",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "d1",
+       "delay": -3,
+       "kind": "chip",
+       "text": "1. Peak time"
+      }
+     ]
+    },
+    {
+     "at": "d2",
+     "delay": -0.5,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "rt1",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       },
+       "off": {
+        "at": "d2",
+        "w": "closing",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "rt2",
+       "on": {
+        "at": "d2",
+        "w": "closing",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d2",
+        "w": "weekly",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "rt3",
+       "on": {
+        "at": "d2",
+        "w": "weekly",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d2",
+        "w": "पूरी",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "rt4",
+       "on": {
+        "at": "d2",
+        "w": "पूरी",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d2",
+       "w": "Sunday",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "2. Rotate"
+      }
+     ]
+    },
+    {
+     "at": "d2",
+     "w": "हर",
+     "pad": -0.25,
+     "shot": "sheet4",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "45% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ro0",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "thing",
+       "n": "pen",
+       "x": 760,
+       "y": 460,
+       "r": 0,
+       "keys": [
+        {
+         "at": "d2",
+         "w": "हर",
+         "pad": -0.2,
+         "x": 40,
+         "y": 30,
+         "dur": 0.7
+        }
+       ],
+       "states": [],
+       "d": 0.6
+      }
+     ],
+     "over": [
+      {
+       "at": "d2",
+       "delay": -3,
+       "kind": "chip",
+       "text": "2. Rotate"
+      }
+     ]
+    },
+    {
+     "at": "d3",
+     "delay": -0.5,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hr1",
+       "on": {
+        "at": "d3",
+        "w": "आठ",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d3",
+        "w": "अड़तालीस",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "hr0",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       },
+       "off": {
+        "at": "d3",
+        "w": "आठ",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "hr2",
+       "on": {
+        "at": "d3",
+        "w": "अड़तालीस",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d3",
+       "w": "एक",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "3. Hours"
+      }
+     ]
+    },
+    {
+     "at": "d3",
+     "w": "इससे",
+     "pad": -0.25,
+     "shot": "askteam",
+     "z": [
+      1.3,
+      1.34
+     ],
+     "o": "64% 30%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "d3",
+       "delay": -3,
+       "kind": "chip",
+       "text": "3. Hours"
+      }
+     ]
+    },
+    {
+     "at": "d3",
+     "w": "central",
+     "pad": -0.25,
+     "shot": "sheet4",
+     "z": [
+      1.04,
+      1.09
+     ],
+     "o": "50% 80%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hr2",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       },
+       "off": {
+        "at": "d3",
+        "w": "double",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "hr3",
+       "on": {
+        "at": "d3",
+        "w": "double",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d3",
+       "delay": -3,
+       "kind": "chip",
+       "text": "3. Hours"
+      }
+     ]
+    },
+    {
+     "at": "d4",
+     "delay": -0.5,
+     "shot": "cab4",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "d4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "d4",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "d4",
+       "w": "Women",
+       "pad": -0.1,
+       "kind": "chip",
+       "text": "4. Night shift"
+      }
+     ]
+    },
+    {
+     "at": "d4",
+     "w": "written",
+     "pad": -0.4,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ng0",
+       "on": {
+        "at": "d4",
+        "delay": -3
+       },
+       "off": {
+        "at": "d4",
+        "w": "written",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "ng1",
+       "on": {
+        "at": "d4",
+        "w": "written",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d4",
+        "w": "safe",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "ng2",
+       "on": {
+        "at": "d4",
+        "w": "safe",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "d4",
+       "delay": -3,
+       "kind": "chip",
+       "text": "4. Night shift"
+      }
+     ]
+    },
+    {
+     "at": "d5",
+     "delay": -0.5,
+     "shot": "speech",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "d5",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "seqs": [
+        {
+         "at": "d5",
+         "w": "state",
+         "pad": -0.2,
+         "n": "g",
+         "dur": 0.55,
+         "back": {
+          "at": "d5",
+          "w": "इसलिए",
+          "pad": -0.4
+         }
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d5",
+     "w": "roster",
+     "pad": -0.3,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 55%",
+     "items": [
+      {
+       "k": "state",
+       "n": "hrc",
+       "on": {
+        "at": "d5",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.75,
+     "shot": "askteam",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "e1",
+       "w": "एक",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "1 week pehle"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "e2",
+     "delay": -0.45,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "70% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "nr0",
+       "on": {
+        "at": "e2",
+        "delay": -3
+       },
+       "off": {
+        "at": "e2",
+        "w": "weekly",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "nr1",
+       "on": {
+        "at": "e2",
+        "w": "weekly",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "delay": -0.5,
+     "shot": "sheet4",
+     "z": [
+      1.05,
+      1.12
+     ],
+     "o": "78% 88%",
+     "items": [
+      {
+       "k": "state",
+       "n": "nr1",
+       "on": {
+        "at": "e3",
+        "delay": -3
+       },
+       "off": {
+        "at": "e3",
+        "w": "नेहा",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "state",
+       "n": "nr2",
+       "on": {
+        "at": "e3",
+        "w": "नेहा",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "w": "अपना",
+     "pad": -0.15,
+     "shot": "speech",
+     "z": [
+      1.04,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "e3",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "w": "$end",
+     "pad": 0.45,
+     "shot": "homepair",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "both",
+       "on": {
+        "at": "e3",
+        "delay": -3
+       }
+      },
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "e3",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "e3",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "delay": -0.6,
+     "shot": "sheet4",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "ro0",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "w": "एक",
+     "pad": -0.25,
+     "shot": "seven4",
+     "z": [
+      1.04,
+      1.1
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "red",
+       "on": {
+        "at": "g1",
+        "w": "हर",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "delay": -0.65,
+     "shot": "tabl",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "62% 55%",
+     "items": [
+      {
+       "k": "state",
+       "n": "one",
+       "on": {
+        "at": "g2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g2",
+     "w": "$end",
+     "pad": 0.35,
+     "shot": "homepair",
+     "z": [
+      1.03,
+      1.07
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "both",
+       "on": {
+        "at": "g2",
+        "delay": -3
+       }
+      },
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

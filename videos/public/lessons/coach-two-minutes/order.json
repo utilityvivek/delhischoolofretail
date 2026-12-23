@@ -1,0 +1,80 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] नेहा ने, एक sale बचा ली। [pause] [serious] और उसी minute, एक salesperson खो दिया। [pause] [calm] रोहित, एक customer को, headphones दिखा रहा था। [pause] [calm] तभी नेहा आई, और उसने, sale complete कर दी। [pause] [calm] और customer के जाते ही, नेहा ने, सबके सामने कहा। [pause] [serious] उसके बाद रोहित ने, पूरे दिन, किसी customer से बात नहीं की।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] इसमें चालीस hours की battery है। Noise cancellation है। Fast charging है। और तीन sound modes भी हैं।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[calm] Thank you. मैं, बाद में देखती हूँ।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[confident] Ma'am, आपके लिए, यह model best है। Billing, इस तरफ़ है। [pause] [serious] रोहित, इतनी details, कौन सुनता है?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] नेहा को लगा, उसने help की है। पर रोहित ने उस दिन, कुछ नहीं सीखा। [pause] [confident] अगले दिन, नेहा ने सिर्फ़ दो minute लिए। और पाँच steps."
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Step one. Watch. बीच में मत बोलिए। सिर्फ़ देखिए। और एक ही बात, note कीजिए। [pause] [confident] Step two. Ask. Customer के जाने के बाद, private में, एक question पूछिए। [pause] [calm] Mistake, नेहा ने नहीं बताई। रोहित ने, ख़ुद ढूँढी। [pause] [confident] Step three. Show. सिर्फ़ एक चीज़ बताइए। [pause] [confident] Step four. Let them try. अगले ही customer के साथ।"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] रोहित, उस customer को, headphones किस काम के लिए चाहिए थे? [pause] [warmly] Features बताने से पहले पूछिए, headphones किसके लिए हैं?"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] मुझे नहीं पता। मैंने, पूछा ही नहीं। [pause] [calm] सर, headphones किसके लिए हैं?"
+  },
+  "sharmaji": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] मेरे लिए, बेटा। मेरा पोता, Canada में है। Video call पर, उसकी आवाज़, साफ़ नहीं आती।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस बार रोहित ने, चार features नहीं बताए। सिर्फ़ एक बताया। Clear voice. [pause] [warmly] उस रात, शर्मा जी ने, अपने पोते से, चालीस minute बात की। [pause] [confident] Step five. Check again. अगले दिन, फिर देखिए। और जो सही हुआ, वो सबके सामने बताइए।"
+  },
+  "neha3": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[warmly] कल रोहित ने, एक सही question पूछा। और शर्मा जी, अपने पोते की आवाज़, साफ़ सुन पाए।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Correction, private में। Praise, सबके सामने। और एक time पर, सिर्फ़ एक skill. [pause] [confident] आज अपनी team में, एक person को, एक skill पर, दो minute coach कीजिए। [pause] [calm] एक हफ़्ते बाद, निखिल एक customer को, सारे features बता रहा था। और इस बार, रोहित ने सिर्फ़ देखा।"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] निखिल, उस customer को, headphones किस काम के लिए चाहिए थे?"
+  }
+ },
+ "sfx": {
+  "headset": {
+   "text": "a pair of over-ear headphones is placed on a wooden counter, soft plastic and cushion sound, close, no voices",
+   "seconds": 0.9
+  },
+  "videocall": {
+   "text": "a gentle video call ringtone plays twice from a phone and then connects with a soft tone, no voices",
+   "seconds": 3.0
+  }
+ },
+ "music": {
+  "lostseller": {
+   "text": "Instrumental, no vocals. Modern electronics store mood with a quiet problem underneath: soft synth pulse, muted electric piano, low cello, light clicks, in E minor, 88 bpm. Thoughtful, never dark. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 46
+  },
+  "fivesteps": {
+   "text": "Instrumental, no vocals. Patient coaching, one step at a time: clean guitar plucks, warm synth bass, soft claps and light brushes, in G major, 100 bpm. Encouraging and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "clearvoice": {
+   "text": "Instrumental, no vocals. Warm feeling of hearing a loved voice clearly from far away: felt piano, nylon guitar, soft strings slowly growing, in D major, 82 bpm, hopeful, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 54
+  }
+ }
+}

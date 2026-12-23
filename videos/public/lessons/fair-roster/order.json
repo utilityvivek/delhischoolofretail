@@ -1,0 +1,73 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हर Sunday, रितु की माँ, table पर दो plates रखती थीं। [pause] [calm] और छह Sundays से, एक plate ख़ाली रहती थी। [pause] [serious] इसका reason, घर पर नहीं था। एक roster पर लिखा था। [pause] [calm] हर हफ़्ते, नेहा नया roster बनाती थी। और हर हफ़्ते, एक ही सवाल आता था। Sunday को duty पर कौन रहेगा? [pause] [calm] और हर बार, रितु यही बोलती थी। [pause] [calm] नेहा को लगा, रितु को कोई problem नहीं है। इसलिए हर बार, वही नाम लिखा गया।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] Sunday को, मेरा match है।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[confident] मेरे घर पर, एक function है।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] और मेरा, exam है।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] कोई बात नहीं। Sunday को, मैं duty पर रहूँगी।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सातवें Sunday को, रितु की माँ, ख़ुद store पर आईं। [pause] [calm] उस शाम नेहा ने, पिछले सात rosters, एक साथ रखे। [pause] [serious] सातों Sundays पर, एक ही नाम था। और पिछले हफ़्ते, रितु ने पूरे छप्पन घंटे काम किया था। [pause] [calm] रितु ने कभी शिकायत नहीं की थी। पर नेहा ने, कभी पूछा भी नहीं था।"
+  },
+  "maa": {
+   "voice": "0ZjDCKQAZkSKq2ixUh7h",
+   "text": "[warmly] बेटा, घर पर रितु की plate, हर Sunday ख़ाली रहती है। इसलिए आज, मैं दोनों plates यहीं ले आई।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Fair roster के चार steps हैं। Step one. POS report में देखिए, customers किस time पर सबसे ज़्यादा आते हैं। उसी time पर, सबसे ज़्यादा staff रखिए। [pause] [confident] Step two. Sunday, closing, और weekly off, पूरी team में rotate कीजिए। और हर shift swap, roster पर लिखिए। [pause] [confident] Step three. एक दिन में आठ घंटे, और एक हफ़्ते में अड़तालीस घंटे। इससे ज़्यादा काम, overtime है। और central rules में, overtime का rate, double है। [pause] [confident] Step four. Women staff की night shift के लिए, उनकी written consent, और safe transport, दोनों ज़रूरी हैं। [pause] [calm] हर state के rules अलग हो सकते हैं। इसलिए roster final करने से पहले, HR से ज़रूर check कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] नया roster, team को एक हफ़्ता पहले मिल गया। [pause] [warmly] इस Sunday, रितु के नाम के सामने लिखा था, weekly off. [pause] [calm] और Sunday की duty पर, नेहा ने, अपना नाम लिखा था।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज अपने store का, पिछला roster देखिए। और एक ऐसा नाम ढूँढिए, जो हर Sunday पर लिखा है। [pause] [warmly] हो सकता है, उनके घर पर भी, एक plate ख़ाली हो।"
+  }
+ },
+ "sfx": {
+  "plates": {
+   "text": "two steel dinner plates are set down gently one after the other on a wooden dining table, close, warm small room, no voices",
+   "seconds": 1.8
+  },
+  "cab": {
+   "text": "a small car stops softly on a quiet street at night, engine idling low, then one car door closes gently, no voices",
+   "seconds": 3.0
+  },
+  "homeday": {
+   "text": "quiet home on a Sunday afternoon, a ceiling fan turning slowly, a distant bird outside the window, no voices, no music",
+   "seconds": 10.0,
+   "loop": true
+  }
+ },
+ "music": {
+  "emptyplate": {
+   "text": "Instrumental, no vocals. Tender and a little lonely, like a quiet Sunday at home: soft felt piano, gentle santoor, warm cello, very light, in A minor, 72 bpm. Never dramatic. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 54
+  },
+  "fairplan": {
+   "text": "Instrumental, no vocals. Clear and fair, step by step: muted electric guitar pulse, marimba, soft bass and light brushes, in F major, 98 bpm. Calm confidence. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 54
+  },
+  "bothplates": {
+   "text": "Instrumental, no vocals. A family Sunday made whole again: warm nylon guitar, felt piano, soft santoor and gentle strings, in C major, 84 bpm, slowly growing, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 48
+  }
+ }
+}
