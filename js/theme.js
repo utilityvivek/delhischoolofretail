@@ -22,3 +22,15 @@
     apply();
   });
 })();
+
+// A script that didn't arrive (weak signal, or the first minute after an update) leaves the
+// page empty. Try once more by itself; at most once a minute, so it can never loop.
+window.addEventListener('error', function (e) {
+  // Only the page's own scripts, and only while it first loads: never while someone is using it
+  if (!e.target || e.target.type !== 'module' || document.readyState === 'complete') return;
+  try {
+    if (Date.now() - (Number(sessionStorage.getItem('dsr-retry')) || 0) < 60000) return;
+    sessionStorage.setItem('dsr-retry', Date.now());
+  } catch (err) { return; }
+  setTimeout(function () { location.reload(); }, 2000);
+}, true);
