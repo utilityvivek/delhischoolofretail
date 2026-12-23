@@ -1,0 +1,342 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05
+ },
+ "lesson": {
+  "title": "Electronics: The Right Accessory",
+  "course": "Sales",
+  "lessonLabel": "Selling Without Pressure",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/the-right-accessory/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Rohit": "Niraj",
+  "Mohan ji": "Danish",
+  "Anjali": "Shivani",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "mohan": "xZp4zaaBzoWhWxxrcAij",
+   "anjali": "u85ZUJcrmMUUrog2JcvZ"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "मोहन जी ने, अपना पहला smartphone ख़रीदा। साथ में, पाँच accessories।",
+   "text": "Mohan ji ne, apna pehla smartphone khareeda. Saath mein, 5 accessories.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Cover। Screen guard। Ring holder। Selfie stick। और, car holder।",
+   "text": "Cover. Screen guard. Ring holder. Selfie stick. Aur, car holder.",
+   "gap": 0.5
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "मोहन जी के पास, car नहीं है।",
+   "text": "Mohan ji ke paas, car nahi hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उनकी बेटी अंजलि, नई job के लिए, Chennai shift हो गई थी। आज रात नौ बजे, दोनों की, पहली video call थी।",
+   "text": "Unki beti Anjali, nayi job ke liye, Chennai shift ho gayi thi. Aaj raat 9 baje, dono ki, pehli video call thi.",
+   "gap": 1.2
+  },
+  {
+   "id": "m1",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "बेटा, इस box में, सब कुछ है ना?",
+   "text": "Beta, is box mein, sab kuch hai na?",
+   "gap": 0.9,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "जी, sir! सब कुछ ready है।",
+   "text": "Ji, sir! Sab kuch ready hai.",
+   "gap": 0.5,
+   "name": "Rohit"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित को लगता था, जितनी ज़्यादा accessories, उतनी अच्छी service।",
+   "text": "Rohit ko lagta tha, jitni zyada accessories, utni achhi service.",
+   "gap": 0.7
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रात के, आठ बजकर पचास minute। Battery, सिर्फ़ three percent।",
+   "text": "Raat ke, 8 bajkar 50 minute. Battery, sirf 3 percent.",
+   "gap": 1.4
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "मोहन जी ने, phone का box check किया। Charging cable थी। पर charger, नहीं था।",
+   "text": "Mohan ji ne, phone ka box check kiya. Charging cable thi. Par charger, nahi tha.",
+   "gap": 0.7
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पाँच accessories। और उनमें से कोई भी, phone charge नहीं कर सकती थी।",
+   "text": "5 accessories. Aur unmein se koi bhi, phone charge nahi kar sakti thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "n1",
+   "who": "anjali",
+   "take": "anjali",
+   "say": "Papa! Finally, मैं आपको देख सकती हूँ!",
+   "text": "Papa! Finally, main aapko dekh sakti hoon!",
+   "gap": 2.2,
+   "name": "Anjali"
+  },
+  {
+   "id": "m2",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "मैं भी, बेटा। मैं",
+   "text": "Main bhi, beta. Main...",
+   "gap": 0.6,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "n2",
+   "who": "anjali",
+   "take": "anjali",
+   "say": "Papa? Hello? Papa?",
+   "text": "Papa? Hello? Papa?",
+   "gap": 1.4,
+   "name": "Anjali"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अगली सुबह, mall के gate पर, रोहित रुका।",
+   "text": "Agli subah, mall ke gate par, Rohit ruka.",
+   "gap": 2.2
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Good morning, sir! नया phone, कैसा चल रहा है?",
+   "text": "Good morning, sir! Naya phone, kaisa chal raha hai?",
+   "gap": 0.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "m3",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "बहुत अच्छा है, बेटा।",
+   "text": "Bahut achha hai, beta.",
+   "gap": 0.8,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पर phone, उनकी table पर, switched off था।",
+   "text": "Par phone, unki table par, switched off tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Sir? आपका phone, switched off क्यों है?",
+   "text": "Sir? Aapka phone, switched off kyun hai?",
+   "gap": 0.8,
+   "name": "Rohit"
+  },
+  {
+   "id": "m4",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "Box में, सब कुछ था, बेटा। बस, charger नहीं था।",
+   "text": "Box mein, sab kuch tha, beta. Bas, charger nahi tha.",
+   "gap": 1.3,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Sorry, sir। मुझे लगा, charger, आपके घर पर होगा।",
+   "text": "Sorry, sir. Mujhe laga, charger, aapke ghar par hoga.",
+   "gap": 2.2,
+   "name": "Rohit"
+  },
+  {
+   "id": "m5",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "और मुझे लगा, box में होगा।",
+   "text": "Aur mujhe laga, box mein hoga.",
+   "gap": 0.6,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "दोनों ने, सिर्फ़ guess किया। Check, किसी ने नहीं किया।",
+   "text": "Dono ne, sirf guess kiya. Check, kisi ne nahi kiya.",
+   "gap": 1.2
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "इसलिए सबसे पहले, box की list पढ़िए। आजकल, कई phones के box में, charger नहीं होता।",
+   "text": "Isliye sabse pehle, box ki list padhiye. Aajkal, kayi phones ke box mein, charger nahi hota.",
+   "gap": 1.1
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "फिर सोचिए, कि day one पर, इस phone को, क्या चाहिए। सही charger। और safety के लिए, cover, और screen guard।",
+   "text": "Phir sochiye, ki day 1 par, is phone ko, kya chahiye. Sahi charger. Aur safety ke liye, cover, aur screen guard.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और जो ज़रूरी नहीं है, वह भी, customer को clearly बताइए।",
+   "text": "Aur jo zaroori nahi hai, woh bhi, customer ko clearly bataiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "r5",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "Sir, आपका phone, twenty-five watt तक support करता है। तो यह twenty-five watt का charger, आपके लिए सही है।",
+   "text": "Sir, aapka phone, 25 watt tak support karta hai. Toh yeh 25 watt ka charger, aapke liye sahi hai.",
+   "gap": 1.2,
+   "name": "Rohit"
+  },
+  {
+   "id": "r6",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "Hundred watt का charger, आपके phone को, और fast charge नहीं करेगा।",
+   "text": "100 watt ka charger, aapke phone ko, aur fast charge nahi karega.",
+   "gap": 0.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "उस रात, नौ बजे, call फिर आई।",
+   "text": "Us raat, 9 baje, call phir aayi.",
+   "gap": 1.4
+  },
+  {
+   "id": "n3",
+   "who": "anjali",
+   "take": "anjali",
+   "say": "Papa, आज screen से, ग़ायब मत हो जाइएगा!",
+   "text": "Papa, aaj screen se, gayab mat ho jaaiyega!",
+   "gap": 0.8,
+   "name": "Anjali"
+  },
+  {
+   "id": "m6",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "नहीं, बेटा। आज, battery full है।",
+   "text": "Nahi, beta. Aaj, battery full hai.",
+   "gap": 0.6,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक phone चुनिए। और उसकी, honest accessory list बनाइए। Day one पर, क्या चाहिए। और क्या, नहीं चाहिए।",
+   "text": "Aaj, ek phone chuniye. Aur uski, honest accessory list banaiye. Day 1 par, kya chahiye. Aur kya, nahi chahiye.",
+   "gap": 2.0
+  },
+  {
+   "id": "r7",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "Sir, sorry। Car holder की, आपको ज़रूरत नहीं थी।",
+   "text": "Sir, sorry. Car holder ki, aapko zaroorat nahi thi.",
+   "gap": 2.0,
+   "name": "Rohit"
+  },
+  {
+   "id": "m7",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "ज़रूरत थी, बेटा।",
+   "text": "Zaroorat thi, beta.",
+   "gap": 0.9,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "m8",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "अब अंजलि, रोज़ मेरे साथ, dinner करती है।",
+   "text": "Ab Anjali, roz mere saath, dinner karti hai.",
+   "gap": 1.8,
+   "name": "Mohan ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "phon",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
