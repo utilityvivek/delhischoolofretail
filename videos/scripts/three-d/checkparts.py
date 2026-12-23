@@ -2,7 +2,7 @@
 """checkparts.py <lesson.json> <folder with the shots>: does every picture the edit asks for exist? Run it before a render."""
 import json, sys
 from pathlib import Path
-J = json.load(open(sys.argv[1])); D = Path(sys.argv[2]); bad = set(); n = 0
+J = json.load(open(sys.argv[1])); D = Path(sys.argv[2]); bad = set(); note = set(); n = 0
 for sc in J['scenes']:
     for s in sc.get('shots', []):
         d = D / s['shot']
@@ -22,5 +22,7 @@ for sc in J['scenes']:
                 if not p: bad.add(f"{s['shot']}: no person {m}"); continue
                 want += [f'{m}-body', f'{m}-head']; [want.extend([f'{m}-{q["m"]}-m0', f'{m}-{q["m"]}-e0', f'{m}-{q["m"]}-e2']) for q in it.get('moods', [])]
                 want += [f"{m}-{q['n']}01" for q in it.get('seqs', [])]
+        w = [i['n'] for i in s.get('items', []) if i['k'] == 'who' and i['n'] in info['people']]; o = [q for q in info['people'] if q in w]
+        if w != o: note.add(f"{s['shot']}: people are drawn as {w}; from back to front they stand {o}")
         n += len(want); [bad.add(f"{s['shot']}/{w}") for w in want if not (d / f'{w}.webp').exists()]
-print(f'{n} pictures asked for;', 'MISSING: ' + ', '.join(sorted(bad)) if bad else 'all there'); sys.exit(bool(bad))
+print(f'{n} pictures asked for;', 'MISSING: ' + ', '.join(sorted(bad)) if bad else 'all there'); [print('NOTE', q) for q in sorted(note)]; sys.exit(bool(bad))

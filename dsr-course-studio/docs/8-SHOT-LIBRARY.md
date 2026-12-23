@@ -74,6 +74,43 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sheet8` | - | pen, pen2, s1, s2, s3, s4 | - | - |
 | `tiffin` | - | full | - | - |
 
+## coach-two-minutes
+
+![coach-two-minutes](shots/coach-two-minutes.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `call5` | **sharmaji** (smile) | - | - | - |
+| `card5` | - | co0, co1, co2, co3, co4, co5, fe1, fe4, pen | - | - |
+| `ctr5` | **nehasup** (speaks, smile, warm); **rohit** (speaks, smile, calm, sad); **sneha** (speaks, warm, calm, worry, smile) | three | - | - |
+| `last5` | **nikhilstaff** (smile, calm); **anjali** (calm); **rohit** (speaks, calm, smile, warm) | - | - | - |
+| `priv5` | **nehasup** (speaks, calm, warm); **rohit** (speaks, calm, sad, worry, smile) | - | - | - |
+| `sharma5` | **rohit** (speaks, calm, warm, smile); **sharmaji** (speaks, calm, warm, sad, smile) | - | - | - |
+| `team5` | **rohit** (calm, smile, sad); **ritu** (calm, smile); **priya** (calm, smile); **nikhilstaff** (calm, smile) | - | - | - |
+| `watch5` | **nehasup** (speaks, calm, warm, smile, worry) | - | - | nehasup-g (12) |
+
+## common
+
+![common](shots/common.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `sheet` | - | pen | - | - |
+
+## fair-roster
+
+![fair-roster](shots/fair-roster.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `askteam` | **rohit** (speaks, calm, smile); **ritu** (speaks, calm, smile, sad); **priya** (speaks, calm, smile); **nikhilstaff** (speaks, calm, smile) | - | - | - |
+| `cab4` | **ritu** (calm); **priya** (calm, smile) | - | - | - |
+| `homepair` | **maa** (warm, sad, smile); **rituhome** (smile) | both | - | - |
+| `maastore` | **maa** (speaks, warm, calm); **nehasup** (calm, worry, sad) | - | - | - |
+| `seven4` | - | red | - | - |
+| `sheet4` | - | ft0, ft1, hr0, hr1, hr2, hr3, hrc, ng0, ng1, ng2, nr0, nr1, nr2, pen, ro0, ro1, rt1, rt2, rt3, rt4 | - | - |
+| `tabl` | - | both, one | - | - |
+
 ## five-minute-huddle
 
 ![five-minute-huddle](shots/five-minute-huddle.jpg)

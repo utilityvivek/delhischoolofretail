@@ -53,6 +53,8 @@ Things to know about the kit:
 - A hand that puts something on a pile: leave the pile out of `catch`, or its edge shows as a hard line in the moving shadow.
 - A person who is not in the picture yet must not leave a shadow: put `kids(p['R'])` into `s.gone` for the background, and bring the shadow back with a `state`.
 - In the edit, a `seq` that turns something stands before the hand that turns it, or its picture covers the fingers.
+- In the edit, list people **from back to front**, in the order of the shot file. `checkparts.py` prints a NOTE when the order is wrong: a sleeve that lies inside another body shows as a black patch.
+- When something on a table stands in front of a person, zoom at most to 1.06, or the person and the table shift against each other.
 - Clocks, amounts and signs in a reused shot belong to the old scene: give the shot a `state` for the new time.
 - Keep room signs out of the top left corner (the logo is there).
 - Look at every held object at full size: no finger inside a cup, no thumb through a card.

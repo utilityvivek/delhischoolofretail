@@ -2290,7 +2290,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "b1",
@@ -2301,7 +2301,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "b1",
@@ -2321,17 +2332,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "b1",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": [],
@@ -2349,7 +2349,18 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "ritu",
        "moods": [
         {
          "at": "r1",
@@ -2360,12 +2371,12 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "priya",
        "moods": [
         {
          "at": "r1",
          "delay": -3,
-         "m": "smile"
+         "m": "calm"
         }
        ]
       },
@@ -2380,17 +2391,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "r1",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": []
@@ -2407,23 +2407,34 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
-       "moods": [
-        {
-         "at": "p1",
-         "delay": -3,
-         "m": "smile"
-        }
-       ]
-      },
-      {
-       "k": "who",
        "n": "rohit",
        "moods": [
         {
          "at": "p1",
          "delay": -3,
          "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "p1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
+       "moods": [
+        {
+         "at": "p1",
+         "delay": -3,
+         "m": "smile"
         }
        ]
       },
@@ -2438,17 +2449,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "p1",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": []
@@ -2465,7 +2465,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "k1",
@@ -2476,7 +2476,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "k1",
@@ -2496,17 +2507,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "k1",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": []
@@ -2523,7 +2523,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "b2",
@@ -2534,7 +2534,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "b2",
@@ -2554,17 +2565,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "b2",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": []
@@ -2581,7 +2581,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "i1",
@@ -2592,7 +2592,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "i1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "i1",
@@ -2612,17 +2623,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "i1",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": []
@@ -2771,7 +2771,16 @@
       1.05
      ],
      "o": "50% 50%",
-     "items": [],
+     "items": [
+      {
+       "k": "state",
+       "n": "both",
+       "on": {
+        "at": "m1",
+        "delay": -3
+       }
+      }
+     ],
      "over": [],
      "delay": 4.16
     },
@@ -2900,7 +2909,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "c3",
@@ -2911,7 +2920,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "c3",
@@ -2931,17 +2951,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "c3",
-         "delay": -3,
-         "m": "sad"
-        }
-       ]
       }
      ],
      "over": [
@@ -2968,7 +2977,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "c4",
@@ -2979,7 +2988,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "c4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "c4",
@@ -2999,17 +3019,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "c4",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": []
@@ -3135,7 +3144,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "d1",
@@ -3146,7 +3155,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "d1",
@@ -3166,17 +3186,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "d1",
-         "delay": -3,
-         "m": "smile"
-        }
-       ]
       }
      ],
      "over": [
@@ -3392,7 +3401,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "d3",
@@ -3403,7 +3412,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "d3",
@@ -3423,17 +3443,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "d3",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
       }
      ],
      "over": [
@@ -3674,7 +3683,7 @@
      "items": [
       {
        "k": "who",
-       "n": "priya",
+       "n": "rohit",
        "moods": [
         {
          "at": "e1",
@@ -3685,7 +3694,18 @@
       },
       {
        "k": "who",
-       "n": "rohit",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "priya",
        "moods": [
         {
          "at": "e1",
@@ -3705,17 +3725,6 @@
         }
        ],
        "as": "nikhil"
-      },
-      {
-       "k": "who",
-       "n": "ritu",
-       "moods": [
-        {
-         "at": "e1",
-         "delay": -3,
-         "m": "smile"
-        }
-       ]
       }
      ],
      "over": [

@@ -45,6 +45,23 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **tiffin**: A small empty steel lunch box closed gently, one light metallic clink, close-mic
 - effect **lightsoff**: Store lights switched off one row after another, three soft heavy clicks with a faint hum fading out
 
+## coach-two-minutes
+
+- music **lostseller** (46 s): Instrumental, no vocals. Modern electronics store mood with a quiet problem underneath: soft synth pulse, muted electric piano, low cello, light clicks, in E minor, 88 bpm. Thoughtful, never dark. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fivesteps** (56 s): Instrumental, no vocals. Patient coaching, one step at a time: clean guitar plucks, warm synth bass, soft claps and light brushes, in G major, 100 bpm. Encouraging and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **clearvoice** (54 s): Instrumental, no vocals. Warm feeling of hearing a loved voice clearly from far away: felt piano, nylon guitar, soft strings slowly growing, in D major, 82 bpm, hopeful, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **headset**: a pair of over-ear headphones is placed on a wooden counter, soft plastic and cushion sound, close, no voices
+- effect **videocall**: a gentle video call ringtone plays twice from a phone and then connects with a soft tone, no voices
+
+## fair-roster
+
+- music **emptyplate** (54 s): Instrumental, no vocals. Tender and a little lonely, like a quiet Sunday at home: soft felt piano, gentle santoor, warm cello, very light, in A minor, 72 bpm. Never dramatic. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fairplan** (54 s): Instrumental, no vocals. Clear and fair, step by step: muted electric guitar pulse, marimba, soft bass and light brushes, in F major, 98 bpm. Calm confidence. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **bothplates** (48 s): Instrumental, no vocals. A family Sunday made whole again: warm nylon guitar, felt piano, soft santoor and gentle strings, in C major, 84 bpm, slowly growing, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **plates**: two steel dinner plates are set down gently one after the other on a wooden dining table, close, warm small room, no voices
+- effect **cab**: a small car stops softly on a quiet street at night, engine idling low, then one car door closes gently, no voices
+- effect **homeday**: quiet home on a Sunday afternoon, a ceiling fan turning slowly, a distant bird outside the window, no voices, no music
+
 ## five-minute-huddle
 
 - music **rainyday** (52 s): Instrumental, no vocals. Quiet tension on a rainy morning: soft felt piano, muted cello, a slow steady pulse like a waiting clock, in D minor, 76 bpm. Patient and slightly heavy, never dramatic. Starts immediately at full level, no silent intro, steady volume, gentle ending.
