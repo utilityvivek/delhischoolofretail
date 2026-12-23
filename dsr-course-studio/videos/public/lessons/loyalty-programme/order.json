@@ -1,0 +1,89 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] आज सुबह, जोशी जी को, एक birthday message आया। [pause] [calm] पर आज, उनका birthday नहीं है। [pause] [calm] और उनका नाम, मीरा भी नहीं है। [pause] [warmly] जोशी जी, retired postman हैं। पैंतीस साल तक, उन्होंने, हर letter, सही address पर पहुँचाया। [pause] [warmly] इसलिए उन्होंने, यह message delete नहीं किया। वो इसे deliver करने, store आए। [pause] [calm] रितु को, पिछले month का एक bill, याद आया। [pause] [warmly] रितु चाहती थी, कि हर customer को, loyalty points मिलें। इसलिए वो, number के लिए, insist करती थी। [pause] [calm] उस दिन मीरा ने, नाम सही बताया। Birthday सही बताया। और number का last digit, ग़लत बताया।"
+  },
+  "joshi": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] Good morning, बेटा। यह मीरा जी, कौन हैं? मैं, उनका message deliver करने आया हूँ। [pause] [warmly] नहीं बेटा। यह number, बीस साल से, मेरा है। [pause] [warmly] मैं, यहीं wait करूँगा, बेटा। Postman, message deliver किए बिना, घर नहीं जाता।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] Sir, यह number तो, मीरा ma'am का है। [pause] [confident] Ma'am, अपना mobile number बताइए। [pause] [confident] जी ma'am। Please, बताइए।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[calm] क्या number देना, ज़रूरी है? [pause] [calm] Thank you. पर यह message, आपके पास, कैसे आया?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शाम को, मीरा आई। और आज, सच में, उनका birthday था।"
+  },
+  "joshi2": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] मीरा जी? आपके लिए, एक message है। Happy birthday. [pause] [warmly] आपके number में, और मेरे number में, सिर्फ़ एक digit का difference है। [pause] [warmly] बेटा, signature से पहले, मैं हमेशा बताता था, कि letter कहाँ से आया है।"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] Hello? [pause] [calm] नहीं। मुझे, loan नहीं चाहिए। [pause] [calm] मेरे husband, ship पर काम करते हैं। उनका call, हमेशा, unknown number से आता है। [pause] [calm] इसलिए मैं, हर unknown call, receive करती हूँ। [pause] [calm] रितु, आपने मेरा number पूछा था। पर यह नहीं बताया, कि क्यों।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] याद रखिए। Number से पहले, benefit बताइए। सिर्फ़ एक line में। [pause] [confident] फिर पूछिए। पर insist मत कीजिए। Customer no कहें, तो number के बिना भी, bill बनता है। [pause] [confident] और यह बताइए, कि number, किस काम के लिए use होगा। सिर्फ़ messages? या calls भी? वही बताइए, जो सच है।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, loyalty programme में, आपको हर bill पर, points मिलते हैं। अगले bill में, इन points से, discount मिलता है। [pause] [warmly] मीरा ma'am, इस number पर, सिर्फ़ points और offers के messages आएँगे। कोई call, नहीं आएगा। क्या आप, join करना चाहेंगी? [pause] [calm] Sir, मैं आपका number, अभी delete कर देती हूँ।"
+  },
+  "meera3": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] Last digit, seven नहीं। Nine है। [pause] [warmly] जोशी जी? मैं, मीरा। आपके लिए, एक message है। [pause] [warmly] Happy birthday."
+  },
+  "joshi3": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[calm] Delete मत कीजिए, बेटा। [pause] [calm] मेरे phone पर, सिर्फ़ OTP आते हैं। आज बहुत साल बाद, किसी ने, birthday पर wish किया। [pause] [warmly] नाम ग़लत था। दिन भी ग़लत था। पर, अच्छा लगा। [pause] [calm] Hello?"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उसी रात, ship से भी, call आया। [pause] [confident] आज, पाँच bills पर, loyalty programme offer कीजिए। पहले benefit बताइए। और insist मत कीजिए। [pause] [warmly] बारह August को, जोशी जी को, फिर एक message आया। इस बार, नाम भी सही था। और दिन भी। [pause] [calm] और फिर, एक unknown number से, call आया।"
+  }
+ },
+ "sfx": {
+  "phonering": {
+   "text": "A mobile phone rings on a wooden counter with a simple soft marimba ringtone and a light vibration, two rings, close, dry, no voices",
+   "seconds": 3
+  },
+  "bikebell": {
+   "text": "An old bicycle bell rung twice, bright cheerful metallic ring, close, dry, outdoors, no voices",
+   "seconds": 1.5
+  },
+  "supermarket": {
+   "text": "Quiet supermarket in the morning, soft refrigerator hum, a distant shopping trolley, very low far away murmur, no clear words, no music, steady",
+   "seconds": 10,
+   "loop": true
+  },
+  "shipnight": {
+   "text": "Large cargo ship at sea at night, soft waves against the steel hull, one very distant low ship horn, calm, no voices, no music",
+   "seconds": 8
+  },
+  "letterbag": {
+   "text": "A bundle of paper letters slides into a canvas shoulder bag and the metal buckle closes with one soft click, close, dry, no voices",
+   "seconds": 1.8
+  }
+ },
+ "music": {
+  "postman": {
+   "text": "Light, nostalgic, gently smiling instrumental about a retired Indian postman and his old bicycle, G major, 100 bpm. A small harmonium and a mandolin share one simple walking melody that is easy to remember, nylon guitar, pizzicato strings, upright bass, light brushes. Curious and warm, a little funny, never comic. Starts immediately at full level, no silent intro. Even energy, elegant. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  },
+  "askfirst": {
+   "text": "Clear, friendly, respectful modern instrumental for an explanation in three steps, D major, 98 bpm. Clean muted electric guitar, marimba, warm electric piano, round upright bass, light brushed drums. Somebody asks politely and waits for the answer. Starts immediately at full level, no silent intro. Even energy, confident, calm. Leaves room for a speaking voice. No vocals.",
+   "seconds": 48
+  },
+  "rightname": {
+   "text": "Warm, tender Indian acoustic instrumental about a lonely old man who is remembered on his birthday, G major, 82 bpm. Harmonium and felt piano begin with one simple walking melody, nylon guitar and mandolin answer, soft strings open up wide and happy in the second half, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Intimate, hopeful, never heavy. No vocals.",
+   "seconds": 48
+  }
+ }
+}

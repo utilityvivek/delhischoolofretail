@@ -1,0 +1,424 @@
+{
+ "tempo": {
+  "narrator": 1.08,
+  "narrator2": 1.08,
+  "narrator3": 1.08,
+  "narrator4": 1.08,
+  "joshi": 1.12,
+  "joshi2": 1.12,
+  "joshi3": 1.12,
+  "ritu": 1.06,
+  "ritu2": 1.08,
+  "meera": 1.05,
+  "meera2": 1.05,
+  "meera3": 1.05
+ },
+ "lesson": {
+  "title": "Enrolling Customers in the Loyalty Programme",
+  "course": "Sales",
+  "lessonLabel": "Selling Without Pressure",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/loyalty-programme/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Joshi ji": "Grandpa Danish",
+  "Ritu": "Shivani",
+  "Meera": "Gauri",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "joshi": "iBRcUZbbi4hxPMzDCm71",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "meera": "eBGZ6ogyEfEpTLS0qE9E"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज सुबह, जोशी जी को, एक birthday message आया।",
+   "text": "Aaj subah, Joshi ji ko, ek birthday message aaya.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पर आज, उनका birthday नहीं है।",
+   "text": "Par aaj, unka birthday nahi hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "a3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और उनका नाम, मीरा भी नहीं है।",
+   "text": "Aur unka naam, Meera bhi nahi hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "जोशी जी, retired postman हैं। पैंतीस साल तक, उन्होंने, हर letter, सही address पर पहुँचाया।",
+   "text": "Joshi ji, retired postman hain. 35 saal tak, unhone, har letter, sahi address par pahunchaya.",
+   "gap": 1.0
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इसलिए उन्होंने, यह message delete नहीं किया। वो इसे deliver करने, store आए।",
+   "text": "Isliye unhone, yeh message delete nahi kiya. Woh ise deliver karne, store aaye.",
+   "gap": 0.5
+  },
+  {
+   "id": "j1",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "Good morning, बेटा। यह मीरा जी, कौन हैं? मैं, उनका message deliver करने आया हूँ।",
+   "text": "Good morning, beta. Yeh Meera ji, kaun hain? Main, unka message deliver karne aaya hoon.",
+   "gap": 1.1,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "r1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Sir, यह number तो, मीरा ma'am का है।",
+   "text": "Sir, yeh number toh, Meera ma'am ka hai.",
+   "gap": 0.7,
+   "name": "Ritu"
+  },
+  {
+   "id": "j2",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "नहीं बेटा। यह number, बीस साल से, मेरा है।",
+   "text": "Nahi beta. Yeh number, 20 saal se, mera hai.",
+   "gap": 0.4,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रितु को, पिछले month का एक bill, याद आया।",
+   "text": "Ritu ko, pichhle month ka ek bill, yaad aaya.",
+   "gap": 1.4,
+   "drop": true
+  },
+  {
+   "id": "r2",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Ma'am, अपना mobile number बताइए।",
+   "text": "Ma'am, apna mobile number bataiye.",
+   "gap": 1.5,
+   "name": "Ritu"
+  },
+  {
+   "id": "m1",
+   "who": "meera",
+   "take": "meera",
+   "say": "क्या number देना, ज़रूरी है?",
+   "text": "Kya number dena, zaroori hai?",
+   "gap": 0.4,
+   "name": "Meera"
+  },
+  {
+   "id": "r3",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "जी ma'am। Please, बताइए।",
+   "text": "Ji ma'am. Please, bataiye.",
+   "gap": 0.35,
+   "name": "Ritu"
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रितु चाहती थी, कि हर customer को, loyalty points मिलें। इसलिए वो, number के लिए, insist करती थी।",
+   "text": "Ritu chahti thi, ki har customer ko, loyalty points milein. Isliye woh, number ke liye, insist karti thi.",
+   "gap": 0.6
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस दिन मीरा ने, नाम सही बताया। Birthday सही बताया। और number का last digit, ग़लत बताया।",
+   "text": "Us din Meera ne, naam sahi bataya. Birthday sahi bataya. Aur number ka last digit, galat bataya.",
+   "gap": 0.7
+  },
+  {
+   "id": "j3",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "मैं, यहीं wait करूँगा, बेटा। Postman, message deliver किए बिना, घर नहीं जाता।",
+   "text": "Main, yahin wait karunga, beta. Postman, message deliver kiye bina, ghar nahi jaata.",
+   "gap": 1.2,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "शाम को, मीरा आई। और आज, सच में, उनका birthday था।",
+   "text": "Shaam ko, Meera aayi. Aur aaj, sach mein, unka birthday tha.",
+   "gap": 1.6
+  },
+  {
+   "id": "j4",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "मीरा जी? आपके लिए, एक message है। Happy birthday.",
+   "text": "Meera ji? Aapke liye, ek message hai. Happy birthday.",
+   "gap": 0.7,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "m2",
+   "who": "meera",
+   "take": "meera",
+   "say": "Thank you. पर यह message, आपके पास, कैसे आया?",
+   "text": "Thank you. Par yeh message, aapke paas, kaise aaya?",
+   "gap": 0.5,
+   "name": "Meera"
+  },
+  {
+   "id": "j5",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "आपके number में, और मेरे number में, सिर्फ़ एक digit का difference है।",
+   "text": "Aapke number mein, aur mere number mein, sirf ek digit ka difference hai.",
+   "gap": 0.6,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "m3",
+   "who": "meera",
+   "take": "meera2",
+   "say": "Hello?",
+   "text": "Hello?",
+   "gap": 2.8,
+   "name": "Meera"
+  },
+  {
+   "id": "m4",
+   "who": "meera",
+   "take": "meera2",
+   "say": "नहीं। मुझे, loan नहीं चाहिए।",
+   "text": "Nahi. Mujhe, loan nahi chahiye.",
+   "gap": 1.2,
+   "name": "Meera"
+  },
+  {
+   "id": "m5",
+   "who": "meera",
+   "take": "meera2",
+   "say": "मेरे husband, ship पर काम करते हैं। उनका call, हमेशा, unknown number से आता है।",
+   "text": "Mere husband, ship par kaam karte hain. Unka call, hamesha, unknown number se aata hai.",
+   "gap": 1.1,
+   "name": "Meera"
+  },
+  {
+   "id": "m6",
+   "who": "meera",
+   "take": "meera2",
+   "say": "इसलिए मैं, हर unknown call, receive करती हूँ।",
+   "text": "Isliye main, har unknown call, receive karti hoon.",
+   "gap": 0.5,
+   "name": "Meera"
+  },
+  {
+   "id": "m7",
+   "who": "meera",
+   "take": "meera2",
+   "say": "रितु, आपने मेरा number पूछा था। पर यह नहीं बताया, कि क्यों।",
+   "text": "Ritu, aapne mera number poocha tha. Par yeh nahi bataya, ki kyun.",
+   "gap": 1.0,
+   "name": "Meera"
+  },
+  {
+   "id": "j6",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "बेटा, signature से पहले, मैं हमेशा बताता था, कि letter कहाँ से आया है।",
+   "text": "Beta, signature se pehle, main hamesha batata tha, ki letter kahan se aaya hai.",
+   "gap": 2.3,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "याद रखिए। Number से पहले, benefit बताइए। सिर्फ़ एक line में।",
+   "text": "Yaad rakhiye. Number se pehle, benefit bataiye. Sirf ek line mein.",
+   "gap": 1.1
+  },
+  {
+   "id": "r4",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "Ma'am, loyalty programme में, आपको हर bill पर, points मिलते हैं। अगले bill में, इन points से, discount मिलता है।",
+   "text": "Ma'am, loyalty programme mein, aapko har bill par, points milte hain. Agle bill mein, in points se, discount milta hai.",
+   "gap": 0.5,
+   "name": "Ritu"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर पूछिए। पर insist मत कीजिए। Customer no कहें, तो number के बिना भी, bill बनता है।",
+   "text": "Phir poochhiye. Par insist mat kijiye. Customer no kahein, toh number ke bina bhi, bill banta hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और यह बताइए, कि number, किस काम के लिए use होगा। सिर्फ़ messages? या calls भी? वही बताइए, जो सच है।",
+   "text": "Aur yeh bataiye, ki number, kis kaam ke liye use hoga. Sirf messages? Ya calls bhi? Wahi bataiye, jo sach hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "r5",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "मीरा ma'am, इस number पर, सिर्फ़ points और offers के messages आएँगे। कोई call, नहीं आएगा। क्या आप, join करना चाहेंगी?",
+   "text": "Meera ma'am, is number par, sirf points aur offers ke messages aayenge. Koi call, nahi aayega. Kya aap, join karna chahengi?",
+   "gap": 1.2,
+   "name": "Ritu"
+  },
+  {
+   "id": "m8",
+   "who": "meera",
+   "take": "meera3",
+   "say": "Last digit, seven नहीं। Nine है।",
+   "text": "Last digit, 7 nahi. 9 hai.",
+   "gap": 1.6,
+   "name": "Meera"
+  },
+  {
+   "id": "r6",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "Sir, मैं आपका number, अभी delete कर देती हूँ।",
+   "text": "Sir, main aapka number, abhi delete kar deti hoon.",
+   "gap": 1.3,
+   "name": "Ritu"
+  },
+  {
+   "id": "j7",
+   "who": "joshi",
+   "take": "joshi3",
+   "say": "Delete मत कीजिए, बेटा।",
+   "text": "Delete mat kijiye, beta.",
+   "gap": 0.8,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "j8",
+   "who": "joshi",
+   "take": "joshi3",
+   "say": "मेरे phone पर, सिर्फ़ OTP आते हैं। आज बहुत साल बाद, किसी ने, birthday पर wish किया।",
+   "text": "Mere phone par, sirf OTP aate hain. Aaj bahut saal baad, kisi ne, birthday par wish kiya.",
+   "gap": 0.8,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "j9",
+   "who": "joshi",
+   "take": "joshi3",
+   "say": "नाम ग़लत था। दिन भी ग़लत था। पर, अच्छा लगा।",
+   "text": "Naam galat tha. Din bhi galat tha. Par, achha laga.",
+   "gap": 1.0,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "f1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "उसी रात, ship से भी, call आया।",
+   "text": "Usi raat, ship se bhi, call aaya.",
+   "gap": 2.4
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "आज, पाँच bills पर, loyalty programme offer कीजिए। पहले benefit बताइए। और insist मत कीजिए।",
+   "text": "Aaj, 5 bills par, loyalty programme offer kijiye. Pehle benefit bataiye. Aur insist mat kijiye.",
+   "gap": 1.4
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "बारह August को, जोशी जी को, फिर एक message आया। इस बार, नाम भी सही था। और दिन भी।",
+   "text": "12 August ko, Joshi ji ko, phir ek message aaya. Is baar, naam bhi sahi tha. Aur din bhi.",
+   "gap": 1.7
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और फिर, एक unknown number से, call आया।",
+   "text": "Aur phir, ek unknown number se, call aaya.",
+   "gap": 1.0
+  },
+  {
+   "id": "j10",
+   "who": "joshi",
+   "take": "joshi3",
+   "say": "Hello?",
+   "text": "Hello?",
+   "gap": 1.8,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "m9",
+   "who": "meera",
+   "take": "meera3",
+   "say": "जोशी जी? मैं, मीरा। आपके लिए, एक message है।",
+   "text": "Joshi ji? Main, Meera. Aapke liye, ek message hai.",
+   "gap": 0.6,
+   "name": "Meera"
+  },
+  {
+   "id": "m10",
+   "who": "meera",
+   "take": "meera3",
+   "say": "Happy birthday.",
+   "text": "Happy birthday.",
+   "gap": 0.9,
+   "name": "Meera"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "scr",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
