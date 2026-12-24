@@ -1,0 +1,80 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस पुरानी ring के अंदर, एक message है। [pause] [calm] और ten minutes बाद, यह ring, melt होने वाली है। [pause] [warmly] विक्रम सर, पुराना gold, हमेशा, अंदर वाले room में test करते थे। [pause] [warmly] उन्हें लगता था, अपनी यादों को melt होते देखना, customer के लिए, मुश्किल होगा। [pause] [calm] कल, सुनीता जी, अपनी शादी के bangles लेकर आई थीं।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] Ma'am, weight, purity, value। सब, इस paper पर लिखा है। [pause] [calm] Ma'am, वह, melt हो गए।"
+  },
+  "sunita": {
+   "voice": "JSZ6mrlwqYAjKBo9OVaS",
+   "text": "[warmly] और मेरे bangles? [pause] [calm] हिसाब, सही होगा, बेटा। पर मैं, उन्हें, एक बार और, देखना चाहती थी।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Paper पर, सब सही था। पर सुनीता जी ने, कुछ देखा नहीं था। [pause] [warmly] आज, जोशी जी आए। एक पुरानी chain, और एक ring लेकर।"
+  },
+  "joshi": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[calm] घर में, अब इन्हें पहनने वाला, कोई नहीं है, बेटा। [pause] [calm] मेरी wife ने दी थी। मैंने, कभी पहनी ही नहीं। डर था, duty पर, कहीं गिर न जाए।"
+  },
+  "vikram2": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[warmly] Sir, आज, सब कुछ, आपके सामने होगा। [pause] [calm] Sir, chain हो गई। अब, यह ring।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] पहले, scale zero कीजिए। फिर weight, customer के सामने। और उसी time, लिख लीजिए। [pause] [confident] फिर, purity test। Machine की screen, customer की तरफ़ रखिए। [pause] [confident] Stones और filling, gold नहीं हैं। इन्हें अलग कीजिए, weigh कीजिए, और sheet पर लिखिए। [pause] [confident] Melting, वापस नहीं हो सकती। इसलिए, पहले, customer से approval लीजिए। [pause] [confident] Melting के बाद, फिर से weight। जितना कम हुआ, उसका reason समझाइए, और लिखिए। [pause] [confident] आज, एक old gold exchange, paper पर लिखिए। हर weight, और हर deduction का reason। एक colleague के साथ।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] विक्रम सर ने, ring को, ten x glass से देखा। और रुक गए। [pause] [calm] Thirty-five years, जोशी जी ने, सबके messages deliver किए। अपना message, कभी पढ़ा ही नहीं। [pause] [calm] यही test, अंदर वाले room में होता, तो यह message भी, melt हो जाता। [pause] [warmly] Chain, exchange हो गई। Ring, melt नहीं हुई।"
+  },
+  "vikram3": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] Sir, इसके अंदर, कुछ लिखा है। [pause] [warmly] लिखा है, घर, जल्दी आइए।"
+  },
+  "joshi2": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[calm] मैं, रोज़, देर से घर आता था, बेटा। [pause] [warmly] थोड़ा late है, बेटा। पर message, deliver हो गया।"
+  }
+ },
+ "sfx": {
+  "scalebeep": {
+   "text": "A small precise digital jewellery scale: a light touch on a button, one soft beep, a thin gold chain is laid on its metal plate, close, no voices",
+   "seconds": 1.8
+  },
+  "goldtester": {
+   "text": "A small laboratory testing machine closes its lid softly, a quiet electronic hum, one gentle beep when the result is ready, no voices",
+   "seconds": 2.2
+  },
+  "torchmelt": {
+   "text": "A small jewellers gas torch burns softly over a crucible, steady gentle hiss, close, no voices",
+   "seconds": 3
+  },
+  "goldpour": {
+   "text": "A small gold button of metal is put on a metal scale plate, one tiny clear tick, close, dry, no voices",
+   "seconds": 0.8
+  },
+  "closeddoor": {
+   "text": "A light wooden inner door closes softly, one quiet latch, no voices",
+   "seconds": 1.0
+  }
+ },
+ "music": {
+  "insideroom": {
+   "text": "Gentle, careful, a little sad instrumental: kindness behind a closed door, A minor, 76 bpm. Felt piano, soft cello, nylon guitar, a slow clock-like pluck. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  },
+  "infrontofyou": {
+   "text": "Open, honest, clear instrumental: every step in front of the customer, A minor turning to C major, 94 bpm. Muted guitar, marimba, soft claps, round bass, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 60
+  },
+  "gharjaldi": {
+   "text": "Deeply tender finale: a message from a wife who is no longer there, read thirty-five years late, C major, 66 bpm. Harmonium, felt piano, soft bansuri, warm strings growing very gently, a smiling last chord. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 54
+  }
+ }
+}

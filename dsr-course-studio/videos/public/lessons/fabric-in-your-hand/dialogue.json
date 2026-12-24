@@ -1,0 +1,1779 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "The Fabric in Your Hand",
+  "course": "Fashion",
+  "lessonLabel": "Fashion: Fitting Room to Billing",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/fabric-in-your-hand/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Nikhil": "Dishant",
+  "Desai ji": "Nazir",
+  "Beti": "Aisha",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "nikhil": "sd5bV3QomAJtiGe812sZ",
+   "desai": "iLpGCYkFnnGoa4bBSlqm",
+   "bride": "mg9npuuaf8WJphS6E0Rt"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इस customer ने, shirt को देखा नहीं। सिर्फ़, touch किया।",
+   "text": "Is customer ne, shirt ko dekha nahi. Sirf, touch kiya.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और two second में बता दिया, कि निखिल ग़लत है।",
+   "text": "Aur 2 second mein bata diya, ki Nikhil galat hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "निखिल को, हर shirt के बारे में, सब कुछ याद था। Price, brand, offer।",
+   "text": "Nikhil ko, har shirt ke baare mein, sab kuch yaad tha. Price, brand, offer.",
+   "gap": 1.3
+  },
+  {
+   "id": "n1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "Sir, यह shirt, pure cotton है।",
+   "text": "Sir, yeh shirt, pure cotton hai.",
+   "gap": 0.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "k1",
+   "who": "desai",
+   "take": "desai",
+   "say": "नहीं, बेटा। इसमें, polyester भी है।",
+   "text": "Nahi, beta. Ismein, polyester bhi hai.",
+   "gap": 0.9,
+   "name": "Desai ji"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "निखिल ने, label check किया। Sixty percent cotton। Forty percent polyester।",
+   "text": "Nikhil ne, label check kiya. 60% cotton. 40% polyester.",
+   "gap": 0.9
+  },
+  {
+   "id": "n2",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "Sir, आपने, label पढ़े बिना, कैसे बताया?",
+   "text": "Sir, aapne, label padhe bina, kaise bataya?",
+   "gap": 0.8,
+   "name": "Nikhil"
+  },
+  {
+   "id": "k2",
+   "who": "desai",
+   "take": "desai",
+   "say": "Label, मैं पढ़ नहीं सकता, बेटा। मैं, देख नहीं सकता।",
+   "text": "Label, main padh nahi sakta, beta. Main, dekh nahi sakta.",
+   "gap": 1.0,
+   "name": "Desai ji"
+  },
+  {
+   "id": "k3",
+   "who": "desai",
+   "take": "desai",
+   "say": "Thirty years, एक textile mill में, fabric check किया है। पहले आँखों से, फिर, इन हाथों से।",
+   "text": "30 years, ek textile mill mein, fabric check kiya hai. Pehle aankhon se, phir, in haathon se.",
+   "gap": 1.6,
+   "name": "Desai ji"
+  },
+  {
+   "id": "k4",
+   "who": "desai",
+   "take": "desai2",
+   "say": "कल, मेरी बेटी की शादी है। मेरी shirt का colour, सब लोग देखेंगे।",
+   "text": "Kal, meri beti ki shaadi hai. Meri shirt ka colour, sab log dekhenge.",
+   "gap": 1.1,
+   "name": "Desai ji"
+  },
+  {
+   "id": "k5",
+   "who": "desai",
+   "take": "desai2",
+   "say": "पर घर से जाते time, वह मेरे गले लगेगी। Shirt, उसके लिए, soft होनी चाहिए।",
+   "text": "Par ghar se jaate time, woh mere gale lagegi. Shirt, uske liye, soft honi chahiye.",
+   "gap": 0.8,
+   "name": "Desai ji"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "निखिल ने, fabric के बारे में, सब पढ़ा था। पर कभी, ध्यान से, touch नहीं किया था।",
+   "text": "Nikhil ne, fabric ke baare mein, sab padha tha. Par kabhi, dhyaan se, touch nahi kiya tha.",
+   "gap": 2.0
+  },
+  {
+   "id": "k6",
+   "who": "desai",
+   "take": "desai3",
+   "say": "आँखें बंद कीजिए, बेटा। अब, इस fabric को, touch कीजिए।",
+   "text": "Aankhen band kijiye, beta. Ab, is fabric ko, touch kijiye.",
+   "gap": 1.1,
+   "name": "Desai ji"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Cotton। Soft, और ठंडा। पसीना absorb करता है। पर पहले wash में, थोड़ा shrink हो सकता है।",
+   "text": "Cotton. Soft, aur thanda. Paseena absorb karta hai. Par pehle wash mein, thoda shrink ho sakta hai.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Linen। थोड़ा rough, और हवादार। गर्मी में best। पर crease, जल्दी आती है।",
+   "text": "Linen. Thoda rough, aur hawadaar. Garmi mein best. Par crease, jaldi aati hai.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Viscose। इसका fall, silk जैसा है। पर गीला होने पर, यह weak हो जाता है। इसलिए, gentle wash।",
+   "text": "Viscose. Iska fall, silk jaisa hai. Par geela hone par, yeh weak ho jaata hai. Isliye, gentle wash.",
+   "gap": 0.7
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Polyester। Smooth। जल्दी सूखता है, और shrink, बहुत कम होता है। पर गर्मी में, उतना ठंडा नहीं।",
+   "text": "Polyester. Smooth. Jaldi sookhta hai, aur shrink, bahut kam hota hai. Par garmi mein, utna thanda nahi.",
+   "gap": 0.7
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Denim, मोटा और strong cotton है। इसे उल्टा करके, ठंडे पानी में wash कीजिए। Colour, बचा रहेगा।",
+   "text": "Denim, mota aur strong cotton hai. Ise ulta karke, thande paani mein wash kijiye. Colour, bacha rahega.",
+   "gap": 0.7
+  },
+  {
+   "id": "e6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और blend, मतलब two fabrics, एक साथ। जैसे, cotton का comfort, और polyester की easy care।",
+   "text": "Aur blend, matlab 2 fabrics, ek saath. Jaise, cotton ka comfort, aur polyester ki easy care.",
+   "gap": 0.7
+  },
+  {
+   "id": "k7",
+   "who": "desai",
+   "take": "desai4",
+   "say": "यह वाली। यह, मेरी बेटी को, अच्छी लगेगी।",
+   "text": "Yeh waali. Yeh, meri beti ko, achhi lagegi.",
+   "gap": 1.3,
+   "name": "Desai ji"
+  },
+  {
+   "id": "n3",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "Sir, इसका care label, मैं आपको, पढ़कर सुनाता हूँ।",
+   "text": "Sir, iska care label, main aapko, padhkar sunaata hoon.",
+   "gap": 0.9,
+   "name": "Nikhil"
+  },
+  {
+   "id": "k8",
+   "who": "desai",
+   "take": "desai4",
+   "say": "यह, आज तक, किसी ने नहीं पढ़ा, बेटा।",
+   "text": "Yeh, aaj tak, kisi ne nahi padha, beta.",
+   "gap": 0.9,
+   "name": "Desai ji"
+  },
+  {
+   "id": "e7",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Care label में, five signs होते हैं। Tub, मतलब wash। Triangle, bleach। Square, drying। Iron, press। और circle, dry cleaning। Cross का मतलब है, मत कीजिए।",
+   "text": "Care label mein, 5 signs hote hain. Tub, matlab wash. Triangle, bleach. Square, drying. Iron, press. Aur circle, dry cleaning. Cross ka matlab hai, mat kijiye.",
+   "gap": 1.3
+  },
+  {
+   "id": "n4",
+   "who": "nikhil",
+   "take": "nikhil3",
+   "say": "Sir, thirty degree पर, gentle wash। Bleach, मत कीजिए। और iron, medium रखिए।",
+   "text": "Sir, 30 degree par, gentle wash. Bleach, mat kijiye. Aur iron, medium rakhiye.",
+   "gap": 0.8,
+   "name": "Nikhil"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, five garments चुनिए। हर एक को, touch कीजिए। फिर fabric और care, एक line में, एक colleague को बताइए।",
+   "text": "Aaj, 5 garments chuniye. Har ek ko, touch kijiye. Phir fabric aur care, ek line mein, ek colleague ko bataiye.",
+   "gap": 1.5
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अगले दिन, शादी के बाद, घर से जाते time।",
+   "text": "Agle din, shaadi ke baad, ghar se jaate time.",
+   "gap": 1.8
+  },
+  {
+   "id": "v1",
+   "who": "bride",
+   "take": "bride",
+   "say": "पापा, आपकी shirt, कितनी soft है।",
+   "text": "Papa, aapki shirt, kitni soft hai.",
+   "gap": 1.8,
+   "name": "Beti"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "touch",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "55% 55%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": 900,
+       "y": 260,
+       "r": 0,
+       "keys": [
+        {
+         "at": "a1",
+         "delay": -0.55,
+         "x": 0,
+         "y": 0,
+         "dur": 0.9
+        },
+        {
+         "at": "a1",
+         "w": "touch",
+         "pad": -0.25,
+         "x": -70,
+         "y": -46,
+         "dur": 0.9
+        },
+        {
+         "at": "a1",
+         "w": "$end",
+         "pad": 0.1,
+         "x": -20,
+         "y": 26,
+         "dur": 0.9
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "delay": -0.35,
+     "shot": "nikf",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "a2",
+         "w": "निखिल",
+         "pad": 0.0,
+         "m": "worry"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.8,
+     "shot": "saleD",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "b1",
+       "w": "Price",
+       "pad": -0.05,
+       "kind": "chip",
+       "text": "Price",
+       "off": {
+        "at": "b1",
+        "w": "brand",
+        "pad": -0.1
+       }
+      },
+      {
+       "at": "b1",
+       "w": "brand",
+       "pad": -0.05,
+       "kind": "chip",
+       "text": "Brand",
+       "off": {
+        "at": "b1",
+        "w": "offer",
+        "pad": -0.1
+       }
+      },
+      {
+       "at": "b1",
+       "w": "offer",
+       "pad": -0.05,
+       "kind": "chip",
+       "text": "Offer"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "n1",
+     "delay": -0.45,
+     "shot": "nikf",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "delay": -0.5,
+     "shot": "desc",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k1",
+         "w": "polyester",
+         "pad": 0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.45,
+     "shot": "lab",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "p",
+       "on": {
+        "at": "b2",
+        "w": "polyester",
+        "pad": -0.35
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n2",
+     "delay": -0.5,
+     "shot": "saleD",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "n2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k2",
+     "delay": -0.6,
+     "shot": "desc",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k2",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k2",
+         "w": "$end",
+         "pad": -0.2,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k3",
+     "delay": -1.1,
+     "shot": "saleD",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "55% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "k3",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k3",
+     "w": "एक",
+     "pad": -0.3,
+     "shot": "mil1",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desaiy",
+       "moods": [
+        {
+         "at": "k3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k3",
+         "w": "आँखों",
+         "pad": 0.0,
+         "m": "warm"
+        }
+       ],
+       "as": "desai"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "k3",
+     "w": "फिर",
+     "pad": -0.25,
+     "shot": "mil2",
+     "z": [
+      1.03,
+      1.09
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k3",
+         "w": "हाथों",
+         "pad": 0.0,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k4",
+     "delay": -0.7,
+     "shot": "desc",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "k4",
+     "w": "मेरी",
+     "pad": -0.25,
+     "n": 2,
+     "shot": "shr3",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "k5",
+     "delay": -0.5,
+     "shot": "desc",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k5",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k5",
+         "w": "गले",
+         "pad": -0.1,
+         "m": "smile"
+        },
+        {
+         "at": "k5",
+         "w": "Shirt",
+         "pad": 0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -1.3,
+     "shot": "nikf",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "c1",
+         "w": "पर",
+         "pad": -0.1,
+         "m": "worry"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "w": "ध्यान",
+     "pad": -0.3,
+     "shot": "touch",
+     "z": [
+      1.1,
+      1.16
+     ],
+     "o": "40% 45%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": 900,
+       "y": 260,
+       "r": 0,
+       "keys": [],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k6",
+     "delay": -0.6,
+     "shot": "saleD",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "k6",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "k6",
+         "w": "बंद",
+         "pad": 0.3,
+         "m": "shut"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k6",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "k6",
+     "w": "अब",
+     "pad": -0.2,
+     "shot": "nikf",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "k6",
+         "delay": -3,
+         "m": "shut"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.4,
+     "shot": "cot",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "e1",
+        "w": "ठंडा",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l2",
+       "on": {
+        "at": "e1",
+        "w": "absorb",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l3",
+       "on": {
+        "at": "e1",
+        "w": "shrink",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": -900,
+       "y": 200,
+       "r": 0,
+       "keys": [
+        {
+         "at": "e1",
+         "delay": -0.25,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "e1",
+         "w": "Soft",
+         "pad": 0.1,
+         "x": 35,
+         "y": 95,
+         "dur": 1.1
+        },
+        {
+         "at": "e1",
+         "w": "absorb",
+         "pad": 0.1,
+         "x": 10,
+         "y": 20,
+         "dur": 1.2
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "delay": -0.45,
+     "shot": "linn",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "e2",
+        "w": "rough",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l2",
+       "on": {
+        "at": "e2",
+        "w": "best",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l3",
+       "on": {
+        "at": "e2",
+        "w": "crease",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": -900,
+       "y": 200,
+       "r": 0,
+       "keys": [
+        {
+         "at": "e2",
+         "delay": -0.25,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "e2",
+         "w": "rough",
+         "pad": 0.1,
+         "x": 35,
+         "y": 95,
+         "dur": 1.1
+        },
+        {
+         "at": "e2",
+         "w": "गर्मी",
+         "pad": 0.1,
+         "x": 10,
+         "y": 20,
+         "dur": 1.2
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "delay": -0.45,
+     "shot": "vis",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "e3",
+        "w": "silk",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l2",
+       "on": {
+        "at": "e3",
+        "w": "weak",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l3",
+       "on": {
+        "at": "e3",
+        "w": "gentle",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": -900,
+       "y": 200,
+       "r": 0,
+       "keys": [
+        {
+         "at": "e3",
+         "delay": -0.25,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "e3",
+         "w": "fall",
+         "pad": 0.1,
+         "x": 35,
+         "y": 95,
+         "dur": 1.1
+        },
+        {
+         "at": "e3",
+         "w": "गीला",
+         "pad": 0.1,
+         "x": 10,
+         "y": 20,
+         "dur": 1.2
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e4",
+     "delay": -0.45,
+     "shot": "nikf",
+     "z": [
+      1.04,
+      1.06
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "e4",
+         "delay": -3,
+         "m": "shut"
+        }
+       ],
+       "as": "nikhil"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e4",
+     "w": "Smooth",
+     "pad": -0.3,
+     "shot": "pol",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "e4",
+        "w": "Smooth",
+        "pad": 0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l2",
+       "on": {
+        "at": "e4",
+        "w": "shrink",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l3",
+       "on": {
+        "at": "e4",
+        "w": "गर्मी",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": 0,
+       "y": 0,
+       "r": 0,
+       "keys": [
+        {
+         "at": "e4",
+         "w": "जल्दी",
+         "pad": 0.1,
+         "x": 40,
+         "y": 90,
+         "dur": 1.1
+        },
+        {
+         "at": "e4",
+         "w": "shrink",
+         "pad": 0.1,
+         "x": 5,
+         "y": 10,
+         "dur": 1.2
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e5",
+     "delay": -0.45,
+     "shot": "den",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "e5",
+        "w": "strong",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l2",
+       "on": {
+        "at": "e5",
+        "w": "उल्टा",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l3",
+       "on": {
+        "at": "e5",
+        "w": "ठंडे",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": -900,
+       "y": 200,
+       "r": 0,
+       "keys": [
+        {
+         "at": "e5",
+         "delay": -0.25,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "e5",
+         "w": "मोटा",
+         "pad": 0.1,
+         "x": 35,
+         "y": 95,
+         "dur": 1.1
+        },
+        {
+         "at": "e5",
+         "w": "उल्टा",
+         "pad": 0.1,
+         "x": 10,
+         "y": 20,
+         "dur": 1.2
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e6",
+     "delay": -0.45,
+     "shot": "ble",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "l1",
+       "on": {
+        "at": "e6",
+        "w": "two",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l2",
+       "on": {
+        "at": "e6",
+        "w": "cotton",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "l3",
+       "on": {
+        "at": "e6",
+        "w": "polyester",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": -900,
+       "y": 200,
+       "r": 0,
+       "keys": [
+        {
+         "at": "e6",
+         "delay": -0.25,
+         "x": 0,
+         "y": 0,
+         "dur": 0.8
+        },
+        {
+         "at": "e6",
+         "w": "blend",
+         "pad": 0.1,
+         "x": 35,
+         "y": 95,
+         "dur": 1.1
+        },
+        {
+         "at": "e6",
+         "w": "cotton",
+         "pad": 0.1,
+         "x": 10,
+         "y": 20,
+         "dur": 1.2
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k7",
+     "delay": -0.8,
+     "shot": "shso",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "thing",
+       "n": "hand",
+       "x": 900,
+       "y": 260,
+       "r": 0,
+       "keys": [
+        {
+         "at": "k7",
+         "delay": -0.55,
+         "x": 0,
+         "y": 0,
+         "dur": 0.9
+        },
+        {
+         "at": "k7",
+         "w": "यह",
+         "pad": 0.1,
+         "n": 2,
+         "x": -60,
+         "y": -40,
+         "dur": 1.0
+        }
+       ],
+       "states": [],
+       "d": 0.5
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "k7",
+     "w": "बेटी",
+     "pad": -0.2,
+     "shot": "desc",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k7",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "k7",
+         "w": "अच्छी",
+         "pad": 0.0,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n3",
+     "delay": -0.45,
+     "shot": "saleD",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "n3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k8",
+     "delay": -0.4,
+     "shot": "desc",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "k8",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k8",
+         "w": "किसी",
+         "pad": 0.0,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e7",
+     "delay": -0.8,
+     "shot": "care",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "s1",
+       "on": {
+        "at": "e7",
+        "w": "Tub",
+        "pad": -0.1
+       },
+       "off": {
+        "at": "e7",
+        "w": "Triangle",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "s2",
+       "on": {
+        "at": "e7",
+        "w": "Triangle",
+        "pad": -0.1
+       },
+       "off": {
+        "at": "e7",
+        "w": "Square",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "s3",
+       "on": {
+        "at": "e7",
+        "w": "Square",
+        "pad": -0.1
+       },
+       "off": {
+        "at": "e7",
+        "w": "Iron",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "s4",
+       "on": {
+        "at": "e7",
+        "w": "Iron",
+        "pad": -0.1
+       },
+       "off": {
+        "at": "e7",
+        "w": "circle",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "s5",
+       "on": {
+        "at": "e7",
+        "w": "circle",
+        "pad": -0.1
+       },
+       "off": {
+        "at": "e7",
+        "w": "Cross",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "x",
+       "on": {
+        "at": "e7",
+        "w": "Cross",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "n4",
+     "delay": -0.45,
+     "shot": "saleD",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "45% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nikhilstaff",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "nikhil"
+      },
+      {
+       "k": "who",
+       "n": "desai",
+       "moods": [
+        {
+         "at": "n4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n4",
+     "w": "gentle",
+     "pad": -0.15,
+     "shot": "shl",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "w1",
+       "on": {
+        "at": "n4",
+        "delay": -3
+       },
+       "off": {
+        "at": "n4",
+        "w": "Bleach",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "w2",
+       "on": {
+        "at": "n4",
+        "w": "Bleach",
+        "pad": -0.1
+       },
+       "off": {
+        "at": "n4",
+        "w": "iron",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "w3",
+       "on": {
+        "at": "n4",
+        "w": "iron",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.7,
+     "shot": "plan",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "p1",
+       "on": {
+        "at": "g1",
+        "w": "touch",
+        "pad": -0.1
+       },
+       "off": {
+        "at": "g1",
+        "w": "care",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "p2",
+       "on": {
+        "at": "g1",
+        "w": "care",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "h1",
+     "delay": -1.1,
+     "shot": "bid",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desaiw",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "desai"
+      },
+      {
+       "k": "who",
+       "n": "bride",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "h1",
+         "w": "$end",
+         "pad": 0.5,
+         "m": "shut"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "v1",
+     "delay": -0.5,
+     "shot": "bid",
+     "z": [
+      1.1,
+      1.24
+     ],
+     "o": "46% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "desaiw",
+       "moods": [
+        {
+         "at": "v1",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "v1",
+         "w": "soft",
+         "pad": 0.1,
+         "m": "sad"
+        },
+        {
+         "at": "v1",
+         "w": "$end",
+         "pad": 0.9,
+         "m": "smile"
+        }
+       ],
+       "as": "desai"
+      },
+      {
+       "k": "who",
+       "n": "bride",
+       "moods": [
+        {
+         "at": "v1",
+         "delay": -3,
+         "m": "shut"
+        },
+        {
+         "at": "v1",
+         "w": "$end",
+         "pad": 0.6,
+         "m": "smile"
+        },
+        {
+         "at": "v1",
+         "w": "$end",
+         "pad": 1.6,
+         "m": "shut"
+        }
+       ]
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

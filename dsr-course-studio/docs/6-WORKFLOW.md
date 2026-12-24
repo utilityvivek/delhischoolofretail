@@ -27,6 +27,8 @@ Screens, papers, labels, signs: HTML in `videos/scripts/three-d/kit/tex-<slug>.m
 - First see what can be used again: `docs/8-SHOT-LIBRARY.md`, then `bash tools/reuse.sh <slug> cash-and-suspect-notes/harsolo ...`.
 - `bash tools/draft.sh <kit name> shot1 shot2 ...` (four at a time, 15 s each). Look at **every** draft. Fix. Draft again.
 - Full quality in the background, two lanes: `bash tools/lane.sh <kit name> <slug> a people1 people2 ...` and `... b closeup1 closeup2 ...`. 30 to 60 minutes.
+- A whole course at once: write one line `kit slug shot` per set-up into `work/photo.txt` (two lines `END` at the bottom) and start `nohup bash tools/photoqueue.sh 1 &` and `... 2 &`. Two photographs run all the time and you edit the lessons meanwhile. About 2 minutes a set-up. While the drafts of other lessons run, everything is slower: do the drafts first.
+- `bash tools/draftst.sh <kit name> shot:state shot:state ...` drafts one state of a set (a card with the second line lit, a jacket with the stain). A state that nobody has drafted is a state that nobody has seen.
 - `bash tools/soften.sh <slug> <shot> <hand>` for hands that move over a table.
 
 Things to know about the kit:
@@ -37,6 +39,8 @@ Things to know about the kit:
 - `s.gone = {objects}` hides things completely. In `kit/swp5.py` a draft hides them too, and `ST=open ... swp5.py draft 1 veep` drafts one opened state (`videos/shots/draft/veep-open.png`): look at every state before the full photo.
 - An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
+- One state of a set again (a ring, a card), without the rest of the shot: `SHOTS=$PWD/videos/shots .venv/bin/python videos/scripts/three-d/kit/<file>.py full 2 <shot> <state>`, about 1 minute.
+- Files under 35 MB: render again with a lower number (`CRF=16`, quiet films `CRF=15`); over 45 MB: a higher one. One step is about 12 percent.
 - `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (15 to 40 s), with its gestures. **Never leave out the `<person>`**: without it the background is photographed too and the positions of the face are lost from `shot.json`. For a shot copied from an older lesson, link that lesson's name to your own shot folder and set `SHOTS` to the folder with the link, so the old lesson is not touched.
 - A speaking mouth takes its smile from the FIRST mood in the list of `s.person`. For a sad or serious line, make a set-up of its own that starts with `sad` (`niks` in `kit/swp3.py`), or the person smiles while saying sorry.
 - A `state` that is listed before `s.background` also changes the background. List it after, or photograph `bg` again on its own.
@@ -53,6 +57,10 @@ Things to know about the kit:
 - To photograph single states, separate them with commas: `full 2 ringt mo,mg`. Two processes on one set each write `shot.json`: put the crops of both together before using the set.
 - Lesson 7 (3:24, 79 cuts, 15 new set-ups and three new places): 44 minutes. Story, voices, sets and drafts 18, pictures with 2 helpers 12, first render and checks 6, one correction and a second render 7.
 - Eyes, mouths and heads are 40% of the picture time and do not depend on the background. For a close-up that exists with today's body and the same camera, copy it with `tools/reuse.sh`, photograph only `bg` again, and look at `tools/facecheck.py <slug> <shot>:<person>:<mood>` (the person put together, and the neck and chest large).
+- A set copied whole from an old lesson brings the old body with it. Pihu's close-up from `add-ons-that-help` still had the round ball of skin at the neck (Electronics, Lesson 8). Look at every copied person with `tools/facecheck.py` before the render.
+- When a thing changes in the story (a broken TV is repaired, night becomes noon), write down for every cut which state it is in, also in the background behind a close-up. In Electronics 6 the broken TV was still behind Rohit after the repair; in Electronics 8 it was night outside at 12 o'clock.
+- A file over 400 MB cannot be sent to the owner: make course zips of at most 8 or 9 lessons (Selling: Part 1 and Part 2 with 6 lessons each).
+- A helper with a long list: it writes the lines `kit slug shot` into its own `work/photo.txt`, starts `tools/photoqueue.sh 1` and `2`, and `bash tools/pushshots.sh <its own branch>` pushes every set as soon as it is finished. Before that `md5sum -c tools/tex-jewellery.md5 --quiet` shows whether its cards are the same as here (make such a list for each course: a card that differs would be photographed wrong).
 - `bash tools/fetchshots.sh <slug> "saleN chota nik" <helper branch> <helper branch>` brings every finished set here, once. A set-up is pushed only when it is complete, so a long gesture (36 frames of waving took 11 minutes) should be the first of its lane, not the last.
 - `bash tools/early.sh <slug>` shows the edit while some sets are still missing. In lesson 6 it found four faults ten minutes before the last picture arrived.
 - Give the slowest set-ups (people who speak, 3 to 5 minutes) to the helpers first and let them push every shot as soon as it is finished. Fetch single folders (`git checkout FETCH_HEAD -- .../<shot>`), never the whole lesson folder: that would bring back an older version of a shot corrected here.
@@ -80,3 +88,13 @@ Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should b
 ## 8. Hand over and remember
 - To the owner: what viewers learn, moments to look for, what to confirm, credits (an estimate). Say plainly what you could not check.
 - Add the lesson to `docs/7-LESSON-LOG.md`, new voices or facts about people to `docs/3-CHARACTERS.md`, run `python3 tools/library.py`, commit and push.
+
+## Several lessons at once (learnt in December 2026)
+- **Write stories as a list:** `tools/mk.py` has `build(n, slug, title, about, L, sfx, music)`. `L` holds one line per sentence: `(id, who, take number, tag, Hindi spelling, English letters, gap)`, tag `c` calm, `w` warm, `f` confident, `s` serious. It writes the lesson file and the order for voices, effects and music. Never run it again after the shot list is written: it starts the file anew. Change `eis` in it to the prefix of your course.
+- **ElevenLabs answers at most 5 requests at the same time:** two lessons at once at most. Run the command again, only missing files are ordered.
+- **One picture file for several lessons:** cards are written with the short words of `kit/texkit-cards.txt` (`tall`, `wide`, `rows`, `plan`, `fone`) between `texkit-head.txt` and `texkit-tail.txt`.
+- **The toolboxes:** `kit/swpkit.py` (two people, close-ups, phones in a hand, counter) and `kit/eiskit.py` (fridge, stove, iron, TV, cricket things, living room, call centre, store phone, wall clock, rows of cards). A new kit file is then 40 lines.
+- **Faces first from the library:** copy a finished folder without `bg.webp` and `done`, photograph only `bg`, then `touch done`. 25 seconds in place of 4 minutes. `tools/facecheck.py` before you use it.
+- **Render queue:** `tools/queue.sh` renders the lines "`slug crf`" of `work/q2.txt` one after the other while you go on with the next lesson. Results in `work/q2.done`.
+- A lesson of 25 to 31 lines has a voice track of 145 to 165 seconds. Under 141 seconds the film is shorter than 2:30: add a real sentence, never longer pauses.
+

@@ -1,0 +1,76 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस store में, customers की सोच, दिखाई देती है। [pause] [calm] और सब लोग, एक ही बात सोच रहे हैं। [pause] [warmly] मीरा को, यह bangles, बहुत पसंद आए। पर उन्होंने, सिर्फ़ इतना कहा। [pause] [calm] और मीरा ने सोचा, यह। असली हैं, या नहीं? पूछूँगी, तो इन्हें बुरा लगेगा। [pause] [calm] ऋतु भी, कुछ सोच रही थी। Hallmark दिखाऊँगी, तो इन्हें doubt होगा।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] बहुत सुंदर हैं। मैं, सोचकर बताऊँगी।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] जी, ma'am। ज़रूर। [pause] [calm] सर, उन्होंने कहा, सोचकर बताएँगी।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] दोनों, एक दूसरे का ख़याल रख रही थीं। इसलिए, किसी ने, कुछ नहीं कहा। [pause] [calm] और मीरा, door की तरफ़ चली गईं।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] ऋतु, उन्होंने, क्या कहा? [pause] [calm] और उन्होंने, सोचा क्या?"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, जाने से पहले, क्या मैं, आपको एक चीज़ दिखा सकती हूँ? [pause] [warmly] और मुझे लगा, आपको doubt होगा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] पहले, ten x glass, customer को दीजिए। और साथ में देखिए। सबसे पहले, BIS का mark। [pause] [confident] फिर, purity। Twenty-two K, nine one six। [pause] [confident] और फिर, HUID। Six letters और numbers का code। हर piece का, अपना अलग code। [pause] [confident] अब, BIS Care app में, Verify HUID चुनिए। और code, customer के साथ enter कीजिए। [pause] [confident] App में, purity और item देखिए। Bangle है, तो app में भी, bangle होना चाहिए। Details match न हों, तो supervisor को बताइए। [pause] [calm] Customer पूछे, और हम दिखाएँ, तो वह, जवाब है। Customer के पूछने से पहले दिखाएँ, तो वह, trust है। [pause] [confident] आज, three pieces का HUID, app पर verify कीजिए। एक colleague के साथ।"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[calm] मेरी Maa के पास भी, gold के bangles थे। Twenty years बाद, पता चला, वह gold के नहीं थे। [pause] [warmly] मैं, पूछना चाहती थी। पर लगा, आपको बुरा लगेगा।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Harpreet सर ने, सब कुछ देखा। पर उन्होंने, सिर्फ़ इतना कहा। [pause] [warmly] पर इस store में, सोच, दिखाई देती है।"
+  },
+  "harpreet2": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] ऋतु, bill तैयार है?"
+  }
+ },
+ "sfx": {
+  "signpop": {
+   "text": "A small wooden sign swings down on two short strings and stops, one soft light wooden pop, close, dry, no voices",
+   "seconds": 0.9
+  },
+  "banglesclink": {
+   "text": "Three gold bangles are picked up from a velvet stand and clink softly together, close, delicate, no voices",
+   "seconds": 1.2
+  },
+  "loupeopen": {
+   "text": "A small metal folding magnifying glass is opened, one tiny precise metallic click, very close, dry, no voices",
+   "seconds": 0.7
+  },
+  "appverified": {
+   "text": "A gentle phone app confirmation, two soft warm rising notes, no voices",
+   "seconds": 1.0
+  }
+ },
+ "music": {
+  "visiblethoughts": {
+   "text": "Witty, curious, elegant instrumental: everybody smiles and nobody says what they think, F major, 100 bpm. Pizzicato, clarinet, soft marimba, light brushes, a small question at the end of every phrase. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 52
+  },
+  "lookclosely": {
+   "text": "Precise, clear, warm instrumental: looking closely together through a small glass, F major, 96 bpm. Glassy bells, muted guitar, marimba, round bass, soft claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 66
+  },
+  "sochdikhti": {
+   "text": "Tender and relieved, then lightly smiling finale: two women finally say what they thought, F major, 82 bpm. Felt piano, nylon guitar, santoor, warm strings growing gently, a playful last note. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  }
+ }
+}

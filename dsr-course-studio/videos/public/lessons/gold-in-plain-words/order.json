@@ -1,0 +1,84 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] नई bride की ring को, बुआ जी ने, चश्मा लगाकर पढ़ा। [pause] [calm] और जो number उन्होंने पढ़ा, उससे, पूरा घर चुप हो गया। [pause] [calm] यह ring, नंदिनी को, उसके papa ने दी थी। [pause] [calm] और यही question, उसने, store में भी पूछा था। [pause] [calm] Dev को, सच में पता नहीं था। और customer के सामने, यह कहने में, उसे शर्म आई।"
+  },
+  "bua": {
+   "voice": "wSMP2ehaozb5I36yi8vg",
+   "text": "[confident] Seven fifty? बेटा, gold तो, nine one six होता है। यह तो, कम वाला है।"
+  },
+  "nandini": {
+   "voice": "mg9npuuaf8WJphS6E0Rt",
+   "text": "[warmly] यह seven fifty, क्या होता है?"
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[calm] कुछ नहीं, ma'am। सिर्फ़, एक number है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस शाम, papa ने phone पर पूछा, ring कैसी लगी? नंदिनी ने कहा, बहुत अच्छी। [pause] [calm] और ring का box, बंद कर दिया। [pause] [calm] अगले दिन, store में, नंदिनी नहीं आई। बुआ जी आईं। लड्डू के box के साथ।"
+  },
+  "bua2": {
+   "voice": "wSMP2ehaozb5I36yi8vg",
+   "text": "[confident] बेटा, हमारी बहू को, कम वाला gold, किसने दिया? [pause] [calm] तो six लड्डू, कम क्यों कर दिए?"
+  },
+  "dev2": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[calm] मैंने, बुआ जी। उस दिन, मुझे इस number का मतलब, नहीं पता था। और यह बात, मैंने बताई नहीं। [pause] [warmly] आज, मुझे पता है। क्या मैं, आपका लड्डू का box, use कर सकता हूँ? [pause] [confident] इसमें, twenty-four लड्डू हैं। मान लीजिए, सब pure gold हैं। तो यह, twenty-four karat है। [pause] [confident] अब, twenty-two gold के, और two, दूसरे metal के। यह, twenty-two karat है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसीलिए, twenty-two karat पर, nine one six लिखा होता है। मतलब, हर one thousand parts में, nine hundred sixteen parts, gold। [pause] [confident] Twenty-four karat, nine ninety-five। सबसे pure, और सबसे soft। Coins और bars के लिए। [pause] [confident] Twenty-three, nine fifty-eight। और twenty-two, nine one six। Plain bangles और necklace के लिए। [pause] [confident] Twenty, eight thirty-three। और eighteen, seven fifty। Diamond वाली jewellery के लिए। [pause] [confident] और fourteen, five eighty-five। Light weight, और रोज़ पहनने के लिए। [pause] [calm] और अगर answer नहीं पता, तो कहिए। Ma'am, मैं अभी पूछकर, आपको बताता हूँ। [pause] [confident] आज, एक colleague को, twenty-two karat और eighteen karat समझाइए। हर एक, twenty seconds में।"
+  },
+  "dev3": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[confident] और eighteen gold के, six दूसरे metal के। यह, eighteen karat है। Number, seven fifty। [pause] [warmly] क्योंकि gold, जितना pure, उतना soft। इस ring में, diamond है। और diamond के लिए, strong gold चाहिए। [pause] [warmly] नहीं, बुआ जी। यह, सही वाली है।"
+  },
+  "bua3": {
+   "voice": "wSMP2ehaozb5I36yi8vg",
+   "text": "[calm] मतलब, यह कम वाली, नहीं है?"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Sunday को, बुआ जी ने, वही ring, पूरे घर के सामने, नंदिनी को पहनाई।"
+  },
+  "bua4": {
+   "voice": "wSMP2ehaozb5I36yi8vg",
+   "text": "[warmly] Ring में, कुछ कम नहीं था, बेटा। मुझे ही, कम पता था। [pause] [confident] और अब, सब लोग, यहाँ देखिए! इस box में, twenty-four लड्डू हैं।"
+  }
+ },
+ "sfx": {
+  "familyfunction": {
+   "text": "A happy Indian family function in a living room: soft cheerful murmur of relatives without clear words, a few glass bangles, light laughter far away, no music",
+   "seconds": 10
+  },
+  "laddoobox": {
+   "text": "A cardboard sweet box with a paper lining is opened slowly on a wooden counter, soft cardboard and paper sound, close, no voices",
+   "seconds": 1.6
+  },
+  "laddooput": {
+   "text": "One soft round sweet is put down in a cardboard box, tiny soft tap, close, dry, no voices",
+   "seconds": 0.7
+  },
+  "ringboxshut": {
+   "text": "A small velvet jewellery box is closed gently, one soft muffled click, very close, dry, quiet, no voices",
+   "seconds": 0.9
+  }
+ },
+ "music": {
+  "kamwaala": {
+   "text": "Bright Indian family function instrumental that suddenly feels a little ashamed, D major to B minor, 96 bpm. Santoor, pizzicato, light dholak at the start, then only felt piano and one low cello. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "twentyfourladdoo": {
+   "text": "Clear, smiling, playful instrumental: explaining gold with a box of sweets, D major, 100 bpm. Marimba, pizzicato, santoor sparkles, soft claps, round bass, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 88
+  },
+  "sahiwaali": {
+   "text": "Warm, proud, slightly funny family finale: a loud aunt says sorry and becomes the teacher, D major, 92 bpm. Harmonium and santoor melody, warm strings, soft dholak, a charming light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  }
+ }
+}

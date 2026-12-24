@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Eight कपड़े, trial room में गए। Seven, बाहर आए। [pause] [calm] और जो एक missing था, वही, उस दिन की, सबसे अच्छी sale थी। [pause] [warmly] तारा का, यह पहला week था। Customer के सामने, कपड़े count करना, उसे अच्छा नहीं लगता था। [pause] [calm] इसलिए, जब सुनीता जी अंदर गईं, तो तारा ने, चुपचाप count किया। Eight। पर उन्हें, बताया नहीं। [pause] [calm] Twenty minute बाद, वह बाहर आईं। तारा ने, फिर count किया। Seven। [pause] [calm] एक maroon cardigan, नहीं था। Room, ख़ाली था। Hook भी, ख़ाली था।"
+  },
+  "tara": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[calm] निखिल, उन्हें लगेगा, कि मैं, उन पर doubt कर रही हूँ।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अब, एक ग़लत question, और सुनीता जी, यहाँ, दोबारा नहीं आएँगी। [pause] [warmly] Cardigan, उनकी shawl के नीचे था। [pause] [calm] Count, doubt नहीं है। Count, customer की भी, help है।"
+  },
+  "tara2": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] Ma'am, इन सब में, आपको सबसे अच्छा, क्या लगा?"
+  },
+  "sunita": {
+   "voice": "JSZ6mrlwqYAjKBo9OVaS",
+   "text": "[warmly] यह! इतना अच्छा लगा, कि मैंने, इसे उतारा ही नहीं। [pause] [warmly] पर बेटा, आप पहले बता देतीं, कि eight हैं। तो मैं, ख़ुद याद रखती।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, trial से पहले, customer के साथ, count कीजिए। [pause] [confident] Number, लिख लीजिए। और trial के बाद, फिर count कीजिए। [pause] [confident] Customer को माँगना न पड़े। दूसरा size, पहले से तैयार रखिए। [pause] [confident] वह बाहर आएँ, तो एक open question पूछिए। आपको, इसमें, कैसा लग रहा है? [pause] [confident] Piece कम हो, तो politely पूछिए, और room check कीजिए। Customer का bag, कभी check मत कीजिए। [pause] [confident] और हर trial के बाद, two minute में, room clear कीजिए। Hook, stool, और floor। Next customer को, पिछले customer का, कुछ भी नहीं मिलना चाहिए। [pause] [confident] आज, five trials handle कीजिए। और हर trial का count, लिखिए। कितने अंदर, कितने बाहर।"
+  },
+  "tara3": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] Ma'am, यह, eight pieces हैं।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उस शाम, निखिल ने, तारा की count sheet देखी।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] तारा, आज, three pieces, वापस नहीं आए?"
+  },
+  "tara4": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] जी। तीनों का, bill बन गया।"
+  }
+ },
+ "sfx": {
+  "countpen": {
+   "text": "A pencil ticks a paper sheet twice, close, dry, no voices",
+   "seconds": 1.0
+  },
+  "hangersmany": {
+   "text": "Eight clothes on hangers are hung on a metal rail one after the other, light clacks, no voices",
+   "seconds": 2.4
+  },
+  "shawl": {
+   "text": "A soft wool shawl is opened with one gentle fabric movement, close, no voices",
+   "seconds": 1.2
+  }
+ },
+ "music": {
+  "firstweek": {
+   "text": "Shy, light, hopeful instrumental for a girl in her first week at work, A major, 100 bpm. Pizzicato, glockenspiel, nylon guitar, soft shaker. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "sevenofeight": {
+   "text": "Small, quiet, suspended instrumental: something is missing and she must not say it wrong, A minor, 72 bpm. Soft plucked bass, felt piano drops, one held string. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 30
+  },
+  "roomready": {
+   "text": "Clear, quick, friendly instrumental: five steps in a fitting room, A major, 106 bpm. Marimba, claps, warm bass, muted guitar, happy ending with a small smile. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 80
+  }
+ }
+}

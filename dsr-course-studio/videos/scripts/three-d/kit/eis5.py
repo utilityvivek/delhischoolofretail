@@ -5,7 +5,7 @@ DRAFT = sys.argv[1] == "draft"; SLUG = "emi-without-surprises"; ID = sys.argv[3]
 for q in ("people", "sets", "camera", "swpkit", "eiskit"): exec(open(f"{HERE}/{q}.py").read())
 RI, RO, NI, DE, KA, ME, SN, AJ = "ritu", "rohit", "nikhilstaff", "dev", "kavita", "meera", "sneha", "arjun"; KO = lambda *q: KS(*[o.parent for o in q]); store_ = lambda: back(poster=None)
 def front(aim=.19, lens=41): look((0, -4.7, .74), (0, -1.0, aim), lens, (0, -1.0, .3), 3.2)
-def tvp(): s = S_(); counter_(); tv_((-.10, -.45, TOP), 1.0, 0); p = stand('p', 'p5_1', .98, .462, (1.02, -1.10, TOP), -10, -8, .7); front(); s.background(1920); s.gone = KO(p); showing(s, None, p=set()); s.run(ONLY)
+def tvp(): s = S_(); counter_(); tv_((-.10, -.45, TOP), 1.0, 0); p = stand('p', 'e5_1', .98, .462, (1.02, -1.10, TOP), -10, -8, .7); front(); s.background(1920); s.gone = KO(p); showing(s, None, p=set()); s.run(ONLY)
 def off(): s = S_(); counter_(); tv_((.82, -.55, TOP), .72, -10); c = stand('of', 'o5_0', 1.20, 1.421, (-.82, -.85, TOP), -6, 7, .7); front(); s.background(1920); states(s, [c], 'of', x='o5_1'); s.run(ONLY)
 def stm(): phoneshot(KA, dict(x='m5_1'), 'm5_0', store_)
 def f5(): cardset(['f5_1', 'f5_2', 'f5_3', 'f5_4', 'f5_5'], .60, .655, 'abcde')

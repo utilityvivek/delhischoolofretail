@@ -23,7 +23,7 @@ hit('messagein', S('h1', -.55), -24); hit('bikebell', W('h2', 'पैंती�
 # ---- music
 tune('perfectdemo', .15, S('j2', -.45), -23.5, 0, fin=.25, fout=.45)
 tune('cannotuse', E('j2', .9), S('c3', -.4), -28.5, 0, fin=.8, fout=.9)
-tune('handsbehind', S('c3', -.3), S('j5', -.35), -26.5, 0, fin=.5, fout=.6); tune('handsbehind', S('g1', -.5), S('h1', -.8), -27, 12, fin=.4, fout=.7)
+tune('handsbehind', S('c3', -.3), S('d4', .1), -26.5, 0, fin=.5, fout=1.0); tune('handsbehind', S('d4', -.8), S('j5', -.35), -26.5, 14, fin=1.0, fout=.6); tune('handsbehind', S('g1', -.5), S('h1', -.8), -27, 12, fin=.4, fout=.7)
 end = m.total - .05; tune('daak', S('h1', -.45), end, -24, max(0, 35.0 - (end - S('h1', -.45))), fin=.5, fout=.8)
 print('peak', m.write(), 'dB; length', round(m.total, 2), 's;', len(m.log), 'sounds')
 for n, a, b in (('opening', S('a1'), E('a2')), ('demo', S('d1'), E('b2')), ('nahi chala paunga', S('j2'), E('j2')), ('silence', E('j2', .5), S('c1', -.1)), ('proved', S('c1'), E('c2b')), ('method', S('e1'), E('e3b')), ('his hand', S('d4'), E('j4')), ('aapko beta', S('j5'), E('j5')), ('daak', S('j6'), E('j6')), ('end', E('j6'), m.total - .6)): print(f'{n:18s}', m.level(a, b))

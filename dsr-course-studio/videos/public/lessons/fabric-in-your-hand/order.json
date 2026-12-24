@@ -1,0 +1,84 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस customer ने, shirt को देखा नहीं। सिर्फ़, touch किया। [pause] [calm] और two second में बता दिया, कि निखिल ग़लत है। [pause] [warmly] निखिल को, हर shirt के बारे में, सब कुछ याद था। Price, brand, offer। [pause] [calm] निखिल ने, label check किया। Sixty percent cotton। Forty percent polyester।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[confident] Sir, यह shirt, pure cotton है। [pause] [calm] Sir, आपने, label पढ़े बिना, कैसे बताया?"
+  },
+  "desai": {
+   "voice": "iLpGCYkFnnGoa4bBSlqm",
+   "text": "[warmly] नहीं, बेटा। इसमें, polyester भी है। [pause] [warmly] Label, मैं पढ़ नहीं सकता, बेटा। मैं, देख नहीं सकता। [pause] [calm] Thirty years, एक textile mill में, fabric check किया है। पहले आँखों से, फिर, इन हाथों से।"
+  },
+  "desai2": {
+   "voice": "iLpGCYkFnnGoa4bBSlqm",
+   "text": "[warmly] कल, मेरी बेटी की शादी है। मेरी shirt का colour, सब लोग देखेंगे। [pause] [warmly] पर घर से जाते time, वह मेरे गले लगेगी। Shirt, उसके लिए, soft होनी चाहिए।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] निखिल ने, fabric के बारे में, सब पढ़ा था। पर कभी, ध्यान से, touch नहीं किया था।"
+  },
+  "desai3": {
+   "voice": "iLpGCYkFnnGoa4bBSlqm",
+   "text": "[warmly] आँखें बंद कीजिए, बेटा। अब, इस fabric को, touch कीजिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Cotton। Soft, और ठंडा। पसीना absorb करता है। पर पहले wash में, थोड़ा shrink हो सकता है। [pause] [confident] Linen। थोड़ा rough, और हवादार। गर्मी में best। पर crease, जल्दी आती है। [pause] [confident] Viscose। इसका fall, silk जैसा है। पर गीला होने पर, यह weak हो जाता है। इसलिए, gentle wash। [pause] [confident] Polyester। Smooth। जल्दी सूखता है, और shrink, बहुत कम होता है। पर गर्मी में, उतना ठंडा नहीं। [pause] [confident] Denim, मोटा और strong cotton है। इसे उल्टा करके, ठंडे पानी में wash कीजिए। Colour, बचा रहेगा। [pause] [confident] और blend, मतलब two fabrics, एक साथ। जैसे, cotton का comfort, और polyester की easy care। [pause] [confident] Care label में, five signs होते हैं। Tub, मतलब wash। Triangle, bleach। Square, drying। Iron, press। और circle, dry cleaning। Cross का मतलब है, मत कीजिए। [pause] [confident] आज, five garments चुनिए। हर एक को, touch कीजिए। फिर fabric और care, एक line में, एक colleague को बताइए।"
+  },
+  "desai4": {
+   "voice": "iLpGCYkFnnGoa4bBSlqm",
+   "text": "[warmly] यह वाली। यह, मेरी बेटी को, अच्छी लगेगी। [pause] [warmly] यह, आज तक, किसी ने नहीं पढ़ा, बेटा।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Sir, इसका care label, मैं आपको, पढ़कर सुनाता हूँ।"
+  },
+  "nikhil3": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Sir, thirty degree पर, gentle wash। Bleach, मत कीजिए। और iron, medium रखिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] अगले दिन, शादी के बाद, घर से जाते time।"
+  },
+  "bride": {
+   "voice": "mg9npuuaf8WJphS6E0Rt",
+   "text": "[warmly] पापा, आपकी shirt, कितनी soft है।"
+  }
+ },
+ "sfx": {
+  "clothtouch": {
+   "text": "Fingers rub a piece of cotton cloth slowly between them, very close, soft dry fabric sound, no voices",
+   "seconds": 1.6
+  },
+  "canetap": {
+   "text": "A light walking cane taps twice on a smooth store floor, soft, no voices",
+   "seconds": 1.4
+  },
+  "weddingfar": {
+   "text": "An Indian family home after a wedding, evening: very soft distant shehnai, quiet anklets, soft air, no voices",
+   "seconds": 12
+  },
+  "textilemill": {
+   "text": "A textile mill far away: many weaving looms clacking softly in rhythm, distant, no voices",
+   "seconds": 5
+  }
+ },
+ "music": {
+  "priceandbrand": {
+   "text": "Light, confident, slightly too clever instrumental for a young salesman who knows every price, D major, 108 bpm. Muted guitar, pizzicato, soft claps, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  },
+  "eyesclosed": {
+   "text": "Sensitive, curious, warm instrumental: learning with closed eyes and fingertips, D major, 88 bpm. Kalimba, santoor touches, soft hand percussion, warm bass, gentle nylon guitar. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 78
+  },
+  "bidaai": {
+   "text": "Tender Indian farewell instrumental: a daughter leaves home after her wedding and hugs her father, D major with one minor turn, 66 bpm. Soft bansuri, felt piano, warm strings growing gently, a far shehnai at the end. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  }
+ }
+}

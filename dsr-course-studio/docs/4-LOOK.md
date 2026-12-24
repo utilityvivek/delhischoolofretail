@@ -8,7 +8,7 @@ Warm, clean, premium 3D, like a good animated film set in an Indian mall store. 
 
 ## Colour
 Paper `#F6F6F2`, ink `#17191E`, lime `#B9EA2B` (highlight on paper `#CDF85A`), red `#D9452F` for what is wrong, green `#2E9B57` for "approved".
-**Lime only shows where to look.** One lime thing at a time. Type: Bricolage Grotesque, very bold numbers.
+**Lime only shows where to look.** One lime thing at a time. A lime ring is always a full ring, in front of the thing: half hidden behind it, it looks like a mistake. Type: Bricolage Grotesque, very bold numbers.
 
 ## Camera
 - About 60% of the time we see the job as the employee sees it: hands, screens, papers. The rest is faces.
@@ -22,6 +22,8 @@ Paper `#F6F6F2`, ink `#17191E`, lime `#B9EA2B` (highlight on paper `#CDF85A`), r
 They must not cover the thing being shown. In our mixed language, in Latin letters.
 
 ## Small things that make it look wrong
+- An empty table that waits for its first card longer than half a second: show people or the thing itself until the word comes, then cut to the cards.
+- A name badge that differs from the others: everybody in the store wears lime band, our logo, name (`idb()` in `tex-fashion-1-7.mjs`).
 - An arm that ends in a straight cut: a hand never moves away from the edge it comes from.
 - An amount on a screen in the background that belongs to another scene.
 - A finger, a number or a label on Gandhi ji's face on a note.

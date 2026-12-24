@@ -1,0 +1,80 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शाम को, store में, एक security guard आया। [pause] [calm] और उसकी जेब में, हमारी ही, diamond ring थी। [pause] [warmly] सुबह, मोहन जी, अपनी बेटी के लिए, ring देखने आए थे। निखिल, उन्हें रोज़, good morning कहता है। [pause] [calm] उसने, two trays, एक साथ रख दीं। और count, नहीं किया। अपनों के सामने, count क्यों करना?"
+  },
+  "mohan": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[calm] निखिल बेटा, यह ring, सुबह eleven बजे से, मेरी जेब में है। [pause] [warmly] बेटा, एक glass पानी मिलेगा?"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] मोहन जी, आप तो, अपने हैं। आराम से देखिए।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] निखिल, पानी लेने के लिए मुड़ा। सिर्फ़, five seconds के लिए। [pause] [calm] शाम को, tray में, एक ring कम थी। [pause] [calm] निखिल ने, पूरे दिन के customers को, याद किया। और एक-एक पर, doubt किया। [pause] [calm] सिर्फ़ एक नाम, उसने, नहीं सोचा।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] मोहन जी, आपने?"
+  },
+  "mohan2": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[calm] Harpreet सर की permission से, बेटा। यह, एक drill थी। [pause] [calm] मैंने, कुछ नहीं किया। मैंने सिर्फ़, एक glass पानी माँगा। [pause] [warmly] आज आपने, कितने innocent लोगों पर doubt किया? सुबह count करते, तो किसी पर, नहीं करना पड़ता।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Count, doubt नहीं है। Count, सबको, doubt से बचाता है। [pause] [confident] Rule one। एक time पर, सिर्फ़ एक tray। [pause] [confident] Rule two। Three pieces दिखाए, तो बोलिए, three। वापस आए, तो फिर गिनिए। One, two, three। [pause] [confident] Rule three। Tray को, हर बार lock कीजिए। Tray open है, तो मुड़िए मत। [pause] [confident] Rule four। High-value set के लिए, two people। एक दिखाए, और एक count करे। [pause] [confident] आज, एक colleague को, three pieces दिखाइए। पूरे count के साथ।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] अगले दिन, मोहन जी, फिर आए।"
+  },
+  "nikhil3": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[confident] मोहन जी, three rings। One, two, three। [pause] [warmly] ज़रूर, मोहन जी। पहले, tray lock। फिर, पानी।"
+  },
+  "mohan3": {
+   "voice": "xZp4zaaBzoWhWxxrcAij",
+   "text": "[warmly] बेटा, एक glass पानी मिलेगा? [pause] [warmly] शाबाश, बेटा। अब, सच में, Anjali के लिए, ring दिखाइए।"
+  }
+ },
+ "sfx": {
+  "ringcounter": {
+   "text": "A small gold ring is put down on a wooden counter, one tiny clear metallic tick and a short roll, very close, dry, no voices",
+   "seconds": 0.9
+  },
+  "velvettray": {
+   "text": "A velvet jewellery tray is placed on a glass counter, soft muffled sound, close, no voices",
+   "seconds": 0.8
+  },
+  "traylock": {
+   "text": "The glass lid of a jewellery tray closes and a small key lock turns, soft thud and one clean click, close, dry, no voices",
+   "seconds": 1.2
+  },
+  "waterglass": {
+   "text": "Water is poured from a bottle into a glass, short, close, clean, no voices",
+   "seconds": 1.8
+  }
+ },
+ "music": {
+  "apnehain": {
+   "text": "Friendly, familiar, warm instrumental with a careless smile: two people who greet each other every day, G major, 100 bpm. Ukulele, pizzicato, light tabla, soft claps, whistling synth. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "kaunthaa": {
+   "text": "Quiet, tense, lonely underscore: one ring is missing and everybody could have it, E minor, 84 bpm. Low pizzicato, a thin glassy note, wood block like a clock, sub bass pulse. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "countandlock": {
+   "text": "Tidy, rhythmic, confident instrumental made of small clicks and plucks: count out, count back, lock, G major, 104 bpm. Marimba, muted guitar, claps, clicks, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 60
+  },
+  "sachmein": {
+   "text": "Warm, smiling finale: a guard is proud of a young man, G major, 90 bpm. Santoor and nylon guitar melody, soft dholak, warm strings, a charming short ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  }
+ }
+}

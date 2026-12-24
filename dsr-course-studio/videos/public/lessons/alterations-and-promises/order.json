@@ -1,0 +1,84 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रात के twelve बजे, इस mall में, सिर्फ़ एक machine चल रही थी। [pause] [calm] क्योंकि दिन में, किसी ने, एक customer से कहा था, कल मिल जाएगा। [pause] [warmly] जोशी जी, thirty-five years, postman रहे। सबको, letters देते रहे। और अब पहली बार, एक letter, उनके name पर आया। [pause] [warmly] Post office के function में, उन्हें, stage पर बुलाया गया था। [pause] [calm] देव ने, sleeve पर pin लगाई। और slip पर, सिर्फ़ इतना लिखा। Sleeve, one inch short। [pause] [calm] अगले दिन, five बजे, coat ready था। देव ने, उसे check नहीं किया।"
+  },
+  "joshi": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] बेटा, यह coat, कल शाम तक, मिल जाएगा?"
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Sure, sir। कल, five बजे। पक्का!"
+  },
+  "joshi2": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[calm] बेटा, left sleeve तो ठीक है। पर right sleeve, छोटी हो गई। [pause] [warmly] मेरा left shoulder, थोड़ा नीचे है, बेटा। Thirty-five years, letters का bag, इसी पर था।"
+  },
+  "master": {
+   "voice": "zT03pEAEi0VHKciJODfn",
+   "text": "[calm] Slip पर, side नहीं लिखी थी। मैंने, दोनों sleeves, कर दीं।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Function में, सिर्फ़ one hour था। और कपड़ा, एक बार cut हो जाए, तो वापस नहीं आता।"
+  },
+  "master2": {
+   "voice": "zT03pEAEi0VHKciJODfn",
+   "text": "[warmly] मैंने, cut नहीं किया था, बेटा। सिर्फ़, अंदर fold किया था। Ten minute, दीजिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Alteration में, पहले pin लगाइए, और measure कीजिए। फिर, customer के सामने, repeat कीजिए। [pause] [confident] फिर, slip पूरी लिखिए। Name, phone number, garment, कौन सी side, कितने inch, और date। [pause] [confident] Date वही दीजिए, जो आप keep कर सकें। पहले tailor से पूछिए। फिर, promise कीजिए। [pause] [confident] और customer के आने से पहले, एक person, slip से, garment को check करे। और अपना name लिखे। [pause] [confident] आज, एक alteration slip, पूरी fill कीजिए। एक भी detail, missing नहीं होनी चाहिए।"
+  },
+  "dev2": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Sir, सिर्फ़ left sleeve, one inch छोटी होगी। Right sleeve, same रहेगी। सही है?"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उस शाम, stage पर, जोशी जी के coat की, दोनों sleeves, बिल्कुल सही थीं। [pause] [warmly] और अब देव, हर promise से पहले, master जी से पूछता है।"
+  },
+  "dev3": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Master जी, यह, कल तक, हो जाएगा?"
+  },
+  "master3": {
+   "voice": "zT03pEAEi0VHKciJODfn",
+   "text": "[warmly] परसों, बेटा। आज मैं, time पर, घर जा रहा हूँ।"
+  }
+ },
+ "sfx": {
+  "sewing": {
+   "text": "An old sewing machine runs at night in a quiet room: steady stitching for four seconds, stops, then runs again, close, warm, no voices",
+   "seconds": 8
+  },
+  "pinsleeve": {
+   "text": "A small tailor pin is pushed into thick fabric, tiny soft sound, close, no voices",
+   "seconds": 0.7
+  },
+  "sewstop": {
+   "text": "A sewing machine slows down and stops, one soft click of a small lamp switch, no voices",
+   "seconds": 1.8
+  },
+  "steampress": {
+   "text": "A tailor steam iron presses a wool sleeve once, short soft hiss, no voices",
+   "seconds": 1.6
+  }
+ },
+ "music": {
+  "kalmiljaayega": {
+   "text": "Night mood that becomes light and busy: a promise is made too quickly, C major, 96 bpm. Soft clockwork pizzicato like a sewing machine, muted guitar, clarinet very soft, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 48
+  },
+  "foldednotcut": {
+   "text": "Quiet, worried, then hopeful instrumental, A minor to C major, 72 bpm. Felt piano, soft cello, one warm harmonium chord. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  },
+  "slipcomplete": {
+   "text": "Orderly, warm, optimistic instrumental like careful stitching, C major, 98 bpm. Marimba, plucked strings, soft claps, round bass, a gentle ending in which everybody goes home. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 84
+  }
+ }
+}
