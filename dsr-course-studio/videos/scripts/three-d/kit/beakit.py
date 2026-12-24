@@ -127,12 +127,15 @@ def one_(who, moods, place, arms=('down', 'down'), z=1.38, lens=100, hold=None, 
     s = S_(); place(); a = folk(who, (x, 0, 0), yaw, arms=arms, full=full); hold and hold(a); a['look'] = look_ or 0.; look((0, cam_y, 1.42), (x * .7 if tx is None else tx, 0, z), lens, (.1, -.45, 1.5), 1.1); s.background(width); s.person(a, speak, moods); extra and extra(s, a); s.run(ONLY)
 def daym(who, moods, **k): one_(who, moods, day_, **k)   # one face in daylight
 def day2(l, r, ml, mr, **k): two_(l, r, ml, mr, place=lambda: (day_(),), **{**dict(tgt=.98, lens=70, dx=1.02, yaw=(26, -26), al=('down', 'down'), ar=('down', 'down')), **k})
+def alive_(o): # is this thing still there? (the head is built again for every state)
+    try: return bool(o.name)
+    except ReferenceError: return False
 def mix2(who, sets, place=day_, yaw=-34, cam=((0, -6.6, 1.22), (.075, 0, 1.225)), lens=232, extra=None): # the lower half of a face, very close: what is painted on it changes. sets: name -> paint
     global iso, STK
     i0 = iso; iso = lambda fn, lo, hi, step: i0(fn, lo, hi, .0062 if step == .0125 else step); STK = 13.   # so close, the skin needs four times as many points
     s = S_(); place(); LOOK[who]['makeup'] = None; a = folk(who, (0, 0, 0), yaw); keep = [o for o in kids(a['R']) if not o.name.startswith('head')]
     def do(f): LOOK[who]['makeup'] = f; a['talk'](0., 0., .45)
-    do(None); look(*cam, lens, (.12, -.42, 1.2), 2.2); extra and extra(s, a); s.background(1920); [s.state(n, keep, (lambda f=f: do(f))) for n, f in sets.items()]; s.run(ONLY)
+    do(None); keep = [o for o in keep if alive_(o)]; look(*cam, lens, (.12, -.42, 1.2), 2.2); extra and extra(s, a); s.background(1920); [s.state(n, keep, (lambda f=f: do(f))) for n, f in sets.items()]; s.run(ONLY)
 def gripped(a, o, P, s=1, at=(.095, .0, -.030)): wr, x, n = [np.array(q, float) * (s, 1, 1) for q in P[:3]]; inhand(o, wr, x, n, s, at, a['R']); return o   # a thing with a handle (it stands along z) in a closed hand
 HM = ((.430, -.610, .200), (-.62, -.62, .20), (.10, .20, .97), 'fist')   # a hand mirror held up
 def ontop(h, pts, cols, size=(.036, .088)): # swipes of foundation on the back of a hand that lies on the table: exactly on the skin
@@ -212,3 +215,38 @@ def toffee(loc, k=1., yaw=0, c='#D8392B', parent=None): # a sweet in its paper
     for o in g.children:
         if o.name.startswith('tfe'): s = 1 if o.rotation_euler[1] > 0 else -1; o.location = (s * .078, 0, 0)
     [ribbon([(x, -.063 * math.cos(q), .059 * math.sin(q)) for q in np.linspace(-1.3, 1.3, 9)], .014, M('tfg', '#F2CB6E', .3, .5), g, .003) for x in (-.034, .034)]; return g
+# ---- lesson 5: New Year's Eve in the mall
+def crowd_(P, y0=0., seed=5, k=1.): # people seen from behind: (x, y, height)
+    r_ = np.random.RandomState(seed); C = ['#B5473C', '#2F6F8F', '#D79A3C', '#6A4C8C', '#3F7F5F', '#C46A8A', '#40506E', '#8A5A3C']; H_ = ['#17110E', '#241814', '#0F0D0E', '#3A2A22']; S_K = [M('skin%d' % i, SKINS[i], .47, .06, sss=.25, blend=1) for i in (0, 1, 2, 4)]
+    for i, (x, y, z) in enumerate(P):
+        c = M('crb' + C[(i * 3 + seed) % 8], C[(i * 3 + seed) % 8], .85, sheen=.3, bumps=CLOTH); h = M('crh' + H_[i % 4], H_[i % 4], .5, sheen=.25, bumps=((60, 60, 10, .35, .02),)); q = S_K[(i * 2 + 1) % 4]; w = .92 + .16 * r_.rand()
+        blob((x, y, z - 1.62 * k), (.60 * w * k, .36 * k, 1.02 * k), c, None, seg=32, rings=20); tube([(x, y, z - .78 * k), (x, y - .01, z - .45 * k)], .16 * k, q, None, res=6); blob((x, y - .05 * k, z), (.440 * k, .420 * k, .480 * k), h, None, seg=36, rings=24); [blob((x + s_ * .435 * k, y, z - .08 * k), (.060 * k, .085 * k, .110 * k), q, None, seg=16, rings=10) for s_ in (-1, 1)]
+        if i % 3 == 1: blob((x, y - .20 * k, z + .46 * k), (.19 * k,) * 3, h, None, seg=24, rings=16)   # a bun
+        if i % 3 == 2: blob((x, y - .10 * k, z - .46 * k), (.40 * k, .33 * k, .52 * k), h, None, seg=30, rings=18)   # long hair
+def bunch(loc, k=1., seed=1): # balloons
+    r_ = np.random.RandomState(seed); [(blob((loc[0] + dx * k, loc[1] + dy * k, loc[2] + dz * k), (.26 * k, .26 * k, .31 * k), M('bln' + c, c, .18, .6), None, seg=30, rings=20), tube([(loc[0] + dx * k, loc[1] + dy * k, loc[2] + (dz - .30) * k), (loc[0], loc[1], loc[2] - 1.5 * k)], .006, M('blt', '#E9E2D4', .6), None, res=2)) for c, dx, dy, dz in (('#D8392B', -.26, 0, .0), ('#F2B632', .22, .1, .10), ('#3E8FC0', .0, -.05, .42), ('#CCF958', -.02, -.18, -.14))]
+def mall_(file='be5_s10pm', night=1.): # the big hall of the mall: a stage, a screen, a clock
+    y = 7.2; mesh('fl', [(-20, -14, FLOOR), (20, -14, FLOOR), (20, y + 3, FLOOR), (-20, y + 3, FLOOR)], [(0, 1, 2, 3)], M('mfn', '#8C86A8', .18, .4), None, False); box('mb', (40, .2, 22), (0, y + 2.4, 5), M('mbn', '#2C2750', .9), 0)
+    for q in (-1, 1): # two floors with shops
+        for z in (1.2, 4.6): box('mfl', (6.6, 5.0, .34), (q * 9.6, y - 1.2, z), M('mfe', '#D9CDE6', .6), .02); [box('mrl', (6.6, .04, .05), (q * 9.6, y - 3.72, z + h_), M('mrs', '#C9CDD8', .3, .5, metal=.8), 0) for h_ in (.42, .74, 1.05)]; m = M('msh', '#FFD9A0', .6); glow(m, 1.5); box('msw', (5.6, .1, 1.9), (q * 9.6, y + 1.2, z + 1.45), m, 0); m2 = M('msh2', '#8FB8FF', .6); glow(m2, 1.1); box('msw', (2.0, .1, 1.7), (q * 8.2, y + 1.1, z + 1.40), m2, 0)
+        lm_ = M('mls', '#FFE2A0', .4); glow(lm_, 7); [blob((q * (6.4 + .55 * i), y - 3.75, z - .22 - .10 * math.sin(i * 1.4) ** 2), (.05,) * 3, lm_, None, seg=10, rings=6) for z in (1.2, 4.6) for i in range(12)]
+    box('stf', (9.4, 3.4, .9), (0, y, FLOOR + .45), M('stf', '#3B2F63', .5, .3), .04); m = M('stl', '#FF7FA0', .5); glow(m, 4.); box('stl', (9.42, .06, .09), (0, y - 1.72, FLOOR + .80), m, 0); c = card('scr', 6.4, 3.2, screen('scr', file, .95), None, .02, .05); c.location = (0, y + .8, 2.75); [setattr(q.inputs['Specular IOR Level'], 'default_value', .06) for q in MATS['scr'].node_tree.nodes if q.type == 'BSDF_PRINCIPLED']; box('scf', (6.62, .12, 3.42), (0, y + .88, 2.75), BLACK, .03)
+    tr = M('trs', '#4A4470', .4, .4); [box('trs', q, p, tr, .02) for q, p in (((9.8, .16, .16), (0, y - .2, 5.05)), ((.16, .16, 7.4), (-4.85, y - .2, 1.35)), ((.16, .16, 7.4), (4.85, y - .2, 1.35)))]
+    for i, (x, c_) in enumerate(((-3.9, '#FF7FA0'), (-2.3, '#7FE0FF'), (-.75, '#FFD76A'), (.75, '#CCF958'), (2.3, '#FF7FA0'), (3.9, '#7FE0FF'))): m = M('spt' + c_, c_, .4); glow(m, 9.); o = lathe('spt', [(.10, .22), (.20, 0), (0, 0)], M('spb', '#1B1A2C', .4), None, 28); o.location = (x, y - .3, 4.78); blob((x, y - .32, 4.76), (.17, .17, .05), m, None, seg=20, rings=8); area((x, y - .5, 4.6), (x * .5, y - .4, FLOOR + 1), .5, 60 * night, c_)
+    bunch((-4.1, y - 1.6, .55), 1.25, 1); bunch((4.1, y - 1.6, .55), 1.25, 2); area((-3.4, -4.4, 5.2), (0, 1.0, 0), 3.0, 330 * night, '#C9B8FF'); area((4.0, -3.6, 3.4), (0, 0, 0), 2.6, 170 * night, '#FFC79A'); area((0, y - 2.4, 3.2), (0, 0, .4), 4., 260 * night, '#8E9CFF', 2.4); world(.26, '#8E86C8')
+def tcar_(s=None): pass
+RUNA = ((.565, -.70, .30), (-.20, -.50, .84), (.95, -.16, .10), 'fist'); RUNB = ((.660, .10, -.06), (.10, -.46, -.88), (.98, .0, .10), 'fist')
+def runner(who, loc, yaw, jar=None, lean=7.): # somebody who runs: fn(u) for s.seq, u goes 0..1 (from one step to the other)
+    R0 = folk(who, loc, yaw, arms=('down', 'down'), full=True); R = R0['R']; L = LOOK[who]; R.rotation_mode = 'XYZ'; J = [None]
+    def fn(u):
+        k = -math.cos(math.pi * u); [bpy.data.objects.remove(o, do_unlink=True) for o in list(R.children) if o.name.split('.')[0] in ('leg', 'shoe', 'sole')]; legs(R, L, .98 * k, 0.); R.location = (loc[0], loc[1], loc[2] + .10 * (1 - k * k)); R.rotation_euler = (math.radians(lean), 0, math.radians(yaw + 3.5 * k)); t = (1 + k) / 2; R0['pose'](RUNA, RUNB, 0., 0., None, None) if False else R0['pose'](*[tuple(tuple(np.array(a) + (np.array(b) - np.array(a)) * q) for a, b in zip(RUNA[:3], RUNB[:3])) + ('fist',) for q in (1 - t, t)])
+        R0['H'].rotation_euler = (math.radians(-lean * .8), 0, math.radians(-3 * k))
+    fn(0.); return R0, fn
+def green_(clock=(10, 0), jar=None): # the green room behind the stage: a mirror with bulbs, a table
+    y = 2.6; box('w', (26, .1, 14), (0, y + .05, 1.6), M('grw', '#A9707C', .9), 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, y, FLOOR), (-15, y, FLOOR)], [(0, 1, 2, 3)], M('grf', '#7A5A52', .4, .2), None, False); box('mrf', (3.5, .10, 2.5), (.55, y - .05, 1.35), M('mrfr', '#F4EAD9', .5, .2), .06); box('mrg', (3.0, .04, 2.0), (.55, y - .12, 1.35), M('vmir2', '#C9B4BE', .15, .6, metal=.35), .02); m = M('vbl', '#FFE9BE', .4); glow(m, 6.)
+    [blob(p, (.095,) * 3, m, None, seg=20, rings=12) for p in [(.55 - 1.62 + .54 * i, y - .16, 1.35 + q * 1.12) for i in range(7) for q in (-1, 1)] + [(.55 + q * 1.62, y - .16, .55 + .53 * i) for i in range(4) for q in (-1, 1)]]
+    box('gtb', (5.2, 1.0, .10), (.55, y - .62, -.18), OAK, .02); [box('gtl', (.10, .8, 2.2), (.55 + q * 2.4, y - .60, -1.30), OAK, .01) for q in (-1, 1)]; clock and wclock((-2.55, y - .08, 1.95), 1.05, 0, *clock); [lipt((-.95 + .22 * i, y - .55, -.13), c_, .9) for i, c_ in enumerate(('#B5303C', '#D9707A'))]; vase_((2.4, y - .60, -.13), .9)
+    box('rk1', (1.9, .05, .05), (-3.3, y - .55, 1.05) if not clock else (3.9, y - .55, 1.45), STEEL, .01) if False else None
+    area((-2.6, -4.2, 3.0), (0, 0, 1.2), 1.9, 235, '#FFEBD0'); area((3.4, -3.4, 1.6), (0, 0, 1.0), 2.4, 85, '#FFD2C4'); area((.55, 2.0, 1.7), (0, 0, 1.3), 1.8, 90, '#FFE3B4'); area((0, -1.0, 5.2), (0, 2.6, 1.0), 4, 210, '#FFE9D0', 2.2); world(.34, '#F0DCD4')
+def vase_(loc, k=1.): # flowers in a glass
+    g = empty('vas'); g.location = loc; g.scale = (k,) * 3; lathe('vs1', sm([(0, 0), (.13, 0), (.17, .10), (.13, .30), (.10, .42), (.13, .47)], 5), M('vsm', '#E9E2F2', .15, .7), g, 48); O_ = [M('mg%d' % i, c, .8, sheen=.5, bumps=((40, 40, 40, .6, .02),)) for i, c in enumerate(('#F2A7B8', '#F7E3D2', '#D9566E'))]; [tube([(0, 0, .30), (dx * .6, dy, z - .06), (dx, dy, z)], .012, M('stm', '#5E8A54', .7), g, res=4) and None or blob((dx, dy, z), (.125, .115, .11), O_[i % 3], g, seg=20, rings=12) for i, (dx, dy, z) in enumerate(((-.20, 0, .72), (.02, -.06, .86), (.22, .02, .70), (-.08, .06, .98), (.14, .08, .92)))]; return g
