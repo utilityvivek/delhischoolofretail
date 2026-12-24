@@ -25,6 +25,7 @@ A lawyer should confirm the points on returns. "Changed mind" is always the stor
 ## New in the kit
 - `heater()`, `saree()`, `samosa()`, `plate_()`, `fridge()`, `earphone()` (a phone or a receiver at the ear), `REACH` and `BADGE` arm poses, `man_()` with a phone that shows the picture he films: all in `dcb1..7.py`, common part at the top.
 - `dict(k='rec', on=..., **{'from': 12})` in the edit draws the recording frame of a phone (corner marks, red dot, running seconds).
+- **Running** (`run4` in `dcb4.py`): `stride(k)` poses legs and arms for one whole step cycle, photographed as 12 bodies; in the edit `{**G('r', line, None, -3, dur=.1), 'loop': 1.55}` repeats it 1.55 times a second and lets the body bounce a little. A frozen running pose looks wrong.
 - `solo_()`: electronics store with the poster on the left, for one person in the middle, so that no head hides the poster.
 - A phone lying on a table (`pho2` in `dcb2.py`) has a blank screen: draw pages of 620 x 1300 and lay them on with `PH_`.
 
@@ -38,3 +39,7 @@ A lawyer should confirm the points on returns. "Changed mind" is always the stor
 - Two laptops share one material: give the one in front its own copy before you change its screen.
 - Music with sharp finger snaps clips even when it is quiet: run it once through a compressor.
 - Meera already buys at DSR Shoes in the AI course, so she cannot be "a new customer" there.
+- A person keeps the light in which they were photographed: a room with the heater on and the same room with the heater off need two shots (`war4`, `cof4`).
+- A lesson that says a sign has no legal weight must not show that sign in its happy ending.
+- `state()` in a scene with a person: give it a list without the person's parts, or it fails after the person has been photographed.
+- In the player, a zoom above 1.10 grows as one flat picture (`flat` in `Shots.tsx`), so hands and the things on a table stay together. For product close-ups use about 1.13 with the origin at the bottom, so that no face is cut in half.

@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] तीन दिन तक, स्नेहा का phone, उनके सामने रखा रहा। खाने के time भी। Office की meeting में भी। [pause] [serious] क्योंकि एक store ने कहा था। हम, आपको call करेंगे। [pause] [calm] Monday को, स्नेहा का नया laptop, charge नहीं हो रहा था। रितु ने, पूरी बात सुनी। Sorry भी कहा। और फिर, एक छोटी सी line बोली। [pause] [calm] रितु ने सोचा, call, निखिल करेगा। निखिल ने सोचा, call, रितु करेगी। और तीन दिन तक, दोनों ने, यही सोचा।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Don't worry, Ma'am. हम आपको call करेंगे।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[serious] Laptop ख़राब होना, छोटी बात थी। किसी का call न आना, बड़ी बात थी।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] रितु, आपने कहा, हम call करेंगे। हम में से, कौन?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] सारी problem, इसी एक word में थी। हम। जब सब responsible होते हैं, तो कोई responsible नहीं होता।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, हर complaint में, पाँच steps याद रखिए। Step one. पहले, ख़ुद को calm कीजिए। एक गहरी साँस। Customer आपसे नहीं, problem से नाराज़ है। [pause] [confident] Step two. पूरी बात सुनिए। यह डर मत रखिए, कि यह बहुत लंबा चलेगा। Doctors पर एक study हुई। जब doctor बीच में नहीं बोले, तो सौ में से अठहत्तर patients ने, दो minute के अंदर, अपनी बात पूरी कर ली। [pause] [confident] Step three. परेशानी के लिए, sorry कहिए। गलती किसकी है, यह बाद में देखेंगे। [pause] [confident] Step four. Problem solve कीजिए। या बताइए, कौन करेगा, और कब तक। नाम के साथ। और time के साथ। [pause] [confident] और step five. बाद में पूछिए, कि सब ठीक है या नहीं।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[confident] स्नेहा जी, मैं, रितु, कल शाम पाँच बजे तक, ख़ुद आपको call करूँगी। [pause] [calm] स्नेहा जी, part अभी नहीं आया। कल दोपहर, बारह बजे तक आएगा। मैं, सवा बारह बजे, आपको फिर call करूँगी।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले दिन, शाम के पाँच बजे। Laptop का part, अभी तक नहीं आया था। रितु के पास, बताने के लिए, कोई अच्छी news नहीं थी। [pause] [calm] आप होते, तो call करते? [pause] [warmly] उस call से, laptop ठीक नहीं हुआ था। पर भरोसा, ठीक हो गया था।"
+  },
+  "sneha2": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] Thank you, रितु. अब मैं, phone देखना बंद कर सकती हूँ।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपने colleague के साथ, role play कीजिए। एक customer, और एक staff. पाँचों steps, पूरे कीजिए। और step four में, अपना नाम और time, ज़रूर बोलिए। [pause] [warmly] हम call करेंगे। यह, सिर्फ़ एक line है। मैं, पाँच बजे तक call करूँगी। यह, एक promise है।"
+  }
+ },
+ "sfx": {
+  "phonebuzz": {
+   "text": "a mobile phone vibrates twice on a wooden table, close, no voices",
+   "seconds": 1.2
+  },
+  "breath": {
+   "text": "one calm slow breath out, soft, close, no voice",
+   "seconds": 1.4
+  }
+ },
+ "music": {
+  "waiting": {
+   "text": "Instrumental, no vocals. Waiting for a call that does not come: sparse electric piano, muted bass, soft ticking percussion, in B minor, 80 bpm. Restless and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "fivesteps2": {
+   "text": "Instrumental, no vocals. Five clear steps: clean soft beat, plucked synth, warm bass, in D major, 100 bpm. Organised and hopeful. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 58
+  },
+  "promisekept": {
+   "text": "Instrumental, no vocals. A promise is kept: piano, light strings, soft hand percussion, in D major, 88 bpm. Quiet pride, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

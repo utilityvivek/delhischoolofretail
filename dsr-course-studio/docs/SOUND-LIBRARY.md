@@ -2,6 +2,14 @@
 
 In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` and `hit("name", ...)`. Written by `tools/library.py`.
 
+## after-customer
+
+- music **onestar** (56 s): Instrumental, no vocals. One star at eleven at night: soft electric piano, low bass, light clock-like percussion, in G minor, 84 bpm. Uneasy and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fourthings** (56 s): Instrumental, no vocals. Four things to finish the job: clean soft beat, marimba, warm bass, in B flat major, 100 bpm. Clear and organised. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **shereadit** (56 s): Instrumental, no vocals. A new customer walks in because of an honest answer: acoustic guitar, soft piano, light strings, in B flat major, 86 bpm. Warm and surprised, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **starpop**: one soft low digital notification at night, short, clean
+- effect **waterglass**: water is poured into a glass, close, calm, no voices
+
 ## ai-can-cannot
 
 - music **nineforty** (50 s): Instrumental, no vocals. Night outside a closed store and a question: soft electric piano, muted bass, light clock-like percussion, in D minor, 92 bpm. Curious and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.
@@ -86,6 +94,14 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **beep3**: three short clean electronic warning beeps of a fridge thermometer, close, no voices
 - effect **airback**: cold air starts to flow again in a supermarket fridge, soft fan spinning up, no voices
 
+## crosses-line
+
+- music **onesecond** (64 s): Instrumental, no vocals. One second that decides everything: low pulse, soft ticking, tense strings, in C minor, 92 bpm. Suspense, controlled, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **teamsignal** (62 s): Instrumental, no vocals. A team that understands without words: steady deep beat, warm synth bass, light strings, in C minor turning to E flat major, 96 bpm. Safe and strong. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **quietpride** (56 s): Instrumental, no vocals. Quiet pride after a hard evening: piano, warm strings, soft beat, in E flat major, 84 bpm. Dignified, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **recstart**: a phone starts recording a video, one short soft digital tone, clean
+- effect **twosteps**: two calm steps back in shoes on a store floor, close, no voices
+
 ## customer-line
 
 - music **bluefile** (40 s): Instrumental, no vocals. A small riddle inside a shop: playful muted marimba and bass clarinet, light shaker, in G minor, 96 bpm. Mysterious but light. Starts immediately at full level, no silent intro, steady volume, gentle ending.
@@ -136,6 +152,14 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **rain**: steady monsoon rain falling on a city street heard from just inside a shop door, soft and even, no thunder, no voices
 - effect **umbrella**: an umbrella opens with a soft quick fabric snap and click, close, clean, no voices
 - effect **timer**: a phone timer finishes with three short soft digital beeps, close, clean
+
+## five-steps
+
+- music **waiting** (56 s): Instrumental, no vocals. Waiting for a call that does not come: sparse electric piano, muted bass, soft ticking percussion, in B minor, 80 bpm. Restless and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fivesteps2** (58 s): Instrumental, no vocals. Five clear steps: clean soft beat, plucked synth, warm bass, in D major, 100 bpm. Organised and hopeful. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **promisekept** (56 s): Instrumental, no vocals. A promise is kept: piano, light strings, soft hand percussion, in D major, 88 bpm. Quiet pride, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **phonebuzz**: a mobile phone vibrates twice on a wooden table, close, no voices
+- effect **breath**: one calm slow breath out, soft, close, no voice
 
 ## food-complaint
 
@@ -252,6 +276,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **locker**: Metal staff locker door unlatched and swung open, light, close-mic
 - effect **stamp**: Rubber stamp pressed firmly once on paper on a wooden desk
 
+## real-want
+
+- music **onesentence** (58 s): Instrumental, no vocals. One sentence, three meanings: pizzicato strings, soft clock-like percussion, clarinet, in E minor, 100 bpm. A curious puzzle, light, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **threeneeds** (56 s): Instrumental, no vocals. Learning to look closely at people: marimba, soft beat, warm bass, in G major, 100 bpm. Clear and friendly. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **eveningtea** (58 s): Instrumental, no vocals. Evening tea across two continents: warm piano, soft strings, a little santoor, in G major, 76 bpm. Tender and warm, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **kettleset**: a steel electric kettle is set down on a wooden counter, close, no voices
+- effect **cabhorn**: a small city cab honks twice, short, outside a store, distant, no voices
+- effect **kettleboil**: an electric kettle comes to a boil and clicks off, close, cosy, no voices
+
 ## report-to-actions
 
 - music **paperchit** (50 s): Instrumental, no vocals. A small note on a door, late at night: music box with soft piano, in A major, 72 bpm. Tender, a little sad. Starts immediately at full level, no silent intro, steady volume, gentle ending.
@@ -268,6 +301,14 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **laugh**: a small group of five young colleagues share a short natural laugh in a room, medium distance, ends quickly, no words
 - effect **chit**: a small folded paper slip is unfolded, close, clean, dry paper, no voices
 - effect **leave**: a soft low digital blip as someone leaves a chat, short, clean, slightly sad
+
+## return-law
+
+- music **runningafter** (64 s): Instrumental, no vocals. Running after somebody in a mall, then a desk with five cases: quick light percussion, plucked bass, staccato strings, in E minor, 112 bpm. Lively and curious. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **lawandpolicy** (60 s): Instrumental, no vocals. Law and policy made simple: steady soft beat, muted guitar, warm synth pad, in G major, 98 bpm. Calm, sure and clear. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **coldnight** (50 s): Instrumental, no vocals. A cold night, a warm room: soft piano, strings, light bells, in G major, 78 bpm. Warm and relieved, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **runsteps**: one person runs in shoes on a shiny mall floor, a few quick steps, no voices
+- effect **stampdesk**: a rubber stamp is pressed on paper, one time, close, no voices
 
 ## returns-without-a-fight
 
@@ -303,6 +344,13 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **bagdrop**: A plastic bottle gently placed inside a stiff paper shopping bag, soft paper rustle and light thud, close-mic
 - effect **papers**: Thick stack of paper receipts squared and tapped twice on a wooden desk, close-mic
 - effect **error**: Single soft low muted wooden knock, gentle negative cue, short, dry
+
+## say-no
+
+- music **oneword** (62 s): Instrumental, no vocals. A playful bet between colleagues: finger snaps, walking bass, light brass, soft brushes, in F major, 112 bpm. Fun and stylish, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **thesaree** (62 s): Instrumental, no vocals. A saree for a wedding that will not happen: solo sitar with soft piano and strings, in D minor, 70 bpm. Gentle and respectful, not tragic. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **samosabill** (50 s): Instrumental, no vocals. He lost the bet with a smile: finger snaps, warm bass, light guitar, soft claps, in F major, 104 bpm. Cheerful and human, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **samosa**: a paper bag with fresh crisp snacks is opened and put on a table, close, no voices
 
 ## shelf-ready
 
@@ -380,6 +428,13 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **scalebeep**: a shop weighing scale gives one short clean confirmation beep, close, no voices
 - effect **labelprint**: a small label printer prints one short sticker, close, no voices
 - effect **cashew**: a handful of cashew nuts falls into a plastic box, close, dry, no voices
+
+## words-help
+
+- music **therecording** (56 s): Instrumental, no vocals. Listening to a recording of yourself: low synth pulse, glassy piano, light tension, in A minor, 86 bpm. Suspense, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **betterwords** (54 s): Instrumental, no vocals. Better words, one after another: soft claps, ukulele, round bass, in C major, 104 bpm. Bright and encouraging. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **askedabout** (60 s): Instrumental, no vocals. Somebody finally asked: soft piano, warm cello, gentle brushes, in C major, 78 bpm. Kind and sincere, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **playclick**: a play button of a recorder is clicked, one short soft click, close, no voices
 
 ## first-customer
 

@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सिमरन ने, एक customer को, return के लिए मना किया। [pause] [serious] और ठीक चार minute बाद, वो उसी customer के पीछे, mall में दौड़ रही थी। [pause] [calm] Return desk पर, यह सिमरन का, पहला दिन था। हरप्रीत सर ने, चार सवाल दिए थे। Bill है? Product कैसा है? Reason क्या है? और date क्या है? [pause] [confident] Case one. Kettle, on नहीं होती। Bill है। तीन दिन पुरानी है। जवाब, yes. [pause] [confident] Case two. Kurta का colour, पसंद नहीं आया। Tag लगा है। Store की exchange policy, सात दिन की है। आज, पाँचवाँ दिन है। Yes. [pause] [confident] Case three. Shirt, use हो चुकी है। और customer का, सिर्फ़ मन बदला है। No. [pause] [confident] Case four. आठ हज़ार का speaker, ख़राब है। पर सिमरन, सिर्फ़ दो हज़ार तक, approve कर सकती है। तो जवाब है, ask. यानी, supervisor से पूछिए। [pause] [calm] और फिर आया, case five. एक room heater. बारह दिन पुराना। [pause] [serious] वो बिना कुछ कहे, heater लेकर चली गईं।"
+  },
+  "mrssharma": {
+   "voice": "wSMP2ehaozb5I36yi8vg",
+   "text": "[calm] बेटा, यह heater, थोड़ी देर में बंद हो जाता है। रात को, बहुत ठंड लगती है।"
+  },
+  "simran": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[calm] Sorry Ma'am. Exchange, सिर्फ़ सात दिन तक होता है। और यहाँ, लिखा भी है। No refund."
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] सिमरन, आपने date पूछी। Reason पूछा?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] Heater, उन्हें नापसंद नहीं था। Heater, defective था। Bill पर, defective product के लिए, कोई time लिखा ही नहीं था। इसीलिए, सिमरन दौड़ रही थी।"
+  },
+  "simran2": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[serious] Ma'am, please रुकिए। गलती मेरी थी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] यह difference, हमेशा याद रखिए। Customer का मन बदल जाए, तो store की policy. Product defective हो, तो law. [pause] [confident] Consumer Protection Act के हिसाब से, defective product, bill पर लिखे time के अंदर, वापस लेने से, मना नहीं कर सकते। Bill पर time न लिखा हो, तो तीस दिन। [pause] [confident] और वो sign? Government की Consumer Handbook कहती है, कि No refund, या No exchange का sign, ख़ुद एक unfair trade practice है। Law में, उसका कोई weight नहीं। [pause] [confident] Customer, National Consumer Helpline, 1915 पर, call भी कर सकते हैं। [pause] [confident] तो हर return पर, चार सवाल। और फिर, तीन में से, एक जवाब। Yes. No, पर politely, और दूसरे option के साथ। या ask, जब doubt हो, या amount आपकी limit से ज़्यादा हो।"
+  },
+  "mrssharma2": {
+   "voice": "wSMP2ehaozb5I36yi8vg",
+   "text": "[warmly] बेटा, आप इतनी दूर, सिर्फ़ इस heater के लिए, दौड़कर आईं?"
+  },
+  "simran3": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[warmly] Ma'am, रात को, बहुत ठंड होती है।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Supervisor के approval के बाद, नया heater, उसी शाम, उनके घर पहुँचा।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, छह return cases लिखिए। हर एक के सामने, yes, no, या ask. और अपने supervisor से पूछिए, कि आप ख़ुद, कितने रुपए तक, approve कर सकते हैं। [pause] [warmly] Date बताती है, कि product कब बिका था। Reason बताता है, कि customer वापस क्यों आए हैं।"
+  }
+ },
+ "sfx": {
+  "runsteps": {
+   "text": "one person runs in shoes on a shiny mall floor, a few quick steps, no voices",
+   "seconds": 2.4
+  },
+  "stampdesk": {
+   "text": "a rubber stamp is pressed on paper, one time, close, no voices",
+   "seconds": 0.6
+  }
+ },
+ "music": {
+  "runningafter": {
+   "text": "Instrumental, no vocals. Running after somebody in a mall, then a desk with five cases: quick light percussion, plucked bass, staccato strings, in E minor, 112 bpm. Lively and curious. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 64
+  },
+  "lawandpolicy": {
+   "text": "Instrumental, no vocals. Law and policy made simple: steady soft beat, muted guitar, warm synth pad, in G major, 98 bpm. Calm, sure and clear. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 60
+  },
+  "coldnight": {
+   "text": "Instrumental, no vocals. A cold night, a warm room: soft piano, strings, light bells, in G major, 78 bpm. Warm and relieved, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}

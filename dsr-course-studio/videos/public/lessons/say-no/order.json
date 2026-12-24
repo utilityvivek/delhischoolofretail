@@ -1,0 +1,76 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] आज, रोहित को, एक word बोलना मना है। नहीं। [pause] [calm] रोहित जीत गया, तो team के samose, हरप्रीत सर की तरफ़ से। हार गया, तो रोहित की तरफ़ से। [pause] [calm] पहला customer, उसका दोस्त था। अर्जुन। [pause] [calm] Extra discount, मना हो गया। और दो shirts, बिक भी गईं।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] रोहित, customer को मना करना हो, तो कीजिए। पर यह word बोले बिना। शाम तक।"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[warmly] रोहित, दोस्त के लिए, थोड़ा extra discount?"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] अर्जुन, जो offer सबके लिए है, वो आपको ज़रूर मिलेगा। दो shirts पर, दस percent. मैं अभी दिखाता हूँ। [pause] [warmly] Sir, इसकी fitting, मैं आज ही ठीक करवा सकता हूँ। Shirt use हो चुकी है, इसलिए refund, policy से बाहर है। Alteration करवा दूँ, या आपको नया size दिखाऊँ?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] क्योंकि रोहित ने, पहले वो बताया, जो हो सकता है। यही, step one है। [pause] [calm] दोपहर को, एक customer, use की हुई shirt का, refund लेने आए। [pause] [confident] Step two. वजह, सिर्फ़ एक line में। Step three. दो options दीजिए। अब choice, customer की है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] शाम के सात बजे तक, रोहित जीत रहा था। और तब, मीरा आईं। हाथ में, एक saree थी। चालीस दिन पुरानी। Tag, अभी भी लगा हुआ था। [pause] [serious] Store की policy, पंद्रह दिन की थी। और रोहित के पास, ऐसे moment के लिए, कोई line ready नहीं थी। [pause] [serious] और एक बात। जवाब अगर no है, तो false hope मत दीजिए। देखते हैं, कल आइए। यह line, साफ़ मना करने से, ज़्यादा hurt करती है।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[serious] यह, मेरी बहन की शादी के लिए थी। अब वो शादी, cancel हो गई है।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] मीरा जी, पहले आप बैठिए। Refund का time, निकल चुका है। पर मैं, supervisor से, store credit के लिए बात कर सकता हूँ। या, यह saree, हम आपके लिए, संभालकर रखेंगे। जब तक आप decide करें।"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] संभालकर रख लीजिए। हो सकता है, किसी और ख़ुशी में, मैं इसे लेने आऊँ।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रात के नौ बजे, store बंद हुआ। और रोहित, जीत चुका था। [pause] [warmly] Samose, रोहित की तरफ़ से आए।"
+  },
+  "harpreet2": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] रोहित, आज कोई problem हुई?"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] नहीं, Sir."
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, आप भी try कीजिए। तीन requests को, मना कीजिए, वो एक word बोले बिना। पहले, जो हो सकता है। फिर, एक line में वजह। फिर, दो options. [pause] [warmly] Customer को, आपका मना करना, याद नहीं रहता। यह याद रहता है, कि आपने, उनके लिए रास्ता ढूँढा।"
+  }
+ },
+ "sfx": {
+  "samosa": {
+   "text": "a paper bag with fresh crisp snacks is opened and put on a table, close, no voices",
+   "seconds": 1.2
+  }
+ },
+ "music": {
+  "oneword": {
+   "text": "Instrumental, no vocals. A playful bet between colleagues: finger snaps, walking bass, light brass, soft brushes, in F major, 112 bpm. Fun and stylish, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 62
+  },
+  "thesaree": {
+   "text": "Instrumental, no vocals. A saree for a wedding that will not happen: solo sitar with soft piano and strings, in D minor, 70 bpm. Gentle and respectful, not tragic. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 62
+  },
+  "samosabill": {
+   "text": "Instrumental, no vocals. He lost the bet with a smile: finger snaps, warm bass, light guitar, soft claps, in F major, 104 bpm. Cheerful and human, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}

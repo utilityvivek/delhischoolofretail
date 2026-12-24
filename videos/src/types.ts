@@ -1503,7 +1503,7 @@ export type ShotItem =
   | { k: 'rec'; from?: number; on: ShotCue; off?: ShotCue }
   | { k: 'seq'; n: string; layer?: boolean; away?: ShotCue; keys: (ShotCue & { to: number; dur?: number })[] }
   | { k: 'thing'; n: string; x?: number; y?: number; r?: number; d?: number; still?: boolean; under?: boolean; keys?: (ShotCue & { x?: number; y?: number; r?: number; dur?: number; spring?: boolean })[]; states?: (ShotCue & { n: string })[] }
-  | { k: 'who'; n: string; as?: string; moods?: (ShotCue & { m: string })[]; seqs?: (ShotCue & { n: string; dur?: number; back?: ShotCue })[] };
+  | { k: 'who'; n: string; as?: string; moods?: (ShotCue & { m: string })[]; seqs?: (ShotCue & { n: string; dur?: number; back?: ShotCue; loop?: number })[] };
 export type Shot3D = ShotCue & { shot: string; z?: [number, number]; o?: string; pan?: [number, number, number, number]; tone?: 'flash' | 'dim'; fade?: boolean; items?: ShotItem[]; over?: (ShotCue & { kind: 'term' | 'clock' | 'count' | 'chip'; text: string; sub?: string; side?: 'left' | 'right'; total?: number; every?: number; off?: ShotCue })[] };
 export type ShotInfo = { rects: Record<string, number[]>; people: Record<string, { moods: string[]; talks: boolean; pivot: number[] }>; seqs?: Record<string, number>; pts?: Record<string, number[]> };
 

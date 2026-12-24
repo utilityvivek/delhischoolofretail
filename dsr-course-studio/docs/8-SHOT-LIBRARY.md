@@ -3,6 +3,21 @@
 Use one with `bash tools/reuse.sh <your slug> <slug>/<shot>`. **People** can speak when marked "speaks"; moods are switched in the edit. **States** are changes of the set, **things** are hands and objects that move.
 Written by `python3 tools/library.py`: run it again after every lesson.
 
+## after-customer
+
+![after-customer](shots/after-customer.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `an7` | **anjali** (speaks, smile, calm); **priya** (calm, smile) | - | - | - |
+| `ap7` | **arjun** (calm, smile); **priya** (smile, warm) | bag | - | - |
+| `ar7` | **arjun** (stern, worry, calm); **suraj** (worry, calm) | - | - | - |
+| `card7` | - | j7n0, j7n1, j7n2, j7n3, j7n4, j7p0, j7p1, j7p2, j7p3, j7q, j7r0, j7r1, j7r2, j7r3, j7r4, j7t0, j7t1, j7t2, j7t3, j7t4, pen | - | - |
+| `lapd` | - | g7_0, g7_1, g7_2, g7_3, g7_4, g7_5, g7_n1, g7_n2, g7_n3, g7_n4 | - | - |
+| `lapn` | - | g7_0, g7_1 | - | - |
+| `pv7` | **priya** (speaks, stern, worry, sad, calm, warm, smile); **vikram** (speaks, calm, warm, smile) | - | - | - |
+| `wat7` | **priya** (sad, calm, warm, smile); **ritu** (warm, smile) | - | - | - |
+
 ## ai-can-cannot
 
 ![ai-can-cannot](shots/ai-can-cannot.jpg)
@@ -145,6 +160,22 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `lapn` | - | - | - | - |
 | `sheet` | - | pen | - | - |
 
+## crosses-line
+
+![crosses-line](shots/crosses-line.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card6` | - | j6e, j6g0, j6g1, j6g2, j6h, j6l1, j6l2, j6o, j6s0, j6s1, j6s2, j6s3, j6s4, j6x0, j6x1, j6x2, j6x3, pen | - | - |
+| `far6` | **priya** (calm); **suraj** (calm, worry) | man, two | - | - |
+| `pho6` | - | - | phone, phone-vd1 | - |
+| `pri6` | **sharmaji** (worry, calm); **anjali** (worry, calm); **priya** (speaks, calm, warm) | - | - | - |
+| `stp6` | **suraj** (calm) | man | - | - |
+| `str6` | **suraj** (calm, worry) | man, man-ph | - | - |
+| `sur6` | **suraj** (speaks, calm, worry, stern) | - | - | suraj-r (12), suraj-b (12) |
+| `uv6` | **suraj** (speaks, sad, worry, smile); **vikram** (speaks, calm, warm, smile) | - | - | - |
+| `vik6` | **vikram** (speaks, calm, warm) | man | - | - |
+
 ## customer-line
 
 ![customer-line](shots/customer-line.jpg)
@@ -224,6 +255,20 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `tim` | - | - | phone, phone-done | - |
 | `umbs` | - | u2, u4, u6 | - | - |
 | `wait` | - | people | - | - |
+
+## five-steps
+
+![five-steps](shots/five-steps.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `cal2` | **ritu** (speaks, worry, calm, smile) | - | - | - |
+| `card2` | - | j2d0, j2d1, j2h0, j2h1, j2n0, j2n1, j2n2, j2p0, j2p1, j2p2, j2s0, j2s1, j2s2, j2s3, j2s4, j2s5, j2u0, j2u1, pen | - | - |
+| `pho2` | - | w2_0, w2_1, w2_2, w2_3 | - | - |
+| `rn2` | **ritu** (calm, smile, worry); **nikhilstaff** (calm, smile) | - | - | - |
+| `rs2` | **sneha** (speaks, worry, stern, sad, calm, smile); **ritu** (speaks, warm, worry, sad, calm, smile) | ok | - | - |
+| `sne2` | **sneha** (speaks, worry, calm, smile) | - | - | - |
+| `wai2` | **sneha** (worry, sad, calm) | - | - | - |
 
 ## food-complaint
 
@@ -408,6 +453,19 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `wide` | **rohit** (calm) | - | - | - |
 | `wide2` | **rohit** (warm); **neha** (warm) | ten | - | - |
 
+## real-want
+
+![real-want](shots/real-want.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card1` | - | j1g0, j1g1, j1g2, j1k0, j1k1, j1k2, j1n0, j1n1, j1n2, j1n3, j1q0, j1s0, j1s1, j1s2, j1s3, j1w0, j1w1, j1w2, j1w3, j1x0, j1x1, j1x2, j1x3, pen | - | - |
+| `kk1` | **kavita** (speaks, stern, worry, smile); **kiran** (worry, sad, calm, smile) | nu | - | - |
+| `km1` | **meera** (speaks, stern, worry, calm, smile); **kiran** (calm, worry, sad, smile) | bl | - | - |
+| `ks1` | **sharmaji** (speaks, stern, sad, worry, calm, warm, smile); **kiran** (speaks, calm, worry, sad, warm, smile) | nw | - | - |
+| `ne1` | **nehasup** (speaks, calm, warm); **kiran** (worry, calm, smile) | - | - | - |
+| `tea1` | **sharmaji** (smile, warm) | - | - | - |
+
 ## report-to-actions
 
 ![report-to-actions](shots/report-to-actions.jpg)
@@ -430,6 +488,21 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `fun1` | **rohit** (speaks, smile, calm, sad, warm); **simran** (speaks, smile, sad, calm, worry) | disp | - | - |
 | `team1` | **ritu** (smile, sad); **kiran** (smile, sad, worry); **simran** (smile, sad); **rohit** (speaks, smile, calm); **priya** (smile, sad); **nikhilstaff** (smile, worry) | - | - | - |
 | `wa1` | - | - | phone, phone-wg1, phone-wg2, phone-wg3, phone-wp0 | - |
+
+## return-law
+
+![return-law](shots/return-law.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card4` | - | j4a0, j4a1, j4a2, j4a3, j4b0, j4b1, j4b2, j4c0, j4c1, j4c2, j4c3, j4c4, j4d0, j4d1, j4d2, j4g0, j4g1, j4h, j4l0, j4l1, j4l2, j4n0, j4n1, j4q0, j4q1, j4q2, j4q3, j4q4, pen | - | - |
+| `cof4` | **sharmaain** (worry) | - | - | - |
+| `cor4` | **sharmaain** (speaks, sad, calm, warm, smile); **simran** (speaks, worry, sad, warm, smile) | - | - | - |
+| `dsk4` | **simran** (smile, calm, worry) | c1, c2, c3, c4, c5 | - | - |
+| `hs4` | **harpreet** (speaks, calm, warm, smile); **simran** (calm, worry) | - | - | - |
+| `ms4` | **sharmaain** (speaks, worry, sad); **simran** (speaks, calm) | no | - | - |
+| `run4` | **simran** (worry) | - | - | simran-r (12) |
+| `war4` | **sharmaain** (smile, worry) | off | - | - |
 
 ## returns-without-a-fight
 
@@ -511,6 +584,20 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `size` | - | m1 | - | - |
 | `stacks` | - | six, zero | - | - |
 | `ten` | **priya** (calm, warm, smile); **rohit** (calm, smile) | - | - | - |
+
+## say-no
+
+![say-no](shots/say-no.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `ar5` | **arjun** (speaks, smile, calm, warm); **rohit** (speaks, warm, smile, calm) | sh | - | - |
+| `card5` | - | j5c0, j5c1, j5f0, j5f1, j5p0, j5p1, j5p2, j5s0, j5s1, j5s2, j5s3, j5w0, j5w1, pen | - | - |
+| `cu5` | **cust5** (worry, calm, smile); **rohit** (speaks, calm, warm, smile) | - | - | - |
+| `hr5` | **harpreet** (speaks, calm, warm, smile); **rohit** (speaks, calm, smile) | sam | - | - |
+| `me5` | **meera** (speaks, sad, worry, calm, warm); **rohit** (speaks, worry, sad, calm, warm) | - | - | - |
+| `sam5` | - | - | - | - |
+| `sar5` | - | rs | - | - |
 
 ## tempers-rise
 
@@ -599,3 +686,16 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `hom5` | **maa** (calm, smile); **rituhome** (speaks, smile, calm, warm, worry) | - | - | - |
 | `kit5` | - | - | - | - |
 | `sca5` | - | box, right, tare, wrong | - | - |
+
+## words-help
+
+![words-help](shots/words-help.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card3` | - | j3a0, j3a1, j3b0, j3b1, j3c1, j3c2, j3c3, j3c4, j3c5, j3f0, j3f1, j3f2, j3g0, j3g1, j3g2, j3o1, j3o2, j3o3, j3o4, j3o5, pen | - | - |
+| `kav3` | **kavita** (speaks, worry, sad, calm, smile) | - | - | - |
+| `lapd` | - | r3_0, r3_1, r3_2, r3_3, r3_4 | - | - |
+| `med3` | - | on | - | - |
+| `nik3` | **nikhilstaff** (speaks, calm, worry, sad, warm, smile) | - | - | - |
+| `tm3` | **vikram** (speaks, calm, warm, smile); **ritu** (calm, worry, smile); **nikhilstaff** (speaks, calm, smile, worry) | - | - | - |
