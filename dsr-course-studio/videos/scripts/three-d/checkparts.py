@@ -19,5 +19,7 @@ for sc in J['scenes']:
                 if not p: bad.add(f"{s['shot']}: no person {m}"); continue
                 want += [f'{m}-body', f'{m}-head']; [want.extend([f'{m}-{q["m"]}-m0', f'{m}-{q["m"]}-e0', f'{m}-{q["m"]}-e2']) for q in it.get('moods', [])]
                 want += [f"{m}-{q['n']}01" for q in it.get('seqs', [])]
+        seen = {it.get('n') for it in s.get('items', []) if it['k'] == 'who'} | set(s.get('without', []))   # somebody who was photographed but is not in the edit: the picture shows an empty place
+        for p in info.get('people', {}): p in seen or bad.add(f"{s['shot']} at {s['at']}: {p} is not in the edit (on purpose? then without=['{p}'])")
         n += len(want); [bad.add(f"{s['shot']}/{w}") for w in want if not (d / f'{w}.webp').exists()]
 print(f'{n} pictures asked for;', 'MISSING: ' + ', '.join(sorted(bad)) if bad else 'all there'); sys.exit(bool(bad))

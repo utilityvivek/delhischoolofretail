@@ -46,7 +46,7 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'mohan': 'xZp4zaaBzoWhWxxrcAij', 'nikhil': 'sd5bV3QomAJtiGe812sZ'}
 TAG = {'a1': '[calm] ', 'a2': '[calm] ', 'm1': '[calm] ', 'b1': '[warmly] ', 'n1': '[warmly] ', 'b2': '[calm] ', 'm2': '[warmly] ', 'b3': '[calm] ', 'b4': '[calm] ', 'b5': '[calm] ', 'b6': '[calm] ', 'n2': '[calm] ', 'm3': '[calm] ', 'm4': '[calm] ', 'm5': '[warmly] ', 'b7': '[calm] ', 'e1': '[confident] ', 'e2': '[confident] ', 'e3': '[confident] ', 'e4': '[confident] ', 'g1': '[confident] ', 'h1': '[warmly] ', 'n3': '[confident] ', 'm6': '[warmly] ', 'n4': '[warmly] ', 'm7': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-MO, MP, NI, DE, SH, KA, RA, SU = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('mohan', 'mohanp', 'nikhil', 'dev', 'sharmaji', 'kavita', 'raghav', 'sunita')]
+MO, MP, NI, DE, SH, KA, RA, SU = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('mohan', 'mohanp', 'nikhilstaff', 'dev', 'sharmaji', 'kavita', 'raghav', 'sunita')]
 SHOTS = [
  # a guard, and our ring in his pocket
  shot({'at': 'a1'}, 'mohc', (1, 1.05), '50% 40%', [MO((far('a1'), 'calm'))]),
