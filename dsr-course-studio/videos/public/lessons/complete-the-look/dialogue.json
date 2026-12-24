@@ -93,7 +93,7 @@
    "take": "rohit2",
    "say": "अर्जुन, आपके socks! एक red है, और एक green।",
    "text": "Arjun, aapke socks! Ek red hai, aur ek green.",
-   "gap": 0.6,
+   "gap": 1.9,
    "name": "Rohit"
   },
   {
@@ -620,6 +620,30 @@
     },
     {
      "at": "r2",
+     "delay": -0.4,
+     "shot": "rohf",
+     "z": [
+      1.07,
+      1.11
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r2",
      "w": "red",
      "pad": -0.35,
      "shot": "sok",
@@ -1039,8 +1063,8 @@
        "n": "a",
        "on": {
         "at": "e2",
-        "w": "Colour",
-        "pad": -0.1
+        "w": "match",
+        "pad": -0.05
        }
       }
      ],
@@ -1415,12 +1439,12 @@
      "at": "s1",
      "w": "$end",
      "pad": -0.1,
-     "shot": "fee2",
+     "shot": "fee1",
      "z": [
-      1.1,
-      1.16
+      1,
+      1.05
      ],
-     "o": "20% 50%",
+     "o": "50% 50%",
      "items": [],
      "over": []
     },

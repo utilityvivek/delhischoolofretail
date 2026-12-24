@@ -28,7 +28,7 @@ lines = [
  arjun_1('j1', 'नहीं, रोहित। बस, एक white shirt, दे दीजिए।', 'Nahi, Rohit. Bas, ek white shirt, de dijiye.', 0.8),
  narrator_1('b2', 'रोहित ने, फिर समझाया। इस बार, और भी ज़्यादा colours के name लेकर।', 'Rohit ne, phir samjhaya. Is baar, aur bhi zyada colours ke name lekar.', 0.9),
  narrator_1('b3', 'तभी, उसने, अर्जुन के socks देखे।', 'Tabhi, usne, Arjun ke socks dekhe.', 1.0),
- rohit_2('r2', 'अर्जुन, आपके socks! एक red है, और एक green।', 'Arjun, aapke socks! Ek red hai, aur ek green.', 0.6),
+ rohit_2('r2', 'अर्जुन, आपके socks! एक red है, और एक green।', 'Arjun, aapke socks! Ek red hai, aur ek green.', 1.9),
  arjun_2('j2', 'कौन सा, red है?', 'Kaun sa, red hai?', 1.3),
  arjun_2('j3', 'मुझे, red और green, एक जैसे दिखते हैं। बचपन से।', 'Mujhe, red aur green, ek jaise dikhte hain. Bachpan se.', 2.0),
  arjun_3('j4', 'College में भी, यही हुआ था। पूरी class, हँसी थी। तब से, मैं, सिर्फ़ white पहनता हूँ।', 'College mein bhi, yahi hua tha. Poori class, hansi thi. Tab se, main, sirf white pehenta hoon.', 0.8),
@@ -66,6 +66,7 @@ SHOTS = [
  # the socks
  shot(A('b3', pad=-.55), 'rohf', (1.04, 1.07), '50% 40%', [RO((far('b3'), 'smile'), (A('b3', 'socks', -.3), 'calm'))]),
  shot(A('b3', 'socks', -.15), 'sok', (1, 1.05), '50% 50%', [st('y', far('b3'))]),
+ shot(A('r2', pad=-.40), 'rohf', (1.07, 1.11), '50% 40%', [RO((far('r2'), 'worry'))]),
  shot(A('r2', 'red', -.35), 'sok', (1.08, 1.14), '45% 40%', [st('y', far('r2'))]),
  shot(A('j2', pad=-.65), 'arjc', (1.02, 1.05), '50% 40%', [AW((far('j2'), 'calm'))]),
  # through his eyes
@@ -80,7 +81,7 @@ SHOTS = [
  shot(A('r3', pad=-1.20), 'saleA', (1, 1.05), '45% 42%', [RO((far('r3'), 'calm'), (A('r3', 'दिखाऊँगा', -.2), 'warm')), AW((far('r3'), 'calm'), (A('r3', E, .0), 'warm'))]),
  # one piece that completes it
  shot(A('e1', pad=-.60), 'fmm', (1, 1.05), '58% 45%', [st('j', A('e1', 'पूरा', -.20))], fade=True),
- shot(A('e2', pad=-.45), 'crd5', (1, 1.03), '50% 48%', [st('a', A('e2', 'Colour', -.10))]),
+ shot(A('e2', pad=-.45), 'crd5', (1, 1.03), '50% 48%', [st('a', A('e2', 'match', -.05))]),
  shot(A('e2', 'Light', -.25), 'fmm', (1.03, 1.08), '58% 45%', [st('j', A('e2', 'dark', -.10))]),
  shot(A('e2b', pad=-.35), 'crd5', (1, 1.05), '50% 48%', [st('b', far('e2b'), A('e2b', 'season', -.15)), st('c', A('e2b', 'season', -.15))]),
  shot(A('e3', pad=-.60), 'saleA', (1, 1.03), '45% 42%', [RO((far('e3'), 'warm')), AW((far('e3'), 'calm'))]),
@@ -94,7 +95,7 @@ SHOTS = [
  # the evening
  shot(A('h1', pad=-1.10), 'saleS', (1, 1.04), '50% 40%', [SA((far('h1'), 'smile')), AJ((far('h1'), 'smile'))], fade=True),
  shot(A('s1', 'यह', -.25), 'sneh', (1, 1.04), '50% 40%', [SA((far('s1'), 'smile'), (A('s1', 'पर', -.1), 'ask'))]),
- shot(A('s1', E, -.10), 'fee2', (1.10, 1.16), '20% 50%'),
+ shot(A('s1', E, -.10), 'fee1', (1, 1.05), '50% 50%'),
  shot(A('j6', 'मैंने', -.30), 'arjh', (1, 1.05), '50% 40%', [AJ((far('j6'), 'warm'), (A('j6', E, -.2), 'smile'))]),
  shot(A('s2', pad=-.45), 'sneh', (1.03, 1.06), '50% 40%', [SA((far('s2'), 'ask'), (A('s2', E, -.2), 'smile'))]),
  shot(A('r5', pad=-.55), 'rohh', (1, 1.05), '50% 40%', [RC((far('r5'), 'warm'), (A('r5', E, .0), 'smile'))]),

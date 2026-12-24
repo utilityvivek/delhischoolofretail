@@ -32,4 +32,6 @@ def arjh(): close_(AJ, ('warm', 'smile', 'calm'), place=lambda: hall_(bz=3.9))
 def sneh(): close_(SA, ('warm', 'smile', 'ask'), place=lambda: hall_(bz=3.9))
 def fee2(): # two friends, four socks
     s = S_(); hall_(); studio((0, 0, -1.2), .5); feet_(-.95, 0, RED5, GRN5, '#2B2E36', '#15171C', 12); feet_(1.0, .05, GRN5, RED5, '#3A3D45', '#5A3B2A', -12); area((-2.2, -3.4, .6), (0, 0, FLOOR + .5), 1.6, 110, '#FFF0DC'); area((2.6, -2.8, -.4), (0, 0, FLOOR + .5), 1.5, 40, '#E3EEFF'); world(.44); look((0, -5.6, -1.05), (0, 0, FLOOR + .72), 52, (0, -.2, FLOOR + .5), 2.6); s.background(1920); s.run(ONLY)
-{f.__name__: f for f in (wr9, saleA, saleC, arjc, arjj, mira, col3, sok, clg, fmm, crd5, plan, saleS, rohh, arjh, sneh, fee2)}[ID]()
+def fee1(): # two friends, four socks
+    s = S_(); hall_(); studio((0, 0, -1.2), .5); feet_(-.95, 0, RED5, GRN5, '#2B2E36', '#15171C', 12); feet_(1.0, .05, GRN5, RED5, '#3A3D45', '#5A3B2A', -12); area((-2.2, -3.4, .6), (0, 0, FLOOR + .5), 1.6, 110, '#FFF0DC'); area((2.6, -2.8, -.4), (0, 0, FLOOR + .5), 1.5, 40, '#E3EEFF'); world(.44); look((-.95, -5.6, -1.05), (-.95, 0, FLOOR + .47), 78, (-.95, -.2, FLOOR + .5), 2.6); s.background(1920); s.run(ONLY)
+{f.__name__: f for f in (wr9, saleA, saleC, arjc, arjj, mira, col3, sok, clg, fmm, crd5, plan, saleS, rohh, arjh, sneh, fee2, fee1)}[ID]()
