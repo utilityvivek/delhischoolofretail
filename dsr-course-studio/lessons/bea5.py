@@ -82,7 +82,7 @@ SHOTS = [
  # today's practice
  shot(A('g1', pad=-.70), 'prac', (1, 1.05), '50% 50%', [st('a', A('g1', 'three', -.10), A('g1', 'details', -.02)), st('b', A('g1', 'details', -.02), A('g1', 'check', -.02)), st('c', A('g1', 'check', -.02), A('g1', 'supervisor', -.12)), st('d', A('g1', 'supervisor', -.12))], fade=True),
  # everybody counts, only Rohit runs
- shot(A('j1', pad=-.80), 'mall', (1.04, 1.14), '50% 32%', [st('a', A('j1', 'Ten', -.05), A('j1', 'Nine', -.05)), st('b', A('j1', 'Nine', -.05), A('j1', 'Eight', -.05)), st('c', A('j1', 'Eight', -.05))], fade=True),
+ shot(A('j1', pad=-.80), 'mall', (1.04, 1.14), '50% 32%', [st('a', far('j1'), A('j1', 'Nine', -.05)), st('b', A('j1', 'Nine', -.05), A('j1', 'Eight', -.05)), st('c', A('j1', 'Eight', -.05))], fade=True),
  shot(A('j1', 'सिर्फ़', -.30), 'run2', (1, 1.09), '50% 45%', [steps('j1', 'सिर्फ़', -.30, 3.2)]),
  shot(A('j1', E, .35), 'mall', (1.02, 1.14), '50% 32%', [st('n', far('j1'))]),
  shot(A('j2', 'श्रुति', -.35), 'grn', (1, 1.06), '50% 45%', [SH((far('j2'), 'calm'), (A('j2', 'jar', -.1), 'warm'))], fade=True),

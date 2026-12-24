@@ -152,6 +152,40 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `serve4` | **neha** (speaks, calm, warm, smile) | - | - | neha-g (12) |
 | `tilt` | - | - | - | tilt (22), fake (22) |
 
+## clean-testers-clean-hands
+
+![clean-testers-clean-hands](shots/clean-testers-clean-hands.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `app` | - | a | - | - |
+| `capD` | - | g | - | - |
+| `capL` | - | - | hand | - |
+| `cust` | **ritu** (worry, sad, calm); **meera** (calm, smile, warm) | - | - | - |
+| `dat` | - | a, a1 | hand | - |
+| `dip` | - | a | hand | - |
+| `drkD` | - | g | - | - |
+| `drkL` | - | - | - | - |
+| `gls` | - | - | - | - |
+| `hndg` | - | g | - | - |
+| `nol` | - | a, b | - | - |
+| `pih` | **kavita** (smile, warm); **pihu** (smile, warm, calm) | - | - | - |
+| `pihc` | **pihu** (speaks, smile, warm, calm) | - | - | - |
+| `prac` | - | a, b | - | - |
+| `pth` | - | a, b, c | - | - |
+| `rem` | - | a, b | - | - |
+| `ritb` | **ritu** (speaks, calm, warm, worry, stern, sad) | - | - | - |
+| `ritd` | **ritu** (speaks, ask, worry, sad, calm, smile, warm) | - | - | - |
+| `ritv` | **ritu** (speaks, warm, smile, calm) | - | - | - |
+| `stn` | - | a | - | - |
+| `tof` | - | - | - | - |
+| `trl` | - | a, b, c | - | - |
+| `two4` | **ritu** (speaks, warm, smile, calm, worry); **meera** (speaks, calm, smile, warm) | - | - | - |
+| `vikd` | **vikram** (speaks, calm, warm, stern, smile) | - | - | - |
+| `vikn` | **vikram** (speaks, warm, calm, smile, stern, worry, ask) | - | - | - |
+| `vikp` | **vikram** (smile, warm, calm) | - | - | - |
+| `wsh` | - | - | - | - |
+
 ## close-and-tally
 
 ![close-and-tally](shots/close-and-tally.jpg)
@@ -675,6 +709,32 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `uniw` | - | - | - | - |
 | `wrn` | - | - | - | - |
 
+## read-the-pack
+
+![read-the-pack](shots/read-the-pack.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `cal` | - | a, b | - | - |
+| `dts` | - | a, b, c | - | - |
+| `end5` | **rohit** (smile, warm, calm); **shrutis** (smile, warm, calm) | - | - | - |
+| `grn` | **shrutis** (warm, calm, smile) | - | - | - |
+| `jar` | - | - | - | - |
+| `lift` | **rohit** (worry, ask, calm) | - | - | - |
+| `mall` | - | a, b, c, n | - | - |
+| `pck` | - | b, j | - | - |
+| `pck2` | - | a, b, c, i, x, y | - | - |
+| `prac` | - | a, b, c, d | - | - |
+| `rohc` | **rohit** (speaks, smile, worry, calm, sad, warm) | - | - | - |
+| `rohd` | **rohit** (speaks, worry, ask, smile, warm, sad) | - | - | - |
+| `run1` | - | - | - | run (8) |
+| `run2` | - | - | - | run (8) |
+| `shrg` | **shrutis** (speaks, smile, warm, calm, ask) | - | - | - |
+| `stair` | - | - | - | run (8) |
+| `two1` | **rohit** (speaks, smile, warm, calm); **shrutis** (speaks, warm, calm, smile) | - | - | - |
+| `vikn` | **vikram** (speaks, warm, calm, smile, stern, worry, ask) | - | - | - |
+| `viks` | **vikram** (calm, stern, worry, warm) | - | - | - |
+
 ## repeat-customers
 
 ![repeat-customers](shots/repeat-customers.jpg)
@@ -747,6 +807,35 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `size` | - | m1 | - | - |
 | `stacks` | - | six, zero | - | - |
 | `ten` | **priya** (calm, warm, smile); **rohit** (calm, smile) | - | - | - |
+
+## samples-records-problems
+
+![samples-records-problems](shots/samples-records-problems.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bin7` | - | - | - | drop (9) |
+| `devc` | **dev** (speaks, worry, sad, calm, ask, warm, smile) | - | - | - |
+| `devp` | **dev** (speaks, ask, worry, warm, smile, calm) | - | - | - |
+| `dh` | - | a | - | - |
+| `dhn` | - | a | - | - |
+| `end` | **dev** (warm, smile); **kavita** (smile, warm); **pihu** (smile, warm, ask) | - | - | - |
+| `jrs` | - | a, b, c | - | - |
+| `kavr` | **kavitar** (speaks, worry, sad, ask, calm) | - | - | - |
+| `merr` | **meerar** (worry, sad, calm) | - | - | - |
+| `pihd` | **pihu** (smile, warm, calm) | a | - | - |
+| `pihe` | **pihu** (speaks, ask, smile, warm, calm) | - | - | - |
+| `pihp` | **pihu** (speaks, smile, warm, ask, calm) | a | - | - |
+| `prac` | - | a, b, c, d | - | - |
+| `rec` | - | a, b | - | - |
+| `rep` | - | a | - | - |
+| `shl` | - | a, b, c, d | - | - |
+| `smp` | **dev** (speaks, warm, smile, calm, ask); **kavita** (speaks, warm, smile, calm) | - | - | - |
+| `srch` | **vikram** (worry, calm, stern); **dev** (worry, sad, calm) | - | - | - |
+| `stp` | - | a, b, c, d | - | - |
+| `two1` | **dev** (speaks, smile, worry, sad, calm, warm); **kavitar** (speaks, worry, sad, ask, calm) | - | - | - |
+| `two2` | **dev** (speaks, worry, sad, calm); **meerar** (speaks, worry, sad, ask, calm) | - | - | - |
+| `vikn` | **vikram** (speaks, warm, calm, smile, stern, worry, ask) | - | - | - |
 
 ## sell-benefits-not-features
 
@@ -865,6 +954,40 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `tarq` | **tara** (speaks, worry, calm, sad, warm) | - | - | - |
 | `tell` | - | a, b | - | - |
 
+## skin-and-shade-basics
+
+![skin-and-shade-basics](shots/skin-and-shade-basics.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `chc` | - | a | - | - |
+| `chl` | **tarak** (calm, smile, warm) | - | - | - |
+| `door` | **taral** (speaks, worry, sad, calm, warm, smile); **ishl** (speaks, calm, warm, smile) | - | - | - |
+| `door2` | **tara** (speaks, warm, smile, calm); **ishani** (speaks, warm, smile, calm) | - | - | - |
+| `doorI` | **ishl** (speaks, calm, warm, smile) | - | - | - |
+| `doorM` | **ishani** (speaks, calm, warm, smile) | - | - | - |
+| `doorT` | **tara** (speaks, smile, warm, calm) | - | - | - |
+| `ent` | **taral** (speaks, smile, calm, worry, warm); **ishl** (speaks, calm, warm, smile) | - | - | - |
+| `flash` | **taral** (speaks, smile, warm, calm); **ishn** (calm, warm, smile) | - | - | - |
+| `hnd` | - | - | - | - |
+| `ishc` | **ishl** (speaks, calm, warm, smile) | - | - | - |
+| `jaw` | - | a, b, c, m | - | - |
+| `jaw2` | - | a, b, m | - | - |
+| `mirT` | **taral** (worry, sad, calm) | - | - | - |
+| `msgT` | - | a | - | - |
+| `msgs` | - | a, b, c, d, x | - | - |
+| `news` | **ishnl** (calm, smile, warm, worry) | off | - | - |
+| `news2` | **ishn** (speaks, calm, smile, warm) | off | - | - |
+| `prac` | - | a, b, c | - | - |
+| `prac3` | **nikhilstaff** (calm, smile); **ritu** (calm, smile); **rohit** (calm, smile) | - | - | - |
+| `row` | - | a, b, c | - | - |
+| `say` | - | a, b | - | - |
+| `shd` | - | a, b | - | - |
+| `tarc` | **taral** (speaks, smile, worry, sad, calm, warm) | - | - | - |
+| `tarz` | **tara** (calm, warm, smile) | - | - | - |
+| `three` | **nikhilstaff** (calm, smile); **kajal** (calm, smile); **ishani** (calm, smile) | - | a, b, c | - |
+| `und` | - | a, b, c | - | - |
+
 ## soft-closing
 
 ![soft-closing](shots/soft-closing.jpg)
@@ -913,6 +1036,29 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `skp` | - | x | - | - |
 | `stv` | - | a1, a2, a3, a4, k1, k2, k3, k4 | - | - |
 | `sunc` | **sunita** (speaks, calm, warm, worry) | - | - | - |
+
+## suggest-dont-push
+
+![suggest-dont-push](shots/suggest-dont-push.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `con` | - | - | - | - |
+| `ent` | **nikhilstaff** (speaks, smile, warm, calm, worry); **himani** (speaks, warm, calm, smile) | - | - | - |
+| `fin` | **himanib** (smile, warm) | - | - | - |
+| `frt` | **nikhilstaff** (calm, smile) | - | - | - |
+| `himc` | **himani** (speaks, warm, calm, stern, smile, ask, sad) | - | - | - |
+| `nikc` | **nikhilstaff** (speaks, smile, worry, sad, calm, warm) | - | - | - |
+| `nikw` | **nikhilstaff** (speaks, smile, warm, calm, ask, worry) | - | - | - |
+| `nos` | - | a, b, c | - | - |
+| `pos` | - | - | - | - |
+| `post2` | **nikhilstaff** (speaks, calm, ask, smile, worry); **himani** (speaks, warm, smile, calm) | - | - | - |
+| `posz` | - | - | - | - |
+| `prac` | - | a, b | - | - |
+| `prd` | - | a, b, c | - | - |
+| `sch` | **nikk** (sad, worry, calm) | - | - | - |
+| `team` | **bxa** (calm, warm, smile); **bxb** (calm, warm, smile); **himani** (calm, warm, smile); **bxc** (calm, warm, smile); **bxd** (calm, warm, smile) | - | - | - |
+| `two4` | **nikhilstaff** (speaks, warm, smile, calm, worry); **himani** (speaks, calm, smile, warm) | - | - | - |
 
 ## suggest-the-right-product
 
@@ -968,6 +1114,31 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `rohw` | **rohit** (speaks, warm, calm, smile, worry) | - | - | - |
 | `saleP` | **rohit** (speaks, smile, warm, calm); **mohan** (speaks, warm, calm, smile) | - | - | - |
 | `saleQ` | **rohit** (speaks, warm, calm, smile); **mohan** (speaks, calm, warm, smile) | - | - | - |
+
+## three-minute-consultation
+
+![three-minute-consultation](shots/three-minute-consultation.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `ans` | - | a, a1, a2, b, b1 | hand | - |
+| `crd` | - | a, b, c, d | - | - |
+| `crm` | - | - | - | - |
+| `give` | **kajal** (speaks, warm, smile, calm); **shruti** (calm, warm, smile) | - | - | - |
+| `ing` | - | a, b, c, d | - | - |
+| `kajc` | **kajal** (speaks, smile, worry, calm, sad, warm) | - | - | - |
+| `kajp` | **kajal** (smile, warm, calm) | - | - | - |
+| `kajs` | **kajal** (speaks, sad, worry, calm, warm, smile, ask) | - | - | - |
+| `lst` | **kajal** (speaks, calm, warm, smile, ask); **shruti** (calm, warm, smile) | - | - | - |
+| `padh` | - | a, a1, a2, b, b1, b2 | hand | - |
+| `prac` | - | a, b, c, d | - | - |
+| `rec` | - | a, b, c | - | - |
+| `shrc` | **shruti** (calm, warm, worry, smile, ask) | - | - | - |
+| `shrt` | **shruti** (speaks, smile, warm, ask, calm) | - | - | - |
+| `stg` | **shruti** (calm, warm, smile) | - | - | - |
+| `talk2` | **kajal** (speaks, smile, warm, worry, sad, calm); **shruti** (calm, warm, worry, smile) | w, wz, z | - | - |
+| `talk3` | **kajal** (smile, warm, calm); **shruti** (speaks, smile, warm, calm, ask) | w, wz, z | - | - |
+| `tmr` | - | - | - | turn (12) |
 
 ## trust-your-own-screen
 
@@ -1073,6 +1244,34 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `tarc` | **tara** (speaks, smile, worry, calm, warm, sad, ask) | - | - | - |
 | `trs8` | - | b, c, d | - | - |
 | `wed8` | **nandini** (smile, warm); **savitriw** (smile, warm); **meenalb** (smile, warm); **bua** (smile, warm) | - | - | - |
+
+## what-you-cant-say
+
+![what-you-cant-say](shots/what-you-cant-say.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `cal` | - | a, b, c, d | hand | - |
+| `clm` | - | a, b, c, d, e, f | - | - |
+| `doc` | - | - | - | - |
+| `doc2` | **doctor** (warm, calm, smile); **khushio** (calm, warm, smile) | - | - | - |
+| `ent` | **kajal** (speaks, worry, sad, calm, warm); **khushi** (speaks, sad, worry, calm, warm) | - | - | - |
+| `inv` | - | - | - | - |
+| `jarl` | - | a, b, c | - | - |
+| `kajc` | **kajal** (speaks, smile, worry, calm, sad, warm) | - | - | - |
+| `kajs` | **kajal** (speaks, sad, worry, calm, warm, smile, ask) | - | - | - |
+| `khuc` | **khushi** (speaks, sad, ask, worry, calm, warm, smile) | - | - | - |
+| `khul` | **khushio** (speaks, smile, warm, calm) | - | - | - |
+| `khut` | **khushi** (sad, worry) | - | - | - |
+| `mir` | **khushi** (sad, worry, calm) | mframe | - | - |
+| `out` | - | - | - | walk (8) |
+| `party` | - | - | - | clap (6) |
+| `pat` | - | a, b, c | - | - |
+| `prac` | - | a, b, c | - | - |
+| `room` | **khushi** (sad, worry, calm) | - | - | - |
+| `rul` | - | a, b | - | - |
+| `two1` | **kajal** (speaks, warm, smile, calm, worry, sad); **khushi** (speaks, sad, worry, calm, warm) | - | - | - |
+| `two5` | **kajal** (speaks, smile, warm, calm); **khushio** (speaks, smile, warm, calm) | - | - | - |
 
 ## when-it-stops-working
 
