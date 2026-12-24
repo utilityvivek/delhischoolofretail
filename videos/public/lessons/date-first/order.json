@@ -1,0 +1,65 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शर्मा जी, milk का packet, हमेशा shelf के सबसे पीछे से लेते थे। आगे वाला packet, कभी नहीं। [pause] [calm] उनको लगता था, कि सबसे fresh packet, पीछे होता है। [pause] [serious] पर उस दिन, सबसे पीछे वाला packet, सबसे पुराना था। [pause] [calm] सुबह आठ बजे, नया milk आया था। रोहित जल्दी में था। उसने, नए packets, सबसे आगे रख दिए। [pause] [calm] इससे, उसके दो minute बच गए। [pause] [calm] शाम को, शर्मा जी, वही packet लेकर, वापस आए।"
+  },
+  "sharma": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[calm] बेटा, आज मेरी पोती का birthday है। खीर बनानी थी। पर milk, ख़राब था।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] रोहित ने, packet को ध्यान से देखा। उस पर, चार चीज़ें लिखी थीं। और उसने, एक भी नहीं पढ़ी थी। [pause] [confident] एक। Packing date. Product, कब pack हुआ। [pause] [confident] दो। Best before. इस date तक, quality सबसे अच्छी रहती है। [pause] [serious] तीन। Use by, या expiry. इस date के बाद, product बेचना, law के ख़िलाफ़ है। [pause] [confident] और चार। Batch number. यह बताता है, कि packet, किस lot का है। [pause] [calm] और date, हमेशा इसी order में पढ़िए। पहले दिन, फिर महीना, फिर साल।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] अब shelf का rule याद रखिए। FEFO. First expiry, first out. जो product पहले expire होगा, वो सबसे आगे रहेगा। [pause] [confident] यानी नया stock आए, तो पहले, पुराने packets आगे लाइए। फिर, नए packets, उनके पीछे रखिए। [pause] [confident] और जो product, जल्दी expire होने वाला है, उस पर, अपने store का sticker लगाइए। और supervisor को बताइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगली सुबह, रोहित ने, एक-एक date पढ़ी। दो minute नहीं, सात minute लगे। [pause] [calm] शर्मा जी आए। और उनका हाथ, फिर सबसे पीछे गया। [pause] [warmly] उस दिन, शर्मा जी ने, पहली बार, आगे वाला packet लिया।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] शर्मा जी, आज आप, कोई भी packet लीजिए। हर packet की date, मैंने ख़ुद पढ़ी है।"
+  },
+  "sharma2": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] आज, खीर ज़रूर बनेगी।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, एक shelf चुनिए। और उसके, तीन सबसे पुराने products ढूँढिए। जिनकी date, सबसे पहले आएगी। [pause] [warmly] और देखिए, कि वो आगे हैं, या पीछे।"
+  }
+ },
+ "sfx": {
+  "milkset": {
+   "text": "two plastic milk packs are set down on a metal fridge shelf, soft damp plastic thuds, close, no voices",
+   "seconds": 1.2
+  },
+  "fridgeopen": {
+   "text": "a supermarket glass fridge door opens with a soft rubber seal sound and a low hum, no voices",
+   "seconds": 1.6
+  },
+  "fridgehum": {
+   "text": "quiet supermarket refrigerator hum, steady, no voices",
+   "seconds": 8.0,
+   "loop": true
+  }
+ },
+ "music": {
+  "backrow": {
+   "text": "Instrumental, no vocals. An old gentleman and his small habit: light clarinet, pizzicato strings, soft brushes, in F major, 92 bpm. Warm and curious, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "fourdates": {
+   "text": "Instrumental, no vocals. Reading carefully, one line after another: marimba, clean guitar plucks, warm bass, in A minor to C major, 98 bpm. Clear and precise. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "kheer": {
+   "text": "Instrumental, no vocals. Trust returns: nylon guitar, warm clarinet and strings slowly growing, in D major, 84 bpm, tender, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}

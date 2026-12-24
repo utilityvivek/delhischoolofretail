@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हर रात, पालक ख़राब हो जाता था। सिर्फ़ पालक। बाक़ी सब, fresh रहता था। [pause] [serious] और इसकी वजह, उसके ठीक बगल में रखी थी। [pause] [calm] सिमरन, fruit और vegetable section की, नई incharge थी। उसने, वजह ढूँढना शुरू किया। [pause] [calm] पहला doubt, गर्मी पर। उसने, AC तेज़ किया। अगली सुबह, पालक फिर ख़राब था। [pause] [calm] दूसरा doubt, supplier पर। उसने, supplier बदला। पालक, फिर ख़राब था।"
+  },
+  "simran": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[calm] Sir, छह दिन में, चौवन kilo पालक, waste हो गया।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] आपने, सब कुछ check किया। पर क्या आपने, पालक का neighbour check किया?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] पालक के बगल में, bananas रखे थे। और apples. [pause] [confident] पके हुए fruits, जैसे banana और apple, Ethylene बनाते हैं। यह, किसी को दिखता नहीं है। पर इससे, पत्ते वाली सब्ज़ियाँ, जल्दी ख़राब होती हैं। [pause] [calm] उसी रात, सिमरन ने, bananas और apples को, पालक से दूर रखा। बस। [pause] [warmly] सुबह, पालक fresh था।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] तो display बनाने के, चार steps याद रखिए। Step one. Sort कीजिए। ख़राब पीस, तुरंत अलग कीजिए। एक ख़राब टमाटर, पूरी tray ख़राब कर सकता है। [pause] [confident] Step two. Trim कीजिए। सूखे पत्ते, और ख़राब डंठल, साफ़ कीजिए। [pause] [confident] Step three. Rotate कीजिए। पुराना stock आगे, और नया stock पीछे। [pause] [confident] और display में, भारी चीज़ें नीचे रखिए। नाज़ुक चीज़ें, ऊपर। [pause] [confident] और step four. Record कीजिए। क्या फेंका, कितना फेंका, और क्यों।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सिमरन के record ने, एक और बात बताई। सबसे ज़्यादा waste, Monday को होता था। [pause] [warmly] एक हफ़्ते बाद, waste, चौवन kilo से, नौ kilo रह गया।"
+  },
+  "simran2": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[confident] तो Monday को, हम, कम पालक order करेंगे।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] कल, store खुलने से पहले, एक fresh display तैयार कीजिए। Sort, trim, rotate, record. [pause] [warmly] और अगर कोई product, बार-बार ख़राब हो रहा है, तो सिर्फ़ उसे मत देखिए। उसके neighbour को भी देखिए।"
+  }
+ },
+ "sfx": {
+  "spray": {
+   "text": "a fine water mist sprays gently over fresh green leaves, close, no voices",
+   "seconds": 1.4
+  },
+  "crate": {
+   "text": "a wooden vegetable crate is set down on a stand, soft wooden sound, close, no voices",
+   "seconds": 0.9
+  },
+  "snipleaf": {
+   "text": "scissors trim a few vegetable leaves, two clean snips, close, no voices",
+   "seconds": 0.9
+  }
+ },
+ "music": {
+  "whodunit": {
+   "text": "Instrumental, no vocals. A small detective story in a vegetable section: bass clarinet, pizzicato, light finger snaps, vibraphone, in G minor, 104 bpm. Clever and playful, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 60
+  },
+  "foursteps": {
+   "text": "Instrumental, no vocals. A display comes to life: bright acoustic guitar, marimba, hand percussion, in C major, 106 bpm. Fresh and tidy. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 52
+  },
+  "nextmorning": {
+   "text": "Instrumental, no vocals. A fresh morning: warm acoustic guitar, soft strings and light bells slowly growing, in G major, 92 bpm, bright, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}

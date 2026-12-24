@@ -1,0 +1,1447 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05,
+  "narrator5": 1.05
+ },
+ "lesson": {
+  "title": "Weigh and Price Right",
+  "course": "Core",
+  "lessonLabel": "Grocery",
+  "tail": 2.8,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/weigh-right/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Ritu": "Shivani",
+  "Harpreet": "Jiten",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "harpreet": "jY0hmAM0C7rB85PzKWFO"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रितु ने, अड़तालीस रुपये में, एक ख़ाली plastic box ख़रीदा। अपने ही store से। और उसे, पता भी नहीं था।",
+   "text": "Ritu ne, 48 rupaye mein, ek khaali plastic box khareeda. Apne hi store se. Aur use, pata bhi nahi tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Duty ख़त्म हो चुकी थी। और आज रितु, staff नहीं, customer थी। माँ के लिए, आधा kilo काजू लेने थे।",
+   "text": "Duty khatm ho chuki thi. Aur aaj Ritu, staff nahi, customer thi. Maa ke liye, aadha kilo kaaju lene the.",
+   "gap": 1.2
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Counter पर, एक नए colleague ने, काजू को box में रखा, और box को, scale पर रख दिया। Label print हुआ। रितु घर गई।",
+   "text": "Counter par, ek naye colleague ne, kaaju ko box mein rakha, aur box ko, scale par rakh diya. Label print hua. Ritu ghar gayi.",
+   "gap": 0.9
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "घर पर, माँ ने, काजू अपने scale पर रखे। चार सौ साठ gram. चालीस gram कम।",
+   "text": "Ghar par, Maa ne, kaaju apne scale par rakhe. 460 gram. 40 gram kam.",
+   "gap": 1.0
+  },
+  {
+   "id": "t1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "माँ, आपका scale ग़लत होगा।",
+   "text": "Maa, aapka scale galat hoga.",
+   "gap": 0.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Scale सही था। चालीस gram, उस ख़ाली box का weight था। और काजू, बारह सौ रुपये kilo थे।",
+   "text": "Scale sahi tha. 40 gram, us khaali box ka weight tha. Aur kaaju, 1,200 rupaye kilo the.",
+   "gap": 1.6
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "यानी, अड़तालीस रुपये, सिर्फ़ box के।",
+   "text": "Yaani, 48 rupaye, sirf box ke.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और तब, रितु को याद आया। आज सुबह, तीस customers के काजू, उसने भी, ऐसे ही weigh किए थे।",
+   "text": "Aur tab, Ritu ko yaad aaya. Aaj subah, 30 customers ke kaaju, usne bhi, aise hi weigh kiye the.",
+   "gap": 1.5
+  },
+  {
+   "id": "t2",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "तीस customers. चौदह सौ चालीस रुपये।",
+   "text": "30 customers. 1,440 rupaye.",
+   "gap": 1.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "अच्छा किया, कि आपने ख़ुद बताया। अब, हर बार, यह चार चीज़ें कीजिए।",
+   "text": "Achha kiya, ki aapne khud bataya. Ab, har baar, yeh 4 cheezein kijiye.",
+   "gap": 1.2,
+   "name": "Harpreet"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "एक। Zero देखिए। Scale ख़ाली हो, तो screen पर, zero दिखना चाहिए।",
+   "text": "Ek. Zero dekhiye. Scale khaali ho, toh screen par, zero dikhna chahiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "दो। ख़ाली box को, पहले scale पर रखिए। फिर, tare button press कीजिए। Screen, फिर से zero हो जाएगी। अब, product रखिए।",
+   "text": "Do. Khaali box ko, pehle scale par rakhiye. Phir, tare button press kijiye. Screen, phir se zero ho jaayegi. Ab, product rakhiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "तीन। Verification stamp देखिए। हर scale को, Legal Metrology department से, time पर verify करवाना ज़रूरी है। Stamp पुराना हो, तो supervisor को बताइए।",
+   "text": "Teen. Verification stamp dekhiye. Har scale ko, Legal Metrology department se, time par verify karwana zaroori hai. Stamp puraana ho, toh supervisor ko bataiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "चार। Label मिलाइए। Product का नाम सही है? और एक kilo का price, साफ़ लिखा है?",
+   "text": "Chaar. Label milaiye. Product ka naam sahi hai? Aur ek kilo ka price, saaf likha hai?",
+   "gap": 0.9
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अगले दिन, हरप्रीत सर ने, counter पर, एक notice लगाया। जिन customers ने, कल काजू ख़रीदे थे, उनके extra पैसे, वापस किए जाएँगे।",
+   "text": "Agle din, Harpreet sir ne, counter par, ek notice lagaya. Jin customers ne, kal kaaju khareede the, unke extra paise, waapas kiye jaayenge.",
+   "gap": 1.4
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "ग्यारह लोग आए। और उनमें से नौ ने, पैसे लेकर, उसी दिन, फिर से काजू ख़रीदे।",
+   "text": "11 log aaye. Aur unme se 9 ne, paise lekar, usi din, phir se kaaju khareede.",
+   "gap": 1.0
+  },
+  {
+   "id": "t3",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "माँ, आपका scale, बिल्कुल सही था।",
+   "text": "Maa, aapka scale, bilkul sahi tha.",
+   "gap": 1.5,
+   "name": "Ritu"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "आज, पाँच products weigh कीजिए। और हर एक का label मिलाइए। नाम, weight, और price.",
+   "text": "Aaj, 5 products weigh kijiye. Aur har ek ka label milaiye. Naam, weight, aur price.",
+   "gap": 1.7
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "और हर customer से पहले, screen पर zero देखिए। Trust, वहीं से शुरू होता है।",
+   "text": "Aur har customer se pehle, screen par zero dekhiye. Trust, wahin se shuru hota hai.",
+   "gap": 1.1
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "sca5",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "box",
+       "on": {
+        "at": "a1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [
+      {
+       "at": "a1",
+       "w": "अड़तालीस",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "₹48"
+      }
+     ]
+    },
+    {
+     "at": "a1",
+     "w": "अपने",
+     "pad": -0.25,
+     "shot": "cou5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "44% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "ritu"
+      },
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.75,
+     "shot": "cou5",
+     "z": [
+      1.04,
+      1.07
+     ],
+     "o": "28% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "ritu"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b1",
+     "w": "माँ",
+     "pad": -0.2,
+     "shot": "cou5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "ritu"
+      },
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.6,
+     "shot": "cou5",
+     "z": [
+      1.05,
+      1.08
+     ],
+     "o": "70% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "ritu"
+      },
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "sca5",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "wrong",
+       "on": {
+        "at": "b2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "Label",
+     "pad": -0.2,
+     "shot": "card5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 55%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "la0",
+       "on": {
+        "at": "b2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "delay": -0.75,
+     "shot": "hom5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "44% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "ritu"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b3",
+     "w": "चार",
+     "pad": -0.25,
+     "shot": "hom5",
+     "z": [
+      1.36,
+      1.46
+     ],
+     "o": "50% 92%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "ritu"
+      }
+     ],
+     "over": [
+      {
+       "at": "b3",
+       "w": "चार",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "460 gram"
+      }
+     ]
+    },
+    {
+     "at": "t1",
+     "delay": -0.4,
+     "shot": "hom5",
+     "z": [
+      1.04,
+      1.07
+     ],
+     "o": "74% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "t1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "t1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "ritu"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -0.7,
+     "shot": "card5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 36%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "bx0",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       },
+       "off": {
+        "at": "c1",
+        "w": "चालीस",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "bx1",
+       "on": {
+        "at": "c1",
+        "w": "चालीस",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "card5",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "50% 55%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "bx1",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       },
+       "off": {
+        "at": "c1",
+        "w": "बारह",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "bx2",
+       "on": {
+        "at": "c1",
+        "w": "बारह",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "delay": -0.45,
+     "shot": "card5",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "50% 84%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "bx2",
+       "on": {
+        "at": "c2",
+        "delay": -3
+       },
+       "off": {
+        "at": "c2",
+        "w": "अड़तालीस",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "bx3",
+       "on": {
+        "at": "c2",
+        "w": "अड़तालीस",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "delay": -0.65,
+     "shot": "hom5",
+     "z": [
+      1.05,
+      1.09
+     ],
+     "o": "74% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "ritu"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c3",
+     "w": "आज",
+     "pad": -0.2,
+     "shot": "har5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "36% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "c3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "c3",
+       "w": "तीस",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "30 customers"
+      }
+     ]
+    },
+    {
+     "at": "t2",
+     "delay": -0.65,
+     "shot": "har5",
+     "z": [
+      1.04,
+      1.07
+     ],
+     "o": "26% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "t2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "t2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "t2",
+       "w": "चौदह",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "₹1,440"
+      }
+     ],
+     "fade": true
+    },
+    {
+     "at": "h1",
+     "delay": -0.55,
+     "shot": "har5",
+     "z": [
+      1.03,
+      1.05
+     ],
+     "o": "70% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h1",
+     "w": "अब",
+     "pad": -0.2,
+     "shot": "har5",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.55,
+     "shot": "card5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 32%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "st0",
+       "on": {
+        "at": "d1",
+        "delay": -3
+       },
+       "off": {
+        "at": "d1",
+        "w": "Zero",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "st1",
+       "on": {
+        "at": "d1",
+        "w": "Zero",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "w": "Scale",
+     "pad": -0.2,
+     "shot": "sca5",
+     "z": [
+      1.16,
+      1.26
+     ],
+     "o": "46% 92%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "delay": -0.5,
+     "shot": "sca5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "box",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "w": "tare",
+     "pad": -0.6,
+     "shot": "sca5",
+     "z": [
+      1.18,
+      1.26
+     ],
+     "o": "66% 92%",
+     "items": [
+      {
+       "k": "state",
+       "n": "box",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "w": "Screen",
+     "pad": -0.2,
+     "shot": "sca5",
+     "z": [
+      1.12,
+      1.18
+     ],
+     "o": "46% 92%",
+     "items": [
+      {
+       "k": "state",
+       "n": "box",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       },
+       "off": {
+        "at": "d2",
+        "w": "zero",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "tare",
+       "on": {
+        "at": "d2",
+        "w": "zero",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "w": "अब",
+     "pad": -0.2,
+     "shot": "sca5",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "state",
+       "n": "right",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "delay": -0.5,
+     "shot": "card5",
+     "z": [
+      1.03,
+      1.07
+     ],
+     "o": "50% 64%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "st2",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       },
+       "off": {
+        "at": "d3",
+        "w": "Verification",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "st3",
+       "on": {
+        "at": "d3",
+        "w": "Verification",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "w": "हर",
+     "pad": -0.2,
+     "shot": "sca5",
+     "z": [
+      1.34,
+      1.5
+     ],
+     "o": "20% 92%",
+     "items": [],
+     "over": [
+      {
+       "at": "d3",
+       "w": "Legal",
+       "pad": 0.0,
+       "kind": "term",
+       "text": "Legal Metrology",
+       "sub": "Weight aur measure ka department",
+       "side": "left",
+       "off": {
+        "at": "d3",
+        "w": "पुराना",
+        "pad": -0.55
+       }
+      }
+     ]
+    },
+    {
+     "at": "d3",
+     "w": "पुराना",
+     "pad": -0.45,
+     "shot": "har5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "delay": -0.5,
+     "shot": "card5",
+     "z": [
+      1.04,
+      1.08
+     ],
+     "o": "50% 88%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "st3",
+       "on": {
+        "at": "d4",
+        "delay": -3
+       },
+       "off": {
+        "at": "d4",
+        "w": "Label",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "st4",
+       "on": {
+        "at": "d4",
+        "w": "Label",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "w": "Product",
+     "pad": -0.2,
+     "shot": "card5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "la0",
+       "on": {
+        "at": "d4",
+        "delay": -3
+       },
+       "off": {
+        "at": "d4",
+        "w": "नाम",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "la1",
+       "on": {
+        "at": "d4",
+        "w": "नाम",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d4",
+        "w": "kilo",
+        "pad": -0.2
+       }
+      },
+      {
+       "k": "paper",
+       "n": "la2",
+       "on": {
+        "at": "d4",
+        "w": "kilo",
+        "pad": -0.2
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.75,
+     "shot": "har5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "56% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "e1",
+     "w": "जिन",
+     "pad": -0.2,
+     "shot": "card5",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "nt1",
+       "on": {
+        "at": "e1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "delay": -0.55,
+     "shot": "cou5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "62% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "e2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "e2",
+       "w": "ग्यारह",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "11 customers",
+       "off": {
+        "at": "e2",
+        "w": "उनमें",
+        "pad": -0.25
+       }
+      }
+     ]
+    },
+    {
+     "at": "e2",
+     "w": "उनमें",
+     "pad": -0.2,
+     "shot": "cou5",
+     "z": [
+      1.07,
+      1.11
+     ],
+     "o": "74% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "e2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "t3",
+     "delay": -0.7,
+     "shot": "hom5",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "56% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "maa",
+       "moods": [
+        {
+         "at": "t3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "t3",
+         "w": "बिल्कुल",
+         "pad": 0.0,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "rituhome",
+       "moods": [
+        {
+         "at": "t3",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "ritu"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "delay": -0.75,
+     "shot": "card5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "fp0",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       },
+       "off": {
+        "at": "g1",
+        "w": "weigh",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "fp1",
+       "on": {
+        "at": "g1",
+        "w": "weigh",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "card5",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "la0",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       },
+       "off": {
+        "at": "g1",
+        "w": "नाम",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "la1",
+       "on": {
+        "at": "g1",
+        "w": "नाम",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "g1",
+        "w": "weight",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "la3",
+       "on": {
+        "at": "g1",
+        "w": "weight",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "g1",
+        "w": "price",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "la2",
+       "on": {
+        "at": "g1",
+        "w": "price",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "delay": -0.55,
+     "shot": "sca5",
+     "z": [
+      1.1,
+      1.2
+     ],
+     "o": "46% 92%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "w": "Trust",
+     "pad": -0.25,
+     "shot": "har5",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ritu",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "harpreet",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

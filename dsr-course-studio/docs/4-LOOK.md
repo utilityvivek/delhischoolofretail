@@ -25,8 +25,14 @@ Decide it before the first shot, write it in the first line of the shot file, an
 | shoes, socks | footwear store | shoe wall, stool, boxes |
 | lamp, cup, bedsheet, umbrella | home or department store (`behind`, `storefloor`) | mixed shelves |
 | roster, huddle, talk with staff | break room, stock room, or the store of the story | lockers, notice board, racks |
+| grocery, dates, filling | supermarket: `aisle`, `gondola` | packs of our own brand DSR Fresh, price tags |
+| milk, temperature | `dairywall` | fridge with display and load line |
+| fruit and vegetables | `produce` | wooden crates, handwritten record |
+| weighing | dry fruit counter `loose5` | jars, scale with verification stamp |
 
 The framed DSR poster hangs in all of them. If a store in this table has no set yet, build it once, add it to `kit/sets.py` with its own name, and write it here.
+
+The poster stands free: no shelf board may cross it, no head may hide it in the establishing shot.
 
 ## Colour
 Paper `#F6F6F2`, ink `#17191E`, lime `#B9EA2B` (highlight on paper `#CDF85A`), red `#D9452F` for what is wrong, green `#2E9B57` for "approved".

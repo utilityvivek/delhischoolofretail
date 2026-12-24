@@ -54,6 +54,10 @@ class Mix:
         k = SR; q = sum(np.sqrt((x[:, i:i + k] ** 2).mean()) < r * .06 for i in range(0, x.shape[1] - k, k)); short = (b - a) - x.shape[1] / SR
         if q > 2 or short > 1: print(f'CHECK {name}: {q} silent seconds, {max(0, short):.1f} s missing at the end')   # a generated piece can start with a long silence
         self.add(self.music, self.fade(x, fin, fout) * db(rms) / r, a); self.log.append((round(a, 2), name + ' music', rms))
+    def finale(self, name, a, rms=-23, fin=1.4, fout=.9):
+        """the last piece: starts at `a` and is placed so that its own ending falls on the end of the video"""
+        x, _, _, r = self.load(f'music/{name}.mp3'); k = SR // 4; e = [np.sqrt((x[:, i:i + k] ** 2).mean()) for i in range(0, x.shape[1] - k, k)]; end = (max(i for i, v in enumerate(e) if v > r * .05) + 1) / 4
+        self.tune(name, a, self.total - .05, rms, max(0., end - (self.total - .05 - a)), fin, fout)
     def repeat(self, name, at, about):
         """play roughly `about` seconds twice, jumping back near `at` where the music matches itself best"""
         x, pk, on, r = self.load(f'music/{name}.mp3'); h = SR // 8000; y = x.mean(0)[::h]; q = SR // h; best = (-9, 0, 0)

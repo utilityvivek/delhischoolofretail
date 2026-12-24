@@ -37,6 +37,18 @@ Read this before writing. A new lesson may not use the same hook, twist, object 
 | 5 | If You See It (`if-you-see`) | Nikhil, Simran, Ritu | four people see it, and each waits for another | "Mujhe hero nahi chahiye"; later all four come, each with a small excuse | an empty carton | "Baaki sab bhi, yahi soch rahe hain." | the first scene repeated with a different ending |
 | 6 | The First Hour (`first-hour`) | Vikram, Kiran, Sunita | three good deeds in one hour, and all three were wrong | the clock goes back one hour | wall clock | "Pehla ghanta, investigation ka nahi hota. Woh, trust ka hota hai." | the same hour twice |
 
+## Grocery: Fresh, Full and In Date (Core, 8 lessons; read `11-GROCERY.md` first)
+| # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
+|---|---|---|---|---|---|---|---|
+| 1 | Date First (`date-first`) | Rohit, Sharma ji | he always takes the milk from the back, and that day the back one is the oldest | two minutes saved cost a birthday kheer | milk packet with four lines | "Aur dekhiye, ki woh aage hain, ya peeche." | a customer's habit that turns against him |
+| 2 | Cold Stays Cold (`cold-stays-cold`) | Nikhil, Priya, Harpreet | three hands say "cold", the thermometer says 11 | the fridge is not broken: the fullest shelf made it warm | load line | "Number kya hai?" | feeling against number; the culprit is the beautiful display |
+| 3 | Fresh Fruit and Vegetables (`fresh-display`) | Simran, Vikram | only the spinach spoils, every night | its neighbour does it | crates of spinach, bananas, apples | "Uske neighbour ko bhi dekhiye." | a detective story with two wrong suspects |
+| 4 | Clean Hands, Clean Store (`clean-hands`) | Vikram, Kiran | a green hand in the morning, 26 green places in the evening | Kiran comes to work ill, out of loyalty | green handprints | "Kyonki germs bhi, wahin bachte hain." | making something invisible visible |
+| 5 | Weigh and Price Right (`weigh-right`) | Ritu, Maa, Harpreet | she buys an empty box for ₹48 in her own store | that same morning she did it to 30 customers | plastic box, scale | "Trust, wahin se shuru hota hai." | the seller becomes the customer |
+| 6 | Expired and Damaged: Off the Shelf (`off-the-shelf`) | Neha, Nikhil, Rohit | a packet is removed four times and comes back four times | not one culprit but four helpful colleagues | biscuit packet, red box | "...use waapas aane se rokna hai." | a thing that seems to move by itself |
+| 7 | Fill Fast at Peak (`fill-fast`) | Neha, Nikhil, Sneha | ₹1,840 of shopping left behind for salt of ₹28 | 200 packets were in the stock room | trolley | "Woh, poori trolley kho deti hai." | a small thing that costs the whole; a danger behind a tower |
+| 8 | When a Customer Complains About Food (`food-complaint`) | Priya, Vikram, Kavita | a number in the dustbin, 41 homes in danger | Priya's own mother has the same milk at home | milk packet, batch number | "Batch number, sabki." | the problem that looked solved |
+
 ## Your First Week in a Store (2D, 8 lessons, finished): `know-your-store`, `ten-words`, `first-customer`, `shelf-ready`, `billing-counter`, `speak-up`, `pay-slip`, `day-1-walk-in-ready`
 Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer, a father's shelf, a rush, an unsafe ladder, a first salary.
 

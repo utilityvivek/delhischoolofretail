@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] एक छोटा सा number, dustbin में था। और उस number के बिना, इकतालीस घरों को, कोई नहीं बचा सकता था। [pause] [calm] रात के नौ बज रहे थे। कविता, milk का एक packet लेकर, service desk पर आईं। [pause] [calm] प्रिया ने, तुरंत sorry कहा। Supervisor से approval लेकर, refund दिया। और packet, dustbin में फेंक दिया। [pause] [calm] दो minute में, customer ख़ुश। Problem solved."
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[serious] यह milk, आज ही लिया था। Expiry, दो दिन बाद की है। पर ख़राब निकला। मेरी बेटी, बीमार हो जाती।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] प्रिया, वो packet कहाँ है? [pause] [serious] उस पर, batch number था। अगर एक packet ख़राब है, तो उसी batch के, बाक़ी packets भी, ख़राब हो सकते हैं।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[calm] वो तो, मैंने फेंक दिया, Sir. [pause] [serious] Hello, माँ? Fridge में, जो milk है, उसे मत पीजिए। Please."
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] और तब, प्रिया को याद आया। सुबह, duty से पहले, उसने भी, वही milk ख़रीदा था। अपने घर के लिए। [pause] [calm] Dustbin से, packet मिला। Batch number, चार सौ सत्रह। Shelf पर, उसी batch के, तेईस packets थे। और इकतालीस, बिक चुके थे।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, food complaint में, पाँच steps याद रखिए। Step one. ध्यान से सुनिए। और thank you कहिए। बहस मत कीजिए। [pause] [confident] Step two. Product, और bill, संभालकर रखिए। Product को, कभी मत फेंकिए। [pause] [confident] Step three. Batch number, और expiry date लिखिए। [pause] [confident] Step four. Supervisor को, उसी time बताइए। [pause] [confident] और step five. उसी batch के, सारे packets, shelf से हटाइए। जब तक, supervisor का decision न आए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस रात, team ने, loyalty list से, इकतालीस घरों को call किया। कंपनी को भी बताया। [pause] [calm] और सबसे पहला call, कविता को था।"
+  },
+  "priya2": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] कविता जी, thank you. आपकी वजह से, आज, इकतालीस घर safe हैं।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] अपने colleague के साथ, एक role play कीजिए। एक customer, ख़राब milk लेकर आए हैं। पाँचों steps, पूरे कीजिए। [pause] [warmly] Refund, एक customer की help करता है। Batch number, सबकी।"
+  }
+ },
+ "sfx": {
+  "binlid": {
+   "text": "a packet drops into a plastic waste bin and the lid swings closed, close, no voices",
+   "seconds": 1.2
+  },
+  "phonecalls": {
+   "text": "three telephones ring softly one after another in an office at night, no voices",
+   "seconds": 3.0
+  }
+ },
+ "music": {
+  "nineatnight": {
+   "text": "Instrumental, no vocals. An easy problem solved too quickly: relaxed electric piano, soft bass, light brushes with one uneasy note, in G minor, 88 bpm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 46
+  },
+  "batch417": {
+   "text": "Instrumental, no vocals. A race against time in a quiet store at night: low pulsing strings, ticking percussion, in C minor, 118 bpm. Tense, no horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 44
+  },
+  "fortyone": {
+   "text": "Instrumental, no vocals. Many homes are safe: warm piano, cello and strings slowly growing, in F major, 80 bpm, moving, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 60
+  }
+ }
+}

@@ -7,10 +7,10 @@ detail of the bodies; never change a face or hair.
 | Name (key) | Who | Voice (ElevenLabs id) | Looks | Has lived through |
 |---|---|---|---|---|
 | **Neha** (`neha`; as supervisor `nehasup`) | Warm, careful, honest; becomes a supervisor | Pooja `Kst5kC1XP2R4S1YqEtCL` | ponytail, blue polo, gold bangle | found the sticker on the QR; nearly passed on a fake note, then stopped one politely; promoted in "First-Time Supervisor" |
-| **Rohit** (`rohit`) | Fast, proud, generous; learns by losing | Niraj `e7ZLhtmSbbkWc2nP51X6` | glasses, short hair, black polo, watch | double-scanned Sharma ji's oil; gave a friend a discount and lost Meera's trust, then won it back with a 50 paise coin |
-| **Priya** (`priya`) | Cheerful, quick, everybody's friend | Tarini `FFmp1h1BMl0iVHA0JxrI` | curly hair, light-blue polo, two bangles | taught Rohit the billing order; took a lamp back without writing the reason; Neha's best friend, joined on the same day |
-| **Ritu** (`ritu`) | Polite, anxious to please | Shivani `u85ZUJcrmMUUrog2JcvZ` | bun, black polo, watch | trusted a screenshot; doubted an honest customer; paid closing differences from her salary |
-| **Nikhil** (staff `nikhilstaff`) | Young, kind, straightforward | Dishant `sd5bV3QomAJtiGe812sZ` | side parting, glasses, black polo, watch | entered Sharma ji's PIN and was doubted for two days |
+| **Rohit** (`rohit`) | Fast, proud, generous; learns by losing | Niraj `e7ZLhtmSbbkWc2nP51X6` | glasses, short hair, black polo, watch | put the new milk in front and spoiled a birthday kheer; wanted to change a date sticker and was stopped; double-scanned Sharma ji's oil; gave a friend a discount and lost Meera's trust, then won it back with a 50 paise coin |
+| **Priya** (`priya`) | Cheerful, quick, everybody's friend | Tarini `FFmp1h1BMl0iVHA0JxrI` | curly hair, light-blue polo, two bangles | taught Rohit the billing order; built a beautiful fridge wall that shut off the cold air; threw away the packet with the batch number, and her own mother had the same milk; took a lamp back without writing the reason; Neha's best friend, joined on the same day |
+| **Ritu** (`ritu`) | Polite, anxious to please | Shivani `u85ZUJcrmMUUrog2JcvZ` | bun, black polo, watch | sold 30 empty boxes at the price of cashews, noticed it at home and said so herself; trusted a screenshot; doubted an honest customer; paid closing differences from her salary |
+| **Nikhil** (staff `nikhilstaff`) | Young, kind, straightforward | Dishant `sd5bV3QomAJtiGe812sZ` | side parting, glasses, black polo, watch | logged 11 degrees when three hands said cold; nearly hit a child with a tower of cartons and wrote four rules; entered Sharma ji's PIN and was doubted for two days |
 | **Harpreet** (`harpreet`) | Senior supervisor; gentle, asks one question; once passed on a fake note that reached his own mother | Jiten `jY0hmAM0C7rB85PzKWFO` | maroon turban, beard, navy jacket, kada | approves refunds, notices what is too perfect |
 | **Vikram** (`vikram`) | Supervisor; calm, exact | Taksh `qDuRKMlYmrm8trt5QyBn` | moustache, dark polo | taught "bharosa sirf apni screen par"; asked where the lamp was |
 
@@ -26,6 +26,8 @@ detail of the bodies; never change a face or hair.
 | **Simran** (`simran` in `sup9.py`) | new in the team, quiet, full of ideas; long braid, black polo | Riya `ZI6I4a3UGgs1DXxqWjBV` |
 | **Rohit's father** (`papa`), **the doctor** (`doctor`), both in `sup8.py` | have not spoken yet; the father was in hospital in Supervisor 6 and is getting better in Supervisor 8 | |
 | **Area manager** | only a voice on the phone, with `radio=True` | Kavita `EPxOXSi3HI8SSCmHimu3` |
+| **Ritu at home** (`rituhome` in `grc5.py`) | the same Ritu in a mustard kurti, bun, no badge; for scenes with her mother or as a customer | her own voice: `**{'as':'ritu'}` |
+| **A small boy** (`kid` in `grc7.py`) | in a yellow T-shirt, size .66, stands at the corner; never in danger longer than one second, never hurt | |
 | **Maa** (`maa`; Harpreet's mother `harmaa` in `cash_notes.py`) | | Usha `0ZjDCKQAZkSKq2ixUh7h` |
 
 **Narrator:** Viraj `FmBhnvP58BK0vz65OOj7`, always. **Sound box:** Riya `ZI6I4a3UGgs1DXxqWjBV` with `radio=True`. **A stranger who cheats:** Srikant `WeK8ylKjTV2trMlayizC`,

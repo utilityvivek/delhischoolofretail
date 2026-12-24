@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] तीन लोगों ने, इस fridge को, हाथ लगाकर check किया। तीनों ने कहा, यह ठंडा है। [pause] [serious] Thermometer ने कहा, ग्यारह degree. [pause] [calm] Sunday की सुबह थी। प्रिया ने, paneer और curd की पूरी wall, बहुत सुंदर सजाई थी। एक भी जगह, ख़ाली नहीं थी। [pause] [calm] सिर्फ़ निखिल, temperature log भर रहा था। और वो, रुक गया।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] देखिए, shelf कितनी full है! [pause] [calm] पर हाथ लगाने पर तो, ठंडा लग रहा है।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] प्रिया, यहाँ ग्यारह degree दिख रहा है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] और यहीं, सबसे ज़्यादा लोग, गलती करते हैं। हाथ, सिर्फ़ ठंडा बता सकता है। Safe है या नहीं, यह सिर्फ़ thermometer बताता है। [pause] [confident] दो numbers याद रखिए। Chilled food, पाँच degree, या उससे कम। Frozen food, minus अठारह degree, या उससे कम। [pause] [confident] इसलिए, हर shift में, temperature पढ़िए। और log में, वही number लिखिए, जो आपने देखा है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] अब निखिल के पास, सिर्फ़ दस minute थे। [pause] [confident] Step one. Time और temperature लिखिए। Step two. Supervisor को, तुरंत call कीजिए। [pause] [confident] Step three. Fridge का door बंद रखिए। Step four. Food को, दूसरे working fridge में shift कीजिए। [pause] [serious] और Step five. जब तक supervisor approve न करें, उस fridge से, कुछ भी मत बेचिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हरप्रीत सर आए। उन्होंने, fridge को ध्यान से देखा। और एक line पर, उँगली रखी। [pause] [confident] यह, load line है। Products, इस line से ऊपर हों, तो ठंडी हवा, रुक जाती है। [pause] [calm] सबसे full shelf ने ही, fridge को गरम कर दिया था। [pause] [calm] उस दिन, पैंतीस packets, बेचे नहीं गए। पर कोई बीमार भी, नहीं हुआ।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] Fridge ख़राब नहीं है, प्रिया। इसके अंदर, हवा ही नहीं जा रही।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] चार degree. अब, ठीक है।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज की shift में, temperature log भरिए। और अपने section में, एक risk ढूँढिए। [pause] [warmly] और अगर कोई कहे, हाथ लगाकर देखा है, ठंडा है, तो उनसे, सिर्फ़ एक चीज़ पूछिए। Number क्या है?"
+  }
+ },
+ "sfx": {
+  "beep3": {
+   "text": "three short clean electronic warning beeps of a fridge thermometer, close, no voices",
+   "seconds": 1.4
+  },
+  "airback": {
+   "text": "cold air starts to flow again in a supermarket fridge, soft fan spinning up, no voices",
+   "seconds": 3.0
+  }
+ },
+ "music": {
+  "feelscold": {
+   "text": "Instrumental, no vocals. Everything looks perfect and something is wrong: glassy bells, soft pulse, one uneasy low note, in E minor, 96 bpm. Cool and curious. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "tenminutes": {
+   "text": "Instrumental, no vocals. Ten focused minutes: ticking percussion, driving soft bass, muted guitar, in D minor, 116 bpm. Urgent but controlled. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 46
+  },
+  "fourdegrees": {
+   "text": "Instrumental, no vocals. The number is right again: warm piano, light bells and strings slowly growing, in G major, 90 bpm, relieved, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 54
+  }
+ }
+}

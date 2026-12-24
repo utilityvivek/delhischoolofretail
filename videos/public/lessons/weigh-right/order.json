@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रितु ने, अड़तालीस रुपये में, एक ख़ाली plastic box ख़रीदा। अपने ही store से। और उसे, पता भी नहीं था। [pause] [calm] Duty ख़त्म हो चुकी थी। और आज रितु, staff नहीं, customer थी। माँ के लिए, आधा kilo काजू लेने थे। [pause] [calm] Counter पर, एक नए colleague ने, काजू को box में रखा, और box को, scale पर रख दिया। Label print हुआ। रितु घर गई। [pause] [calm] घर पर, माँ ने, काजू अपने scale पर रखे। चार सौ साठ gram. चालीस gram कम।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] माँ, आपका scale ग़लत होगा। [pause] [calm] तीस customers. चौदह सौ चालीस रुपये।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] Scale सही था। चालीस gram, उस ख़ाली box का weight था। और काजू, बारह सौ रुपये kilo थे। [pause] [calm] यानी, अड़तालीस रुपये, सिर्फ़ box के। [pause] [serious] और तब, रितु को याद आया। आज सुबह, तीस customers के काजू, उसने भी, ऐसे ही weigh किए थे।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] अच्छा किया, कि आपने ख़ुद बताया। अब, हर बार, यह चार चीज़ें कीजिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] एक। Zero देखिए। Scale ख़ाली हो, तो screen पर, zero दिखना चाहिए। [pause] [confident] दो। ख़ाली box को, पहले scale पर रखिए। फिर, tare button press कीजिए। Screen, फिर से zero हो जाएगी। अब, product रखिए। [pause] [confident] तीन। Verification stamp देखिए। हर scale को, Legal Metrology department से, time पर verify करवाना ज़रूरी है। Stamp पुराना हो, तो supervisor को बताइए। [pause] [confident] चार। Label मिलाइए। Product का नाम सही है? और एक kilo का price, साफ़ लिखा है?"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगले दिन, हरप्रीत सर ने, counter पर, एक notice लगाया। जिन customers ने, कल काजू ख़रीदे थे, उनके extra पैसे, वापस किए जाएँगे। [pause] [warmly] ग्यारह लोग आए। और उनमें से नौ ने, पैसे लेकर, उसी दिन, फिर से काजू ख़रीदे।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] माँ, आपका scale, बिल्कुल सही था।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, पाँच products weigh कीजिए। और हर एक का label मिलाइए। नाम, weight, और price. [pause] [warmly] और हर customer से पहले, screen पर zero देखिए। Trust, वहीं से शुरू होता है।"
+  }
+ },
+ "sfx": {
+  "scalebeep": {
+   "text": "a shop weighing scale gives one short clean confirmation beep, close, no voices",
+   "seconds": 0.6
+  },
+  "labelprint": {
+   "text": "a small label printer prints one short sticker, close, no voices",
+   "seconds": 1.2
+  },
+  "cashew": {
+   "text": "a handful of cashew nuts falls into a plastic box, close, dry, no voices",
+   "seconds": 1.4
+  }
+ },
+ "music": {
+  "emptybox": {
+   "text": "Instrumental, no vocals. A small puzzle about an empty box: light pizzicato, clarinet, soft clock-like ticks, in A minor, 94 bpm. Curious and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 60
+  },
+  "zerofirst": {
+   "text": "Instrumental, no vocals. Four exact steps: clean guitar plucks, marimba, precise light drums, in E major, 104 bpm. Clear and confident. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "rightscale": {
+   "text": "Instrumental, no vocals. Honesty feels light: warm piano, acoustic guitar and strings slowly growing, in A major, 86 bpm, smiling, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 54
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सुबह नौ बजे, विक्रम ने, अपने एक हाथ पर, थोड़ा सा green colour लगाया। [pause] [calm] और फिर, रोज़ की तरह, काम किया। हाथ, एक बार भी नहीं धोए। [pause] [serious] शाम तक, वो green colour, छब्बीस जगह पहुँच चुका था। [pause] [calm] Door handle. Trolley. Billing screen. सेब। Bread का packet. [pause] [serious] और छब्बीसवीं जगह? एक बच्चे का juice."
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[serious] यह सिर्फ़ colour था। Germs होते, तो किसी को दिखते भी नहीं।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, हाथ कब धोने हैं, यह याद रखिए। काम शुरू करने से पहले। Toilet के बाद। Raw meat, egg, या कचरा छूने के बाद। और खाँसने या छींकने के बाद। [pause] [confident] और कैसे? Soap, और पानी। कम से कम, बीस seconds. उँगलियों के बीच, और नाख़ूनों के नीचे भी। फिर, साफ़ paper से सुखाइए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] पर germs, सिर्फ़ हाथ से नहीं फैलते। Raw food, और ready-to-eat food, हमेशा अलग रखिए। Fridge में, raw meat, सबसे नीचे। [pause] [confident] और pests के signs देखिए। Droppings. कटे हुए packets. दीवार में holes. दिखें, तो उसी time, supervisor को बताइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगली सुबह, किरण काम पर आई। उसका चेहरा, बहुत थका हुआ था। [pause] [calm] किरण की नीयत, बहुत अच्छी थी। पर बीमारी में, food को touch करने से, सैकड़ों लोग बीमार हो सकते हैं। [pause] [confident] बीमार हों, तो छुपाइए मत। Supervisor को बताइए। और जब तक ठीक न हों, food को touch मत कीजिए। हाथ पर cut हो, तो उसे, waterproof plaster से cover कीजिए।"
+  },
+  "vikram2": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[warmly] किरण, आप ठीक हैं? [pause] [warmly] बताने के लिए, thank you. आज आप, food के पास नहीं रहेंगी। पहले, doctor को दिखाइए।"
+  },
+  "kiran": {
+   "voice": "ALCIIw5qAlLDox8iBl0U",
+   "text": "[calm] रात से, पेट ख़राब है, Sir. पर छुट्टी लेती, तो section कौन देखता?"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, किसी senior के साथ, hand-wash test कीजिए। हाथ पर थोड़ा सा colour लगाइए, और बीस seconds धोइए। [pause] [warmly] फिर देखिए, colour कहाँ बचा है। क्योंकि germs भी, वहीं बचते हैं।"
+  }
+ },
+ "sfx": {
+  "washing": {
+   "text": "hands are washed with soap under running water, close, clean bathroom, no voices",
+   "seconds": 4.0
+  },
+  "splat": {
+   "text": "one soft tiny pop as a mark of colour appears, clean, short",
+   "seconds": 0.6
+  }
+ },
+ "music": {
+  "greenprints": {
+   "text": "Instrumental, no vocals. Something spreads and nobody notices: sneaking pizzicato, light bongos, muted bass, in B minor, 100 bpm. Curious with a chill underneath, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "twentyseconds": {
+   "text": "Instrumental, no vocals. Clean and simple: bright marimba, soft claps, warm bass, in F major, 108 bpm. Light and clear. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "gohome": {
+   "text": "Instrumental, no vocals. A kind decision: felt piano, nylon guitar and soft strings slowly growing, in B-flat major, 80 bpm, caring, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 60
+  }
+ }
+}

@@ -228,3 +228,71 @@ def landline(loc, yaw=0, k=1., lifted=False): # the store's own telephone
     g = empty('lnd'); turn_(g, loc, yaw); g.scale = (k,) * 3; m = M('lnm', '#24262C', .35, .4); box('lnb', (.62, .56, .12), (0, 0, .08), m, .04, g, 5); q = empty('lnt', g, (0, -.04, .16)); q.rotation_euler = (math.radians(16), 0, 0); box('lnp', (.58, .44, .05), (0, 0, 0), m, .02, q, 4); [box('lnk', (.07, .055, .02), (.02 + .095 * c, .12 - .085 * r_, .032), WHITE, .008, q) for r_ in range(4) for c in range(3)]; box('lns', (.26, .09, .01), (.11, .195, .028), LIME, .004, q)
     if not lifted: box('lnh', (.13, .50, .09), (-.20, -.02, .245), m, .035, g, 5); [box('lne', (.17, .14, .12), (-.20, y_, .225), m, .04, g, 5) for y_ in (-.24, .20)]
     tube([(-.30, .12, .10), (-.48, .20, .05), (-.52, .02, .03), (-.40, -.14, .03)], .018, m, g, res=6); return g
+# ---- the supermarket (DSR Fresh)
+BAKED = {}
+def bake(key, make): # builds a thing once, far away; gi() then places as many light copies as needed
+    if key in BAKED: return BAKED[key]
+    o0 = set(col.objects); make(); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); out = []
+    for o in [q for q in col.objects if q not in o0]:
+        if o.type in ('MESH', 'CURVE'): me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); out.append(me)
+    [bpy.data.objects.remove(o) for o in [q for q in col.objects if q not in o0]]; BAKED[key] = out; return out
+def gi(key, make, loc, k=1., yaw=0, tilt=0, roll=0): e = empty('gi'); e.location = loc; e.scale = (k,) * 3; e.rotation_euler = (math.radians(tilt), math.radians(roll), math.radians(yaw)); [link(bpy.data.objects.new('gio', me), e) for me in bake(key, make)]; return e
+def milkpack(file='gp_milk'): # a carton with a folded top
+    m = M('mkw', '#F7F8F6', .4, .3); box('mb', (.34, .30, .56), (0, 0, .28), m, .02, None, 3); mesh('mt', [(-.17, -.15, .555), (.17, -.15, .555), (.17, .15, .555), (-.17, .15, .555), (-.17, 0, .70), (.17, 0, .70)], [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)], M('mkb', '#2F6FB5', .4, .3), None, False); box('mr', (.34, .03, .07), (0, 0, .725), m, .008); c = card('mc', .325, .50, picture(file, file, .4, .3), None, .003, .008); c.location = (0, -.153, .285)
+def curdcup(): lathe('cu1', [(0, 0), (.135, 0), (.165, .26), (.172, .27), (.172, .285), (0, .287)], M('cuw', '#F7F8F6', .35, .4), None, 36); lathe('cu2', [(.1465, .06), (.1615, .215)], M('cub', '#2F6FB5', .35, .3), None, 36); c = card('cu3', .22, .102, picture('gp_curd', 'gp_curd', .4, .3), None, .003, .006); c.location = (0, -.158, .140); c.rotation_euler = (math.radians(-5), 0, 0)
+def gpack(n, w, h, d, c): return lambda: pack('gp_' + n, w, h, d, M('gpm' + n, c, .5, .25))
+PACKS = {'milk': (milkpack, .36, .78), 'curd': (curdcup, .36, .30), 'paneer': (gpack('paneer', .40, .26, .24, '#F3F5EA'), .43, .28), 'atta': (gpack('atta', .54, .70, .26, '#E9C98B'), .58, .72), 'salt': (gpack('salt', .34, .46, .20, '#F4F6F8'), .37, .48), 'sugar': (gpack('sugar', .34, .46, .20, '#FBF7EC'), .37, .48), 'tea': (gpack('tea', .36, .46, .20, '#7A2E1E'), .39, .48), 'rice': (gpack('rice', .54, .70, .26, '#F1EDDC'), .58, .72), 'dal': (gpack('dal', .36, .46, .20, '#F0B93C'), .39, .48), 'bisc': (gpack('bisc', .50, .25, .16, '#C98A3C'), .54, .27), 'bread': (gpack('bread', .52, .40, .28, '#E7B877'), .55, .42), 'juice': (gpack('juice', .20, .34, .16, '#F28C28'), .23, .36)}
+def gput(n, loc, k=1., yaw=0, tilt=0, roll=0): return gi(n, PACKS[n][0], loc, k, yaw, tilt, roll)
+def grow(n, x0, x1, y, z, k=1., deep=1, seed=0): # a tidy row of one product
+    r = np.random.RandomState(abs(seed) + 7); w = PACKS[n][1] * k; c = max(1, int((x1 - x0) / w)); g = (x1 - x0 - c * w) / 2; [gput(n, (x0 + g + w * (i + .5), y + .30 * k * j, z), k, r.uniform(-3, 3)) for i in range(c) for j in range(deep)]
+def gsign(file, x, y, z, w=2.6): h = w * 230 / 1600; box('gsb', (w + .06, .10, h + .06), (x, y, z), M('gsm', '#17493A', .5), .02); c = card('gs' + file, w, h, picture('gs' + file, file, .5), None, .004, .01); c.location = (x, y - .056, z)
+def smfloor(y): mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, y, FLOOR), (-15, y, FLOOR)], [(0, 1, 2, 3)], M('smf', '#CFCBBE', .25, .3), None, False)
+def gondola(x0, x1, y, rows, zs=(-1.02, -.18, .62, 1.38), sign=None): # white supermarket shelves; rows: product names from below to above, several with commas
+    w = x1 - x0; xc = (x0 + x1) / 2; f = M('gon', '#EEF0EA', .5, .1); box('gob', (w, .06, 3.9), (xc, y - .05, .45), M('gob', '#DDE3D6', .8), .01); [box('gop', (.07, .60, 3.9), (x, y - .33, .45), f, .01) for x in (x0, x1)]
+    for z, r in zip(zs, rows):
+        box('gos', (w, .62, .05), (xc, y - .36, z - .028), f, .008); box('goe', (w, .02, .10), (xc, y - .68, z - .02), M('goe', '#FFFFFF', .4), .004); q = r.split(','); s = (w - .10) / len(q); [grow(n, x0 + .05 + s * i, x0 + .05 + s * (i + 1), y - .50, z, 1., 1, int(z * 10) + i) for i, n in enumerate(q)]; [box('gol', (.16, .012, .07), (x0 + .05 + s * (i + .5), y - .695, z - .02), M('gol', '#E9E2C8', .5), .003) for i in range(len(q))]
+    if sign: gsign(sign, xc, y - .30, 2.62, min(2.8, w * .8))
+def aisle(y=3.3, poster=.02, spans=((-6.4, -1.25), (1.30, 6.4)), k=1.): # the grocery section
+    box('w', (30, .2, 16), (0, y + .1, 1.5), M('smw', '#D3DFD2', .9), 0); smfloor(y); R_ = (('atta,rice', 'dal,salt', 'tea,sugar', 'bisc'), ('rice,atta', 'sugar,tea', 'dal,salt', 'bisc,tea')); [gondola(a, b, y, R_[i % 2], sign='h_groc' if i else None) for i, (a, b) in enumerate(spans)]
+    if poster is not None: framed(1.36, 1.75, (poster, y - .06, 1.86), picture('poster', 'poster', .4))
+    [lamp_(x, y) for x in (-3.4, 0, 3.4)]; area((0, -1.2, 5.6), (0, y, 1.0), 5, 300 * k, '#FFF7E8', 2.5)
+def lamp_(x, y): e = M('smled', '#FFFFFF', .4); q = e.node_tree.nodes['Principled BSDF'].inputs; q['Emission Color'].default_value = (1, .97, .9, 1); q['Emission Strength'].default_value = 1.4; box('sml', (2.2, .22, .06), (x, y - 1.6, 3.32), e, .02)
+def dairy(x0, x1, y=3.0, temp='t_4', over=False, rows=('milk', 'milk,paneer', 'curd', 'paneer,curd'), zs=(-1.05, -.18, .72, 1.30), k=1.): # an open milk fridge; returns the products above the load line
+    w = x1 - x0; xc = (x0 + x1) / 2; f = M('drf', '#23404A', .35, .4); i_ = M('dri', '#E9F2F4', .5); box('drb', (w, .06, 3.6), (xc, y, .55), i_, .01); box('drt', (w + .24, 1.05, .52), (xc, y - .46, 2.32), f, .04); box('drl', (w + .24, 1.05, .36), (xc, y - .46, -1.36), f, .04); [box('drs', (.14, 1.05, 3.8), (x, y - .46, .50), f, .03) for x in (x0 - .05, x1 + .05)]
+    for z, r in zip(zs, rows): box('dsh', (w, .72, .035), (xc, y - .42, z - .02), M('dsh', '#F6FAFA', .3, .4), .006); box('dse', (w, .02, .085), (xc, y - .785, z - .012), M('goe', '#FFFFFF', .4), .004); q = r.split(','); s = (w - .08) / len(q); [grow(n, x0 + .04 + s * i, x0 + .04 + s * (i + 1), y - .56, z, .92, 1, int(z * 10) + i) for i, n in enumerate(q)]
+    c = card('tmp', .80, .373, glow('tmp', temp, 1.1), None, .006, .03); c.location = (xc + .56, y - 1.00, 2.32); gsign('h_dairy', xc - .52, y - .99, 2.32, 1.15); e = M('drled', '#FFFFFF', .4); q = e.node_tree.nodes['Principled BSDF'].inputs; q['Emission Color'].default_value = (.86, .95, 1, 1); q['Emission Strength'].default_value = 2.4; box('dll', (w - .1, .06, .03), (xc, y - .80, 2.04), e, .01); area((xc, y - 1.0, 1.95), (xc, y - .2, .2), .9, 26 * w / 4 * k, '#E6F4FF', 3.); return c
+def dairywall(x0=-3.1, x1=3.1, y=3.0, temp='t_4', poster=-4.35, k=1.): box('w', (30, .2, 16), (0, y + .1, 1.5), M('smw', '#D3DFD2', .9), 0); smfloor(y); c = dairy(x0, x1, y - .06, temp, k=k); poster is not None and framed(1.36, 1.75, (poster, y - .06, 1.86), picture('poster', 'poster', .4)); area((0, -1.2, 5.6), (0, y, 1.0), 5, 210 * k, '#F4FAFF', 2.5); return c
+# fruit and vegetables: each is made once
+def vg(n):
+    def f():
+        m = lambda c, r=.45, t=.25: M('v' + n + c, c, r, t)
+        if n == 'tomato': blob((0, 0, 0), (.115, .115, .100), m('#D23B25', .25, .5), None); [tube([(0, 0, .092), (.05 * math.cos(a), .05 * math.sin(a), .100)], .008, m('#4E7D3A'), None, res=3) for a in np.arange(0, 6.2, 1.26)]
+        elif n == 'onion': lathe('on', [(0, -.095), (.06, -.085), (.115, -.01), (.10, .055), (.035, .095), (.015, .14)], m('#A8456B', .3, .4), None, 28)
+        elif n == 'potato': blob((0, 0, 0), (.125, .095, .090), m('#C79A5E', .7, 0), None)
+        elif n == 'lemon': blob((0, 0, 0), (.095, .078, .076), m('#F0CC2E', .35, .3), None); blob((.095, 0, 0), (.022, .02, .02), m('#F0CC2E', .35, .3), None)
+        elif n == 'apple': lathe('ap', [(0, -.085), (.05, -.095), (.105, -.03), (.115, .03), (.075, .085), (.02, .070), (0, .062)], m('#C22B2B', .22, .6), None, 32); tube([(0, 0, .06), (.012, 0, .125)], .008, m('#5A3412'), None, res=4)
+        elif n == 'orange': blob((0, 0, 0), (.112, .112, .106), m('#EE8A22', .5, .2), None)
+        elif n == 'carrot': lathe('ca', [(0, -.20), (.018, -.18), (.052, .10), (.045, .135), (0, .14)], m('#E9772B', .5, .1), None, 20).rotation_euler = (0, math.radians(90), 0); [tube([(.13, 0, 0), (.25, .03 * s, .03 + .02 * abs(s))], .010, m('#4E8D3A'), None, res=3) for s in (-1, 0, 1)]
+        elif n == 'banana':
+            for i in range(5): a = -.30 + .15 * i; tube([(-.20 + .02 * i, .05 * i - .10, .02), (-.10, .055 * i - .11, .075), (.05, .06 * i - .12, .085), (.18, .055 * i - .11, .04), (.235, .03 * i - .06, -.01)], [.022, .042, .045, .038, .016], m('#F2C531', .4, .3), None)
+            blob((.245, 0, -.01), (.03, .05, .03), m('#7A5A22'), None)
+        elif n in ('spinach', 'spinold'):
+            r = np.random.RandomState(3); C = ('#3E8B3A', '#4FA046', '#2F7434') if n == 'spinach' else ('#8A8A3A', '#A08B40', '#6B6A2E')
+            for i in range(26): a, t, l = r.uniform(0, 6.28), r.uniform(.15, .95) if n == 'spinach' else r.uniform(.9, 1.5), r.uniform(.17, .27); d = np.array((math.cos(a) * math.sin(t), math.sin(a) * math.sin(t), math.cos(t))); q = blob(tuple(d * l), (.060, .016, .095), M('v' + n + str(i % 3), C[i % 3], .55, .15), None, seg=14, rings=9); q.rotation_mode = 'QUATERNION'; q.rotation_quaternion = Vector(tuple(d)).to_track_quat('Z', 'Y')
+            tube([(0, 0, -.10), (0, 0, .08)], .045, m('#A9C27A'), None)
+        elif n == 'cabbage': blob((0, 0, 0), (.17, .17, .155), m('#A9CF7C', .6, .1), None); [blob((.10 * math.cos(a), .10 * math.sin(a), -.03), (.12, .12, .12), m('#8DBB62', .6, .1), None, seg=20, rings=12) for a in (0, 2.1, 4.2)]
+        elif n == 'capsicum': [blob((.045 * math.cos(a), .045 * math.sin(a), 0), (.072, .072, .105), m('#3F8F3B', .22, .6), None, seg=22, rings=14) for a in (0, 2.1, 4.2)]; tube([(0, 0, .09), (.01, 0, .15)], .014, m('#5F8A3A'), None, res=5)
+    return f
+VEG = {'tomato': .23, 'onion': .22, 'potato': .24, 'lemon': .19, 'apple': .235, 'orange': .225, 'carrot': .11, 'banana': .34, 'spinach': .30, 'spinold': .30, 'cabbage': .33, 'capsicum': .20}
+def crate(x, y, z, n, w=1.0, d=.62, tilt=22, parent=None, seed=1, k=1.): # a wooden crate, tipped towards us
+    g = empty('crt', parent); g.location = (x, y, z); g.rotation_euler = (math.radians(tilt), 0, 0); m = oak('crw', '#A9784A', '#C99A66', '#B78855'); [box('cw', q, p, m, .008, g) for q, p in (((w, .03, .17), (0, -d / 2, .085)), ((w, .03, .17), (0, d / 2, .085)), ((.03, d, .17), (-w / 2, 0, .085)), ((.03, d, .17), (w / 2, 0, .085)), ((w, d, .02), (0, 0, .01)))]; r = np.random.RandomState(seed); s = VEG[n] * k; sx = s * (4.2 if n == 'carrot' else 1.32 if n == 'banana' else 1.); sy = s * (1.15 if n == 'banana' else 1.); cx, cy = max(1, int((w - .06) / sx)), max(1, int((d - .05) / sy))
+    for L_, (dx, dy, zz) in enumerate(((0, 0, .11), (sx * .45, sy * .45, .11 + s * .62))):
+        for i in range(cx - L_):
+            for j in range(cy - (L_ if cy > 1 else 0)): e = gi(n, vg(n), (-w / 2 + .03 + (w - .06 - cx * sx) / 2 + sx * (i + .5) + dx, -d / 2 + .025 + (d - .05 - cy * sy) / 2 + sy * (j + .5) + dy, zz + r.uniform(-.012, .012)), k * r.uniform(.94, 1.05), r.uniform(-8, 8) if n in ('banana', 'carrot') else r.uniform(0, 360), r.uniform(-14, 14) if n not in ('banana', 'spinach', 'spinold') else 0); e.parent = g
+    return g
+def produce(y=3.0, poster=-4.2, kinds=(('potato', 'onion', 'cabbage', 'potato', 'onion', 'cabbage'), ('tomato', 'carrot', 'capsicum', 'tomato', 'lemon', 'carrot'), ('orange', 'apple', 'banana', 'lemon', 'spinach', 'capsicum')), x0=-3.15, w=1.02, sign=0., k=1.): # the green section
+    box('w', (30, .2, 16), (0, y + .1, 1.5), M('smg', '#BFD3B4', .9), 0); smfloor(y); W_ = w * len(kinds[0]); xc = x0 + W_ / 2; m = M('prb', '#5B4636', .6); [box('pr1', (W_ + .12, .74, 1.30 + .72 * i), (xc, y - 1.85 + .72 * i, FLOOR + .65 + .36 * i), m, .02) for i in range(3)]; out = {}
+    for r_, (row, yy, zz) in enumerate(zip(kinds, (y - 1.90, y - 1.18, y - .46), (FLOOR + 1.36, FLOOR + 2.08, FLOOR + 2.80))): out.update({(r_, i): crate(x0 + w * (i + .5), yy, zz, n, w - .03, .68, 24, seed=i + 9 * r_) for i, n in enumerate(row) if n})
+    if poster is not None: framed(1.36, 1.75, (poster, y - .06, 1.86), picture('poster', 'poster', .4))
+    if sign is not None: gsign('h_fresh', sign, y - .06, 2.45, 3.4)
+    [lamp_(x, y) for x in (-2.6, 1.6)]; area((0, -1.4, 5.2), (0, y - .8, .2), 4, 330 * k, '#FFF6E2', 2.6); return out
