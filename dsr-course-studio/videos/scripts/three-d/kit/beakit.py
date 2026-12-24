@@ -309,3 +309,7 @@ def sink_(): # a steel basin and a tap
     box('ct', (14, 1.9, .09), (0, -.65, TOP - .045), M('hst', '#E6E2D8', .5, .2), .02); lathe('bs1', [(.98, .012), (.95, .030), (.84, .012), (.70, -.02)], STEEL, None, 72).location = (0, -.92, TOP); lathe('bs2', [(.84, .013), (.60, .010), (0, .008)], M('bsn', '#AEB6BA', .22, .5, metal=.8), None, 72).location = (0, -.92, TOP); tube(sm([(0, -.10, TOP), (0, -.10, TOP + .95), (0, -.20, TOP + 1.18), (0, -.52, TOP + 1.24), (0, -.76, TOP + 1.12), (0, -.80, TOP + 1.00)], 8), .062, STEEL, None, res=8); disc(None, (0, -.10, TOP), (0, 0, 1), .14, .05, STEEL)
     w = M('wtr', '#DDF0F6', .05, 1.); b = w.node_tree.nodes['Principled BSDF'].inputs; b['Transmission Weight'].default_value = .75; b['Alpha'].default_value = .72; tube([(0, -.80, TOP + 1.0), (.004, -.81, TOP + .70), (-.004, -.82, TOP + .44)], [.044, .038, .040], w, None, res=6)
     lathe('sp1', [(0, 0), (.17, 0), (.18, .02), (.18, .46), (.14, .52), (.06, .54), (.06, .62), (0, .62)], M('sp1', '#F4EFE4', .4, .3), None, 48).location = (1.15, -.62, TOP); tube([(1.15, -.62, TOP + .60), (1.15, -.62, TOP + .72), (1.12, -.66, TOP + .75), (1.06, -.80, TOP + .73)], .030, STEEL, None, res=5); l = card('spl', .27, .175, picture('lbs', 'lbs', .5), None, .002, .01); l.location = (1.15, -.806, TOP + .26)
+
+class live(list):   # the pieces of a person that is built again for every frame (legs, arms): always the ones that exist now, for s.seq
+    def __init__(s, f): super().__init__(); s.f = f
+    def __iter__(s): return iter(s.f())

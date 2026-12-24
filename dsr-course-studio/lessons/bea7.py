@@ -47,7 +47,54 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'kavita': 'EPxOXSi3HI8SSCmHimu3', 'dev': 'ejEbxInt9RlLEamjv6DW', 'vikram': 'qDuRKMlYmrm8trt5QyBn', 'pihu': 'nUX4UWK0Tf1qh5zvFZWR'}
 TAG = {'a1': '[calm] ', 'a2': '[calm] ', 'b1': '[calm] ', 'k1': '[calm] ', 'd1': '[serious] ', 'b2': '[calm] ', 'b3': '[calm] ', 'd2': '[serious] ', 'v1': '[calm] ', 'v2': '[calm] ', 'b4': '[warmly] ', 'd3': '[warmly] ', 'b5': '[warmly] ', 'd4': '[calm] ', 'p1': '[warmly] ', 'p2': '[warmly] ', 'b6': '[calm] ', 'e1': '[confident] ', 'e2': '[confident] ', 'e3': '[confident] ', 'e4': '[confident] ', 'e5': '[confident] ', 'g1': '[confident] ', 'j1': '[warmly] ', 'p3': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'todo', (1, 1.05))]
+DE, KR, KV, MR, PI, VI = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('dev', 'kavitar', 'kavita', 'meerar', 'pihu', 'vikram')]
+seq = lambda n, *keys: dict(k='seq', n=n, layer=True, keys=list(keys))
+SHOTS = [
+ # every house has a number
+ shot({'at': 'a1'}, 'dh', (1, 1.06), '40% 60%', [st('a', A('a1', 'B', -.15))]),
+ shot(A('a2', pad=-.45), 'pihd', (1, 1.05), '55% 50%', [PI((far('a2'), 'smile'))]),
+ shot(A('a2', 'और', -.30), 'srch', (1, 1.06), '50% 50%', [VI((far('a2'), 'calm'), (A('a2', 'number', -.1), 'worry')), DE((far('a2'), 'worry'))]),
+ # two days ago: a rash, and a frightened salesman
+ shot(A('b1', pad=-.75), 'two1', (1, 1.05), '50% 45%', [DE((far('b1'), 'smile'), (A('b1', 'वापस', -.1), 'worry')), KR((far('b1'), 'calm'), (A('b1', 'cream', -.1), 'worry'))], fade=True),
+ shot(A('k1', pad=-.45), 'kavr', (1, 1.05), '50% 42%', [KR((far('k1'), 'worry'), (A('k1', 'rash', -.1), 'sad'))]),
+ shot(A('d1', pad=-.40), 'devc', (1, 1.06), '50% 40%', [DE((far('d1'), 'worry'), (A('b2', 'डर', -.1), 'sad'))]),
+ shot(A('b2', 'jar', -.35), 'bin7', (1, 1.04), '50% 60%', [seq('drop', A('b2', 'dustbin', -.30, to=1, dur=.62))]),
+ shot(A('b2', 'और', -.25), 'devc', (1.05, 1.12), '50% 40%', [DE((far('b2'), 'worry'), (A('b2', 'नहीं', -.1), 'sad'))]),
+ # today: the same cream, the same rash
+ shot(A('b3', pad=-.80), 'two2', (1, 1.05), '50% 45%', [DE((far('b3'), 'calm'), (A('b3', 'वही', -.1), 'worry')), MR((far('b3'), 'worry'))], fade=True),
+ shot(A('b3', 'वही', -.25, n=2), 'merr', (1, 1.05), '50% 42%', [MR((far('b3'), 'worry'), (A('b3', 'rash', -.05), 'sad'))]),
+ shot(A('d2', pad=-.45), 'devc', (1, 1.05), '50% 40%', [DE((far('d2'), 'worry'), (A('d2', 'मैंने', -.1), 'sad'))]),
+ shot(A('v1', pad=-.35), 'vikn', (1, 1.04), '50% 40%', [VI((far('v1'), 'calm'), (A('v1', 'batch', -.1), 'ask'))]),
+ shot(A('v1', E, .45), 'devc', (1.05, 1.10), '50% 40%', [DE((far('v1'), 'sad'))]),
+ shot(A('v2', pad=-.35), 'vikn', (1.02, 1.04), '50% 40%', [VI((far('v2'), 'calm'))]),
+ shot(A('v2', 'एक', -.30), 'jrs', (1.05, 1.10), '50% 30%', [st('a', A('v2', 'skin', -.12), A('v2', 'Two', -.10)), st('b', A('v2', 'Two', -.10), A('v2', 'batch', -.12)), st('c', A('v2', 'batch', -.12))]),
+ # one thing he had done right: he had asked
+ shot(A('b4', pad=-.70), 'smp', (1, 1.05), '50% 45%', [DE((far('b4'), 'warm')), KV((far('b4'), 'warm'), (A('b4', 'permission', -.1), 'smile'))], fade=True),
+ shot(A('d3', pad=-.40), 'smp', (1.05, 1.12), '32% 38%', [DE((far('d3'), 'ask'), (A('d3', 'सिर्फ़', -.1), 'smile')), KV((far('d3'), 'warm'), (A('d3', 'number', .2), 'smile'))]),
+ shot(A('b5', pad=-.45), 'rec', (1, 1.05), '50% 60%', [st('a', A('b5', 'एक', -.12))]),
+ shot(A('d4', pad=-.60), 'devp', (1, 1.05), '50% 42%', [DE((far('d4'), 'ask'), (A('d4', 'box', -.1), 'worry'))], fade=True),
+ shot(A('p1', pad=-.45), 'pihp', (1, 1.05), '55% 50%', [PI((far('p1'), 'calm'), (A('p1', 'मेरी', -.1), 'smile'))]),
+ shot(A('p1', E, .30), 'devp', (1.03, 1.06), '50% 42%', [DE((far('p1'), 'worry'), (A('p1', E, .45), 'ask'))]),
+ shot(A('p2', pad=-.35), 'pihp', (1.03, 1.08), '55% 50%', [PI((far('p2'), 'ask'), (A('p2', 'हाँ', -.1), 'smile'))]),
+ shot(A('p2', 'B', -.30), 'dh', (1.18, 1.30), '30% 84%', [st('a', A('p2', 'B', -.12))]),
+ # the whole batch leaves the shelf, and the report goes to the company
+ shot(A('b6', pad=-.70), 'jrs', (1.05, 1.09), '60% 30%', [st('b', far('b6'), A('b6', 'same', -.12)), st('c', A('b6', 'same', -.12))], fade=True),
+ shot(A('b6', 'विक्रम', -.30), 'shl', (1, 1.05), '50% 50%', [st('a', A('b6', 'हर', -.10), A('b6', 'jar', -.02)), st('b', A('b6', 'jar', -.02), A('b6', 'shelf', -.02)), st('c', A('b6', 'shelf', -.02), A('b6', 'हटाया', -.05)), st('d', A('b6', 'हटाया', -.05))]),
+ shot(A('b6', 'और', -.25), 'rep', (1, 1.05), '50% 50%', [st('a', A('b6', 'भेजी', -.10))]),
+ # four steps
+ shot(A('e1', pad=-.70), 'stp', (1, 1.05), '50% 50%', [st('a', A('e1', 'First', -.10))], fade=True),
+ shot(A('e2', pad=-.40), 'stp', (1.04, 1.08), '40% 50%', [st('a', far('e2'), A('e2', 'Second', -.10)), st('b', A('e2', 'Second', -.10))]),
+ shot(A('e3', pad=-.40), 'stp', (1.04, 1.08), '60% 50%', [st('b', far('e3'), A('e3', 'Third', -.10)), st('c', A('e3', 'Third', -.10))]),
+ shot(A('e4', pad=-.40), 'stp', (1.02, 1.06), '50% 50%', [st('c', far('e4'), A('e4', 'Fourth', -.10)), st('d', A('e4', 'Fourth', -.10))]),
+ shot(A('e5', pad=-.45), 'rec', (1, 1.05), '50% 60%', [st('a', far('e5'), A('e5', 'सिर्फ़', -.12)), st('b', A('e5', 'सिर्फ़', -.12))]),
+ # today's practice
+ shot(A('g1', pad=-.70), 'prac', (1, 1.05), '50% 50%', [st('a', A('g1', 'four', -.10), A('g1', 'steps', -.05)), st('b', A('g1', 'steps', -.05), A('g1', 'follow', -.05)), st('c', A('g1', 'follow', -.05), A('g1', 'कीजिए', -.02, n=2)), st('d', A('g1', 'कीजिए', -.02, n=2))], fade=True),
+ # a new house, and it needs a number too
+ shot(A('j1', pad=-.85), 'end', (1, 1.06), '50% 45%', [DE((far('j1'), 'warm'), (A('j1', 'नया', -.1), 'smile')), KV((far('j1'), 'warm'), (A('j1', 'ठीक', -.1), 'smile')), PI((far('j1'), 'warm'), (A('j1', 'नया', -.1), 'smile'))], fade=True),
+ shot(A('p3', pad=-.60), 'pihe', (1, 1.05), '50% 45%', [PI((far('p3'), 'smile'), (A('p3', 'number', -.1), 'ask'))]),
+ shot(A('p3', E, .40), 'devc', (1.02, 1.05), '50% 40%', [DE((far('p3'), 'warm'), (A('p3', E, .8), 'smile'))]),
+ shot(A('p3', E, 2.2), 'dhn', (1, 1.07), '40% 60%', [st('a', A('p3', E, 3.1))], fade=True),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "Samples, Records and Problems", "course": "Beauty", "lessonLabel": "Beauty: Match, Don't Push", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Kavita": "Kavita", "Dev": "Dev", "Vikram": "Vikram", "Pihu": "Mini", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

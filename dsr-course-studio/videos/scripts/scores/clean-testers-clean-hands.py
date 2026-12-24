@@ -3,6 +3,7 @@
 Music and effects: ElevenLabs. After Pihu's "Thank you, Ritu didi!" everything stops: only the shining hand, and Vikram's "Har baar, powder nahi hota". At the end nothing shines, and the music is almost a lullaby."""
 from mixkit import Mix
 m = Mix("clean-testers-clean-hands", 5.4, shared=("one-step-routine", "skin-and-shade-basics", "three-minute-consultation", "suggest-dont-push", "gold-in-plain-words", "silver-diamonds-stones", "show-the-hallmark", "explain-every-line", "weddings-and-families", "handover-at-billing", "specs-into-benefits", "close-and-tally")); S, E, W, bed, hit, tune = m.S, m.E, m.W, m.bed, m.hit, m.tune
+def hit(n, t, peak=-26, **k): m.hit(n, t, peak, **({'dur': .22, 'fout': .12, **k} if n == 'tick' else k))   # "tick" in the library is a clock that runs for ten seconds: we take one tick
 def last(name, a, dB, full, **k): end = m.total - .05; tune(name, a, end, dB, max(0, full - (end - a)), fout=.8, **k)
 bed('storenight', .1, S('b2', -.6), -48, fin=.2, fout=.4); bed('beautystore', S('b2', -.6), S('r5', -.45), -46, fin=.4, fout=.4); bed('storenight', S('r5', -.45), S('b4', -.65), -48, fin=.4, fout=.4); bed('beautystore', S('b4', -.65), E('p1', .28), -46, fin=.4, fout=.12)
 bed('beautystore', S('r3', -.45), S('j2', -.6), -47, fin=.5, fout=.5); bed('storenight', S('j2', -.6), m.total - .4, -48, fin=.4)

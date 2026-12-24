@@ -34,7 +34,7 @@ def doc(): # a skin problem: not a product, a doctor
     s = S_(); counter_(.95); c = stand('dr', 'be6_dr', 2.20, 1.04, (0, -.95, TOP), -8, 0, .7); look((0, -4.7, .74), (0, -1.0, .07), 44, (0, -1.0, .3), 3.2); s.background(1920); s.run(ONLY)
 def prac(): paper_('be6_p0', a='be6_p1', b='be6_p2', c='be6_p3')
 def out(): # seven days later: outside, and she doesn't even notice
-    s = S_(); day_(); HINT[0] = (.62, .10, -1.); a, fn = walker('khushio', (0, 0, 0), 24); a['talk'](.55, .1, 0.); a['eyes'](.10, 0., .15, 0.); look((0, -10.4, 1.25), (.05, 0, .62), 50, (0, -.4, 1.0), 1.8); s.background(1920); K = lambda *q: kids(a["R"]); s.seq('walk', K(), 8, fn, K); s.run(ONLY)
+    s = S_(); day_(); HINT[0] = (.62, .10, -1.); a, fn = walker('khushio', (0, 0, 0), 24); a['talk'](.55, .1, 0.); a['eyes'](.10, 0., .15, 0.); look((0, -10.4, 1.25), (.05, 0, .62), 50, (0, -.4, 1.0), 1.8); s.background(1920); s.seq('walk', live(lambda: kids(a['R'])), 8, fn); s.run(ONLY)
 def doc2(): two_('doctor', 'khushio', ('warm', 'calm', 'smile'), ('calm', 'warm', 'smile'), None, ('counter', 'explain'), ('clasp', 'clasp'), (False, False), place=clinic, tgt=.98, lens=60, dx=1.30)
 def party(): # everybody looks at the cake
     s = S_(); bday_(); box('btb', (3.0, 1.5, .12), (0, -1.05, -.62), M('btc', '#FBF3E6', .9, sheen=.4, bumps=CLOTH), .05); box('btd', (2.96, 1.46, 1.9), (0, -1.05, -1.60), M('btc', '#FBF3E6', .9), .04); cake((0, -1.05, -.56), .60); F = candles_((0, -1.05, .245), 5, .085, 1.); m = M('bpl', '#E9E2D4', .4, .3); [lathe('bp', [(0, 0), (.20, 0), (.235, .02), (.20, .012), (0, .012)], m, None, 48).__setattr__('location', (x, -1.45, -.555)) for x in (-1.0, 1.0)]
@@ -45,6 +45,6 @@ def party(): # everybody looks at the cake
         for i, a in enumerate(A):
             if P[i][0] == 'frnd': continue
             d = .13 * abs(math.sin(math.pi * (u + .15 * i))); R = ((.052 + d, -.600, .070), (-.30, -.42, .86), (.94, -.30, .10), 'flat'); a['pose'](R, R)
-    clap(0.); look((0, -10.2, 1.60), (0, 0, .62), 51, (0, -.4, .9), 2.2); s.background(1920); s.seq('clap', [o for a in A for o in kids(a['R'])], 6, clap, lambda *q: [o for a in A for o in kids(a['R'])]); s.run(ONLY)
+    clap(0.); look((0, -10.2, 1.60), (0, 0, .62), 51, (0, -.4, .9), 2.2); s.background(1920); s.seq('clap', live(lambda: [o for a in A for o in kids(a['R'])]), 6, clap); s.run(ONLY)
 POSES6 = {'namaste': None}
 {f.__name__: f for f in (cal, room, mir, khut, khuc, khul, two1, ent, two5, inv, jarl, rul, clm, pat, doc, prac, out, doc2, party)}[ID]()

@@ -3,6 +3,7 @@
 Music and effects: ElevenLabs. When Tara sees her own face in the daylight mirror, there is no music and no sound."""
 from mixkit import Mix
 m = Mix("skin-and-shade-basics", 5.4, shared=("one-step-routine", "gold-in-plain-words", "silver-diamonds-stones", "show-the-hallmark", "explain-every-line", "weddings-and-families", "handover-at-billing", "specs-into-benefits")); S, E, W, bed, hit, tune = m.S, m.E, m.W, m.bed, m.hit, m.tune
+def hit(n, t, peak=-26, **k): m.hit(n, t, peak, **({'dur': .22, 'fout': .12, **k} if n == 'tick' else k))   # "tick" in the library is a clock that runs for ten seconds: we take one tick
 def last(name, a, dB, full, **k): end = m.total - .05; tune(name, a, end, dB, max(0, full - (end - a)), fout=.8, **k)
 bed('beautystore', S('b1', -.8), S('b2', -.5), -47, fin=.3, fout=.3); bed('beautystore', S('i2', -.75), S('b5', -.65), -47, fin=.3, fout=.3); bed('beautystore', S('i3', -.75), S('j1', -1.1), -47, fin=.4, fout=.5)
 hit('newssting', .10, -25); hit('manymessages', S('a2', .60), -26); hit('messagein', S('a3', -.10), -20)

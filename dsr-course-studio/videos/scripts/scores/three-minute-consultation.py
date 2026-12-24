@@ -3,6 +3,7 @@
 Music and effects: ElevenLabs. From the moment she writes "Main bol nahi sakti" until Kajal's apology there is no music: only the pen."""
 from mixkit import Mix
 m = Mix("three-minute-consultation", 5.4, shared=("one-step-routine", "skin-and-shade-basics", "gold-in-plain-words", "silver-diamonds-stones", "show-the-hallmark", "explain-every-line", "weddings-and-families", "handover-at-billing", "specs-into-benefits")); S, E, W, bed, hit, tune = m.S, m.E, m.W, m.bed, m.hit, m.tune
+def hit(n, t, peak=-26, **k): m.hit(n, t, peak, **({'dur': .22, 'fout': .12, **k} if n == 'tick' else k))   # "tick" in the library is a clock that runs for ten seconds: we take one tick
 def last(name, a, dB, full, **k): end = m.total - .05; tune(name, a, end, dB, max(0, full - (end - a)), fout=.8, **k)
 bed('beautystore', .1, S('b3', -.6), -47, fin=.2, fout=.4); bed('beautystore', W('b3', 'Doctor', -.35), S('b5', -.5), -48, fin=.4, fout=.3); bed('beautystore', S('k2', -.35), m.total - .5, -47, fin=.5)
 hit('signpop', W('a1', 'five', -.12), -21); hit('signpop', W('a1', 'एक', -.12), -21); hit('cupdown', W('k1', 'इसमें', .1), -28)
