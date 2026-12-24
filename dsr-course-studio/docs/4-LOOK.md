@@ -20,6 +20,7 @@ Paper `#F6F6F2`, ink `#17191E`, lime `#B9EA2B` (highlight on paper `#CDF85A`), r
 ## Words on screen
 `chip` (top right, 2 to 5 words) and `term` (a big word with one short line). Only for a number, a rule name, a time jump ("2 din baad") or a hard word.
 They must not cover the thing being shown. In our mixed language, in Latin letters.
+A page on a phone in a hand is a small lamp: thin letters wash out and blur. Camera close (lens about 104), the focus point exactly on the glass (not on the hand behind it), heavy dark letters, the page a little darker (`filter:brightness(.74)`), and the thumb beside the text, never on it. Example: `explain-every-line/phx`.
 
 ## Small things that make it look wrong
 - An empty table that waits for its first card longer than half a second: show people or the thing itself until the word comes, then cut to the cards.

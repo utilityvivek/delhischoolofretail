@@ -119,7 +119,8 @@
    "say": "Laboratory-grown diamond।",
    "text": "Laboratory-grown diamond.",
    "gap": 1.0,
-   "name": "Raghav"
+   "name": "Raghav",
+   "off": true
   },
   {
    "id": "r3",
@@ -449,9 +450,9 @@
      "shot": "tagl",
      "z": [
       1,
-      1.1
+      1.08
      ],
-     "o": "42% 55%",
+     "o": "0% 70%",
      "items": [
       {
        "k": "state",
@@ -530,8 +531,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "b3",
@@ -707,8 +707,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "r3",
@@ -848,8 +847,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "t3",

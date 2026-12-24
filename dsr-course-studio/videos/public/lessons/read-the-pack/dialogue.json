@@ -1,0 +1,253 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Read the Pack",
+  "course": "Beauty",
+  "lessonLabel": "Beauty: Match, Don't Push",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/read-the-pack/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Rohit": "Niraj",
+  "Vikram": "Vikram",
+  "Shruti ji": "Kahani",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "vikram": "qDuRKMlYmrm8trt5QyBn",
+   "shruti": "ZthnDvLLxYzM9qeFVSJe"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Thirty-first December। रात के ten बजे। पूरा mall, new year का wait कर रहा है।",
+   "text": "31 December. Raat ke 10 baje. Poora mall, new year ka wait kar raha hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पर इस cream के पास, सिर्फ़ two hours बचे हैं।",
+   "text": "Par is cream ke paas, sirf 2 hours bache hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शाम को, रोहित ने, यह cream, श्रुति जी को दी थी। आज रात twelve बजे, mall के stage पर, वह, नए साल का पहला song गाएँगी।",
+   "text": "Shaam ko, Rohit ne, yeh cream, Shruti ji ko di thi. Aaj raat 12 baje, mall ke stage par, woh, naye saal ka pehla song gaayengi.",
+   "gap": 1.4
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "Ma'am, show के बाद, इससे make-up clean कीजिए। यह, पूरे January, चलेगी।",
+   "text": "Ma'am, show ke baad, isse make-up clean kijiye. Yeh, poore January, chalegi.",
+   "gap": 0.8,
+   "name": "Rohit"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Pack पर लिखा था, use before, January twenty twenty-seven। रोहित ने, जल्दी में, सिर्फ़ January पढ़ा।",
+   "text": "Pack par likha tha, use before, January 2027. Rohit ne, jaldi mein, sirf January padha.",
+   "gap": 0.9
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Closing के time, विक्रम ने, shelf से, ten products check किए। और वही cream, उनके हाथ में रुक गई।",
+   "text": "Closing ke time, Vikram ne, shelf se, 10 products check kiye. Aur wahi cream, unke haath mein ruk gayi.",
+   "gap": 1.2
+  },
+  {
+   "id": "v1",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "रोहित, before का मतलब?",
+   "text": "Rohit, before ka matlab?",
+   "gap": 0.8,
+   "name": "Vikram"
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "पहले, Sir।",
+   "text": "Pehle, sir.",
+   "gap": 0.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "v2",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "तो यह cream, January से पहले तक है। January में नहीं।",
+   "text": "Toh yeh cream, January se pehle tak hai. January mein nahi.",
+   "gap": 0.7,
+   "name": "Vikram"
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Sir, श्रुति जी, show के बाद, यही cream use करेंगी।",
+   "text": "Sir, Shruti ji, show ke baad, yahi cream use karengi.",
+   "gap": 1.9,
+   "name": "Rohit"
+  },
+  {
+   "id": "v3",
+   "who": "vikram",
+   "take": "vikram2",
+   "say": "Same cream, new batch, ले जाइए। Exchange का approval, मेरी तरफ़ से है।",
+   "text": "Same cream, new batch, le jaaiye. Exchange ka approval, meri taraf se hai.",
+   "gap": 0.8,
+   "name": "Vikram"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Eleven forty-five। रोहित, crowd के बीच से, भाग रहा था।",
+   "text": "11:45. Rohit, crowd ke beech se, bhaag raha tha.",
+   "gap": 1.2
+  },
+  {
+   "id": "e0",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "जब तक रोहित पहुँचे, हम, एक pack पढ़ते हैं।",
+   "text": "Jab tak Rohit pahunche, hum, ek pack padhte hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "First, batch number। Pack पर, B. No., या Lot लिखा होता है।",
+   "text": "First, batch number. Pack par, B. No., ya Lot likha hota hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Second, licence। India में बना हो, तो maker का licence number। Import हुआ हो, तो import registration number।",
+   "text": "Second, licence. India mein bana ho, toh maker ka licence number. Import hua ho, toh import registration number.",
+   "gap": 0.8
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Eleven fifty-five। Lift, full थी। रोहित, stairs से भागा।",
+   "text": "11:55. Lift, full thi. Rohit, stairs se bhaaga.",
+   "gap": 1.0
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Third, date। Twenty twenty-five के rule के हिसाब से, use before का मतलब है, उस month के first day से पहले। Expiry का मतलब है, उस month के last day तक।",
+   "text": "Third, date. 2025 ke rule ke hisaab se, use before ka matlab hai, us month ke first day se pehle. Expiry ka matlab hai, us month ke last day tak.",
+   "gap": 0.8
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Same month। पर difference, पूरे thirty-one दिन का।",
+   "text": "Same month. Par difference, poore 31 din ka.",
+   "gap": 0.8
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और price का sticker, date के ऊपर, कभी मत लगाइए।",
+   "text": "Aur price ka sticker, date ke upar, kabhi mat lagaiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, ten products पर, यह three details check कीजिए। जिसमें कोई detail न मिले, या date निकल गई हो, वह product, supervisor को दीजिए।",
+   "text": "Aaj, 10 products par, yeh 3 details check kijiye. Jismein koi detail na mile, ya date nikal gayi ho, woh product, supervisor ko dijiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Ten। Nine। Eight। सब लोग, count कर रहे थे। सिर्फ़ रोहित, भाग रहा था।",
+   "text": "10. 9. 8. Sab log, count kar rahe the. Sirf Rohit, bhaag raha tha.",
+   "gap": 1.7
+  },
+  {
+   "id": "j2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Song ख़त्म हुआ। श्रुति जी, green room में आईं। और उन्होंने, jar उठाया।",
+   "text": "Song khatam hua. Shruti ji, green room mein aayin. Aur unhone, jar uthaya.",
+   "gap": 1.9
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "Ma'am, रुक जाइए! इस cream का साल, ख़त्म हो गया है!",
+   "text": "Ma'am, ruk jaaiye! Is cream ka saal, khatam ho gaya hai!",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "s1",
+   "who": "shruti",
+   "take": "shruti",
+   "say": "और हमारा, अभी शुरू हुआ है। Happy New Year, रोहित।",
+   "text": "Aur hamara, abhi shuru hua hai. Happy New Year, Rohit.",
+   "gap": 1.5,
+   "name": "Shruti ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

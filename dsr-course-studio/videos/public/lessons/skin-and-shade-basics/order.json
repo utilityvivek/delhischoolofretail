@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इशानी ने, TV पर, रात की news पढ़ी। एक भी ग़लती नहीं। [pause] [calm] फिर भी, सुबह तक, उनके phone पर, एक ही question आता रहा। [pause] [calm] आप, बीमार हैं क्या? [pause] [warmly] Next morning, इशानी, हमारे store में आईं। [pause] [calm] वह foundation, तारा ने ही दिया था। इशानी की skin से, two shades light। [pause] [calm] तारा का intention, अच्छा था। बचपन से, उसने घर में, यही सुना था, कि light shade बेहतर होता है।"
+  },
+  "tara": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] Ma'am! कल मैंने, आपको, TV पर देखा! [pause] [warmly] Ma'am, two shades light लीजिए। Camera पर, ज़्यादा अच्छा लगेगा।"
+  },
+  "ishani": {
+   "voice": "y2H4TwIU5I2L0JXOdBeX",
+   "text": "[calm] मैं, news पढ़ रही थी। और लोग, मेरा face पढ़ रहे थे। [pause] [warmly] मैं complaint करने नहीं आई, तारा। मैं, अपना shade ढूँढने आई हूँ।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] दोनों, mirror लेकर, daylight में आईं। और तारा ने, ध्यान से देखा। इशानी का face, उनकी neck से, अलग था। [pause] [calm] और, उसका अपना face भी।"
+  },
+  "ishani2": {
+   "voice": "y2H4TwIU5I2L0JXOdBeX",
+   "text": "[warmly] तो आज, two match ढूँढते हैं। एक मेरा। एक आपका। [pause] [calm] पर तारा, अब कुछ दिख ही नहीं रहा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Shade match करने के लिए, पहले, depth देखिए। Skin light है, medium है, या deep है। [pause] [confident] फिर, undertone देखिए। Golden हो, तो warm। Pink हो, तो cool। दोनों का balance हो, तो neutral। [pause] [confident] Three shades, jawline पर लगाइए। हाथ पर नहीं, क्योंकि हाथ का shade, face से अलग हो सकता है। [pause] [confident] कुछ minutes रुकिए। फिर, daylight में देखिए। जो shade, skin में ग़ायब हो जाए, वही match है। [pause] [confident] India में, skin के बहुत सारे shades हैं। इसलिए, light से deep तक, हर shade, सामने रखिए। [pause] [confident] और customer से, fair दिखने की बात, कभी मत कीजिए। सिर्फ़ इतना कहिए। यह, आपका match है। [pause] [confident] Customer, light shade माँगें, तो मना मत कीजिए। दोनों shades, jawline पर दिखाइए। Choice, customer की है। [pause] [confident] आज, three colleagues के साथ practice कीजिए, जिनका skin tone, अलग-अलग हो। हर एक का match, daylight में ढूँढिए।"
+  },
+  "tara2": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] जी, Ma'am। इसी को, match कहते हैं।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उस रात, news के बाद, सिर्फ़ एक message आया। तारा के phone पर।"
+  },
+  "ishani3": {
+   "voice": "y2H4TwIU5I2L0JXOdBeX",
+   "text": "[warmly] तारा, आज, सबने, सिर्फ़ news सुनी।"
+  }
+ },
+ "sfx": {
+  "newssting": {
+   "text": "A short elegant television news opening sting: two bright string hits and a soft pulse, clean ending, no voices",
+   "seconds": 3.5
+  },
+  "manymessages": {
+   "text": "Many phone message notifications arrive one after the other, soft different tones, faster and faster, close, no voices",
+   "seconds": 3.5
+  },
+  "mirrorstand": {
+   "text": "A round table mirror on a metal foot is put down on a wooden counter, one soft metallic clink, close, no voices",
+   "seconds": 1.0
+  },
+  "drawerglide": {
+   "text": "A wide wooden shop drawer glides open on smooth rails and stops softly, close, no voices",
+   "seconds": 1.5
+  }
+ },
+ "music": {
+  "newsface": {
+   "text": "Elegant, slightly uneasy instrumental: a newsreader reads the news and the people read her face, A minor, 84 bpm. Felt piano, soft pizzicato strings, muted electric guitar, light shaker, a question that stays open. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 56
+  },
+  "daylightmatch": {
+   "text": "Clear, bright, patient instrumental for finding the right colour in daylight, D major, 96 bpm. Marimba, nylon guitar, round bass, light brushes, soft finger snaps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 74
+  },
+  "onlynews": {
+   "text": "Warm, quietly happy finale: tonight everybody only listened to the news, D major, 80 bpm. Felt piano, a short bansuri phrase, warm strings growing slowly, a calm ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  }
+ }
+}

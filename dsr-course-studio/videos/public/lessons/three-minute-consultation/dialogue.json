@@ -1,0 +1,260 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "The Three-Minute Consultation",
+  "course": "Beauty",
+  "lessonLabel": "Beauty: Match, Don't Push",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/three-minute-consultation/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Kajal": "Rhea",
+  "Shruti ji": "Kahani",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "kajal": "TXb68m09B5U6BTh8UMd5",
+   "shruti": "ZthnDvLLxYzM9qeFVSJe"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Three minutes। काजल ने, five hundred words बोले। Customer ने, एक भी नहीं।",
+   "text": "3 minutes. Kajal ne, 500 words bole. Customer ne, ek bhi nahi.",
+   "gap": 0.9
+  },
+  {
+   "id": "k1",
+   "who": "kajal",
+   "take": "kajal",
+   "say": "Ma'am, यह cream देखिए, इसमें almond oil है! और यह serum, यह mask, यह face wash! सब, best-seller हैं!",
+   "text": "Ma'am, yeh cream dekhiye, ismein almond oil hai! Aur yeh serum, yeh mask, yeh face wash! Sab, best-seller hain!",
+   "gap": 0.7,
+   "name": "Kajal"
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "काजल को, customer की silence से, डर लगता था। इसलिए वह, हर silence को, words से भर देती थी।",
+   "text": "Kajal ko, customer ki silence se, dar lagta tha. Isliye woh, har silence ko, words se bhar deti thi.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फिर customer ने, अपने bag से, एक notepad निकाला। और लिखा।",
+   "text": "Phir customer ne, apne bag se, ek notepad nikaala. Aur likha.",
+   "gap": 1.4
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "मैं, बोल नहीं सकती।",
+   "text": "Main, bol nahi sakti.",
+   "gap": 1.3
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "श्रुति जी, classical singer हैं। Ten दिन बाद, उनका show है। Doctor ने, तब तक, बोलने से मना किया है।",
+   "text": "Shruti ji, classical singer hain. 10 din baad, unka show hai. Doctor ne, tab tak, bolne se mana kiya hai.",
+   "gap": 1.4
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फिर उन्होंने, two words और लिखे। Almond allergy।",
+   "text": "Phir unhone, 2 words aur likhe. Almond allergy.",
+   "gap": 1.1
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और काजल के हाथ में, almond वाली cream थी।",
+   "text": "Aur Kajal ke haath mein, almond wali cream thi.",
+   "gap": 1.4
+  },
+  {
+   "id": "k2",
+   "who": "kajal",
+   "take": "kajal2",
+   "say": "Ma'am, मैंने, आपको इतना कुछ बताया। पर आपसे, कुछ पूछा ही नहीं।",
+   "text": "Ma'am, maine, aapko itna kuch bataya. Par aapse, kuch poocha hi nahi.",
+   "gap": 2.2,
+   "name": "Kajal"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "एक अच्छी consultation में, सिर्फ़ four questions, और three minutes चाहिए।",
+   "text": "Ek achhi consultation mein, sirf 4 questions, aur 3 minutes chahiye.",
+   "gap": 1.6
+  },
+  {
+   "id": "k3",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "Concern। Ma'am, आप अपनी skin में, क्या बेहतर करना चाहती हैं?",
+   "text": "Concern. Ma'am, aap apni skin mein, kya behtar karna chahti hain?",
+   "gap": 0.8,
+   "name": "Kajal"
+  },
+  {
+   "id": "k4",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "Routine। आप अभी, कौन से products use करती हैं?",
+   "text": "Routine. Aap abhi, kaunse products use karti hain?",
+   "gap": 0.8,
+   "name": "Kajal"
+  },
+  {
+   "id": "k5",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "Allergies। क्या आपको, किसी चीज़ से allergy है?",
+   "text": "Allergies. Kya aapko, kisi cheez se allergy hai?",
+   "gap": 0.8,
+   "name": "Kajal"
+  },
+  {
+   "id": "k6",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "और budget। आप, कितना spend करना चाहती हैं?",
+   "text": "Aur budget. Aap, kitna spend karna chahti hain?",
+   "gap": 0.8,
+   "name": "Kajal"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "हर question के बाद, रुकिए। पूरा answer सुनिए। जितना आप बोलते हैं, उससे ज़्यादा सुनिए।",
+   "text": "Har question ke baad, rukiye. Poora answer suniye. Jitna aap bolte hain, usse zyada suniye.",
+   "gap": 1.0
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Answers, note करने से पहले, permission लीजिए।",
+   "text": "Answers, note karne se pehle, permission lijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "k7",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "Ma'am, क्या मैं यह, card पर लिख सकती हूँ? ताकि next time, आपको, दोबारा न बताना पड़े।",
+   "text": "Ma'am, kya main yeh, card par likh sakti hoon? Taaki next time, aapko, dobara na batana pade.",
+   "gap": 0.6,
+   "name": "Kajal"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "श्रुति जी ने, लिखकर answers दिए। Stage की lights से, skin dry हो जाती है। Budget, six hundred rupees।",
+   "text": "Shruti ji ne, likhkar answers diye. Stage ki lights se, skin dry ho jaati hai. Budget, 600 rupees.",
+   "gap": 1.1
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "काजल ने, label पर, सारे ingredients पढ़े। और वह cream दी, जिसमें almond नहीं था।",
+   "text": "Kajal ne, label par, saare ingredients padhe. Aur woh cream di, jismein almond nahi tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "उस दिन, काजल ने, बिना आवाज़ के भी, सुनना सीखा।",
+   "text": "Us din, Kajal ne, bina awaaz ke bhi, sunna seekha.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "आज, question card के साथ, एक consultation कीजिए। Concern, routine, allergies, budget। सिर्फ़ three minutes।",
+   "text": "Aaj, question card ke saath, ek consultation kijiye. Concern, routine, allergies, budget. Sirf 3 minutes.",
+   "gap": 1.4
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Show के बाद, श्रुति जी, फिर आईं। अपनी आवाज़ के साथ।",
+   "text": "Show ke baad, Shruti ji, phir aayin. Apni awaaz ke saath.",
+   "gap": 1.8
+  },
+  {
+   "id": "s1",
+   "who": "shruti",
+   "take": "shruti",
+   "say": "काजल! मेरे पास, ten दिन की बातें जमा हैं! पहले, show की बात सुनाती हूँ। फिर, rehearsal की। फिर, उस cream की!",
+   "text": "Kajal! Mere paas, 10 din ki baatein jama hain! Pehle, show ki baat sunaati hoon. Phir, rehearsal ki. Phir, us cream ki!",
+   "gap": 0.8,
+   "name": "Shruti ji"
+  },
+  {
+   "id": "j2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Three minutes। श्रुति जी ने, five hundred words बोले। काजल ने, एक भी नहीं।",
+   "text": "3 minutes. Shruti ji ne, 500 words bole. Kajal ne, ek bhi nahi.",
+   "gap": 1.0
+  },
+  {
+   "id": "s2",
+   "who": "shruti",
+   "take": "shruti",
+   "say": "काजल, आप, कुछ बोल क्यों नहीं रही हैं?",
+   "text": "Kajal, aap, kuch bol kyun nahi rahi hain?",
+   "gap": 1.0,
+   "name": "Shruti ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

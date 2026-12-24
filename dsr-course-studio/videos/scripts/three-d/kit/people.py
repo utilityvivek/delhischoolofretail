@@ -56,7 +56,7 @@ def chain(P, pts, rs, k=.05):
     return d
 unit = lambda v: np.array(v, float) / np.linalg.norm(v)
 FLOOR = -2.45
-SKINS = {0: '#BE8763', 1: '#99684D', 2: '#D3A17E', 3: '#E6DCCB'}; HAIRC = '#1D1411'
+SKINS = {0: '#BE8763', 1: '#99684D', 2: '#D3A17E', 3: '#E6DCCB', 4: '#6C432E'}; HAIRC = '#1D1411'
 LOOK = {
     'rohit': dict(f=0, skin=1, hair='short', glasses=1, fit='polo', top='#1C1E24', trim='#30333C', leg='#4A4D57', shoe='#15171C', badge='Rohit', watch=1),
     'neha': dict(f=1, skin=1, hair='ponytail', fit='polo', top='#364256', trim='#4A586F', leg='#3A3D45', shoe='#6E4A3A', badge='Neha', ears=1, bangles=['#D9A441']),
@@ -103,7 +103,7 @@ def face(who, op, wide, happy):
         d = smin(head_sdf(P, f), ears(P), .035)
         if op > .06: d = smax(d, -np.maximum(mouth2d(P[..., 0], P[..., 2], op, wide, happy), P[..., 1] + .27), .012)
         return d
-    v, t = iso(fn, (-.64, -.60, .98), (.64, .56, 2.28), .0125); rgb = lambda h: np.array(lin(h)[:3]); base = rgb(SKINS[L['skin']]); pink = rgb({0: '#C2624A', 1: '#B4583F', 2: '#D9775C', 3: '#E6DCCB'}[L['skin']]); dark = base * .62; c = np.tile(base, (len(v), 1))
+    v, t = iso(fn, (-.64, -.60, .98), (.64, .56, 2.28), .0125); rgb = lambda h: np.array(lin(h)[:3]); base = rgb(SKINS[L['skin']]); pink = rgb({0: '#C2624A', 1: '#B4583F', 2: '#D9775C', 3: '#E6DCCB', 4: '#8E4231'}[L['skin']]); dark = base * .62; c = np.tile(base, (len(v), 1)); L.get('makeup') and L['makeup'](v, c, rgb)   # makeup: a function that paints on the face (foundation, stripes on the jawline, a rash)
     for s in (-1, 1): w = np.exp(-(((v[:, 0] - s * .30) / .105) ** 2 + ((v[:, 2] - 1.43) / .062) ** 2)) * (v[:, 1] < 0) * .42; c += (pink - c) * w[:, None]
     w = np.exp(-(((np.abs(v[:, 0]) - .565) / .03) ** 2 + ((v[:, 1] + .012) / .045) ** 2 + ((v[:, 2] - 1.56) / .07) ** 2)) * .55; c += (dark - c) * w[:, None]; w = np.exp(-((v[:, 0] / .07) ** 2 + ((v[:, 2] - 1.488) / .05) ** 2)) * (v[:, 1] < 0) * .10; c += (pink - c) * w[:, None]
     idx = np.zeros(len(t))
@@ -209,7 +209,7 @@ def arm(R, s, L, p0, p1=None, k=0.):
     f = L['f']; w = .55 if f else .645; PS = POSE(w); a = PS[p0] if isinstance(p0, str) else p0; b = a if p1 is None else PS[p1] if isinstance(p1, str) else p1; m = lambda i: np.array(a[i], float) + (np.array(b[i], float) - np.array(a[i], float)) * k; bow = math.sin(math.pi * k) if p1 else 0
     sh = np.array((w - .07, .03, .66)); wr = m(0) + np.array((.10, -.14, .0)) * bow; e, wr = elbow(sh, wr); x, n = m(1), m(2); hp = a[3] if p1 is None or k <= 0 else b[3] if k >= 1 else lerpH(a[3], b[3], k); u = unit(e - sh); fu = unit(wr - e); X = lambda p: Vector((s * p[0], p[1], p[2])); SKP = skin2(L); CL = fabric(L); flip = lambda t: t if s > 0 else t[:, ::-1]; long_ = L['fit'] in ('jacket', 'shirt', 'kurti', 'kurta')
     if long_:
-        cut = wr - fu * (.10 if L['fit'] != 'kurti' else .17); fn = lambda P: smax(smin(cone(P, sh, e, .195, .152), cone(P, e, cut + fu * .1, .152, .108), .07), (P - cut) @ fu, .012); q = np.array((sh, e, cut)); v, t = iso(fn, tuple(q.min(0) - .24), tuple(q.max(0) + .24), .019); soft(mesh('sleeve', v * (s, 1, 1), flip(t), CL, R), 3); tube([X(cut - fu * .10), X(cut), X(wr - fu * .03), X(wr)], [.082, .082, .076, .072], SKP, R)
+        jk = .047 if L['fit'] == 'jacket' else 0; cut = wr - fu * (.10 if L['fit'] != 'kurti' else .17); fn = lambda P: smax(smin(cone(P, sh, e, .195 + jk, .152 + jk * .15), cone(P, e, cut + fu * .1, .152, .108), .07), (P - cut) @ fu, .012); q = np.array((sh, e, cut)); v, t = iso(fn, tuple(q.min(0) - .24 - jk), tuple(q.max(0) + .24 + jk), .019); soft(mesh('sleeve', v * (s, 1, 1), flip(t), CL, R), 3); tube([X(cut - fu * .10), X(cut), X(wr - fu * .03), X(wr)], [.082, .082, .076, .072], SKP, R)
         if L['fit'] in ('kurti', 'kurta', 'shirt'): c = cloth(L['trim']); cuff(R, X(cut - fu * .045), Vector((s * fu[0], fu[1], fu[2])), .124, .070 if L['fit'] != 'shirt' else .11, c)
     else:
         c = sh + u * .60; fn = lambda P: smax(cone(P, sh, c, .195, .180), (P - c) @ u, .015); q = np.array((sh, c)); v, t = iso(fn, tuple(q.min(0) - .24), tuple(q.max(0) + .24), .018); soft(mesh('sleeve', v * (s, 1, 1), flip(t), CL, R), 3); tube([X(sh + u * .40), X(sh + u * .62), X(sh + u * .71), X(e), X(e + fu * .10), X(e + fu * .42), X(wr)], [.135, .130, .118, .114, .110, .092, .074], SKP, R)
@@ -226,7 +226,7 @@ def disc(R, c, d, r, h, m, n=48):
 # ---------------------------------------------------------------- clothes and the whole person
 def fabric(L): return printed(L['top'], L['print_']) if L.get('print_') else cloth(L['top'])
 def skin2(L): return M('skp%d' % L['skin'], SKINS[L['skin']], .47, .06, sss=.25)
-def nail_(L): return M('nail%d' % L['skin'], {0: '#DDB39A', 1: '#BE907A', 2: '#EBC6B0', 3: '#DDD2C0'}[L['skin']], .35, .3)
+def nail_(L): return M('nail%d' % L['skin'], {0: '#DDB39A', 1: '#BE907A', 2: '#EBC6B0', 3: '#DDD2C0', 4: '#A27462'}[L['skin']], .35, .3)
 def torso(L, off=0.):
     f, fit = L['f'], L['fit']; w = .55 if f else .645
     def fn(P):

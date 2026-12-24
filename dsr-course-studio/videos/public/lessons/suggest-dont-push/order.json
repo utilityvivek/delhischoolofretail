@@ -1,0 +1,80 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हमारे store के बाहर, एक poster है। निखिल, उसे रोज़ देखता है। [pause] [calm] फिर भी, उस poster की एक बात, उसने कभी notice नहीं की। [pause] [calm] उस सुबह, एक customer आईं। Tracksuit में, सीधे practice से। [pause] [calm] निखिल, help करना चाहता था। School में, उसके glasses पर, रोज़ comment होते थे। उसे लगा, हर कोई, कुछ छुपाना चाहता है।"
+  },
+  "himani": {
+   "voice": "FtcqBL9uKtROtyotPjvE",
+   "text": "[calm] Good morning। मैं, दिन में four times, face wash करती हूँ। Skin, dry हो जाती है। एक moisturiser दिखाइए। [pause] [serious] मैंने, इस mark के बारे में, कुछ पूछा था?"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] ज़रूर, Ma'am। और आपके इस mark के लिए, concealer भी है। Two minutes में, mark दिखेगा ही नहीं।"
+  },
+  "himani2": {
+   "voice": "FtcqBL9uKtROtyotPjvE",
+   "text": "[calm] एक minute। बाहर का poster, ध्यान से देखिए। [pause] [warmly] Photographer ने कहा था, mark edit कर देते हैं। मैंने मना कर दिया। यह, national final का है। यह mark नहीं, मेरा medal है।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[serious] Ma'am। यह तो, आप हैं! [pause] [serious] Sorry, Ma'am। आपने जो बताया, मैंने सुना नहीं। और जो नहीं बताया, मैंने वही देखा।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] हिमानी। National boxing champion। और poster पर, eyebrow के पास, वही mark।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] First। सिर्फ़ उसी concern पर बात कीजिए, जो customer ने, ख़ुद बताया है। [pause] [confident] Mark, age, या weight पर, अपनी तरफ़ से, कभी comment मत कीजिए। [pause] [confident] Second। One main product, और one simple reason। [pause] [confident] Third। One lower-price choice। [pause] [confident] आज, two budgets के लिए, suggest करने की practice कीजिए। एक customer का budget, three hundred rupees है। दूसरे का, one thousand।"
+  },
+  "nikhil3": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[confident] Ma'am, यह moisturiser, four ninety-nine rupees का है। Face wash के बाद, यह, skin को soft रखता है। [pause] [confident] और यह, two forty-nine rupees का है। काम वही है, बस pack छोटा है। Choice, आपकी है।"
+  },
+  "himani3": {
+   "voice": "FtcqBL9uKtROtyotPjvE",
+   "text": "[warmly] Small pack दीजिए। यह, मेरे gym bag में रहेगा। [pause] [warmly] निखिल, आपके glasses, टेढ़े हैं।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Next week, हिमानी फिर आईं। अपनी पूरी team के साथ। [pause] [warmly] सबके face पर, कोई न कोई mark था। और निखिल ने, सिर्फ़ एक question पूछा।"
+  },
+  "nikhil4": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Good morning। आज, आपको, क्या चाहिए? [pause] [warmly] Ma'am, मैंने पूछा था?"
+  }
+ },
+ "sfx": {
+  "boxbell": {
+   "text": "A boxing ring bell is hit once, clear and short, medium distance, no voices",
+   "seconds": 1.6
+  },
+  "glovebag": {
+   "text": "Boxing gloves hit a heavy training bag three times in a quiet gym, medium distance, no voices",
+   "seconds": 2.0
+  },
+  "sportsbag": {
+   "text": "A sports bag is put down on a smooth floor and its zip is closed, close, no voices",
+   "seconds": 1.6
+  },
+  "glassesnose": {
+   "text": "A pair of glasses is pushed straight on a nose, one tiny soft plastic click, very close, no voices",
+   "seconds": 0.7
+  }
+ },
+ "music": {
+  "posterdoor": {
+   "text": "Calm, sporty, slightly secretive instrumental: somebody overlooks something every day, E minor, 98 bpm. Muted electric guitar, warm bass, a soft hand drum like gloves on a bag, felt piano. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 52
+  },
+  "onemain": {
+   "text": "Simple, honest, light instrumental: one product, one reason, G major, 100 bpm. Acoustic guitar, marimba, light brushes, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 66
+  },
+  "teamday": {
+   "text": "Proud, smiling finale: a whole boxing team stands in a beauty store, G major, 104 bpm. Claps, clean guitar, warm bass, soft muted trumpet, strings. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 42
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] इस calendar पर, seven crosses हैं। Seven दिन से, ख़ुशी, घर से बाहर नहीं निकली। [pause] [calm] वह, eighth day का wait कर रही है। क्योंकि किसी ने, उससे promise किया था। [pause] [warmly] उस दिन, ख़ुशी की आँखों में, tears थे। Next Saturday, उसकी best friend की birthday party थी। काजल, बस उसे, smile करते हुए देखना चाहती थी। [pause] [calm] ख़ुशी ने, cream, रोज़ लगाई। एक भी दिन, miss नहीं किया। [pause] [calm] Eighth day। ख़ुशी ने, mirror देखा। Pimples, वहीं थे। [pause] [calm] वह, store में आई। काजल को लगा, वह, ग़ुस्सा करेगी।"
+  },
+  "kajal": {
+   "voice": "TXb68m09B5U6BTh8UMd5",
+   "text": "[warmly] ख़ुशी, यह cream, pimples को cure कर देगी। Seven दिन में। Guaranteed!"
+  },
+  "khushi": {
+   "voice": "2QngEjW15oh9oveUyLhm",
+   "text": "[calm] दीदी, मैंने, क्या ग़लत किया? [pause] [calm] दीदी, party तो, आज ही है। मैं, कैसे जाऊँ?"
+  },
+  "kajal2": {
+   "voice": "TXb68m09B5U6BTh8UMd5",
+   "text": "[serious] आपने, सब सही किया, ख़ुशी। ग़लत, मेरा promise था। Cream, doctor नहीं है। और मैं भी नहीं।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Rule clear है। Cosmetic, skin को clean करने, और अच्छा दिखाने के लिए है। Treatment के लिए नहीं। [pause] [confident] इसलिए, three claims, कभी मत कहिए। और उनकी जगह, यह honest lines कहिए। [pause] [confident] First claim। यह cream, acne को cure करती है। [pause] [confident] Second claim। Seven दिन में, guaranteed result। [pause] [confident] Third claim। यह cream, सबको suit करती है। [pause] [confident] और skin problem हो, तो product नहीं, doctor suggest कीजिए। [pause] [confident] आज, three risky claims लिखिए। और हर claim को, एक honest line में बदलिए।"
+  },
+  "kajal3": {
+   "voice": "TXb68m09B5U6BTh8UMd5",
+   "text": "[confident] यह, cosmetic है। Acne का treatment, doctor कर सकते हैं। [pause] [confident] हर skin, अलग होती है। इसलिए मैं, result की guarantee नहीं दे सकती। [pause] [confident] पहले, patch test कीजिए। थोड़ी सी cream, skin के एक छोटे हिस्से पर, seven से ten दिन तक लगाइए। Reaction हो, तो use बंद कीजिए।"
+  },
+  "kajal4": {
+   "voice": "TXb68m09B5U6BTh8UMd5",
+   "text": "[warmly] वैसे ही, जैसे आज, यहाँ तक आई हैं।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Seven दिन बाद, ख़ुशी, घर से बाहर थी। और उसे, पता भी नहीं चला। [pause] [warmly] Monday को, वह, skin doctor से मिली। और फिर, काजल से।"
+  },
+  "khushi2": {
+   "voice": "2QngEjW15oh9oveUyLhm",
+   "text": "[warmly] दीदी, party में, किसी ने, मेरे pimples नहीं देखे। सब लोग, cake देख रहे थे!"
+  }
+ },
+ "sfx": {
+  "markercross": {
+   "text": "A felt marker draws one big cross on a paper wall calendar, two short strokes, close, dry, no voices",
+   "seconds": 1.1
+  },
+  "curtainday": {
+   "text": "A light bedroom curtain is pulled open in the morning, soft rings on a rail, a few birds outside, no voices",
+   "seconds": 2.0
+  },
+  "birthdayroom": {
+   "text": "A small birthday party in an Indian living room, soft happy murmur of young people far away, no clear words, no music",
+   "seconds": 9,
+   "loop": true
+  },
+  "creamdab": {
+   "text": "A finger dabs a little cream on skin, tiny soft sound, very close, dry, no voices",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "sevencrosses": {
+   "text": "Tender, lonely, hopeful waiting: a girl counts seven days, E minor, 70 bpm. Felt piano like a music box, soft cello, a few nylon guitar notes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 58
+  },
+  "honestline": {
+   "text": "Honest, clear, kind instrumental, G major, 92 bpm. Nylon guitar, vibraphone, light brushes, round bass, soft claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 78
+  },
+  "cakeday": {
+   "text": "Happy, light finale after a small party, G major, 108 bpm. Ukulele, soft claps, glockenspiel, bass, warm strings. An original melody. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  }
+ }
+}

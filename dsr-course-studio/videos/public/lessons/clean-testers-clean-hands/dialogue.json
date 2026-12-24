@@ -1,0 +1,270 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Clean Testers, Clean Hands",
+  "course": "Beauty",
+  "lessonLabel": "Beauty: Match, Don't Push",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/clean-testers-clean-hands/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Ritu": "Shivani",
+  "Vikram": "Vikram",
+  "Pihu": "Mini",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "vikram": "qDuRKMlYmrm8trt5QyBn",
+   "pihu": "nUX4UWK0Tf1qh5zvFZWR"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Store बंद हुआ। Lights off हुईं। और दरवाज़े के glass पर, एक छोटा हाथ, चमक रहा था।",
+   "text": "Store band hua. Lights off huin. Aur darwaze ke glass par, ek chhota haath, chamak raha tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "r1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Sir, यह, किसका हाथ है?",
+   "text": "Sir, yeh, kiska haath hai?",
+   "gap": 1.0,
+   "name": "Ritu"
+  },
+  {
+   "id": "v1",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "सुबह, मैंने, एक lipstick tester की cap पर, training powder लगाया था। Harmless powder, जो सिर्फ़, blue light में दिखता है।",
+   "text": "Subah, maine, ek lipstick tester ki cap par, training powder lagaya tha. Harmless powder, jo sirf, blue light mein dikhta hai.",
+   "gap": 0.9,
+   "name": "Vikram"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Blue light में, store ने, पूरा दिन, दिखा दिया।",
+   "text": "Blue light mein, store ne, poora din, dikha diya.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "सुबह, एक customer ने, वही tester, सीधा अपने lips पर लगाया था।",
+   "text": "Subah, ek customer ne, wahi tester, seedha apne lips par lagaya tha.",
+   "gap": 1.0
+  },
+  {
+   "id": "r5",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Sir, मैंने देखा था। पर customer को रोकना, मुझे, rude लगा।",
+   "text": "Sir, maine dekha tha. Par customer ko rokna, mujhe, rude laga.",
+   "gap": 0.9,
+   "name": "Ritu"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Powder, cap से, ऋतु के हाथ पर आया। हाथ से, billing counter पर। और वहाँ से, उसके चाय के cup पर।",
+   "text": "Powder, cap se, Ritu ke haath par aaya. Haath se, billing counter par. Aur wahan se, uske chai ke cup par.",
+   "gap": 1.0
+  },
+  {
+   "id": "r2",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "पर Sir, इतना छोटा हाथ?",
+   "text": "Par sir, itna chhota haath?",
+   "gap": 1.2,
+   "name": "Ritu"
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "दोपहर को, पीहू, अपनी Mumma के साथ आई थी। उसने, कोई tester, देखा भी नहीं था।",
+   "text": "Dopahar ko, Pihu, apni Mumma ke saath aayi thi. Usne, koi tester, dekha bhi nahi tha.",
+   "gap": 1.3
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "ऋतु ने उसे, सिर्फ़, एक toffee दी थी।",
+   "text": "Ritu ne use, sirf, ek toffee di thi.",
+   "gap": 0.9
+  },
+  {
+   "id": "p1",
+   "who": "pihu",
+   "take": "pihu",
+   "say": "Thank you, ऋतु दीदी!",
+   "text": "Thank you, Ritu didi!",
+   "gap": 0.8,
+   "name": "Pihu"
+  },
+  {
+   "id": "v2",
+   "who": "vikram",
+   "take": "vikram2",
+   "say": "यह, powder था, ऋतु। हर बार, powder नहीं होता।",
+   "text": "Yeh, powder tha, Ritu. Har baar, powder nahi hota.",
+   "gap": 2.4,
+   "name": "Vikram"
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और lipstick का रास्ता, इससे भी छोटा है। एक customer से, सीधे next customer तक।",
+   "text": "Aur lipstick ka raasta, isse bhi chhota hai. Ek customer se, seedhe next customer tak.",
+   "gap": 0.9
+  },
+  {
+   "id": "r3",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "पर Sir, मैं, customer को, मना कैसे करूँ?",
+   "text": "Par sir, main, customer ko, mana kaise karun?",
+   "gap": 1.0,
+   "name": "Ritu"
+  },
+  {
+   "id": "v3",
+   "who": "vikram",
+   "take": "vikram2",
+   "say": "मना मत कीजिए। कुछ बेहतर, offer कीजिए।",
+   "text": "Mana mat kijiye. Kuch behtar, offer kijiye.",
+   "gap": 0.8,
+   "name": "Vikram"
+  },
+  {
+   "id": "r4",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "Ma'am, मैं आपके लिए, fresh applicator लाती हूँ।",
+   "text": "Ma'am, main aapke liye, fresh applicator laati hoon.",
+   "gap": 1.3,
+   "name": "Ritu"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "First। हर customer से पहले, अपने hands clean कीजिए।",
+   "text": "First. Har customer se pehle, apne hands clean kijiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Second। हर customer को, fresh applicator दीजिए। Lipstick, कभी सीधे lips पर नहीं। Eye product, कभी सीधे eyes पर नहीं।",
+   "text": "Second. Har customer ko, fresh applicator dijiye. Lipstick, kabhi seedhe lips par nahi. Eye product, kabhi seedhe eyes par nahi.",
+   "gap": 0.8
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Third। No double dipping। Used applicator, tester को, दोबारा touch नहीं करता।",
+   "text": "Third. No double dipping. Used applicator, tester ko, dobara touch nahi karta.",
+   "gap": 0.8
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Fourth। जिस दिन tester open हो, उसी दिन, उस पर, opening date लिखिए।",
+   "text": "Fourth. Jis din tester open ho, usi din, us par, opening date likhiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "किसी ने, tester, सीधा skin पर लगाया हो, तो उसे, तुरंत stand से हटा दीजिए।",
+   "text": "Kisi ne, tester, seedha skin par lagaya ho, toh use, turant stand se hata dijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक tester stand, clean कीजिए। और हर tester पर, opening date लिखिए।",
+   "text": "Aaj, ek tester stand, clean kijiye. Aur har tester par, opening date likhiye.",
+   "gap": 1.3
+  },
+  {
+   "id": "j0",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "उस दिन से, ऋतु ने, हर customer को, fresh applicator offer किया। किसी ने, बुरा नहीं माना।",
+   "text": "Us din se, Ritu ne, har customer ko, fresh applicator offer kiya. Kisi ne, bura nahi maana.",
+   "gap": 1.6
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "One week बाद, विक्रम ने, वही powder, फिर लगाया। किसी को, बताए बिना।",
+   "text": "1 week baad, Vikram ne, wahi powder, phir lagaya. Kisi ko, bataye bina.",
+   "gap": 1.1
+  },
+  {
+   "id": "j2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Store बंद हुआ। Lights off हुईं।",
+   "text": "Store band hua. Lights off huin.",
+   "gap": 1.2
+  },
+  {
+   "id": "j3",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और, कुछ नहीं चमका।",
+   "text": "Aur, kuch nahi chamka.",
+   "gap": 2.4
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

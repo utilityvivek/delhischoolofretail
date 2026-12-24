@@ -92,3 +92,4 @@ only ever a hand or a back, never one of the cast.
 - **Mohan ji** as a customer: `mohanp` (no uniform). Did a drill with Harpreet's permission. Buys a ring for Anjali.
 - **Dev** says "main abhi poochkar aapko bataata hoon" since the laddoos. **Rohit** has a page with 10/10 on the wall of the store.
 - **Sunita ji** let her wedding bangles be exchanged and never saw them again; since then everything happens in front of the customer.
+- Jackets (Harpreet ji, Joshi ji, Arjun): since 24 Dec 2026 the sleeve starts as wide as the shoulder, so the puffed step at the top of the arm is gone. A jacket photographed before that day still has it: photograph the body again (`BODY=1`) before you use the shot.
