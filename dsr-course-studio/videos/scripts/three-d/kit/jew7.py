@@ -13,7 +13,7 @@ def saleM1(): two_('nikhil', 'mohanp', ('smile', 'warm', 'calm', 'worry'), ('smi
 def nikc(): staff_('nikhil', ('smile', 'warm', 'calm', 'worry', 'sad', 'up'))
 def mohp(): close_('mohanp', ('smile', 'calm', 'warm', 'up'))
 def tr2(): # two open trays at the same time: too much to watch
-    s = S_(); counter_(); a, _, _ = tray_((-.74, -.72, TOP), 4, 2, k=.86, yaw=5); b, _, _ = tray_((.74, -.72, TOP), 4, 2, k=.86, yaw=-5); look((0, -4.1, 1.75), (0, -.75, -.28), 43, (0, -.9, -.4), 4); s.background(1920); k = kids(b); s.state('one', k, lambda: setattr(s, 'gone', set(k))); s.run(ONLY)
+    s = S_(); counter_(); a, _, _ = tray_((-.74, -.72, TOP), 4, 2, k=.86, yaw=5); b, _, _ = tray_((.74, -.72, TOP), 4, 2, k=.86, yaw=-5); look((0, -4.1, 1.75), (0, -.75, -.28), 43, (0, -.9, -.4), 4); s.background(1920); k = kids(b); al = k + kids(a); s.state('one', al, lambda: (setattr(s, 'gone', set(k)), setattr(a, 'location', (0, -.74, TOP)), setattr(a, 'rotation_euler', (0, 0, 0)), setattr(a, 'scale', (1.06,) * 3))); s.run(ONLY)
 def nikb(): # he turns round, and the trays stay open
     s = S_(); world(.36); floor_(-3.6); studio((0, 0, 1.3), 1.05); box('ctb', (8, 1.5, .10), (0, -1.75, .28), oak('oakt', '#A87C50', '#C79A6B', '#B98B5C'), .03); [box('ctc', (8, 1.42, 2.4), (0, -1.72, -.98), INK, .02)]; a = backneck(folk('nikhil', (-.35, .55, 0), 172, arms=('down', 'down'), full=True)); tray_((-1.05, -1.85, .335), 4, 2, k=1.02, yaw=6); tray_((1.10, -1.85, .335), 4, 2, k=1.02, yaw=-6); look((0, -7.4, 2.05), (0, 0, .82), 52, (0, -1.6, .4), 2.4); s.background(1920); s.run(ONLY)
 def tray1(): # in the evening one ring is missing

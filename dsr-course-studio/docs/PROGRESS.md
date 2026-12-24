@@ -7,16 +7,25 @@ Order of 23 Dec 2026, evening: the owner sleeps and wants everything ready in th
 
 3. "Fashion: Fitting Room to Billing" (7 lessons, the owner's PDF `07-fashion-fitting-room-to-billing.pdf`, ordered 24 Dec), then a third zip `videos/out/Fashion-Fitting-Room-to-Billing-all-7-lessons.zip`.
 
+4. "Jewellery: Sell With Trust" (8 lessons, the owner's PDF `10-jewellery-sell-with-trust.pdf`, sent 24 Dec), then a fourth zip `videos/out/Jewellery-Sell-With-Trust-all-8-lessons.zip`.
+
 | Lesson | Files | State |
 |---|---|---|
 | ELX 1 to 8 | `lessons/eis1.py` ... `eis8.py`, `kit/eis1.py` ... `eis8.py`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 03:25 UTC) |
 | FAS 1 to 7 | `lessons/fas1.py` ... `fas7.py`, `kit/fas1.py` ... `fas7.py`, `kit/faskit.py`, `kit/tex-fashion-1-7.mjs`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 09:55 UTC, 276 MB) |
+| JEW 1 to 8 | `lessons/jew1.py` ... `jew8.py`, `kit/jew1.py` ... `jew8.py`, `kit/jewkit.py`, `kit/tex-jewellery-1-8.mjs`, `scores/<slug>.py` | **in work**: stories, voices, sets, edits and sound of all 8 are done; the photographs run through the queue lesson by lesson, then render (list of the queue: the shot lists in `lessons/jew*.py`) |
 
 Videos are not in Git. If the machine was replaced: `CRF=16 bash tools/render.sh <slug>` for each lesson (5 to 6 minutes), copy to the final names, zip again.
 Selling, Lesson 3 (`add-ons-that-help`): Kavita and Pihu photographed again with the natural neck (the owner's correction came after that lesson was sent); done and in the zip (24 Dec, 03:45 UTC). Its store still has clothes and bottles behind the camera, because the rule about the background came later: change it only if the owner wants it.
 The two picture helpers are finished and stopped.
 
 Render numbers used for the fashion course (size 35 to 45 MB): lesson 1 `CRF=19.5` (woven cloth is heavy), 4 `CRF=15`, 5 `CRF=17`, all others `CRF=16`.
+
+## To confirm with the owner: jewellery course
+- The guide itself says: laws change, confirm before use. All facts were checked on 24 Dec 2026; several official pages did not open here, other sources were used.
+- Lesson 6: cash of ₹2 lakh or more from one customer is not allowed (Section 186, Income-tax Act 2025, from 1 April 2026; penalty up to the amount, Section 451). PAN above ₹2 lakh (Rule 159, Income-tax Rules 2026; Form 97 without PAN): the sources disagree for gold jewellery, the owner's accountant decides. The store's own limits.
+- Lesson 4: the sample estimate (22K ₹12,000 a gram, 10 g, making 10 %, stones ₹8,000, GST 3 % on the total, ₹1,44,200); hallmarking charge as its own line on the bill.
+- Lesson 3: the words "laboratory-grown diamond" (IS 19469:2025). Lesson 2: what the BIS Care app shows; the BIS mark in our pictures is a simplified drawing, show a real one on a real piece.
 
 ## To confirm with the owner: fashion course
 - The owner's own guide says: a fashion store manager and a tailor should look at it.

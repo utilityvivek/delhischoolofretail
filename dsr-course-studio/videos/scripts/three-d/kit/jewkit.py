@@ -197,7 +197,14 @@ def coil_(parent, loc, k=1., stones=True): # a gold necklace that lies in a ring
 
 def wall_(c='#D9CDB0', y=2.1): box('wlq', (18, .2, 11), (0, y, 1.5), M('wlq', c, .95, bumps=((14, 14, 14, .10, .01),)), 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, 14, FLOOR), (-15, 14, FLOOR)], [(0, 1, 2, 3)], M('floor', '#B89B7A', .5, .10), None, False)
 
-def backneck(a): m = cloth(a['L']['top']); blob((0, .110, .800), (.185, .098, .135), m, a['R'], seg=36, rings=24); return a   # somebody seen from behind: closes the gap under the collar
+def backneck(a): # somebody seen from behind: the collar leaves a gap at the back, too. A piece of shirt closes it: its shape is taken from the shirt all round the gap
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); R = a['R']; B = [o for o in kids(R) if o.name.startswith('body')][0]; e = B.evaluated_get(dg); I = (B.matrix_world.inverted() @ R.matrix_world); J = I.inverted(); Q = []
+    for x in np.linspace(-.27, .27, 25):
+        for z in np.linspace(.50, 1.02, 27):
+            ok, loc, nrm, _ = e.ray_cast(I @ Vector((x, 1.2, z)), (I.to_3x3() @ Vector((0, -1, 0))).normalized())
+            if ok: p = J @ loc; (p.y > .02) and (abs(x) > .185 or z < .66) and Q.append((x, p.y, z))
+    Q = np.array(Q); f = lambda x, z: np.stack([np.ones_like(x), x ** 2, z, z ** 2, x ** 2 * z, z ** 3, x ** 4], -1); c = np.linalg.lstsq(f(Q[:, 0], Q[:, 2]), Q[:, 1], rcond=None)[0]; r = f(Q[:, 0], Q[:, 2]) @ c - Q[:, 1]; print('backneck', len(Q), 'points, off by', round(float(np.abs(r).max()), 4))
+    X, Z = np.meshgrid(np.linspace(-.235, .235, 41), np.linspace(.60, 1.02, 37)); Y = f(X, Z) @ c + .004 - .012 * np.maximum(np.maximum((np.abs(X) - .19) / .045, (.645 - Z) / .045), 0) ** 2; n, m_ = X.shape; V_ = [(float(X[i, j]), float(Y[i, j]), float(Z[i, j])) for i in range(n) for j in range(m_)]; mesh('bnk', V_, [(i * m_ + j, i * m_ + j + 1, (i + 1) * m_ + j + 1, (i + 1) * m_ + j) for i in range(n - 1) for j in range(m_ - 1)], cloth(a['L']['top']), R); return a
 
 def yard_(): # the dairy: a shed, hay, a tree, early morning
     sky('#FBE3BE', 1.0); ground('#B99B6C'); box('shw', (11.5, .3, 5.2), (-1.2, 7.2, .1), M('shw', '#D9C3A0', .95), .04); box('shr', (12.6, 3.6, .16), (-1.2, 6.2, 2.85), M('shr', '#8A5A3A', .9), .03).rotation_euler = (math.radians(-9), 0, 0); [box('shp', (.20, .20, 5.0), (x, 4.7, .1), oak('oakd', '#5E3E2A', '#7C563C', '#6E4A33'), .03) for x in (-6.2, -2.0, 2.4)]; box('shd', (1.7, .1, 3.2), (.6, 7.02, FLOOR + 1.6), M('shd', '#5B6E7A', .8), .02); [blob((x, 5.6, FLOOR + .35 + z), (.95, .7, .55), M('hay', '#D9B35A', .95, bumps=((30, 30, 30, .8, .05),)), None, seg=28, rings=16) for x, z in ((-4.6, 0), (-3.7, .1), (-4.2, .62))]; tree(5.6, 8.0, 1.6, 1.5); bush(4.6, 5.6, .9, 0)

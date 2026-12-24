@@ -79,3 +79,16 @@ only ever a hand or a back, never one of the cast.
 - **Joshi ji**: his left shoulder is lower, from the letter bag. He was called on stage at the post office's function; his coat is blue-grey (`joshif`).
 - **Sunita ji** wears a maroon cardigan under her shawl (`sunitas`, shawl open `sunitao`, before the trial `sunitap`).
 - **Ritu** found a fourth hook with a black dot in trial room 3. Sneha does not know it.
+
+## New facts from "Jewellery: Sell With Trust" (looks in `kit/jewkit.py`)
+- **Bua ji** (`bua`, voice `wSMP2ehaozb5I36yi8vg`): Nandini's husband's aunt. Glasses on a chain, jasmine in her bun, pink and orange, a gold laddoo box under her arm. Loud and warm, reads everything aloud, says sorry in front of the whole family. She also comes along when Gopal ji's daughter chooses her necklace.
+- **Nandini** (`nandini`, voice Aisha, the same as `bride`): Desai ji's daughter, married a few weeks ago. Her 750 ring is from her father.
+- **Lata ma'am** (`lata`, voice `BXUKIxoBpejOSibmBoGx`): retired maths teacher, silver bun, blue dupatta, a red pen in her brown bag. "Steps, kahaan hain?"
+- **Gopal ji** (`gopal`, 25 years younger `gopaly`; voice `uCVuFBGRrzqvWHmnQmVG`): has a dairy that began with two cows. White kurta, orange cloth round his neck, moustache. A jeweller once asked him "Paise hain?". Wrote his first cheque with us.
+- **Savitri ji** (`savitri`, at the wedding `savitriw`, young `savitriy`; voice `q1RcEXDXpiVKpD9oeCVh`): his wife, the cloth over her hair. Sold her necklace for the first two cows. Counts everything in cows.
+- **Meenal** (`meenal`, as the bride `meenalb`; voice `ghpi8FRVUypa36itVJTW`): their daughter, long braid, yellow. Married in December.
+- **Raghav** has his first job and his first salary. **His Maa** (`ragmaa`, with the pendant `ragmaap`; voice `cfZFkF7j9iAqT22UYROG`): grey braid, blue. Tells every neighbour the full name: laboratory-grown diamond.
+- **Joshi ji** never wore the ring his wife gave him. Inside it says "Ghar, jaldi aaiye."; he read it 35 years late. Keeps the ring.
+- **Mohan ji** as a customer: `mohanp` (no uniform). Did a drill with Harpreet's permission. Buys a ring for Anjali.
+- **Dev** says "main abhi poochkar aapko bataata hoon" since the laddoos. **Rohit** has a page with 10/10 on the wall of the store.
+- **Sunita ji** let her wedding bangles be exchanged and never saw them again; since then everything happens in front of the customer.

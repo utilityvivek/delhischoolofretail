@@ -5,9 +5,9 @@ from mixkit import Mix
 m = Mix("weddings-and-families", 5.4, shared=("gold-in-plain-words", "show-the-hallmark", "silver-diamonds-stones", "explain-every-line", "large-purchases", "handover-at-billing", "specs-into-benefits")); S, E, W, bed, hit, tune = m.S, m.E, m.W, m.bed, m.hit, m.tune
 def last(name, a, dB, full, **k): end = m.total - .05; tune(name, a, end, dB, max(0, full - (end - a)), fout=.8, **k)
 bed('fashionstore', .1, W('k7', 'two', -.3), -47, fin=.2, fout=.4); bed('parkday', W('k7', 'two', -.3), S('b5', -2.0), -44, fin=.3, fout=.5); bed('fashionstore', S('b5', -2.0), S('h1', -1.1), -47, fin=.4, fout=.4); bed('familyfunction', S('h1', -1.1), E('k9', .75), -46, fin=.5, fout=.4); bed('parkday', E('k9', .75), m.total - .5, -42, fin=.3)
-hit('necklaceput', S('a1', -.3), -22); hit('manytrays', W('a2', 'hours', -.15), -21); [hit('necklaceput', W('a2', w, -.10), -24) for w in ('कुछ', 'नहीं')]
+hit('necklaceput', S('a1', -.3), -22); hit('manytrays', W('a2', 'hours', -.15), -25); [hit('necklaceput', W('a2', w, -.10), -24) for w in ('कुछ', 'नहीं')]
 hit('necklaceput', S('b2', -.35), -24); [hit('necklaceput', W('b2', w, -.10), -23) for w in ('के', 'दिखाता')]; hit('bagslift', S('b3', -.45), -27); hit('heartstop', W('b4', 'Maa', -.05), -23)
-hit('necklaceput', S('t1', -.35), -26); hit('papersheet', W('k7', 'Maa', -.25), -26); hit('cowbell', W('k7', 'two', -.15), -24); hit('bagslift', W('b5', 'सारे', -.10), -20)
+hit('necklaceput', S('t1', -.35), -26); hit('papersheet', W('k7', 'Maa', -.25), -26); hit('cowbell', W('k7', 'two', -.15), -24); hit('bagslift', W('b5', 'सारे', -.10), -23)
 [hit('cardflip', W('e1', w, d), -25) for w, d in (('कौन', -.25), ('किस', -.12), ('budget', -.12))]; [hit('cardflip', t, -25) for t in (S('e3', -.30), W('e3', 'Written', -.12), W('e3', 'Pressure', -.12))]
 hit('phonering', S('b6', -.55), -30, dur=1.6, fout=.3); hit('papersheet', W('r2', 'twelve', -.30), -27); hit('tick', W('r2', 'two', -.12), -25); hit('papersheet', S('g1', -.55), -26); [hit('tick', W('g1', w, -.10), -26) for w in ('four', 'family', 'हर', 'अलग')]
 hit('cowbell', E('k9', .55), -18)
