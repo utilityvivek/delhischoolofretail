@@ -39,6 +39,8 @@ Things to know about the kit:
 - `s.gone = {objects}` hides things completely. In `kit/swp5.py` a draft hides them too, and `ST=open ... swp5.py draft 1 veep` drafts one opened state (`videos/shots/draft/veep-open.png`): look at every state before the full photo.
 - An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
+- One state of a set again (a ring, a card), without the rest of the shot: `SHOTS=$PWD/videos/shots .venv/bin/python videos/scripts/three-d/kit/<file>.py full 2 <shot> <state>`, about 1 minute.
+- Files under 35 MB: render again with a lower number (`CRF=16`, quiet films `CRF=15`); over 45 MB: a higher one. One step is about 12 percent.
 - `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (15 to 40 s), with its gestures. **Never leave out the `<person>`**: without it the background is photographed too and the positions of the face are lost from `shot.json`. For a shot copied from an older lesson, link that lesson's name to your own shot folder and set `SHOTS` to the folder with the link, so the old lesson is not touched.
 - A speaking mouth takes its smile from the FIRST mood in the list of `s.person`. For a sad or serious line, make a set-up of its own that starts with `sad` (`niks` in `kit/swp3.py`), or the person smiles while saying sorry.
 - A `state` that is listed before `s.background` also changes the background. List it after, or photograph `bg` again on its own.

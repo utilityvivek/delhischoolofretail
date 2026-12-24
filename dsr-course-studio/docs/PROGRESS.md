@@ -10,11 +10,19 @@ Order of 23 Dec 2026, evening: the owner sleeps and wants everything ready in th
 | Lesson | Files | State |
 |---|---|---|
 | ELX 1 to 8 | `lessons/eis1.py` ... `eis8.py`, `kit/eis1.py` ... `eis8.py`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 03:25 UTC) |
-| FAS 1 to 7 | `lessons/fas1.py` ... `fas7.py`, `kit/fas1.py` ... `fas7.py`, `kit/faskit.py`, `kit/tex-fashion-1-7.mjs`, `scores/<slug>.py` | voices, edits and scores finished; photos running (`bash tools/lane.sh fas<n> <slug> a <shots>`), then stills, faces, render |
+| FAS 1 to 7 | `lessons/fas1.py` ... `fas7.py`, `kit/fas1.py` ... `fas7.py`, `kit/faskit.py`, `kit/tex-fashion-1-7.mjs`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 09:55 UTC, 276 MB) |
 
 Videos are not in Git. If the machine was replaced: `CRF=16 bash tools/render.sh <slug>` for each lesson (5 to 6 minutes), copy to the final names, zip again.
 Selling, Lesson 3 (`add-ons-that-help`): Kavita and Pihu photographed again with the natural neck (the owner's correction came after that lesson was sent); done and in the zip (24 Dec, 03:45 UTC). Its store still has clothes and bottles behind the camera, because the rule about the background came later: change it only if the owner wants it.
 The two picture helpers are finished and stopped.
+
+Render numbers used for the fashion course (size 35 to 45 MB): lesson 1 `CRF=19.5` (woven cloth is heavy), 4 `CRF=15`, 5 `CRF=17`, all others `CRF=16`.
+
+## To confirm with the owner: fashion course
+- The owner's own guide says: a fashion store manager and a tailor should look at it.
+- Lesson 2: inseam is measured on a trouser that already fits, lying on a table; the size chart numbers of brands A, B, C are examples.
+- Lesson 4: Section 77 BNS (1 to 3 years and a fine, first conviction) and the number 112. Lesson 7: defective products must be taken back (Consumer Protection Act 2019, section 2(47)); the 15 days are an example, every store uses its own terms. The official Gazette PDFs could not be opened from this machine.
+- Lesson 1: the care symbols are our own drawings of the usual signs.
 
 ## To confirm with the owner in the morning
 - Lesson 4: exchange of a used mixer. Lesson 5: prices, the honest answer about online prices. Lesson 6: invented prices of the two products. Lesson 7: ring size can be changed later.
