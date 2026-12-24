@@ -46,7 +46,60 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'ritu': 'u85ZUJcrmMUUrog2JcvZ', 'vikram': 'qDuRKMlYmrm8trt5QyBn', 'pihu': 'nUX4UWK0Tf1qh5zvFZWR'}
 TAG = {'a1': '[calm] ', 'r1': '[serious] ', 'v1': '[calm] ', 'b1': '[calm] ', 'b2': '[calm] ', 'r5': '[serious] ', 'b3': '[calm] ', 'r2': '[serious] ', 'b4': '[warmly] ', 'b5': '[warmly] ', 'p1': '[warmly] ', 'v2': '[calm] ', 'b6': '[calm] ', 'r3': '[serious] ', 'v3': '[warmly] ', 'r4': '[warmly] ', 'e1': '[confident] ', 'e2': '[confident] ', 'e3': '[confident] ', 'e4': '[confident] ', 'e5': '[confident] ', 'g1': '[confident] ', 'j0': '[warmly] ', 'j1': '[warmly] ', 'j2': '[calm] ', 'j3': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'todo', (1, 1.05))]
+RI, VI, PI, ME, KV = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('ritu', 'vikram', 'pihu', 'meera', 'kavita')]; DAT = pen_rows(SLUG, 'dat')
+SHOTS = [
+ # the lights go out, and a small hand shines on the glass of the door
+ shot({'at': 'a1'}, 'drkL', (1, 1.03), '55% 55%'),
+ shot(A('a1', 'off', .10), 'drkD', (1.03, 1.10), '58% 58%', [st('g', A('a1', 'एक', -.10))]),
+ shot(A('a1', 'हाथ', -.20), 'gls', (1, 1.10), '50% 50%'),
+ shot(A('r1', pad=-.35), 'ritd', (1, 1.05), '50% 40%', [RI((far('r1'), 'worry'), (A('r1', 'किसका', -.1), 'ask'))]),
+ # training powder on one cap: only the blue light shows it
+ shot(A('v1', pad=-.35), 'vikd', (1, 1.03), '50% 40%', [VI((far('v1'), 'calm'), (A('v1', 'मैंने', -.1), 'warm'))]),
+ shot(A('v1', 'lipstick', -.45), 'capL', (1, 1.05), '50% 50%', [thing('hand', 0, 0, [A('v1', 'cap', -.45, x=-34, y=16, dur=.28), A('v1', 'cap', -.10, x=20, y=30, dur=.28), A('v1', 'cap', .25, x=-24, y=44, dur=.30), A('v1', 'training', .05, x=16, y=20, dur=.35), A('v1', 'लगाया', .15, x=120, y=-460, dur=.7)])], fade=True),
+ shot(A('v1', 'Harmless', -.35), 'capD', (1.02, 1.09), '45% 45%', [st('g', A('v1', 'blue', -.10))], fade=True),
+ shot(A('b1', pad=-.45), 'trl', (1, 1.06), '50% 55%', [st('c', A('b1', 'store', -.10))]),
+ # in the morning: a tester straight on the lips
+ shot(A('b2', pad=-.60), 'cust', (1, 1.05), '55% 45%', [RI((far('b2'), 'calm'), (A('b2', 'सीधा', -.1), 'worry')), ME((far('b2'), 'calm'), (A('b2', 'लगाया', -.1), 'smile'))], fade=True),
+ shot(A('r5', pad=-.45), 'ritd', (1.03, 1.08), '50% 40%', [RI((far('r5'), 'worry'), (A('r5', 'पर', -.1), 'sad'))], fade=True),
+ # from the cap to her hand, to the counter, to her tea
+ shot(A('b3', pad=-.45), 'trl', (1.55, 1.68), '3% 62%', [st('a', A('b3', 'cap', -.12))]),
+ shot(A('b3', 'ऋतु', -.30), 'hndg', (1, 1.05), '50% 50%', [st('g', A('b3', 'पर', -.35))]),
+ shot(A('b3', 'हाथ', -.25, n=2), 'trl', (1.50, 1.60), '62% 78%', [st('a', far('b3'), A('b3', 'billing', -.10)), st('b', A('b3', 'billing', -.10))]),
+ shot(A('b3', 'और', -.20), 'trl', (1.50, 1.60), '96% 62%', [st('b', far('b3'), A('b3', 'चाय', -.10)), st('c', A('b3', 'चाय', -.10))]),
+ shot(A('r2', pad=-.45), 'ritd', (1.05, 1.10), '50% 40%', [RI((far('r2'), 'worry'), (A('r2', 'इतना', -.1), 'ask'))]),
+ # Pihu had not even looked at a tester. She got one toffee
+ shot(A('b4', pad=-.65), 'pih', (1, 1.06), '48% 60%', [KV((far('b4'), 'smile')), PI((far('b4'), 'smile'), (A('b4', 'उसने', -.1), 'warm'))], fade=True),
+ shot(A('b5', pad=-.40), 'tof', (1, 1.06), '50% 45%'),
+ shot(A('p1', pad=-.35), 'pihc', (1, 1.05), '50% 45%', [PI((far('p1'), 'smile'))]),
+ shot(A('p1', E, .28), 'gls', (1.10, 1.24), '50% 50%'),
+ shot(A('v2', pad=-.35), 'vikd', (1.02, 1.07), '50% 40%', [VI((far('v2'), 'calm'), (A('v2', 'हर', -.1), 'stern'))]),
+ # the way of a lipstick is even shorter
+ shot(A('b6', pad=-.45), 'pth', (1, 1.05), '50% 50%', [st('a', A('b6', 'एक', -.10)), st('b', A('b6', 'सीधे', -.10)), st('c', A('b6', 'next', -.10))]),
+ shot(A('r3', pad=-.45), 'ritb', (1, 1.05), '50% 40%', [RI((far('r3'), 'worry'))]),
+ shot(A('v3', pad=-.35), 'vikn', (1, 1.05), '50% 40%', [VI((far('v3'), 'calm'), (A('v3', 'कुछ', -.1), 'warm'), (A('v3', 'offer', -.1), 'smile'))]),
+ shot(A('r4', pad=-.45), 'two4', (1, 1.06), '50% 45%', [RI((far('r4'), 'warm'), (A('r4', 'fresh', -.1), 'smile')), ME((far('r4'), 'calm'), (A('r4', 'fresh', .1), 'warm'), (A('r4', E, .05), 'smile'))]),
+ # first: clean hands
+ shot(A('e1', pad=-.70), 'wsh', (1, 1.05), '50% 55%', over=[chip(A('e1', 'First', .05), '1. Hands clean')], fade=True),
+ # second: a fresh applicator, never straight on lips or eyes
+ shot(A('e2', pad=-.40), 'app', (1, 1.05), '50% 50%', [st('a', A('e2', 'applicator', -.20))], [chip(A('e2', 'Second', .05), '2. Fresh applicator')]),
+ shot(A('e2', 'Lipstick', -.35), 'nol', (1, 1.05), '50% 50%', [st('a', A('e2', 'Lipstick', -.12)), st('b', A('e2', 'Eye', -.12))]),
+ # third: the used applicator does not go back
+ shot(A('e3', pad=-.40), 'dip', (1, 1.05), '45% 50%', [st('a', A('e3', 'No', -.12)), thing('hand', 40, -120, [A('e3', 'Third', -.10, x=-80, y=70, dur=.55), A('e3', 'Third', .55, x=20, y=-70, dur=.45), A('e3', 'applicator', -.10, x=-60, y=20, dur=.9), A('e3', 'नहीं', -.35, x=420, y=-640, dur=.8)])], [chip(A('e3', 'Third', .05), '3. Dobara touch nahi', A('e3', 'No', -.25))]),
+ # fourth: the opening date
+ shot(A('e4', pad=-.40), 'dat', (1, 1.05), '50% 50%', DAT([(A('e4', 'उसी', .30), 'a1', 1.05)], first=A('e4', 'open', -.10), away=A('e4', 'opening', .30)), [chip(A('e4', 'Fourth', .05), '4. Opening date')]),
+ shot(A('e5', pad=-.40), 'rem', (1, 1.05), '50% 50%', [st('a', A('e5', 'तुरंत', -.10), A('e5', 'हटा', -.12)), st('b', A('e5', 'हटा', -.12))]),
+ # today's practice
+ shot(A('g1', pad=-.70), 'stn', (1, 1.04), '50% 50%', fade=True),
+ shot(A('g1', 'clean', -.40), 'prac', (1, 1.05), '50% 50%', [st('a', A('g1', 'clean', .05), A('g1', 'opening', -.10)), st('b', A('g1', 'opening', -.10))]),
+ # nobody minded
+ shot(A('j0', pad=-.80), 'two4', (1.04, 1.10), '50% 45%', [RI((far('j0'), 'smile')), ME((far('j0'), 'warm'), (A('j0', 'किसी', -.1), 'smile'))], fade=True),
+ shot(A('j1', pad=-.60), 'vikp', (1, 1.05), '50% 45%', [VI((far('j1'), 'calm'), (A('j1', 'किसी', -.1), 'smile'))]),
+ # again the lights go out: nothing shines
+ shot(A('j2', pad=-.60), 'drkL', (1, 1.03), '55% 55%', fade=True),
+ shot(A('j2', 'off', .10), 'drkD', (1.03, 1.16), '58% 58%'),
+ shot(A('j3', E, .45), 'ritd', (1.02, 1.05), '50% 40%', [RI((far('j3'), 'calm'), (A('j3', E, .95), 'smile'))]),
+ shot(A('j3', E, 2.75), 'vikd', (1.02, 1.05), '50% 40%', [VI((far('j3'), 'warm'), (A('j3', E, 3.2), 'smile'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "Clean Testers, Clean Hands", "course": "Beauty", "lessonLabel": "Beauty: Match, Don't Push", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Ritu": "Shivani", "Vikram": "Vikram", "Pihu": "Mini", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

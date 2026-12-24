@@ -44,7 +44,58 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'tara': 'KYiVPerWcenyBTIvWbfY', 'ishani': 'y2H4TwIU5I2L0JXOdBeX'}
 TAG = {'a1': '[calm] ', 'a2': '[calm] ', 'a3': '[calm] ', 'b1': '[warmly] ', 't1': '[warmly] ', 'i1': '[calm] ', 'b2': '[calm] ', 't2': '[warmly] ', 'b3': '[calm] ', 'i2': '[warmly] ', 'b4': '[calm] ', 'b5': '[calm] ', 'i3': '[warmly] ', 'e1': '[confident] ', 'e2': '[confident] ', 'e3': '[confident] ', 'e4': '[confident] ', 'i4': '[calm] ', 't3': '[warmly] ', 'e5': '[confident] ', 'e6': '[confident] ', 'e7': '[confident] ', 'g1': '[confident] ', 'j1': '[warmly] ', 'i5': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'todo', (1, 1.05))]
+TL, TK, TA, IL, IN, IS, NI, KJ, RT, RH = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('taral', 'tarak', 'tara', 'ishl', 'ishn', 'ishani', 'nikhilstaff', 'kajal', 'ritu', 'rohit')]; INL = lambda *m, **k: who_('ishnl', *m, **k)
+SHOTS = [
+ # the 8 o'clock news, without one mistake: but her face is two shades lighter than her neck
+ shot({'at': 'a1'}, 'news', (1, 1.05), '50% 45%', [INL((far('a1'), 'calm'), (A('a1', 'एक', -.1), 'smile'))]),
+ shot(A('a1', 'एक', -.35), 'news', (1.16, 1.26), '44% 38%', [INL((far('a1'), 'calm'), (A('a1', 'ग़लती', -.1), 'smile'))]),
+ # all night, one question
+ shot(A('a2', pad=-.45), 'msgs', (1, 1.05), '40% 45%', [st('a', A('a2', 'सुबह', -.05)), st('b', A('a2', 'phone', -.05)), st('c', A('a2', 'एक', -.05)), st('d', A('a2', 'आता', -.05)), st('x', A('a3', pad=-.10))]),
+ shot(A('a3', E, .22), 'news', (1.30, 1.36), '44% 36%', [INL((far('a3'), 'worry'))]),
+ # next morning she comes to the store
+ shot(A('b1', pad=-.80), 'ent', (1, 1.05), '55% 60%', [TL((far('b1'), 'smile')), IL((far('b1'), 'calm'), (A('b1', 'store', .1), 'warm'))], fade=True),
+ shot(A('t1', pad=-.35), 'tarc', (1, 1.05), '50% 40%', [TL((far('t1'), 'smile'))]),
+ shot(A('i1', pad=-.45), 'ishc', (1, 1.05), '50% 40%', [IL((far('i1'), 'calm'), (A('i1', 'लोग', -.1), 'warm'))]),
+ shot(A('i1', E, .18), 'tarc', (1.05, 1.08), '50% 40%', [TL((far('i1'), 'smile'), (A('i1', E, .45), 'worry'))]),
+ # the foundation was given by Tara: two shades too light
+ shot(A('b2', pad=-.50), 'shd', (1, 1.05), '50% 50%', [st('a', A('b2', 'skin', -.12)), st('b', A('b2', 'two', -.12))]),
+ shot(A('t2', pad=-.55), 'flash', (1, 1.05), '50% 45%', [TL((far('t2'), 'smile'), (A('t2', 'ज़्यादा', -.1), 'warm')), IN((far('t2'), 'calm'), (A('t2', E, .0), 'smile'))], fade=True),
+ shot(A('b3', pad=-.55), 'chl', (1, 1.08), '50% 50%', [TK((far('b3'), 'calm'), (A('b3', 'light', -.1), 'smile'))], fade=True),
+ # not a complaint: she looks for her own shade
+ shot(A('i2', pad=-.75), 'ishc', (1.03, 1.08), '50% 40%', [IL((far('i2'), 'calm'), (A('i2', 'अपना', -.1), 'warm'))], fade=True),
+ # in daylight the mirror shows it: her face and her neck are two colours
+ shot(A('b4', pad=-.75), 'door', (1, 1.05), '50% 50%', [TL((far('b4'), 'calm'), (A('b4', 'ध्यान', -.1), 'worry')), IL((far('b4'), 'calm'))]),
+ shot(A('b4', 'इशानी', -.45), 'doorI', (1.02, 1.10), '45% 42%', [IL((far('b4'), 'calm'))]),
+ # and Tara's own face too
+ shot(A('b5', pad=-.65), 'mirT', (1, 1.10), '50% 45%', [TL((far('b5'), 'worry'), (A('b5', E, .5), 'sad'))]),
+ shot(A('i3', pad=-.75), 'doorI', (1.10, 1.14), '45% 42%', [IL((far('i3'), 'warm'), (A('i3', 'आपका', -.1), 'smile'))]),
+ shot(A('i3', 'आपका', -.30), 'door', (1.04, 1.09), '45% 45%', [TL((far('i3'), 'sad'), (A('i3', 'आपका', .2), 'warm')), IL((far('i3'), 'warm'), (A('i3', E, .1), 'smile'))]),
+ # first the depth
+ shot(A('e1', pad=-.75), 'three', (1, 1.05), '50% 50%', [NI((far('e1'), 'calm'), (A('e1', 'light', -.1), 'smile')), KJ((far('e1'), 'calm'), (A('e1', 'medium', -.1), 'smile')), IS((far('e1'), 'calm'), (A('e1', 'deep', -.1), 'smile')), st('a', A('e1', 'light', -.12)), st('b', A('e1', 'medium', -.12)), st('c', A('e1', 'deep', -.12))], [chip(A('e1', 'depth', -.05), '1. Depth', A('e1', 'Skin', -.10))], fade=True),
+ # then the undertone
+ shot(A('e2', pad=-.40), 'und', (1, 1.05), '50% 50%', [st('a', A('e2', 'Golden', -.12)), st('b', A('e2', 'Pink', -.12)), st('c', A('e2', 'दोनों', -.12))], [chip(A('e2', 'undertone', -.05), '2. Undertone', A('e2', 'Golden', -.20))]),
+ # three shades on the jawline, not on the hand
+ shot(A('e3', pad=-.45), 'jaw', (1, 1.05), '52% 60%', [st('a', A('e3', 'jawline', -.25)), st('b', A('e3', 'jawline', .10)), st('c', A('e3', 'jawline', .45))], [chip(A('e3', 'Three', -.05), '3. Jawline', A('e3', 'हाथ', -.40))]),
+ shot(A('e3', 'हाथ', -.35), 'hnd', (1, 1.05), '50% 50%'),
+ # a few minutes later, in daylight: the shade that disappears is the match
+ shot(A('e4', pad=-.40), 'jaw', (1.05, 1.13), '52% 60%', [st('c', far('e4'), A('e4', 'ग़ायब', -.10)), st('m', A('e4', 'ग़ायब', -.10))]),
+ shot(A('i4', pad=-.45), 'doorM', (1.02, 1.07), '45% 42%', [IS((far('i4'), 'calm'), (A('i4', 'दिख', -.1), 'warm'))]),
+ shot(A('t3', pad=-.40), 'doorT', (1.02, 1.07), '50% 42%', [TA((far('t3'), 'warm'), (A('t3', 'match', -.1), 'smile'))]),
+ # every shade of India on the counter, and never a word about "fair"
+ shot(A('e5', pad=-.65), 'row', (1, 1.05), '50% 50%', [st('a', A('e5', 'light', -.10)), st('b', A('e5', 'deep', -.10)), st('c', A('e5', 'सामने', -.10))], fade=True),
+ shot(A('e6', pad=-.45), 'say', (1, 1.05), '50% 50%', [st('a', A('e6', 'fair', -.10)), st('b', A('e6', 'यह', -.12))]),
+ # they ask for a light shade: show both, the choice is theirs
+ shot(A('e7', pad=-.45), 'jaw2', (1, 1.05), '52% 60%', [st('a', A('e7', 'दोनों', -.10)), st('b', A('e7', 'jawline', -.10))]),
+ shot(A('e7', 'Choice', -.40), 'chc', (1, 1.04), '50% 50%', [st('a', A('e7', 'Choice', .10))]),
+ # today's practice
+ shot(A('g1', pad=-.70), 'prac3', (1, 1.05), '50% 50%', [NI((far('g1'), 'calm'), (A('g1', 'practice', -.1), 'smile')), RT((far('g1'), 'calm'), (A('g1', 'practice', .0), 'smile')), RH((far('g1'), 'calm'), (A('g1', 'practice', .1), 'smile'))], fade=True),
+ shot(A('g1', 'practice', .55), 'prac', (1, 1.05), '50% 50%', [st('a', A('g1', 'जिनका', .10)), st('b', A('g1', 'हर', -.10)), st('c', A('g1', 'daylight', -.05))]),
+ # that night: only one message
+ shot(A('j1', pad=-1.10), 'news2', (1, 1.05), '50% 45%', [IN((far('j1'), 'smile'))], fade=True),
+ shot(A('j1', 'सिर्फ़', -.45), 'msgT', (1, 1.05), '50% 50%', [st('a', A('j1', 'message', -.10))]),
+ shot(A('i5', pad=-.45), 'news2', (1.10, 1.16), '46% 40%', [IN((far('i5'), 'warm'), (A('i5', 'सिर्फ़', -.1), 'smile'))]),
+ shot(A('i5', E, .20), 'tarz', (1, 1.05), '50% 45%', [TA((far('i5'), 'calm'), (A('i5', E, .45), 'warm'), (A('i5', E, 1.1), 'smile'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "Skin and Shade Basics", "course": "Beauty", "lessonLabel": "Beauty: Match, Don't Push", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Tara": "Sia", "Ishani": "Kanika N", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)

@@ -29,7 +29,7 @@ PH5 = ((.44, -.62, .22), (-.42, -.62, .58), (-.80, .30, -.30), 'hold')
 def cal(): # it belongs to the time before January
     s = S_(); counter_(.95); c = stand('m5', 'be5_m0', 2.30, 1.164, (.0, -.95, TOP), -8, 0, .7); look((0, -4.7, .74), (0, -1.0, .11), 44, (0, -1.0, .3), 3.2); s.background(1920); states(s, [c], 'm5', a='be5_m1', b='be5_m2'); s.run(ONLY)
 def run5(place, loc, yaw, cam, tgt, lens, moods=('worry', 'ask')): # Rohit runs; the frames of his step are the sequence "run"
-    s = S_(); place(); a, fn = runner('rohit', loc, yaw); a['talk'](0., 0., -.15); a['eyes'](0., 0., .30, .8); jarc((0, -.10, -.06), 'be5_crm', .50, 0, C5, True, 'jrn', None, lc=LC) if False else None; look(cam, tgt, lens, (loc[0], loc[1] - .4, 1.0), 1.6); s.background(1920); K = lambda: kids(a['R']); s.seq('run', K(), 8, fn, K); s.run(ONLY)
+    s = S_(); place(); a, fn = runner('rohit', loc, yaw); a['talk'](0., 0., -.15); a['eyes'](0., 0., .30, .8); jarc((0, -.10, -.06), 'be5_crm', .50, 0, C5, True, 'jrn', None, lc=LC) if False else None; look(cam, tgt, lens, (loc[0], loc[1] - .4, 1.0), 1.6); s.background(1920); s.seq('run', live(lambda: kids(a['R'])), 8, fn); s.run(ONLY)
 def run1(): run5(lambda: (mall_(), people_((('meera', -2.05, 1.5), ('arjun', -3.45, .8), ('khushi', 1.95, 1.7), ('raghav', 3.40, .9), ('kavita', -.85, 3.2), ('neha', 1.05, 3.4), ('ishani', -3.0, 3.4), ('himani', 3.0, 3.6), ('sneha', -4.9, 2.4), ('nikhil', 4.9, 2.6))), area((-2.4, -5.0, 2.6), (0, -.6, 1.2), 1.4, 300, '#FFE7D0')), (.0, -.6, 0), 14, (0, -10.4, 1.25), (.05, 0, .62), 48)
 def stair(): # the lift is full: he takes the stairs
     def place():
