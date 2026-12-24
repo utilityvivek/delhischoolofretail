@@ -2572,16 +2572,27 @@
       {
        "k": "seq",
        "n": "lid",
+       "layer": true,
        "keys": [
         {
          "at": "e3",
          "w": "lock",
-         "pad": -0.75,
+         "pad": -1.1,
          "to": 1,
-         "dur": 1.2,
-         "delay": 1.64
+         "dur": 1.1,
+         "delay": 1.29
         }
        ]
+      },
+      {
+       "k": "state",
+       "n": "k",
+       "on": {
+        "at": "e3",
+        "w": "lock",
+        "pad": 0.05,
+        "delay": 2.44
+       }
       }
      ],
      "over": []
@@ -2865,8 +2876,8 @@
     },
     {
      "at": "n4",
-     "w": "tray",
-     "pad": -0.45,
+     "w": "पहले",
+     "pad": -0.12,
      "shot": "lock",
      "z": [
       1,
@@ -2877,20 +2888,31 @@
       {
        "k": "seq",
        "n": "lid",
+       "layer": true,
        "keys": [
         {
          "at": "n4",
          "w": "tray",
-         "pad": -0.3,
+         "pad": -0.6,
          "to": 1,
-         "dur": 1.1,
-         "delay": 1.95
+         "dur": 0.95,
+         "delay": 1.65
         }
        ]
+      },
+      {
+       "k": "state",
+       "n": "k",
+       "on": {
+        "at": "n4",
+        "w": "lock",
+        "pad": 0.17,
+        "delay": 2.66
+       }
       }
      ],
      "over": [],
-     "delay": 1.8
+     "delay": 1.53
     },
     {
      "at": "n4",
