@@ -2056,6 +2056,14 @@
      "o": "50% 42%",
      "items": [
       {
+       "k": "state",
+       "n": "nomilk",
+       "on": {
+        "at": "b3",
+        "delay": -3
+       }
+      },
+      {
        "k": "who",
        "n": "kavita",
        "moods": [

@@ -252,8 +252,8 @@ def gondola(x0, x1, y, rows, zs=(-1.02, -.18, .62, 1.38), sign=None): # white su
     for z, r in zip(zs, rows):
         box('gos', (w, .62, .05), (xc, y - .36, z - .028), f, .008); box('goe', (w, .02, .10), (xc, y - .68, z - .02), M('goe', '#FFFFFF', .4), .004); q = r.split(','); s = (w - .10) / len(q); [grow(n, x0 + .05 + s * i, x0 + .05 + s * (i + 1), y - .50, z, 1., 1, int(z * 10) + i) for i, n in enumerate(q)]; [box('gol', (.16, .012, .07), (x0 + .05 + s * (i + .5), y - .695, z - .02), M('gol', '#E9E2C8', .5), .003) for i in range(len(q))]
     if sign: gsign(sign, xc, y - .30, 2.62, min(2.8, w * .8))
-def aisle(y=3.3, poster=.02, spans=((-6.4, -1.25), (1.30, 6.4)), k=1.): # the grocery section
-    box('w', (30, .2, 16), (0, y + .1, 1.5), M('smw', '#D3DFD2', .9), 0); smfloor(y); R_ = (('atta,rice', 'dal,salt', 'tea,sugar', 'bisc'), ('rice,atta', 'sugar,tea', 'dal,salt', 'bisc,tea')); [gondola(a, b, y, R_[i % 2], sign='h_groc' if i else None) for i, (a, b) in enumerate(spans)]
+def aisle(y=3.3, poster=.02, spans=((-6.4, -1.25), (1.30, 6.4)), k=1., sign='h_groc', no=None): # the grocery section; no='salt' leaves one product out
+    box('w', (30, .2, 16), (0, y + .1, 1.5), M('smw', '#D3DFD2', .9), 0); smfloor(y); R_ = (('atta,rice', 'dal,salt', 'tea,sugar', 'bisc'), ('rice,atta', 'sugar,tea', 'dal,salt', 'bisc,tea')); [gondola(a, b, y, [r.replace(no, 'bread') if no else r for r in R_[i % 2]], sign=sign if i else None) for i, (a, b) in enumerate(spans)]
     if poster is not None: framed(1.36, 1.75, (poster, y - .06, 1.86), picture('poster', 'poster', .4))
     [lamp_(x, y) for x in (-3.4, 0, 3.4)]; area((0, -1.2, 5.6), (0, y, 1.0), 5, 300 * k, '#FFF7E8', 2.5)
 def lamp_(x, y): e = M('smled', '#FFFFFF', .4); q = e.node_tree.nodes['Principled BSDF'].inputs; q['Emission Color'].default_value = (1, .97, .9, 1); q['Emission Strength'].default_value = 1.4; box('sml', (2.2, .22, .06), (x, y - 1.6, 3.32), e, .02)

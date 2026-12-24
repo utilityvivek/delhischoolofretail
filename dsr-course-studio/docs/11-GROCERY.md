@@ -39,3 +39,11 @@ All shops, amounts, batch numbers and packets are invented. The brand on the pac
 | `cart7` | a customer's trolley (in `grc7.py`) |
 | `desk8` | customer service desk at night (in `grc8.py`) |
 Things are built once and then copied (`bake`, `gi`), so even a full wall of packs renders quickly.
+
+## Traps we fell into
+- **A product that is missing in the story must be missing on every shelf in the picture.** `aisle(no='salt')` leaves it out.
+- A thing that was thrown away may not stand on the counter in the next shot: give the shot a state without it (`nomilk` in `des8`).
+- When the voice says "door band rakhiye", the fridge needs doors (`doors2` in `grc2.py`).
+- Signs that a head covers, and chips over the poster: move the sign, or show the fact on a page.
+- A reading that matters (0.460 kg) needs its own close-up, away from the copyright line.
+- Never cut a rendered picture and glue it with stream copy: frame times go wrong. Render the whole picture again, or re-encode at 30 fps and check that all frames are evenly spaced.

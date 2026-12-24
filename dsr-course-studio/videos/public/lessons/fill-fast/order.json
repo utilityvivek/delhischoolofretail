@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शाम छह बजे, स्नेहा ने, अठारह सौ चालीस रुपये की shopping, trolley में ही छोड़ दी। और store से चली गईं। [pause] [serious] वजह थी, अट्ठाईस रुपये का नमक। [pause] [calm] नेहा ने, system check किया। नमक के, दो सौ packets थे। [pause] [serious] नमक, store में ही था। Stock room में। बस, shelf पर नहीं था।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[calm] नमक ही नहीं है, तो बाक़ी सब लेकर, मैं क्या करूँगी? मैं, दूसरे store से, सब एक साथ ख़रीद लूँगी।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] Customer को, हमारा stock room नहीं दिखता। उन्हें, सिर्फ़ shelf दिखती है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] हर store में, कुछ products ऐसे होते हैं, जो कभी ख़त्म नहीं होने चाहिए। Milk. Bread. Eggs. आटा। नमक। चीनी। चाय। [pause] [confident] अपने store के, ऐसे बीस products की list बनाइए। यह, आपकी top twenty है। [pause] [confident] Peak time से पहले, इन बीस products का extra stock, shelf के पास, back-up zone में रखिए। Stock room से नहीं, वहीं से fill कीजिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगली शाम, निखिल तैयार था। पर जल्दी में, उसने एक बड़ी गलती की। [pause] [calm] उसने trolley पर, इतने cartons रखे, कि सामने, कुछ दिख ही नहीं रहा था। [pause] [serious] मोड़ पर, एक बच्चा खड़ा था। [pause] [calm] किसी को चोट नहीं लगी। पर उस दिन से, निखिल ने, trolley के चार rules बनाए।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[serious] Sorry! मुझे दिखा ही नहीं।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] एक। Cartons, आपकी आँखों से नीचे रहें। दो। Trolley को, धीरे चलाइए। तीन। हर मोड़ पर रुकिए। और चार। Customer, हमेशा पहले। [pause] [confident] और trolley को, कभी रास्ते में मत छोड़िए। काम ख़त्म, तो trolley, वापस अपनी जगह। [pause] [calm] अगले हफ़्ते, शाम छह बजे, स्नेहा फिर आईं। वो सीधे, नमक की shelf पर गईं।"
+  },
+  "sneha2": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] आज तो, सब कुछ है।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज शाम, अपने top twenty products को, full रखिए। हर आधे घंटे में, एक round लगाइए। [pause] [warmly] क्योंकि एक ख़ाली shelf, सिर्फ़ एक product नहीं खोती। वो, पूरी trolley खो देती है।"
+  }
+ },
+ "sfx": {
+  "trolleyroll": {
+   "text": "a loaded stock trolley rolls quickly over a smooth shop floor, wheels rumbling, no voices",
+   "seconds": 3.0
+  },
+  "brake": {
+   "text": "a stock trolley stops suddenly, short rubber squeak and boxes shifting, no voices, no crash",
+   "seconds": 1.0
+  },
+  "fillpack": {
+   "text": "small packets are placed quickly in a row on a shelf, crisp, close, no voices",
+   "seconds": 1.8
+  }
+ },
+ "music": {
+  "sixpm": {
+   "text": "Instrumental, no vocals. Rush hour in a supermarket: busy pizzicato, quick shaker, walking bass, in D minor, 120 bpm. Lively with a small worry. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 46
+  },
+  "toptwenty": {
+   "text": "Instrumental, no vocals. A team gets ready: punchy muted guitar, claps, warm bass, in G major, 112 bpm. Energetic and tidy. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 52
+  },
+  "fullshelf": {
+   "text": "Instrumental, no vocals. Everything is there: bright piano, acoustic guitar and light strings slowly growing, in C major, 100 bpm, happy, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}

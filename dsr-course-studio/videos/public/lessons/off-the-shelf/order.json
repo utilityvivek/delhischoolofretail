@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Biscuit का यह packet, चार बार shelf से हटाया गया। और चारों बार, यह, ख़ुद वापस आ गया। [pause] [calm] Monday को, नेहा ने देखा, कि यह expire हो चुका है। उसने इसे, stock room में रख दिया। [pause] [calm] अगले दिन, packet फिर shelf पर था। इस बार, प्रिया ने हटाया। और packet, फिर वापस। दो हफ़्ते तक, यही चलता रहा। [pause] [serious] CCTV में, जवाब मिला। और जवाब, एक नहीं था।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] इसे, वापस कौन रख रहा है?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] एक दिन रोहित। एक दिन रितु। एक दिन सिमरन। और एक दिन, निखिल। हर किसी ने, stock room में, एक अकेला packet देखा। और उसे, उसकी सही जगह पर रख दिया। [pause] [serious] सब, help ही कर रहे थे। पर packet पर, किसी ने नहीं लिखा था, कि इसे, बेचना नहीं है।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] मुझे लगा, मैं help कर रहा हूँ।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, हमेशा चार steps पूरे कीजिए। Step one. हटाइए। Expired, या damaged product, तुरंत shelf से हटाइए। [pause] [confident] Step two. अलग रखिए। एक fixed जगह पर। जहाँ, बेचने वाला stock, कभी नहीं रखा जाता। [pause] [confident] Step three. Mark कीजिए। बड़े अक्षरों में लिखिए। Not for sale. [pause] [confident] Step four. Record कीजिए। Product, quantity, date, और reason. [pause] [confident] फूला हुआ packet, टूटी हुई seal, या leak करता हुआ डिब्बा। यह भी, damaged products हैं।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] तभी रोहित को, एक idea आया। [pause] [serious] Date, या label, कभी मत बदलिए। चाहे, एक ही दिन की बात हो। चाहे, कोई भी कहे। [pause] [warmly] पाँचवीं बार, वो packet, red box में रखा गया। उस पर लिखा था, not for sale. और इस बार, वो वापस नहीं आया।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] सिर्फ़ कुछ ही दिन तो ज़्यादा हुए हैं। नई date का sticker लगा दें?"
+  },
+  "neha2": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[serious] नहीं, रोहित। Date बदलना, customer के साथ धोखा है। और law के ख़िलाफ़ भी।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, एक section check कीजिए। Expired और damaged products हटाइए। और record पूरा भरिए। [pause] [warmly] याद रखिए। Shelf से हटाना, सिर्फ़ आधा काम है। बाक़ी आधा काम, उसे वापस आने से रोकना है।"
+  }
+ },
+ "sfx": {
+  "packdrop": {
+   "text": "a biscuit packet is put down on a metal shelf, crisp plastic wrapper, close, no voices",
+   "seconds": 0.8
+  },
+  "whoosh": {
+   "text": "one short soft comic whoosh, like something quietly returning, clean",
+   "seconds": 0.6
+  },
+  "redbox": {
+   "text": "a heavy plastic box lid closes firmly, close, no voices",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "comesback": {
+   "text": "Instrumental, no vocals. A packet that returns on its own: tiptoeing bassoon and pizzicato, soft vibraphone, in C minor, 98 bpm. A light mystery, never silly, never dark. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 60
+  },
+  "stepsred": {
+   "text": "Instrumental, no vocals. Order in four steps: steady muted guitar, warm bass, light drums, in G major, 100 bpm. Clear and firm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "staysaway": {
+   "text": "Instrumental, no vocals. The mystery is closed: warm bassoon, piano and strings slowly growing, in E-flat major, 88 bpm, satisfied, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 48
+  }
+ }
+}

@@ -2014,47 +2014,14 @@
      "at": "b3",
      "w": "चार",
      "pad": -0.25,
-     "shot": "hom5",
+     "shot": "kit5",
      "z": [
-      1.36,
-      1.46
+      1,
+      1.1
      ],
-     "o": "50% 92%",
-     "items": [
-      {
-       "k": "who",
-       "n": "maa",
-       "moods": [
-        {
-         "at": "b3",
-         "delay": -3,
-         "m": "calm"
-        }
-       ]
-      },
-      {
-       "k": "who",
-       "n": "rituhome",
-       "moods": [
-        {
-         "at": "b3",
-         "delay": -3,
-         "m": "calm"
-        }
-       ],
-       "as": "ritu"
-      }
-     ],
-     "over": [
-      {
-       "at": "b3",
-       "w": "चार",
-       "pad": 0.0,
-       "kind": "chip",
-       "text": "460 gram",
-       "delay": 3.12
-      }
-     ],
+     "o": "50% 70%",
+     "items": [],
+     "over": [],
      "delay": 2.87
     },
     {
@@ -2596,7 +2563,7 @@
        "kind": "term",
        "text": "Legal Metrology",
        "sub": "Weight aur measure ka department",
-       "side": "left",
+       "side": "right",
        "off": {
         "at": "d3",
         "w": "पुराना",
@@ -2924,9 +2891,9 @@
        },
        "off": {
         "at": "g1",
-        "w": "weigh",
+        "w": "products",
         "pad": -0.05,
-        "delay": 1.37
+        "delay": 0.91
        }
       },
       {
@@ -2934,9 +2901,9 @@
        "n": "fp1",
        "on": {
         "at": "g1",
-        "w": "weigh",
+        "w": "products",
         "pad": -0.05,
-        "delay": 1.37
+        "delay": 0.91
        }
       }
      ],

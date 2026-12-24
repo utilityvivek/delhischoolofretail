@@ -36,6 +36,14 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **lamp**: A small desk lamp switched on, one soft clean click, very close
 - effect **riffle**: Four paper banknotes counted slowly by hand one after another, crisp paper, close-mic, quiet room
 
+## clean-hands
+
+- music **greenprints** (50 s): Instrumental, no vocals. Something spreads and nobody notices: sneaking pizzicato, light bongos, muted bass, in B minor, 100 bpm. Curious with a chill underneath, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **twentyseconds** (56 s): Instrumental, no vocals. Clean and simple: bright marimba, soft claps, warm bass, in F major, 108 bpm. Light and clear. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **gohome** (60 s): Instrumental, no vocals. A kind decision: felt piano, nylon guitar and soft strings slowly growing, in B-flat major, 80 bpm, caring, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **washing**: hands are washed with soap under running water, close, clean bathroom, no voices
+- effect **splat**: one soft tiny pop as a mark of colour appears, clean, short
+
 ## close-and-tally
 
 - music **perfect** (52 s): Neat, quiet, slightly too perfect instrumental, B minor, 80 bpm. A small clockwork piano pattern repeating exactly, soft plucked strings, low cello, faint ticking. Everything matches and that is what feels wrong. Starts immediately at a steady level, no silent intro. Elegant, intimate. Leaves room for a speaking voice. No vocals.
@@ -53,6 +61,14 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **headset**: a pair of over-ear headphones is placed on a wooden counter, soft plastic and cushion sound, close, no voices
 - effect **videocall**: a gentle video call ringtone plays twice from a phone and then connects with a soft tone, no voices
 
+## cold-stays-cold
+
+- music **feelscold** (50 s): Instrumental, no vocals. Everything looks perfect and something is wrong: glassy bells, soft pulse, one uneasy low note, in E minor, 96 bpm. Cool and curious. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **tenminutes** (46 s): Instrumental, no vocals. Ten focused minutes: ticking percussion, driving soft bass, muted guitar, in D minor, 116 bpm. Urgent but controlled. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fourdegrees** (54 s): Instrumental, no vocals. The number is right again: warm piano, light bells and strings slowly growing, in G major, 90 bpm, relieved, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **beep3**: three short clean electronic warning beeps of a fridge thermometer, close, no voices
+- effect **airback**: cold air starts to flow again in a supermarket fridge, soft fan spinning up, no voices
+
 ## customer-line
 
 - music **bluefile** (40 s): Instrumental, no vocals. A small riddle inside a shop: playful muted marimba and bass clarinet, light shaker, in G minor, 96 bpm. Mysterious but light. Starts immediately at full level, no silent intro, steady volume, gentle ending.
@@ -60,6 +76,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - music **sevenseconds** (50 s): Instrumental, no vocals. A team that moves together: steady bass, crisp light drums, warm guitar, in C major, 104 bpm. Confident and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.
 - music **yahin** (50 s): Instrumental, no vocals. Feeling safe in a place: soft piano, strings and acoustic guitar slowly growing, in A-flat major, 84 bpm, warm, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
 - effect **filecall**: quick light footsteps of one person coming closer across a shop floor and stopping, clean, no voices
+
+## date-first
+
+- music **backrow** (44 s): Instrumental, no vocals. An old gentleman and his small habit: light clarinet, pizzicato strings, soft brushes, in F major, 92 bpm. Warm and curious, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fourdates** (56 s): Instrumental, no vocals. Reading carefully, one line after another: marimba, clean guitar plucks, warm bass, in A minor to C major, 98 bpm. Clear and precise. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **kheer** (50 s): Instrumental, no vocals. Trust returns: nylon guitar, warm clarinet and strings slowly growing, in D major, 84 bpm, tender, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **milkset**: two plastic milk packs are set down on a metal fridge shelf, soft damp plastic thuds, close, no voices
+- effect **fridgeopen**: a supermarket glass fridge door opens with a soft rubber seal sound and a low hum, no voices
+- effect **fridgehum**: quiet supermarket refrigerator hum, steady, no voices
 
 ## fair-roster
 
@@ -69,6 +94,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **plates**: two steel dinner plates are set down gently one after the other on a wooden dining table, close, warm small room, no voices
 - effect **cab**: a small car stops softly on a quiet street at night, engine idling low, then one car door closes gently, no voices
 - effect **homeday**: quiet home on a Sunday afternoon, a ceiling fan turning slowly, a distant bird outside the window, no voices, no music
+
+## fill-fast
+
+- music **sixpm** (46 s): Instrumental, no vocals. Rush hour in a supermarket: busy pizzicato, quick shaker, walking bass, in D minor, 120 bpm. Lively with a small worry. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **toptwenty** (52 s): Instrumental, no vocals. A team gets ready: punchy muted guitar, claps, warm bass, in G major, 112 bpm. Energetic and tidy. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fullshelf** (50 s): Instrumental, no vocals. Everything is there: bright piano, acoustic guitar and light strings slowly growing, in C major, 100 bpm, happy, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **trolleyroll**: a loaded stock trolley rolls quickly over a smooth shop floor, wheels rumbling, no voices
+- effect **brake**: a stock trolley stops suddenly, short rubber squeak and boxes shifting, no voices, no crash
+- effect **fillpack**: small packets are placed quickly in a row on a shelf, crisp, close, no voices
 
 ## first-hour
 
@@ -85,6 +119,23 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **rain**: steady monsoon rain falling on a city street heard from just inside a shop door, soft and even, no thunder, no voices
 - effect **umbrella**: an umbrella opens with a soft quick fabric snap and click, close, clean, no voices
 - effect **timer**: a phone timer finishes with three short soft digital beeps, close, clean
+
+## food-complaint
+
+- music **nineatnight** (46 s): Instrumental, no vocals. An easy problem solved too quickly: relaxed electric piano, soft bass, light brushes with one uneasy note, in G minor, 88 bpm. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **batch417** (44 s): Instrumental, no vocals. A race against time in a quiet store at night: low pulsing strings, ticking percussion, in C minor, 118 bpm. Tense, no horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **fortyone** (60 s): Instrumental, no vocals. Many homes are safe: warm piano, cello and strings slowly growing, in F major, 80 bpm, moving, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **binlid**: a packet drops into a plastic waste bin and the lid swings closed, close, no voices
+- effect **phonecalls**: three telephones ring softly one after another in an office at night, no voices
+
+## fresh-display
+
+- music **whodunit** (60 s): Instrumental, no vocals. A small detective story in a vegetable section: bass clarinet, pizzicato, light finger snaps, vibraphone, in G minor, 104 bpm. Clever and playful, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **foursteps** (52 s): Instrumental, no vocals. A display comes to life: bright acoustic guitar, marimba, hand percussion, in C major, 106 bpm. Fresh and tidy. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **nextmorning** (50 s): Instrumental, no vocals. A fresh morning: warm acoustic guitar, soft strings and light bells slowly growing, in G major, 92 bpm, bright, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **spray**: a fine water mist sprays gently over fresh green leaves, close, no voices
+- effect **crate**: a wooden vegetable crate is set down on a stand, soft wooden sound, close, no voices
+- effect **snipleaf**: scissors trim a few vegetable leaves, two clean snips, close, no voices
 
 ## friend-to-supervisor
 
@@ -143,6 +194,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **coindrop**: One small light steel coin dropped on a wooden counter, spins briefly and settles, close-mic, quiet room
 - effect **coinput**: A small coin placed gently into an open palm, one tiny soft metallic click
 - effect **restaurant**: Quiet restaurant room tone, soft cutlery and low distant murmur, no clear words, no music
+
+## off-the-shelf
+
+- music **comesback** (60 s): Instrumental, no vocals. A packet that returns on its own: tiptoeing bassoon and pizzicato, soft vibraphone, in C minor, 98 bpm. A light mystery, never silly, never dark. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **stepsred** (50 s): Instrumental, no vocals. Order in four steps: steady muted guitar, warm bass, light drums, in G major, 100 bpm. Clear and firm. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **staysaway** (48 s): Instrumental, no vocals. The mystery is closed: warm bassoon, piano and strings slowly growing, in E-flat major, 88 bpm, satisfied, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **packdrop**: a biscuit packet is put down on a metal shelf, crisp plastic wrapper, close, no voices
+- effect **whoosh**: one short soft comic whoosh, like something quietly returning, clean
+- effect **redbox**: a heavy plastic box lid closes firmly, close, no voices
 
 ## open-the-counter
 

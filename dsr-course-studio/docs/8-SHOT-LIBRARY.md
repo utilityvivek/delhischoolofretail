@@ -50,6 +50,18 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `serve4` | **neha** (speaks, calm, warm, smile) | - | - | neha-g (12) |
 | `tilt` | - | - | - | tilt (22), fake (22) |
 
+## clean-hands
+
+![clean-hands](shots/clean-hands.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card4` | - | cn_1, cn_2, fr0, fr1, hw1, hw2, hw3, hw4, il0, il1, il2, il3, pe0, pe1, pe2, pe3, pen, wh0, wh1, wh2, wh3, wh4 | - | - |
+| `gre4` | **vikram** (speaks, calm, warm) | - | - | - |
+| `kir4` | **vikram** (speaks, worry, warm, calm); **kiran** (speaks, sad, worry, calm) | - | - | - |
+| `pnt4` | - | p1, p2, p3, p4, p5, p6 | - | - |
+| `was4` | **vikram** (calm, warm) | - | - | - |
+
 ## close-and-tally
 
 ![close-and-tally](shots/close-and-tally.jpg)
@@ -89,6 +101,18 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `team5` | **rohit** (calm, smile, sad); **ritu** (calm, smile); **priya** (calm, smile); **nikhilstaff** (calm, smile) | - | - | - |
 | `watch5` | **nehasup** (speaks, calm, warm, smile, worry) | - | - | nehasup-g (12) |
 
+## cold-stays-cold
+
+![cold-stays-cold](shots/cold-stays-cold.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card2` | - | lg0, lg1, lg2, lg3, nm_0, nm_1, nm_2, pen, tn0, tn1, tn2, tn3, tn4, tn5 | - | - |
+| `dis2` | - | ok | - | - |
+| `fri2` | **nikhilstaff** (speaks, worry, calm, smile); **priya** (speaks, smile, worry, calm) | t4 | - | - |
+| `har2` | **harpreet** (speaks, calm, warm); **priya** (worry, sad, calm) | - | - | - |
+| `tri2` | **rohit** (smile, calm); **ritu** (smile, calm); **priya** (smile, calm) | - | - | - |
+
 ## common
 
 ![common](shots/common.jpg)
@@ -109,6 +133,17 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `mee3` | **meera** (speaks, calm, warm, smile); **harpreet** (calm, warm, smile) | - | - | - |
 | `rit3` | **priya** (calm, warm); **ritu** (speaks, smile, worry, calm) | man, two | - | - |
 
+## date-first
+
+![date-first](shots/date-first.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card1` | - | df0, df1, df2, df3, dm0, dm1, dm2, dm3, fe0, fe1, pen, ts0, ts1, ts2, ts3 | - | - |
+| `dai1` | **rohit** (speaks, calm, sad, warm, smile); **sharmaji** (speaks, calm, sad, warm, smile) | pk | - | - |
+| `pac1` | - | lb1, lb2, lb3, lb4, lb5 | - | - |
+| `she1` | - | ok | - | - |
+
 ## fair-roster
 
 ![fair-roster](shots/fair-roster.jpg)
@@ -122,6 +157,19 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `seven4` | - | red | - | - |
 | `sheet4` | - | ft0, ft1, hr0, hr1, hr2, hr3, hrc, ng0, ng1, ng2, nr0, nr1, nr2, pen, ro0, ro1, rt1, rt2, rt3, rt4 | - | - |
 | `tabl` | - | both, one | - | - |
+
+## fill-fast
+
+![fill-fast](shots/fill-fast.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card7` | - | bk0, bk1, bk2, bk3, pen, rn0, rn1, rn2, rn3, rn4, sy_0, sy_1, sy_2, tp0, tp1, tp2, tp3, tp4, tp5, tp6, tp7, tp8, tr0, tr1, tr2, tr3, tr4 | - | - |
+| `low7` | **nikhilstaff** (speaks, worry, calm, smile) | - | - | - |
+| `sal7` | - | full | - | - |
+| `sne7` | **sneha** (speaks, sad, worry, smile, calm) | - | - | - |
+| `tro7` | **kid** (worry, calm) | - | - | - |
+| `two7` | **nehasup** (speaks, calm, worry); **nikhilstaff** (worry, calm) | - | - | - |
 
 ## first-hour
 
@@ -152,6 +200,28 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `tim` | - | - | phone, phone-done | - |
 | `umbs` | - | u2, u4, u6 | - | - |
 | `wait` | - | people | - | - |
+
+## food-complaint
+
+![food-complaint](shots/food-complaint.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bin8` | - | - | - | - |
+| `card8` | - | bt0, bt1, bt2, bt3, fv0, fv1, fv2, fv3, fv4, fv5, ho0, ho1, ho20, ho41, pen | - | - |
+| `des8` | **kavita** (speaks, worry, sad, calm, smile); **priya** (worry, warm, smile, calm) | nomilk | - | - |
+| `vik8` | **vikram** (speaks, calm, worry, warm); **priya** (speaks, calm, worry) | - | - | - |
+
+## fresh-display
+
+![fresh-display](shots/fresh-display.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card3` | - | db0, db1, db2, db3, dq1, dq2, fs0, fs1, fs2, fs3, fs4, hv0, hv1, pen, wk1, wk2, ww0, ww1 | - | - |
+| `spi3` | - | far, old | - | - |
+| `tom3` | - | ok | - | - |
+| `veg3` | **simran** (speaks, worry, sad, calm, smile); **vikram** (speaks, calm, warm, smile) | far | - | - |
 
 ## friend-to-supervisor
 
@@ -262,6 +332,18 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `rohit` | **rohit** (speaks, worry, sad, calm, ask) | - | - | - |
 | `server` | **rohit** (speaks, calm, warm, smile) | off, q200 | - | rohit-g (12) |
 | `twob` | - | xa, xb | - | - |
+
+## off-the-shelf
+
+![off-the-shelf](shots/off-the-shelf.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bis6` | - | gap | - | - |
+| `card6` | - | cc_0, cc_1, cc_2, cc_3, cc_4, dd0, dd1, dd2, dd3, nd_0, nd_1, pen, rc0, rc1, rc2, rc3, rc4, ro_0, ro_1, ro_2, ro_3, ro_4 | - | - |
+| `nig6` | **nikhilstaff** (speaks, calm, sad, smile) | - | - | - |
+| `red6` | - | in | - | - |
+| `two6` | **nehasup** (speaks, worry, calm, stern, warm); **rohit** (speaks, calm, smile, sad, worry) | - | - | - |
 
 ## open-the-counter
 
