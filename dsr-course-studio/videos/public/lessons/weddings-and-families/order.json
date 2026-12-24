@@ -1,0 +1,100 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] चार लोग। चार पसंद। और सिर्फ़, एक necklace। [pause] [calm] Two hours से, कुछ final नहीं हुआ। क्योंकि एक question, किसी ने पूछा ही नहीं। [pause] [calm] रोहित को, अजीब लगा। Bride को, पुराना design चाहिए? [pause] [calm] और वह, tray के बाद tray, दिखाता गया। सब, थक गए।"
+  },
+  "bua": {
+   "voice": "wSMP2ehaozb5I36yi8vg",
+   "text": "[confident] भारी वाला दिखाइए! आख़िर, शादी है!"
+  },
+  "nandini": {
+   "voice": "mg9npuuaf8WJphS6E0Rt",
+   "text": "[warmly] बुआ जी, आजकल, light design, trend में है।"
+  },
+  "gopal": {
+   "voice": "uCVuFBGRrzqvWHmnQmVG",
+   "text": "[confident] बेटा, जो सबसे अच्छा है, वही दिखाइए।"
+  },
+  "meenal": {
+   "voice": "ghpi8FRVUypa36itVJTW",
+   "text": "[warmly] कुछ simple दिखाइए। थोड़ा, पुराने design का।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Ma'am, bride के लिए, यह बहुत simple है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] एक chair पर, सावित्री जी बैठी थीं। सबके bags लेकर। उनसे, किसी ने, कुछ नहीं पूछा था। [pause] [calm] तारा ने देखा, मीनल, हर necklace देखकर, एक बार, Maa को देखती है। [pause] [calm] गोपाल जी ने, कुछ नहीं कहा। उन्होंने, सारे bags, अपने हाथ में ले लिए।"
+  },
+  "tara": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] मीनल जी, यह necklace, पहनेगा कौन?"
+  },
+  "meenal2": {
+   "voice": "ghpi8FRVUypa36itVJTW",
+   "text": "[warmly] मेरी Maa। [pause] [calm] Twenty-five years पहले, Maa ने, अपना हार बेचकर, two cows ली थीं। Papa की dairy, वहीं से शुरू हुई।"
+  },
+  "savitri": {
+   "voice": "q1RcEXDXpiVKpD9oeCVh",
+   "text": "[calm] मैं? नहीं, बेटा। मेरे पास, सब कुछ है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Family के साथ, पहली tray से पहले, three questions पूछिए। कौन पहनेगा? किस date को पहनेगा? और budget, कितना है? [pause] [confident] सबकी पसंद सुनिए। पर सबसे पहले, उनकी, जो पहनेंगे। [pause] [confident] फिर, time दीजिए। Written estimate दीजिए। Pressure, मत दीजिए। [pause] [warmly] Three दिन बाद, रोहित ने, phone किया। पर यह नहीं पूछा, कि क्या decide किया। [pause] [calm] यही, kind follow-up है। Pressure नहीं। एक useful information। [pause] [confident] आज, four colleagues के साथ, एक family का role play कीजिए। हर person की पसंद, अलग रखिए।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Sir, शादी में, twelve दिन हैं। Necklace की length set करने में, two दिन लगते हैं। आप, आराम से आइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] शादी के दिन, सबने, bride से पहले, Maa को देखा।"
+  },
+  "meenal3": {
+   "voice": "ghpi8FRVUypa36itVJTW",
+   "text": "[warmly] Maa, आज, सबसे सुंदर, आप लग रही हैं।"
+  },
+  "savitri2": {
+   "voice": "q1RcEXDXpiVKpD9oeCVh",
+   "text": "[warmly] इतने में तो, three cows आ जातीं।"
+  }
+ },
+ "sfx": {
+  "manytrays": {
+   "text": "Several velvet jewellery trays are placed on a wooden counter one after the other, quick soft thuds and light metal clinks, close, no voices",
+   "seconds": 2.2
+  },
+  "bagslift": {
+   "text": "Four paper shopping bags are lifted together by their handles, soft paper rustle, close, no voices",
+   "seconds": 1.3
+  },
+  "necklaceput": {
+   "text": "A gold necklace is laid slowly on a velvet bust, delicate chain sound, close, no voices",
+   "seconds": 1.4
+  },
+  "cowbell": {
+   "text": "One small brass cow bell rings gently far away in the open air, twice, soft and warm, no voices",
+   "seconds": 2.2
+  }
+ },
+ "music": {
+  "fourtastes": {
+   "text": "Busy, funny, affectionate instrumental: a whole family talks at the same time in a jewellery store, B flat major, 108 bpm. Clarinet, pizzicato, light dholak, accordion, claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  },
+  "maakahaar": {
+   "text": "Very tender instrumental: a daughter tells what her mother gave away, G minor turning to B flat major, 64 bpm. Felt piano, soft cello, bansuri, much space. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  },
+  "givetime": {
+   "text": "Patient, kind, clear instrumental: three questions and enough time, B flat major, 94 bpm. Marimba, nylon guitar, soft claps, round bass, a little santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 64
+  },
+  "threecows": {
+   "text": "Joyful, warm Indian wedding finale with a smile, B flat major, 92 bpm. Shehnai softly far away, santoor, dholak, warm strings, a small witty last note. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  }
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Show It Safely",
+  "course": "Jewellery",
+  "lessonLabel": "Jewellery: Sell With Trust",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/show-it-safely/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Mohan ji": "Danish",
+  "Nikhil": "Dishant",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "mohan": "xZp4zaaBzoWhWxxrcAij",
+   "nikhil": "sd5bV3QomAJtiGe812sZ"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "शाम को, store में, एक security guard आया।",
+   "text": "Shaam ko, store mein, ek security guard aaya.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और उसकी जेब में, हमारी ही, diamond ring थी।",
+   "text": "Aur uski jeb mein, hamari hi, diamond ring thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "m1",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "निखिल बेटा, यह ring, सुबह eleven बजे से, मेरी जेब में है।",
+   "text": "Nikhil beta, yeh ring, subah 11 baje se, meri jeb mein hai.",
+   "gap": 1.0,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "सुबह, मोहन जी, अपनी बेटी के लिए, ring देखने आए थे। निखिल, उन्हें रोज़, good morning कहता है।",
+   "text": "Subah, Mohan ji, apni beti ke liye, ring dekhne aaye the. Nikhil, unhe roz, good morning kehta hai.",
+   "gap": 1.7
+  },
+  {
+   "id": "n1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "मोहन जी, आप तो, अपने हैं। आराम से देखिए।",
+   "text": "Mohan ji, aap toh, apne hain. Aaram se dekhiye.",
+   "gap": 0.9,
+   "name": "Nikhil"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उसने, two trays, एक साथ रख दीं। और count, नहीं किया। अपनों के सामने, count क्यों करना?",
+   "text": "Usne, 2 trays, ek saath rakh di. Aur count, nahi kiya. Apnon ke saamne, count kyun karna?",
+   "gap": 0.9
+  },
+  {
+   "id": "m2",
+   "who": "mohan",
+   "take": "mohan",
+   "say": "बेटा, एक glass पानी मिलेगा?",
+   "text": "Beta, ek glass paani milega?",
+   "gap": 1.0,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "निखिल, पानी लेने के लिए मुड़ा। सिर्फ़, five seconds के लिए।",
+   "text": "Nikhil, paani lene ke liye muda. Sirf, 5 seconds ke liye.",
+   "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "शाम को, tray में, एक ring कम थी।",
+   "text": "Shaam ko, tray mein, ek ring kam thi.",
+   "gap": 1.6
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "निखिल ने, पूरे दिन के customers को, याद किया। और एक-एक पर, doubt किया।",
+   "text": "Nikhil ne, poore din ke customers ko, yaad kiya. Aur ek-ek par, doubt kiya.",
+   "gap": 1.6
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "सिर्फ़ एक नाम, उसने, नहीं सोचा।",
+   "text": "Sirf ek naam, usne, nahi socha.",
+   "gap": 1.0
+  },
+  {
+   "id": "n2",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "मोहन जी, आपने?",
+   "text": "Mohan ji, aapne?",
+   "gap": 1.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m3",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "Harpreet सर की permission से, बेटा। यह, एक drill थी।",
+   "text": "Harpreet sir ki permission se, beta. Yeh, ek drill thi.",
+   "gap": 1.1,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "m4",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "मैंने, कुछ नहीं किया। मैंने सिर्फ़, एक glass पानी माँगा।",
+   "text": "Maine, kuch nahi kiya. Maine sirf, ek glass paani maanga.",
+   "gap": 1.0,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "m5",
+   "who": "mohan",
+   "take": "mohan2",
+   "say": "आज आपने, कितने innocent लोगों पर doubt किया? सुबह count करते, तो किसी पर, नहीं करना पड़ता।",
+   "text": "Aaj aapne, kitne innocent logon par doubt kiya? Subah count karte, toh kisi par, nahi karna padta.",
+   "gap": 1.4,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "b7",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Count, doubt नहीं है। Count, सबको, doubt से बचाता है।",
+   "text": "Count, doubt nahi hai. Count, sabko, doubt se bachata hai.",
+   "gap": 1.6
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Rule one। एक time पर, सिर्फ़ एक tray।",
+   "text": "Rule 1. Ek time par, sirf ek tray.",
+   "gap": 1.3
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Rule two। Three pieces दिखाए, तो बोलिए, three। वापस आए, तो फिर गिनिए। One, two, three।",
+   "text": "Rule 2. 3 pieces dikhaye, toh boliye, 3. Wapas aaye, toh phir giniye. 1, 2, 3.",
+   "gap": 0.8
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Rule three। Tray को, हर बार lock कीजिए। Tray open है, तो मुड़िए मत।",
+   "text": "Rule 3. Tray ko, har baar lock kijiye. Tray open hai, toh mudiye mat.",
+   "gap": 0.8
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Rule four। High-value set के लिए, two people। एक दिखाए, और एक count करे।",
+   "text": "Rule 4. High-value set ke liye, 2 people. Ek dikhaye, aur ek count kare.",
+   "gap": 0.8
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक colleague को, three pieces दिखाइए। पूरे count के साथ।",
+   "text": "Aaj, ek colleague ko, 3 pieces dikhaiye. Poore count ke saath.",
+   "gap": 1.2
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अगले दिन, मोहन जी, फिर आए।",
+   "text": "Agle din, Mohan ji, phir aaye.",
+   "gap": 1.7
+  },
+  {
+   "id": "n3",
+   "who": "nikhil",
+   "take": "nikhil3",
+   "say": "मोहन जी, three rings। One, two, three।",
+   "text": "Mohan ji, 3 rings. 1, 2, 3.",
+   "gap": 0.9,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m6",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "बेटा, एक glass पानी मिलेगा?",
+   "text": "Beta, ek glass paani milega?",
+   "gap": 1.3,
+   "name": "Mohan ji"
+  },
+  {
+   "id": "n4",
+   "who": "nikhil",
+   "take": "nikhil3",
+   "say": "ज़रूर, मोहन जी। पहले, tray lock। फिर, पानी।",
+   "text": "Zaroor, Mohan ji. Pehle, tray lock. Phir, paani.",
+   "gap": 1.2,
+   "name": "Nikhil"
+  },
+  {
+   "id": "m7",
+   "who": "mohan",
+   "take": "mohan3",
+   "say": "शाबाश, बेटा। अब, सच में, Anjali के लिए, ring दिखाइए।",
+   "text": "Shabash, beta. Ab, sach mein, Anjali ke liye, ring dikhaiye.",
+   "gap": 1.8,
+   "name": "Mohan ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

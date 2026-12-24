@@ -1,0 +1,239 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Large Purchases",
+  "course": "Jewellery",
+  "lessonLabel": "Jewellery: Sell With Trust",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/large-purchases/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Gopal ji": "Aman",
+  "Dev": "Dev",
+  "Harpreet": "Harpreet",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "gopal": "uCVuFBGRrzqvWHmnQmVG",
+   "dev": "ejEbxInt9RlLEamjv6DW",
+   "harpreet": "jY0hmAM0C7rB85PzKWFO"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह, दूध का can है। पर आज, इसमें, दूध नहीं है।",
+   "text": "Yeh, doodh ka can hai. Par aaj, ismein, doodh nahi hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इसमें, three lakh rupees हैं।",
+   "text": "Ismein, 3 lakh rupees hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "गोपाल जी की, dairy है। बेटी की शादी के लिए, उन्होंने, सालों तक, note जोड़े थे।",
+   "text": "Gopal ji ki, dairy hai. Beti ki shaadi ke liye, unhone, saalon tak, note jode the.",
+   "gap": 1.4
+  },
+  {
+   "id": "k1",
+   "who": "gopal",
+   "take": "gopal",
+   "say": "बेटा, यह हार, pack कर दीजिए। पूरे पैसे, साथ लाया हूँ।",
+   "text": "Beta, yeh haar, pack kar dijiye. Poore paise, saath laaya hoon.",
+   "gap": 0.9,
+   "name": "Gopal ji"
+  },
+  {
+   "id": "d1",
+   "who": "dev",
+   "take": "dev",
+   "say": "Sir, इतना सारा cash?",
+   "text": "Sir, itna saara cash?",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "k2",
+   "who": "gopal",
+   "take": "gopal",
+   "say": "Twenty-five years पहले, एक jeweller ने, मुझसे पूछा था, पैसे हैं? इसलिए आज, सब साथ लाया हूँ।",
+   "text": "25 saal pehle, ek jeweller ne, mujhse poocha tha, paise hain? Isliye aaj, sab saath laaya hoon.",
+   "gap": 0.9,
+   "name": "Gopal ji"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Dev, rule जानता था। पर वह, गोपाल जी को, मना नहीं कर पाया।",
+   "text": "Dev, rule jaanta tha. Par woh, Gopal ji ko, mana nahi kar paaya.",
+   "gap": 1.5
+  },
+  {
+   "id": "d2",
+   "who": "dev",
+   "take": "dev",
+   "say": "Sir, हम, two bill बना देते हैं। एक आज का, एक कल का।",
+   "text": "Sir, hum, 2 bill bana dete hain. Ek aaj ka, ek kal ka.",
+   "gap": 0.9,
+   "name": "Dev"
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "Dev, यह help, नहीं है।",
+   "text": "Dev, yeh help, nahi hai.",
+   "gap": 1.1,
+   "name": "Harpreet"
+  },
+  {
+   "id": "h2",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "हार, एक है। Bill two हो जाएँ, तो भी, rule वही है।",
+   "text": "Haar, ek hai. Bill 2 ho jaayein, toh bhi, rule wahi hai.",
+   "gap": 0.9,
+   "name": "Harpreet"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Rule यह है। एक customer से, two lakh या ज़्यादा cash, store ले नहीं सकता। न एक दिन में, न एक purchase के लिए, न एक occasion के लिए।",
+   "text": "Rule yeh hai. Ek customer se, 2 lakh ya zyada cash, store le nahi sakta. Na ek din mein, na ek purchase ke liye, na ek occasion ke liye.",
+   "gap": 1.1
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और अगर ले लिया, तो penalty, उतनी ही हो सकती है, जितना cash लिया।",
+   "text": "Aur agar le liya, toh penalty, utni hi ho sakti hai, jitna cash liya.",
+   "gap": 0.8
+  },
+  {
+   "id": "k3",
+   "who": "gopal",
+   "take": "gopal2",
+   "say": "मतलब, मेरा पैसा, ग़लत है?",
+   "text": "Matlab, mera paisa, galat hai?",
+   "gap": 1.7,
+   "name": "Gopal ji"
+  },
+  {
+   "id": "h3",
+   "who": "harpreet",
+   "take": "harpreet2",
+   "say": "नहीं, sir। आपका पैसा, मेहनत का है। Rule, आपके पैसे पर नहीं है। Rule, cash पर है।",
+   "text": "Nahi, sir. Aapka paisa, mehnat ka hai. Rule, aapke paise par nahi hai. Rule, cash par hai.",
+   "gap": 1.8,
+   "name": "Harpreet"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "कोई पूछे, क्या मैं, cash में pay कर सकता हूँ? तो यह कहिए।",
+   "text": "Koi pooche, kya main, cash mein pay kar sakta hoon? Toh yeh kahiye.",
+   "gap": 1.4
+  },
+  {
+   "id": "d3",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Sir, two lakh से कम हो, तो हाँ। Two lakh या ज़्यादा, हम cash नहीं ले सकते। आप, bank transfer, card, या account payee cheque से, pay कर सकते हैं।",
+   "text": "Sir, 2 lakh se kam ho, toh haan. 2 lakh ya zyada, hum cash nahi le sakte. Aap, bank transfer, card, ya account payee cheque se, pay kar sakte hain.",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Bill, two lakh से ऊपर है, तो PAN भी चाहिए। PAN नहीं है, तो manager, form में help करेंगे।",
+   "text": "Bill, 2 lakh se upar hai, toh PAN bhi chahiye. PAN nahi hai, toh manager, form mein help karenge.",
+   "gap": 1.0
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Manager को, तुरंत बुलाइए। जब cash, two lakh या ज़्यादा हो। जब PAN न हो। या जब कोई, bill को split करने के लिए कहे।",
+   "text": "Manager ko, turant bulaiye. Jab cash, 2 lakh ya zyada ho. Jab PAN na ho. Ya jab koi, bill ko split karne ke liye kahe.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक colleague के साथ, practice कीजिए। Question यही है, क्या मैं, cash में pay कर सकता हूँ?",
+   "text": "Aaj, ek colleague ke saath, practice kijiye. Question yahi hai, kya main, cash mein pay kar sakta hoon?",
+   "gap": 1.2
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Two दिन बाद, गोपाल जी आए। Can के बिना।",
+   "text": "2 din baad, Gopal ji aaye. Can ke bina.",
+   "gap": 1.7
+  },
+  {
+   "id": "j2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "उन्होंने, अपना पहला cheque लिखा। धीरे-धीरे। अपना पूरा नाम।",
+   "text": "Unhone, apna pehla cheque likha. Dheere-dheere. Apna poora naam.",
+   "gap": 1.0
+  },
+  {
+   "id": "k4",
+   "who": "gopal",
+   "take": "gopal3",
+   "say": "Cash पर, मेरा नाम नहीं था, बेटा। इस पर, मेरा नाम है।",
+   "text": "Cash par, mera naam nahi tha, beta. Is par, mera naam hai.",
+   "gap": 1.9,
+   "name": "Gopal ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

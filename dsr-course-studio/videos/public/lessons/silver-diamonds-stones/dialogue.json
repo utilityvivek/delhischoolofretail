@@ -1,0 +1,263 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Silver, Diamonds and Stones",
+  "course": "Jewellery",
+  "lessonLabel": "Jewellery: Sell With Trust",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/silver-diamonds-stones/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Raghav": "Laksh",
+  "Tara": "Sia",
+  "Raghav's Maa": "Aparna",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "raghav": "X0Kc6dUd5Kws5uwEyOnL",
+   "tara": "KYiVPerWcenyBTIvWbfY",
+   "ragmaa": "cfZFkF7j9iAqT22UYROG"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "राघव, Maa को, एक certificate पढ़कर सुना रहा था।",
+   "text": "Raghav, Maa ko, ek certificate padhkar suna raha tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और third line पर, वह रुक गया।",
+   "text": "Aur third line par, woh ruk gaya.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Two दिन पहले, उसकी पहली salary आई थी। और वह, Maa के लिए, एक pendant लेने आया था।",
+   "text": "2 din pehle, uski pehli salary aayi thi. Aur woh, Maa ke liye, ek pendant lene aaya tha.",
+   "gap": 1.5
+  },
+  {
+   "id": "r1",
+   "who": "raghav",
+   "take": "raghav",
+   "say": "Maa! आपके लिए, diamond ले रहा हूँ! Real diamond!",
+   "text": "Maa! Aapke liye, diamond le raha hoon! Real diamond!",
+   "gap": 0.8,
+   "name": "Raghav"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तारा ने, यह सुना। फिर उसने, pendant का tag देखा। छोटे letters में, वहाँ, कुछ और लिखा था।",
+   "text": "Tara ne, yeh suna. Phir usne, pendant ka tag dekha. Chhote letters mein, wahan, kuch aur likha tha.",
+   "gap": 1.0
+  },
+  {
+   "id": "t1",
+   "who": "tara",
+   "take": "tara",
+   "say": "Sir, chain, hallmarked silver की है। यह देखिए, nine twenty-five, और HUID।",
+   "text": "Sir, chain, hallmarked silver ki hai. Yeh dekhiye, 925, aur HUID.",
+   "gap": 1.0,
+   "name": "Tara"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Silver के बारे में, तारा ने, सब कुछ बताया। Diamond के बारे में, कुछ नहीं।",
+   "text": "Silver ke baare mein, Tara ne, sab kuch bataya. Diamond ke baare mein, kuch nahi.",
+   "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "राघव, इतना ख़ुश था। तारा, उस ख़ुशी को, कम नहीं करना चाहती थी।",
+   "text": "Raghav, itna khush tha. Tara, us khushi ko, kam nahi karna chahti thi.",
+   "gap": 0.8
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और अब, राघव, Maa के सामने, चुप था।",
+   "text": "Aur ab, Raghav, Maa ke saamne, chup tha.",
+   "gap": 1.5
+  },
+  {
+   "id": "p1",
+   "who": "ragmaa",
+   "take": "ragmaa",
+   "say": "क्या लिखा है, बेटा?",
+   "text": "Kya likha hai, beta?",
+   "gap": 0.8,
+   "name": "Raghav's Maa"
+  },
+  {
+   "id": "r2",
+   "who": "raghav",
+   "take": "raghav2",
+   "say": "Laboratory-grown diamond।",
+   "text": "Laboratory-grown diamond.",
+   "gap": 1.0,
+   "name": "Raghav"
+  },
+  {
+   "id": "r3",
+   "who": "raghav",
+   "take": "raghav2",
+   "say": "Maa, मैंने आपसे, झूठ बोला। और मुझे, पता भी नहीं था।",
+   "text": "Maa, maine aapse, jhooth bola. Aur mujhe, pata bhi nahi tha.",
+   "gap": 1.5,
+   "name": "Raghav"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उसी शाम, उसने, store में phone किया।",
+   "text": "Usi shaam, usne, store mein phone kiya.",
+   "gap": 2.2
+  },
+  {
+   "id": "r4",
+   "who": "raghav",
+   "take": "raghav2",
+   "say": "Ma'am, यह laboratory-grown diamond, क्या होता है?",
+   "text": "Ma'am, yeh laboratory-grown diamond, kya hota hai?",
+   "gap": 0.8,
+   "name": "Raghav"
+  },
+  {
+   "id": "t2",
+   "who": "tara",
+   "take": "tara2",
+   "say": "Sir, natural diamond, ज़मीन से आता है। यह, laboratory में बना है। चमक, वैसी ही है। पर price, अलग है।",
+   "text": "Sir, natural diamond, zameen se aata hai. Yeh, laboratory mein bana hai. Chamak, waisi hi hai. Par price, alag hai.",
+   "gap": 0.9,
+   "name": "Tara"
+  },
+  {
+   "id": "t3",
+   "who": "tara",
+   "take": "tara2",
+   "say": "यह बात, मुझे, bill बनने से पहले, बतानी चाहिए थी। Sorry, sir।",
+   "text": "Yeh baat, mujhe, bill banne se pehle, bataani chahiye thi. Sorry, sir.",
+   "gap": 0.9,
+   "name": "Tara"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Stone, laboratory-grown है, तो price से पहले बताइए। और पूरा नाम बोलिए, laboratory-grown diamond। Short form नहीं।",
+   "text": "Stone, laboratory-grown hai, toh price se pehle bataiye. Aur poora naam boliye, laboratory-grown diamond. Short form nahi.",
+   "gap": 1.4
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर certificate, easy words में पढ़िए। Carat, मतलब diamond का weight। Gold वाला karat, अलग है। वह, purity है।",
+   "text": "Phir certificate, easy words mein padhiye. Carat, matlab diamond ka weight. Gold waala karat, alag hai. Woh, purity hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Cut, मतलब चमक कितनी अच्छी है। Colour, मतलब diamond, कितना colourless है। Clarity, मतलब, अंदर के marks, कितने कम हैं।",
+   "text": "Cut, matlab chamak kitni achhi hai. Colour, matlab diamond, kitna colourless hai. Clarity, matlab, andar ke marks, kitne kam hain.",
+   "gap": 0.8
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और silver में, hallmarking, voluntary है। पर hallmark है, तो September twenty twenty-five से, उस पर, HUID भी होता है।",
+   "text": "Aur silver mein, hallmarking, voluntary hai. Par hallmark hai, toh September 2025 se, us par, HUID bhi hota hai.",
+   "gap": 1.0
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक diamond certificate, बोलकर पढ़िए। और हर line का मतलब, easy words में बताइए।",
+   "text": "Aaj, ek diamond certificate, bolkar padhiye. Aur har line ka matlab, easy words mein bataiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "राघव ने, Maa से कहा, यह pendant, change कर लेते हैं।",
+   "text": "Raghav ne, Maa se kaha, yeh pendant, change kar lete hain.",
+   "gap": 1.7
+  },
+  {
+   "id": "p2",
+   "who": "ragmaa",
+   "take": "ragmaa2",
+   "say": "Diamond, laboratory का हो, या ज़मीन का, बेटा। पहली salary तो, आपकी ही है।",
+   "text": "Diamond, laboratory ka ho, ya zameen ka, beta. Pehli salary toh, aapki hi hai.",
+   "gap": 1.0,
+   "name": "Raghav's Maa"
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और अब, पड़ोस में जो भी पूछता है, Maa, पूरा नाम बताती हैं।",
+   "text": "Aur ab, pados mein jo bhi poochta hai, Maa, poora naam bataati hain.",
+   "gap": 1.6
+  },
+  {
+   "id": "p3",
+   "who": "ragmaa",
+   "take": "ragmaa3",
+   "say": "Laboratory-grown diamond है। मेरे बेटे ने, अपनी पहली salary से लिया है।",
+   "text": "Laboratory-grown diamond hai. Mere bete ne, apni pehli salary se liya hai.",
+   "gap": 1.1,
+   "name": "Raghav's Maa"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

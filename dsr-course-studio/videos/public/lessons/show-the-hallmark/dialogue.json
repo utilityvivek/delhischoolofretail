@@ -1,0 +1,271 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Show the Hallmark",
+  "course": "Jewellery",
+  "lessonLabel": "Jewellery: Sell With Trust",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/show-the-hallmark/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Meera": "Gauri",
+  "Ritu": "Shivani",
+  "Harpreet": "Harpreet",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "meera": "eBGZ6ogyEfEpTLS0qE9E",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "harpreet": "jY0hmAM0C7rB85PzKWFO"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इस store में, customers की सोच, दिखाई देती है।",
+   "text": "Is store mein, customers ki soch, dikhai deti hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और सब लोग, एक ही बात सोच रहे हैं।",
+   "text": "Aur sab log, ek hi baat soch rahe hain.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "मीरा को, यह bangles, बहुत पसंद आए। पर उन्होंने, सिर्फ़ इतना कहा।",
+   "text": "Meera ko, yeh bangles, bahut pasand aaye. Par unhone, sirf itna kaha.",
+   "gap": 1.5
+  },
+  {
+   "id": "m1",
+   "who": "meera",
+   "take": "meera",
+   "say": "बहुत सुंदर हैं। मैं, सोचकर बताऊँगी।",
+   "text": "Bahut sundar hain. Main, sochkar bataungi.",
+   "gap": 0.7,
+   "name": "Meera"
+  },
+  {
+   "id": "i1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "जी, ma'am। ज़रूर।",
+   "text": "Ji, ma'am. Zaroor.",
+   "gap": 0.7,
+   "name": "Ritu"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और मीरा ने सोचा, यह। असली हैं, या नहीं? पूछूँगी, तो इन्हें बुरा लगेगा।",
+   "text": "Aur Meera ne socha, yeh. Asli hain, ya nahi? Poochungi, toh inhe bura lagega.",
+   "gap": 1.0
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "ऋतु भी, कुछ सोच रही थी। Hallmark दिखाऊँगी, तो इन्हें doubt होगा।",
+   "text": "Ritu bhi, kuch soch rahi thi. Hallmark dikhaungi, toh inhe doubt hoga.",
+   "gap": 1.3
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "दोनों, एक दूसरे का ख़याल रख रही थीं। इसलिए, किसी ने, कुछ नहीं कहा।",
+   "text": "Dono, ek doosre ka khayal rakh rahi thin. Isliye, kisi ne, kuch nahi kaha.",
+   "gap": 1.2
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और मीरा, door की तरफ़ चली गईं।",
+   "text": "Aur Meera, door ki taraf chali gayin.",
+   "gap": 0.9
+  },
+  {
+   "id": "h1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "ऋतु, उन्होंने, क्या कहा?",
+   "text": "Ritu, unhone, kya kaha?",
+   "gap": 1.0,
+   "name": "Harpreet"
+  },
+  {
+   "id": "i2",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "सर, उन्होंने कहा, सोचकर बताएँगी।",
+   "text": "Sir, unhone kaha, sochkar bataengi.",
+   "gap": 0.7,
+   "name": "Ritu"
+  },
+  {
+   "id": "h2",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "और उन्होंने, सोचा क्या?",
+   "text": "Aur unhone, socha kya?",
+   "gap": 0.9,
+   "name": "Harpreet"
+  },
+  {
+   "id": "i3",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "Ma'am, जाने से पहले, क्या मैं, आपको एक चीज़ दिखा सकती हूँ?",
+   "text": "Ma'am, jaane se pehle, kya main, aapko ek cheez dikha sakti hoon?",
+   "gap": 2.0,
+   "name": "Ritu"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पहले, ten x glass, customer को दीजिए। और साथ में देखिए। सबसे पहले, BIS का mark।",
+   "text": "Pehle, 10x glass, customer ko dijiye. Aur saath mein dekhiye. Sabse pehle, BIS ka mark.",
+   "gap": 1.3
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर, purity। Twenty-two K, nine one six।",
+   "text": "Phir, purity. 22K, 916.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और फिर, HUID। Six letters और numbers का code। हर piece का, अपना अलग code।",
+   "text": "Aur phir, HUID. 6 letters aur numbers ka code. Har piece ka, apna alag code.",
+   "gap": 0.7
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "अब, BIS Care app में, Verify HUID चुनिए। और code, customer के साथ enter कीजिए।",
+   "text": "Ab, BIS Care app mein, Verify HUID chuniye. Aur code, customer ke saath enter kijiye.",
+   "gap": 1.0
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "App में, purity और item देखिए। Bangle है, तो app में भी, bangle होना चाहिए। Details match न हों, तो supervisor को बताइए।",
+   "text": "App mein, purity aur item dekhiye. Bangle hai, toh app mein bhi, bangle hona chahiye. Details match na hon, toh supervisor ko bataiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "m2",
+   "who": "meera",
+   "take": "meera2",
+   "say": "मेरी Maa के पास भी, gold के bangles थे। Twenty years बाद, पता चला, वह gold के नहीं थे।",
+   "text": "Meri Maa ke paas bhi, gold ke bangles the. 20 years baad, pata chala, woh gold ke nahi the.",
+   "gap": 1.8,
+   "name": "Meera"
+  },
+  {
+   "id": "m3",
+   "who": "meera",
+   "take": "meera2",
+   "say": "मैं, पूछना चाहती थी। पर लगा, आपको बुरा लगेगा।",
+   "text": "Main, poochna chahti thi. Par laga, aapko bura lagega.",
+   "gap": 1.1,
+   "name": "Meera"
+  },
+  {
+   "id": "i4",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "और मुझे लगा, आपको doubt होगा।",
+   "text": "Aur mujhe laga, aapko doubt hoga.",
+   "gap": 0.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "e6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Customer पूछे, और हम दिखाएँ, तो वह, जवाब है। Customer के पूछने से पहले दिखाएँ, तो वह, trust है।",
+   "text": "Customer pooche, aur hum dikhayein, toh woh, jawaab hai. Customer ke poochne se pehle dikhayein, toh woh, trust hai.",
+   "gap": 1.5
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, three pieces का HUID, app पर verify कीजिए। एक colleague के साथ।",
+   "text": "Aaj, 3 pieces ka HUID, app par verify kijiye. Ek colleague ke saath.",
+   "gap": 1.2
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Harpreet सर ने, सब कुछ देखा। पर उन्होंने, सिर्फ़ इतना कहा।",
+   "text": "Harpreet sir ne, sab kuch dekha. Par unhone, sirf itna kaha.",
+   "gap": 1.7
+  },
+  {
+   "id": "h3",
+   "who": "harpreet",
+   "take": "harpreet2",
+   "say": "ऋतु, bill तैयार है?",
+   "text": "Ritu, bill taiyaar hai?",
+   "gap": 0.8,
+   "name": "Harpreet"
+  },
+  {
+   "id": "j2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "पर इस store में, सोच, दिखाई देती है।",
+   "text": "Par is store mein, soch, dikhai deti hai.",
+   "gap": 1.2
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

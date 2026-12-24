@@ -1,0 +1,281 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Weddings and Families",
+  "course": "Jewellery",
+  "lessonLabel": "Jewellery: Sell With Trust",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/weddings-and-families/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Bua ji": "Dulari Didi",
+  "Nandini": "Aisha",
+  "Gopal ji": "Aman",
+  "Meenal": "Geet M",
+  "Rohit": "Niraj",
+  "Tara": "Sia",
+  "Savitri ji": "Savitri",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "bua": "wSMP2ehaozb5I36yi8vg",
+   "nandini": "mg9npuuaf8WJphS6E0Rt",
+   "gopal": "uCVuFBGRrzqvWHmnQmVG",
+   "meenal": "ghpi8FRVUypa36itVJTW",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "tara": "KYiVPerWcenyBTIvWbfY",
+   "savitri": "q1RcEXDXpiVKpD9oeCVh"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "चार लोग। चार पसंद। और सिर्फ़, एक necklace।",
+   "text": "4 log. 4 pasand. Aur sirf, ek necklace.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Two hours से, कुछ final नहीं हुआ। क्योंकि एक question, किसी ने पूछा ही नहीं।",
+   "text": "2 hours se, kuch final nahi hua. Kyunki ek question, kisi ne poocha hi nahi.",
+   "gap": 0.8
+  },
+  {
+   "id": "k1",
+   "who": "bua",
+   "take": "bua",
+   "say": "भारी वाला दिखाइए! आख़िर, शादी है!",
+   "text": "Bhaari waala dikhaiye! Aakhir, shaadi hai!",
+   "gap": 1.1,
+   "name": "Bua ji"
+  },
+  {
+   "id": "k2",
+   "who": "nandini",
+   "take": "nandini",
+   "say": "बुआ जी, आजकल, light design, trend में है।",
+   "text": "Bua ji, aajkal, light design, trend mein hai.",
+   "gap": 0.7,
+   "name": "Nandini"
+  },
+  {
+   "id": "k3",
+   "who": "gopal",
+   "take": "gopal",
+   "say": "बेटा, जो सबसे अच्छा है, वही दिखाइए।",
+   "text": "Beta, jo sabse achha hai, wahi dikhaiye.",
+   "gap": 0.7,
+   "name": "Gopal ji"
+  },
+  {
+   "id": "k4",
+   "who": "meenal",
+   "take": "meenal",
+   "say": "कुछ simple दिखाइए। थोड़ा, पुराने design का।",
+   "text": "Kuch simple dikhaiye. Thoda, purane design ka.",
+   "gap": 0.8,
+   "name": "Meenal"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित को, अजीब लगा। Bride को, पुराना design चाहिए?",
+   "text": "Rohit ko, ajeeb laga. Bride ko, purana design chahiye?",
+   "gap": 0.9
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "Ma'am, bride के लिए, यह बहुत simple है।",
+   "text": "Ma'am, bride ke liye, yeh bahut simple hai.",
+   "gap": 0.8,
+   "name": "Rohit"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और वह, tray के बाद tray, दिखाता गया। सब, थक गए।",
+   "text": "Aur woh, tray ke baad tray, dikhata gaya. Sab, thak gaye.",
+   "gap": 0.8
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "एक chair पर, सावित्री जी बैठी थीं। सबके bags लेकर। उनसे, किसी ने, कुछ नहीं पूछा था।",
+   "text": "Ek chair par, Savitri ji baithi thin. Sabke bags lekar. Unse, kisi ne, kuch nahi poocha tha.",
+   "gap": 1.4
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "तारा ने देखा, मीनल, हर necklace देखकर, एक बार, Maa को देखती है।",
+   "text": "Tara ne dekha, Meenal, har necklace dekhkar, ek baar, Maa ko dekhti hai.",
+   "gap": 1.1
+  },
+  {
+   "id": "t1",
+   "who": "tara",
+   "take": "tara",
+   "say": "मीनल जी, यह necklace, पहनेगा कौन?",
+   "text": "Meenal ji, yeh necklace, pehnega kaun?",
+   "gap": 1.3,
+   "name": "Tara"
+  },
+  {
+   "id": "k5",
+   "who": "meenal",
+   "take": "meenal2",
+   "say": "मेरी Maa।",
+   "text": "Meri Maa.",
+   "gap": 1.6,
+   "name": "Meenal"
+  },
+  {
+   "id": "k6",
+   "who": "savitri",
+   "take": "savitri",
+   "say": "मैं? नहीं, बेटा। मेरे पास, सब कुछ है।",
+   "text": "Main? Nahi, beta. Mere paas, sab kuch hai.",
+   "gap": 1.1,
+   "name": "Savitri ji"
+  },
+  {
+   "id": "k7",
+   "who": "meenal",
+   "take": "meenal2",
+   "say": "Twenty-five years पहले, Maa ने, अपना हार बेचकर, two cows ली थीं। Papa की dairy, वहीं से शुरू हुई।",
+   "text": "25 saal pehle, Maa ne, apna haar bechkar, 2 cows li thin. Papa ki dairy, wahin se shuru hui.",
+   "gap": 1.2,
+   "name": "Meenal"
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "गोपाल जी ने, कुछ नहीं कहा। उन्होंने, सारे bags, अपने हाथ में ले लिए।",
+   "text": "Gopal ji ne, kuch nahi kaha. Unhone, saare bags, apne haath mein le liye.",
+   "gap": 2.4
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Family के साथ, पहली tray से पहले, three questions पूछिए। कौन पहनेगा? किस date को पहनेगा? और budget, कितना है?",
+   "text": "Family ke saath, pehli tray se pehle, 3 questions poochiye. Kaun pehnega? Kis date ko pehnega? Aur budget, kitna hai?",
+   "gap": 1.6
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "सबकी पसंद सुनिए। पर सबसे पहले, उनकी, जो पहनेंगे।",
+   "text": "Sabki pasand suniye. Par sabse pehle, unki, jo pehnenge.",
+   "gap": 0.8
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर, time दीजिए। Written estimate दीजिए। Pressure, मत दीजिए।",
+   "text": "Phir, time dijiye. Written estimate dijiye. Pressure, mat dijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Three दिन बाद, रोहित ने, phone किया। पर यह नहीं पूछा, कि क्या decide किया।",
+   "text": "3 din baad, Rohit ne, phone kiya. Par yeh nahi poocha, ki kya decide kiya.",
+   "gap": 1.3
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Sir, शादी में, twelve दिन हैं। Necklace की length set करने में, two दिन लगते हैं। आप, आराम से आइए।",
+   "text": "Sir, shaadi mein, 12 din hain. Necklace ki length set karne mein, 2 din lagte hain. Aap, aaram se aaiye.",
+   "gap": 0.9,
+   "name": "Rohit"
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "यही, kind follow-up है। Pressure नहीं। एक useful information।",
+   "text": "Yahi, kind follow-up hai. Pressure nahi. Ek useful information.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, four colleagues के साथ, एक family का role play कीजिए। हर person की पसंद, अलग रखिए।",
+   "text": "Aaj, 4 colleagues ke saath, ek family ka role play kijiye. Har person ki pasand, alag rakhiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "शादी के दिन, सबने, bride से पहले, Maa को देखा।",
+   "text": "Shaadi ke din, sabne, bride se pehle, Maa ko dekha.",
+   "gap": 1.8
+  },
+  {
+   "id": "k8",
+   "who": "meenal",
+   "take": "meenal3",
+   "say": "Maa, आज, सबसे सुंदर, आप लग रही हैं।",
+   "text": "Maa, aaj, sabse sundar, aap lag rahi hain.",
+   "gap": 1.0,
+   "name": "Meenal"
+  },
+  {
+   "id": "k9",
+   "who": "savitri",
+   "take": "savitri2",
+   "say": "इतने में तो, three cows आ जातीं।",
+   "text": "Itne mein toh, 3 cows aa jaatin.",
+   "gap": 1.7,
+   "name": "Savitri ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

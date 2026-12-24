@@ -1,0 +1,297 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Old Gold Exchange",
+  "course": "Jewellery",
+  "lessonLabel": "Jewellery: Sell With Trust",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/old-gold-exchange/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Vikram": "Vikram",
+  "Sunita ji": "AB",
+  "Joshi ji": "Joshi",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "vikram": "qDuRKMlYmrm8trt5QyBn",
+   "sunita": "JSZ6mrlwqYAjKBo9OVaS",
+   "joshi": "iBRcUZbbi4hxPMzDCm71"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इस पुरानी ring के अंदर, एक message है।",
+   "text": "Is purani ring ke andar, ek message hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और ten minutes बाद, यह ring, melt होने वाली है।",
+   "text": "Aur 10 minute baad, yeh ring, melt hone waali hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "विक्रम सर, पुराना gold, हमेशा, अंदर वाले room में test करते थे।",
+   "text": "Vikram sir, purana gold, hamesha, andar waale room mein test karte the.",
+   "gap": 1.5
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उन्हें लगता था, अपनी यादों को melt होते देखना, customer के लिए, मुश्किल होगा।",
+   "text": "Unhe lagta tha, apni yaadon ko melt hote dekhna, customer ke liye, mushkil hoga.",
+   "gap": 0.8
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कल, सुनीता जी, अपनी शादी के bangles लेकर आई थीं।",
+   "text": "Kal, Sunita ji, apni shaadi ke bangles lekar aayi thin.",
+   "gap": 1.1
+  },
+  {
+   "id": "v1",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "Ma'am, weight, purity, value। सब, इस paper पर लिखा है।",
+   "text": "Ma'am, weight, purity, value. Sab, is paper par likha hai.",
+   "gap": 0.8,
+   "name": "Vikram"
+  },
+  {
+   "id": "s1",
+   "who": "sunita",
+   "take": "sunita",
+   "say": "और मेरे bangles?",
+   "text": "Aur mere bangles?",
+   "gap": 0.9,
+   "name": "Sunita ji"
+  },
+  {
+   "id": "v2",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "Ma'am, वह, melt हो गए।",
+   "text": "Ma'am, woh, melt ho gaye.",
+   "gap": 0.9,
+   "name": "Vikram"
+  },
+  {
+   "id": "s2",
+   "who": "sunita",
+   "take": "sunita",
+   "say": "हिसाब, सही होगा, बेटा। पर मैं, उन्हें, एक बार और, देखना चाहती थी।",
+   "text": "Hisaab, sahi hoga, beta. Par main, unhe, ek baar aur, dekhna chahti thi.",
+   "gap": 1.5,
+   "name": "Sunita ji"
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Paper पर, सब सही था। पर सुनीता जी ने, कुछ देखा नहीं था।",
+   "text": "Paper par, sab sahi tha. Par Sunita ji ne, kuch dekha nahi tha.",
+   "gap": 2.0
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "आज, जोशी जी आए। एक पुरानी chain, और एक ring लेकर।",
+   "text": "Aaj, Joshi ji aaye. Ek purani chain, aur ek ring lekar.",
+   "gap": 1.5
+  },
+  {
+   "id": "j1",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "घर में, अब इन्हें पहनने वाला, कोई नहीं है, बेटा।",
+   "text": "Ghar mein, ab inhe pehanne waala, koi nahi hai, beta.",
+   "gap": 0.8,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "v3",
+   "who": "vikram",
+   "take": "vikram2",
+   "say": "Sir, आज, सब कुछ, आपके सामने होगा।",
+   "text": "Sir, aaj, sab kuch, aapke saamne hoga.",
+   "gap": 1.0,
+   "name": "Vikram"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पहले, scale zero कीजिए। फिर weight, customer के सामने। और उसी time, लिख लीजिए।",
+   "text": "Pehle, scale zero kijiye. Phir weight, customer ke saamne. Aur usi time, likh lijiye.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर, purity test। Machine की screen, customer की तरफ़ रखिए।",
+   "text": "Phir, purity test. Machine ki screen, customer ki taraf rakhiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Stones और filling, gold नहीं हैं। इन्हें अलग कीजिए, weigh कीजिए, और sheet पर लिखिए।",
+   "text": "Stones aur filling, gold nahi hain. Inhe alag kijiye, weigh kijiye, aur sheet par likhiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Melting, वापस नहीं हो सकती। इसलिए, पहले, customer से approval लीजिए।",
+   "text": "Melting, wapas nahi ho sakti. Isliye, pehle, customer se approval lijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Melting के बाद, फिर से weight। जितना कम हुआ, उसका reason समझाइए, और लिखिए।",
+   "text": "Melting ke baad, phir se weight. Jitna kam hua, uska reason samjhaiye, aur likhiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "v4",
+   "who": "vikram",
+   "take": "vikram2",
+   "say": "Sir, chain हो गई। अब, यह ring।",
+   "text": "Sir, chain ho gayi. Ab, yeh ring.",
+   "gap": 1.4,
+   "name": "Vikram"
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "विक्रम सर ने, ring को, ten x glass से देखा। और रुक गए।",
+   "text": "Vikram sir ne, ring ko, 10x glass se dekha. Aur ruk gaye.",
+   "gap": 1.0
+  },
+  {
+   "id": "v5",
+   "who": "vikram",
+   "take": "vikram3",
+   "say": "Sir, इसके अंदर, कुछ लिखा है।",
+   "text": "Sir, iske andar, kuch likha hai.",
+   "gap": 1.4,
+   "name": "Vikram"
+  },
+  {
+   "id": "j2",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "मेरी wife ने दी थी। मैंने, कभी पहनी ही नहीं। डर था, duty पर, कहीं गिर न जाए।",
+   "text": "Meri wife ne di thi. Maine, kabhi pehni hi nahi. Darr tha, duty par, kahin gir na jaaye.",
+   "gap": 1.0,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "v6",
+   "who": "vikram",
+   "take": "vikram3",
+   "say": "लिखा है, घर, जल्दी आइए।",
+   "text": "Likha hai, ghar, jaldi aaiye.",
+   "gap": 1.5,
+   "name": "Vikram"
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Thirty-five years, जोशी जी ने, सबके messages deliver किए। अपना message, कभी पढ़ा ही नहीं।",
+   "text": "35 saal, Joshi ji ne, sabke messages deliver kiye. Apna message, kabhi padha hi nahi.",
+   "gap": 2.6
+  },
+  {
+   "id": "j3",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "मैं, रोज़, देर से घर आता था, बेटा।",
+   "text": "Main, roz, der se ghar aata tha, beta.",
+   "gap": 1.2,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "b7",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "यही test, अंदर वाले room में होता, तो यह message भी, melt हो जाता।",
+   "text": "Yahi test, andar waale room mein hota, toh yeh message bhi, melt ho jaata.",
+   "gap": 1.6
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक old gold exchange, paper पर लिखिए। हर weight, और हर deduction का reason। एक colleague के साथ।",
+   "text": "Aaj, ek old gold exchange, paper par likhiye. Har weight, aur har deduction ka reason. Ek colleague ke saath.",
+   "gap": 1.3
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Chain, exchange हो गई। Ring, melt नहीं हुई।",
+   "text": "Chain, exchange ho gayi. Ring, melt nahi hui.",
+   "gap": 1.7
+  },
+  {
+   "id": "j4",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "थोड़ा late है, बेटा। पर message, deliver हो गया।",
+   "text": "Thoda late hai, beta. Par message, deliver ho gaya.",
+   "gap": 1.4,
+   "name": "Joshi ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
