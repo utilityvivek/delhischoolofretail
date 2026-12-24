@@ -22,7 +22,8 @@ def clg(): # college, years ago: everybody laughs
     a = folk('aj0', (-1.95, -.1, 0), 22, arms=('down', 'down'), full=True); P = [folk(w, (x, y, 0), yw, arms=ar, full=True) for w, x, y, yw, ar in (('ro0', .35, .1, -26, ('point', 'down')), ('c2', 1.75, .5, -28, ('down', 'chest')), ('c1', 3.05, .2, -32, ('down', 'hips')))]; [p.__setitem__('look', -.8) for p in P]; a['down'] = .7; [p['talk'](.45, .6, .95) for p in P]; look((.45, -10.6, 1.45), (.45, 0, .86), 50, (0, -.2, 1.2), 1.7); s.background(1920); s.person(P[2], False, ('smile',)); s.person(P[1], False, ('smile',)); s.person(P[0], False, ('smile',)); s.person(a, False, ('sad', 'calm')); s.run(ONLY)
 LOOK['fmw'] = dict(f=0, skin=3, hair='short', fit='shirt', top='#F4F2EC', trim='#E2DFD6', leg='#46587A', shoe='#EDEBE4'); LOOK['fmj'] = {**LOOK['fmw'], 'fit': 'jacket', 'top': '#2C3E66', 'trim': '#24345A', 'inner': '#F4F2EC'}
 def fmm(): # a white shirt; with one navy jacket
-    s = S_(); floor_(-3.2); studio((.9, 0, 1.0), 1.0); a, b = [faceless(person(w, (.9, .1, 0), -12, full=True)) for w in ('fmw', 'fmj')]; look((.9, -8.6, 1.05), (.9, 0, .86), 64, (.9, -.4, .4), 1.6); s.background(1920); s.gone = KS(b['R']); showing(s, None, j=KS(a['R'])); s.run(ONLY)
+    s = S_(); floor_(-3.2); studio((.9, 0, 1.0), 1.0); a, b = [faceless(person(w, (.9, .1, 0), -12, full=True)) for w in ('fmw', 'fmj')]; look((.9, -8.6, 1.05), (.9, 0, .86), 64, (.9, -.4, .4), 1.6); s.background(1920); s.gone = KS(b['R']); showing(s, None, j=KS(a['R'])); s.run(ONLY); s.draft or asarjun(s, 'j', 'x')
+def crd5(): cardset(['fs5_c1', 'fs5_c2', 'fs5_c3'], w=.88, gap=.96)
 def plan(): paper_('fs5_p0', p1='fs5_p1', p2='fs5_p2', p3='fs5_p3')
 hl_ = lambda: (hall_(), studio((0, 0, 1.2), .95))
 def saleS(): two_(SA, AJ, ('smile', 'warm', 'ask', 'calm'), ('warm', 'smile', 'calm'), place=hl_, al=('down', ((.42, -.60, .02), (-.70, -.55, .30), (.35, -.55, -.75), 'hold')), ar=('down', 'down'), hold=lambda a, b: setattr(trophy((.34, -.72, .02), .92), 'parent', a['R']), tgt=.98, dx=1.36, lens=58)
@@ -31,4 +32,4 @@ def arjh(): close_(AJ, ('warm', 'smile', 'calm'), place=hall_)
 def sneh(): close_(SA, ('warm', 'smile', 'ask'), place=hall_)
 def fee2(): # two friends, four socks
     s = S_(); hall_(); studio((0, 0, -1.2), .5); feet_(-.95, 0, RED5, GRN5, '#2B2E36', '#15171C', 12); feet_(1.0, .05, GRN5, RED5, '#3A3D45', '#5A3B2A', -12); area((-2.2, -3.4, .6), (0, 0, FLOOR + .5), 1.6, 110, '#FFF0DC'); area((2.6, -2.8, -.4), (0, 0, FLOOR + .5), 1.5, 40, '#E3EEFF'); world(.44); look((0, -5.6, -1.05), (0, 0, FLOOR + .72), 52, (0, -.2, FLOOR + .5), 2.6); s.background(1920); s.run(ONLY)
-{f.__name__: f for f in (wr9, saleA, saleC, arjc, arjj, mira, col3, sok, clg, fmm, plan, saleS, rohh, arjh, sneh, fee2)}[ID]()
+{f.__name__: f for f in (wr9, saleA, saleC, arjc, arjj, mira, col3, sok, clg, fmm, crd5, plan, saleS, rohh, arjh, sneh, fee2)}[ID]()

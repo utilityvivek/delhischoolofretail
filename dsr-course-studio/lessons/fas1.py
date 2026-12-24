@@ -49,7 +49,54 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'nikhil': 'sd5bV3QomAJtiGe812sZ', 'desai': 'iLpGCYkFnnGoa4bBSlqm', 'bride': 'mg9npuuaf8WJphS6E0Rt'}
 TAG = {'a1': '[calm] ', 'a2': '[calm] ', 'b1': '[warmly] ', 'n1': '[confident] ', 'k1': '[warmly] ', 'b2': '[calm] ', 'n2': '[calm] ', 'k2': '[warmly] ', 'k3': '[calm] ', 'k4': '[warmly] ', 'k5': '[warmly] ', 'c1': '[calm] ', 'k6': '[warmly] ', 'e1': '[confident] ', 'e2': '[confident] ', 'e3': '[confident] ', 'e4': '[confident] ', 'e5': '[confident] ', 'e6': '[confident] ', 'k7': '[warmly] ', 'n3': '[warmly] ', 'k8': '[warmly] ', 'e7': '[confident] ', 'n4': '[warmly] ', 'g1': '[confident] ', 'h1': '[warmly] ', 'v1': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'todo', (1, 1.05))]
+NI, DS, DW, BR = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('nikhilstaff', 'desai', 'desaiw', 'bride')]
+FEEL = lambda e, a, b: thing('hand', -900, 200, [A(e, pad=-.25, x=0, y=0, dur=.8), A(e, a, .1, x=35, y=95, dur=1.1), A(e, b, .1, x=10, y=20, dur=1.2)], d=.5)
+SHOTS = [
+ # he touches the shirt, he does not look at it
+ shot({'at': 'a1'}, 'touch', (1, 1.07), '55% 55%', [thing('hand', 900, 260, [A('a1', pad=-.55, x=0, y=0, dur=.9), A('a1', 'touch', -.25, x=-70, y=-46, dur=.9), A('a1', E, .1, x=-20, y=26, dur=.9)], d=.5)]),
+ shot(A('a2', pad=-.35), 'nikf', (1, 1.05), '50% 40%', [NI((far('a2'), 'calm'), (A('a2', 'निखिल', .0), 'worry'))]),
+ # pure cotton?
+ shot(A('b1', pad=-.80), 'saleD', (1, 1.04), '45% 42%', [NI((far('b1'), 'smile')), DS((far('b1'), 'calm'))], [chip(A('b1', 'Price', -.05), 'Price', A('b1', 'brand', -.10)), chip(A('b1', 'brand', -.05), 'Brand', A('b1', 'offer', -.10)), chip(A('b1', 'offer', -.05), 'Offer')], fade=True),
+ shot(A('n1', pad=-.45), 'nikf', (1, 1.03), '50% 40%', [NI((far('n1'), 'smile'))]),
+ shot(A('k1', pad=-.50), 'desc', (1, 1.05), '50% 40%', [DS((far('k1'), 'calm'), (A('k1', 'polyester', .1), 'warm'))]),
+ shot(A('b2', pad=-.45), 'lab', (1, 1.06), '50% 50%', [st('p', A('b2', 'polyester', -.35))]),
+ shot(A('n2', pad=-.50), 'saleD', (1, 1.04), '45% 42%', [NI((far('n2'), 'worry')), DS((far('n2'), 'calm'))]),
+ shot(A('k2', pad=-.60), 'desc', (1, 1.07), '50% 40%', [DS((far('k2'), 'calm'), (A('k2', E, -.2), 'warm'))]),
+ # thirty years in a mill: first with his eyes, then with his hands
+ shot(A('k3', pad=-1.10), 'saleD', (1.02, 1.05), '55% 42%', [NI((far('k3'), 'worry')), DS((far('k3'), 'calm'))]),
+ shot(A('k3', 'एक', -.30), 'mil1', (1, 1.06), '50% 48%', [who_('desaiy', (far('k3'), 'calm'), (A('k3', 'आँखों', .0), 'warm'))], fade=True),
+ shot(A('k3', 'फिर', -.25), 'mil2', (1.03, 1.09), '50% 60%', [who_('desai', (far('k3'), 'calm'), (A('k3', 'हाथों', .0), 'warm'))]),
+ # a shirt for one hug
+ shot(A('k4', pad=-.70), 'desc', (1, 1.03), '50% 40%', [DS((far('k4'), 'warm'))], fade=True),
+ shot(A('k4', 'मेरी', -.25, n=2), 'shr3', (1, 1.05), '50% 50%'),
+ shot(A('k5', pad=-.50), 'desc', (1.02, 1.08), '50% 40%', [DS((far('k5'), 'calm'), (A('k5', 'गले', -.1), 'smile'), (A('k5', 'Shirt', .1), 'warm'))]),
+ shot(A('c1', pad=-1.30), 'nikf', (1, 1.05), '50% 40%', [NI((far('c1'), 'calm'), (A('c1', 'पर', -.1), 'worry'))]),
+ shot(A('c1', 'ध्यान', -.30), 'touch', (1.10, 1.16), '40% 45%', [thing('hand', 900, 260, [], d=.5)]),
+ # eyes closed
+ shot(A('k6', pad=-.60), 'saleD', (1, 1.04), '45% 42%', [NI((far('k6'), 'warm'), (A('k6', 'बंद', .3), 'shut')), DS((far('k6'), 'warm'))], fade=True),
+ shot(A('k6', 'अब', -.20), 'nikf', (1.02, 1.08), '50% 40%', [NI((far('k6'), 'shut'))]),
+ shot(A('e1', pad=-.40), 'cot', (1, 1.05), '50% 45%', [st('l1', A('e1', 'ठंडा', -.1)), st('l2', A('e1', 'absorb', -.1)), st('l3', A('e1', 'shrink', -.1)), FEEL('e1', 'Soft', 'absorb')]),
+ shot(A('e2', pad=-.45), 'linn', (1, 1.05), '50% 45%', [st('l1', A('e2', 'rough', -.1)), st('l2', A('e2', 'best', -.1)), st('l3', A('e2', 'crease', -.1)), FEEL('e2', 'rough', 'गर्मी')]),
+ shot(A('e3', pad=-.45), 'vis', (1, 1.05), '50% 45%', [st('l1', A('e3', 'silk', -.1)), st('l2', A('e3', 'weak', -.1)), st('l3', A('e3', 'gentle', -.1)), FEEL('e3', 'fall', 'गीला')]),
+ shot(A('e4', pad=-.45), 'nikf', (1.04, 1.06), '50% 40%', [NI((far('e4'), 'shut'))]),
+ shot(A('e4', 'Smooth', -.30), 'pol', (1, 1.05), '50% 45%', [st('l1', A('e4', 'Smooth', .1)), st('l2', A('e4', 'shrink', -.1)), st('l3', A('e4', 'गर्मी', -.1)), thing('hand', 0, 0, [A('e4', 'जल्दी', .1, x=40, y=90, dur=1.1), A('e4', 'shrink', .1, x=5, y=10, dur=1.2)], d=.5)]),
+ shot(A('e5', pad=-.45), 'den', (1, 1.05), '50% 45%', [st('l1', A('e5', 'strong', -.1)), st('l2', A('e5', 'उल्टा', -.1)), st('l3', A('e5', 'ठंडे', -.1)), FEEL('e5', 'मोटा', 'उल्टा')]),
+ shot(A('e6', pad=-.45), 'ble', (1, 1.05), '50% 45%', [st('l1', A('e6', 'two', -.1)), st('l2', A('e6', 'cotton', -.1)), st('l3', A('e6', 'polyester', -.1)), FEEL('e6', 'blend', 'cotton')]),
+ # this one
+ shot(A('k7', pad=-.80), 'shso', (1, 1.06), '50% 50%', [thing('hand', 900, 260, [A('k7', pad=-.55, x=0, y=0, dur=.9), A('k7', 'यह', .1, n=2, x=-60, y=-40, dur=1.0)], d=.5)], fade=True),
+ shot(A('k7', 'बेटी', -.20), 'desc', (1.02, 1.07), '50% 40%', [DS((far('k7'), 'warm'), (A('k7', 'अच्छी', .0), 'smile'))]),
+ shot(A('n3', pad=-.45), 'saleD', (1, 1.03), '45% 42%', [NI((far('n3'), 'warm')), DS((far('n3'), 'calm'))]),
+ shot(A('k8', pad=-.40), 'desc', (1, 1.05), '50% 40%', [DS((far('k8'), 'calm'), (A('k8', 'किसी', .0), 'warm'))]),
+ # five signs
+ shot(A('e7', pad=-.80), 'care', (1, 1.05), '50% 50%', [st('s1', A('e7', 'Tub', -.10), A('e7', 'Triangle', -.10)), st('s2', A('e7', 'Triangle', -.10), A('e7', 'Square', -.10)), st('s3', A('e7', 'Square', -.10), A('e7', 'Iron', -.10)), st('s4', A('e7', 'Iron', -.10), A('e7', 'circle', -.10)), st('s5', A('e7', 'circle', -.10), A('e7', 'Cross', -.10)), st('x', A('e7', 'Cross', -.10))], fade=True),
+ shot(A('n4', pad=-.45), 'saleD', (1, 1.03), '45% 42%', [NI((far('n4'), 'warm')), DS((far('n4'), 'warm'))]),
+ shot(A('n4', 'gentle', -.15), 'shl', (1, 1.05), '50% 50%', [st('w1', far('n4'), A('n4', 'Bleach', -.10)), st('w2', A('n4', 'Bleach', -.10), A('n4', 'iron', -.10)), st('w3', A('n4', 'iron', -.10))]),
+ # the practice
+ shot(A('g1', pad=-.70), 'plan', (1, 1.05), '50% 45%', [st('p1', A('g1', 'touch', -.10), A('g1', 'care', -.10)), st('p2', A('g1', 'care', -.10))], fade=True),
+ # the next evening, at the door
+ shot(A('h1', pad=-1.10), 'bid', (1, 1.05), '50% 42%', [DW((far('h1'), 'warm')), BR((far('h1'), 'warm'), (A('h1', E, .5), 'shut'))], fade=True),
+ shot(A('v1', pad=-.50), 'bid', (1.10, 1.24), '46% 38%', [DW((far('v1'), 'warm'), (A('v1', 'soft', .1), 'sad'), (A('v1', E, .9), 'smile')), BR((far('v1'), 'shut'), (A('v1', E, .6), 'smile'), (A('v1', E, 1.6), 'shut'))]),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "The Fabric in Your Hand", "course": "Fashion", "lessonLabel": "Fashion: Fitting Room to Billing", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Nikhil": "Dishant", "Desai ji": "Nazir", "Beti": "Aisha", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)
