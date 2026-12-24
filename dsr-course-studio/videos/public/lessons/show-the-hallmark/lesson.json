@@ -1765,8 +1765,55 @@
       1,
       1.05
      ],
-     "o": "50% 40%",
+     "o": "50% 0%",
      "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "a2",
+         "delay": -0.2,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "kavita",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "a2",
+         "delay": -0.1,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "anjali",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "a2",
+         "m": "ask"
+        }
+       ]
+      },
       {
        "k": "state",
        "n": "s1",
@@ -1806,11 +1853,44 @@
      "pad": -0.35,
      "shot": "floor3",
      "z": [
-      1.42,
-      1.5
+      1.16,
+      1.23
      ],
-     "o": "50% 12%",
+     "o": "50% 0%",
      "items": [
+      {
+       "k": "who",
+       "n": "sharmaji",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "kavita",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "anjali",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      },
       {
        "k": "state",
        "n": "s1",
@@ -2605,7 +2685,6 @@
       }
      ],
      "over": [],
-     "off": true,
      "delay": 3.38
     },
     {
