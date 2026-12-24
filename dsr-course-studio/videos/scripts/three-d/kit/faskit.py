@@ -10,13 +10,15 @@ LOOK['master'] = dict(f=0, skin=0, hair='grey', haircolor='#8E8C8B', glasses=1, 
 LOOK['raghav'] = dict(f=0, skin=1, hair='side', haircolor='#231713', fit='shirt', top='#C9D8E4', trim='#B5C7D6', leg='#2B3445', shoe='#15171C')   # before his final interview
 LOOK['raghavj'] = {**LOOK['raghav'], 'fit': 'jacket', 'top': '#2C3E66', 'trim': '#24345A', 'inner': '#F2F0EA'}
 LOOK['bride'] = dict(f=1, skin=1, hair='long', haircolor='#1E1412', fit='kurti', top='#A3212F', trim='#D9A441', print_='#E3B45A', dupatta='#B5303C', leg='#A3212F', shoe='#6E4A3A', ears=1, bindi=1, bangles=['#D9A441', '#B52B25', '#D9A441'])   # Desai ji's daughter
-def darkglasses(a): # round dark glasses, like people wear who cannot see
-    G = headtop(a); m = M('dkg', '#121417', .42, .25); K = lambda gx, dx, dz: None
+def darkglasses(a): # round dark glasses, like people wear who cannot see. Each lens is one smooth dome in rings (a fan round one middle point looks like a cone)
+    G = headtop(a); glass = M('dkg', '#15181D', .20, .0); rim = M('dkr', '#2B2622', .30, .55); N, R = 64, 10; Z = 1.612; r = .166
     for s in (-1, 1):
-        gx = s * .180; r = .172; pts = [(gx + r * math.cos(t), 1.612 + r * math.sin(t)) for t in [2 * math.pi * i / 40 for i in range(40)]]; ym = -head_front(gx, 1.612) - .062; Y = lambda x: ym + (x - gx) * s * .26; n = len(pts)
-        mesh('dg', [(x, Y(x), z) for x, z in pts] + [(gx, ym - .012, 1.612)], [(i, (i + 1) % n, n) for i in range(n)][::1], m, G, False).modifiers.new('so', 'SOLIDIFY').thickness = .012
-        tube([(x, Y(x), z) for x, z in pts], .015, m, G, True); tube([(s * .345, ym + .040, 1.630), (s * .43, -.30, 1.640), (s * .515, -.12, 1.640), (s * .535, .03, 1.625)], .0125, m, G)
-    ym = -head_front(.18, 1.612) - .062; tube([(-.034, ym - .046, 1.632), (-.012, ym - .056, 1.645), (.012, ym - .056, 1.645), (.034, ym - .046, 1.632)], .014, m, G); return a
+        gx = s * .180; ym = -head_front(gx, Z) - .058; Y = lambda x: ym + (x - gx) * s * .26; ring = lambda q: [(gx + q * math.cos(2 * math.pi * i / N), Z + q * math.sin(2 * math.pi * i / N)) for i in range(N)]
+        V = [(gx, ym - .026, Z)] + [(x, Y(x) - .026 * (1 - (j / R) ** 2), z) for j in range(1, R + 1) for x, z in ring(r * j / R)]; at = lambda j, i: 1 + (j - 1) * N + i % N
+        F = [(0, at(1, i), at(1, i + 1)) for i in range(N)] + [(at(j, i), at(j + 1, i), at(j + 1, i + 1), at(j, i + 1)) for j in range(1, R) for i in range(N)]
+        o = mesh('dg', V, F, glass, G, True); [setattr(q, 'use_smooth', True) for q in o.data.polygons]
+        tube([(x, Y(x), z) for x, z in ring(r + .003)], .0125, rim, G, True); tube([(s * .345, ym + .040, 1.630), (s * .43, -.30, 1.640), (s * .515, -.12, 1.640), (s * .535, .03, 1.625)], .0110, rim, G)
+    ym = -head_front(.18, Z) - .058; tube(sm([(-.030, ym - .044, 1.640), (-.015, ym - .056, 1.656), (0, ym - .060, 1.660), (.015, ym - .056, 1.656), (.030, ym - .044, 1.640)], 4), .0115, rim, G); return a
 def tapeneck(a, c='#E9C23A'): # a tailor's tape round the neck, both ends in front
     m = M('tpn', c, .6); d = M('tpk', '#2A2A2A', .6); S = skinof(a, ('body', 'jacket')); y = lambda x, z: min(q.at(x, z, .022)[0][1] for q in S)
     for s in (-1, 1): ribbon(sm([(s * .02, .30, .985), (s * .20, .20, 1.0), (s * .285, .02, .965)] + [(s * (.275 - .02 * u), y(s * (.275 - .02 * u), .90 - (1.05 + .12 * s) * u) - .004, .90 - (1.05 + .12 * s) * u) for u in (0, .15, .3, .5, .75, 1)], 5), .072, m, a['R'], .010); [box('tk', (.05 if i % 5 else .072, .004, .010), (s * .262, y(s * .262, .78 - .075 * i) - .014, .78 - .075 * i), d, 0, a['R']) for i in range(13)]
