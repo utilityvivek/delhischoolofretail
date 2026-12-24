@@ -504,3 +504,16 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `serve` | **ritu** (speaks, warm, smile, calm) | w49 | - | ritu-g (12) |
 | `sneha` | **sneha** (speaks, worry, sad, warm) | - | - | - |
 | `sound3` | - | on | - | - |
+
+## weigh-right
+
+![weigh-right](shots/weigh-right.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card5` | - | bx0, bx1, bx2, bx3, fp0, fp1, la0, la1, la2, la3, nt1, pen, st0, st1, st2, st3, st4 | - | - |
+| `cou5` | **rituhome** (smile, calm); **kiran** (smile, calm) | - | - | - |
+| `har5` | **ritu** (speaks, worry, sad, calm, warm); **harpreet** (speaks, calm, warm) | - | - | - |
+| `hom5` | **maa** (calm, smile); **rituhome** (speaks, smile, calm, warm, worry) | - | - | - |
+| `kit5` | - | - | - | - |
+| `sca5` | - | box, right, tare, wrong | - | - |

@@ -317,6 +317,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **boxslide**: A small cardboard product box slid slowly across a smooth wooden counter and stopped, close-mic
 - effect **train**: Very distant Indian train horn, far away through a glass door, single soft note
 
+## weigh-right
+
+- music **emptybox** (60 s): Instrumental, no vocals. A small puzzle about an empty box: light pizzicato, clarinet, soft clock-like ticks, in A minor, 94 bpm. Curious and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **zerofirst** (50 s): Instrumental, no vocals. Four exact steps: clean guitar plucks, marimba, precise light drums, in E major, 104 bpm. Clear and confident. Starts immediately at full level, no silent intro, steady volume, gentle ending.
+- music **rightscale** (54 s): Instrumental, no vocals. Honesty feels light: warm piano, acoustic guitar and strings slowly growing, in A major, 86 bpm, smiling, ending on a calm resolved chord. Starts immediately at full level, no silent intro.
+- effect **scalebeep**: a shop weighing scale gives one short clean confirmation beep, close, no voices
+- effect **labelprint**: a small label printer prints one short sticker, close, no voices
+- effect **cashew**: a handful of cashew nuts falls into a plastic box, close, dry, no voices
+
 ## first-customer
 
 - music: evening, her-view, learning, morning
