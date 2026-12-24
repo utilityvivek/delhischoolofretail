@@ -2,7 +2,7 @@
 # What every lesson needs again: drafts, tables, papers, hands with a phone, two people at a counter, faces, and the guests who are not in people.py.
 def draftstate(s, only=None, run=Shot.run): # ST=<state> with a draft: that state; without it: the set as the background shows it
     if s.draft:
-        st = os.environ.get('ST'); [l[3]() for l in s.layers if l[0] == 'state' and l[1] == st]; s.id += '-' + st if st else ''
+        st = os.environ.get('ST'); [l[3]() for l in s.layers if l[0] == 'state' and l[1] == st]; [l[4](float(st.split('@')[1])) for l in s.layers if l[0] == 'seq' and st and '@' in st and l[1] == st.split('@')[0]]; s.id += '-' + st if st else ''
         for o in s.gone: o.hide_render = True
         T_ = [kids(l[2]) for l in s.layers if l[0] == 'thing']; st and st != 'hand' and [setattr(o, 'hide_render', True) for q in T_ for o in q]
     run(s, only)

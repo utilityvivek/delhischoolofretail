@@ -49,7 +49,7 @@
    "take": "narrator",
    "say": "लता ma'am, maths की teacher थीं। अब वह, retired हैं। पर red pen, आज भी, उनके bag में रहता है।",
    "text": "Lata ma'am, maths ki teacher thin. Ab woh, retired hain. Par red pen, aaj bhi, unke bag mein rehta hai.",
-   "gap": 1.5
+   "gap": 1.7
   },
   {
    "id": "r1",
@@ -100,7 +100,7 @@
    "take": "narrator2",
    "say": "Answer, रोहित के पास था। पर अब वह, answer नहीं, excuse लग रहा था।",
    "text": "Answer, Rohit ke paas tha. Par ab woh, answer nahi, excuse lag raha tha.",
-   "gap": 1.3
+   "gap": 1.5
   },
   {
    "id": "l3",
@@ -117,7 +117,7 @@
    "take": "rohit2",
    "say": "Ma'am, one minute दीजिए। मैं, पूरा solve करके दिखाता हूँ।",
    "text": "Ma'am, 1 minute dijiye. Main, poora solve karke dikhata hoon.",
-   "gap": 2.0,
+   "gap": 2.4,
    "name": "Rohit"
   },
   {
@@ -153,7 +153,7 @@
    "take": "lata2",
    "say": "मतलब, यह step, मेरे फ़ायदे का था। और आपने, यही नहीं बताया?",
    "text": "Matlab, yeh step, mere fayde ka tha. Aur aapne, yahi nahi bataya?",
-   "gap": 1.2,
+   "gap": 1.5,
    "name": "Lata ma'am"
   },
   {
@@ -162,7 +162,7 @@
    "take": "narrator3",
    "say": "Step three, making charge। यहाँ, ten percent। Twelve thousand rupees।",
    "text": "Step 3, making charge. Yahan, 10%. 12,000 rupees.",
-   "gap": 1.8
+   "gap": 2.2
   },
   {
    "id": "e2",
@@ -194,7 +194,7 @@
    "take": "narrator3",
    "say": "आज, एक sample estimate, अपने colleague को, line by line समझाइए।",
    "text": "Aaj, ek sample estimate, apne colleague ko, line by line samjhaiye.",
-   "gap": 1.2
+   "gap": 1.4
   },
   {
    "id": "h1",
@@ -202,7 +202,7 @@
    "take": "narrator4",
    "say": "लता ma'am ने, फिर red pen उठाया। और रोहित, school के दिनों की तरह, चुप हो गया।",
    "text": "Lata ma'am ne, phir red pen uthaya. Aur Rohit, school ke dinon ki tarah, chup ho gaya.",
-   "gap": 1.8
+   "gap": 2.1
   },
   {
    "id": "l5",
@@ -210,7 +210,7 @@
    "take": "lata3",
    "say": "Ten out of ten। अब, bill बनाइए।",
    "text": "10 out of 10. Ab, bill banaiye.",
-   "gap": 1.8,
+   "gap": 2.3,
    "name": "Lata ma'am"
   },
   {
@@ -239,12 +239,955 @@
    "shots": [
     {
      "at": "a1",
-     "shot": "todo",
+     "shot": "est0",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "delay": -0.4,
+     "shot": "est0",
+     "z": [
+      1.04,
+      1.1
+     ],
+     "o": "55% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "h",
+       "on": {
+        "at": "a2",
+        "delay": -3
+       },
+       "off": {
+        "at": "a2",
+        "w": "zero",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "z",
+       "on": {
+        "at": "a2",
+        "w": "zero",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.8,
+     "shot": "latc",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "b1",
+         "w": "अब",
+         "pad": -0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b1",
+     "w": "red",
+     "pad": -0.35,
+     "shot": "bag4",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "r1",
+     "delay": -0.45,
+     "shot": "saleL",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "45% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "r1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "l1",
+     "delay": -0.45,
+     "shot": "latc",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "l1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "l1",
+         "w": "पर",
+         "pad": -0.1,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.45,
+     "shot": "nbk",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 48%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "delay": -0.45,
+     "shot": "dizz",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kavita",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "b3",
+         "w": "confuse",
+         "pad": -0.2,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "w": "इसलिए",
+     "pad": -0.25,
+     "shot": "est0",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "55% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "l2",
+     "delay": -0.55,
+     "shot": "latc",
+     "z": [
+      1.03,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "l2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "l2",
+     "w": "twelve",
+     "pad": -0.25,
+     "shot": "gap2",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "l2",
+        "w": "Two",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": [],
+     "off": true
+    },
+    {
+     "at": "b4",
+     "delay": -0.75,
+     "shot": "saleL",
+     "z": [
+      1.03,
+      1.1
+     ],
+     "o": "40% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "b4",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "b4",
+         "w": "पर",
+         "pad": -0.1,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "b4",
+         "delay": -3,
+         "m": "stern"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "l3",
+     "delay": -0.6,
+     "shot": "latc",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "l3",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "l3",
+     "w": "जो",
+     "pad": -0.2,
+     "shot": "board",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "l3",
+        "w": "वहीं",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": [],
+     "off": true
+    },
+    {
+     "at": "r2",
+     "delay": -1.7,
+     "shot": "rohc",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r2",
+         "delay": -3,
+         "m": "worry"
+        },
+        {
+         "at": "r2",
+         "delay": -0.6,
+         "m": "calm"
+        },
+        {
+         "at": "r2",
+         "w": "पूरा",
+         "pad": -0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r3",
+     "delay": -0.6,
+     "shot": "estL",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "45% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "n",
+       "on": {
+        "at": "r3",
+        "w": "$end",
+        "pad": 0.1
+       }
+      }
+     ],
+     "over": [],
+     "off": true
+    },
+    {
+     "at": "r4",
+     "delay": -0.35,
+     "shot": "estL",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "45% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "n",
+       "on": {
+        "at": "r4",
+        "delay": -3
+       },
+       "off": {
+        "at": "r4",
+        "w": "net",
+        "pad": -0.12
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "r4",
+        "w": "net",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": [],
+     "off": true
+    },
+    {
+     "at": "r5",
+     "delay": -0.4,
+     "shot": "stone2",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "r5",
+        "w": "two",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": [],
+     "off": true
+    },
+    {
+     "at": "r5",
+     "w": "उन",
+     "pad": -0.25,
+     "shot": "rohc",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r5",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "l4",
+     "delay": -0.7,
+     "shot": "latc",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "l4",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "l4",
+         "w": "और",
+         "pad": -0.1,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "l4",
+     "w": "$end",
+     "pad": 0.2,
+     "shot": "rohc",
+     "z": [
+      1.05,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "l4",
+         "delay": -3,
+         "m": "worry"
+        },
+        {
+         "at": "l4",
+         "w": "$end",
+         "pad": 0.55,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.55,
+     "shot": "estL",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "45% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "e1",
+        "delay": -3
+       },
+       "off": {
+        "at": "e1",
+        "w": "making",
+        "pad": -0.12
+       }
+      },
+      {
+       "k": "state",
+       "n": "c",
+       "on": {
+        "at": "e1",
+        "w": "making",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "e2",
+     "delay": -0.3,
+     "shot": "estL",
+     "z": [
+      1.03,
+      1.05
+     ],
+     "o": "45% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "c",
+       "on": {
+        "at": "e2",
+        "delay": -3
+       },
+       "off": {
+        "at": "e2",
+        "w": "stones",
+        "pad": -0.12
+       }
+      },
+      {
+       "k": "state",
+       "n": "d",
+       "on": {
+        "at": "e2",
+        "w": "stones",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "delay": -0.3,
+     "shot": "estL",
+     "z": [
+      1.05,
+      1.07
+     ],
+     "o": "45% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "d",
+       "on": {
+        "at": "e3",
+        "delay": -3
+       },
+       "off": {
+        "at": "e3",
+        "w": "GST",
+        "pad": -0.12
+       }
+      },
+      {
+       "k": "state",
+       "n": "e",
+       "on": {
+        "at": "e3",
+        "w": "GST",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e4",
+     "delay": -0.45,
+     "shot": "estL",
+     "z": [
+      1.07,
+      1.0
+     ],
+     "o": "45% 48%",
+     "items": [
+      {
+       "k": "state",
+       "n": "e",
+       "on": {
+        "at": "e4",
+        "delay": -3
+       },
+       "off": {
+        "at": "e4",
+        "w": "पूरा",
+        "pad": -0.12
+       }
+      },
+      {
+       "k": "state",
+       "n": "t",
+       "on": {
+        "at": "e4",
+        "w": "पूरा",
+        "pad": -0.12
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e4",
+     "w": "final",
+     "pad": -0.3,
+     "shot": "fin",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.7,
+     "shot": "plan",
      "z": [
       1,
       1.05
      ],
      "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "a",
+       "on": {
+        "at": "g1",
+        "w": "sample",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "g1",
+        "w": "colleague",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "c",
+       "on": {
+        "at": "g1",
+        "w": "line",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "d",
+       "on": {
+        "at": "g1",
+        "w": "line",
+        "pad": -0.1,
+        "n": 2
+       }
+      },
+      {
+       "k": "state",
+       "n": "e",
+       "on": {
+        "at": "g1",
+        "w": "समझाइए",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "h1",
+     "delay": -1.1,
+     "shot": "latc",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "h1",
+         "w": "फिर",
+         "pad": 0.0,
+         "m": "stern"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "h1",
+     "w": "red",
+     "pad": -0.2,
+     "shot": "tent",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "h1",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "rohc",
+     "z": [
+      1.03,
+      1.1
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "h1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "l5",
+     "delay": -1.15,
+     "shot": "tent",
+     "z": [
+      1.04,
+      1.08
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "x",
+       "on": {
+        "at": "l5",
+        "delay": -0.5
+       }
+      }
+     ],
+     "over": [],
+     "off": true
+    },
+    {
+     "at": "l5",
+     "w": "अब",
+     "pad": -0.25,
+     "shot": "latc",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "lata",
+       "moods": [
+        {
+         "at": "l5",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "h2",
+     "delay": -0.5,
+     "shot": "phx",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 48%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "h2",
+     "w": "घर",
+     "pad": -0.35,
+     "shot": "rohp",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "h2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r6",
+     "delay": -0.35,
+     "shot": "rohp",
+     "z": [
+      1.05,
+      1.08
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "rohit",
+       "moods": [
+        {
+         "at": "r6",
+         "delay": -3,
+         "m": "up"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "r6",
+     "w": "$end",
+     "pad": 0.45,
+     "shot": "wall4",
+     "z": [
+      1,
+      1.08
+     ],
+     "o": "60% 48%",
      "items": [],
      "over": []
     }
