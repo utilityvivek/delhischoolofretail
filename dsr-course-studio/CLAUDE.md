@@ -17,6 +17,7 @@ by any Claude looks, sounds and feels like all the others.
 9. `docs/9-TWO-CLAUDES.md`: how two Claudes work at the same time without getting in each other's way
 10. `docs/10-RESPECT-AT-WORK.md`: extra rules and checked facts for lessons about harassment, safety and complaints
 11. `docs/11-GROCERY.md`: food, dates, temperatures, scales: what is law and what is a store rule, and the supermarket sets
+12. `docs/12-AI-FOR-MANAGERS.md`: what we may say about AI, private data, the laptop screens, office and shoe store
 
 ## In one minute
 

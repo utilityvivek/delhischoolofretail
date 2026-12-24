@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रात के, नौ बजकर चालीस minute. मीरा, store के सामने खड़ी थीं। और shutter, बंद था। [pause] [calm] पर उनके phone पर, store का message था। आज, रात दस बजे तक, खुला है। [pause] [serious] यह message, store में, किसी ने नहीं लिखा था। [pause] [calm] उसी दिन, दोपहर को, विक्रम ने AI से कहा। हमारे customers के लिए, एक festival message लिखिए। [pause] [calm] Message सुंदर था। और विक्रम ने, बिना check किए, पाँच सौ customers को भेज दिया। Store, नौ बजे बंद होता है।"
+  },
+  "ai": {
+   "voice": "puSx6jKmsrGQMNOlBw1X",
+   "text": "[confident] ज़रूर! Festival की shopping, अब और आसान। हमारा store, आज रात दस बजे तक, आपके लिए खुला है।"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[calm] कल मेरी बेटी का, पहला school day है। उसके shoes लेने आई थी।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[serious] मीरा जी, I am sorry. गलती AI की नहीं, मेरी है। मैंने check नहीं किया।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] AI को, closing time पता नहीं था। पर उसने, यह नहीं बताया। उसने एक अंदाज़ा लगाया। और पूरे confidence से लिख दिया।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] तो AI, किन कामों में अच्छा है? चार कामों में। Draft लिखना। लंबी report की, short summary बनाना। Translation. और नए ideas. [pause] [serious] और तीन चीज़ों पर, AI की बात, कभी final मत मानिए। आपके store के facts. आज के prices. और law. [pause] [serious] क्योंकि AI, गलत होने पर भी, उतना ही sure लगता है। [pause] [confident] इसलिए, एक rule. Draft, AI का। Check, आपका।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] उस रात, विक्रम ने, shutter दोबारा खुलवाया। सिर्फ़ एक customer के लिए। [pause] [calm] अगली बार, timing विक्रम ने ख़ुद लिखी। Price ख़ुद check किया। और पूरा message, भेजने से पहले पढ़ा। सिर्फ़ तीन minute लगे।"
+  },
+  "meera2": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[warmly] Thank you. अब मेरी बेटी, कल नए shoes पहनेगी।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, AI से, अपने store के बारे में, पाँच सवाल पूछिए। और उसके जवाबों में, एक गलती ढूँढिए। [pause] [warmly] गलती मिल जाए, तो घबराइए मत। उसे ढूँढना ही, आपका काम है।"
+  }
+ },
+ "sfx": {
+  "aichime": {
+   "text": "a soft modern two-note glassy chime when a computer assistant answers, clean, short",
+   "seconds": 0.8
+  },
+  "typing": {
+   "text": "calm typing on a laptop keyboard, close, quiet office, no voices",
+   "seconds": 3.0
+  },
+  "shutterup": {
+   "text": "a metal store shutter rolls up slowly at night, close, no voices",
+   "seconds": 2.8
+  }
+ },
+ "music": {
+  "nineforty": {
+   "text": "Instrumental, no vocals. Night outside a closed store and a question: soft electric piano, muted bass, light clock-like percussion, in D minor, 92 bpm. Curious and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "surebutwrong": {
+   "text": "Instrumental, no vocals. Clear thinking, step by step: marimba, clean soft beat, warm synth pad, in F major, 100 bpm. Bright and modern. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 48
+  },
+  "reopened": {
+   "text": "Instrumental, no vocals. A shutter opens again for one person: warm piano, soft strings, gentle brushes, in F major, 80 bpm. Kind and proud, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 54
+  }
+ }
+}

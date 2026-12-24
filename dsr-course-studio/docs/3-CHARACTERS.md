@@ -28,6 +28,7 @@ detail of the bodies; never change a face or hair.
 | **Area manager** | only a voice on the phone, with `radio=True` | Kavita `EPxOXSi3HI8SSCmHimu3` |
 | **Ritu at home** (`rituhome` in `grc5.py`) | the same Ritu in a mustard kurti, bun, no badge; for scenes with her mother or as a customer | her own voice: `**{'as':'ritu'}` |
 | **A small boy** (`kid` in `grc7.py`) | in a yellow T-shirt, size .66, stands at the corner; never in danger longer than one second, never hurt | |
+| **Ramesh ji** (`ramesh`), **Suraj** (`suraj`), **Tara** (`tara`), **Sharma ji's wife** (`sharmaain`) | first seen in AI for Store Managers; looks and voices in `12-AI-FOR-MANAGERS.md` | |
 | **Maa** (`maa`; Harpreet's mother `harmaa` in `cash_notes.py`) | | Usha `0ZjDCKQAZkSKq2ixUh7h` |
 
 **Narrator:** Viraj `FmBhnvP58BK0vz65OOj7`, always. **Sound box:** Riya `ZI6I4a3UGgs1DXxqWjBV` with `radio=True`. **A stranger who cheats:** Srikant `WeK8ylKjTV2trMlayizC`,

@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शर्मा जी ने, message तीन बार पढ़ा। हर spelling सही थी। और उन्हें, कुछ समझ नहीं आया। [pause] [calm] उस दिन, उनकी fiftieth anniversary थी। उन्होंने, अपनी wife के लिए, एक radio order किया था। पुराने गानों वाला।"
+  },
+  "ai": {
+   "voice": "puSx6jKmsrGQMNOlBw1X",
+   "text": "[serious] Dear customer, your consignment has been deferred, owing to unforeseen logistical constraints."
+  },
+  "sharma": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[calm] बेटा, क्या मेरा order, cancel हो गया है?"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] नहीं Sir! Order cancel नहीं हुआ है। Delivery, सिर्फ़ चार घंटे late है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रोहित ने, वो message, ज़ोर से पढ़ा। और बीच में, ख़ुद रुक गया। हम तो, ऐसे बात ही नहीं करते। [pause] [serious] Message, AI ने लिखा था। Grammar perfect थी। पर customer, grammar नहीं पढ़ता। वो, अपना जवाब ढूँढता है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, हर message में, चार बातें लिखिए। क्या हुआ। अब, कब होगा। हम क्या कर रहे हैं। और किसे call करना है। [pause] [confident] AI से, दोनों languages माँगिए। आसान Hinglish. और simple English. फिर customer को, वही भेजिए, जो उन्हें आसान लगे। [pause] [serious] और customer का नाम, AI में मत लिखिए। नाम, रोहित ने, भेजते समय ख़ुद जोड़ा। [pause] [confident] भेजने से पहले, एक test. Message ज़ोर से पढ़िए। अगर आप, यह line, customer के सामने नहीं बोल सकते, तो उसे बदल दीजिए।"
+  },
+  "ai2": {
+   "voice": "puSx6jKmsrGQMNOlBw1X",
+   "text": "[warmly] नमस्ते। आपका radio, आज ग्यारह बजे की जगह, तीन बजे पहुँचेगा। देर के लिए, sorry. कोई सवाल हो, तो हमें call कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] ठीक तीन बजे, शर्मा जी के घर की bell बजी। और शाम को, वो radio, पचास साल पुराना गाना सुना रहा था।"
+  },
+  "sharma2": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] इस बार, message मैंने एक ही बार पढ़ा।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, एक delay message लिखिए। पहले Hinglish में, फिर English में। और दोनों को, ज़ोर से पढ़िए। [pause] [warmly] Team का notice हो, या offer. Test, वही एक है। क्या यह, आपकी आवाज़ जैसा लगता है?"
+  }
+ },
+ "sfx": {
+  "radiodial": {
+   "text": "an old radio dial is turned, short soft crackle, then clear, no voices, no music",
+   "seconds": 1.6
+  }
+ },
+ "music": {
+  "bigwords": {
+   "text": "Instrumental, no vocals. A polite message nobody understands: stiff harpsichord with small pauses, pizzicato bass, in D minor, 92 bpm. Light irony. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 46
+  },
+  "plainwords": {
+   "text": "Instrumental, no vocals. Simple words find their way: ukulele, soft marimba, light shaker, in D major, 104 bpm. Friendly and clear. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "oldradio": {
+   "text": "Instrumental, no vocals. A golden evening from the nineteen sixties: accordion, soft violin, brushed drums, gentle waltz, in D major, 96 bpm. Romantic and dignified, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

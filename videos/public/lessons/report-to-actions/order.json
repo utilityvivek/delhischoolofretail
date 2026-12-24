@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] विक्रम के घर के door पर, एक chit लगी थी। Papa, आज story? [pause] [calm] इस हफ़्ते की, यह चौथी chit थी। और चारों रातें, विक्रम के आने तक, तारा सो चुकी थी। [pause] [calm] वजह थी, sales report. हर रात, एक घंटा। Numbers पढ़ना, वजह ढूँढना, और area manager को, तीन actions भेजना। [pause] [calm] उस रात, विक्रम ने AI की help ली। सिर्फ़ totals लिखे। किसी का नाम नहीं। और पूछा, sales कम क्यों हुई?"
+  },
+  "ai": {
+   "voice": "puSx6jKmsrGQMNOlBw1X",
+   "text": "[confident] Sales, अठारह percent कम हुई है। Main reason, पिछले हफ़्ते की बारिश।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] बारिश? पिछले हफ़्ते, एक दिन भी बारिश नहीं हुई।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] और percent भी, गलत था। चार लाख से, तीन लाख चालीस हज़ार। यह अठारह नहीं, पंद्रह percent है। [pause] [serious] AI, numbers पढ़ सकता है। पर वो, आपके store में खड़ा नहीं था। इसलिए, सही तरीक़ा, तीन steps का है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Step one. सिर्फ़ totals लिखिए। Sales, bills, और footfall. इस हफ़्ते के, और पिछले हफ़्ते के। [pause] [confident] Step two. तीन likely reasons माँगिए। Likely का मतलब है, शायद। इसलिए हर reason, store में जाकर check कीजिए। [pause] [confident] Step three. तीन actions माँगिए। हर action में, तीन बातें हों। क्या, कौन, और कब तक। [pause] [serious] और हर number, calculator पर, ख़ुद check कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] AI के तीन reasons में से, एक सही निकला। Saturday को, एक trial room बंद था। विक्रम ने, पहला action लिखा। कल ग्यारह बजे तक, trial room ठीक। [pause] [calm] Report, एक घंटे में नहीं, पंद्रह minute में पूरी हुई। और उस रात, door पर, कोई chit नहीं थी।"
+  },
+  "tara": {
+   "voice": "nUX4UWK0Tf1qh5zvFZWR",
+   "text": "[warmly] पापा! पापा, आज story?"
+  },
+  "vikram2": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[warmly] आज, दो stories."
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, पिछले हफ़्ते के totals से, यही कीजिए। तीन reasons. तीन actions. और हर number का, अपना check. [pause] [warmly] AI, आपका एक घंटा बचा सकता है। वो घंटा किसका होगा, यह आप decide कीजिए।"
+  }
+ },
+ "sfx": {
+  "doorsoft": {
+   "text": "a house door opens softly at night, close, no voices",
+   "seconds": 1.4
+  },
+  "calcbeep": {
+   "text": "three quick soft calculator key presses, close, no voices",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "paperchit": {
+   "text": "Instrumental, no vocals. A small note on a door, late at night: music box with soft piano, in A major, 72 bpm. Tender, a little sad. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "threereasons": {
+   "text": "Instrumental, no vocals. Working through numbers at night: soft beat, muted electric guitar, piano, in A minor, 98 bpm. Focused and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "twostories": {
+   "text": "Instrumental, no vocals. A father comes home in time: soft piano lullaby, warm strings, glockenspiel, in A major, 76 bpm. Loving, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

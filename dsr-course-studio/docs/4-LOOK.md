@@ -29,6 +29,8 @@ Decide it before the first shot, write it in the first line of the shot file, an
 | milk, temperature | `dairywall` | fridge with display and load line |
 | fruit and vegetables | `produce` | wooden crates, handwritten record |
 | weighing | dry fruit counter `loose5` | jars, scale with verification stamp |
+| reports, rosters, AI | manager's office `office`, by day and by night | laptop, files, cup |
+| shoes | `shoestore` | pairs of shoes, boxes |
 
 The framed DSR poster hangs in all of them. If a store in this table has no set yet, build it once, add it to `kit/sets.py` with its own name, and write it here.
 

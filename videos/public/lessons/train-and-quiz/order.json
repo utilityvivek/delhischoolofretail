@@ -1,0 +1,64 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रमेश जी का, आज store में, last day था। और उनके साथ, बाईस साल का experience भी जा रहा था। [pause] [serious] जो कुछ उन्हें पता था, वो कहीं लिखा नहीं था। [pause] [calm] नेहा के पास, सिर्फ़ एक दिन था। उसने, एक rule चुना। Store की closing. और AI से कहा। इसे पाँच steps, और तीन quiz questions में लिखिए। [pause] [calm] दो minute में, training note ready था। Clear. Short. Perfect. नेहा ने, वो note, रमेश जी को दिखाया।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] रमेश जी, इसमें क्या नहीं लिखा है?"
+  },
+  "ramesh": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] बहुत अच्छा है, बेटा। बस, एक चीज़ नहीं है। Stock room की, पीछे वाली window."
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] चार साल पहले, वो window, रात भर खुली रह गई थी। बारिश हुई। और सुबह, बारह cartons, भीग चुके थे। [pause] [calm] यह बात, AI नहीं जानता था। किसी file में भी, नहीं लिखी थी। यह सिर्फ़, रमेश जी को याद थी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, training note, ऐसे बनाइए। Step one. एक note में, सिर्फ़ एक rule. [pause] [confident] Step two. AI से, पाँच steps, और तीन questions लिखवाइए। हर answer के साथ, उसकी वजह भी। [pause] [confident] Step three. एक senior से check करवाइए। और यह मत पूछिए, कि ठीक है? यह पूछिए, इसमें क्या नहीं लिखा है?"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शाम तक, नेहा और रमेश जी ने, ग्यारह rules लिख लिए। [pause] [calm] अगली रात, किरण ने, पहली बार store close किया। Billing. Lights. Alarm. और फिर, वो stock room में गई। [pause] [warmly] और note के नीचे, एक छोटी सी line थी। यह rule, हमें रमेश जी ने सिखाया।"
+  },
+  "ramesh2": {
+   "voice": "iBRcUZbbi4hxPMzDCm71",
+   "text": "[warmly] मैं जा रहा हूँ, बेटा। पर अब, थोड़ा सा, यहीं रह जाऊँगा।"
+  },
+  "kiran": {
+   "voice": "ALCIIw5qAlLDox8iBl0U",
+   "text": "[confident] पीछे वाली window. Closed."
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपने store का एक rule चुनिए। AI से, पाँच steps और तीन questions लिखवाइए। और एक senior से, check करवाइए। [pause] [warmly] AI, note लिख सकता है। पर उसमें experience, आपके लोगों का होता है।"
+  }
+ },
+ "sfx": {
+  "windowshut": {
+   "text": "an old metal window is closed and latched, close, no voices",
+   "seconds": 1.2
+  },
+  "alarmset": {
+   "text": "a store alarm panel is armed, two short soft beeps, no voices",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "lastday": {
+   "text": "Instrumental, no vocals. The last day of a trusted colleague: solo bansuri style flute, soft piano, in D minor, 74 bpm. Dignified, warm, not sad. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "fivesteps": {
+   "text": "Instrumental, no vocals. Knowledge is written down: plucked strings, soft beat, warm bass, in F major, 98 bpm. Clear and hopeful. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 48
+  },
+  "staysbehind": {
+   "text": "Instrumental, no vocals. Something of him stays: piano, cello, soft flute, light percussion, in D major, 78 bpm. Deeply warm, proud, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 60
+  }
+ }
+}

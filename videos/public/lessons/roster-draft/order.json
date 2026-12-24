@@ -1,0 +1,60 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Sunday, सुबह दस बजे। Billing counter पर, कोई नहीं था। Roster में वहाँ, सिर्फ़ एक letter लिखा था। S. [pause] [calm] सिमरन को लगा, S मतलब सूरज। और सूरज को लगा, S मतलब सिमरन। [pause] [calm] यह roster, AI ने बनाया था। बीस second में। और हरप्रीत सर ने, एक बात बिल्कुल सही की थी। AI को, staff के नाम नहीं दिए। सिर्फ़ initials."
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] पर मैं भूल गया, कि हमारे store में, S दो हैं।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] फिर उन्होंने, पूरा roster, ध्यान से देखा। और S, सिर्फ़ पहली गलती थी। [pause] [serious] K को, एक भी weekly off नहीं मिला था। R के पास, लगातार पाँच closing shifts थीं। और Saturday शाम, सबसे busy time में, सिर्फ़ दो लोग थे।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] तो अगली बार, AI को चार बातें बताइए। Shifts. Weekly offs. Busy hours. और ऐसे initials, जो सबके अलग हों। S one. S two. [pause] [confident] फिर draft में, तीन चीज़ें, ख़ुद check कीजिए। Hours. Weekly off. और fairness. Hours और off, company के rules से match कीजिए। [pause] [serious] और fairness? AI नहीं जानता, कि पिछले तीन Sundays, किसने काम किया। आप जानते हैं। [pause] [confident] Checklist भी, ऐसे ही बनाइए। AI से, draft लिखवाइए। फिर वो line जोड़िए, जो सिर्फ़ आपका store जानता है।"
+  },
+  "harpreet2": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] जैसे, हमारे trial room की light, दो बार on करनी पड़ती है।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] अगला Sunday, सुबह दस बजे। Counter पर, सिमरन थी। और सूरज, अपने weekly off पर। [pause] [calm] पहले, roster में दो घंटे लगते थे। अब, पच्चीस minute. पाँच minute AI के। और बीस minute, हरप्रीत के check के।"
+  },
+  "simran": {
+   "voice": "ZI6I4a3UGgs1DXxqWjBV",
+   "text": "[warmly] Sir, अब मैं, S one हूँ।"
+  },
+  "suraj": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] और मैं, S two. पर tea time में, हम दोनों, सिर्फ़ S हैं।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] अगले हफ़्ते का roster, AI से draft करवाइए। और फिर ढूँढिए, कि उसने क्या गलत किया। [pause] [warmly] AI, letters को shifts में रखता है। उन letters के पीछे के लोगों को, आप जानते हैं।"
+  }
+ },
+ "sfx": {
+  "boardmarker": {
+   "text": "a marker writes one letter on a whiteboard, squeak, close, no voices",
+   "seconds": 0.8
+  }
+ },
+ "music": {
+  "twoletters": {
+   "text": "Instrumental, no vocals. An empty counter and one letter: pizzicato, light woodblock, clarinet, in G minor, 100 bpm. A small comic riddle, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "threechecks": {
+   "text": "Instrumental, no vocals. Careful checks, one after another: soft beat, plucked guitar, warm synth, in E minor turning to G major, 100 bpm. Organised and calm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "twos": {
+   "text": "Instrumental, no vocals. Two colleagues laugh together: light guitar, soft claps, warm bass, in G major, 100 bpm. Cheerful and human, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}

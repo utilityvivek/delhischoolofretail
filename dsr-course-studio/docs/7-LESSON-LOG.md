@@ -49,6 +49,17 @@ Read this before writing. A new lesson may not use the same hook, twist, object 
 | 7 | Fill Fast at Peak (`fill-fast`) | Neha, Nikhil, Sneha | ₹1,840 of shopping left behind for salt of ₹28 | 200 packets were in the stock room | trolley | "Woh, poori trolley kho deti hai." | a small thing that costs the whole; a danger behind a tower |
 | 8 | When a Customer Complains About Food (`food-complaint`) | Priya, Vikram, Kavita | a number in the dustbin, 41 homes in danger | Priya's own mother has the same milk at home | milk packet, batch number | "Batch number, sabki." | the problem that looked solved |
 
+## AI for Store Managers (Skill, 7 lessons; read `12-AI-FOR-MANAGERS.md` first)
+| # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
+|---|---|---|---|---|---|---|---|
+| 1 | What AI Can and Can't Do (`ai-can-cannot`) | Vikram, Meera | 9:40 at night, the shutter is closed, and her phone says "open until 10" | nobody in the store wrote that message | shutter, phone message | "Use dhoondhna hi, aapka kaam hai." | a message without an author; the shutter opens again for one person |
+| 2 | Ask Well (`ask-well`) | Harpreet, Nikhil | four words, and a page nobody reads | he has done it for 20 years: explaining work to new people | notice | "Sirf sawaal, behtar hua tha." | the senior is afraid of the new thing and already knows how |
+| 3 | Keep Data Safe (`keep-data-safe`) | Neha, Vikram | one button is left: Send | line fourteen is her own | staff list | "Agar is list mein, mera naam hota?" | time stands still before a click; the hero is one of the victims |
+| 4 | Messages in Two Languages (`two-languages`) | Sharma ji, Rohit | he reads a perfect message three times and understands nothing | the order was only four hours late | an old radio | "Kya yeh, aapki aawaaz jaisa lagta hai?" | fifty years of marriage; a text read aloud that stops itself |
+| 5 | Rosters and Checklists (`roster-draft`) | Harpreet, Simran, Suraj | an empty counter and one letter: S | there are two people called S | roster | "Un letters ke peeche ke logon ko, aap jaante hain." | a mistake that comes from a good habit |
+| 6 | From Report to Three Actions (`report-to-actions`) | Vikram, Tara | a note on the door: "Papa, aaj story?" | the door has no note: she is awake | the note | "Woh ghanta kiska hoga, yeh aap decide kijiye." | what the saved hour is for |
+| 7 | Training Notes and Quizzes (`train-and-quiz`) | Ramesh ji, Neha, Kiran | his last day, and 22 years that are written nowhere | the note lacks one small window | window, training note | "Par usme experience, aapke logon ka hota hai." | a farewell; the right question is "what is missing?" |
+
 ## Your First Week in a Store (2D, 8 lessons, finished): `know-your-store`, `ten-words`, `first-customer`, `shelf-ready`, `billing-counter`, `speak-up`, `pay-slip`, `day-1-walk-in-ready`
 Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer, a father's shelf, a rush, an unsafe ladder, a first salary.
 

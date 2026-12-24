@@ -296,3 +296,38 @@ def produce(y=3.0, poster=-4.2, kinds=(('potato', 'onion', 'cabbage', 'potato', 
     if poster is not None: framed(1.36, 1.75, (poster, y - .06, 1.86), picture('poster', 'poster', .4))
     if sign is not None: gsign('h_fresh', sign, y - .06, 2.45, 3.4)
     [lamp_(x, y) for x in (-2.6, 1.6)]; area((0, -1.4, 5.2), (0, y - .8, .2), 4, 330 * k, '#FFF6E2', 2.6); return out
+# ---- the manager's office, the shoe store, a shutter at night
+def files_(x, y, z, n, seed=0): r = np.random.RandomState(seed); [box('fl_', (.13, .27, .42), (x + .155 * i, y, z + .21), cloth(('#3C567E', '#5E7F6B', '#C8973C', '#8F5C7A', '#B0573A', '#4B5D7C')[r.randint(6)]), .01) for i in range(n)]
+def office(night=False, y=3.0, poster=0., sign=None, k=1.): # a small office behind the store: shelves with files, the poster, a desk
+    box('ofw', (30, .1, 14), (0, y + .05, 1.6), M('ofw' + str(night), '#46526A' if night else '#C9D3CE', .9), 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, y, FLOOR), (-15, y, FLOOR)], [(0, 1, 2, 3)], M('ofl', '#9C8B77', .45, .08), None, False)
+    if poster is not None: framed(1.12, 1.44, (poster, y - .06, 1.66), picture('poster', 'poster', .4))
+    for s_, x0 in ((-1, -4.35), (1, 2.25)):
+        [box('osh', (2.1, .34, .06), (x0 + 1.05, y - .20, z), OAK, .01) for z in (.72, 1.62, 2.52)]; files_(x0 + .16, y - .20, .75, 8, 3 + s_); files_(x0 + .16, y - .20, 1.65, 5, 5 + s_); [boxed((x0 + 1.55, y - .20, z), c, .55, .42) for z, c in ((1.65, '#EDE9DF'), (2.55, '#5FA89B'))]; files_(x0 + .30, y - .20, 2.55, 4, 9 + s_)
+    if sign: gsign(sign, 0, y - .06, 2.78, 2.2)
+    if night: area((-2.2, y - 1.4, 3.6), (-.6, 0, .8), .9, 120 * k, '#FFC67A'); area((1.8, -2.8, 1.0), (0, 0, .7), 1.0, 26, '#BFD4FF')
+    else: area((0, -1.2, 5.6), (0, y, 1.0), 5, 240 * k, '#FFF6E8', 2.5)
+def desk18(y=-1.18, lap=0., mug=True): # the manager's desk; the laptop looks at the manager
+    counter(-5, 5, y - .55, y + .55); lap is not None and laptop((lap, y - .02, TOP), 180, 1.18); mug and cup((lap + .95 if lap is not None else 1.1, y + .05, TOP), '#5FA89B', 1.3)
+def sneaker(c, sole='#F4F1E8'): # one shoe, its toe to the left
+    def f(): m = M('sn' + c, c, .55, .15); w = M('sns', sole, .5); box('ss', (.62, .22, .07), (0, 0, .035), w, .034, None, 5); blob((-.17, 0, .105), (.15, .105, .085), m, None); blob((.13, 0, .15), (.165, .100, .135), m, None); blob((-.02, 0, .13), (.17, .098, .10), m, None); disc(None, (.15, 0, .262), (.15, 0, 1), .075, .02, M('snin', '#2A2622', .9)); [tube([(-.09 + .055 * i, -.085, .150 + .022 * i), (-.075 + .055 * i, 0, .205 + .026 * i), (-.09 + .055 * i, .085, .150 + .022 * i)], .010, w, None, res=4) for i in range(3)]; tube([(.26, -.095, .07), (.10, -.112, .12), (-.02, -.106, .10)], .014, w, None, res=5)
+    return f
+SNK = ('#C6402E', '#2F6FB5', '#24262C', '#E0A63A', '#5FA89B', '#F1EDE2', '#8F5C7A')
+def shoewall(x0, x1, y, zs=(-.62, .30, 1.22, 2.14), seed=0): # light shelves with pairs of shoes and boxes
+    w = x1 - x0; xc = (x0 + x1) / 2; box('shb', (w, .06, 4.3), (xc, y - .05, .72), M('shb', '#E9DFCF', .8), .01); [box('shp', (.07, .52, 4.3), (x, y - .28, .72), OAK, .01) for x in (x0, x1)]; n = max(1, int(w / .92)); g = (w - n * .92) / 2; r = np.random.RandomState(seed + 2)
+    for j, z in enumerate(zs):
+        box('shs', (w, .50, .05), (xc, y - .28, z - .025), OAK, .008)
+        for i in range(n):
+            x = x0 + g + .92 * (i + .5); q = (i * 3 + j * 2 + seed) % 7
+            if (i + j + seed) % 4 == 3: [boxed((x, y - .26, z + .25 * v), ('#C98A3C', '#EDE9DF', '#7F9C8D')[(i + v) % 3], .66, .24) for v in range(2)]
+            else: [gi('sn' + str(q), sneaker(SNK[q]), (x + dx, y - .30 + dy, z), 1.02, a) for dx, dy, a in ((-.08, -.10, -14), (.10, .10, -8))]
+def shoestore(y=3.2, poster=0., spans=((-6.4, -.95), (.95, 6.4)), sign=True, k=1.): # the shoe store
+    box('w', (30, .2, 16), (0, y + .1, 1.5), M('shw', '#E3D2BC', .9), 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, y, FLOOR), (-15, y, FLOOR)], [(0, 1, 2, 3)], M('shf', '#B59A7C', .4, .1), None, False); [shoewall(a, b, y, seed=i * 3) for i, (a, b) in enumerate(spans)]
+    if poster is not None: framed(1.20, 1.545, (poster, y - .06, 1.66), picture('poster', 'poster', .4))
+    if sign: gsign('h_shoes', 0, y - .06, 2.86, 1.7)
+    area((0, -1.2, 5.6), (0, y, 1.0), 5, 270 * k, '#FFF1DC', 2.5)
+def shutter(x0=-2.5, x1=2.5, y=.0, z1=2.62): # a closed steel shutter; returns its parts
+    o0 = set(col.objects); m = M('shu', '#8E98A3', .38, .35, metal=.55); z = FLOOR
+    while z < z1: box('sl', (x1 - x0, .05, .150), ((x0 + x1) / 2, y, z + .08), m, .022, None, 3); z += .165
+    box('sbk', (x1 - x0, .02, z1 - FLOOR), ((x0 + x1) / 2, y + .035, (z1 + FLOOR) / 2), M('sbkm', '#3A424C', .7), 0); box('slb', (x1 - x0, .10, .13), ((x0 + x1) / 2, y - .03, FLOOR + .07), M('shub', '#4A525C', .5), .02); [box('slh', (.34, .09, .05), (x, y - .06, FLOOR + .24), STEEL, .01) for x in (-.9, .9)]; return set(col.objects) - o0
+def radio(loc, yaw=0, k=1.): # an old wooden radio with a lit dial
+    g = empty('rdo'); turn_(g, loc, yaw); g.scale = (k,) * 3; w = oak('rdw', '#7A4A2A', '#9A6238', '#8A5530'); box('rb', (1.30, .46, .78), (0, 0, .42), w, .10, g, 8); box('rfr', (1.12, .02, .62), (0, -.232, .42), M('rfr', '#EAD9B8', .8), .05, g, 5); [box('rgr', (.50, .012, .016), (-.26, -.246, .20 + .045 * i), M('rgr', '#6B4A2E', .7), .004, g) for i in range(11)]; c = card('dial', .50, .21, glow('dial', 'dial', 1.1), g, .004, .01); c.location = (.29, -.246, .55); [cuff(g, (x, -.26, .26), (0, -1, 0), .075, .07, M('rkn', '#5A3412', .4, .4), .015) for x in (.14, .44)]; [box('rft', (.10, .30, .05), (x, 0, .02), INK, .01, g) for x in (-.5, .5)]; return g

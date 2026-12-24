@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हरप्रीत सर ने, AI को सिर्फ़ चार words लिखे। Staff के लिए notice. [pause] [calm] जवाब में, पूरा एक page आया। और वो page, पूरे store में, किसी ने नहीं पढ़ा।"
+  },
+  "ai": {
+   "voice": "puSx6jKmsrGQMNOlBw1X",
+   "text": "[serious] Respected employees. This is to inform all concerned, that with reference to the above subject..."
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] निखिल, यह AI, मेरी age के लोगों के लिए नहीं है।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Sir, एक बात पूछूँ? मेरे पहले दिन, आपने मुझे काम, कैसे समझाया था?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हरप्रीत को, वो सुबह याद आई। उन्होंने, सिर्फ़ यह नहीं कहा था, कि shelf ठीक कीजिए। उन्होंने, पाँच बातें बताई थीं। [pause] [confident] AI भी, ऐसा ही एक नया colleague है। Smart है। पर उसने, आपका store कभी नहीं देखा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] तो उसे भी, पाँच बातें बताइए। एक। आप कौन हैं। मैं, एक shoe store का manager हूँ। [pause] [confident] दो। आपको क्या चाहिए। Staff के लिए, एक छोटा notice. [pause] [confident] तीन। Facts. कल से, store, दस बजे की जगह, साढ़े नौ बजे खुलेगा। [pause] [confident] चार। Format. सिर्फ़ तीन lines. और पाँच। Language. आसान Hinglish, जैसे हम team से बात करते हैं।"
+  },
+  "ai2": {
+   "voice": "puSx6jKmsrGQMNOlBw1X",
+   "text": "[confident] Team, कल से store, साढ़े नौ बजे खुलेगा। Please, सवा नौ बजे तक पहुँचिए। कोई problem हो, तो आज ही बताइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] और पहला जवाब, final नहीं होता। हरप्रीत ने फिर लिखा। इसे थोड़ा और friendly बनाइए। और आख़िरी line, उन्होंने ख़ुद जोड़ी। [pause] [warmly] इस बार, notice सबने पढ़ा। और अगली सुबह, सवा नौ बजे, पूरी team वहाँ थी।"
+  },
+  "harpreet2": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[warmly] कल की चाय, मेरी तरफ़ से।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] Sir, आप तो बीस साल से, यही कर रहे हैं। नए लोगों को, काम समझाना।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपनी एक कमज़ोर request चुनिए। उसे, तीन बार improve कीजिए। और हर बार, पाँचों बातें check कीजिए। [pause] [warmly] AI बदला नहीं था। सिर्फ़ सवाल, बेहतर हुआ था।"
+  }
+ },
+ "sfx": {
+  "pagedrop": {
+   "text": "one sheet of paper is pinned on a notice board, close, no voices",
+   "seconds": 0.8
+  },
+  "teacups": {
+   "text": "several tea glasses are placed on a tray, light clinks, close, no voices",
+   "seconds": 1.2
+  }
+ },
+ "music": {
+  "fourwords": {
+   "text": "Instrumental, no vocals. A senior man and a new machine: gentle bassoon, pizzicato, light brushes, in C major, 90 bpm. Dry humour, respectful, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 46
+  },
+  "firstday": {
+   "text": "Instrumental, no vocals. A good memory becomes a method: plucked strings, soft claps, warm bass, in G major, 102 bpm. Clear and friendly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 52
+  },
+  "morningtea": {
+   "text": "Instrumental, no vocals. A team arrives early and smiles: acoustic guitar, light hand percussion, warm strings, in G major, 92 bpm. Bright morning, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}
