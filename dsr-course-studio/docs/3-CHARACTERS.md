@@ -81,8 +81,8 @@ only ever a hand or a back, never one of the cast.
 - **Ritu** found a fourth hook with a black dot in trial room 3. Sneha does not know it.
 
 ## New facts from "Jewellery: Sell With Trust" (looks in `kit/jewkit.py`)
-- **Bua ji** (`bua`, voice `wSMP2ehaozb5I36yi8vg`): Nandini's husband's aunt. Glasses on a chain, jasmine in her bun, pink and orange, a gold laddoo box under her arm. Loud and warm, reads everything aloud, says sorry in front of the whole family. She also comes along when Gopal ji's daughter chooses her necklace.
-- **Nandini** (`nandini`, voice Aisha, the same as `bride`): Desai ji's daughter, married a few weeks ago. Her 750 ring is from her father.
+- **Bua ji** (`bua`, voice `wSMP2ehaozb5I36yi8vg`): Gopal ji's sister, so Nandini's husband's aunt: Gopal ji, Savitri ji, Meenal, Nandini and Bua ji are one family. Glasses on a chain, jasmine in her bun, pink and orange, a gold laddoo box under her arm. Loud and warm, reads everything aloud, says sorry in front of the whole family. She wants the heavy necklace.
+- **Nandini** (`nandini`, voice Aisha, the same as `bride`): Desai ji's daughter, married a few weeks ago into Gopal ji's family. Her 750 ring is from her father.
 - **Lata ma'am** (`lata`, voice `BXUKIxoBpejOSibmBoGx`): retired maths teacher, silver bun, blue dupatta, a red pen in her brown bag. "Steps, kahaan hain?"
 - **Gopal ji** (`gopal`, 25 years younger `gopaly`; voice `uCVuFBGRrzqvWHmnQmVG`): has a dairy that began with two cows. White kurta, orange cloth round his neck, moustache. A jeweller once asked him "Paise hain?". Wrote his first cheque with us.
 - **Savitri ji** (`savitri`, at the wedding `savitriw`, young `savitriy`; voice `q1RcEXDXpiVKpD9oeCVh`): his wife, the cloth over her hair. Sold her necklace for the first two cows. Counts everything in cows.

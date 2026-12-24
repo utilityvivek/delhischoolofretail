@@ -49,8 +49,8 @@ record(SLUG, lines, VO, TAG)
 RI, ME, HA, SH, KA, AN = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('ritu', 'meera', 'harpreet', 'sharmaji', 'kavita', 'anjali')]
 SHOTS = [
  # in this store you can read what customers think
- shot({'at': 'a1'}, 'floor3', (1, 1.05), '50% 40%', [st('s1', A('a1', 'सोच', -.10)), st('s2', A('a1', 'दिखाई', -.10)), st('s3', A('a1', 'देती', .05))]),
- shot(A('a2', 'एक', -.35), 'floor3', (1.42, 1.50), '50% 12%', [st('s1', far('a2')), st('s2', far('a2')), st('s3', far('a2'))]),
+ shot({'at': 'a1'}, 'floor3', (1, 1.05), '50% 0%', [SH((far('a1'), 'calm'), (A('a2', pad=-.2), 'ask')), KA((far('a1'), 'calm'), (A('a2', pad=-.1), 'ask')), AN((far('a1'), 'calm'), (A('a2', pad=.0), 'ask')), st('s1', A('a1', 'सोच', -.10)), st('s2', A('a1', 'दिखाई', -.10)), st('s3', A('a1', 'देती', .05))]),
+ shot(A('a2', 'एक', -.35), 'floor3', (1.16, 1.23), '50% 0%', [SH((far('a2'), 'ask')), KA((far('a2'), 'ask')), AN((far('a2'), 'ask')), st('s1', far('a2')), st('s2', far('a2')), st('s3', far('a2'))]),
  # Meera likes the bangles, and says only this
  shot(A('b1', pad=-.90), 'saleM', (1.02, 1.06), '50% 70%', [RI((far('b1'), 'smile')), ME((far('b1'), 'smile'))], fade=True),
  shot(A('b1', 'bangles', -.30), 'banm', (1, 1.06), '50% 50%'),
@@ -76,7 +76,7 @@ SHOTS = [
  shot(A('e5', pad=-.45), 'appa', (1.04, 1.08), '45% 45%', [st('c', far('e5'), A('e5', 'purity', -.12)), st('d', A('e5', 'purity', -.12), A('e5', 'item', -.12)), st('e', A('e5', 'item', -.12), A('e5', 'Details', -.12)), st('x', A('e5', 'Details', -.12))]),
  # why she wanted to know
  shot(A('m2', pad=-1.10), 'merc', (1.02, 1.07), '50% 40%', [ME((far('m2'), 'calm'), (A('m2', 'gold', -.1), 'warm'))], fade=True),
- shot(A('m2', 'Twenty', -.35), 'oldb', (1, 1.07), '50% 50%', [st('d', A('m2', 'नहीं', -.35))], off=True),
+ shot(A('m2', 'Twenty', -.35), 'oldb', (1, 1.07), '50% 50%', [st('d', A('m2', 'नहीं', -.35))]),
  shot(A('m3', pad=-.65), 'merc', (1.06, 1.10), '50% 40%', [ME((far('m3'), 'sad'), (A('m3', 'पर', -.1), 'warm'))]),
  shot(A('i4', pad=-.45), 'ritc', (1.04, 1.08), '50% 40%', [RI((far('i4'), 'sad'), (A('i4', 'आपको', -.1), 'warm'))]),
  shot(A('i4', E, .12), 'saleM', (1, 1.03), '55% 40%', [RI((far('i4'), 'warm'), (A('i4', E, .5), 'smile')), ME((far('i4'), 'warm'), (A('i4', E, .45), 'smile')), st('ok', A('i4', E, .45))]),
