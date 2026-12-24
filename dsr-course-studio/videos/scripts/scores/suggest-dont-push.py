@@ -3,6 +3,7 @@
 Music and effects: ElevenLabs. When Himani asks "Maine, is mark ke baare mein, kuch poocha tha?" the music stops at once; it comes back when he sees who she is."""
 from mixkit import Mix
 m = Mix("suggest-dont-push", 5.4, shared=("one-step-routine", "skin-and-shade-basics", "three-minute-consultation", "gold-in-plain-words", "silver-diamonds-stones", "show-the-hallmark", "explain-every-line", "weddings-and-families", "handover-at-billing", "specs-into-benefits")); S, E, W, bed, hit, tune = m.S, m.E, m.W, m.bed, m.hit, m.tune
+def hit(n, t, peak=-26, **k): m.hit(n, t, peak, **({'dur': .22, 'fout': .12, **k} if n == 'tick' else k))   # "tick" in the library is a clock that runs for ten seconds: we take one tick
 def last(name, a, dB, full, **k): end = m.total - .05; tune(name, a, end, dB, max(0, full - (end - a)), fout=.8, **k)
 bed('beautystore', .1, E('n1', .1), -47, fin=.2, fout=.15); bed('beautystore', S('h3', -.6), S('b3', -.4), -48, fin=.4, fout=.3); bed('beautystore', S('n3', -.5), m.total - .5, -47, fin=.5)
 hit('glovebag', S('b1', -.9), -26); hit('sportsbag', W('b1', 'Tracksuit', -.3), -28)
