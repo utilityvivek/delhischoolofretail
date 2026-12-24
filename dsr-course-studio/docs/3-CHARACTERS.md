@@ -68,3 +68,14 @@ only ever a hand or a back, never one of the cast.
 - **Kavita** works on the helpline of an EMI company (`kavh`: with a headset; the room is `office_()`). She knew the processing fee all the time. Her new TV went dark for five days; Ritu was the first one who asked "Company ne, kya kaha?"
 - **Ritu** says all five numbers of an EMI before the bill, and calls back at 12 when she has said 12.
 
+
+## New facts from "Fashion: Fitting Room to Billing" (looks in `kit/faskit.py`)
+- **Tara** (`tara`, voice Sia `KYiVPerWcenyBTIvWbfY`): her first job. Bob, round glasses, badge "Tara". Did not like to count clothes in front of customers; took a jacket back and looked only at the price tag. She learns by saying things aloud.
+- **Desai ji** (`desai`, in the wedding shirt `desaiw`, 30 years younger `desaiy`; voice Nazir `iLpGCYkFnnGoa4bBSlqm`): cannot see, dark round glasses, white hair. Checked cloth in a textile mill for 30 years. His daughter (`bride`, voice Aisha `mg9npuuaf8WJphS6E0Rt`) has just married.
+- **Master ji** (`master`, voice Raju `zT03pEAEi0VHKciJODfn`): the tailor of the store, grey hair, moustache, green shirt, a yellow tape round his neck. Folds cloth in and never cuts it, so there is always a way back. Works until midnight when somebody promises "kal".
+- **Raghav** (`raghav`, with the jacket `raghavj`; voice Laksh `X0Kc6dUd5Kws5uwEyOnL`): looking for his first job; bought the same navy jacket twice.
+- **Arjun** cannot tell red from green, since childhood; at college the class laughed, Rohit loudest. He owns nine white shirts (`arjunw`) and since then one navy jacket (`arjunj`). **Sneha** got the Best Nurse Award (`snehaa`). Rohit and Arjun wear one red and one green sock each on purpose.
+- **Kavita** cut out every size label because she thought her size was wrong. Since Ritu measured her, she leaves them in.
+- **Joshi ji**: his left shoulder is lower, from the letter bag. He was called on stage at the post office's function; his coat is blue-grey (`joshif`).
+- **Sunita ji** wears a maroon cardigan under her shawl (`sunitas`, shawl open `sunitao`, before the trial `sunitap`).
+- **Ritu** found a fourth hook with a black dot in trial room 3. Sneha does not know it.

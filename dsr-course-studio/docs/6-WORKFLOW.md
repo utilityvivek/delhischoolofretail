@@ -27,6 +27,8 @@ Screens, papers, labels, signs: HTML in `videos/scripts/three-d/kit/tex-<slug>.m
 - First see what can be used again: `docs/8-SHOT-LIBRARY.md`, then `bash tools/reuse.sh <slug> cash-and-suspect-notes/harsolo ...`.
 - `bash tools/draft.sh <kit name> shot1 shot2 ...` (four at a time, 15 s each). Look at **every** draft. Fix. Draft again.
 - Full quality in the background, two lanes: `bash tools/lane.sh <kit name> <slug> a people1 people2 ...` and `... b closeup1 closeup2 ...`. 30 to 60 minutes.
+- A whole course at once: write one line `kit slug shot` per set-up into `work/photo.txt` (two lines `END` at the bottom) and start `nohup bash tools/photoqueue.sh 1 &` and `... 2 &`. Two photographs run all the time and you edit the lessons meanwhile. About 2 minutes a set-up. While the drafts of other lessons run, everything is slower: do the drafts first.
+- `bash tools/draftst.sh <kit name> shot:state shot:state ...` drafts one state of a set (a card with the second line lit, a jacket with the stain). A state that nobody has drafted is a state that nobody has seen.
 - `bash tools/soften.sh <slug> <shot> <hand>` for hands that move over a table.
 
 Things to know about the kit:
