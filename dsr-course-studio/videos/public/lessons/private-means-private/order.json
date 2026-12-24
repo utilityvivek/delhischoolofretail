@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] कल रात तक, इस trial room में, three hooks थे। [pause] [serious] आज सुबह, four हैं। [pause] [calm] ऋतु ने, room की check sheet, फिर से देखी। Hooks, three। उसने, दोबारा count किया। Four। [pause] [calm] नया hook, बाकी hooks जैसा ही था। बस, उसके बीच में, एक छोटा सा, black dot था। [pause] [warmly] Sunday था। बाहर, queue लगी थी। और सबसे आगे, स्नेहा थी।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[calm] Excuse me। यह room ख़ाली है। क्या मैं, जा सकती हूँ? [pause] [calm] मैं, twenty minute से, wait कर रही हूँ। Reason क्या है?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] ऋतु के mind में, पहला idea यह आया। Hook को हटाकर, फेंक देती हूँ। किसी को, पता भी नहीं चलेगा। [pause] [serious] पर तब, यह भी, कभी पता नहीं चलता, कि वह hook, किसने लगाया।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Sorry, ma'am। यह room, अभी बंद है। [pause] [calm] Room में, एक problem है, ma'am। दूसरा room, मैं अभी, check करके देती हूँ।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] कुछ भी मिले, तो three काम कीजिए। Room, बंद कीजिए। उस चीज़ को, touch मत कीजिए। और manager, और police को, call कीजिए। One, one, two। [pause] [serious] Trial room में, किसी woman को छुपकर देखना, या record करना, crime है। Section seventy-seven, Bharatiya Nyaya Sanhita। पहली बार में ही, one से three years की jail, और fine। [pause] [confident] इसलिए, हर room को, opening पर, और दिन में कई बार, check कीजिए। Curtain में gap। Extra hook। दीवार में hole। और कोई भी device। [pause] [confident] Trial rooms के पास, phone भी नहीं। आपका भी नहीं। [pause] [confident] और curtain, ख़ुद कभी मत हटाइए। पहले knock कीजिए, और जवाब का wait कीजिए। [pause] [confident] आज, supervisor के साथ, एक trial room का, पूरा check कीजिए। और hooks count करके, sheet पर लिखिए।"
+  },
+  "harpreet": {
+   "voice": "jY0hmAM0C7rB85PzKWFO",
+   "text": "[calm] ऋतु जी, आपने, उसे touch किया? [pause] [warmly] बहुत सही किया। Police, आ रही है।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[calm] नहीं, sir।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] देव, सिर्फ़, घर का message पढ़ रहा था। पर अंदर, customer को यह, कैसे पता? [pause] [warmly] स्नेहा को, आज तक नहीं पता, कि उस दिन, ऋतु ने उसे, किस चीज़ से बचाया।"
+  },
+  "sneha2": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[calm] अगली बार, please, सारे rooms, खुले रखिए।"
+  },
+  "ritu3": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] जी, ma'am।"
+  }
+ },
+ "sfx": {
+  "roomlock": {
+   "text": "A small door latch is closed firmly and a key turns once, close, quiet store, no voices",
+   "seconds": 1.3
+  },
+  "knock2": {
+   "text": "Two gentle polite knocks on a thin wooden panel, close, no voices",
+   "seconds": 1.0
+  },
+  "pocketphone": {
+   "text": "A phone is put into a trouser pocket, soft fabric sound, no voices",
+   "seconds": 0.9
+  }
+ },
+ "music": {
+  "onemorehook": {
+   "text": "Very quiet, attentive, uneasy instrumental, not horror: one small thing is different this morning, E minor, 70 bpm. Low soft pulse, single felt piano notes, held viola. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  },
+  "closetheroom": {
+   "text": "Firm, calm, serious and clear instrumental: do the right three things, E minor to G major, 90 bpm. Muted guitar pulse, soft low drums, warm cello, marimba. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 86
+  },
+  "neverknows": {
+   "text": "Warm, modest, quiet finale: she protected somebody who will never know, G major, 68 bpm. Felt piano, nylon guitar, soft strings. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 32
+  }
+ }
+}

@@ -11,6 +11,7 @@ def jph(): phoneshot(JO, dict(b='m3_b', c='m3_c', m='m3_m', r='m3_r'), 'm3_s', l
 def c3(): cardset(['c3_1', 'c3_2', 'c3_3'], .84, 1.0, 'abc', .22)
 def t3(): cardset(['t3_1', 't3_2', 't3_3'], .84, 1.0, 'abc', .22)
 def low(): s = S_(); counter_(); bphone((-.62, -.85, TOP), 'c11_bl', 2.0, 8); c = stand('q3', 'q3_1', 1.3, .52, (.62, -.95, TOP), -8, -6, .7); look((0, -4.7, .74), (0, -1.0, .19), 41, (0, -1.0, .3), 3.2); s.background(1920); s.gone = K_(c.parent); showing(s, None, q=set()); s.run(ONLY)
+def endq(): s = S_(); counter_(); bphone((-.62, -.85, TOP), 'm2_0', 2.0, 8); c = stand('q3', 'q3_1', 1.3, .52, (.62, -.95, TOP), -8, -6, .7); look((0, -4.7, .74), (0, -1.0, .19), 41, (0, -1.0, .3), 3.2); s.background(1920); s.run(ONLY)
 def plan(): paper_('pl3_0', p1='pl3_1', p2='pl3_2', p3='pl3_3')
 # ---- people
 HIDE = ((.16, .40, -.34), (-.95, .05, -.10), (0, 1, .1), 'relax')   # hands behind the back
@@ -20,4 +21,4 @@ def josc(): close_(JO, ('calm', 'warm', 'smile', 'sad', 'ask'))
 def devc(): close_(DE, ('warm', 'smile', 'calm'))   # people from "Repeat Customers", only bg is new
 def homv(): # he sends his first message
     s = S_(); jhome(); studio((0, 0, 1.2), .95); a = person(JO, (-.30, 0, 0), 4, arms=(SPK, 'down')); holdphone(a, SPK, 'm3_r'); a['down'] = .3; box('ct', (12, 1.1, .09), (0, -1.0, TOP - .045), oak('oakj', '#7A5236', '#9A6E4C', '#8A6040'), .02); cup((.86, -.98, TOP), '#F1EDE2', 1.25); look((0, -8.6, 1.32), (.06, 0, .82), 58, (-.2, -.45, 1.3), 1.6); s.background(1920); s.person(a, True, ('smile', 'warm', 'calm')); s.run(ONLY)
-{f.__name__: f for f in (dph, jph, c3, t3, low, plan, saleJ, saleK, josc, devc, homv)}[ID]()
+{f.__name__: f for f in (dph, jph, c3, t3, low, endq, plan, saleJ, saleK, josc, devc, homv)}[ID]()

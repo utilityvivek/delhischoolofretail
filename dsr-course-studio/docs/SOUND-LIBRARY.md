@@ -2,6 +2,18 @@
 
 In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` and `hit("name", ...)`. Written by `tools/library.py`.
 
+## a-demo-that-works
+
+- music **perfectdemo** (44 s): Fast, clever, slightly breathless instrumental for a young salesman who shows everything, D major, 118 bpm. Pizzicato, muted electric guitar plucks, claps, glockenspiel, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **cannotuse** (36 s): Quiet, honest instrumental: an old postman puts a phone back, B minor, 66 bpm. Soft harmonium, felt piano, one low cello note, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **handsbehind** (60 s): Light, patient, playful instrumental: hands behind the back, D major, 96 bpm. Plucked strings, marimba, soft claps, bansuri phrases, warm bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **daak** (36 s): Moving, joyful finale: a retired postman sends his first message, D major, 86 bpm. Bansuri and santoor melody, bicycle bell once at the start, piano, warm strings growing, soft dholak. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **screentap**: Fast finger taps and swipes on a phone screen, eight quick soft taps, close, dry, no voices
+- effect **softtap**: One slow careful fingertip tap on a phone glass screen, close, dry, no voices
+- effect **micon**: A gentle short phone sound: voice recording starts, one soft friendly tone, no voices
+- effect **messagein**: A soft friendly message notification on a phone, two warm notes, no voices
+- effect **cloth**: A soft cloth wipes a phone screen twice, close, dry, no voices
+
 ## add-ons-that-help
 
 - music **firststage** (40 s): Tender, hopeful, slightly nervous instrumental, D major, 84 bpm. Felt piano, soft nylon guitar, light glockenspiel, warm low bass, a hint of sitar. A mother prepares for her small daughter's first dance on a stage. Starts immediately at full level, no silent intro. Restrained, elegant. Leaves room for a speaking voice. No vocals.
@@ -11,6 +23,30 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **recbeep**: A small digital camera record button pressed, one soft click and one short gentle beep, close, dry
 - effect **applause**: Warm applause of parents in a small school auditorium, starts at once, natural, no shouting, no words, no music, fading at the end
 - effect **torchclick**: A small metal torch switch pressed once, one short soft click, close-mic, dry
+
+## alterations-and-promises
+
+- music **kalmiljaayega** (48 s): Night mood that becomes light and busy: a promise is made too quickly, C major, 96 bpm. Soft clockwork pizzicato like a sewing machine, muted guitar, clarinet very soft, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **foldednotcut** (34 s): Quiet, worried, then hopeful instrumental, A minor to C major, 72 bpm. Felt piano, soft cello, one warm harmonium chord. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **slipcomplete** (84 s): Orderly, warm, optimistic instrumental like careful stitching, C major, 98 bpm. Marimba, plucked strings, soft claps, round bass, a gentle ending in which everybody goes home. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **sewing**: An old sewing machine runs at night in a quiet room: steady stitching for four seconds, stops, then runs again, close, warm, no voices
+- effect **pinsleeve**: A small tailor pin is pushed into thick fabric, tiny soft sound, close, no voices
+- effect **sewstop**: A sewing machine slows down and stops, one soft click of a small lamp switch, no voices
+- effect **steampress**: A tailor steam iron presses a wool sleeve once, short soft hiss, no voices
+
+## ask-before-you-explain
+
+- music **fifteenminutes** (46 s): Bright, slightly too eager instrumental for a proud young salesman who explains everything, D major, 108 bpm. Pizzicato strings, marimba, hand claps, light santoor, a playful curious note that never resolves. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **threelayers** (40 s): Quiet, worried night instrumental, B minor, 70 bpm. Soft felt piano, one low cello line, a slow clock-like pluck, much space. Human, never dramatic, no drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **cakenight** (34 s): Tender, hopeful instrumental: a helpful idea at night, B minor opening into D major, 76 bpm. Piano, warm strings, a small santoor figure. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **fourquestions** (46 s): Clear, light, friendly instrumental for four simple questions, D major, 100 bpm. Plucked strings, marimba, soft claps, warm bass, a little santoor. Tidy and confident. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **cakeorder** (34 s): Warm, smiling finale, D major, 88 bpm. Santoor melody, piano, warm strings, soft dholak, a charming light ending. Starts immediately. Leaves room for a speaking voice. No vocals.
+- effect **fridgeopen**: A large refrigerator door opens: soft rubber seal pop, quiet, close, dry, then a faint hum, no voices, no music
+- effect **fridgeclose**: A large refrigerator door closes softly: rubber seal thud, close, dry, no voices
+- effect **electronicsstore**: Quiet modern electronics store in a mall, soft air conditioning, faint hum of appliances, very distant footsteps, no voices, no music, steady
+- effect **storenight**: Large electronics store after closing time at night, almost silent, low refrigerator hum, one far away shutter, no voices, no music, steady
+- effect **shelfout**: A glass refrigerator shelf is slid out of its rails and put down gently, close, dry, no voices
+- effect **cakeput**: A heavy cake board is put down carefully on a glass shelf, soft, close, no voices
 
 ## billing-counter
 
@@ -55,6 +91,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **tiffin**: A small empty steel lunch box closed gently, one light metallic clink, close-mic
 - effect **lightsoff**: Store lights switched off one row after another, three soft heavy clicks with a faint hum fading out
 
+## complete-the-look
+
+- music **ninewhites** (44 s): Teasing, bouncy, friendly instrumental for two old friends, F major, 112 bpm. Upright bass, pizzicato, muted trumpet very soft, finger snaps, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **showdont** (66 s): Warm, confident, stylish instrumental: showing one piece that completes the look, F major, 100 bpm. Rhodes piano, clean electric guitar, soft snaps, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **twosocks** (38 s): Happy, tender finale for two friends with the same funny socks, F major, 96 bpm. Whistle very soft, ukulele, piano, light claps, warm strings. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **jacketon**: A jacket is laid over a shirt and smoothed once with a hand, soft fabric, close, no voices
+- effect **classlaugh**: A classroom of young students laughs in the distance, short, muffled like an old memory, fading, no words
+- effect **smallhall**: A small hospital function hall after an award ceremony, soft happy murmur without words, glasses, no music
+
 ## customers-who-compare
 
 - music **alwayssecond** (46 s): Nostalgic, gentle, bittersweet instrumental about a boy who is always compared with somebody else, D minor moving to F major, 86 bpm. Solo clarinet with a simple melody, nylon guitar, soft pizzicato cello, felt piano, light brushes. A small smile and a small sting at the same time. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.
@@ -63,6 +108,56 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **spkon**: A small portable speaker is switched on: one soft button click, then a short warm two-note start-up chime, close, clean, no voices
 - effect **mall**: Quiet shopping mall corridor on a weekday, soft distant footsteps and very low far away murmur, no clear words, no music, steady
 - effect **trophyput**: A small metal trophy cup is placed on a wooden shelf, one soft bright metallic clink, close, dry, no voices
+
+## emi-without-surprises
+
+- music **nocostzero** (44 s): Light, friendly, slightly too happy shop instrumental, D major, 104 bpm. Pizzicato, glockenspiel, ukulele, soft claps, santoor sparkle. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **zerowasnot** (44 s): Quiet, disappointed, polite instrumental, B minor, 68 bpm. Felt piano, low clarinet, one soft cello line, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **fullamount** (62 s): Clear, honest, tidy instrumental for five simple numbers, D major, 100 bpm. Plucked strings, marimba, warm bass, soft claps, a little santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **firsttimeheard** (34 s): Smiling, surprised finale, D major, 92 bpm. Clarinet and santoor melody, pizzicato, warm strings, soft dholak, a light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **calcbeep**: Five quick soft key presses on a desk calculator, close, dry, no voices
+- effect **papersheet**: One sheet of paper is laid on a wooden counter and turned around, close, dry, no voices
+- effect **headsetring**: A soft call centre ringtone in a headset, one gentle double tone, no voices
+- effect **helplineroom**: Quiet call centre room tone: soft air conditioning, distant keyboards, no clear voices, steady, seamless loop
+
+## fabric-in-your-hand
+
+- music **priceandbrand** (36 s): Light, confident, slightly too clever instrumental for a young salesman who knows every price, D major, 108 bpm. Muted guitar, pizzicato, soft claps, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **eyesclosed** (78 s): Sensitive, curious, warm instrumental: learning with closed eyes and fingertips, D major, 88 bpm. Kalimba, santoor touches, soft hand percussion, warm bass, gentle nylon guitar. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **bidaai** (44 s): Tender Indian farewell instrumental: a daughter leaves home after her wedding and hugs her father, D major with one minor turn, 66 bpm. Soft bansuri, felt piano, warm strings growing gently, a far shehnai at the end. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **clothtouch**: Fingers rub a piece of cotton cloth slowly between them, very close, soft dry fabric sound, no voices
+- effect **canetap**: A light walking cane taps twice on a smooth store floor, soft, no voices
+- effect **weddingfar**: An Indian family home after a wedding, evening: very soft distant shehnai, quiet anklets, soft air, no voices
+- effect **textilemill**: A textile mill far away: many weaving looms clacking softly in rhythm, distant, no voices
+
+## fashion-second-item
+
+- music **silentseller** (48 s): Witty, elegant, slightly mysterious instrumental about a perfect salesman who never says a word, A minor turning to C major, 108 bpm. Upright bass and finger snaps, muted trumpet far away, vibraphone, light brushed drums. Stylish like a shop window, curious, never comic. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **onequestion** (44 s): Clear, friendly, tasteful modern instrumental for choosing clothes in three steps, F major, 100 bpm. Clean electric guitar, vibraphone, warm electric piano, round upright bass, light brushes. Confident, helpful, light. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **inthemirror** (48 s): Warm, uplifting Indian acoustic instrumental about a young woman who recognises herself in the mirror before her first interview, D major, 88 bpm. Felt piano and nylon guitar play one simple hopeful melody, bansuri answers, soft strings open wide and proud in the second half, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Sincere, never heavy. No vocals.
+- effect **curtainopen**: A heavy fabric fitting room curtain slides open on metal rings along a rail, one smooth pull, close, dry, no voices
+- effect **fashionstore**: Quiet clothing store in a mall, soft air conditioning, distant footsteps on a wooden floor, clothes hangers now and then very far away, no clear words, no music, steady
+- effect **seaside**: Sunny Indian seaside city, gentle waves, light warm wind, one distant scooter, no voices, no music
+- effect **fabric**: A jacket is put on, soft cotton fabric rustle, one gentle pull at the collar, close, dry, no voices
+
+## fit-and-size
+
+- music **helpingloud** (34 s): Busy, cheerful store instrumental with one shy note, G major, 104 bpm. Pizzicato, light guitar, soft claps, gentle marimba. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **measuretwice** (74 s): Respectful, calm, clear instrumental: measuring with a tape, step by step, G major, 92 bpm. Warm muted guitar, soft marimba, light brushes, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **labelstays** (38 s): Quiet, relieved, warm finale: she does not cut the label this time, G major, 70 bpm. Felt piano, nylon guitar, soft strings growing a little, bansuri at the end. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **snip**: Small scissors cut a tiny fabric label, two crisp close snips, no voices
+- effect **scissorsput**: A pair of small metal scissors is laid gently on a wooden counter, no voices
+- effect **tapemeasure**: A soft tailor measuring tape is pulled out and slides over fabric, close, dry, no voices
+- effect **hangerrail**: One wooden clothes hanger is hung on a metal rail, one light clack and a tiny slide, no voices
+
+## fitting-room-is-the-sale
+
+- music **firstweek** (40 s): Shy, light, hopeful instrumental for a girl in her first week at work, A major, 100 bpm. Pizzicato, glockenspiel, nylon guitar, soft shaker. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **sevenofeight** (30 s): Small, quiet, suspended instrumental: something is missing and she must not say it wrong, A minor, 72 bpm. Soft plucked bass, felt piano drops, one held string. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **roomready** (80 s): Clear, quick, friendly instrumental: five steps in a fitting room, A major, 106 bpm. Marimba, claps, warm bass, muted guitar, happy ending with a small smile. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **countpen**: A pencil ticks a paper sheet twice, close, dry, no voices
+- effect **hangersmany**: Eight clothes on hangers are hung on a metal rail one after the other, light clacks, no voices
+- effect **shawl**: A soft wool shawl is opened with one gentle fabric movement, close, no voices
 
 ## friend-to-supervisor
 
@@ -74,6 +169,16 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **cupdown**: A ceramic tea cup set down gently on a wooden table, one soft clink
 - effect **lockerdoor**: A small metal locker door closes softly in a quiet staff room, close-mic
 
+## handover-at-billing
+
+- music **somebodysletter** (50 s): Curious, quiet, slightly melancholic instrumental: a letter in the wrong pocket, D minor, 84 bpm. Nylon guitar, celesta, soft plucked bass, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **fifteenseconds** (62 s): Clear, neat, positive instrumental: a good handover in fifteen seconds, F major, 104 bpm. Marimba, muted guitar, claps, warm bass, a small clock-like tick. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **thistime** (44 s): Hopeful, warm finale: a young man buys his jacket back before the big day, F major, 82 bpm. Piano, nylon guitar, strings growing gently, soft light drums at the end. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **foldjacket**: A jacket is folded carefully on a wooden counter, two soft fabric movements and one pat, close, no voices
+- effect **runin**: Quick footsteps come into a quiet store and stop, slightly out of breath, no words
+- effect **letteropen**: A folded paper letter is taken out of a fabric pocket and unfolded, close, no voices
+- effect **sectick**: A stopwatch ticks softly for four seconds, close, clean, no voices
+
 ## its-too-expensive
 
 - music **tooquick** (46 s): Light, warm, gently curious instrumental, A minor moving to C major, 92 bpm. Soft marimba, muted nylon guitar, pizzicato cello, light brushes, upright bass. A polite person with a good heart answers too quickly. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.
@@ -83,6 +188,17 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **coinspour**: A small handful of coins poured out of a clay pot onto a wooden counter, short, close, dry, no voices
 - effect **hospital**: Quiet hospital corridor in the middle of the night, very soft room tone, one gentle distant monitor beep now and then, no voices, no footsteps
 
+## loyalty-programme
+
+- music **postman** (50 s): Light, nostalgic, gently smiling instrumental about a retired Indian postman and his old bicycle, G major, 100 bpm. A small harmonium and a mandolin share one simple walking melody that is easy to remember, nylon guitar, pizzicato strings, upright bass, light brushes. Curious and warm, a little funny, never comic. Starts immediately at full level, no silent intro. Even energy, elegant. Leaves room for a speaking voice. No vocals.
+- music **askfirst** (48 s): Clear, friendly, respectful modern instrumental for an explanation in three steps, D major, 98 bpm. Clean muted electric guitar, marimba, warm electric piano, round upright bass, light brushed drums. Somebody asks politely and waits for the answer. Starts immediately at full level, no silent intro. Even energy, confident, calm. Leaves room for a speaking voice. No vocals.
+- music **rightname** (48 s): Warm, tender Indian acoustic instrumental about a lonely old man who is remembered on his birthday, G major, 82 bpm. Harmonium and felt piano begin with one simple walking melody, nylon guitar and mandolin answer, soft strings open up wide and happy in the second half, one clear happy final chord. Starts immediately at full level with the melody, no silent intro. Intimate, hopeful, never heavy. No vocals.
+- effect **phonering**: A mobile phone rings on a wooden counter with a simple soft marimba ringtone and a light vibration, two rings, close, dry, no voices
+- effect **bikebell**: An old bicycle bell rung twice, bright cheerful metallic ring, close, dry, outdoors, no voices
+- effect **supermarket**: Quiet supermarket in the morning, soft refrigerator hum, a distant shopping trolley, very low far away murmur, no clear words, no music, steady
+- effect **shipnight**: Large cargo ship at sea at night, soft waves against the steel hull, one very distant low ship horn, calm, no voices, no music
+- effect **letterbag**: A bundle of paper letters slides into a canvas shoulder bag and the metal buckle closes with one soft click, close, dry, no voices
+
 ## mrp-rounding-discounts
 
 - music **unfair** (50 s): Curious, slightly uneasy, elegant instrumental, D minor, 96 bpm. Pizzicato strings, muted piano, soft bass, a small ticking woodblock. Two things that should be equal are not. Starts immediately at full level, no silent intro. Restrained, premium. Leaves room for a speaking voice. No vocals.
@@ -91,6 +207,19 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **coindrop**: One small light steel coin dropped on a wooden counter, spins briefly and settles, close-mic, quiet room
 - effect **coinput**: A small coin placed gently into an open palm, one tiny soft metallic click
 - effect **restaurant**: Quiet restaurant room tone, soft cutlery and low distant murmur, no clear words, no music
+
+## one-step-routine
+
+- music **hiddenring** (48 s): Tender, curious instrumental: an engagement party and a small secret behind a smile, D major with a hidden minor chord, 92 bpm. Soft piano, light santoor, warm strings, a gentle shaker. Modern Indian feeling, elegant, never sad. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **nightduty** (40 s): Very quiet, intimate night instrumental in a hospital, B minor turning to D major, 66 bpm. Single felt piano notes, soft low cello, a lot of space. Honest and human, never dramatic. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **onestep** (46 s): Clear, light, confident instrumental for three simple ideas, D major, 100 bpm. Plucked strings, marimba, soft claps, warm bass, a little santoor. Friendly and tidy. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **weddingphoto** (46 s): Warm, moving finale of a story: a wedding photograph and two hands that no longer hide, D major, 84 bpm. Santoor melody, piano, warm strings growing slowly, soft dholak far behind, a hopeful open ending. Starts immediately. Leaves room for a speaking voice. No vocals.
+- effect **cameraclick**: One professional photo camera shutter click, close, crisp, dry, no voices, no music
+- effect **party**: Small happy Indian engagement party in a decorated hall, soft distant chatter without clear words, light clinking of glasses, warm room, steady, no music
+- effect **beautystore**: Quiet elegant cosmetics store in a mall, soft air conditioning, very distant footsteps, now and then a tiny glass bottle being put down, no voices, no music, steady
+- effect **hospitalnight**: Hospital ward at night, very quiet, soft air conditioning, one distant slow monitor beep, a far away trolley, no voices, no music, steady
+- effect **handwash**: Hands being washed under a tap in a steel basin: water starts, runs over hands, stops, close, clean, no voices
+- effect **creamcap**: Small plastic cap of a hand cream tube is opened with one soft click, close, dry
 
 ## open-the-counter
 
@@ -114,6 +243,37 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **coin**: Two coins dropping softly into a ceramic jar, close-mic
 - effect **locker**: Metal staff locker door unlatched and swung open, light, close-mic
 - effect **stamp**: Rubber stamp pressed firmly once on paper on a wooden desk
+
+## private-means-private
+
+- music **onemorehook** (46 s): Very quiet, attentive, uneasy instrumental, not horror: one small thing is different this morning, E minor, 70 bpm. Low soft pulse, single felt piano notes, held viola. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **closetheroom** (86 s): Firm, calm, serious and clear instrumental: do the right three things, E minor to G major, 90 bpm. Muted guitar pulse, soft low drums, warm cello, marimba. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **neverknows** (32 s): Warm, modest, quiet finale: she protected somebody who will never know, G major, 68 bpm. Felt piano, nylon guitar, soft strings. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **roomlock**: A small door latch is closed firmly and a key turns once, close, quiet store, no voices
+- effect **knock2**: Two gentle polite knocks on a thin wooden panel, close, no voices
+- effect **pocketphone**: A phone is put into a trouser pocket, soft fabric sound, no voices
+
+## read-the-labels
+
+- music **gatecheck** (44 s): Dry, charming instrumental: a strict and kind security guard at a gate, D major with a wink, 100 bpm. Clarinet, pizzicato, snare brushes like a small march, light harmonium. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **missingmark** (44 s): Quiet investigation instrumental, B minor, 78 bpm. Low plucked bass, soft ticking percussion, felt piano, much space, never scary. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **fivethings** (56 s): Clear, tidy, confident instrumental for a list of five, D major, 102 bpm. Plucked strings, marimba, soft claps, warm bass, a little santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **pressed** (34 s): Smiling morning finale with a small proud march, D major, 96 bpm. Clarinet and santoor melody, pizzicato, brushes, warm strings, a light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **ironput**: An electric iron is put down on a wooden counter, one solid soft sound, close, dry, no voices
+- effect **ironturn**: An electric iron with its cable is turned over in two hands, soft plastic and metal, close, dry, no voices
+- effect **steam**: A steam iron presses a shirt once: soft hiss of steam and a glide over cotton, close, no voices
+- effect **boxstack**: Cardboard product boxes are taken off a shelf and stacked into a carton, three soft thuds, close, dry, no voices
+- effect **badgebeep**: One short friendly beep of an ID card reader at a gate, close, dry, no voices
+
+## repeat-customers
+
+- music **sundays** (48 s): Light, curious, warm everyday instrumental about a regular Sunday shopper and a small mystery, F major, 102 bpm. Plucked acoustic guitar and pizzicato strings play a short question and answer melody that repeats, soft shaker, upright bass, a little clarinet. Friendly, slightly playful, never comic. Starts immediately at full level, no silent intro. Even energy, elegant. Leaves room for a speaking voice. No vocals.
+- music **trolleyboy** (40 s): Tender, sincere Indian acoustic instrumental about a young man in a car park who is thanked by name by one kind customer, C major, 80 bpm. Solo bansuri flute and felt piano, nylon guitar, soft warm strings that slowly rise. Touching, hopeful, simple, never sad. Starts immediately at full level with the melody, no silent intro. Leaves room for a speaking voice. No vocals.
+- music **threethings** (44 s): Clear, friendly modern instrumental for an explanation in three small steps, B flat major, 104 bpm. Bouncy muted electric guitar, glockenspiel, warm electric piano, round bass, finger snaps, light brushed drums. Confident, light, organised. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **byname** (52 s): Warm, happy Indian acoustic instrumental for a friendly ending where people greet each other by name, C major, 92 bpm. Nylon guitar, bansuri flute and mandolin share a bright simple melody, claps very soft, strings open wide in the second half, one clear happy final chord. Starts immediately at full level, no silent intro. Joyful, light, sincere. No vocals.
+- effect **trolley**: A metal shopping trolley rolls past on smooth concrete outdoors, light rattle of the wire basket, small wheels, medium close, no voices
+- effect **parking**: Quiet car park in front of a shopping mall in the morning, a few birds, soft distant traffic, light breeze, no clear words, no music, steady
+- effect **cookiepack**: A crinkly cookie packet is placed on a wooden counter, soft foil rustle and one light tap, close, dry, no voices
 
 ## returns-without-a-fight
 
@@ -141,6 +301,18 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **kettleclick**: Electric kettle: water at a gentle rolling boil for one second, then one clear mechanical click as it switches itself off and the bubbling calms down, close-mic, quiet kitchen
 - effect **gasflame**: Small gas stove burner flame, soft steady hiss in a quiet home kitchen, close-mic
 - effect **pencircle**: Ballpoint pen draws one circle on glossy paper, a single slow round stroke, close-mic, dry
+
+## serial-exchange-handover
+
+- music **quickhelp** (40 s): Quick, helpful, light instrumental for an eager young salesman, D major, 112 bpm. Pizzicato, muted guitar plucks, glockenspiel, claps, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **voicesfromsea** (50 s): Tender, wide, quiet instrumental: voice messages from a ship far away, B minor to D major, 64 bpm. Bansuri far away, felt piano, soft warm strings like slow waves. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **threeplaces** (62 s): Careful, clear, optimistic instrumental: checking a number in three places, D major, 98 bpm. Plucked strings, marimba, soft claps, warm bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **twofifteen** (36 s): Quiet, moving finale: a message arrives from the sea at night, D major, 72 bpm. Bansuri and piano melody, slow warm strings growing, santoor stars, no drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **heartstop**: One single very soft low heartbeat-like thump, then nothing, close, dry, no voices
+- effect **sealcut**: A small paper seal on a phone box is cut and the lid lifts with a soft puff of air, close, dry, no voices
+- effect **dialkeys**: Five soft phone keypad tones, one after the other, friendly, clean, no voices
+- effect **printbill**: A small receipt printer prints one short bill and the paper is torn off, close, no voices
+- effect **phoneon**: A new phone switches on: one warm soft rising chime, no voices
 
 ## shelf-ready
 
@@ -180,6 +352,17 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **bottle_open**: Plastic water bottle cap twisted open, small crisp crack, close-mic
 - effect **morning**: Calm outdoor morning ambience in a city, soft birds and very distant traffic, steady
 
+## specs-into-benefits
+
+- music **proudson** (46 s): Proud, bright, slightly funny instrumental: a son shows off in front of his mother, D major, 106 bpm. Pizzicato, clarinet, marimba, light tabla, santoor sparkle. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **didnotunderstand** (40 s): Very quiet, tender instrumental with a small ache, B minor to D major, 68 bpm. Felt piano, soft bansuri far away, one cello note, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **fourburners** (60 s): Warm kitchen instrumental: a clever simple idea grows step by step, D major, 98 bpm. Steel pot percussion, plucked strings, marimba, soft claps, santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **ramfull** (34 s): Loving, smiling finale between a mother and her grown-up son, D major, 82 bpm. Santoor and piano melody, warm strings, soft dholak, homely. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **potput**: A steel cooking pot is put on a gas burner grate, one clean soft metal sound, close, dry, no voices
+- effect **clapmaa**: One elderly woman claps softly and happily four times in a quiet room, close, no voices
+- effect **flameon**: A gas stove burner lights with one click and a soft whoosh, close, dry, no voices
+- effect **cardflip**: One thick paper card is turned over on a wooden counter, close, crisp, dry
+
 ## suggest-the-right-product
 
 - music **unworn** (52 s): Tender, curious instrumental, F sharp minor moving to A major, 80 bpm. Nylon guitar, soft felt piano, light marimba, low warm bass. A gift given with love stays in its box and nobody knows why. Starts immediately at full level, no silent intro. Restrained, elegant, never sad for long. Leaves room for a speaking voice. No vocals.
@@ -188,6 +371,19 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **shoebox**: A cardboard shoe box lid placed slowly on its box and pressed shut, soft cardboard, close-mic, quiet room
 - effect **tapepull**: Adhesive cloth tape pulled off a roll, one short pull, then pressed down by hand, close-mic, dry
 - effect **mallmorning**: Large shopping mall entrance in the morning, very soft distant footsteps and air, calm, no words, no music, steady
+
+## the-right-accessory
+
+- music **fiveaccessories** (46 s): Light, witty, warm instrumental about an old man with his first smartphone and five shiny accessories he does not need, G major with a small question in it, 104 bpm. Pizzicato strings, clarinet, glockenspiel, light acoustic guitar, soft hand percussion. Friendly, never clownish. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **threepercent** (40 s): Tender, slightly tense Indian instrumental: a father waits at night for his daughter's first video call while his battery is running out, D minor, 72 bpm. Felt piano in slow pulses like a clock, one cello line, distant santoor. Quiet, hopeful, fragile. Starts immediately at full level, no silent intro. Leaves room for a speaking voice. No vocals.
+- music **dayone** (42 s): Clear, helpful, optimistic instrumental for a simple checklist, C major, 98 bpm. Clean electric guitar plucks, warm electric piano, round bass, light brushes, small vibraphone answers. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **dinnercall** (44 s): Warm, happy, intimate Indian acoustic instrumental about a father and a daughter in two cities who have dinner together on a video call every day, D major, 86 bpm. Nylon guitar, bansuri with one simple melody, felt piano, soft strings in the second half, one clear happy final chord. Starts immediately with the melody at full level, no silent intro. No vocals.
+- effect **phoneoff**: A smartphone runs out of battery and switches off: one short soft descending electronic tone, then a tiny vibration and silence, close, dry, no voices
+- effect **videoring**: A gentle modern video call ringtone from a phone on a wooden table, two soft marimba phrases, warm, close, no voices
+- effect **homenight**: Quiet Indian home at night, a slow ceiling fan, a very far scooter, one distant dog, no voices, no music, steady
+- effect **mallmorning11**: Entrance of an Indian shopping mall in the morning, sliding glass doors, a few footsteps, light birds outside, no clear words, no music, steady
+- effect **dinnerplate**: A steel plate and a spoon are set down softly on a wooden dining table, close, warm, no voices
+- effect **boxopen**: A new smartphone box is opened slowly, the cardboard lid slides off with a soft air sound, close, dry, no voices
 
 ## trust-your-own-screen
 
@@ -205,6 +401,30 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **mixer**: A small kitchen mixer grinder runs for two seconds and stops cleanly, heard from inside a home kitchen, soft, not harsh, no voices
 - effect **phonebuzz**: A mobile phone vibrating twice on a wooden table, short soft buzz, close, dry, no melody
 - effect **boxput**: A small steel lunch box is put down gently on a wooden shelf, one short soft metallic tap, close, dry
+
+## warranty-and-plans
+
+- music **allcovered** (46 s): Easy, confident, friendly instrumental: old friends joke in a shop, D major, 108 bpm. Acoustic guitar, claps, bass, light tabla, santoor. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **brokenscreen** (46 s): Quiet, sorry instrumental: a friend was wrong, B minor, 70 bpm. Felt piano, soft acoustic guitar, one low cello line, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **fourlines** (58 s): Clear, steady, friendly instrumental for four simple rules, D major, 100 bpm. Plucked strings, marimba, warm bass, soft claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **gullycricket** (34 s): Joyful Sunday cricket finale in a small park, D major, 112 bpm. Dholak, claps, santoor and whistle melody, acoustic guitar, happy and light. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **glasscrack**: A cricket ball hits a flat TV screen indoors: one dull thud and a short crack of glass, close, no voices
+- effect **batball**: A cricket bat hits a leather ball outdoors, one clean crisp knock, a little open air, no voices
+- effect **gullakdown**: A clay money bank full of coins is put down on a wooden table, soft heavy clink, close, no voices
+- effect **parkday**: A quiet neighbourhood park on a Sunday morning: birds, light breeze, far away playing, no clear voices, seamless loop
+- effect **homeday**: Quiet living room in the daytime, soft ceiling fan, faint birds outside, no voices, steady, seamless loop
+
+## when-it-stops-working
+
+- music **rightanswers** (46 s): Dry, ticking, polite instrumental: everybody gives the right answer and nothing happens, D minor with a wink, 96 bpm. Pizzicato, clock-like woodblock, clarinet, soft bass. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **fivedays** (40 s): Quiet instrumental: the answer was here all the time, B minor, 66 bpm. Felt piano, low strings, one soft bansuri phrase, much space. No drums. Starts immediately. Leaves room for a speaking voice. No vocals.
+- music **stayontheline** (64 s): Warm, active, helpful instrumental: somebody finally takes care, D major, 100 bpm. Plucked strings, marimba, warm bass, soft claps, santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **karwadeta** (38 s): Big-hearted, proud but gentle finale of a whole course, D major, 90 bpm. Santoor and bansuri melody, warm strings, dholak, piano, everybody together, a clear ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **storephone**: A desk telephone in a shop rings twice, warm modern ringtone, no voices
+- effect **handsetdown**: A telephone handset is put down on its base, one soft plastic click, close, dry, no voices
+- effect **handsetup**: A telephone handset is picked up from its base, soft plastic click, close, dry, no voices
+- effect **tvon**: A television switches on: a tiny click and a warm soft start-up tone, no voices
+- effect **typing**: Short fast typing on a computer keyboard, eight keys and enter, close, dry, no voices
 
 ## first-customer
 

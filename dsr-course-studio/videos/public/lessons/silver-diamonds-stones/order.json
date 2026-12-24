@@ -1,0 +1,80 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] राघव, Maa को, एक certificate पढ़कर सुना रहा था। [pause] [calm] और third line पर, वह रुक गया। [pause] [warmly] Two दिन पहले, उसकी पहली salary आई थी। और वह, Maa के लिए, एक pendant लेने आया था। [pause] [calm] तारा ने, यह सुना। फिर उसने, pendant का tag देखा। छोटे letters में, वहाँ, कुछ और लिखा था। [pause] [calm] Silver के बारे में, तारा ने, सब कुछ बताया। Diamond के बारे में, कुछ नहीं।"
+  },
+  "raghav": {
+   "voice": "X0Kc6dUd5Kws5uwEyOnL",
+   "text": "[warmly] Maa! आपके लिए, diamond ले रहा हूँ! Real diamond!"
+  },
+  "tara": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[confident] Sir, chain, hallmarked silver की है। यह देखिए, nine twenty-five, और HUID।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] राघव, इतना ख़ुश था। तारा, उस ख़ुशी को, कम नहीं करना चाहती थी। [pause] [calm] और अब, राघव, Maa के सामने, चुप था। [pause] [calm] उसी शाम, उसने, store में phone किया।"
+  },
+  "ragmaa": {
+   "voice": "cfZFkF7j9iAqT22UYROG",
+   "text": "[warmly] क्या लिखा है, बेटा?"
+  },
+  "raghav2": {
+   "voice": "X0Kc6dUd5Kws5uwEyOnL",
+   "text": "[calm] Laboratory-grown diamond। [pause] [calm] Maa, मैंने आपसे, झूठ बोला। और मुझे, पता भी नहीं था। [pause] [calm] Ma'am, यह laboratory-grown diamond, क्या होता है?"
+  },
+  "tara2": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[calm] Sir, natural diamond, ज़मीन से आता है। यह, laboratory में बना है। चमक, वैसी ही है। पर price, अलग है। [pause] [warmly] यह बात, मुझे, bill बनने से पहले, बतानी चाहिए थी। Sorry, sir।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Stone, laboratory-grown है, तो price से पहले बताइए। और पूरा नाम बोलिए, laboratory-grown diamond। Short form नहीं। [pause] [confident] फिर certificate, easy words में पढ़िए। Carat, मतलब diamond का weight। Gold वाला karat, अलग है। वह, purity है। [pause] [confident] Cut, मतलब चमक कितनी अच्छी है। Colour, मतलब diamond, कितना colourless है। Clarity, मतलब, अंदर के marks, कितने कम हैं। [pause] [confident] और silver में, hallmarking, voluntary है। पर hallmark है, तो September twenty twenty-five से, उस पर, HUID भी होता है। [pause] [confident] आज, एक diamond certificate, बोलकर पढ़िए। और हर line का मतलब, easy words में बताइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] राघव ने, Maa से कहा, यह pendant, change कर लेते हैं। [pause] [warmly] और अब, पड़ोस में जो भी पूछता है, Maa, पूरा नाम बताती हैं।"
+  },
+  "ragmaa2": {
+   "voice": "cfZFkF7j9iAqT22UYROG",
+   "text": "[warmly] Diamond, laboratory का हो, या ज़मीन का, बेटा। पहली salary तो, आपकी ही है।"
+  },
+  "ragmaa3": {
+   "voice": "cfZFkF7j9iAqT22UYROG",
+   "text": "[confident] Laboratory-grown diamond है। मेरे बेटे ने, अपनी पहली salary से लिया है।"
+  }
+ },
+ "sfx": {
+  "certunfold": {
+   "text": "A thick folded paper certificate is unfolded once, crisp quality paper, close, dry, no voices",
+   "seconds": 1.2
+  },
+  "chainput": {
+   "text": "A very thin silver chain with a small pendant is laid on velvet, delicate tiny metal sound, very close, no voices",
+   "seconds": 1.0
+  },
+  "eveninghome": {
+   "text": "A small quiet Indian home in the evening: soft ceiling fan, a very distant pressure cooker whistle once, no voices, no music",
+   "seconds": 10
+  }
+ },
+ "music": {
+  "pehlisalary": {
+   "text": "Joyful, proud, light instrumental: a young man buys his mother a gift with his first salary, G major, 104 bpm. Ukulele, santoor, claps, warm bass, glockenspiel. Modern Indian feeling. One small worried note towards the end. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  },
+  "thirdline": {
+   "text": "Quiet, honest, painful but gentle instrumental: a son stops reading, E minor, 66 bpm. Felt piano, one cello line, much space. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  },
+  "easywords": {
+   "text": "Clear, friendly, sparkling instrumental: a certificate in easy words, G major, 98 bpm. Glassy bells, marimba, muted guitar, soft claps, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 66
+  },
+  "pooranaam": {
+   "text": "Tender and proud finale, a mother smiles, G major, 84 bpm. Bansuri melody, nylon guitar, piano, warm strings growing, a charming light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  }
+ }
+}

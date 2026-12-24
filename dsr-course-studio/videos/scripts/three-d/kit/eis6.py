@@ -29,5 +29,12 @@ def rohe(): staff_(RO, ('warm', 'calm', 'smile', 'worry'))   # the-right-accesso
 def rohs(): staff_(RO, ('calm', 'worry', 'sad', 'warm'))   # repeat-customers/rohs, only bg
 def veeh(): # its-too-expensive/veeh in the new home, only bg
     s = S_(); room6('tvcrk'); studio((0, 0, .35), 1.1); a = boy('veerh', (-.42, 0, 0), 10); look((0, -8.6, .48), (.06, 0, -.02), 82, (-.3, -.35, .2), 1.6); s.background(1280); s.person(a, True, ('warm', 'calm', 'smile')); s.run(ONLY)
+def veen(): # the same Veer, his TV works again, only bg
+    s = S_(); room6('tvon'); studio((0, 0, .35), 1.1); a = boy('veerh', (-.42, 0, 0), 10); look((0, -8.6, .48), (.06, 0, -.02), 82, (-.3, -.35, .2), 1.6); s.background(1280); s.person(a, True, ('warm', 'calm', 'smile')); s.run(ONLY)
+HOME = lambda f='tvcrk': (room6(f), area((-2.6, -4.2, 3.2), (0, 0, 1.2), 2.6, 60, '#FFF0DC'))
+def arjh(): close_(AJ, ('calm', 'worry', 'warm'), place=HOME)   # arjc at home, only bg
+def rohh(): s = S_(); HOME('tvon'); studio((0, 0, 1.4)); a = person(RO, (.14, 0, 0), -9); look((0, -8.6, 1.45), (.10, 0, 1.44), 100, (.1, -.45, 1.5), 1.1); s.background(1280); s.person(a, True, ('calm', 'worry', 'sad', 'warm')); s.run(ONLY)   # rohs at home, only bg
+def rohb(): s = S_(); HOME('tvcrk'); studio((0, 0, 1.4)); a = person(RO, (.14, 0, 0), -9); look((0, -8.6, 1.45), (.10, 0, 1.44), 100, (.1, -.45, 1.5), 1.1); s.background(1280); s.person(a, True, ('calm', 'worry', 'sad', 'warm')); s.run(ONLY)   # rohs at home, before the repair, only bg
 def homR(): two_(RO, 'veerh', ('calm', 'sad', 'warm', 'smile'), ('sad', 'calm', 'warm', 'smile'), place=lambda: (room6('tvon'), area((-2.6, -4.4, 3.0), (0, 0, .5), 2.6, 215, '#FFF0DC'), area((3.6, -3.8, 1.4), (0, 0, .4), 2.8, 70, '#DCE8FF')), al=('down', 'down'), ar=('down', 'down'), dx=.98, tgt=.50, lens=54, zr=0.)
-{f.__name__: f for f in (liv, crk, ppr, svc, w6, tim, nob, gul, plan, park, saleA, saleM, arjc, rohe, rohs, veeh, homR)}[ID]()
+def homB(): two_(RO, 'veerh', ('calm', 'sad', 'warm', 'smile'), ('sad', 'calm', 'warm', 'smile'), place=lambda: (room6('tvcrk'), area((-2.6, -4.4, 3.0), (0, 0, .5), 2.6, 215, '#FFF0DC'), area((3.6, -3.8, 1.4), (0, 0, .4), 2.8, 70, '#DCE8FF')), al=('down', 'down'), ar=('down', 'down'), dx=.98, tgt=.50, lens=54, zr=0.)   # before the repair, only bg
+{f.__name__: f for f in (liv, crk, ppr, svc, w6, tim, nob, gul, plan, park, saleA, saleM, arjc, rohe, rohs, veeh, veen, arjh, rohh, rohb, homR, homB)}[ID]()

@@ -1,0 +1,1373 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Gold in Plain Words",
+  "course": "Jewellery",
+  "lessonLabel": "Jewellery: Sell With Trust",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/gold-in-plain-words/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Bua ji": "Dulari Didi",
+  "Nandini": "Aisha",
+  "Dev": "Dev",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "bua": "wSMP2ehaozb5I36yi8vg",
+   "nandini": "mg9npuuaf8WJphS6E0Rt",
+   "dev": "ejEbxInt9RlLEamjv6DW"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "नई bride की ring को, बुआ जी ने, चश्मा लगाकर पढ़ा।",
+   "text": "Nayi bride ki ring ko, Bua ji ne, chashma lagakar padha.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और जो number उन्होंने पढ़ा, उससे, पूरा घर चुप हो गया।",
+   "text": "Aur jo number unhone padha, usse, poora ghar chup ho gaya.",
+   "gap": 0.7
+  },
+  {
+   "id": "k1",
+   "who": "bua",
+   "take": "bua",
+   "say": "Seven fifty? बेटा, gold तो, nine one six होता है। यह तो, कम वाला है।",
+   "text": "750? Beta, gold toh, 916 hota hai. Yeh toh, kam waala hai.",
+   "gap": 0.8,
+   "name": "Bua ji"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह ring, नंदिनी को, उसके papa ने दी थी।",
+   "text": "Yeh ring, Nandini ko, uske papa ne di thi.",
+   "gap": 1.2
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और यही question, उसने, store में भी पूछा था।",
+   "text": "Aur yahi question, usne, store mein bhi poocha tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "n1",
+   "who": "nandini",
+   "take": "nandini",
+   "say": "यह seven fifty, क्या होता है?",
+   "text": "Yeh 750, kya hota hai?",
+   "gap": 0.8,
+   "name": "Nandini"
+  },
+  {
+   "id": "d1",
+   "who": "dev",
+   "take": "dev",
+   "say": "कुछ नहीं, ma'am। सिर्फ़, एक number है।",
+   "text": "Kuch nahi, ma'am. Sirf, ek number hai.",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Dev को, सच में पता नहीं था। और customer के सामने, यह कहने में, उसे शर्म आई।",
+   "text": "Dev ko, sach mein pata nahi tha. Aur customer ke saamne, yeh kehne mein, use sharm aayi.",
+   "gap": 1.0
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "उस शाम, papa ने phone पर पूछा, ring कैसी लगी? नंदिनी ने कहा, बहुत अच्छी।",
+   "text": "Us shaam, papa ne phone par poocha, ring kaisi lagi? Nandini ne kaha, bahut achhi.",
+   "gap": 1.3
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और ring का box, बंद कर दिया।",
+   "text": "Aur ring ka box, band kar diya.",
+   "gap": 0.8
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "अगले दिन, store में, नंदिनी नहीं आई। बुआ जी आईं। लड्डू के box के साथ।",
+   "text": "Agle din, store mein, Nandini nahi aayi. Bua ji aayin. Laddoo ke box ke saath.",
+   "gap": 2.0
+  },
+  {
+   "id": "k2",
+   "who": "bua",
+   "take": "bua2",
+   "say": "बेटा, हमारी बहू को, कम वाला gold, किसने दिया?",
+   "text": "Beta, hamari bahu ko, kam waala gold, kisne diya?",
+   "gap": 0.8,
+   "name": "Bua ji"
+  },
+  {
+   "id": "d2",
+   "who": "dev",
+   "take": "dev2",
+   "say": "मैंने, बुआ जी। उस दिन, मुझे इस number का मतलब, नहीं पता था। और यह बात, मैंने बताई नहीं।",
+   "text": "Maine, Bua ji. Us din, mujhe is number ka matlab, nahi pata tha. Aur yeh baat, maine batayi nahi.",
+   "gap": 1.1,
+   "name": "Dev"
+  },
+  {
+   "id": "d3",
+   "who": "dev",
+   "take": "dev2",
+   "say": "आज, मुझे पता है। क्या मैं, आपका लड्डू का box, use कर सकता हूँ?",
+   "text": "Aaj, mujhe pata hai. Kya main, aapka laddoo ka box, use kar sakta hoon?",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "d4",
+   "who": "dev",
+   "take": "dev2",
+   "say": "इसमें, twenty-four लड्डू हैं। मान लीजिए, सब pure gold हैं। तो यह, twenty-four karat है।",
+   "text": "Ismein, 24 laddoo hain. Maan lijiye, sab pure gold hain. Toh yeh, 24 karat hai.",
+   "gap": 1.2,
+   "name": "Dev",
+   "off": true
+  },
+  {
+   "id": "d5",
+   "who": "dev",
+   "take": "dev2",
+   "say": "अब, twenty-two gold के, और two, दूसरे metal के। यह, twenty-two karat है।",
+   "text": "Ab, 22 gold ke, aur 2, doosre metal ke. Yeh, 22 karat hai.",
+   "gap": 0.8,
+   "name": "Dev",
+   "off": true
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "इसीलिए, twenty-two karat पर, nine one six लिखा होता है। मतलब, हर one thousand parts में, nine hundred sixteen parts, gold।",
+   "text": "Isiliye, 22 karat par, 916 likha hota hai. Matlab, har 1000 parts mein, 916 parts, gold.",
+   "gap": 0.8
+  },
+  {
+   "id": "d6",
+   "who": "dev",
+   "take": "dev3",
+   "say": "और eighteen gold के, six दूसरे metal के। यह, eighteen karat है। Number, seven fifty।",
+   "text": "Aur 18 gold ke, 6 doosre metal ke. Yeh, 18 karat hai. Number, 750.",
+   "gap": 0.8,
+   "name": "Dev",
+   "off": true
+  },
+  {
+   "id": "k3",
+   "who": "bua",
+   "take": "bua2",
+   "say": "तो six लड्डू, कम क्यों कर दिए?",
+   "text": "Toh 6 laddoo, kam kyun kar diye?",
+   "gap": 0.9,
+   "name": "Bua ji"
+  },
+  {
+   "id": "d7",
+   "who": "dev",
+   "take": "dev3",
+   "say": "क्योंकि gold, जितना pure, उतना soft। इस ring में, diamond है। और diamond के लिए, strong gold चाहिए।",
+   "text": "Kyunki gold, jitna pure, utna soft. Is ring mein, diamond hai. Aur diamond ke liye, strong gold chahiye.",
+   "gap": 0.8,
+   "name": "Dev",
+   "off": true
+  },
+  {
+   "id": "k4",
+   "who": "bua",
+   "take": "bua3",
+   "say": "मतलब, यह कम वाली, नहीं है?",
+   "text": "Matlab, yeh kam waali, nahi hai?",
+   "gap": 1.0,
+   "name": "Bua ji"
+  },
+  {
+   "id": "d8",
+   "who": "dev",
+   "take": "dev3",
+   "say": "नहीं, बुआ जी। यह, सही वाली है।",
+   "text": "Nahi, Bua ji. Yeh, sahi waali hai.",
+   "gap": 0.9,
+   "name": "Dev"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Twenty-four karat, nine ninety-five। सबसे pure, और सबसे soft। Coins और bars के लिए।",
+   "text": "24 karat, 995. Sabse pure, aur sabse soft. Coins aur bars ke liye.",
+   "gap": 1.4
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Twenty-three, nine fifty-eight। और twenty-two, nine one six। Plain bangles और necklace के लिए।",
+   "text": "23, 958. Aur 22, 916. Plain bangles aur necklace ke liye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Twenty, eight thirty-three। और eighteen, seven fifty। Diamond वाली jewellery के लिए।",
+   "text": "20, 833. Aur 18, 750. Diamond waali jewellery ke liye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और fourteen, five eighty-five। Light weight, और रोज़ पहनने के लिए।",
+   "text": "Aur 14, 585. Light weight, aur roz pehanne ke liye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e6",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और अगर answer नहीं पता, तो कहिए। Ma'am, मैं अभी पूछकर, आपको बताता हूँ।",
+   "text": "Aur agar answer nahi pata, toh kahiye. Ma'am, main abhi poochkar, aapko batata hoon.",
+   "gap": 1.0
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक colleague को, twenty-two karat और eighteen karat समझाइए। हर एक, twenty seconds में।",
+   "text": "Aaj, ek colleague ko, 22 karat aur 18 karat samjhaiye. Har ek, 20 seconds mein.",
+   "gap": 1.3
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Sunday को, बुआ जी ने, वही ring, पूरे घर के सामने, नंदिनी को पहनाई।",
+   "text": "Sunday ko, Bua ji ne, wahi ring, poore ghar ke saamne, Nandini ko pehnaayi.",
+   "gap": 1.7
+  },
+  {
+   "id": "k5",
+   "who": "bua",
+   "take": "bua4",
+   "say": "Ring में, कुछ कम नहीं था, बेटा। मुझे ही, कम पता था।",
+   "text": "Ring mein, kuch kam nahi tha, beta. Mujhe hi, kam pata tha.",
+   "gap": 1.0,
+   "name": "Bua ji"
+  },
+  {
+   "id": "k6",
+   "who": "bua",
+   "take": "bua4",
+   "say": "और अब, सब लोग, यहाँ देखिए! इस box में, twenty-four लड्डू हैं।",
+   "text": "Aur ab, sab log, yahan dekhiye! Is box mein, 24 laddoo hain.",
+   "gap": 1.3,
+   "name": "Bua ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "buar",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "a1",
+         "w": "चश्मा",
+         "pad": 0.1,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "$end",
+     "pad": 0.15,
+     "shot": "band",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "w": "उससे",
+     "pad": -0.2,
+     "shot": "famh",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "gopal",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "a2",
+         "w": "चुप",
+         "pad": -0.25,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "savitri",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "a2",
+         "w": "चुप",
+         "pad": -0.1,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "meenal",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "a2",
+         "w": "चुप",
+         "pad": 0.05,
+         "m": "calm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nandini",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "a2",
+         "w": "चुप",
+         "pad": 0.2,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "delay": -0.5,
+     "shot": "buar",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "ask"
+        },
+        {
+         "at": "k1",
+         "w": "gold",
+         "pad": -0.1,
+         "m": "stern"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "w": "$end",
+     "pad": 0.1,
+     "shot": "nanh",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nandini",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k1",
+         "w": "$end",
+         "pad": 0.35,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "w": "नंदिनी",
+     "pad": -0.2,
+     "shot": "gift",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "45% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.55,
+     "shot": "saleN",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "48% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nandini",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "b2",
+         "w": "$end",
+         "pad": -0.3,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "n1",
+     "delay": -0.45,
+     "shot": "nans",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nandini",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.45,
+     "shot": "devc",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "d1",
+         "w": "सिर्फ़",
+         "pad": -0.1,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "delay": -0.55,
+     "shot": "devc",
+     "z": [
+      1.05,
+      1.1
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "b3",
+         "w": "सच",
+         "pad": -0.1,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "saleN",
+     "z": [
+      1.06,
+      1.12
+     ],
+     "o": "42% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "nandini",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "ask"
+        },
+        {
+         "at": "b3",
+         "w": "कहने",
+         "pad": 0.0,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b4",
+     "delay": -0.75,
+     "shot": "nanp",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nandini",
+       "moods": [
+        {
+         "at": "b4",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "b4",
+         "w": "कहा",
+         "pad": 0.1,
+         "m": "warm"
+        },
+        {
+         "at": "b4",
+         "w": "$end",
+         "pad": 0.15,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b5",
+     "delay": -0.45,
+     "shot": "boxn",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "seq",
+       "n": "lid",
+       "keys": [
+        {
+         "at": "b5",
+         "w": "बंद",
+         "pad": -0.55,
+         "to": 1,
+         "dur": 1.0
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -1.1,
+     "shot": "devc",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "c1",
+         "w": "नहीं",
+         "pad": -0.1,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "c1",
+     "w": "बुआ",
+     "pad": -0.25,
+     "shot": "saleB",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "55% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "stern"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k2",
+     "delay": -0.45,
+     "shot": "buas",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "k2",
+         "delay": -3,
+         "m": "stern"
+        },
+        {
+         "at": "k2",
+         "w": "किसने",
+         "pad": -0.1,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "delay": -0.65,
+     "shot": "devc",
+     "z": [
+      1.02,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "d2",
+         "delay": -3,
+         "m": "worry"
+        },
+        {
+         "at": "d2",
+         "w": "और",
+         "pad": -0.1,
+         "m": "sad"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "delay": -0.5,
+     "shot": "saleB",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "45% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "d3",
+         "w": "क्या",
+         "pad": -0.1,
+         "m": "warm"
+        }
+       ]
+      },
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "d3",
+         "delay": -3,
+         "m": "stern"
+        },
+        {
+         "at": "d3",
+         "w": "लड्डू",
+         "pad": 0.1,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "delay": -0.75,
+     "shot": "lad",
+     "z": [
+      1,
+      1.02
+     ],
+     "o": "0% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "g24",
+       "on": {
+        "at": "d4",
+        "w": "pure",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d5",
+     "delay": -0.4,
+     "shot": "lad",
+     "z": [
+      1.02,
+      1.03
+     ],
+     "o": "0% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "g24",
+       "on": {
+        "at": "d5",
+        "delay": -3
+       },
+       "off": {
+        "at": "d5",
+        "w": "two",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "g22",
+       "on": {
+        "at": "d5",
+        "w": "two",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.45,
+     "shot": "dots",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "e1",
+        "w": "nine",
+        "pad": -0.1,
+        "n": 2
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d6",
+     "delay": -0.45,
+     "shot": "lad",
+     "z": [
+      1.0,
+      1.02
+     ],
+     "o": "0% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "g22",
+       "on": {
+        "at": "d6",
+        "delay": -3
+       },
+       "off": {
+        "at": "d6",
+        "w": "six",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "g18",
+       "on": {
+        "at": "d6",
+        "w": "six",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k3",
+     "delay": -0.45,
+     "shot": "buas",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "k3",
+         "delay": -3,
+         "m": "ask"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d7",
+     "delay": -0.45,
+     "shot": "soft24",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "seq",
+       "n": "p",
+       "keys": [
+        {
+         "at": "d7",
+         "w": "उतना",
+         "pad": -0.1,
+         "to": 1,
+         "dur": 0.8
+        }
+       ]
+      },
+      {
+       "k": "state",
+       "n": "h",
+       "on": {
+        "at": "d7",
+        "w": "इस",
+        "pad": -0.35
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d7",
+     "w": "diamond",
+     "pad": -0.35,
+     "shot": "ringd",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "k4",
+     "delay": -0.55,
+     "shot": "buas",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "k4",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d8",
+     "delay": -0.45,
+     "shot": "devc",
+     "z": [
+      1.03,
+      1.08
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "dev",
+       "moods": [
+        {
+         "at": "d8",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "d8",
+         "w": "यह",
+         "pad": -0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "delay": -0.7,
+     "shot": "k24",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "e3",
+     "delay": -0.4,
+     "shot": "k22",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "0% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "e4",
+     "delay": -0.4,
+     "shot": "k18",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "0% 50%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "e5",
+     "delay": -0.4,
+     "shot": "k14",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "e6",
+     "delay": -0.5,
+     "shot": "say1",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.7,
+     "shot": "plan",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "state",
+       "n": "a",
+       "on": {
+        "at": "g1",
+        "w": "eighteen",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "state",
+       "n": "b",
+       "on": {
+        "at": "g1",
+        "w": "हर",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "h1",
+     "delay": -0.9,
+     "shot": "ringon",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "55% 45%",
+     "items": [],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "k5",
+     "delay": -0.5,
+     "shot": "buac",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "k5",
+         "delay": -3,
+         "m": "calm"
+        },
+        {
+         "at": "k5",
+         "w": "मुझे",
+         "pad": -0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k5",
+     "w": "$end",
+     "pad": 0.1,
+     "shot": "nanh",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nandini",
+       "moods": [
+        {
+         "at": "k5",
+         "delay": -3,
+         "m": "warm"
+        },
+        {
+         "at": "k5",
+         "w": "$end",
+         "pad": 0.45,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k6",
+     "delay": -0.35,
+     "shot": "buak",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [
+      {
+       "k": "who",
+       "n": "bua",
+       "moods": [
+        {
+         "at": "k6",
+         "delay": -3,
+         "m": "smile"
+        },
+        {
+         "at": "k6",
+         "w": "box",
+         "pad": -0.1,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k6",
+     "w": "$end",
+     "pad": 0.45,
+     "shot": "ladh",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "state",
+       "n": "m",
+       "on": {
+        "at": "k6",
+        "w": "$end",
+        "pad": 1.15
+       }
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

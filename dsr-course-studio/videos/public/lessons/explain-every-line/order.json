@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रोहित का answer, बिल्कुल सही था। [pause] [calm] फिर भी, उसे, zero मिला। [pause] [warmly] लता ma'am, maths की teacher थीं। अब वह, retired हैं। पर red pen, आज भी, उनके bag में रहता है। [pause] [warmly] यह बात, रोहित ने, school में भी, बहुत बार सुनी थी। [pause] [calm] उसे लगता था, इतने सारे numbers से, customer confuse हो जाता है। इसलिए वह, सिर्फ़ total बताता था।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] Ma'am, total, one lakh, forty-four thousand, two hundred rupees।"
+  },
+  "lata": {
+   "voice": "BXUKIxoBpejOSibmBoGx",
+   "text": "[calm] Answer सही होगा। पर steps, कहाँ हैं? [pause] [serious] Scale पर, twelve gram था। यहाँ, ten gram लिखा है। Two gram, कहाँ गए?"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Answer, रोहित के पास था। पर अब वह, answer नहीं, excuse लग रहा था।"
+  },
+  "lata2": {
+   "voice": "BXUKIxoBpejOSibmBoGx",
+   "text": "[calm] मेरी class में, जो step नहीं लिखा जाता था, ग़लती, वहीं मिलती थी। [pause] [calm] मतलब, यह step, मेरे फ़ायदे का था। और आपने, यही नहीं बताया?"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Ma'am, one minute दीजिए। मैं, पूरा solve करके दिखाता हूँ। [pause] [confident] Step one, आज का rate। Twenty-two karat का one gram, twelve thousand rupees। [pause] [confident] Step two, net weight। मतलब, सिर्फ़ gold का weight। Ten gram। [pause] [warmly] बाकी two gram, stones हैं, ma'am। Stones, अलग weigh होते हैं। उन पर, gold का rate नहीं लगता।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Step three, making charge। यहाँ, ten percent। Twelve thousand rupees। [pause] [confident] Step four, stones। अपनी अलग line में। Eight thousand rupees। [pause] [confident] Step five, GST। Three percent। Four thousand, two hundred rupees। [pause] [confident] यह पूरा estimate, लिखकर दीजिए। Bill बनने से पहले। और final bill में, hallmarking charge भी, अलग दिखाइए। [pause] [confident] आज, एक sample estimate, अपने colleague को, line by line समझाइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] लता ma'am ने, फिर red pen उठाया। और रोहित, school के दिनों की तरह, चुप हो गया। [pause] [warmly] रोहित ने, उस page की photo ली। और तुरंत, घर phone किया।"
+  },
+  "lata3": {
+   "voice": "BXUKIxoBpejOSibmBoGx",
+   "text": "[warmly] Ten out of ten। अब, bill बनाइए।"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Maa! Maths में, ten out of ten!"
+  }
+ },
+ "sfx": {
+  "redzero": {
+   "text": "A felt pen quickly draws one round zero and underlines it on paper, close, dry, no voices",
+   "seconds": 1.3
+  },
+  "neckscale": {
+   "text": "A gold necklace is laid gently on the metal plate of a small digital scale, delicate chain sound, then one soft beep, close, no voices",
+   "seconds": 1.6
+  },
+  "penlines": {
+   "text": "A ballpoint pen writes one short line of numbers on paper on a wooden counter, close, dry, no voices",
+   "seconds": 1.8
+  }
+ },
+ "music": {
+  "onlythetotal": {
+   "text": "Light, quick, slightly cheeky instrumental for a fast salesman in front of a strict teacher, C major, 108 bpm. Pizzicato, bassoon, muted guitar, wood block like a ruler on a desk, light tabla. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 42
+  },
+  "stepbystep": {
+   "text": "Orderly, confident, friendly instrumental: a sum is solved line by line, C major, 98 bpm. Marimba, muted guitar, soft claps, round bass, a small bell at the end of phrases. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 70
+  },
+  "tenoutoften": {
+   "text": "Warm, happy, boyish finale: a grown man gets full marks from his teacher, C major, 96 bpm. Whistling santoor melody, nylon guitar, warm strings, light dholak, a joyful short ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  }
+ }
+}
