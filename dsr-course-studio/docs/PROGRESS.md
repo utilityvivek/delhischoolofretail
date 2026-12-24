@@ -10,7 +10,7 @@ Order of 23 Dec 2026, evening: the owner sleeps and wants everything ready in th
 | ELX 1 to 8 | `lessons/eis1.py` ... `eis8.py`, `kit/eis1.py` ... `eis8.py`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 03:25 UTC) |
 
 Videos are not in Git. If the machine was replaced: `CRF=16 bash tools/render.sh <slug>` for each lesson (5 to 6 minutes), copy to the final names, zip again.
-Selling, Lesson 3 (`add-ons-that-help`): Kavita and Pihu photographed again with the natural neck (the owner's correction came after that lesson was sent); the zip of that course gets the new file.
+Selling, Lesson 3 (`add-ons-that-help`): Kavita and Pihu photographed again with the natural neck (the owner's correction came after that lesson was sent); done and in the zip (24 Dec, 03:45 UTC). Its store still has clothes and bottles behind the camera, because the rule about the background came later: change it only if the owner wants it.
 The two picture helpers are finished and stopped.
 
 ## To confirm with the owner in the morning
