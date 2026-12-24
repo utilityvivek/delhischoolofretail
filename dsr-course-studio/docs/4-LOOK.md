@@ -28,4 +28,9 @@ They must not cover the thing being shown. In our mixed language, in Latin lette
 - An amount on a screen in the background that belongs to another scene.
 - A finger, a number or a label on Gandhi ji's face on a note.
 - Text hidden under the logo (top left) or the © line (bottom centre).
+- Several people side by side: every person is photographed alone. Where an elbow pushes into a neighbour's sleeve, a pure black patch stays. Leave a hand's width between them (about 1.75 between two standing people); `tools/gather.sh` finds what is left and closes it (`tools/holes.py`).
+- A person who stands in the set but is forgotten in the edit: an empty place in the shop. `gather.sh` names them.
+- Signs that hang from the ceiling: not in the top left corner (our logo), matt, below 9 percent of the picture.
+- Hair, a head or a braid that grows through a neighbour: look at every group at full size (`work/crop.py` style: only the region between two people).
+- Another shop's bag, a doll or a flag in our lime: lime belongs to us and to what the viewer should look at.
 - A lamp, cup or note that jumps in brightness when it is put down. See the workflow, step 5.

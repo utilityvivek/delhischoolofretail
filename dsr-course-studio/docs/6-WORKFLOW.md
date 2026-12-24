@@ -62,6 +62,7 @@ Things to know about the kit:
 - A file over 400 MB cannot be sent to the owner: make course zips of at most 8 or 9 lessons (Selling: Part 1 and Part 2 with 6 lessons each).
 - A helper with a long list: it writes the lines `kit slug shot` into its own `work/photo.txt`, starts `tools/photoqueue.sh 1` and `2`, and `bash tools/pushshots.sh <its own branch>` pushes every set as soon as it is finished. Before that `md5sum -c tools/tex-jewellery.md5 --quiet` shows whether its cards are the same as here (make such a list for each course: a card that differs would be photographed wrong).
 - `bash tools/fetchshots.sh <slug> "saleN chota nik" <helper branch> <helper branch>` brings every finished set here, once. A set-up is pushed only when it is complete, so a long gesture (36 frames of waving took 11 minutes) should be the first of its lane, not the last.
+- `.venv/bin/python tools/look.py <slug> [shot | shot:state,state ...]` puts finished photographs on one sheet with everybody in them (`work/look.jpg`). Look at every set on the day it is photographed: a wrong shirt or a missing word costs 3 minutes then, and a second render later.
 - `bash tools/early.sh <slug>` shows the edit while some sets are still missing. In lesson 6 it found four faults ten minutes before the last picture arrived.
 - Give the slowest set-ups (people who speak, 3 to 5 minutes) to the helpers first and let them push every shot as soon as it is finished. Fetch single folders (`git checkout FETCH_HEAD -- .../<shot>`), never the whole lesson folder: that would bring back an older version of a shot corrected here.
 
@@ -80,7 +81,7 @@ Things to know about the kit:
 Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should be near -33 dB, the hard line near -45 or lower, the end above -30.
 
 ## 7. Render and check
-- In the background: `bash tools/render.sh <slug>` (about 7 minutes). It prints the loudness, black or frozen parts, and what a listener hears.
+- In the background: `bash tools/render.sh <slug>` (about 7 minutes; while photographs are being taken: `CONC=2`, about 10 to 15 minutes, otherwise the drafts stop on the way). It prints the loudness, black or frozen parts, and what a listener hears.
 - It ends with `lips.py`: every speaking line must show mouth movement (a still mouth measures under 2, a speaking one 4 or more). At `STOP`, do not send the video. A line whose speaker is meant to be unseen gets `off=True`.
 - `bash tools/strips.sh <slug> a1+0 b2+1 ...`: look at the important moments in the finished file.
 - The file is `videos/out/<slug>-landscape.mp4`. Send it as `<Course>-<number>-<Title>.mp4`.
