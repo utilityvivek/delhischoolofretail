@@ -79,7 +79,7 @@ SHOTS = [
  # four rules
  shot(A('e1', pad=-.60), 'tr2', (1, 1.05), '50% 48%', [st('one', A('e1', 'सिर्फ़', -.12))], fade=True),
  shot(A('e2', pad=-.40), 'tray3', (1, 1.05), '50% 48%', [st('a', A('e2', 'Three', -.10)), st('b', A('e2', 'Three', .22)), st('c', A('e2', 'Three', .54))]),
- shot(A('e2', 'वापस', -.25), 'back3', (1, 1.05), '50% 48%', [st('a', A('e2', 'One', -.10)), st('b', A('e2', 'two', -.10)), st('c', A('e2', 'three', -.10, n=2))]),
+ shot(A('e2', 'वापस', -.25), 'back3', (1, 1.05), '50% 48%', [st('a', A('e2', 'One', -.10)), st('b', A('e2', 'two', -.10, n=2)), st('c', A('e2', 'three', -.10, n=2))]),
  shot(A('e3', pad=-.40), 'lock', (1, 1.05), '50% 48%', [dict(k='seq', n='lid', layer=True, keys=[A('e3', 'lock', -1.10, to=1, dur=1.1)]), st('k', A('e3', 'lock', .05))]),
  shot(A('e3', 'open', -.55), 'nikb', (1.03, 1.08), '50% 48%'),
  shot(A('e4', pad=-.45), 'two7', (1, 1.05), '50% 45%', [NI((far('e4'), 'smile')), DE((far('e4'), 'calm'), (A('e4', 'count', -.1), 'smile'))]),
