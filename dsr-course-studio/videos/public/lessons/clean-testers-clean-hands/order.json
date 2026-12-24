@@ -1,0 +1,76 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Store बंद हुआ। Lights off हुईं। और दरवाज़े के glass पर, एक छोटा हाथ, चमक रहा था। [pause] [calm] Blue light में, store ने, पूरा दिन, दिखा दिया। [pause] [calm] सुबह, एक customer ने, वही tester, सीधा अपने lips पर लगाया था। [pause] [calm] Powder, cap से, ऋतु के हाथ पर आया। हाथ से, billing counter पर। और वहाँ से, उसके चाय के cup पर।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[serious] Sir, यह, किसका हाथ है? [pause] [serious] Sir, मैंने देखा था। पर customer को रोकना, मुझे, rude लगा। [pause] [serious] पर Sir, इतना छोटा हाथ?"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] सुबह, मैंने, एक lipstick tester की cap पर, training powder लगाया था। Harmless powder, जो सिर्फ़, blue light में दिखता है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] दोपहर को, पीहू, अपनी Mumma के साथ आई थी। उसने, कोई tester, देखा भी नहीं था। [pause] [warmly] ऋतु ने उसे, सिर्फ़, एक toffee दी थी। [pause] [calm] और lipstick का रास्ता, इससे भी छोटा है। एक customer से, सीधे next customer तक।"
+  },
+  "pihu": {
+   "voice": "nUX4UWK0Tf1qh5zvFZWR",
+   "text": "[warmly] Thank you, ऋतु दीदी!"
+  },
+  "vikram2": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] यह, powder था, ऋतु। हर बार, powder नहीं होता। [pause] [warmly] मना मत कीजिए। कुछ बेहतर, offer कीजिए।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[serious] पर Sir, मैं, customer को, मना कैसे करूँ?"
+  },
+  "ritu3": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, मैं आपके लिए, fresh applicator लाती हूँ।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] First। हर customer से पहले, अपने hands clean कीजिए। [pause] [confident] Second। हर customer को, fresh applicator दीजिए। Lipstick, कभी सीधे lips पर नहीं। Eye product, कभी सीधे eyes पर नहीं। [pause] [confident] Third। No double dipping। Used applicator, tester को, दोबारा touch नहीं करता। [pause] [confident] Fourth। जिस दिन tester open हो, उसी दिन, उस पर, opening date लिखिए। [pause] [confident] किसी ने, tester, सीधा skin पर लगाया हो, तो उसे, तुरंत stand से हटा दीजिए। [pause] [confident] आज, एक tester stand, clean कीजिए। और हर tester पर, opening date लिखिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] उस दिन से, ऋतु ने, हर customer को, fresh applicator offer किया। किसी ने, बुरा नहीं माना। [pause] [warmly] One week बाद, विक्रम ने, वही powder, फिर लगाया। किसी को, बताए बिना। [pause] [calm] Store बंद हुआ। Lights off हुईं। [pause] [warmly] और, कुछ नहीं चमका।"
+  }
+ },
+ "sfx": {
+  "bluelamp": {
+   "text": "A small ultraviolet hand lamp is switched on: one soft click and a very quiet electric hum, close, no voices",
+   "seconds": 2.0
+  },
+  "glowtone": {
+   "text": "One very soft glassy shimmering tone, magical but calm, like a small light that begins to glow, no melody, no voices",
+   "seconds": 2.2
+  },
+  "toffee": {
+   "text": "A small toffee in a crackling wrapper is put into a small hand, close, dry, no voices",
+   "seconds": 1.2
+  },
+  "spraywipe": {
+   "text": "A small spray bottle is pressed twice and a soft tissue wipes a smooth surface, close, no voices",
+   "seconds": 2.2
+  }
+ },
+ "music": {
+  "bluehand": {
+   "text": "Mysterious, quiet, curious night instrumental: a small hand shines on a dark glass door, C minor, 76 bpm. Glass tones, a soft pulse, low clarinet, felt piano. Never frightening. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 58
+  },
+  "freshone": {
+   "text": "Fresh, clean, light instrumental, E flat major, 102 bpm. Marimba, finger snaps, muted guitar, soft round bass, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 60
+  },
+  "gooddark": {
+   "text": "Peaceful night finale: a dark store in which nothing shines, E flat major, 72 bpm. Soft pads, celesta, harp, a warm cello, a very calm ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 36
+  }
+ }
+}

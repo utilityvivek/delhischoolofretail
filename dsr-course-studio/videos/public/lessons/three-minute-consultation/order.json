@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Three minutes। काजल ने, five hundred words बोले। Customer ने, एक भी नहीं। [pause] [calm] काजल को, customer की silence से, डर लगता था। इसलिए वह, हर silence को, words से भर देती थी। [pause] [calm] फिर customer ने, अपने bag से, एक notepad निकाला। और लिखा। [pause] [calm] मैं, बोल नहीं सकती। [pause] [warmly] श्रुति जी, classical singer हैं। Ten दिन बाद, उनका show है। Doctor ने, तब तक, बोलने से मना किया है। [pause] [calm] फिर उन्होंने, two words और लिखे। Almond allergy। [pause] [calm] और काजल के हाथ में, almond वाली cream थी।"
+  },
+  "kajal": {
+   "voice": "TXb68m09B5U6BTh8UMd5",
+   "text": "[warmly] Ma'am, यह cream देखिए, इसमें almond oil है! और यह serum, यह mask, यह face wash! सब, best-seller हैं!"
+  },
+  "kajal2": {
+   "voice": "TXb68m09B5U6BTh8UMd5",
+   "text": "[serious] Ma'am, मैंने, आपको इतना कुछ बताया। पर आपसे, कुछ पूछा ही नहीं।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] एक अच्छी consultation में, सिर्फ़ four questions, और three minutes चाहिए। [pause] [confident] हर question के बाद, रुकिए। पूरा answer सुनिए। जितना आप बोलते हैं, उससे ज़्यादा सुनिए। [pause] [confident] Answers, note करने से पहले, permission लीजिए। [pause] [confident] आज, question card के साथ, एक consultation कीजिए। Concern, routine, allergies, budget। सिर्फ़ three minutes।"
+  },
+  "kajal3": {
+   "voice": "TXb68m09B5U6BTh8UMd5",
+   "text": "[warmly] Concern। Ma'am, आप अपनी skin में, क्या बेहतर करना चाहती हैं? [pause] [warmly] Routine। आप अभी, कौन से products use करती हैं? [pause] [warmly] Allergies। क्या आपको, किसी चीज़ से allergy है? [pause] [warmly] और budget। आप, कितना spend करना चाहती हैं? [pause] [warmly] Ma'am, क्या मैं यह, card पर लिख सकती हूँ? ताकि next time, आपको, दोबारा न बताना पड़े।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] श्रुति जी ने, लिखकर answers दिए। Stage की lights से, skin dry हो जाती है। Budget, six hundred rupees। [pause] [warmly] काजल ने, label पर, सारे ingredients पढ़े। और वह cream दी, जिसमें almond नहीं था। [pause] [warmly] उस दिन, काजल ने, बिना आवाज़ के भी, सुनना सीखा।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Show के बाद, श्रुति जी, फिर आईं। अपनी आवाज़ के साथ। [pause] [warmly] Three minutes। श्रुति जी ने, five hundred words बोले। काजल ने, एक भी नहीं।"
+  },
+  "shruti": {
+   "voice": "ZthnDvLLxYzM9qeFVSJe",
+   "text": "[warmly] काजल! मेरे पास, ten दिन की बातें जमा हैं! पहले, show की बात सुनाती हूँ। फिर, rehearsal की। फिर, उस cream की! [pause] [warmly] काजल, आप, कुछ बोल क्यों नहीं रही हैं?"
+  }
+ },
+ "sfx": {
+  "padwrite": {
+   "text": "A felt-tip pen writes four words on a small paper notepad, close, dry, no voices",
+   "seconds": 2.2
+  },
+  "stopwatch": {
+   "text": "A mechanical stopwatch is started with one click and ticks quickly for three seconds, close, clean, no voices",
+   "seconds": 3.5
+  },
+  "stopclick": {
+   "text": "A mechanical stopwatch is stopped with one firm click, close, dry, no voices",
+   "seconds": 0.8
+  },
+  "tanpura": {
+   "text": "An Indian tanpura, one slow soft round of its four strings, warm, close, no voices",
+   "seconds": 6
+  }
+ },
+ "music": {
+  "talktalk": {
+   "text": "Quick, bubbly, charming instrumental that never stops talking, F major, 126 bpm. Staccato pizzicato, marimba, a chatty clarinet, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 40
+  },
+  "listening": {
+   "text": "Patient, clear instrumental about listening to somebody, F major, 90 bpm. Nylon guitar, celesta, soft round bass, light brushes, small pauses that breathe. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 76
+  },
+  "voiceback": {
+   "text": "Joyful finale with Indian classical colours: a singer has her voice back, F major, 92 bpm. Tanpura, santoor, soft tabla, bansuri, warm strings, a smiling ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 46
+  }
+ }
+}

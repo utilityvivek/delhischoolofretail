@@ -1,0 +1,264 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Suggest, Don't Push",
+  "course": "Beauty",
+  "lessonLabel": "Beauty: Match, Don't Push",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/suggest-dont-push/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Himani": "Yashvi G",
+  "Nikhil": "Dishant",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "himani": "FtcqBL9uKtROtyotPjvE",
+   "nikhil": "sd5bV3QomAJtiGe812sZ"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "हमारे store के बाहर, एक poster है। निखिल, उसे रोज़ देखता है।",
+   "text": "Hamare store ke bahar, ek poster hai. Nikhil, use roz dekhta hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "फिर भी, उस poster की एक बात, उसने कभी notice नहीं की।",
+   "text": "Phir bhi, us poster ki ek baat, usne kabhi notice nahi ki.",
+   "gap": 0.8
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस सुबह, एक customer आईं। Tracksuit में, सीधे practice से।",
+   "text": "Us subah, ek customer aayin. Tracksuit mein, seedhe practice se.",
+   "gap": 1.4
+  },
+  {
+   "id": "h1",
+   "who": "himani",
+   "take": "himani",
+   "say": "Good morning। मैं, दिन में four times, face wash करती हूँ। Skin, dry हो जाती है। एक moisturiser दिखाइए।",
+   "text": "Good morning. Main, din mein 4 times, face wash karti hoon. Skin, dry ho jaati hai. Ek moisturiser dikhaiye.",
+   "gap": 0.8,
+   "name": "Himani"
+  },
+  {
+   "id": "n1",
+   "who": "nikhil",
+   "take": "nikhil",
+   "say": "ज़रूर, Ma'am। और आपके इस mark के लिए, concealer भी है। Two minutes में, mark दिखेगा ही नहीं।",
+   "text": "Zaroor, ma'am. Aur aapke is mark ke liye, concealer bhi hai. 2 minutes mein, mark dikhega hi nahi.",
+   "gap": 0.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "h2",
+   "who": "himani",
+   "take": "himani",
+   "say": "मैंने, इस mark के बारे में, कुछ पूछा था?",
+   "text": "Maine, is mark ke baare mein, kuch poocha tha?",
+   "gap": 1.6,
+   "name": "Himani"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "निखिल, help करना चाहता था। School में, उसके glasses पर, रोज़ comment होते थे। उसे लगा, हर कोई, कुछ छुपाना चाहता है।",
+   "text": "Nikhil, help karna chahta tha. School mein, uske glasses par, roz comment hote the. Use laga, har koi, kuch chhupana chahta hai.",
+   "gap": 2.0
+  },
+  {
+   "id": "h3",
+   "who": "himani",
+   "take": "himani2",
+   "say": "एक minute। बाहर का poster, ध्यान से देखिए।",
+   "text": "Ek minute. Bahar ka poster, dhyaan se dekhiye.",
+   "gap": 1.0,
+   "name": "Himani"
+  },
+  {
+   "id": "n2",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "Ma'am। यह तो, आप हैं!",
+   "text": "Ma'am. Yeh toh, aap hain!",
+   "gap": 1.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "हिमानी। National boxing champion। और poster पर, eyebrow के पास, वही mark।",
+   "text": "Himani. National boxing champion. Aur poster par, eyebrow ke paas, wahi mark.",
+   "gap": 0.9
+  },
+  {
+   "id": "h4",
+   "who": "himani",
+   "take": "himani2",
+   "say": "Photographer ने कहा था, mark edit कर देते हैं। मैंने मना कर दिया। यह, national final का है। यह mark नहीं, मेरा medal है।",
+   "text": "Photographer ne kaha tha, mark edit kar dete hain. Maine mana kar diya. Yeh, national final ka hai. Yeh mark nahi, mera medal hai.",
+   "gap": 0.9,
+   "name": "Himani"
+  },
+  {
+   "id": "n3",
+   "who": "nikhil",
+   "take": "nikhil2",
+   "say": "Sorry, Ma'am। आपने जो बताया, मैंने सुना नहीं। और जो नहीं बताया, मैंने वही देखा।",
+   "text": "Sorry, ma'am. Aapne jo bataya, maine suna nahi. Aur jo nahi bataya, maine wahi dekha.",
+   "gap": 1.5,
+   "name": "Nikhil"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "First। सिर्फ़ उसी concern पर बात कीजिए, जो customer ने, ख़ुद बताया है।",
+   "text": "First. Sirf usi concern par baat kijiye, jo customer ne, khud bataya hai.",
+   "gap": 1.6
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Mark, age, या weight पर, अपनी तरफ़ से, कभी comment मत कीजिए।",
+   "text": "Mark, age, ya weight par, apni taraf se, kabhi comment mat kijiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Second। One main product, और one simple reason।",
+   "text": "Second. 1 main product, aur 1 simple reason.",
+   "gap": 0.8
+  },
+  {
+   "id": "n4",
+   "who": "nikhil",
+   "take": "nikhil3",
+   "say": "Ma'am, यह moisturiser, four ninety-nine rupees का है। Face wash के बाद, यह, skin को soft रखता है।",
+   "text": "Ma'am, yeh moisturiser, 499 rupees ka hai. Face wash ke baad, yeh, skin ko soft rakhta hai.",
+   "gap": 0.6,
+   "name": "Nikhil"
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Third। One lower-price choice।",
+   "text": "Third. 1 lower-price choice.",
+   "gap": 0.8
+  },
+  {
+   "id": "n5",
+   "who": "nikhil",
+   "take": "nikhil3",
+   "say": "और यह, two forty-nine rupees का है। काम वही है, बस pack छोटा है। Choice, आपकी है।",
+   "text": "Aur yeh, 249 rupees ka hai. Kaam wahi hai, bas pack chhota hai. Choice, aapki hai.",
+   "gap": 0.6,
+   "name": "Nikhil"
+  },
+  {
+   "id": "h5",
+   "who": "himani",
+   "take": "himani3",
+   "say": "Small pack दीजिए। यह, मेरे gym bag में रहेगा।",
+   "text": "Small pack dijiye. Yeh, mere gym bag mein rahega.",
+   "gap": 0.9,
+   "name": "Himani"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, two budgets के लिए, suggest करने की practice कीजिए। एक customer का budget, three hundred rupees है। दूसरे का, one thousand।",
+   "text": "Aaj, 2 budgets ke liye, suggest karne ki practice kijiye. Ek customer ka budget, 300 rupees hai. Doosre ka, 1,000.",
+   "gap": 1.4
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Next week, हिमानी फिर आईं। अपनी पूरी team के साथ।",
+   "text": "Next week, Himani phir aayin. Apni poori team ke saath.",
+   "gap": 1.8
+  },
+  {
+   "id": "j2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "सबके face पर, कोई न कोई mark था। और निखिल ने, सिर्फ़ एक question पूछा।",
+   "text": "Sabke face par, koi na koi mark tha. Aur Nikhil ne, sirf ek question poocha.",
+   "gap": 0.9
+  },
+  {
+   "id": "n6",
+   "who": "nikhil",
+   "take": "nikhil4",
+   "say": "Good morning। आज, आपको, क्या चाहिए?",
+   "text": "Good morning. Aaj, aapko, kya chahiye?",
+   "gap": 0.7,
+   "name": "Nikhil"
+  },
+  {
+   "id": "h6",
+   "who": "himani",
+   "take": "himani3",
+   "say": "निखिल, आपके glasses, टेढ़े हैं।",
+   "text": "Nikhil, aapke glasses, tedhe hain.",
+   "gap": 1.3,
+   "name": "Himani"
+  },
+  {
+   "id": "n7",
+   "who": "nikhil",
+   "take": "nikhil4",
+   "say": "Ma'am, मैंने पूछा था?",
+   "text": "Ma'am, maine poocha tha?",
+   "gap": 1.0,
+   "name": "Nikhil"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

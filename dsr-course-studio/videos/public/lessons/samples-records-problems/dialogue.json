@@ -1,0 +1,265 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Samples, Records and Problems",
+  "course": "Beauty",
+  "lessonLabel": "Beauty: Match, Don't Push",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/samples-records-problems/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Kavita": "Kavita",
+  "Dev": "Dev",
+  "Vikram": "Vikram",
+  "Pihu": "Mini",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "kavita": "EPxOXSi3HI8SSCmHimu3",
+   "dev": "ejEbxInt9RlLEamjv6DW",
+   "vikram": "qDuRKMlYmrm8trt5QyBn",
+   "pihu": "nUX4UWK0Tf1qh5zvFZWR"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "हर घर का, एक number होता है। इस घर का number है, B, four, four, seven, one।",
+   "text": "Har ghar ka, ek number hota hai. Is ghar ka number hai, B 4471.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "यह, पीहू की doll का घर है। और आज, पूरा store, यही number ढूँढ रहा है।",
+   "text": "Yeh, Pihu ki doll ka ghar hai. Aur aaj, poora store, yahi number dhoondh raha hai.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Two दिन पहले, कविता जी, एक cream लेकर वापस आईं।",
+   "text": "2 din pehle, Kavita ji, ek cream lekar wapas aayin.",
+   "gap": 1.5
+  },
+  {
+   "id": "k1",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "देव, इस cream से, मेरे face पर, rash हो गया है।",
+   "text": "Dev, is cream se, mere face par, rash ho gaya hai.",
+   "gap": 0.8,
+   "name": "Kavita"
+  },
+  {
+   "id": "d1",
+   "who": "dev",
+   "take": "dev",
+   "say": "Sorry, Ma'am! मैं अभी, दूसरी cream दे देता हूँ।",
+   "text": "Sorry, ma'am! Main abhi, doosri cream de deta hoon.",
+   "gap": 0.7,
+   "name": "Dev"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "देव, डर गया था। उसने, cream बदल दी, jar dustbin में रख दिया, और किसी को, कुछ नहीं बताया।",
+   "text": "Dev, dar gaya tha. Usne, cream badal di, jar dustbin mein rakh diya, aur kisi ko, kuch nahi bataya.",
+   "gap": 0.9
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज, मीरा जी आईं। वही cream। वही rash।",
+   "text": "Aaj, Meera ji aayin. Wahi cream. Wahi rash.",
+   "gap": 1.4
+  },
+  {
+   "id": "d2",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Sir, two दिन पहले भी, एक customer आई थीं। मैंने, आपको बताया नहीं।",
+   "text": "Sir, 2 din pehle bhi, ek customer aayi thin. Maine, aapko bataya nahi.",
+   "gap": 1.1,
+   "name": "Dev"
+  },
+  {
+   "id": "v1",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "उनके jar का, batch number क्या था?",
+   "text": "Unke jar ka, batch number kya tha?",
+   "gap": 0.9,
+   "name": "Vikram"
+  },
+  {
+   "id": "v2",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "देव, एक rash, skin की बात हो सकती है। Two rash, batch की बात हो सकती है।",
+   "text": "Dev, ek rash, skin ki baat ho sakti hai. 2 rash, batch ki baat ho sakti hai.",
+   "gap": 2.4,
+   "name": "Vikram"
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "पर देव ने, एक काम, सही किया था। Sample देते time, उसने, कविता जी से, permission ली थी।",
+   "text": "Par Dev ne, ek kaam, sahi kiya tha. Sample dete time, usne, Kavita ji se, permission li thi.",
+   "gap": 1.4
+  },
+  {
+   "id": "d3",
+   "who": "dev",
+   "take": "dev3",
+   "say": "Ma'am, क्या मैं, आपका number save कर सकता हूँ? Follow-up call, सिर्फ़ एक बार करूँगा।",
+   "text": "Ma'am, kya main, aapka number save kar sakta hoon? Follow-up call, sirf ek baar karunga.",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "वह एक call, अभी बाक़ी थी।",
+   "text": "Woh ek call, abhi baaki thi.",
+   "gap": 0.9
+  },
+  {
+   "id": "d4",
+   "who": "dev",
+   "take": "dev4",
+   "say": "Kavita Ma'am, क्या उस cream का box, आपके पास है?",
+   "text": "Kavita ma'am, kya us cream ka box, aapke paas hai?",
+   "gap": 1.2,
+   "name": "Dev"
+  },
+  {
+   "id": "p1",
+   "who": "pihu",
+   "take": "pihu",
+   "say": "Box नहीं है, भैया। वह, मेरी doll का घर है!",
+   "text": "Box nahi hai, bhaiya. Woh, meri doll ka ghar hai!",
+   "gap": 1.0,
+   "name": "Pihu"
+  },
+  {
+   "id": "p2",
+   "who": "pihu",
+   "take": "pihu",
+   "say": "Number? हाँ, wall पर लिखा है! B, four, four, seven, one।",
+   "text": "Number? Haan, wall par likha hai! B 4471.",
+   "gap": 1.1,
+   "name": "Pihu"
+  },
+  {
+   "id": "b6",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "दोनों customers का batch, same था। विक्रम ने, उस batch का हर jar, shelf से हटाया, और company को, report भेजी।",
+   "text": "Dono customers ka batch, same tha. Vikram ne, us batch ka har jar, shelf se hataya, aur company ko, report bheji.",
+   "gap": 1.3
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Customer को reaction हो, तो four steps याद रखिए। First, product का use, तुरंत बंद।",
+   "text": "Customer ko reaction ho, toh 4 steps yaad rakhiye. First, product ka use, turant band.",
+   "gap": 1.5
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Second, product और batch number, सँभालकर रखिए।",
+   "text": "Second, product aur batch number, sambhaalkar rakhiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Third, supervisor को, उसी time बताइए।",
+   "text": "Third, supervisor ko, usi time bataiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Fourth, customer से कहिए, कि वह, doctor से मिलें।",
+   "text": "Fourth, customer se kahiye, ki woh, doctor se milein.",
+   "gap": 0.7
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और number, हमेशा पूछकर save कीजिए। Follow-up, सिर्फ़ एक बार।",
+   "text": "Aur number, hamesha poochhkar save kijiye. Follow-up, sirf ek baar.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक colleague के साथ, role play कीजिए। Colleague, customer बनेंगे, जिन्हें rash हुआ है। आप, four steps follow कीजिए।",
+   "text": "Aaj, ek colleague ke saath, role play kijiye. Colleague, customer banenge, jinhe rash hua hai. Aap, 4 steps follow kijiye.",
+   "gap": 1.3
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Doctor से मिलने के बाद, कविता जी की skin, ठीक हो गई। और देव ने, पीहू को, एक नया box दिया।",
+   "text": "Doctor se milne ke baad, Kavita ji ki skin, theek ho gayi. Aur Dev ne, Pihu ko, ek naya box diya.",
+   "gap": 1.8
+  },
+  {
+   "id": "p3",
+   "who": "pihu",
+   "take": "pihu2",
+   "say": "भैया, इस घर का number, कहाँ लिखा है?",
+   "text": "Bhaiya, is ghar ka number, kahan likha hai?",
+   "gap": 1.3,
+   "name": "Pihu"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
