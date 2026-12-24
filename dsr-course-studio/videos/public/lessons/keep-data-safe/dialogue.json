@@ -1,0 +1,1279 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05,
+  "narrator5": 1.05
+ },
+ "lesson": {
+  "title": "Keep Data Safe",
+  "course": "Skill",
+  "lessonLabel": "AI for Managers",
+  "tail": 2.8,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/keep-data-safe/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Neha": "Pooja",
+  "Vikram": "Taksh",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "neha": "Kst5kC1XP2R4S1YqEtCL",
+   "vikram": "qDuRKMlYmrm8trt5QyBn"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "नेहा की screen पर, सिर्फ़ एक button बचा था। Send.",
+   "text": "Neha ki screen par, sirf ek button bacha tha. Send.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और उस एक button से, उनतीस लोगों की salary, phone number, और address, store से बाहर जाने वाले थे।",
+   "text": "Aur us ek button se, 29 logon ki salary, phone number, aur address, store se baahar jaane waale the.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "काम simple था। उनतीस लोगों की छुट्टियों की, एक summary बनानी थी। नेहा ने, पूरी staff list copy की। और एक free AI app में, paste कर दी।",
+   "text": "Kaam simple tha. 29 logon ki chhuttiyon ki, ek summary banaani thi. Neha ne, poori staff list copy ki. Aur ek free AI app mein, paste kar di.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "और तभी, उसकी नज़र, चौदहवीं line पर रुक गई।",
+   "text": "Aur tabhi, uski nazar, chaudahvin line par ruk gayi.",
+   "gap": 1.0
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "वो line, उसकी अपनी थी। उसका नाम। उसकी salary. और वो personal वजह, जिसके लिए, पिछले महीने उसने छुट्टी ली थी।",
+   "text": "Woh line, uski apni thi. Uska naam. Uski salary. Aur woh personal wajah, jiske liye, pichhle mahine usne chhutti li thi.",
+   "gap": 1.3
+  },
+  {
+   "id": "n1",
+   "who": "neha",
+   "take": "neha",
+   "say": "यह बात, मैंने सिर्फ़ विक्रम सर को बताई थी।",
+   "text": "Yeh baat, maine sirf Vikram sir ko batayi thi.",
+   "gap": 1.2,
+   "name": "Neha"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "नेहा ने, list delete कर दी। क्योंकि एक बार भेजने के बाद, आप नहीं जानते, कि वो data कहाँ save होगा। और उसे, कौन पढ़ेगा।",
+   "text": "Neha ne, list delete kar di. Kyonki ek baar bhejne ke baad, aap nahi jaante, ki woh data kahan save hoga. Aur use, kaun padhega.",
+   "gap": 1.6
+  },
+  {
+   "id": "k1",
+   "who": "vikram",
+   "take": "vikram",
+   "say": "नेहा, सिर्फ़ company का approved tool use कीजिए। और उसमें भी, private details, कभी paste मत कीजिए।",
+   "text": "Neha, sirf company ka approved tool use kijiye. Aur usme bhi, private details, kabhi paste mat kijiye.",
+   "gap": 1.2,
+   "name": "Vikram"
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पाँच चीज़ें, never paste. नाम। Phone number. Staff records. Salary. और वो sales numbers, जो company ने, publish नहीं किए।",
+   "text": "5 cheezein, never paste. Naam. Phone number. Staff records. Salary. Aur woh sales numbers, jo company ne, publish nahi kiye.",
+   "gap": 1.3
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "तो काम कैसे होगा? नाम की जगह लिखिए, Staff one, Staff two. Customer की जगह, Customer A. AI को, सिर्फ़ छुट्टियाँ count करनी हैं। उसके लिए, नाम ज़रूरी ही नहीं है।",
+   "text": "Toh kaam kaise hoga? Naam ki jagah likhiye, Staff 1, Staff 2. Customer ki jagah, Customer A. AI ko, sirf chhuttiyan count karni hain. Uske liye, naam zaroori hi nahi hai.",
+   "gap": 1.0
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Customer और staff का data, Digital Personal Data Protection Act से protected है। इसके ज़्यादातर rules, business पर, तेरह मई, दो हज़ार सत्ताईस से apply होंगे।",
+   "text": "Customer aur staff ka data, Digital Personal Data Protection Act se protected hai. Iske zyadatar rules, business par, 13 May 2027 se apply honge.",
+   "gap": 1.0
+  },
+  {
+   "id": "d4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पर trust के लिए, उस date का wait मत कीजिए।",
+   "text": "Par trust ke liye, us date ka wait mat kijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "नेहा ने, नई list बनाई। Staff one से, Staff twenty-nine. नाम नहीं। Number नहीं। Salary नहीं। Summary, दो minute में ready थी।",
+   "text": "Neha ne, nayi list banayi. Staff 1 se, Staff 29. Naam nahi. Number nahi. Salary nahi. Summary, 2 minute mein ready thi.",
+   "gap": 1.6
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और याद रखिए। जो आप भेजते हैं, उसकी responsibility, AI की नहीं होती। आपकी होती है।",
+   "text": "Aur yaad rakhiye. Jo aap bhejte hain, uski responsibility, AI ki nahi hoti. Aapki hoti hai.",
+   "gap": 1.2
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "आज, एक sample report select कीजिए। और उसमें से, हर private detail हटाइए।",
+   "text": "Aaj, ek sample report select kijiye. Aur usme se, har private detail hataiye.",
+   "gap": 1.8
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "और भेजने से पहले, ख़ुद से पूछिए। अगर इस list में, मेरा नाम होता?",
+   "text": "Aur bhejne se pehle, khud se poochiye. Agar is list mein, mera naam hota?",
+   "gap": 1.1
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "nv3",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "32% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "सिर्फ़",
+     "pad": -0.35,
+     "shot": "lapd",
+     "z": [
+      1.378,
+      1.508
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl1",
+       "on": {
+        "at": "a1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "delay": -0.5,
+     "shot": "lapd",
+     "z": [
+      1.411,
+      1.568
+     ],
+     "o": "62% 66%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl1",
+       "on": {
+        "at": "a2",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a2",
+     "w": "salary",
+     "pad": -0.3,
+     "shot": "nv3",
+     "z": [
+      1.06,
+      1.1
+     ],
+     "o": "26% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.75,
+     "shot": "nv3",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "36% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "b1",
+     "w": "नेहा",
+     "pad": -0.25,
+     "shot": "lapd",
+     "z": [
+      1.3,
+      1.365
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl0",
+       "on": {
+        "at": "b1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "lapd",
+     "z": [
+      1.365,
+      1.43
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl0",
+       "on": {
+        "at": "b1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ],
+       "off": {
+        "at": "b1",
+        "w": "paste",
+        "pad": 0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "sl1",
+       "on": {
+        "at": "b1",
+        "w": "paste",
+        "pad": 0.1
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.55,
+     "shot": "lapd",
+     "z": [
+      1.254,
+      1.389
+     ],
+     "o": "42% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl0",
+       "on": {
+        "at": "b2",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ],
+       "off": {
+        "at": "b2",
+        "w": "चौदहवीं",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "sl2",
+       "on": {
+        "at": "b2",
+        "w": "चौदहवीं",
+        "pad": -0.05
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "delay": -0.6,
+     "shot": "nv3",
+     "z": [
+      1.05,
+      1.09
+     ],
+     "o": "27% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "w": "उसका",
+     "pad": -0.2,
+     "shot": "lapd",
+     "z": [
+      1.389,
+      1.478
+     ],
+     "o": "40% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl2",
+       "on": {
+        "at": "b3",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b3",
+     "w": "personal",
+     "pad": -0.45,
+     "shot": "nv3",
+     "z": [
+      1.1,
+      1.15
+     ],
+     "o": "25% 36%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "b3",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n1",
+     "delay": -0.65,
+     "shot": "nv3",
+     "z": [
+      1.13,
+      1.16
+     ],
+     "o": "25% 36%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -0.7,
+     "shot": "lapd",
+     "z": [
+      1.3,
+      1.365
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl2",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ],
+       "off": {
+        "at": "c1",
+        "w": "delete",
+        "pad": 0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "sl3",
+       "on": {
+        "at": "c1",
+        "w": "delete",
+        "pad": 0.05
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "w": "क्योंकि",
+     "pad": -0.2,
+     "shot": "nv3",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "32% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "c1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "w": "उसे",
+     "pad": -0.45,
+     "shot": "lapd",
+     "z": [
+      1.352,
+      1.417
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl3",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "delay": -0.6,
+     "shot": "nv3",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "66% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "w": "private",
+     "pad": -0.45,
+     "shot": "nv3",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "worry"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.6,
+     "shot": "card3",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 32%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "nv0",
+       "on": {
+        "at": "d1",
+        "delay": -3
+       },
+       "off": {
+        "at": "d1",
+        "w": "नाम",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "nv1",
+       "on": {
+        "at": "d1",
+        "w": "नाम",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d1",
+        "w": "Phone",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "nv2",
+       "on": {
+        "at": "d1",
+        "w": "Phone",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "w": "Staff",
+     "pad": -0.2,
+     "shot": "card3",
+     "z": [
+      1.04,
+      1.08
+     ],
+     "o": "50% 74%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "nv2",
+       "on": {
+        "at": "d1",
+        "delay": -3
+       },
+       "off": {
+        "at": "d1",
+        "w": "Staff",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "nv3",
+       "on": {
+        "at": "d1",
+        "w": "Staff",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d1",
+        "w": "Salary",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "nv4",
+       "on": {
+        "at": "d1",
+        "w": "Salary",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d1",
+        "w": "sales",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "nv5",
+       "on": {
+        "at": "d1",
+        "w": "sales",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "delay": -0.5,
+     "shot": "nv3",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "d2",
+         "delay": -3,
+         "m": "worry"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "d2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "w": "नाम",
+     "pad": -0.2,
+     "shot": "card3",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sw0",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       },
+       "off": {
+        "at": "d2",
+        "w": "Staff",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "sw1",
+       "on": {
+        "at": "d2",
+        "w": "Staff",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "d2",
+        "w": "Customer",
+        "pad": -0.05,
+        "n": 2
+       }
+      },
+      {
+       "k": "paper",
+       "n": "sw2",
+       "on": {
+        "at": "d2",
+        "w": "Customer",
+        "pad": -0.05,
+        "n": 2
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "w": "सिर्फ़",
+     "pad": -0.45,
+     "shot": "lapd",
+     "z": [
+      1.352,
+      1.43
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl4",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "delay": -0.55,
+     "shot": "card3",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 34%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "dp0",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       },
+       "off": {
+        "at": "d3",
+        "w": "Digital",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "dp1",
+       "on": {
+        "at": "d3",
+        "w": "Digital",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "w": "इसके",
+     "pad": -0.2,
+     "shot": "card3",
+     "z": [
+      1.03,
+      1.07
+     ],
+     "o": "50% 74%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "dp1",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       },
+       "off": {
+        "at": "d3",
+        "w": "तेरह",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "dp2",
+       "on": {
+        "at": "d3",
+        "w": "तेरह",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d4",
+     "delay": -0.5,
+     "shot": "nv3",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "70% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "d4",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "d4",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.75,
+     "shot": "nv3",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "34% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "e1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "e1",
+     "w": "Staff",
+     "pad": -0.25,
+     "shot": "lapd",
+     "z": [
+      1.3,
+      1.378
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl4",
+       "on": {
+        "at": "e1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "w": "Summary",
+     "pad": -0.25,
+     "shot": "lapd",
+     "z": [
+      1.352,
+      1.43
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl4",
+       "on": {
+        "at": "e1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ],
+       "off": {
+        "at": "e1",
+        "w": "Summary",
+        "pad": 0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "sl5",
+       "on": {
+        "at": "e1",
+        "w": "Summary",
+        "pad": 0.05
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "delay": -0.6,
+     "shot": "lapd",
+     "z": [
+      1.326,
+      1.365
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "sl5",
+       "on": {
+        "at": "e2",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "w": "responsibility",
+     "pad": -0.6,
+     "shot": "nv3",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "e2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "vikram",
+       "moods": [
+        {
+         "at": "e2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.75,
+     "shot": "card3",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 48%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "rx0",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "w": "और",
+     "pad": -0.2,
+     "shot": "card3",
+     "z": [
+      1.06,
+      1.12
+     ],
+     "o": "50% 32%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "rx0",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       },
+       "off": {
+        "at": "g1",
+        "w": "private",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "rx1",
+       "on": {
+        "at": "g1",
+        "w": "private",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "delay": -0.55,
+     "shot": "nv3",
+     "z": [
+      1.04,
+      1.07
+     ],
+     "o": "28% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "w": "अगर",
+     "pad": -0.25,
+     "shot": "card3",
+     "z": [
+      1,
+      1.07
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "qq",
+       "on": {
+        "at": "g2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

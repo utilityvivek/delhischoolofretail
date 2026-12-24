@@ -32,3 +32,9 @@ The laptop is photographed once with a blank screen (`common/lapd` by day, `comm
 - **Tara** (`tara` in `aib6.py`): Vikram's daughter, seven, ponytail, coral T-shirt, size .64. Voice Mini `nUX4UWK0Tf1qh5zvFZWR`.
 - **Sharma ji's wife** (`sharmaain` in `aib4.py`): bun, glasses, wine-red kurti; has not spoken yet.
 - **The AI**: voice Girish `puSx6jKmsrGQMNOlBw1X`, never a face.
+
+## Traps we fell into
+- A phone in a close-up needs `sharp=True` (and `s.spp = 16`), or its message looks washed out.
+- People leave their shadow in the background picture. In a shot without them, use a set-up in which they stand away from the wall, or show them.
+- A teaching page may not contradict the story: the page with the last three Sundays has to explain why Suraj is off this Sunday.
+- The laptop fills the picture only with the zoom built into `LP`; without it the text is too small for a phone.

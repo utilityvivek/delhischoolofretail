@@ -3,6 +3,28 @@
 Use one with `bash tools/reuse.sh <your slug> <slug>/<shot>`. **People** can speak when marked "speaks"; moods are switched in the edit. **States** are changes of the set, **things** are hands and objects that move.
 Written by `python3 tools/library.py`: run it again after every lesson.
 
+## ai-can-cannot
+
+![ai-can-cannot](shots/ai-can-cannot.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card1` | - | bd0, bd1, bd2, bd3, fq0, fq1, gd0, gd1, gd2, gd3, gd4, pen, ru0, ru1, ru2 | - | - |
+| `lapd` | - | a_0, a_1, a_2, a_3, a_4 | - | - |
+| `pho1` | - | - | phone | - |
+| `shu1` | **meera** (speaks, sad, calm, smile); **vikram** (speaks, worry, sad, warm) | up | - | - |
+
+## ask-well
+
+![ask-well](shots/ask-well.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card2` | - | fp0, fp1, fp2, fp3, fp4, fp5, im0, im1, im2, im3, nt_0, nt_1, pen | - | - |
+| `day2` | **harpreet** (warm); **nikhilstaff** (worry, calm, smile) | - | - | - |
+| `hn2` | **harpreet** (speaks, calm, worry, smile, warm); **nikhilstaff** (speaks, calm, warm, smile) | - | - | - |
+| `lapd` | - | b_0, b_1, b_2, b_3, b_4, b_5 | - | - |
+
 ## cards-split-refunds
 
 ![cards-split-refunds](shots/cards-split-refunds.jpg)
@@ -119,6 +141,8 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 
 | Shot | People | States | Things | Movements |
 |---|---|---|---|---|
+| `lapd` | - | - | - | - |
+| `lapn` | - | - | - | - |
 | `sheet` | - | pen | - | - |
 
 ## customer-line
@@ -281,6 +305,16 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `two5` | **nikhilstaff** (speaks, stern, worry, calm, warm); **simran** (speaks, sad, calm) | - | - | - |
 | `ven5` | **simran** (worry, sad, calm); **nikhilstaff** (speaks, calm) | man, two | - | - |
 
+## keep-data-safe
+
+![keep-data-safe](shots/keep-data-safe.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card3` | - | dp0, dp1, dp2, nv0, nv1, nv2, nv3, nv4, nv5, pen, qq, rx0, rx1, sw0, sw1, sw2 | - | - |
+| `lapd` | - | sl0, sl1, sl2, sl3, sl4, sl5 | - | - |
+| `nv3` | **nehasup** (speaks, calm, worry, sad, warm); **vikram** (speaks, calm, smile, warm, worry) | - | - | - |
+
 ## keep-people
 
 ![keep-people](shots/keep-people.jpg)
@@ -374,6 +408,18 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `wide` | **rohit** (calm) | - | - | - |
 | `wide2` | **rohit** (warm); **neha** (warm) | ten | - | - |
 
+## report-to-actions
+
+![report-to-actions](shots/report-to-actions.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card6` | - | ac0, ac1, ac2, ac3, ca0, ca1, ca2, ca3, gg0, gg1, gg2, gg3, pen, st0, st1, st2, st3, to0, to1, to2, to3, tv_0, tv_1, tv_2 | - | - |
+| `doo6` | - | no | - | - |
+| `lapn` | - | e_0, e_1, e_2, e_3, e_4, e_5 | - | - |
+| `off6` | **vikram** (speaks, sad, worry, calm, smile) | - | - | - |
+| `tar6` | **vikram** (speaks, warm, smile); **tara** (speaks, smile) | - | - | - |
+
 ## respect-floor
 
 ![respect-floor](shots/respect-floor.jpg)
@@ -406,6 +452,16 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `shelf7` | - | back | put, put-e, take, take-e | - |
 | `sneha` | **sneha** (speaks, worry, sad, warm) | - | - | - |
 | `study` | - | hot, off | - | - |
+
+## roster-draft
+
+![roster-draft](shots/roster-draft.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card5` | - | ck0, ck1, ck2, ck3, cl0, cl1, pen, su0, su1, su2, su3, tl0, tl1, tl2, tl3, tl4, tm0, tm1, tm2, tn_0, tn_1, tn_2 | - | - |
+| `cnt5` | **simran** (speaks, calm, worry, smile); **suraj** (speaks, calm, worry, smile) | - | - | - |
+| `lapd` | - | d_0, d_1, ro0, ro1, ro2, ro3, ro4, ro5, ro6 | - | - |
 
 ## run-the-shift
 
@@ -486,6 +542,18 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `serve8` | **priya** (smile, warm); **anjali** (calm, smile) | better, match | - | - |
 | `trial8` | **rohit** (smile, calm); **meera** (calm, smile, worry) | - | - | - |
 
+## train-and-quiz
+
+![train-and-quiz](shots/train-and-quiz.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card7` | - | cn0, cn1, cn2, el1, el11, el5, ho0, ho1, ho2, ho3, kq0, kq1, pen, qz1, qz2 | - | - |
+| `kir7` | **kiran** (speaks, calm, smile) | - | - | - |
+| `lapd` | - | f_0, f_1 | - | - |
+| `ram7` | **nehasup** (speaks, calm, warm, smile, sad); **ramesh** (speaks, calm, warm, smile) | - | - | - |
+| `win7` | - | shut, wet | - | - |
+
 ## trust-your-own-screen
 
 ![trust-your-own-screen](shots/trust-your-own-screen.jpg)
@@ -504,6 +572,20 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `serve` | **ritu** (speaks, warm, smile, calm) | w49 | - | ritu-g (12) |
 | `sneha` | **sneha** (speaks, worry, sad, warm) | - | - | - |
 | `sound3` | - | on | - | - |
+
+## two-languages
+
+![two-languages](shots/two-languages.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `card4` | - | dl0, dl1, dl2, mb0, mb1, mb2, mb3, mb4, nm0, nm1, nm2, pen, rd0, rd1, vo | - | - |
+| `hom4` | **sharmaji** (speaks, warm, smile); **sharmaain** (smile, warm) | - | - | - |
+| `lapd` | - | c_0, c_1, c_2, c_3 | - | - |
+| `mor4` | **sharmaji** (worry, calm) | - | - | - |
+| `pho4` | - | - | phone, phone-pe1 | - |
+| `rad4` | - | - | - | - |
+| `sr4` | **sharmaji** (speaks, worry, calm, smile); **rohit** (speaks, calm, warm, worry, smile) | - | - | - |
 
 ## weigh-right
 

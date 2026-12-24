@@ -1,0 +1,56 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] नेहा की screen पर, सिर्फ़ एक button बचा था। Send. [pause] [serious] और उस एक button से, उनतीस लोगों की salary, phone number, और address, store से बाहर जाने वाले थे। [pause] [calm] काम simple था। उनतीस लोगों की छुट्टियों की, एक summary बनानी थी। नेहा ने, पूरी staff list copy की। और एक free AI app में, paste कर दी। [pause] [calm] और तभी, उसकी नज़र, चौदहवीं line पर रुक गई। [pause] [serious] वो line, उसकी अपनी थी। उसका नाम। उसकी salary. और वो personal वजह, जिसके लिए, पिछले महीने उसने छुट्टी ली थी।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] यह बात, मैंने सिर्फ़ विक्रम सर को बताई थी।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] नेहा ने, list delete कर दी। क्योंकि एक बार भेजने के बाद, आप नहीं जानते, कि वो data कहाँ save होगा। और उसे, कौन पढ़ेगा।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] नेहा, सिर्फ़ company का approved tool use कीजिए। और उसमें भी, private details, कभी paste मत कीजिए।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] पाँच चीज़ें, never paste. नाम। Phone number. Staff records. Salary. और वो sales numbers, जो company ने, publish नहीं किए। [pause] [confident] तो काम कैसे होगा? नाम की जगह लिखिए, Staff one, Staff two. Customer की जगह, Customer A. AI को, सिर्फ़ छुट्टियाँ count करनी हैं। उसके लिए, नाम ज़रूरी ही नहीं है। [pause] [confident] Customer और staff का data, Digital Personal Data Protection Act से protected है। इसके ज़्यादातर rules, business पर, तेरह मई, दो हज़ार सत्ताईस से apply होंगे। [pause] [serious] पर trust के लिए, उस date का wait मत कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] नेहा ने, नई list बनाई। Staff one से, Staff twenty-nine. नाम नहीं। Number नहीं। Salary नहीं। Summary, दो minute में ready थी। [pause] [serious] और याद रखिए। जो आप भेजते हैं, उसकी responsibility, AI की नहीं होती। आपकी होती है।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, एक sample report select कीजिए। और उसमें से, हर private detail हटाइए। [pause] [warmly] और भेजने से पहले, ख़ुद से पूछिए। अगर इस list में, मेरा नाम होता?"
+  }
+ },
+ "sfx": {
+  "heartlow": {
+   "text": "one slow low heartbeat, soft, deep, clean",
+   "seconds": 1.0
+  },
+  "wipeaway": {
+   "text": "a soft digital swipe as text disappears from a screen, clean, short",
+   "seconds": 0.6
+  }
+ },
+ "music": {
+  "onebutton": {
+   "text": "Instrumental, no vocals. One second before a mistake: low pulse, glassy piano notes, soft tension strings, in E minor, 84 bpm. Suspense, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 50
+  },
+  "neverpaste": {
+   "text": "Instrumental, no vocals. A clear list to remember: crisp soft beat, plucked synth, warm bass, in A minor, 100 bpm. Calm and firm. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 54
+  },
+  "ownname": {
+   "text": "Instrumental, no vocals. Care for people behind the numbers: soft piano, cello, light percussion, in C major, 82 bpm. Warm and responsible, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 50
+  }
+ }
+}

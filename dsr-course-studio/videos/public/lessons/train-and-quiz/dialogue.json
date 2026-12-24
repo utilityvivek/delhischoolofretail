@@ -1,0 +1,1342 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05,
+  "narrator5": 1.05
+ },
+ "lesson": {
+  "title": "Training Notes and Quizzes",
+  "course": "Skill",
+  "lessonLabel": "AI for Managers",
+  "tail": 2.8,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/train-and-quiz/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Neha": "Pooja",
+  "Ramesh ji": "Danish",
+  "Kiran": "Alisha",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "neha": "Kst5kC1XP2R4S1YqEtCL",
+   "ramesh": "iBRcUZbbi4hxPMzDCm71",
+   "kiran": "ALCIIw5qAlLDox8iBl0U"
+  },
+  "model": "eleven_v4, one take each"
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रमेश जी का, आज store में, last day था। और उनके साथ, बाईस साल का experience भी जा रहा था।",
+   "text": "Ramesh ji ka, aaj store mein, last day tha. Aur unke saath, 22 saal ka experience bhi ja raha tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "जो कुछ उन्हें पता था, वो कहीं लिखा नहीं था।",
+   "text": "Jo kuch unhe pata tha, woh kahin likha nahi tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "नेहा के पास, सिर्फ़ एक दिन था। उसने, एक rule चुना। Store की closing. और AI से कहा। इसे पाँच steps, और तीन quiz questions में लिखिए।",
+   "text": "Neha ke paas, sirf ek din tha. Usne, ek rule chuna. Store ki closing. Aur AI se kaha. Ise 5 steps, aur 3 quiz questions mein likhiye.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "दो minute में, training note ready था। Clear. Short. Perfect. नेहा ने, वो note, रमेश जी को दिखाया।",
+   "text": "2 minute mein, training note ready tha. Clear. Short. Perfect. Neha ne, woh note, Ramesh ji ko dikhaya.",
+   "gap": 1.0
+  },
+  {
+   "id": "n1",
+   "who": "neha",
+   "take": "neha",
+   "say": "रमेश जी, इसमें क्या नहीं लिखा है?",
+   "text": "Ramesh ji, isme kya nahi likha hai?",
+   "gap": 1.0,
+   "name": "Neha"
+  },
+  {
+   "id": "x1",
+   "who": "ramesh",
+   "take": "ramesh",
+   "say": "बहुत अच्छा है, बेटा। बस, एक चीज़ नहीं है। Stock room की, पीछे वाली window.",
+   "text": "Bahut achha hai, beta. Bas, ek cheez nahi hai. Stock room ki, peeche waali window.",
+   "gap": 1.0,
+   "name": "Ramesh ji"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "चार साल पहले, वो window, रात भर खुली रह गई थी। बारिश हुई। और सुबह, बारह cartons, भीग चुके थे।",
+   "text": "Chaar saal pehle, woh window, raat bhar khuli reh gayi thi. Baarish hui. Aur subah, 12 cartons, bheeg chuke the.",
+   "gap": 1.5
+  },
+  {
+   "id": "c2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "यह बात, AI नहीं जानता था। किसी file में भी, नहीं लिखी थी। यह सिर्फ़, रमेश जी को याद थी।",
+   "text": "Yeh baat, AI nahi jaanta tha. Kisi file mein bhi, nahi likhi thi. Yeh sirf, Ramesh ji ko yaad thi.",
+   "gap": 1.0
+  },
+  {
+   "id": "d1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "इसलिए, training note, ऐसे बनाइए। Step one. एक note में, सिर्फ़ एक rule.",
+   "text": "Isliye, training note, aise banaiye. Step one. Ek note mein, sirf ek rule.",
+   "gap": 1.3
+  },
+  {
+   "id": "d2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step two. AI से, पाँच steps, और तीन questions लिखवाइए। हर answer के साथ, उसकी वजह भी।",
+   "text": "Step two. AI se, 5 steps, aur 3 questions likhwaiye. Har answer ke saath, uski wajah bhi.",
+   "gap": 0.8
+  },
+  {
+   "id": "d3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Step three. एक senior से check करवाइए। और यह मत पूछिए, कि ठीक है? यह पूछिए, इसमें क्या नहीं लिखा है?",
+   "text": "Step three. Ek senior se check karwaiye. Aur yeh mat poochiye, ki theek hai? Yeh poochiye, isme kya nahi likha hai?",
+   "gap": 0.9
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "शाम तक, नेहा और रमेश जी ने, ग्यारह rules लिख लिए।",
+   "text": "Shaam tak, Neha aur Ramesh ji ne, 11 rules likh liye.",
+   "gap": 1.5
+  },
+  {
+   "id": "x2",
+   "who": "ramesh",
+   "take": "ramesh2",
+   "say": "मैं जा रहा हूँ, बेटा। पर अब, थोड़ा सा, यहीं रह जाऊँगा।",
+   "text": "Main ja raha hoon, beta. Par ab, thoda sa, yahin reh jaaunga.",
+   "gap": 1.2,
+   "name": "Ramesh ji"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अगली रात, किरण ने, पहली बार store close किया। Billing. Lights. Alarm. और फिर, वो stock room में गई।",
+   "text": "Agli raat, Kiran ne, pehli baar store close kiya. Billing. Lights. Alarm. Aur phir, woh stock room mein gayi.",
+   "gap": 1.8
+  },
+  {
+   "id": "k1",
+   "who": "kiran",
+   "take": "kiran",
+   "say": "पीछे वाली window. Closed.",
+   "text": "Peeche waali window. Closed.",
+   "gap": 1.1,
+   "name": "Kiran"
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और note के नीचे, एक छोटी सी line थी। यह rule, हमें रमेश जी ने सिखाया।",
+   "text": "Aur note ke neeche, ek chhoti si line thi. Yeh rule, humein Ramesh ji ne sikhaya.",
+   "gap": 1.3
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "आज, अपने store का एक rule चुनिए। AI से, पाँच steps और तीन questions लिखवाइए। और एक senior से, check करवाइए।",
+   "text": "Aaj, apne store ka ek rule chuniye. AI se, 5 steps aur 3 questions likhwaiye. Aur ek senior se, check karwaiye.",
+   "gap": 2.0
+  },
+  {
+   "id": "g2",
+   "who": "narrator",
+   "take": "narrator5",
+   "say": "AI, note लिख सकता है। पर उसमें experience, आपके लोगों का होता है।",
+   "text": "AI, note likh sakta hai. Par usme experience, aapke logon ka hota hai.",
+   "gap": 1.1
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "ram7",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "62% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "a1",
+     "w": "बाईस",
+     "pad": -0.4,
+     "shot": "ram7",
+     "z": [
+      1.07,
+      1.12
+     ],
+     "o": "73% 37%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "a1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": [
+      {
+       "at": "a1",
+       "w": "बाईस",
+       "pad": 0.0,
+       "kind": "chip",
+       "text": "22 saal"
+      }
+     ]
+    },
+    {
+     "at": "a2",
+     "delay": -0.55,
+     "shot": "ram7",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "a2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "delay": -0.7,
+     "shot": "ram7",
+     "z": [
+      1.05,
+      1.08
+     ],
+     "o": "27% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "b1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "w": "Store",
+     "pad": -0.3,
+     "shot": "lapd",
+     "z": [
+      1.3,
+      1.352
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "f_0",
+       "on": {
+        "at": "b1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b1",
+     "w": "पाँच",
+     "pad": -0.35,
+     "shot": "lapd",
+     "z": [
+      1.378,
+      1.456
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "f_0",
+       "on": {
+        "at": "b1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "delay": -0.55,
+     "shot": "lapd",
+     "z": [
+      1.3,
+      1.365
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "f_0",
+       "on": {
+        "at": "b2",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ],
+       "off": {
+        "at": "b2",
+        "w": "training",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "f_1",
+       "on": {
+        "at": "b2",
+        "w": "training",
+        "pad": -0.1
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "Clear",
+     "pad": -0.25,
+     "shot": "card7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 46%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "cn0",
+       "on": {
+        "at": "b2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "b2",
+     "w": "नेहा",
+     "pad": -0.25,
+     "shot": "ram7",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "44% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "b2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "n1",
+     "delay": -0.5,
+     "shot": "ram7",
+     "z": [
+      1.05,
+      1.08
+     ],
+     "o": "27% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "n1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "x1",
+     "delay": -0.55,
+     "shot": "ram7",
+     "z": [
+      1.04,
+      1.07
+     ],
+     "o": "73% 38%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "x1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "x1",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "x1",
+     "w": "Stock",
+     "pad": -0.25,
+     "shot": "ram7",
+     "z": [
+      1.55,
+      1.75
+     ],
+     "o": "50% 20%",
+     "items": [],
+     "over": []
+    },
+    {
+     "at": "c1",
+     "delay": -0.8,
+     "shot": "win7",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 40%",
+     "items": [
+      {
+       "k": "rain",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       },
+       "box": [
+        0.315,
+        0.035,
+        0.695,
+        0.345
+       ],
+       "count": 46
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "c1",
+     "w": "सुबह",
+     "pad": -0.4,
+     "shot": "win7",
+     "z": [
+      1.24,
+      1.34
+     ],
+     "o": "50% 92%",
+     "items": [
+      {
+       "k": "state",
+       "n": "wet",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       }
+      },
+      {
+       "k": "rain",
+       "on": {
+        "at": "c1",
+        "delay": -3
+       },
+       "box": [
+        0.315,
+        0.035,
+        0.695,
+        0.345
+       ],
+       "count": 46
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "delay": -0.55,
+     "shot": "lapd",
+     "z": [
+      1.326,
+      1.378
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "f_1",
+       "on": {
+        "at": "c2",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "c2",
+     "w": "किसी",
+     "pad": -0.2,
+     "shot": "card7",
+     "z": [
+      1.02,
+      1.07
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "cn0",
+       "on": {
+        "at": "c2",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "c2",
+     "w": "रमेश",
+     "pad": -0.5,
+     "shot": "ram7",
+     "z": [
+      1.07,
+      1.11
+     ],
+     "o": "73% 37%",
+     "items": [
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "c2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "delay": -0.6,
+     "shot": "ram7",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "d1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d1",
+     "w": "Step",
+     "pad": -0.3,
+     "shot": "card7",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 32%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "ho0",
+       "on": {
+        "at": "d1",
+        "delay": -3
+       },
+       "off": {
+        "at": "d1",
+        "w": "एक",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "ho1",
+       "on": {
+        "at": "d1",
+        "w": "एक",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "delay": -0.45,
+     "shot": "card7",
+     "z": [
+      1.02,
+      1.05
+     ],
+     "o": "50% 52%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "ho1",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       },
+       "off": {
+        "at": "d2",
+        "w": "पाँच",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "ho2",
+       "on": {
+        "at": "d2",
+        "w": "पाँच",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d2",
+     "w": "हर",
+     "pad": -0.2,
+     "shot": "card7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 60%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "qz1",
+       "on": {
+        "at": "d2",
+        "delay": -3
+       },
+       "off": {
+        "at": "d2",
+        "w": "वजह",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "qz2",
+       "on": {
+        "at": "d2",
+        "w": "वजह",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "delay": -0.45,
+     "shot": "card7",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "50% 78%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "ho2",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       },
+       "off": {
+        "at": "d3",
+        "w": "senior",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "ho3",
+       "on": {
+        "at": "d3",
+        "w": "senior",
+        "pad": -0.05
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "w": "मत",
+     "pad": -0.3,
+     "shot": "card7",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "kq0",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "d3",
+     "w": "पूछिए",
+     "pad": -0.35,
+     "n": 2,
+     "shot": "card7",
+     "z": [
+      1,
+      1.06
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "kq1",
+       "on": {
+        "at": "d3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e1",
+     "delay": -0.7,
+     "shot": "card7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "el1",
+       "on": {
+        "at": "e1",
+        "delay": -3
+       },
+       "off": {
+        "at": "e1",
+        "w": "नेहा",
+        "pad": -0.05
+       }
+      },
+      {
+       "k": "paper",
+       "n": "el5",
+       "on": {
+        "at": "e1",
+        "w": "नेहा",
+        "pad": -0.05
+       },
+       "off": {
+        "at": "e1",
+        "w": "ग्यारह",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "el11",
+       "on": {
+        "at": "e1",
+        "w": "ग्यारह",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "x2",
+     "delay": -0.65,
+     "shot": "ram7",
+     "z": [
+      1.03,
+      1.06
+     ],
+     "o": "70% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "x2",
+         "delay": -3,
+         "m": "sad"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "x2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "x2",
+     "w": "पर",
+     "pad": -0.25,
+     "shot": "ram7",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "x2",
+         "delay": -3,
+         "m": "warm"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "x2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e2",
+     "delay": -0.85,
+     "shot": "kir7",
+     "z": [
+      1,
+      1.04
+     ],
+     "o": "58% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "e2",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "e2",
+     "w": "Billing",
+     "pad": -0.25,
+     "shot": "card7",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "50% 46%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "cn0",
+       "on": {
+        "at": "e2",
+        "delay": -3
+       },
+       "off": {
+        "at": "e2",
+        "w": "और",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "cn1",
+       "on": {
+        "at": "e2",
+        "w": "और",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "delay": -0.65,
+     "shot": "kir7",
+     "z": [
+      1.07,
+      1.11
+     ],
+     "o": "73% 37%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "k1",
+         "delay": -3,
+         "m": "calm"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "k1",
+     "w": "Closed",
+     "pad": -0.25,
+     "shot": "win7",
+     "z": [
+      1.1,
+      1.2
+     ],
+     "o": "50% 36%",
+     "items": [
+      {
+       "k": "state",
+       "n": "shut",
+       "on": {
+        "at": "k1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "delay": -0.4,
+     "shot": "card7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 70%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "cn1",
+       "on": {
+        "at": "e3",
+        "delay": -3
+       },
+       "off": {
+        "at": "e3",
+        "w": "छोटी",
+        "pad": -0.1
+       }
+      },
+      {
+       "k": "paper",
+       "n": "cn2",
+       "on": {
+        "at": "e3",
+        "w": "छोटी",
+        "pad": -0.1
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "e3",
+     "w": "यह",
+     "pad": -0.25,
+     "shot": "card7",
+     "z": [
+      1.22,
+      1.32
+     ],
+     "o": "50% 98%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "cn2",
+       "on": {
+        "at": "e3",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "delay": -0.85,
+     "shot": "ram7",
+     "z": [
+      1,
+      1.03
+     ],
+     "o": "50% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "g1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "g1",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": [],
+     "fade": true
+    },
+    {
+     "at": "g1",
+     "w": "AI",
+     "pad": -0.25,
+     "shot": "lapd",
+     "z": [
+      1.3,
+      1.365
+     ],
+     "o": "30% 72%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "f_1",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       },
+       "size": [
+        1200,
+        750
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g1",
+     "w": "और",
+     "pad": -0.2,
+     "n": 2,
+     "shot": "card7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 50%",
+     "items": [
+      {
+       "k": "paper",
+       "n": "kq1",
+       "on": {
+        "at": "g1",
+        "delay": -3
+       }
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "delay": -0.55,
+     "shot": "kir7",
+     "z": [
+      1.02,
+      1.06
+     ],
+     "o": "62% 40%",
+     "items": [
+      {
+       "k": "who",
+       "n": "kiran",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    },
+    {
+     "at": "g2",
+     "w": "पर",
+     "pad": -0.25,
+     "shot": "ram7",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "56% 42%",
+     "items": [
+      {
+       "k": "who",
+       "n": "nehasup",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ],
+       "as": "neha"
+      },
+      {
+       "k": "who",
+       "n": "ramesh",
+       "moods": [
+        {
+         "at": "g2",
+         "delay": -3,
+         "m": "smile"
+        }
+       ]
+      }
+     ],
+     "over": []
+    }
+   ]
+  }
+ ]
+}
