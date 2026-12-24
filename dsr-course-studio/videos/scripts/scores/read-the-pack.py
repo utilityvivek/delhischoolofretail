@@ -10,7 +10,7 @@ bed('storenight', S('b3', -.7), S('c1', -.7), -46, fin=.5, fout=.4); bed('crowdn
 bed('crowdnight', S('j1', -.8), W('j1', 'सिर्फ़', -.3), -34, fin=.4, fout=.3); bed('crowdnight', W('j1', 'सिर्फ़', -.3), E('j1', .35), -42, fin=.2, fout=.1); bed('crowdnight', E('j1', .35), W('j2', 'श्रुति', -.3), -34, fin=.05, fout=.5); bed('crowdnight', W('j2', 'श्रुति', -.3), m.total - .5, -50, fin=.4, fout=1.)
 [hit('softtap', S('a2', -.30 + .72 * i), -31) for i in range(6)]
 hit('papersheet', S('b2', -.40), -28); hit('signpop', W('b2', 'use', -.12), -26); hit('signpop', W('b2', 'सिर्फ़', -.12), -22); [hit('cupdown', W('b3', w, d), -30) for w, d in (('shelf', .05), ('ten', .10), ('products', .20))]; hit('heartstop', W('b3', 'वही', -.05), -22)
-hit('cardflip', S('v2', -.40), -25); hit('tick', W('v2', 'पहले', -.12), -25); hit('stamp', W('v2', 'January', -.12, n=2), -25)
+hit('cardflip', W('v2', 'पहले', -.34), -25); hit('tick', W('v2', 'पहले', -.12), -25); hit('stamp', W('v2', 'January', -.12, n=2), -25)
 [hit('runmall', t, -27, dur=min(3.4, e - t), fin=.08, fout=.15) for a, e in ((S('c1', -.75), S('e0', -.45)), (W('c2', 'रोहित', -.30), S('e3', -.45)), (W('j1', 'सिर्फ़', -.30), E('j1', .35))) for t in [a + 3.2 * i for i in range(3)] if e - t > .5]
 hit('papersheet', S('e0', -.40), -27); [hit('tick', W(l, w, -.12), -25) for l, w in (('e1', 'batch'), ('e2', 'licence'), ('e2', 'Import'), ('e3', 'date'))]; hit('softtap', W('c2', 'full', -.10), -24); hit('cardflip', W('e3', 'use', -.40), -25)
 [hit('tick', W('e3', w, -.12), -25) for w in ('first', 'last')]; hit('signpop', W('e4', 'difference', -.12), -23); hit('softtap', W('e5', 'date', -.55), -24); hit('stamp', W('e5', 'कभी', -.12), -24)

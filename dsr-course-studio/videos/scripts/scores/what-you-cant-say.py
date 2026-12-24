@@ -6,7 +6,7 @@ m = Mix("what-you-cant-say", 5.4, shared=("one-step-routine", "skin-and-shade-ba
 def hit(n, t, peak=-26, **k): m.hit(n, t, peak, **({'dur': .22, 'fout': .12, **k} if n == 'tick' else k))   # "tick" in the library is a clock that runs for ten seconds: we take one tick
 def last(name, a, dB, full, **k): end = m.total - .05; tune(name, a, end, dB, max(0, full - (end - a)), fout=.8, **k)
 bed('homenight', .1, S('k1', -.6), -50, fin=.2, fout=.4); bed('beautystore', S('k1', -.65), S('b4', -.4), -47, fin=.4, fout=.4); bed('homenight', S('b4', -.45), S('b3', -.6), -50, fin=.3, fout=.4)
-bed('beautystore', S('b3', -.6), S('j1', -.7), -47, fin=.4, fout=.4); bed('parkday', S('j1', -.6), S('j2', -.7), -42, fin=.4, fout=.4); bed('beautystore', W('j2', 'और', -.25), W('u3', 'सब', -.3), -47, fin=.3, fout=.2); bed('birthdayroom', W('u3', 'सब', -.32), E('u3', 2.75), -33, fin=.12, fout=.5); bed('beautystore', E('u3', 2.7), m.total - .4, -48, fin=.4)
+bed('beautystore', S('b3', -.6), S('j1', -.7), -47, fin=.4, fout=.4); bed('parkday', S('j1', -.6), S('j2', -.7), -42, fin=.4, fout=.4); bed('beautystore', W('j2', 'और', -.25), E('u3', .12), -47, fin=.3, fout=.2); bed('birthdayroom', E('u3', .06), E('u3', 3.05), -33, fin=.12, fout=.5); bed('beautystore', E('u3', 3.0), m.total - .4, -48, fin=.4)
 [hit('markercross', W('a1', w, d), -24) for w, d in (('calendar', -.10), ('seven', -.05), ('crosses', .35))]; hit('signpop', W('a2', 'eighth', -.10), -24)
 hit('chime', W('k1', 'Guaranteed', -.10), -24); hit('papersheet', W('b1', 'Next', -.30), -25)
 [hit('creamdab', W('b4', w, d), -23) for w, d in (('cream', -.05), ('रोज़', -.05), ('miss', -.10))]; hit('heartstop', W('b2', 'Pimples', -.15), -21)

@@ -62,7 +62,8 @@ SHOTS = [
  shot(A('b3', pad=-.70), 'viks', (1, 1.06), '50% 45%', [VI((far('b3'), 'calm'), (A('b3', 'वही', -.1), 'worry'))], fade=True),
  shot(A('v1', pad=-.35), 'vikn', (1, 1.04), '50% 40%', [VI((far('v1'), 'calm'), (A('v1', 'before', -.1), 'ask'))]),
  shot(A('r2', pad=-.35), 'rohc', (1.02, 1.05), '50% 40%', [RO((far('r2'), 'calm'), (A('r2', 'Sir', -.1), 'worry'))]),
- shot(A('v2', pad=-.40), 'cal', (1, 1.05), '50% 50%', [st('a', A('v2', 'पहले', -.12), A('v2', 'January', -.12, n=2)), st('b', A('v2', 'January', -.12, n=2))]),
+ shot(A('v2', pad=-.35), 'vikn', (1.04, 1.07), '50% 40%', [VI((far('v2'), 'calm'), (A('v2', 'January', -.1), 'warm'))]),
+ shot(A('v2', 'पहले', -.32), 'cal', (1, 1.05), '50% 50%', [st('a', A('v2', 'पहले', -.12), A('v2', 'January', -.12, n=2)), st('b', A('v2', 'January', -.12, n=2))]),
  shot(A('r3', pad=-1.45), 'rohc', (1.02, 1.09), '50% 40%', [RO((far('r3'), 'worry'), (A('r3', 'show', -.1), 'sad'))]),
  shot(A('v3', pad=-.40), 'vikn', (1.02, 1.07), '50% 40%', [VI((far('v3'), 'calm'), (A('v3', 'ले', -.1), 'warm'))]),
  # quarter to twelve: he runs through the crowd
@@ -73,7 +74,7 @@ SHOTS = [
  shot(A('e2', pad=-.35), 'pck2', (1.06, 1.12), '40% 48%', [st('b', A('e2', 'licence', -.12), A('e2', 'Import', -.12)), st('i', A('e2', 'Import', -.12))], [chip(A('e2', 'Second', .05), '2. Licence number')]),
  # five to twelve: the lift is full, he takes the stairs
  shot(A('c2', pad=-.55), 'lift', (1, 1.05), '45% 50%', [RO((far('c2'), 'calm'), (A('c2', 'full', -.1), 'worry'))], fade=True),
- shot(A('c2', 'रोहित', -.30), 'stair', (1, 1.08), '50% 50%', [steps('c2', 'रोहित', -.30, 3.4)]),
+ shot(A('c2', 'रोहित', -.30), 'stair', (1.22, 1.32), '50% 0%', [steps('c2', 'रोहित', -.30, 3.4)]),
  # use before: the first day. Expiry: the last day
  shot(A('e3', pad=-.45), 'pck2', (1.06, 1.12), '40% 62%', [st('c', A('e3', 'date', -.12))], [chip(A('e3', 'Third', .05), '3. Date')], fade=True),
  shot(A('e3', 'use', -.40), 'dts', (1, 1.06), '50% 50%', [st('a', A('e3', 'first', -.12), A('e3', 'last', -.12)), st('b', A('e3', 'last', -.12), A('e4', 'difference', -.12)), st('c', A('e4', 'difference', -.12))]),

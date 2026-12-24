@@ -94,9 +94,9 @@ SHOTS = [
  shot(A('j2', pad=-.75), 'doc2', (1, 1.05), '50% 45%', [DR((far('j2'), 'calm'), (A('j2', 'मिली', -.1), 'warm')), KO((far('j2'), 'calm'), (A('j2', 'मिली', -.1), 'warm'))], fade=True),
  shot(A('j2', 'और', -.25), 'two5', (1, 1.05), '50% 45%', [KJ((far('j2'), 'warm'), (A('j2', 'काजल', -.1), 'smile')), KO((far('j2'), 'warm'), (A('j2', 'काजल', -.1), 'smile'))]),
  shot(A('u3', pad=-.40), 'khul', (1, 1.05), '50% 42%', [KO((far('u3'), 'warm'), (A('u3', 'pimples', -.1), 'smile'))]),
- shot(A('u3', 'सब', -.30), 'party', (1, 1.08), '50% 45%', [loop('clap', 'u3', 'सब', -.30, 7.0, .26)]),
- shot(A('u3', E, 2.7), 'two5', (1.03, 1.08), '50% 45%', [KJ((far('u3'), 'smile')), KO((far('u3'), 'smile'))], fade=True),
+ shot(A('u3', E, .12), 'party', (1, 1.05), '50% 45%', [loop('clap', 'u3', E, .12, 3.4, .26)]),
+ shot(A('u3', E, 3.0), 'two5', (1.03, 1.08), '50% 45%', [KJ((far('u3'), 'smile')), KO((far('u3'), 'smile'))], fade=True),
 ]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
-spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "What You Can't Say", "course": "Beauty", "lessonLabel": "Beauty: Match, Don't Push", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Kajal": "Rhea", "Khushi": "Saavi", "ids": VO}, "lines": lines, "scenes": scenes}
+spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "What You Can't Say", "course": "Beauty", "lessonLabel": "Beauty: Match, Don't Push", "tail": 5.7, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Kajal": "Rhea", "Khushi": "Saavi", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)
