@@ -35,8 +35,8 @@ def doorM(): LOOK['ishani']['makeup'] = stripes_(('#A98672', None, '#3A2016')); 
 def doorT(): daym('tara', ('smile', 'warm', 'calm'), z=1.42, lens=96)   # her own match
 def door2(): day2('tara', 'ishani', ('warm', 'smile', 'calm'), ('warm', 'smile', 'calm'), speak=(True, True))   # both of them matched
 def three(): # light, medium, deep
-    s = S_(); storefloor(-3.5); studio((0, 0, 1.2), 1.15); counter(); P = [folk('nikhilstaff', (-1.62, .15, 0), 10, arms=('down', 'down')), folk('kajal', (0, .25, 0), 0, arms=('down', 'down')), folk('ishani', (1.62, .15, 0), -10, arms=('down', 'down'))]; C_ = [stand('d%d' % (i + 1), 'be1_d%d' % (i + 1), 1.16, .305, (-1.40 + 1.40 * i, -1.12, TOP), -10, 4 - 4 * i, .7) for i in range(3)]
-    look((0, -10.0, 1.30), (0, 0, .92), 58, (0, .0, 1.3), 2.4); s.background(1920); K = lambda *q: KS(*[o.parent for o in q]); s.gone = K(*C_); showing(s, None, a=K(*C_[1:]), b=K(C_[2]), c=set()); [s.person(p, False, ('calm', 'smile')) for p in P]; s.run(ONLY)
+    s = S_(); storefloor(-3.5); studio((0, 0, 1.2), 1.15); counter(); P = [folk('nikhilstaff', (-1.98, .15, 0), 10, arms=('down', 'down')), folk('kajal', (0, .15, 0), 0, arms=('down', 'down')), folk('ishani', (1.98, .15, 0), -10, arms=('down', 'down'))]; C_ = [stand('d%d' % (i + 1), 'be1_d%d' % (i + 1), 1.16, .305, (-1.72 + 1.72 * i, -1.12, TOP), -10, 4 - 4 * i, .7) for i in range(3)]
+    look((0, -10.0, 1.30), (0, 0, .92), 57, (0, .0, 1.3), 2.4); s.background(1920); K = lambda *q: KS(*[o.parent for o in q]); s.gone = K(*C_); showing(s, None, a=K(*C_[1:]), b=K(C_[2]), c=set()); [s.person(p, False, ('calm', 'smile')) for p in P]; s.run(ONLY)
 def und(): cardset(('be1_uw', 'be1_uc', 'be1_un'), 1.02, 1.12, 'abc', .19, 40, h=1.208)
 LS, MS, DS = '#A98672', '#93634B', '#3A2016'   # too light; the match, still wet; too deep
 def jaw(): mix2('ishani', dict(a=stripes_((LS, None, None)), b=stripes_((LS, MS, None)), c=stripes_((LS, MS, DS)), m=stripes_((LS, None, DS))))
@@ -51,7 +51,7 @@ def chc(): # her choice
 def prac(): paper_('be1_p0', a='be1_p1', b='be1_p2', c='be1_p3')
 def prac3(): # three colleagues in daylight, three shades on every jawline
     s = S_(); day_(); LOOK['nikhilstaff']['makeup'] = stripes_(('#F0D6C0', '#CB9672', '#9A6A4A'), 1, (14, 32, 50)); LOOK['ritu']['makeup'] = stripes_(('#E0B794', '#B27B57', '#7F5236'), 1, (10, 28, 46)); LOOK['rohit']['makeup'] = stripes_(('#C79A7C', '#8F5F45', '#5E3B29'), -1, (14, 32, 50))
-    P = [folk('nikhilstaff', (-1.45, .1, 0), -4), folk('ritu', (0, .2, 0), -8), folk('rohit', (1.45, .1, 0), 4)]; look((0, -10.0, 1.40), (0, 0, 1.18), 66, (0, -.3, 1.4), 2.4); s.background(1920); [s.person(p, False, ('calm', 'smile')) for p in P]; s.run(ONLY)
+    P = [folk('nikhilstaff', (-1.86, .1, 0), 4), folk('ritu', (0, .1, 0), -4), folk('rohit', (1.86, .1, 0), -4)]; look((0, -10.0, 1.40), (0, 0, 1.18), 62, (0, -.3, 1.4), 2.4); s.background(1920); [s.person(p, False, ('calm', 'smile')) for p in P]; s.run(ONLY)
 def msgT(): phoneshot('tara', dict(a='be1_v1'), 'be1_v0', lambda: counter_())
 def tarz(): staff_('tara', ('calm', 'warm', 'smile'), z=1.42, speak=False)   # Tara, matched
 {f.__name__: f for f in (news, news2, msgs, ent, tarc, ishc, shd, flash, chl, door, doorI, mirT, doorM, doorT, door2, three, und, jaw, hnd, row, say, jaw2, chc, prac, prac3, msgT, tarz)}[ID]()

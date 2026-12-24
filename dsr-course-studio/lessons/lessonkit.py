@@ -26,6 +26,21 @@ G=lambda n,at,w=None,pad=0,back=None,dur=.55: {**A(at,w,pad),'n':n,'dur':dur,**(
 VOICE_OF = json.loads((ROOT / 'tools/voice-of.json').read_text())   # a picture of a person under another name -> the name the voice uses. Without this the lips stay shut.
 who_=lambda n,*moods,**k: who(n,[(c,m) for c,m in moods],**{**({'as':VOICE_OF[n]} if n in VOICE_OF else {}),**k})
 chip=lambda c,t,off=None,**k: {**c,**k,'kind':'chip','text':t,**({'off':off} if off else {})}; term=lambda c,t,sub,off=None,side='left': {**c,'kind':'term','text':t,'sub':sub,'side':side,**({'off':off} if off else {})}
+def pen_rows(slug, name, hand='hand', d=.6):
+    """a hand that writes (rows cut by tools/rows.py, the hand photographed with its pen at pts.tip). W = pen_rows(slug, 'padh'); W([(cue, 'a1', .8), ...], first, away) = [the rows..., the hand]:
+    every row grows under the pen, the pen walks to the next row; first = cue it slides in (None: it is there), away = cue it leaves"""
+    j = json.loads((ROOT / 'videos/shots' / slug / name / 'shot.json').read_text()); T = [round(v * 1920) for v in j['pts']['tip']]
+    def go(rows, first=None, away=None, up=26):
+        P, keys = [], []; start = None
+        for cue, n, dur in rows:
+            x0, x1, y = j['ink'][n]; q = [v * 1920 for v in j['rects'][n]]; f = lambda v: round((v - q[0]) / (q[2] - q[0]), 4); X0, X1, Y = max(-600 if hand in j.get('wide', []) else 0, x0 - T[0]), x1 - T[0], y - T[1]; P.append(st(n, cue, wipe=dur, **{'from': f(x0), 'to': f(x1 + 6)}))
+            if start is None: start = (X0, Y)
+            else: keys.append({**cue, 'x': X0, 'y': Y - up, 'dur': .24, 'delay': round(cue.get('delay', 0) - .26, 3)} if 'w' not in cue else {**cue, 'x': X0, 'y': Y - up, 'dur': .24, 'pad': round(cue.get('pad', 0) - .26, 3)})
+            keys.append({**cue, 'x': X1, 'y': Y, 'dur': dur, 'spring': True})
+        if away: keys.append({**away, 'x': X1 + 1500, 'y': Y + 380, 'dur': .7})
+        if first: keys.insert(0, {**first, 'x': start[0], 'y': start[1] - up, 'dur': .5}); start = (start[0] + 1500, start[1] + 300)
+        return P + [thing(hand, start[0], start[1], keys, d=d)]
+    return go
 far = lambda at: A(at, pad=-3)   # "already so when the shot starts"
 def record(slug, lines, VO, TAG):
     """with "order" on the command line: writes the texts to record; effects and music already in order.json stay"""
