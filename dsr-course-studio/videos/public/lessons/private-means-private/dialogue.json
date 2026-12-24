@@ -1,0 +1,254 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Private Means Private",
+  "course": "Fashion",
+  "lessonLabel": "Fashion: Fitting Room to Billing",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/private-means-private/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Sneha": "Kanika",
+  "Ritu": "Shivani",
+  "Harpreet": "Harpreet",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "sneha": "xccfcojYYGnqTTxwZEDU",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ",
+   "harpreet": "jY0hmAM0C7rB85PzKWFO"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कल रात तक, इस trial room में, three hooks थे।",
+   "text": "Kal raat tak, is trial room mein, 3 hooks the.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "आज सुबह, four हैं।",
+   "text": "Aaj subah, 4 hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "ऋतु ने, room की check sheet, फिर से देखी। Hooks, three। उसने, दोबारा count किया। Four।",
+   "text": "Ritu ne, room ki check sheet, phir se dekhi. Hooks, 3. Usne, dobara count kiya. 4.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "नया hook, बाकी hooks जैसा ही था। बस, उसके बीच में, एक छोटा सा, black dot था।",
+   "text": "Naya hook, baaki hooks jaisa hi tha. Bas, uske beech mein, ek chhota sa, black dot tha.",
+   "gap": 0.9
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Sunday था। बाहर, queue लगी थी। और सबसे आगे, स्नेहा थी।",
+   "text": "Sunday tha. Baahar, queue lagi thi. Aur sabse aage, Sneha thi.",
+   "gap": 1.1
+  },
+  {
+   "id": "s1",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "Excuse me। यह room ख़ाली है। क्या मैं, जा सकती हूँ?",
+   "text": "Excuse me. Yeh room khaali hai. Kya main, jaa sakti hoon?",
+   "gap": 0.7,
+   "name": "Sneha"
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "ऋतु के mind में, पहला idea यह आया। Hook को हटाकर, फेंक देती हूँ। किसी को, पता भी नहीं चलेगा।",
+   "text": "Ritu ke mind mein, pehla idea yeh aaya. Hook ko hataakar, phenk deti hoon. Kisi ko, pata bhi nahi chalega.",
+   "gap": 1.3
+  },
+  {
+   "id": "b5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "पर तब, यह भी, कभी पता नहीं चलता, कि वह hook, किसने लगाया।",
+   "text": "Par tab, yeh bhi, kabhi pata nahi chalta, ki woh hook, kisne lagaya.",
+   "gap": 0.9
+  },
+  {
+   "id": "i1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Sorry, ma'am। यह room, अभी बंद है।",
+   "text": "Sorry, ma'am. Yeh room, abhi band hai.",
+   "gap": 1.0,
+   "name": "Ritu"
+  },
+  {
+   "id": "s2",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "मैं, twenty minute से, wait कर रही हूँ। Reason क्या है?",
+   "text": "Main, 20 minute se, wait kar rahi hoon. Reason kya hai?",
+   "gap": 0.7,
+   "name": "Sneha"
+  },
+  {
+   "id": "i2",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Room में, एक problem है, ma'am। दूसरा room, मैं अभी, check करके देती हूँ।",
+   "text": "Room mein, ek problem hai, ma'am. Doosra room, main abhi, check karke deti hoon.",
+   "gap": 0.9,
+   "name": "Ritu"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "कुछ भी मिले, तो three काम कीजिए। Room, बंद कीजिए। उस चीज़ को, touch मत कीजिए। और manager, और police को, call कीजिए। One, one, two।",
+   "text": "Kuch bhi mile, toh 3 kaam kijiye. Room, band kijiye. Us cheez ko, touch mat kijiye. Aur manager, aur police ko, call kijiye. 112.",
+   "gap": 1.4
+  },
+  {
+   "id": "p1",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "ऋतु जी, आपने, उसे touch किया?",
+   "text": "Ritu ji, aapne, use touch kiya?",
+   "gap": 1.1,
+   "name": "Harpreet"
+  },
+  {
+   "id": "i3",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "नहीं, sir।",
+   "text": "Nahi, sir.",
+   "gap": 0.6,
+   "name": "Ritu"
+  },
+  {
+   "id": "p2",
+   "who": "harpreet",
+   "take": "harpreet",
+   "say": "बहुत सही किया। Police, आ रही है।",
+   "text": "Bahut sahi kiya. Police, aa rahi hai.",
+   "gap": 0.8,
+   "name": "Harpreet"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Trial room में, किसी woman को छुपकर देखना, या record करना, crime है। Section seventy-seven, Bharatiya Nyaya Sanhita। पहली बार में ही, one से three years की jail, और fine।",
+   "text": "Trial room mein, kisi woman ko chhupkar dekhna, ya record karna, crime hai. Section 77, Bharatiya Nyaya Sanhita. Pehli baar mein hi, 1 se 3 years ki jail, aur fine.",
+   "gap": 1.4
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "इसलिए, हर room को, opening पर, और दिन में कई बार, check कीजिए। Curtain में gap। Extra hook। दीवार में hole। और कोई भी device।",
+   "text": "Isliye, har room ko, opening par, aur din mein kai baar, check kijiye. Curtain mein gap. Extra hook. Deewar mein hole. Aur koi bhi device.",
+   "gap": 1.0
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Trial rooms के पास, phone भी नहीं। आपका भी नहीं।",
+   "text": "Trial rooms ke paas, phone bhi nahi. Aapka bhi nahi.",
+   "gap": 0.9
+  },
+  {
+   "id": "e4b",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "देव, सिर्फ़, घर का message पढ़ रहा था। पर अंदर, customer को यह, कैसे पता?",
+   "text": "Dev, sirf, ghar ka message padh raha tha. Par andar, customer ko yeh, kaise pata?",
+   "gap": 0.6
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और curtain, ख़ुद कभी मत हटाइए। पहले knock कीजिए, और जवाब का wait कीजिए।",
+   "text": "Aur curtain, khud kabhi mat hataaiye. Pehle knock kijiye, aur jawaab ka wait kijiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, supervisor के साथ, एक trial room का, पूरा check कीजिए। और hooks count करके, sheet पर लिखिए।",
+   "text": "Aaj, supervisor ke saath, ek trial room ka, poora check kijiye. Aur hooks count karke, sheet par likhiye.",
+   "gap": 1.5
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "स्नेहा को, आज तक नहीं पता, कि उस दिन, ऋतु ने उसे, किस चीज़ से बचाया।",
+   "text": "Sneha ko, aaj tak nahi pata, ki us din, Ritu ne use, kis cheez se bachaya.",
+   "gap": 1.7
+  },
+  {
+   "id": "s3",
+   "who": "sneha",
+   "take": "sneha2",
+   "say": "अगली बार, please, सारे rooms, खुले रखिए।",
+   "text": "Agli baar, please, saare rooms, khule rakhiye.",
+   "gap": 1.0,
+   "name": "Sneha"
+  },
+  {
+   "id": "i4",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "जी, ma'am।",
+   "text": "Ji, ma'am.",
+   "gap": 1.4,
+   "name": "Ritu"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

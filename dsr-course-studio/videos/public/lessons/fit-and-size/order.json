@@ -1,0 +1,88 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] कविता, हर नए कपड़े का, size label, सबसे पहले काट देती हैं। [pause] [calm] कभी किसी ने नहीं पूछा, क्यों। [pause] [warmly] उस दिन, trial room से, उनकी धीमी सी आवाज़ आई। [pause] [warmly] रोहित, help करना चाहता था। इसलिए उसने, पूरे store के सामने कहा। [pause] [calm] पूरा store, एक second के लिए, चुप हो गया। [pause] [calm] रोहित की intention, अच्छी थी। पर customer का size, सिर्फ़, customer की बात है।"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] ऋतु, यह कुर्ता, मुझे fit नहीं हो रहा।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] ऋतु! Ma'am को, बड़ा size चाहिए! XL लाइए!"
+  },
+  "kavita2": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] रहने दीजिए। फिर कभी। [pause] [serious] नहीं, ऋतु। ग़लती, मेरे size की है।"
+  },
+  "ritu": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, sorry। ग़लती, हमारी है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] वह, सच में, यही मानती थीं। इसीलिए, हर label, काट देती थीं।"
+  },
+  "ritu2": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, क्या मैं, आपका measurement ले सकती हूँ? सिर्फ़, one minute।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] पहले, permission। फिर, tape को सीधा रखिए। न loose, न tight। [pause] [confident] Chest और hip, सबसे wide point पर। Waist, सबसे narrow point पर। [pause] [confident] Inseam, मतलब pant की inner length। यह, customer की अच्छी fitting वाली pant को, table पर रखकर, measure कीजिए। [pause] [confident] हर brand का size chart, अलग होता है। एक brand का M, दूसरे brand के XL जितना, हो सकता है। इसलिए, label से नहीं, measurement से चलिए। [pause] [confident] और कभी मत कहिए, कि आपको, बड़ा size चाहिए। यह कहिए। [pause] [confident] आज, two colleagues का measurement लीजिए। फिर, three brands के size chart में, उनका size देखिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] ऋतु ने, number, ज़ोर से नहीं बोला। सिर्फ़, लिख लिया। फिर वह, three kurte लाई। [pause] [warmly] Billing के time, ऋतु ने, scissors आगे रखी। कविता, हर बार, माँगती थीं।"
+  },
+  "ritu3": {
+   "voice": "u85ZUJcrmMUUrog2JcvZ",
+   "text": "[warmly] Ma'am, यह three kurte, three अलग brands के हैं। और तीनों, आपको fit आएँगे। [pause] [warmly] जी, ma'am। आप, वही हैं। सिर्फ़ label, बदल जाता है।"
+  },
+  "kavita3": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] M? L? और XL? तीनों, मेरे?"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Ma'am, चलिए, next fit try करते हैं।"
+  },
+  "kavita4": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[warmly] नहीं, ऋतु। इस बार, रहने दीजिए।"
+  }
+ },
+ "sfx": {
+  "snip": {
+   "text": "Small scissors cut a tiny fabric label, two crisp close snips, no voices",
+   "seconds": 1.2
+  },
+  "scissorsput": {
+   "text": "A pair of small metal scissors is laid gently on a wooden counter, no voices",
+   "seconds": 0.9
+  },
+  "tapemeasure": {
+   "text": "A soft tailor measuring tape is pulled out and slides over fabric, close, dry, no voices",
+   "seconds": 1.6
+  },
+  "hangerrail": {
+   "text": "One wooden clothes hanger is hung on a metal rail, one light clack and a tiny slide, no voices",
+   "seconds": 1.0
+  }
+ },
+ "music": {
+  "helpingloud": {
+   "text": "Busy, cheerful store instrumental with one shy note, G major, 104 bpm. Pizzicato, light guitar, soft claps, gentle marimba. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 34
+  },
+  "measuretwice": {
+   "text": "Respectful, calm, clear instrumental: measuring with a tape, step by step, G major, 92 bpm. Warm muted guitar, soft marimba, light brushes, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 74
+  },
+  "labelstays": {
+   "text": "Quiet, relieved, warm finale: she does not cut the label this time, G major, 70 bpm. Felt piano, nylon guitar, soft strings growing a little, bansuri at the end. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  }
+ }
+}

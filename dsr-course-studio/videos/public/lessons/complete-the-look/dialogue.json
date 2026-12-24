@@ -1,0 +1,266 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Complete the Look",
+  "course": "Fashion",
+  "lessonLabel": "Fashion: Fitting Room to Billing",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/complete-the-look/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Rohit": "Niraj",
+  "Arjun": "Yash M",
+  "Sneha": "Kanika",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "arjun": "hC0z6DOwpu8grDLQlXgI",
+   "sneha": "xccfcojYYGnqTTxwZEDU"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अर्जुन के पास, nine shirts हैं। और सारी, white।",
+   "text": "Arjun ke paas, 9 shirts hain. Aur saari, white.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उसके पुराने friend, रोहित को लगता है, कि अर्जुन boring है। पर reason, कुछ और था।",
+   "text": "Uske purane friend, Rohit ko lagta hai, ki Arjun boring hai. Par reason, kuch aur tha.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कल, स्नेहा को, hospital में, best nurse का award मिलेगा। और अर्जुन को, अच्छा दिखना है।",
+   "text": "Kal, Sneha ko, hospital mein, Best Nurse ka award milega. Aur Arjun ko, achha dikhna hai.",
+   "gap": 1.3
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "अर्जुन, इस बार, white नहीं! Olive jacket, rust sweater, और maroon muffler। Superb लगेगा!",
+   "text": "Arjun, is baar, white nahi! Olive jacket, rust sweater, aur maroon muffler. Superb lagega!",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "j1",
+   "who": "arjun",
+   "take": "arjun",
+   "say": "नहीं, रोहित। बस, एक white shirt, दे दीजिए।",
+   "text": "Nahi, Rohit. Bas, ek white shirt, de dijiye.",
+   "gap": 0.8,
+   "name": "Arjun"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित ने, फिर समझाया। इस बार, और भी ज़्यादा colours के name लेकर।",
+   "text": "Rohit ne, phir samjhaya. Is baar, aur bhi zyada colours ke name lekar.",
+   "gap": 0.9
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "तभी, उसने, अर्जुन के socks देखे।",
+   "text": "Tabhi, usne, Arjun ke socks dekhe.",
+   "gap": 1.0
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "अर्जुन, आपके socks! एक red है, और एक green।",
+   "text": "Arjun, aapke socks! Ek red hai, aur ek green.",
+   "gap": 0.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "j2",
+   "who": "arjun",
+   "take": "arjun2",
+   "say": "कौन सा, red है?",
+   "text": "Kaun sa, red hai?",
+   "gap": 1.3,
+   "name": "Arjun"
+  },
+  {
+   "id": "j3",
+   "who": "arjun",
+   "take": "arjun2",
+   "say": "मुझे, red और green, एक जैसे दिखते हैं। बचपन से।",
+   "text": "Mujhe, red aur green, ek jaise dikhte hain. Bachpan se.",
+   "gap": 2.0,
+   "name": "Arjun"
+  },
+  {
+   "id": "j4",
+   "who": "arjun",
+   "take": "arjun3",
+   "say": "College में भी, यही हुआ था। पूरी class, हँसी थी। तब से, मैं, सिर्फ़ white पहनता हूँ।",
+   "text": "College mein bhi, yahi hua tha. Poori class, hansi thi. Tab se, main, sirf white pehenta hoon.",
+   "gap": 0.8,
+   "name": "Arjun"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "रोहित को, वह दिन याद था। उस दिन, सबसे ज़्यादा, वही हँसा था। पर उसने, कभी नहीं पूछा, कि सिर्फ़ white, क्यों।",
+   "text": "Rohit ko, woh din yaad tha. Us din, sabse zyada, wahi hansa tha. Par usne, kabhi nahi poocha, ki sirf white, kyun.",
+   "gap": 2.0
+  },
+  {
+   "id": "r3",
+   "who": "rohit",
+   "take": "rohit3",
+   "say": "अर्जुन, आज मैं, बताऊँगा नहीं। दिखाऊँगा।",
+   "text": "Arjun, aaj main, bataunga nahi. Dikhaunga.",
+   "gap": 1.8,
+   "name": "Rohit"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Complete look का मतलब, बहुत सारी चीज़ें नहीं। सिर्फ़ एक piece, जो outfit को पूरा कर दे।",
+   "text": "Complete look ka matlab, bahut saari cheezein nahi. Sirf ek piece, jo outfit ko poora kar de.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Three चीज़ें, match कीजिए। Colour। Light shirt के साथ, dark jacket।",
+   "text": "3 cheezein, match kijiye. Colour. Light shirt ke saath, dark jacket.",
+   "gap": 0.8
+  },
+  {
+   "id": "e2b",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Occasion। Award function है, तो jacket। Hoodie नहीं। और season। December की शाम है, तो कुछ warm।",
+   "text": "Occasion. Award function hai, toh jacket. Hoodie nahi. Aur season. December ki shaam hai, toh kuch warm.",
+   "gap": 0.5
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर, describe मत कीजिए। दिखाइए। Shirt के ऊपर, jacket रखिए। और customer को, mirror के सामने लाइए।",
+   "text": "Phir, describe mat kijiye. Dikhaiye. Shirt ke upar, jacket rakhiye. Aur customer ko, mirror ke saamne laaiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "j5",
+   "who": "arjun",
+   "take": "arjun4",
+   "say": "Light के साथ, dark। यह तो, मुझे भी, दिखता है।",
+   "text": "Light ke saath, dark. Yeh toh, mujhe bhi, dikhta hai.",
+   "gap": 1.1,
+   "name": "Arjun"
+  },
+  {
+   "id": "r4",
+   "who": "rohit",
+   "take": "rohit4",
+   "say": "बस, यही एक piece, चाहिए था।",
+   "text": "Bas, yahi ek piece, chahiye tha.",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज के stock से, three looks बनाइए। Office, wedding, और travel। और एक colleague को, बिना कुछ कहे, दिखाइए।",
+   "text": "Aaj ke stock se, 3 looks banaiye. Office, wedding, aur travel. Aur ek colleague ko, bina kuch kahe, dikhaiye.",
+   "gap": 1.5
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "अगले दिन, award के बाद।",
+   "text": "Agle din, award ke baad.",
+   "gap": 1.6
+  },
+  {
+   "id": "s1",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "अर्जुन, यह jacket, बहुत अच्छी है। पर यह socks?",
+   "text": "Arjun, yeh jacket, bahut achhi hai. Par yeh socks?",
+   "gap": 0.8,
+   "name": "Sneha"
+  },
+  {
+   "id": "j6",
+   "who": "arjun",
+   "take": "arjun5",
+   "say": "यह, मैंने, जानकर पहने हैं।",
+   "text": "Yeh, maine, jaankar pehne hain.",
+   "gap": 0.8,
+   "name": "Arjun"
+  },
+  {
+   "id": "s2",
+   "who": "sneha",
+   "take": "sneha",
+   "say": "और रोहित, आपने भी?",
+   "text": "Aur Rohit, aapne bhi?",
+   "gap": 1.1,
+   "name": "Sneha"
+  },
+  {
+   "id": "r5",
+   "who": "rohit",
+   "take": "rohit5",
+   "say": "यह, complete look है।",
+   "text": "Yeh, complete look hai.",
+   "gap": 1.0,
+   "name": "Rohit"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

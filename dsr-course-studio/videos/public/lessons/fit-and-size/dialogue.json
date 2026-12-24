@@ -1,0 +1,272 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Fit and Size Without Embarrassment",
+  "course": "Fashion",
+  "lessonLabel": "Fashion: Fitting Room to Billing",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/fit-and-size/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Kavita": "Kavita",
+  "Rohit": "Niraj",
+  "Ritu": "Shivani",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "kavita": "EPxOXSi3HI8SSCmHimu3",
+   "rohit": "e7ZLhtmSbbkWc2nP51X6",
+   "ritu": "u85ZUJcrmMUUrog2JcvZ"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कविता, हर नए कपड़े का, size label, सबसे पहले काट देती हैं।",
+   "text": "Kavita, har naye kapde ka, size label, sabse pehle kaat deti hain.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "कभी किसी ने नहीं पूछा, क्यों।",
+   "text": "Kabhi kisi ne nahi poocha, kyun.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस दिन, trial room से, उनकी धीमी सी आवाज़ आई।",
+   "text": "Us din, trial room se, unki dheemi si aawaaz aayi.",
+   "gap": 1.3
+  },
+  {
+   "id": "k1",
+   "who": "kavita",
+   "take": "kavita",
+   "say": "ऋतु, यह कुर्ता, मुझे fit नहीं हो रहा।",
+   "text": "Ritu, yeh kurta, mujhe fit nahi ho raha.",
+   "gap": 0.7,
+   "name": "Kavita"
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित, help करना चाहता था। इसलिए उसने, पूरे store के सामने कहा।",
+   "text": "Rohit, help karna chahta tha. Isliye usne, poore store ke saamne kaha.",
+   "gap": 0.8
+  },
+  {
+   "id": "r1",
+   "who": "rohit",
+   "take": "rohit",
+   "say": "ऋतु! Ma'am को, बड़ा size चाहिए! XL लाइए!",
+   "text": "Ritu! Ma'am ko, bada size chahiye! XL laaiye!",
+   "gap": 0.6,
+   "name": "Rohit"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "पूरा store, एक second के लिए, चुप हो गया।",
+   "text": "Poora store, ek second ke liye, chup ho gaya.",
+   "gap": 1.2
+  },
+  {
+   "id": "b3b",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रोहित की intention, अच्छी थी। पर customer का size, सिर्फ़, customer की बात है।",
+   "text": "Rohit ki intention, achhi thi. Par customer ka size, sirf, customer ki baat hai.",
+   "gap": 0.6
+  },
+  {
+   "id": "k2",
+   "who": "kavita",
+   "take": "kavita2",
+   "say": "रहने दीजिए। फिर कभी।",
+   "text": "Rehne dijiye. Phir kabhi.",
+   "gap": 1.0,
+   "name": "Kavita"
+  },
+  {
+   "id": "i1",
+   "who": "ritu",
+   "take": "ritu",
+   "say": "Ma'am, sorry। ग़लती, हमारी है।",
+   "text": "Ma'am, sorry. Galti, hamari hai.",
+   "gap": 0.7,
+   "name": "Ritu"
+  },
+  {
+   "id": "k3",
+   "who": "kavita",
+   "take": "kavita2",
+   "say": "नहीं, ऋतु। ग़लती, मेरे size की है।",
+   "text": "Nahi, Ritu. Galti, mere size ki hai.",
+   "gap": 0.9,
+   "name": "Kavita"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "वह, सच में, यही मानती थीं। इसीलिए, हर label, काट देती थीं।",
+   "text": "Woh, sach mein, yahi maanti thin. Isiliye, har label, kaat deti thin.",
+   "gap": 2.2
+  },
+  {
+   "id": "i2",
+   "who": "ritu",
+   "take": "ritu2",
+   "say": "Ma'am, क्या मैं, आपका measurement ले सकती हूँ? सिर्फ़, one minute।",
+   "text": "Ma'am, kya main, aapka measurement le sakti hoon? Sirf, 1 minute.",
+   "gap": 1.2,
+   "name": "Ritu"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "पहले, permission। फिर, tape को सीधा रखिए। न loose, न tight।",
+   "text": "Pehle, permission. Phir, tape ko seedha rakhiye. Na loose, na tight.",
+   "gap": 1.2
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Chest और hip, सबसे wide point पर। Waist, सबसे narrow point पर।",
+   "text": "Chest aur hip, sabse wide point par. Waist, sabse narrow point par.",
+   "gap": 0.7
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Inseam, मतलब pant की inner length। यह, customer की अच्छी fitting वाली pant को, table पर रखकर, measure कीजिए।",
+   "text": "Inseam, matlab pant ki inner length. Yeh, customer ki achhi fitting waali pant ko, table par rakhkar, measure kijiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "ऋतु ने, number, ज़ोर से नहीं बोला। सिर्फ़, लिख लिया। फिर वह, three kurte लाई।",
+   "text": "Ritu ne, number, zor se nahi bola. Sirf, likh liya. Phir woh, 3 kurte laayi.",
+   "gap": 1.0
+  },
+  {
+   "id": "i3",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "Ma'am, यह three kurte, three अलग brands के हैं। और तीनों, आपको fit आएँगे।",
+   "text": "Ma'am, yeh 3 kurte, 3 alag brands ke hain. Aur teenon, aapko fit aayenge.",
+   "gap": 0.8,
+   "name": "Ritu"
+  },
+  {
+   "id": "k4",
+   "who": "kavita",
+   "take": "kavita3",
+   "say": "M? L? और XL? तीनों, मेरे?",
+   "text": "M? L? Aur XL? Teenon, mere?",
+   "gap": 0.9,
+   "name": "Kavita"
+  },
+  {
+   "id": "i4",
+   "who": "ritu",
+   "take": "ritu3",
+   "say": "जी, ma'am। आप, वही हैं। सिर्फ़ label, बदल जाता है।",
+   "text": "Ji, ma'am. Aap, wahi hain. Sirf label, badal jaata hai.",
+   "gap": 1.0,
+   "name": "Ritu"
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "हर brand का size chart, अलग होता है। एक brand का M, दूसरे brand के XL जितना, हो सकता है। इसलिए, label से नहीं, measurement से चलिए।",
+   "text": "Har brand ka size chart, alag hota hai. Ek brand ka M, doosre brand ke XL jitna, ho sakta hai. Isliye, label se nahi, measurement se chaliye.",
+   "gap": 1.3
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और कभी मत कहिए, कि आपको, बड़ा size चाहिए। यह कहिए।",
+   "text": "Aur kabhi mat kahiye, ki aapko, bada size chahiye. Yeh kahiye.",
+   "gap": 0.7
+  },
+  {
+   "id": "r2",
+   "who": "rohit",
+   "take": "rohit2",
+   "say": "Ma'am, चलिए, next fit try करते हैं।",
+   "text": "Ma'am, chaliye, next fit try karte hain.",
+   "gap": 0.7,
+   "name": "Rohit"
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, two colleagues का measurement लीजिए। फिर, three brands के size chart में, उनका size देखिए।",
+   "text": "Aaj, 2 colleagues ka measurement lijiye. Phir, 3 brands ke size chart mein, unka size dekhiye.",
+   "gap": 1.5
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "Billing के time, ऋतु ने, scissors आगे रखी। कविता, हर बार, माँगती थीं।",
+   "text": "Billing ke time, Ritu ne, scissors aage rakhi. Kavita, har baar, maangti thin.",
+   "gap": 1.6
+  },
+  {
+   "id": "k5",
+   "who": "kavita",
+   "take": "kavita4",
+   "say": "नहीं, ऋतु। इस बार, रहने दीजिए।",
+   "text": "Nahi, Ritu. Is baar, rehne dijiye.",
+   "gap": 1.5,
+   "name": "Kavita"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

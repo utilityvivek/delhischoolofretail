@@ -1,0 +1,246 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "Alterations and Promises",
+  "course": "Fashion",
+  "lessonLabel": "Fashion: Fitting Room to Billing",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/alterations-and-promises/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Joshi ji": "Joshi",
+  "Dev": "Dev",
+  "Master ji": "Raju",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "joshi": "iBRcUZbbi4hxPMzDCm71",
+   "dev": "ejEbxInt9RlLEamjv6DW",
+   "master": "zT03pEAEi0VHKciJODfn"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "रात के twelve बजे, इस mall में, सिर्फ़ एक machine चल रही थी।",
+   "text": "Raat ke 12 baje, is mall mein, sirf ek machine chal rahi thi.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "क्योंकि दिन में, किसी ने, एक customer से कहा था, कल मिल जाएगा।",
+   "text": "Kyunki din mein, kisi ne, ek customer se kaha tha, kal mil jaayega.",
+   "gap": 0.7
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "जोशी जी, thirty-five years, postman रहे। सबको, letters देते रहे। और अब पहली बार, एक letter, उनके name पर आया।",
+   "text": "Joshi ji, 35 years, postman rahe. Sabko, letters dete rahe. Aur ab pehli baar, ek letter, unke name par aaya.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Post office के function में, उन्हें, stage पर बुलाया गया था।",
+   "text": "Post office ke function mein, unhe, stage par bulaya gaya tha.",
+   "gap": 0.7
+  },
+  {
+   "id": "j1",
+   "who": "joshi",
+   "take": "joshi",
+   "say": "बेटा, यह coat, कल शाम तक, मिल जाएगा?",
+   "text": "Beta, yeh coat, kal shaam tak, mil jaayega?",
+   "gap": 0.9,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "d1",
+   "who": "dev",
+   "take": "dev",
+   "say": "Sure, sir। कल, five बजे। पक्का!",
+   "text": "Sure, sir. Kal, 5 baje. Pakka!",
+   "gap": 0.6,
+   "name": "Dev"
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "देव ने, sleeve पर pin लगाई। और slip पर, सिर्फ़ इतना लिखा। Sleeve, one inch short।",
+   "text": "Dev ne, sleeve par pin lagayi. Aur slip par, sirf itna likha. Sleeve, 1 inch short.",
+   "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "अगले दिन, five बजे, coat ready था। देव ने, उसे check नहीं किया।",
+   "text": "Agle din, 5 baje, coat ready tha. Dev ne, use check nahi kiya.",
+   "gap": 1.2
+  },
+  {
+   "id": "j2",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "बेटा, left sleeve तो ठीक है। पर right sleeve, छोटी हो गई।",
+   "text": "Beta, left sleeve toh theek hai. Par right sleeve, chhoti ho gayi.",
+   "gap": 1.0,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "m1",
+   "who": "master",
+   "take": "master",
+   "say": "Slip पर, side नहीं लिखी थी। मैंने, दोनों sleeves, कर दीं।",
+   "text": "Slip par, side nahi likhi thi. Maine, donon sleeves, kar din.",
+   "gap": 1.0,
+   "name": "Master ji"
+  },
+  {
+   "id": "j3",
+   "who": "joshi",
+   "take": "joshi2",
+   "say": "मेरा left shoulder, थोड़ा नीचे है, बेटा। Thirty-five years, letters का bag, इसी पर था।",
+   "text": "Mera left shoulder, thoda neeche hai, beta. 35 years, letters ka bag, isi par tha.",
+   "gap": 1.3,
+   "name": "Joshi ji"
+  },
+  {
+   "id": "c1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Function में, सिर्फ़ one hour था। और कपड़ा, एक बार cut हो जाए, तो वापस नहीं आता।",
+   "text": "Function mein, sirf 1 hour tha. Aur kapda, ek baar cut ho jaaye, toh wapas nahi aata.",
+   "gap": 1.6
+  },
+  {
+   "id": "m2",
+   "who": "master",
+   "take": "master2",
+   "say": "मैंने, cut नहीं किया था, बेटा। सिर्फ़, अंदर fold किया था। Ten minute, दीजिए।",
+   "text": "Maine, cut nahi kiya tha, beta. Sirf, andar fold kiya tha. 10 minute, dijiye.",
+   "gap": 1.8,
+   "name": "Master ji"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Alteration में, पहले pin लगाइए, और measure कीजिए। फिर, customer के सामने, repeat कीजिए।",
+   "text": "Alteration mein, pehle pin lagaiye, aur measure kijiye. Phir, customer ke saamne, repeat kijiye.",
+   "gap": 1.3
+  },
+  {
+   "id": "d2",
+   "who": "dev",
+   "take": "dev2",
+   "say": "Sir, सिर्फ़ left sleeve, one inch छोटी होगी। Right sleeve, same रहेगी। सही है?",
+   "text": "Sir, sirf left sleeve, 1 inch chhoti hogi. Right sleeve, same rahegi. Sahi hai?",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "फिर, slip पूरी लिखिए। Name, phone number, garment, कौन सी side, कितने inch, और date।",
+   "text": "Phir, slip poori likhiye. Name, phone number, garment, kaun si side, kitne inch, aur date.",
+   "gap": 0.9
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Date वही दीजिए, जो आप keep कर सकें। पहले tailor से पूछिए। फिर, promise कीजिए।",
+   "text": "Date wahi dijiye, jo aap keep kar sakein. Pehle tailor se poochiye. Phir, promise kijiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "और customer के आने से पहले, एक person, slip से, garment को check करे। और अपना name लिखे।",
+   "text": "Aur customer ke aane se pehle, ek person, slip se, garment ko check kare. Aur apna name likhe.",
+   "gap": 0.8
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "आज, एक alteration slip, पूरी fill कीजिए। एक भी detail, missing नहीं होनी चाहिए।",
+   "text": "Aaj, ek alteration slip, poori fill kijiye. Ek bhi detail, missing nahi honi chahiye.",
+   "gap": 1.5
+  },
+  {
+   "id": "h1",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "उस शाम, stage पर, जोशी जी के coat की, दोनों sleeves, बिल्कुल सही थीं।",
+   "text": "Us shaam, stage par, Joshi ji ke coat ki, donon sleeves, bilkul sahi thin.",
+   "gap": 1.7
+  },
+  {
+   "id": "h2",
+   "who": "narrator",
+   "take": "narrator4",
+   "say": "और अब देव, हर promise से पहले, master जी से पूछता है।",
+   "text": "Aur ab Dev, har promise se pehle, Master ji se poochta hai.",
+   "gap": 1.4
+  },
+  {
+   "id": "d3",
+   "who": "dev",
+   "take": "dev3",
+   "say": "Master जी, यह, कल तक, हो जाएगा?",
+   "text": "Master ji, yeh, kal tak, ho jaayega?",
+   "gap": 0.8,
+   "name": "Dev"
+  },
+  {
+   "id": "m3",
+   "who": "master",
+   "take": "master3",
+   "say": "परसों, बेटा। आज मैं, time पर, घर जा रहा हूँ।",
+   "text": "Parson, beta. Aaj main, time par, ghar jaa raha hoon.",
+   "gap": 1.1,
+   "name": "Master ji"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

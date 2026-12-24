@@ -1,0 +1,88 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] शर्मा जी ने, एक नई jacket, ख़रीदी। [pause] [calm] घर पर, उसकी pocket में, उन्हें, किसी और का letter मिला। [pause] [calm] मतलब, यह jacket, नई नहीं थी। इसे, कोई, पहन चुका था। [pause] [calm] तारा को, याद आया। Two days पहले, यह jacket, return हुई थी। और उसने, सिर्फ़, price tag देखा था। [pause] [calm] Cuff पर, चाय का stain था। वह, उसने, आज देखा।"
+  },
+  "sharmaji": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[calm] राघव। Final interview। कल सुबह, eleven बजे। यह letter, साथ लाइए।"
+  },
+  "sharmaji2": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] बेटा, jacket की बात, बाद में। पहले इस बच्चे को, इसका letter, पहुँचाइए।"
+  },
+  "raghav": {
+   "voice": "X0Kc6dUd5Kws5uwEyOnL",
+   "text": "[warmly] Thank you, ma'am। इसके बिना, कल, entry नहीं मिलती। [pause] [calm] Sorry। First interview में, मैंने, यही jacket पहनी थी। [pause] [calm] मुझे नहीं पता था, कि पहनी हुई jacket, return नहीं होती। किसी ने, बताया नहीं।"
+  },
+  "tara": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[serious] Bill पर, लिखा था। पर मैंने, आपको, बताया नहीं था।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] सिर्फ़ fifteen second की बात थी। तब शर्मा जी को, नई jacket मिलती। और राघव का letter, उसके पास होता।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Billing पर, four काम कीजिए। Garment को, care से fold कीजिए। एक care tip दीजिए। Exchange terms, बोलकर बताइए। और bill, customer को दीजिए। [pause] [confident] Defective product, वापस लेने से, store मना नहीं कर सकता। यह, Consumer Protection Act में है। [pause] [confident] और जब, garment वापस आए, तो check कीजिए। Tag। Stains। पहनने के signs। और हर pocket। [pause] [confident] आज, अपने store के exchange terms, fifteen second में, एक colleague को समझाइए। और time, note कीजिए।"
+  },
+  "tara2": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] Sir, पहला wash, ठंडे पानी में। Exchange, fifteen days के अंदर। Bill और tag के साथ, और बिना पहने। कोई defect हो, तो तुरंत ले आइए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] विक्रम sir की approval से, शर्मा जी को, नई jacket मिली। और राघव, पुरानी वाली को, देखता रहा।"
+  },
+  "raghav2": {
+   "voice": "X0Kc6dUd5Kws5uwEyOnL",
+   "text": "[warmly] Ma'am, क्या मैं, यह jacket, वापस ख़रीद सकता हूँ?"
+  },
+  "sharmaji3": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] कल के लिए, all the best, बेटा।"
+  },
+  "tara3": {
+   "voice": "KYiVPerWcenyBTIvWbfY",
+   "text": "[warmly] Sir, इस बार, tag, मैं काट दूँ?"
+  },
+  "raghav3": {
+   "voice": "X0Kc6dUd5Kws5uwEyOnL",
+   "text": "[warmly] जी। इस बार, काट दीजिए।"
+  }
+ },
+ "sfx": {
+  "foldjacket": {
+   "text": "A jacket is folded carefully on a wooden counter, two soft fabric movements and one pat, close, no voices",
+   "seconds": 1.8
+  },
+  "runin": {
+   "text": "Quick footsteps come into a quiet store and stop, slightly out of breath, no words",
+   "seconds": 2.0
+  },
+  "letteropen": {
+   "text": "A folded paper letter is taken out of a fabric pocket and unfolded, close, no voices",
+   "seconds": 1.6
+  },
+  "sectick": {
+   "text": "A stopwatch ticks softly for four seconds, close, clean, no voices",
+   "seconds": 4
+  }
+ },
+ "music": {
+  "somebodysletter": {
+   "text": "Curious, quiet, slightly melancholic instrumental: a letter in the wrong pocket, D minor, 84 bpm. Nylon guitar, celesta, soft plucked bass, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 50
+  },
+  "fifteenseconds": {
+   "text": "Clear, neat, positive instrumental: a good handover in fifteen seconds, F major, 104 bpm. Marimba, muted guitar, claps, warm bass, a small clock-like tick. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 62
+  },
+  "thistime": {
+   "text": "Hopeful, warm finale: a young man buys his jacket back before the big day, F major, 82 bpm. Piano, nylon guitar, strings growing gently, soft light drums at the end. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  }
+ }
+}

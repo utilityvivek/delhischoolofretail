@@ -1,0 +1,92 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] अर्जुन के पास, nine shirts हैं। और सारी, white। [pause] [warmly] उसके पुराने friend, रोहित को लगता है, कि अर्जुन boring है। पर reason, कुछ और था। [pause] [warmly] कल, स्नेहा को, hospital में, best nurse का award मिलेगा। और अर्जुन को, अच्छा दिखना है। [pause] [warmly] रोहित ने, फिर समझाया। इस बार, और भी ज़्यादा colours के name लेकर। [pause] [calm] तभी, उसने, अर्जुन के socks देखे।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[confident] अर्जुन, इस बार, white नहीं! Olive jacket, rust sweater, और maroon muffler। Superb लगेगा!"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] नहीं, रोहित। बस, एक white shirt, दे दीजिए।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] अर्जुन, आपके socks! एक red है, और एक green।"
+  },
+  "arjun2": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] कौन सा, red है? [pause] [calm] मुझे, red और green, एक जैसे दिखते हैं। बचपन से।"
+  },
+  "arjun3": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[calm] College में भी, यही हुआ था। पूरी class, हँसी थी। तब से, मैं, सिर्फ़ white पहनता हूँ।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रोहित को, वह दिन याद था। उस दिन, सबसे ज़्यादा, वही हँसा था। पर उसने, कभी नहीं पूछा, कि सिर्फ़ white, क्यों।"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] अर्जुन, आज मैं, बताऊँगा नहीं। दिखाऊँगा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Complete look का मतलब, बहुत सारी चीज़ें नहीं। सिर्फ़ एक piece, जो outfit को पूरा कर दे। [pause] [confident] Three चीज़ें, match कीजिए। Colour। Light shirt के साथ, dark jacket। [pause] [confident] Occasion। Award function है, तो jacket। Hoodie नहीं। और season। December की शाम है, तो कुछ warm। [pause] [confident] फिर, describe मत कीजिए। दिखाइए। Shirt के ऊपर, jacket रखिए। और customer को, mirror के सामने लाइए। [pause] [confident] आज के stock से, three looks बनाइए। Office, wedding, और travel। और एक colleague को, बिना कुछ कहे, दिखाइए।"
+  },
+  "arjun4": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[warmly] Light के साथ, dark। यह तो, मुझे भी, दिखता है।"
+  },
+  "rohit4": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] बस, यही एक piece, चाहिए था।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] अगले दिन, award के बाद।"
+  },
+  "sneha": {
+   "voice": "xccfcojYYGnqTTxwZEDU",
+   "text": "[warmly] अर्जुन, यह jacket, बहुत अच्छी है। पर यह socks? [pause] [warmly] और रोहित, आपने भी?"
+  },
+  "arjun5": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[warmly] यह, मैंने, जानकर पहने हैं।"
+  },
+  "rohit5": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] यह, complete look है।"
+  }
+ },
+ "sfx": {
+  "jacketon": {
+   "text": "A jacket is laid over a shirt and smoothed once with a hand, soft fabric, close, no voices",
+   "seconds": 1.4
+  },
+  "classlaugh": {
+   "text": "A classroom of young students laughs in the distance, short, muffled like an old memory, fading, no words",
+   "seconds": 2.4
+  },
+  "smallhall": {
+   "text": "A small hospital function hall after an award ceremony, soft happy murmur without words, glasses, no music",
+   "seconds": 10
+  }
+ },
+ "music": {
+  "ninewhites": {
+   "text": "Teasing, bouncy, friendly instrumental for two old friends, F major, 112 bpm. Upright bass, pizzicato, muted trumpet very soft, finger snaps, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 44
+  },
+  "showdont": {
+   "text": "Warm, confident, stylish instrumental: showing one piece that completes the look, F major, 100 bpm. Rhodes piano, clean electric guitar, soft snaps, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 66
+  },
+  "twosocks": {
+   "text": "Happy, tender finale for two friends with the same funny socks, F major, 96 bpm. Whistle very soft, ukulele, piano, light claps, warm strings. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  }
+ }
+}
