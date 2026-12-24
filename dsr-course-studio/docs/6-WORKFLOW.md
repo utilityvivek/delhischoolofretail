@@ -117,4 +117,7 @@ Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should b
 - **Something that falls or flies over a plain wall** brings its shadow in a rectangle: make the edge of these pictures soft over 80 to 100 pixels (Lesson 7, the jar and the dustbin).
 - **Sun outdoors** puts a white patch on dark hair and hard shadows on a T-shirt: `tools/calmsun.py` calms both in seconds (Lesson 6, `out`).
 - **Order of the pieces in a shot:** what is listed later lies on top. A state listed after a hand covers the hand.
+- **People seen from behind** (a crowd in front of a stage): after `folk(...)` call `closed_back(a['R'], who)` from `people.py`. Without it the neckline is open at the back; a round piece put there looks like a lump on the neck, which the owner does not want.
+- **Look at the crowd as well as at the hero.** In the finished sheet, enlarge every necks-and-backs row once, and compare every clock and screen in the background with the time in the story (Lesson 5: the big screen said 10:00 while the story was at 11:45).
+- **One picture for a screen or a card again:** `ONLY=be5_s1145 node videos/scripts/three-d/kit/tex-beauty-1-7.mjs`, two seconds in place of all of them.
 - **The usage limit of the account is shared with the helpers.** Three sessions that work at the same time reach it in about four hours; then everything stands still for up to five. Push often.

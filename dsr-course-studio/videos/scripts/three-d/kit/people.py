@@ -266,6 +266,14 @@ def legs(R, L, step=0., lift=0.):
         v, t = iso(sh, (fx - .2, fy - .45, fz - .02), (fx + .2, fy + .22, fz + .28), .012); soft(mesh('shoe', v, t, SH, R), 2)
         def so(P): d = np.minimum(((P[..., 0] - fx) / .135) ** 2 + ((P[..., 1] - fy + .20) / .205) ** 2, ((P[..., 0] - fx) / .120) ** 2 + ((P[..., 1] - fy + .01) / .165) ** 2); return np.maximum((np.sqrt(d) - 1) * .13, np.abs(P[..., 2] - fz - .022) - .022)
         v, t = iso(so, (fx - .2, fy - .45, fz - .02), (fx + .2, fy + .22, fz + .08), .011); mesh('sole', v, t, SO, R)
+def closed_back(R, who): # for somebody seen from behind: one smooth piece of cloth up to the neck, never a hole and never a round ball there (owner)
+    L = LOOK[who]; f, fit = L['f'], L['fit']; w = .55 if f else .645; up = .045 if fit == 'jacket' else 0.
+    if fit in ('tee', 'kurta'): return None
+    def fn(P): # the same body as in torso(), without the opening for the neck; its edge goes under the shirt so slowly that no line is seen
+        A = P.copy(); A[..., 0] = np.abs(A[..., 0]); q = np.abs(P - np.array((0, .02, .0))) - (np.array((w * (.80 if not f else .77), .27, .74)) - .22); d = np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(-1), 0) - .22; d = smin(d, cone(A, (.10, .05, .93), (w - .07, .03, .66), .13, .195), .12)
+        d = d if L.get('child') else smin(d, ell(P, (0, -.045, .47), (.45, .235, .42)), .14) if L.get('loose') else smin(d, ell(A, (.20, -.12, .46), (.27, .22, .24)), .12) if f else smin(d, ell(P, (0, -.055, .50), (.54, .222, .40)), .14)
+        d = smin(d - up, cone(P, (0, .0, 1.12), (0, .03, .66), .173 + up, .228 + up), .07) - .004 + .009 * ss(.35, 1.05, np.sqrt((P[..., 0] / .40) ** 2 + ((P[..., 2] - .76) / .42) ** 2)); return np.maximum(np.maximum(d, .07 - P[..., 1]), P[..., 2] + .22 * P[..., 1] - (1.07 if up else 1.0))
+    v, t = iso(fn, (-.46, .0, .30), (.46, .50, 1.12), .018); return soft(mesh('back', v, t, fabric(L), R), 4)
 def person(who, loc=(0, 0, 0), yaw=0, scale=1., arms=('down', 'down'), head=(0, 0, 0), happy=.55, full=False, step=0., lift=0., badge=True):
     L = LOOK[who]; f, fit = L['f'], L['fit']; w = .55 if f else .645; R = empty(who, None, loc); R.scale = (scale,) * 3; R.rotation_euler = (0, 0, math.radians(yaw)); SK = M('skin%d' % L['skin'], SKINS[L['skin']], .47, .06, sss=.25, blend=1); SKP = skin2(L); PO = fabric(L); CO = cloth(L['trim']); lo = -1.66 if fit in ('kurti', 'kurta') else -.80
     base = torso({**L, 'fit': 'tee'} if fit == 'jacket' else L); v, t = iso(base, (-1.05, -.60, lo), (1.05, .64, 1.12), .024); soft(mesh('body', v, t, cloth(L['inner']) if fit == 'jacket' else PO, R), 5); B = Skin(v, t); tube([(0, .03, .72), (0, .02, .92), (0, -.01, 1.12), (0, -.02, 1.3)], [.175, .165, .165, .18], SKP, R)

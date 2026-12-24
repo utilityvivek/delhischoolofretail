@@ -8,7 +8,7 @@ FAR = [(-6.6, 3.6, .10), (-5.2, 3.2, .02), (-3.8, 3.7, .16), (-2.4, 3.3, .04), (
 BK = ('meera', 'arjun', 'khushi', 'kavita', 'raghav', 'himani', 'sneha', 'nikhil', 'shruti', 'neha', 'priya', 'vikramc')
 NEAR = (('meera', -4.3, 1.4), ('arjun', -2.75, 1.0), ('khushi', -1.35, 1.5), ('raghav', .15, .9), ('kavita', 1.55, 1.4), ('himani', 2.95, 1.0), ('neha', 4.35, 1.5), ('nikhil', -3.5, -.9), ('priya', -1.9, -.6), ('sneha', -.45, -1.0), ('ishani', 1.0, -.7), ('mohanp', 2.5, -1.0), ('tara', 3.9, -.6))
 def people_(P): # the ones who stand near us, from behind: (who, x, y)
-    for w, x, y in P: a = folk(w, (x, y, 0), 180 + (x * -2.2), full=True); L = LOOK[w]; blob((0, .185, .845), (.150, .085, .150), cloth(L['trim']) if L['fit'] in ('shirt', 'polo', 'tee') else fabric(L), a['R'], seg=30, rings=18)
+    for w, x, y in P: a = folk(w, (x, y, 0), 180 + (x * -2.2), full=True); closed_back(a['R'], w)
 def mall(): # the last evening of the year
     s = S_(); mall_(); crowd_(FAR); people_(NEAR); area((-3.0, -5.6, 4.4), (0, .6, .8), 2.4, 330, '#E9D8FF'); look((0, -10.6, 3.60), (0, 4.0, 1.98), 40, (0, 5.5, 1.6), 1.8); s.background(1920); c = next(o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0] == MATS['scr']); states(s, [c], 'scr', a='be5_c10', b='be5_c9', c='be5_c8', n='be5_ny'); s.run(ONLY)
 def jar(): # the cream on the table of the green room; two hours are left
@@ -30,7 +30,7 @@ def cal(): # it belongs to the time before January
     s = S_(); counter_(.95); c = stand('m5', 'be5_m0', 2.30, 1.164, (.0, -.95, TOP), -8, 0, .7); look((0, -4.7, .74), (0, -1.0, .11), 44, (0, -1.0, .3), 3.2); s.background(1920); states(s, [c], 'm5', a='be5_m1', b='be5_m2'); s.run(ONLY)
 def run5(place, loc, yaw, cam, tgt, lens, moods=('worry', 'ask')): # Rohit runs; the frames of his step are the sequence "run"
     s = S_(); place(); a, fn = runner('rohit', loc, yaw); a['talk'](0., 0., -.15); a['eyes'](0., 0., .30, .8); jarc((0, -.10, -.06), 'be5_crm', .50, 0, C5, True, 'jrn', None, lc=LC) if False else None; look(cam, tgt, lens, (loc[0], loc[1] - .4, 1.0), 1.6); s.background(1920); s.seq('run', live(lambda: kids(a['R'])), 8, fn); s.run(ONLY)
-def run1(): run5(lambda: (mall_(), people_((('meera', -2.05, 1.5), ('arjun', -3.45, .8), ('khushi', 1.95, 1.7), ('raghav', 3.40, .9), ('kavita', -.85, 3.2), ('neha', 1.05, 3.4), ('ishani', -3.0, 3.4), ('himani', 3.0, 3.6), ('sneha', -4.9, 2.4), ('nikhil', 4.9, 2.6))), area((-2.4, -5.0, 2.6), (0, -.6, 1.2), 1.4, 300, '#FFE7D0')), (.0, -.6, 0), 14, (0, -10.4, 1.25), (.05, 0, .62), 48)
+def run1(): run5(lambda: (mall_('be5_s1145'), people_((('meera', -2.05, 1.5), ('arjun', -3.45, .8), ('khushi', 1.95, 1.7), ('raghav', 3.40, .9), ('kavita', -.85, 3.2), ('neha', 1.05, 3.4), ('ishani', -3.0, 3.4), ('himani', 3.0, 3.6), ('sneha', -4.9, 2.4), ('nikhil', 4.9, 2.6))), area((-2.4, -5.0, 2.6), (0, -.6, 1.2), 1.4, 300, '#FFE7D0')), (.0, -.6, 0), 14, (0, -10.4, 1.25), (.05, 0, .62), 48)
 def stair(): # the lift is full: he takes the stairs
     def place():
         box('w', (30, .2, 16), (0, 3.2, 1.5), M('stw', '#CFC4DA', .85), 0); m = M('stp', '#EDE7F2', .5, .2); n = M('stn', '#8E84A6', .6); [(box('st', (.92, 3.0, .34), (-4.6 + .80 * i, 1.4, FLOOR + .17 + .34 * i - .34 * 3), m, .02), box('stf2', (.92, 3.0, 6), (-4.6 + .80 * i, 1.42, FLOOR - 3.0 + .34 * i - .34 * 3), n, 0)) for i in range(13)]
