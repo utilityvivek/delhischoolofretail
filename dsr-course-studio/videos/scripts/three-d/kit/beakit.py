@@ -27,7 +27,12 @@ def coats_(*fs):
 def headskin(a): f = a['L']['f']; return Skin(*iso(lambda P: head_sdf(P, f), (-.6, -.6, 1.0), (.6, .1, 2.25), .02))
 def dots_(a, pts, col='#A8473A', k=1.): K = headskin(a); G = headtop(a); m = M('pim' + col, col, .45, .15); [blob(tuple(K.at(x, z, .0015)[0]), (r * k, .0065, r * k), m, G, seg=20, rings=10) for x, z, r in pts]; return a   # pimples: small, a little red, never ugly
 PIM = ((-.255, 1.455, .0150), (-.318, 1.385, .0125), (-.215, 1.345, .0105), (.270, 1.430, .0135), (.335, 1.480, .0110), (.232, 1.352, .0120), (.055, 1.905, .0115), (-.085, 1.885, .0095), (.030, 1.185, .0120))
-def scar_(a, s=1, col='#CF9C82', x0=.236): K = headskin(a); G = headtop(a); tube([tuple(K.at(s * (x0 + dx), z, o)[0]) for dx, z, o in ((-.020, 1.752, .002), (-.010, 1.780, .007), (.002, 1.808, .013), (.012, 1.836, .007), (.020, 1.862, .002))], [.004, .0080, .0090, .0080, .004], M('scar' + col, col, .40, .15), G); return a   # a small line across the outer end of an eyebrow
+def scar_(a, s=1, col='#CF9C82', x0=.236): # a small healed line across the outer end of an eyebrow: flat on the skin, with a gap in the hair of the brow
+    K = headskin(a); G = headtop(a); Q = []; n = 17
+    for i in range(n):
+        t = i / (n - 1); x = x0 - .022 + .046 * t; z = 1.748 + .118 * t; w = .0085 * math.sin(math.pi * min(1, max(0, .08 + .84 * t))) ** .7; up = .0165 * math.exp(-((z - 1.806) / .020) ** 4)
+        for u, o in ((-1.5, -.004), (-1, .001 + up), (0, .0035 + up), (1, .001 + up), (1.5, -.004)): Q.append(tuple(K.at(s * (x + u * w * .93), z - u * w * .37, o)[0]))
+    F_ = [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(n - 1) for j in range(4)]; mesh('scr', Q, F_ if s > 0 else [f[::-1] for f in F_], M('scar' + col, col, .45, .15), G); return a
 def streak_(a, s=1, col='#D3CEC6'): # one grey streak, from the hairline to the top of the head, painted into the hair itself
     h = next(o for o in headtop(a).children if o.name.startswith('hair')); hc = a['L'].get('haircolor', HAIRC); v = np.array([tuple(q.co) for q in h.data.vertices]); rgb = lambda q: np.array(lin(q)[:3]); c = np.tile(rgb(hc), (len(v), 1))
     u = np.clip((v[:, 1] + .46) / .56, 0, 1); xc = s * (.185 - .150 * u); m = np.exp(-(((v[:, 0] - xc) / (.052 - .022 * u)) ** 2) ** 2) * (v[:, 2] > 1.80) * (v[:, 1] < .12) * (.80 + .20 * np.sin(v[:, 0] * 190)); c += (rgb(col) - c) * m[:, None]
@@ -54,6 +59,7 @@ def khushi_(who): return lambda *q, **k: dots_(person(who, *q, **k), PIM)
 def little(who, loc, yaw, k=.60, h=1.42, **q): a = person(who, (loc[0], loc[1], FLOOR + loc[2] - FLOOR * k), yaw, k, **q); a['H'].scale = (h,) * 3; return a
 BUILD.update(kajal=lambda *q, **k: nosepin(person('kajal', *q, **k)), shruti=shruti_('shruti'), shrutis=shruti_('shrutis'), himani=himani_('himani'), himanib=himani_('himanib'), khushi=khushi_('khushi'), khuship=khushi_('khuship'), tarak=lambda loc, yaw, **k: little('tarak', loc, yaw, **k))
 # ---- things of a beauty store
+src5 = open(HERE + '/swp5.py').read(); exec(src5[src5.index('def boy('):src5.index('# ---- the things')].replace("MATS['hm#140D0B']", "MATS['hm' + LOOK[who].get('haircolor', HAIRC)]"))   # a boy: the grown body, smaller, with a bigger head
 src12 = open(HERE + '/swp12.py').read(); exec(src12[src12.index('def fwash('):src12.index('def row5(')])   # face wash, toner, serum, small jar, mask, hand cream
 def wrap_(name, file, r, z0, z1, deg=150, parent=None, rough=.5, yaw=0.): # a label round a jar or a bottle; its middle looks towards the camera
     n = 36; A = [math.radians(-90 + yaw - deg / 2 + deg * i / n) for i in range(n + 1)]; V = [(r * math.cos(a), r * math.sin(a), z) for z in (z0, z1) for a in A]; o = mesh(name, V, [(i, i + 1, i + n + 2, i + n + 1) for i in range(n)], picture(name, file, rough), parent, True); l = o.data.uv_layers.new(name='UVMap'); UV = [(i / n, z) for z in (0, 1) for i in range(n + 1)]; [setattr(l.data[i], 'uv', UV[o.data.loops[i].vertex_index]) for i in range(len(o.data.loops))]; return o
@@ -134,3 +140,75 @@ def ontop(h, pts, cols, size=(.036, .088)): # swipes of foundation on the back o
     for (x, y), c in zip(pts, cols):
         U = np.linspace(-1, 1, 9); W_ = np.linspace(-1, 1, 13); Q = [[B.at(x + size[0] * u * (1 - .35 * abs(w_) ** 3), y + size[1] * w_, .0035 * (1 - abs(u) ** 4) * (1 - abs(w_) ** 6) - .0006)[0] for u in U] for w_ in W_]
         mesh('hst', [(q[0], q[2], -q[1]) for l in Q for q in l], [(i * 9 + j, i * 9 + j + 1, i * 9 + j + 10, i * 9 + j + 9) for i in range(12) for j in range(8)], M('hst' + c, c, .5, .2), None)
+# ---- lesson 3: a boxer
+HINT = [None]; el0 = elbow   # HINT[0] = where the elbows point, for arms held close to the body
+def elbow(sh, wr, a=.74, b=.70, hint=(.80, .45, -.70)): return el0(sh, wr, a, b, HINT[0] or hint)
+GUARD = (((.300, -.700, .640), (-.10, -.30, .95), (-.62, .60, .20), 'fist'), ((.330, -.560, .560), (-.10, -.30, .95), (-.62, .60, .20), 'fist'))
+RAISE = ((1.02, -.16, 1.62), (.16, -.06, .98), (-.40, -.90, .05), 'fist')   # an arm high up
+def glove(a, P, s=1, c='#C8232E', k=1.): # a boxing glove on the hand of a pose
+    w, x, n = [np.array(q, float) * (s, 1, 1) for q in P[:3]]; X = np.array(unit(x)); N_ = np.array(unit(n - X * (np.array(n) @ X))); T_ = np.cross(N_, X); g = empty('glv', a['R']); m = M('glv' + c, c, .24, .7); W_ = M('glvw', '#F4F1E8', .45, .3)
+    Q = __import__('mathutils').Matrix([list(q) for q in np.stack([T_, N_, X], 1)]); g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = Q.to_quaternion(); g.location = tuple(w); g.scale = (k,) * 3
+    f = lambda P_: smin(smin(ell(P_, (0, .02, .265), (.205, .180, .215)), ell(P_, (0, .075, .355), (.190, .150, .150)), .10), smin(cone(P_, (0, 0, -.02), (0, .005, .16), .152, .176), cone(P_, (-.19, .05, .16), (-.165, .125, .31), .072, .080), .035), .05); v, t = iso(f, (-.34, -.28, -.16), (.34, .34, .58), .014); soft(mesh('glv', v, t, m, g), 4); lathe('glc', [(.148, -.15), (.162, -.14), (.174, .025), (.164, .040), (.140, .042)], W_, g, 48); return g
+def plaster(a, x, z, turn=0, k=1., c='#E9C9A4'): # a small plaster on a face
+    K = headskin(a); p, n = K.at(x, z, .004); g = empty('pls', headtop(a)); g.location = tuple(p); g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = (-Vector(n)).to_track_quat('Y', 'Z'); e = empty('ple', g); e.rotation_euler = (0, math.radians(turn), 0); box('pl1', (.150 * k, .010, .052 * k), (0, 0, 0), M('pls' + c, c, .8), .004, e, 4).modifiers['b'].width = .0048; box('pl2', (.050 * k, .012, .046 * k), (0, -.001, 0), M('pls2', '#F6E6D2', .9), .003, e); return g
+def medal(a, c='#D9A441', z=.10): B = skinof(a)[0]; [ribbon([B.at(s * (.225 - .205 * k), .800 - (.800 - z - .12) * k, .026)[0] for k in np.linspace(0, 1, 14)], .060, M('mdr', '#2C5FA8', .7, sheen=.3), a['R'], .010) for s in (-1, 1)]; y = B.at(0, z, .03)[0][1]; disc(a['R'], (0, y - .02, z), (0, -1, 0), .115, .034, GOLD, 56); disc(a['R'], (0, y - .040, z), (0, -1, 0), .085, .006, M('mdg', '#F2CB6E', .3, .5, metal=.8), 48)
+def tiltg(a, deg=9.): # glasses that sit a little crooked
+    e0 = a['eyes']; R_ = __import__('mathutils').Matrix; c = Vector((0, 0, 1.615)); X = R_.Translation(c) @ R_.Rotation(math.radians(deg), 4, 'Y') @ R_.Translation(-c)
+    def eyes(*q, **k): e0(*q, **k); [setattr(o, 'matrix_basis', X) for o in headtop(a).children if o.type == 'CURVE' and o.data.materials and o.data.materials[0] == FRAME]
+    a['eyes'] = eyes; eyes(); return a
+def sbag(loc, k=1., yaw=0, c='#23507E', open_=False): # a sports bag
+    g = empty('sbg'); turn_(g, loc, yaw); g.scale = (k,) * 3; m = M('sbg' + c, c, .75, sheen=.3, bumps=CLOTH); W_ = M('sbw', '#F2F0EA', .7); f = lambda P_: smax(ell(P_, (0, 0, .30), (.86, .40, .36)) if False else smax(smax(np.sqrt((P_[..., 1] / .36) ** 2 + ((P_[..., 2] - .31) / .33) ** 2) - 1, np.abs(P_[..., 0]) / .74 - 1, .08) * .34, -(P_[..., 2] - .0), .05), -9., .01); v, t = iso(f, (-.86, -.46, -.06), (.86, .46, .74), .020); soft(mesh('sbg', v, t, m, g), 6); [cuff(g, (x, 0, .31), (1, 0, 0), .352, .050, W_, .010) if False else None for x in (-.45, .45)]
+    for y in (-.30, .30): tube([(-.36, y, .44), (-.33, y * .8, .72), (-.20, y * .5, .90), (0, y * .4, .94), (.20, y * .5, .90), (.33, y * .8, .72), (.36, y, .44)], .022, W_, g, res=8)
+    box('sbz', (1.06, .035, .014), (0, 0, .637), W_, .004, g); lg = card('sbl', .20, .20, LIME, g, .006, .05); lg.location = (0, -.352, .34); return g
+def pumpb(loc, file, k=1., yaw=0, c='#CFE0EC', r=.20, h=.66, name='pbl', small=False): # a pump bottle; small: the small tube-like pack with a flip top
+    g = empty('pmb'); turn_(g, loc, yaw); g.scale = (k,) * 3; lathe('pm1', sm([(0, 0), (r - .02, 0), (r, .022), (r, h - .07), (r * .86, h - .02), (r * .42, h), (r * .36, h + .03)], 5), M('pmb' + c, c, .28, .6), g, 60); z0, z1 = (h * .38, h * .84) if not small else (h * .32, h * .76); wrap_(name, file, r + .006, z0, z1, math.degrees(1.406 * (z1 - z0) / r), g, .5); W_ = M('prw', '#F6F1E8', .4, .3)
+    if small: lathe('pm2', [(r * .44, h - .01), (r * .46, h + .13), (r * .40, h + .15), (0, h + .15)], W_, g, 44)
+    else: lathe('pm2', [(r * .40, h + .01), (r * .42, h + .09), (r * .20, h + .10), (0, h + .10)], W_, g, 40); tube([(0, 0, h + .08), (0, 0, h + .20)], .024, W_, g, res=4); tube([(0, .03, h + .215), (0, -.10, h + .220), (0, -.18, h + .190)], .034, W_, g, res=6)
+    return g
+def front_(k=1.): # our store, seen from the corridor of the mall
+    y = 2.4; PW = M('frw', '#E9E2D4', .8); [box('fw', q, p, PW, .02) for q, p in (((3.4, .3, 7), (-5.55, y, .9)), ((3.0, .3, 7), (5.75, y, .9)), ((16, .3, 2.6), (0, y, 5.05)))]; box('fsg', (9.2, .24, .98), (.20, y - .20, 3.28), M('fsg', '#17191E', .4, .3), .03); c = card('fsc', 5.9, .885, picture('be3_sign', 'be3_sign', .5)); c.location = (.20, y - .335, 3.28)
+    fr = M('mfr', '#23262E', .35, .4); [box('ff', (.10, .16, 5.2), (x, y - .06, FLOOR + 2.6), fr, .015) for x in (-3.85, -1.05, .95, 4.25)]; box('ffb', (8.1, .16, .12), (.20, y - .06, FLOOR + .06), fr, .01); box('ffb', (8.1, .16, .12), (.20, y - .06, FLOOR + 5.2), fr, .01)
+    mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, 14, FLOOR), (-15, 14, FLOOR)], [(0, 1, 2, 3)], M('mfl', '#D8D1C4', .16, .4), None, False); [box('mtl', (26, .03, .004), (0, y - 1.3 - 1.7 * i, FLOOR + .003), M('mtl', '#BDB5A6', .5), 0) for i in range(5)]
+    box('iw', (12, .2, 8), (1.5, y + 3.6, 1.2), M('pnwb', '#C98F8C', .85), 0); [box('ish', (3.0, .60, .08), (2.6, y + 2.9, z), M('bshf', '#F6EEE6', .5, .2), .01) for z in (-1.0, .15, 1.30)]; [bgoods((1.55 + .70 * i, y + 2.85, z + .04), i * 2 + j, 1.25) for j, z in enumerate((-1.0, .15, 1.30)) for i in range(4)]; box('iwd', (3.0, 1.0, .10), (2.6, y + 1.2, -.95), OAK, .02); [bgoods((1.75 + .85 * i, y + 1.1, -.90), i * 3 + 1, 1.3) for i in range(3)]
+    area((1.6, y + .8, 3.4), (2.0, y + 3.0, .2), 3, 300 * k, '#FFF0DC'); area((0, -2.4, 5.2), (0, y, 1.4), 5, 330 * k, '#FFF6EA', 2.4); world(.44 * k, '#ECE8E2')
+def poster_(loc, w=2.05, yaw=0, name='hps', file='be3_pos'): # the big poster in its lit frame
+    h = w * 4 / 3; g = empty('hpg'); turn_(g, loc, yaw); box('hpf', (w + .16, .12, h + .16), (0, .05, 0), M('mfr', '#23262E', .35, .4), .02, g); c = card(name, w, h, screen(name, file, .34), g, .01, .02); c.location = (0, -.022, 0); [setattr(q.inputs['Specular IOR Level'], 'default_value', .1) for q in MATS[name].node_tree.nodes if q.type == 'BSDF_PRINCIPLED']; return c
+# ---- lesson 4: the store in the dark
+def night_(k=1., face=False): # lights off: only the small blue lamp. Everything that shines goes out, except the training powder
+    [bpy.data.objects.remove(o, do_unlink=True) for o in list(bpy.data.objects) if o.type == 'LIGHT']
+    for n, m in MATS.items():
+        if n != 'glw' and n != 'uvl' and m.use_nodes:
+            for q in m.node_tree.nodes:
+                if q.type != 'BSDF_PRINCIPLED': continue
+                q.inputs['Emission Strength'].default_value = 0.
+                if q.inputs['Emission Color'].is_linked:   # a screen that is switched off
+                    for l in list(q.inputs['Base Color'].links): m.node_tree.links.remove(l)
+                    q.inputs['Base Color'].default_value = lin('#0D1018')
+    if face: area((-2.6, -4.0, 2.4), (0, 0, 1.3), 1.4, 120 * k, '#6C7BFF'); area((3.0, -3.4, 1.0), (0, 0, 1.2), 2.0, 46 * k, '#B48CFF'); area((1.6, 2.4, 3.2), (0, 0, 1.6), 1.0, 90 * k, '#5C8CFF'); area((0, -.6, 5.0), (0, 3.2, 1.2), 4, 40 * k, '#3F4FC8', 2.); world(.10 * k, '#39459A')
+    else: area((-2.4, -4.4, 2.8), (0, -.6, 0), 1.6, 70 * k, '#6C7BFF'); area((3.0, -2.6, 2.6), (0, 0, 0), 2.4, 34 * k, '#8C7CFF'); area((0, -.6, 5.0), (0, 3.2, .8), 4, 46 * k, '#3F4FC8', 2.); world(.10 * k, '#39459A')
+def uvlamp(a=None, P=None, s=1): # the small blue lamp, in a hand
+    g = empty('uvg', a['R'] if a else None); D = M('uvd', '#22252D', .35, .5); lathe('uv1', [(0, -.20), (.050, -.20), (.054, -.19), (.054, .16), (.078, .22), (.084, .30), (.074, .30), (.066, .25), (0, .25)], D, g, 44); m = M('uvl', '#7F6BFF', .4); glow(m, 9.); lathe('uv2', [(.0800, .222), (.0880, .235), (.0900, .285), (.0835, .292)], m, g, 44); disc(g, (0, 0, .272), (0, 0, 1), .070, .012, m, 36); P and gripped(a, g, P, s, (.095, .0, .02)); return g
+def doorway_(): # the glass door of our store, seen from inside; outside lies the corridor of the mall
+    y = 2.6; PW = M('pnwb', '#C98F8C', .85); [box('w', (8.2, .24, 9), (q * 5.95, y + .12, 1.2), WALL if q < 0 else PW, 0) for q in (-1, 1)]; box('w', (3.7, .24, 4), (0, y + .12, 4.35), WALL, 0); mesh('fl', [(-15, -14, FLOOR), (15, -14, FLOOR), (15, 14, FLOOR), (-15, 14, FLOOR)], [(0, 1, 2, 3)], M('floor', '#C9B69C', .35, .10), None, False)
+    fr = M('gfr', '#23262E', .35, .4); [box('gd', (.10, .12, 4.8), (x, y, FLOOR + 2.4), fr, .015) for x in (-1.82, -.055, .055, 1.82)]; [box('gd', (3.74, .12, .12), (0, y, z), fr, .015) for z in (FLOOR + .06, 2.31)]; [box('gh', (.05, .10, 1.0), (x, y - .13, .05), STEEL, .02) for x in (-.22, .22)]
+    G = M('gls4', '#BFD0D6', .06, .5); G.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = .16; [box('gpn', (1.66, .012, 4.6), (q * .94, y, FLOOR + 2.4), G, 0) for q in (-1, 1)]
+    box('cbk', (26, .1, 10), (0, y + 6.5, 1.5), M('cbk', '#DCD3C4', .9), 0); box('csh', (5.4, .1, 3.6), (.4, y + 6.4, -.5), M('csh', '#9FA6AE', .6, .3), .02); [box('csl', (5.3, .04, .03), (.4, y + 6.32, -2.1 + .30 * i), M('csl', '#868D96', .6), 0) for i in range(12)]; box('csg', (5.4, .16, .62), (.4, y + 6.3, 1.72), M('csg', '#33465E', .6), .02); area((0, y + 3.0, 5.0), (0, y + 5.6, 0), 4, 420, '#FFF6E8', 2.)
+    for q in (-1, 1): [box('ish', (2.7, .60, .08), (q * 3.72, y - .30, z), OAK if q < 0 else M('bshf', '#F6EEE6', .5, .2), .01) for z in (-1.25, -.25, .75, 1.75)]; [bgoods((q * 3.72 - 1.02 + .68 * i, y - .32, z + .04), i * 2 + j * 3 + (q > 0), 1.15) for j, z in enumerate((-1.25, -.25, .75, 1.75)) for i in range(4)]
+    framed(.72, .927, (0, y - .02, 2.95), picture('poster', 'poster', .4)) if False else None
+def cupmarks(loc, k=1.): return [blob((loc[0] + .100 * k * math.sin(a), loc[1] - .100 * k * math.cos(a), loc[2] + z * k), (.021 * k, .010 * k, .026 * k), glm_(), None, rot=(0, 0, a), seg=16, rings=10) for a, z in ((-.75, .10), (-.35, .118), (.05, .112), (.45, .094))]
+def capmarks(g, k=1.): return [blob((.0745 * math.sin(a), -.0745 * math.cos(a), z), (.017 * r, .006, .024 * r), glm_(), g, rot=(0, 0, a), seg=16, rings=10) for a, z, r in ((-1.0, .30, 1.), (-.55, .40, 1.25), (-.15, .27, 1.), (.10, .415, 1.1), (.42, .33, 1.35), (.85, .41, 1.), (1.05, .28, .9), (-.35, .335, .9), (.30, .245, .8))] + [blob((.02, -.01, .474), (.040, .034, .004), glm_(), g, seg=20, rings=8)]
+def powbrush(parent, tip_='#F7F2EA'): # a soft powder brush along +z, its hair ends at 0
+    g = empty('pbr', parent); lathe('pb1', sm([(0, 0), (.040, .012), (.066, .060), (.064, .130), (.036, .200)], 5), M('pbh' + tip_, tip_, .95, sheen=.8), g, 40); lathe('pb2', [(.038, .19), (.040, .20), (.036, .33), (.030, .34)], GOLD, g, 36); lathe('pb3', [(.030, .33), (.034, .42), (.026, .78), (.018, .84), (0, .85)], M('pbd', '#22242B', .3, .6), g, 36); return g
+def toolhand(who, at, make, HX=(-.66, .60, -.28), ax=(-.62, .10, .78), length=1.3, back=.135): # like penhand, with another tool: its tip is at `at`
+    HN = (.10, -.12, .95); m = axes(HX, HN, -1); pt = tip('pen'); ax = unit(ax); h = handrig(who, 'pen', HX, HN, -1, bend=(.0, .0, .22), length=length); t = make(h); t.rotation_mode = 'QUATERNION'; t.rotation_quaternion = Vector(ax @ m.T).to_track_quat('Z', 'Y'); t.location = Vector((pt - ax * back) @ m.T); h.location = Vector(at) - Vector(t.location); return h
+def standup(o, parent): e = empty('stu', parent); o.parent = e; return e
+def lipbrush(parent, tip_='#F6F1E8'): g = empty('lbr', parent); blob((0, 0, .085), (.020, .020, .085), M('apt' + tip_, tip_, .85, sheen=.4), g, seg=24, rings=12); tube([(0, 0, .15), (0, 0, .80)], .0135, M('aps', '#F3F1EA', .35, .4), g, res=8); return g
+def fbrushes(loc, k=1., n=7): # a glass full of fresh applicators
+    g = empty('fbg'); g.location = loc; g.scale = (k,) * 3; lathe('fg1', [(0, 0), (.150, 0), (.158, .010), (.158, .34), (.146, .34), (.146, .02), (0, .02)], M('fgc', '#F4EDE2', .35, .4), g, 56); c = card('fgl', .19, .12, picture('fgl', 'be4_fr', .6), g, .003, .008); c.location = (0, -.160, .17)
+    for i in range(n): a = 2 * math.pi * i / n + .4; r = .075; q = empty('fgq', g); q.location = (r * math.cos(a), r * math.sin(a), .03); q.rotation_euler = (-.16 * math.sin(a), .16 * math.cos(a), 0); tube([(0, 0, 0), (0, 0, .50)], .0135, M('aps', '#F3F1EA', .35, .4), q, res=8); blob((0, 0, .565), (.021, .021, .080), M('apt#F6F1E8', '#F6F1E8', .85, sheen=.4), q, seg=24, rings=12)
+    return g
+def toffee(loc, k=1., yaw=0, c='#D8392B', parent=None): # a sweet in its paper
+    g = empty('tof', parent); turn_(g, loc, yaw); g.scale = (k,) * 3; m = M('tfp' + c, c, .28, .5); blob((0, 0, 0), (.088, .062, .058), m, g, seg=30, rings=18); [lathe('tfe', [(.016, 0), (.030, .018), (.052, .060), (.066, .094), (.060, .094), (.024, .02)], m, g, 18).__setattr__('rotation_euler', (0, math.radians(90 * s), 0)) for s in (1, -1)]
+    for o in g.children:
+        if o.name.startswith('tfe'): s = 1 if o.rotation_euler[1] > 0 else -1; o.location = (s * .078, 0, 0)
+    [ribbon([(x, -.063 * math.cos(q), .059 * math.sin(q)) for q in np.linspace(-1.3, 1.3, 9)], .014, M('tfg', '#F2CB6E', .3, .5), g, .003) for x in (-.034, .034)]; return g
