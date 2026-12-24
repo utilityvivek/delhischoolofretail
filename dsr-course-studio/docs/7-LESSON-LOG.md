@@ -53,6 +53,8 @@ Read this before writing. A new lesson may not use the same hook, twist, object 
 Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer, a father's shelf, a rush, an unsafe ladder, a first salary.
 
 ## Getting tired: avoid for a while
+- a small sum of money that costs a big one (₹48 box, ₹28 salt), and "it came back / it was there all the time" (biscuit, salt): used in Grocery 5, 6 and 7
+- an object that everybody touches or believes without checking (fridge, scale)
 - a customer or colleague asking whether a rule is only for some people (used in MRP and in From Friend to Supervisor)
 - somebody returning with a small object to put things right (coin, tea)
 - a supervisor's gentle one-line lesson in front of the poster
