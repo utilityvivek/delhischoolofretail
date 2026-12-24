@@ -60,6 +60,17 @@ Read this before writing. A new lesson may not use the same hook, twist, object 
 | 6 | From Report to Three Actions (`report-to-actions`) | Vikram, Tara | a note on the door: "Papa, aaj story?" | the door has no note: she is awake | the note | "Woh ghanta kiska hoga, yeh aap decide kijiye." | what the saved hour is for |
 | 7 | Training Notes and Quizzes (`train-and-quiz`) | Ramesh ji, Neha, Kiran | his last day, and 22 years that are written nowhere | the note lacks one small window | window, training note | "Par usme experience, aapke logon ka hota hai." | a farewell; the right question is "what is missing?" |
 
+## Difficult Customers and Returns (Skill, 7 lessons; read `13-DIFFICULT-CUSTOMERS.md` first)
+| # | Lesson (slug) | Hero | Hook | Twist | Object | Last line | Device used |
+|---|---|---|---|---|---|---|---|
+| 1 | What Do They Really Want? (`real-want`) | Kiran, Sharma ji | three customers say the same sentence | he does not want a new kettle, he wants this one: his daughter's gift | kettle | "Kyonki kabhi-kabhi, baat kettle ki hoti hi nahi." | the right deed for the wrong person, three times |
+| 2 | Five Steps for Any Complaint (`five-steps`) | Ritu, Sneha | a phone lies in front of her for three days | the word "hum" means nobody; she calls even without good news | phone | "Yeh, ek promise hai." | two people each think the other will do it |
+| 3 | Words That Help, Words That Hurt (`words-help`) | Nikhil, Kavita | "this colleague needs training" | the voice on the recording is his own | recording, medicine | "Is recording mein, customer aap hain." | hearing oneself as a stranger |
+| 4 | Returns: the Law and Your Policy (`return-law`) | Simran, Mrs. Sharma | she says no, and four minutes later runs after the same customer | she asked for the date and not for the reason | room heater | "Reason bataata hai, ki customer wapas kyun aaye hain." | the story starts in the middle; "Raat ko, bahut thand hoti hai" comes back |
+| 5 | Saying No Nicely (`say-no`) | Rohit, Meera | he may refuse all day, but not say "nahi" | he wins, and loses in the last second: "Nahi, Sir." | samosas, a saree | "...ki aapne, unke liye raasta dhoondha." | a bet; a funny frame around a sad moment |
+| 6 | When It Crosses the Line (`crosses-line`) | Suraj, Vikram | two lakh people watch, one second matters | the signal is on the badge because an angry hand needs a place too | phone, badge | "Kyonki us ek second mein, sochne ka time nahi hota." | the scene through the customer's camera |
+| 7 | After the Customer Leaves (`after-customer`) | Priya, Arjun, Anjali | one star at eleven at night | the review is true; a new customer comes because of the answer | review | "Ise, aur kaun padhega?" | the star does not change |
+
 ## Your First Week in a Store (2D, 8 lessons, finished): `know-your-store`, `ten-words`, `first-customer`, `shelf-ready`, `billing-counter`, `speak-up`, `pay-slip`, `day-1-walk-in-ready`
 Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer, a father's shelf, a rush, an unsafe ladder, a first salary.
 
@@ -70,3 +81,5 @@ Rohit's and Neha's first days: a shirt on a carton, ten words, a first customer,
 - somebody returning with a small object to put things right (coin, tea)
 - a supervisor's gentle one-line lesson in front of the poster
 - "26 days / 2 times / 5 notes" as an opening number
+- somebody at a screen before pressing a button (AI 3, Customers 7); a scene frozen in one second (AI 3, Customers 6)
+- a phone call that repairs something (Customers 2 and 3)

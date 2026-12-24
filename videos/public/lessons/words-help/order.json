@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] यह, एक phone call की recording है। ध्यान से सुनिए। [pause] [calm] विक्रम सर ने, यह recording, team को सुनाई। और निखिल ने, तुरंत कहा। [pause] [serious] पूरा room, चुप हो गया। क्योंकि recording में, वो आवाज़, निखिल की अपनी थी।"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[serious] मेरा नया fridge, दो दिन से बंद है। उसमें, मेरी माँ की दवा रखी है।"
+  },
+  "nikhil": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[calm] Madam, शांत हो जाइए। यह company की policy है। तीन दिन लगेंगे। [pause] [confident] Sir, इस colleague को, training की ज़रूरत है। [pause] [calm] पर Sir, मैंने तो, ऊँची आवाज़ में बात भी नहीं की।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] सही है। आपकी आवाज़ polite थी। आपके words नहीं थे।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] निखिल ने कहा था, शांत हो जाइए। कविता ने सुना, आपकी problem, इतनी बड़ी नहीं है। [pause] [serious] निखिल ने कहा था, यह policy है। कविता ने सुना, मैं आपकी help नहीं करूँगा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] इसलिए, इन पाँच lines को, आज ही बदल दीजिए। शांत हो जाइए, की जगह, कहिए। [pause] [confident] यह policy है, की जगह। [pause] [confident] यह आपकी गलती है, की जगह। [pause] [confident] यह मेरा काम नहीं है, की जगह। [pause] [confident] और, मुझे नहीं पता, की जगह।"
+  },
+  "nikhil2": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[warmly] मैं समझ सकता हूँ, यह सच में परेशानी की बात है। [pause] [warmly] मैं आपके लिए, यह कर सकता हूँ। [pause] [warmly] चलिए, साथ में देखते हैं, कि क्या हुआ। [pause] [warmly] मैं आपको, सही person से connect करता हूँ। [pause] [warmly] एक minute दीजिए, मैं अभी पता करता हूँ।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] और एक छोटा सा word, जो पैसों से भी strong है। एक online company के, नाराज़ customers पर, study हुई। जिन्हें पैसे offer हुए, उनमें से इक्कीस percent ने, अपना बुरा review वापस लिया। जिन्हें sorry कहा गया, और वजह बताई गई, उनमें से पैंतालीस percent ने। [pause] [calm] उसी शाम, निखिल ने, कविता को, ख़ुद call किया। [pause] [calm] Fridge, उतने ही दिन में ठीक हुआ। बदला था, तो सिर्फ़, बात करने का तरीका।"
+  },
+  "nikhil3": {
+   "voice": "sd5bV3QomAJtiGe812sZ",
+   "text": "[serious] कविता जी, कल मैंने आपसे, ठीक से बात नहीं की। I am sorry. आपकी माँ की दवा, अभी कहाँ है?"
+  },
+  "kavita2": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[warmly] Neighbour के fridge में, safe है। पर thank you. दवा के बारे में, आपने पहली बार पूछा।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, ऐसी पाँच lines लिखिए, जो customer को hurt करती हैं। और हर line के सामने, एक नई line, जो help करती है। [pause] [warmly] फिर उन्हें, ज़ोर से पढ़िए। और सोचिए, कि इस recording में, customer आप हैं।"
+  }
+ },
+ "sfx": {
+  "playclick": {
+   "text": "a play button of a recorder is clicked, one short soft click, close, no voices",
+   "seconds": 0.5
+  }
+ },
+ "music": {
+  "therecording": {
+   "text": "Instrumental, no vocals. Listening to a recording of yourself: low synth pulse, glassy piano, light tension, in A minor, 86 bpm. Suspense, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "betterwords": {
+   "text": "Instrumental, no vocals. Better words, one after another: soft claps, ukulele, round bass, in C major, 104 bpm. Bright and encouraging. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 54
+  },
+  "askedabout": {
+   "text": "Instrumental, no vocals. Somebody finally asked: soft piano, warm cello, gentle brushes, in C major, 78 bpm. Kind and sincere, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 60
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] रात के ग्यारह बजे, DSR Shoes को, एक star मिला। और review में, प्रिया का नाम लिखा था। [pause] [calm] प्रिया को, बहुत बुरा लगा। उस दिन, अर्जुन की help करने के लिए, उसने अपना lunch भी skip किया था। [pause] [serious] गुस्से में, उसने जवाब लिखा। अर्जुन जी, आप झूठ बोल रहे हैं। आपका bill, और आपका number, दोनों मेरे पास हैं।"
+  },
+  "arjun": {
+   "voice": "hC0z6DOwpu8grDLQlXgI",
+   "text": "[serious] प्रिया ने कहा था, कल आइए, shoes ready होंगे। मैं गया। वहाँ, किसी को कुछ पता ही नहीं था।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] प्रिया, post करने से पहले, एक बात सोचिए। यह जवाब, कौन पढ़ेगा? [pause] [calm] और वो सब लोग भी, जो कल, हमारा store search करेंगे। [pause] [calm] और एक बात। सुबह की team को, shoes के बारे में, किसने बताया था?"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[calm] अर्जुन."
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] प्रिया, चुप हो गई। उसने, किसी को नहीं बताया था। अर्जुन, सच लिख रहे थे।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Customer के जाने के बाद भी, चार काम बाकी रहते हैं। एक। उसी time, एक note लिखिए। कौन आया। क्या हुआ। क्या promise किया। और कौन, कब तक पूरा करेगा। [pause] [confident] दो। अगली shift को, ख़ुद बताइए। क्योंकि customer, आपके पास नहीं, store के पास वापस आता है। [pause] [confident] तीन। Online review का जवाब, चार lines में लिखिए। Thank you. Sorry. अब क्या हो रहा है। और बात किससे करनी है। [pause] [serious] पर customer का number, bill, या कोई private बात, कभी public में मत लिखिए। Customer की private information share करना, law में, unfair trade practice है।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] प्रिया ने, पूरा जवाब delete किया। और फिर से लिखा। [pause] [warmly] और चौथा काम, आपके अपने लिए है। दो minute. पानी पीजिए। गहरी साँस लीजिए। किसी colleague से बात कीजिए। ताकि, इस customer का गुस्सा, अगले customer तक न पहुँचे। [pause] [calm] अर्जुन आए। अपने shoes ले गए। पर वो एक star, नहीं बदला। [pause] [calm] और अगले Saturday, एक नई customer आईं।"
+  },
+  "priya2": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] Feedback के लिए, thank you. आपको दो बार आना पड़ा, इसके लिए sorry. आपके shoes, कल सुबह दस बजे से ready होंगे। Please, store के number पर, मुझसे बात कीजिए। प्रिया।"
+  },
+  "anjali": {
+   "voice": "f1abxvIEijusskcPWE5x",
+   "text": "[warmly] मैंने, आपका एक star वाला review पढ़ा था। और फिर, उसके नीचे, आपका जवाब। इसीलिए, यहाँ आई हूँ।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपने store का, एक बुरा review चुनिए। और उसका जवाब, चार lines में लिखिए। Post करने से पहले, supervisor को दिखाइए। [pause] [warmly] और लिखने से पहले, ख़ुद से पूछिए। इसे, और कौन पढ़ेगा?"
+  }
+ },
+ "sfx": {
+  "starpop": {
+   "text": "one soft low digital notification at night, short, clean",
+   "seconds": 0.6
+  },
+  "waterglass": {
+   "text": "water is poured into a glass, close, calm, no voices",
+   "seconds": 1.8
+  }
+ },
+ "music": {
+  "onestar": {
+   "text": "Instrumental, no vocals. One star at eleven at night: soft electric piano, low bass, light clock-like percussion, in G minor, 84 bpm. Uneasy and human. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "fourthings": {
+   "text": "Instrumental, no vocals. Four things to finish the job: clean soft beat, marimba, warm bass, in B flat major, 100 bpm. Clear and organised. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "shereadit": {
+   "text": "Instrumental, no vocals. A new customer walks in because of an honest answer: acoustic guitar, soft piano, light strings, in B flat major, 86 bpm. Warm and surprised, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

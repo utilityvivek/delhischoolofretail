@@ -31,6 +31,7 @@ Decide it before the first shot, write it in the first line of the shot file, an
 | weighing | dry fruit counter `loose5` | jars, scale with verification stamp |
 | reports, rosters, AI | manager's office `office`, by day and by night | laptop, files, cup |
 | shoes | `shoestore` | pairs of shoes, boxes |
+| returns, complaints | `wall_('h_ret')`, `wall_('h_desk')` in `dcb4.py`, `dcb1.py` | the sign Returns or Customer Service, the product on the counter |
 
 The framed DSR poster hangs in all of them. If a store in this table has no set yet, build it once, add it to `kit/sets.py` with its own name, and write it here.
 

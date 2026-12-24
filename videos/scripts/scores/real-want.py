@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Sound for "What Do They Really Want?: one sentence, three people. No music when Neha speaks and when Sharma ji tells about his daughter." Music and effects: ElevenLabs."""
+from mixkit import Mix
+m = Mix('real-want', 2.8, shared=('real-want', 'five-steps', 'words-help', 'return-law', 'say-no', 'crosses-line', 'after-customer', 'ai-can-cannot', 'ask-well', 'keep-data-safe', 'two-languages', 'roster-draft', 'report-to-actions', 'train-and-quiz', 'date-first', 'fresh-display', 'keep-people', 'three-numbers', 'hard-talk', 'tempers-rise', 'fair-roster', 'five-minute-huddle', 'run-the-shift', 'friend-to-supervisor', 'close-and-tally', 'returns-without-a-fight', 'cards-split-refunds', 'cash-and-suspect-notes', 'trust-your-own-screen', 'same-order-every-bill', 'open-the-counter', 'first-customer', 'shelf-ready', 'billing-counter', 'speak-up', 'pay-slip')); S, E, W, hit, bed, tune = m.S, m.E, m.W, m.hit, m.bed, m.tune
+def marks(*q, v=-26): [hit('marker', W(a, w, d), v, .45) for a, w, d in [(*z, -.05)[:3] for z in q]]
+bed('store', .3, S('s2', 3.), -48, .6, .8); bed('store', S('e1', -.5), m.total - 3., -52)
+hit('kettleset', W('b1', 'नई', -.05), -23); hit('fold', S('b2', -.5), -30, .6); hit('umbrella', S('k1', -.35), -31, .8); hit('cabhorn', W('m1', 'cab', -.15), -29); hit('whoosh', W('c1', 'पर', -.2), -30)
+marks(('c1', 'तीनों'), ('c1', 'सही'), ('c1', 'किया'), ('d1', 'मेरी'), ('d1', 'problem', -.25), ('d1', 'time', -.25), ('d2', 'सुनिए', -.15), ('d3', 'solution'), ('d4', 'time'), ('e1', 'एक'), ('e1', 'दो'), ('g1', 'Customer'), ('g1', 'सच')); hit('umbrella', W('d3', 'उन्हें', .05), -27, .9); hit('printer', W('d4', 'दो', .1), -28, 1.4, fout=.3); hit('ping', W('d5', 'सवाल', -.1), -31)
+hit('kettleboil', W('s2', 'हर', -.2), -27, 2.4, fout=.4); hit('chime', E('g2', .1), -32, 1.2)
+tune('onesentence', .15, S('b2', -.5), -25, fin=.4, fout=.9); tune('onesentence', S('b2', -.4), S('c1', -.4), -27, 14., fin=.8, fout=1.0); tune('threeneeds', S('d1', -.5), E('d5', .5), -28, fin=1.0, fout=1.0); m.finale('eveningtea', S('e1', -.6), -22)
+print('peak', m.write(), 'dB; length', round(m.total, 2), 's;', len(m.log), 'sounds')
+for n, a, b in (('hook', S('s0'), E('a1')), ('kettle', S('b1'), E('s1')), ('cab', S('b3'), E('m1')), ('turn', S('c1'), E('n1')), ('needs', S('d1'), E('d5')), ('daughter', S('r1'), E('s2')), ('finale', S('e1'), m.total - 1)): print(f'{n:14}', m.level(a, b))

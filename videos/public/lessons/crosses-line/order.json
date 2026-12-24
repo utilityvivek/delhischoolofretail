@@ -1,0 +1,72 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] यह video, दो लाख लोगों ने देखा। पर इसमें, सबसे ज़रूरी, सिर्फ़ एक second है। [pause] [serious] उस एक second में, सूरज का हाथ, customer के phone की तरफ़ बढ़ा। [pause] [calm] रात के आठ बजे थे। एक offer, कल ख़त्म हो चुका था। और एक customer, बहुत नाराज़ था। [pause] [calm] सूरज ने, पूरी बात सुनी। Sorry कहा। और दूसरा offer भी बताया। यहाँ तक, यह एक normal complaint थी। [pause] [serious] और उसने, अपना phone, सूरज के face के सामने कर दिया। Recording, चालू थी।"
+  },
+  "stranger": {
+   "voice": "WeK8ylKjTV2trMlayizC",
+   "text": "[serious] Board पर offer लिखा है! मुझे, यही price चाहिए! [pause] [serious] आप लोग, सबको cheat करते हैं! अब पूरी दुनिया देखेगी!"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] नाराज़ customer, problem पर गुस्सा करता है। उसकी help कीजिए। पर जब गाली हो, धमकी हो, या customer नशे में हो, तो line cross हो चुकी है। अब पहला काम, safety है।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Step one. दो step पीछे आ जाइए। अपने हाथ, वहाँ रखिए, जहाँ सबको दिखें। और customer के phone को, कभी touch मत कीजिए। [pause] [confident] Step two. Signal. सूरज ने, अपना हाथ, अपने badge पर रख दिया। Customer को, कुछ अलग नहीं लगा। पर पूरी team, इसका मतलब जानती थी। [pause] [confident] Step three. दूसरा person. प्रिया, तुरंत वहाँ आई। और उसने, बाकी customers को, दूसरी side भेज दिया। [pause] [confident] Step four. Supervisor. अब बात, सूरज नहीं, विक्रम सर करेंगे। [pause] [serious] और अगर कोई धमकी दे, या मारने की कोशिश करे, तो बहस मत कीजिए। सबको दूर कीजिए। और 112 पर, call कीजिए।"
+  },
+  "suraj": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[calm] Sir, मैं आपकी help करना चाहता हूँ। Please, respect से बात कीजिए।"
+  },
+  "priya": {
+   "voice": "FFmp1h1BMl0iVHA0JxrI",
+   "text": "[warmly] आप please, इस तरफ़ आ जाइए। मैं आपकी help करती हूँ।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] Sir, मैं विक्रम, supervisor. मैं आपकी बात, यहीं सुनूँगा। लेकिन बाकी customers को, please record मत कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] वो चला गया। और रात को, उसने वो video, post कर दिया। Caption था, इस store का staff देखिए। [pause] [calm] और दो लाख लोगों ने, देखा। एक staff member, जो दो step पीछे गया। और जिसने, एक बार भी, ऊँची आवाज़ में बात नहीं की। [pause] [warmly] सबसे ऊपर, एक comment था। यह store, कहाँ है? मुझे यहीं shopping करनी है।"
+  },
+  "suraj2": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[serious] Sir, उस एक second में, मेरा हाथ, उसके phone तक जा रहा था।"
+  },
+  "vikram2": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[warmly] मुझे पता है। इसीलिए, हमारा signal, badge पर है। गुस्से में, हाथ को भी, एक जगह चाहिए।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, अपनी team के साथ, एक signal decide कीजिए। हाथ, badge पर। या कोई और signal. पर वो, team के हर person को, पता हो। [pause] [serious] क्योंकि उस एक second में, सोचने का time नहीं होता।"
+  }
+ },
+ "sfx": {
+  "recstart": {
+   "text": "a phone starts recording a video, one short soft digital tone, clean",
+   "seconds": 0.6
+  },
+  "twosteps": {
+   "text": "two calm steps back in shoes on a store floor, close, no voices",
+   "seconds": 1.0
+  }
+ },
+ "music": {
+  "onesecond": {
+   "text": "Instrumental, no vocals. One second that decides everything: low pulse, soft ticking, tense strings, in C minor, 92 bpm. Suspense, controlled, never horror. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 64
+  },
+  "teamsignal": {
+   "text": "Instrumental, no vocals. A team that understands without words: steady deep beat, warm synth bass, light strings, in C minor turning to E flat major, 96 bpm. Safe and strong. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 62
+  },
+  "quietpride": {
+   "text": "Instrumental, no vocals. Quiet pride after a hard evening: piano, warm strings, soft beat, in E flat major, 84 bpm. Dignified, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 56
+  }
+ }
+}

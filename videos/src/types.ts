@@ -1500,6 +1500,7 @@ export type ShotItem =
   | { k: 'paper'; n: string; pt?: string; size?: [number, number]; on: ShotCue; off?: ShotCue }
   | { k: 'rain'; box?: [number, number, number, number]; count?: number }
   | { k: 'num'; pt: string; text: string; on: ShotCue; off?: ShotCue }
+  | { k: 'rec'; from?: number; on: ShotCue; off?: ShotCue }
   | { k: 'seq'; n: string; layer?: boolean; away?: ShotCue; keys: (ShotCue & { to: number; dur?: number })[] }
   | { k: 'thing'; n: string; x?: number; y?: number; r?: number; d?: number; still?: boolean; under?: boolean; keys?: (ShotCue & { x?: number; y?: number; r?: number; dur?: number; spring?: boolean })[]; states?: (ShotCue & { n: string })[] }
   | { k: 'who'; n: string; as?: string; moods?: (ShotCue & { m: string })[]; seqs?: (ShotCue & { n: string; dur?: number; back?: ShotCue })[] };

@@ -1,0 +1,76 @@
+{
+ "takes": {
+  "sharma": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[serious] मुझे, manager से बात करनी है। [pause] [serious] मैंने तीन लोगों को बताया। किसी ने kettle देखी। किसी ने bill देखा। मेरी बात, किसी ने नहीं सुनी।"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[serious] मुझे, manager से बात करनी है। [pause] [serious] Sorry से, यह umbrella ठीक नहीं होगा। कल सुबह, मेरी बेटी, school कैसे जाएगी?"
+  },
+  "meera": {
+   "voice": "eBGZ6ogyEfEpTLS0qE9E",
+   "text": "[serious] मुझे, manager से बात करनी है। [pause] [serious] किरण, मेरी cab, बाहर wait कर रही है। मुझे सिर्फ़, duplicate bill चाहिए।"
+  },
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] किरण ने, एक ही दिन में, यह line तीन बार सुनी। और तीनों बार, इसका मतलब, अलग था। [pause] [calm] सुबह, शर्मा जी की kettle ख़राब थी। किरण ने, supervisor का approval लेकर, एक minute में, नई kettle सामने रख दी। पर शर्मा जी ने, उसे देखा भी नहीं। [pause] [calm] तो दोपहर को, जब कविता आईं, किरण ने, पाँच minute तक, उनकी बात सुनी। और तीन बार, sorry कहा। [pause] [calm] तो शाम को, किरण ने, मीरा को सुना भी। Sorry भी कहा। और पूरा return process भी समझाया।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[serious] किरण ने, तीनों बार, सही काम किया था। पर हर बार, गलत customer के लिए।"
+  },
+  "neha": {
+   "voice": "Kst5kC1XP2R4S1YqEtCL",
+   "text": "[calm] किरण, तीनों के words, एक जैसे थे। ज़रूरत, अलग थी।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] हर नाराज़ customer, इन तीन में से, एक चीज़ सबसे पहले चाहता है। मेरी बात सुनिए। मेरी problem ठीक कीजिए। या, मेरा time बचाइए। [pause] [confident] यह पता कैसे चलेगा? जो customer, अपनी बात बार-बार repeat करे, उन्हें पहले सुनिए। पूरी बात। बीच में, कुछ मत बोलिए। [pause] [confident] जो customer, product आपके सामने रखे, और पूछे, अब क्या होगा? उन्हें पहले, solution बताइए। [pause] [confident] और जो customer, बार-बार घड़ी, phone, या door की तरफ़ देखे, उन्हें पहले, time बताइए। दो minute में हो जाएगा। [pause] [calm] फिर भी समझ न आए, तो एक सवाल पूछिए।"
+  },
+  "kiran": {
+   "voice": "ALCIIw5qAlLDox8iBl0U",
+   "text": "[warmly] शर्मा जी, सबसे पहले, मैं आपके लिए क्या करूँ?"
+  },
+  "sharma2": {
+   "voice": "PboFIQ6kckfADmG3UQYF",
+   "text": "[warmly] मेरी बेटी, Canada में है। हर शाम, हम video call पर, साथ में चाय पीते हैं। यह kettle, उसी का gift है। मुझे नई नहीं चाहिए। यही चाहिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] नई kettle, एक minute में मिल सकती थी। इस kettle को repair होने में, दो दिन लगे। और शर्मा जी ने, दोनों दिन, ख़ुशी से wait किया। [pause] [warmly] और इस बार, manager का नाम, किसी ने नहीं लिया।"
+  },
+  "narrator5": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] आज, तीन पुरानी complaints याद कीजिए। हर एक के सामने, दो बातें लिखिए। Customer ने क्या कहा। और customer को, सच में क्या चाहिए था। [pause] [warmly] क्योंकि कभी-कभी, बात kettle की होती ही नहीं।"
+  }
+ },
+ "sfx": {
+  "kettleset": {
+   "text": "a steel electric kettle is set down on a wooden counter, close, no voices",
+   "seconds": 0.8
+  },
+  "cabhorn": {
+   "text": "a small city cab honks twice, short, outside a store, distant, no voices",
+   "seconds": 1.2
+  },
+  "kettleboil": {
+   "text": "an electric kettle comes to a boil and clicks off, close, cosy, no voices",
+   "seconds": 2.4
+  }
+ },
+ "music": {
+  "onesentence": {
+   "text": "Instrumental, no vocals. One sentence, three meanings: pizzicato strings, soft clock-like percussion, clarinet, in E minor, 100 bpm. A curious puzzle, light, never silly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 58
+  },
+  "threeneeds": {
+   "text": "Instrumental, no vocals. Learning to look closely at people: marimba, soft beat, warm bass, in G major, 100 bpm. Clear and friendly. Starts immediately at full level, no silent intro, steady volume, gentle ending.",
+   "seconds": 56
+  },
+  "eveningtea": {
+   "text": "Instrumental, no vocals. Evening tea across two continents: warm piano, soft strings, a little santoor, in G major, 76 bpm. Tender and warm, ending on a calm resolved chord. Starts immediately at full level, no silent intro.",
+   "seconds": 58
+  }
+ }
+}

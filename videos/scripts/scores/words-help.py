@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Sound for "Words That Help, Words That Hurt: a recording, and a voice he does not know. No music while the team listens and when he hears himself." Music and effects: ElevenLabs."""
+from mixkit import Mix
+m = Mix('words-help', 2.8, shared=('real-want', 'five-steps', 'words-help', 'return-law', 'say-no', 'crosses-line', 'after-customer', 'ai-can-cannot', 'ask-well', 'keep-data-safe', 'two-languages', 'roster-draft', 'report-to-actions', 'train-and-quiz', 'date-first', 'fresh-display', 'keep-people', 'three-numbers', 'hard-talk', 'tempers-rise', 'fair-roster', 'five-minute-huddle', 'run-the-shift', 'friend-to-supervisor', 'close-and-tally', 'returns-without-a-fight', 'cards-split-refunds', 'cash-and-suspect-notes', 'trust-your-own-screen', 'same-order-every-bill', 'open-the-counter', 'first-customer', 'shelf-ready', 'billing-counter', 'speak-up', 'pay-slip')); S, E, W, hit, bed, tune = m.S, m.E, m.W, m.hit, m.bed, m.tune
+def marks(*q, v=-26): [hit('marker', W(a, w, d), v, .45) for a, w, d in [(*z, -.05)[:3] for z in q]]
+bed('store', S('a2', -.4), m.total - 3., -52)
+hit('playclick', S('c0', -.45), -24); hit('playclick', E('k0', .12), -27); hit('whoosh', W('a3', 'क्योंकि', -.25), -30); hit('heart', W('a3', 'निखिल', -.1), -28, 1.2, fout=.3); hit('error', W('v1', 'words', -.05), -29, .5); [hit('thud', S(q, -.2), -31, .5) for q in ()]
+marks(('c1', 'आपकी'), ('c2', 'मैं'), ('d2', 'policy', -.2), ('d3', 'गलती', -.25), ('d4', 'काम', -.25), ('d5', 'नहीं', -.25), ('f1', 'इक्कीस'), ('f1', 'पैंतालीस'), ('g1', 'hurt'), ('g1', 'help')); [hit('ping', S(q, -.2), -33) for q in ('k3', 'k4', 'k5', 'k6', 'k7')]
+hit('dial', S('e1', -.3), -30, 1.4, fout=.3); hit('handset', S('k8', -.45), -30, .6); hit('fridgehum', S('e2', -.6), -34, 2.6, fout=.6); hit('playclick', W('g2', 'सोचिए', -.2), -29); hit('chime', E('g2', .1), -32, 1.2)
+tune('therecording', S('a2', -.4), S('k2', -.5), -26, 6., fin=.6, fout=.8); tune('therecording', S('c1', -.5), E('c2', .3), -28, 24., fin=.6, fout=.8); tune('betterwords', S('d1', -.4), S('e1', -.5), -28, fin=.8, fout=1.0); m.finale('askedabout', S('k8', -.3), -22, fin=1.4)
+print('peak', m.write(), 'dB; length', round(m.total, 2), 's;', len(m.log), 'sounds')
+for n, a, b in (('recording', S('a1'), E('k0')), ('his voice', S('a2'), E('a3')), ('polite', S('k2'), E('v1')), ('heard', S('c1'), E('c2')), ('five lines', S('d1'), E('k7')), ('study', S('f1'), E('f1')), ('medicine', S('k8'), E('c3')), ('finale', S('g1'), m.total - 1)): print(f'{n:14}', m.level(a, b))
