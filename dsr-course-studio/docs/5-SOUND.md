@@ -26,3 +26,5 @@ The finished file is about **-16 LUFS** with the peak under -2 dB. `tools/render
 ## What a lesson costs
 Voices about 2,200 to 2,900 credits (one per letter), effects under 100, music about 38 per second, so 5,500 to 6,000. Together about 8,000.
 **Use the library first**: every effect and every piece below is ours. `shared=(...)` in a score lets it use the files of earlier lessons. The full list is in `docs/SOUND-LIBRARY.md`.
+
+**"tick" is not a tick.** `first-customer/sfx/tick.mp3` is a clock of ten seconds. Placed as a small sound for a check mark it keeps running under the voice and is heard in every silent passage. Take only its first .22 seconds: `hit()` at the top of every Beauty score. Before the mix, look at the length of every effect: a small sound is shorter than half a second.

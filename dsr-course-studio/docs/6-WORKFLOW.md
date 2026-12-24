@@ -107,3 +107,14 @@ Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should b
 - **Render queue:** `tools/queue.sh` renders the lines "`slug crf`" of `work/q2.txt` one after the other while you go on with the next lesson. Results in `work/q2.done`.
 - A lesson of 25 to 31 lines has a voice track of 145 to 165 seconds. Under 141 seconds the film is shorter than 2:30: add a real sentence, never longer pauses.
 
+## Learnt with the Beauty course (24 December 2026)
+- **New sound under a finished film:** run the score, then `bash tools/resound.sh <slug>`: a minute in place of a render. It needs `videos/out/<slug>-picture.mp4`, which the render leaves there.
+- **Handwriting:** photograph the finished page, then `tools/rows.py` cuts it into rows and `pen_rows()` of `lessonkit.py` lets each row appear under the pen. The end of a row and the hand always share the same start, the same duration and `d=.6`.
+- **A state over the whole picture hides the people:** `tools/cutstates.py <slug> <shot> a b c` keeps only what is new in it.
+- **One photograph as the video shows it, large:** `tools/compose.py <slug> <shot> <out.png> [state] [who:mood]`.
+- **People who run, walk or clap** (`run5` in `kit/bea5.py`, `out` and `party` in `kit/bea6.py`): arms and legs are built again for every picture, so the list of parts must be read again each time: `s.seq('run', live(lambda: kids(a['R'])), 8, fn)`. `live` is in `beakit.py`. A normal list fails with "StructRNA of type Object has been removed".
+- **Room between people:** neighbours on the same depth stand at least 1.86 apart, or their arms go through each other.
+- **Something that falls or flies over a plain wall** brings its shadow in a rectangle: make the edge of these pictures soft over 80 to 100 pixels (Lesson 7, the jar and the dustbin).
+- **Sun outdoors** puts a white patch on dark hair and hard shadows on a T-shirt: `tools/calmsun.py` calms both in seconds (Lesson 6, `out`).
+- **Order of the pieces in a shot:** what is listed later lies on top. A state listed after a hand covers the hand.
+- **The usage limit of the account is shared with the helpers.** Three sessions that work at the same time reach it in about four hours; then everything stands still for up to five. Push often.

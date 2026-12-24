@@ -67,18 +67,18 @@ SHOTS = [
  shot(A('v1', pad=-.35), 'vikn', (1, 1.04), '50% 40%', [VI((far('v1'), 'calm'), (A('v1', 'batch', -.1), 'ask'))]),
  shot(A('v1', E, .45), 'devc', (1.05, 1.10), '50% 40%', [DE((far('v1'), 'sad'))]),
  shot(A('v2', pad=-.35), 'vikn', (1.02, 1.04), '50% 40%', [VI((far('v2'), 'calm'))]),
- shot(A('v2', 'एक', -.30), 'jrs', (1.05, 1.10), '50% 30%', [st('a', A('v2', 'skin', -.12), A('v2', 'Two', -.10)), st('b', A('v2', 'Two', -.10), A('v2', 'batch', -.12)), st('c', A('v2', 'batch', -.12))]),
+ shot(A('v2', 'एक', -.30), 'jrs', (1.03, 1.04), '58% 30%', [st('a', A('v2', 'skin', -.12), A('v2', 'Two', -.10)), st('b', A('v2', 'Two', -.10), A('v2', 'batch', -.12)), st('c', A('v2', 'batch', -.12))]),
  # one thing he had done right: he had asked
  shot(A('b4', pad=-.70), 'smp', (1, 1.05), '50% 45%', [DE((far('b4'), 'warm')), KV((far('b4'), 'warm'), (A('b4', 'permission', -.1), 'smile'))], fade=True),
  shot(A('d3', pad=-.40), 'smp', (1.05, 1.12), '32% 38%', [DE((far('d3'), 'ask'), (A('d3', 'सिर्फ़', -.1), 'smile')), KV((far('d3'), 'warm'), (A('d3', 'number', .2), 'smile'))]),
- shot(A('b5', pad=-.45), 'rec', (1, 1.05), '50% 60%', [st('a', A('b5', 'एक', -.12))]),
+ shot(A('b5', pad=-.45), 'rec', (1, 1.03), '50% 40%', [st('a', A('b5', 'एक', -.12))]),
  shot(A('d4', pad=-.60), 'devp', (1, 1.05), '50% 42%', [DE((far('d4'), 'ask'), (A('d4', 'box', -.1), 'worry'))], fade=True),
  shot(A('p1', pad=-.45), 'pihp', (1, 1.05), '55% 50%', [PI((far('p1'), 'calm'), (A('p1', 'मेरी', -.1), 'smile'))]),
  shot(A('p1', E, .30), 'devp', (1.03, 1.06), '50% 42%', [DE((far('p1'), 'worry'), (A('p1', E, .45), 'ask'))]),
  shot(A('p2', pad=-.35), 'pihp', (1.03, 1.08), '55% 50%', [PI((far('p2'), 'ask'), (A('p2', 'हाँ', -.1), 'smile'))]),
  shot(A('p2', 'B', -.30), 'dh', (1.18, 1.30), '30% 84%', [st('a', A('p2', 'B', -.12))]),
  # the whole batch leaves the shelf, and the report goes to the company
- shot(A('b6', pad=-.70), 'jrs', (1.05, 1.09), '60% 30%', [st('b', far('b6'), A('b6', 'same', -.12)), st('c', A('b6', 'same', -.12))], fade=True),
+ shot(A('b6', pad=-.70), 'jrs', (1.03, 1.05), '58% 30%', [st('b', far('b6'), A('b6', 'same', -.12)), st('c', A('b6', 'same', -.12))], fade=True),
  shot(A('b6', 'विक्रम', -.30), 'shl', (1, 1.05), '50% 50%', [st('a', A('b6', 'हर', -.10), A('b6', 'jar', -.02)), st('b', A('b6', 'jar', -.02), A('b6', 'shelf', -.02)), st('c', A('b6', 'shelf', -.02), A('b6', 'हटाया', -.05)), st('d', A('b6', 'हटाया', -.05))]),
  shot(A('b6', 'और', -.25), 'rep', (1, 1.05), '50% 50%', [st('a', A('b6', 'भेजी', -.10))]),
  # four steps
@@ -86,7 +86,7 @@ SHOTS = [
  shot(A('e2', pad=-.40), 'stp', (1.04, 1.08), '40% 50%', [st('a', far('e2'), A('e2', 'Second', -.10)), st('b', A('e2', 'Second', -.10))]),
  shot(A('e3', pad=-.40), 'stp', (1.04, 1.08), '60% 50%', [st('b', far('e3'), A('e3', 'Third', -.10)), st('c', A('e3', 'Third', -.10))]),
  shot(A('e4', pad=-.40), 'stp', (1.02, 1.06), '50% 50%', [st('c', far('e4'), A('e4', 'Fourth', -.10)), st('d', A('e4', 'Fourth', -.10))]),
- shot(A('e5', pad=-.45), 'rec', (1, 1.05), '50% 60%', [st('a', far('e5'), A('e5', 'सिर्फ़', -.12)), st('b', A('e5', 'सिर्फ़', -.12))]),
+ shot(A('e5', pad=-.45), 'rec', (1, 1.03), '50% 40%', [st('a', far('e5'), A('e5', 'सिर्फ़', -.12)), st('b', A('e5', 'सिर्फ़', -.12))]),
  # today's practice
  shot(A('g1', pad=-.70), 'prac', (1, 1.05), '50% 50%', [st('a', A('g1', 'four', -.10), A('g1', 'steps', -.05)), st('b', A('g1', 'steps', -.05), A('g1', 'follow', -.05)), st('c', A('g1', 'follow', -.05), A('g1', 'कीजिए', -.02, n=2)), st('d', A('g1', 'कीजिए', -.02, n=2))], fade=True),
  # a new house, and it needs a number too

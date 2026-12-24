@@ -93,3 +93,13 @@ only ever a hand or a back, never one of the cast.
 - **Dev** says "main abhi poochkar aapko bataata hoon" since the laddoos. **Rohit** has a page with 10/10 on the wall of the store.
 - **Sunita ji** let her wedding bangles be exchanged and never saw them again; since then everything happens in front of the customer.
 - Jackets (Harpreet ji, Joshi ji, Arjun): since 24 Dec 2026 the sleeve starts as wide as the shoulder, so the puffed step at the top of the arm is gone. A jacket photographed before that day still has it: photograph the body again (`BODY=1`) before you use the shot.
+
+## New facts from "Beauty: Match, Don't Push" (looks in `kit/beakit.py`)
+- **Kajal** (`kajal`, voice Rhea `TXb68m09B5U6BTh8UMd5`): new in the beauty corner. Long braid, small gold nose pin, black polo, badge "Kajal". Speaks fast and with her whole heart: 500 words in three minutes. Learned to listen from a customer without a voice. Promised Khushi "seven days, guaranteed", because she saw tears, and told her the truth on the eighth day.
+- **Ishani** (`ishani`; in the news studio with a red jacket `ishn`; with the wrong foundation `ishl`; voice Kanika N `y2H4TwIU5I2L0JXOdBeX`): reads the 8 o'clock news. Deep skin, curly hair, mustard kurti. Calm and exact.
+- **Shruti ji** (`shruti`, on New Year's night `shrutis`; voice Kahani `ZthnDvLLxYzM9qeFVSJe`): a singer with one grey streak and jasmine in her bun, wine-red kurti. Almond allergy. Wrote on a pad for ten days; at midnight on 31 December she sings on the stage of the mall. Has humour.
+- **Himani** (`himani`, in the ring `himanib`; voice Yashvi G `FtcqBL9uKtROtyotPjvE`): national boxing champion, blue tracksuit, ponytail, a small healed line across the outer end of one eyebrow: "mera medal". The poster in front of our store shows her. Her team buys here now. Never hide the line, never call it a flaw.
+- **Khushi** (`khushi`, for the party `khuship`; voice Saavi `2QngEjW15oh9oveUyLhm`): 17, long brown hair, lilac T-shirt, pimples that nobody makes fun of. Calls Kajal "didi". She was at the party and nobody looked at her skin.
+- **Dev's voice** is `ejEbxInt9RlLEamjv6DW` in all lessons (it was missing in this file).
+- **Tara** had a light patch from her own two shades ("ek mera, ek aapka"). **Nikhil** wore the round glasses already as a schoolboy (`nikk`) and was teased for them. **Ritu** finds it rude to say no; she says it kindly now. **Vikram** marks one tester with training powder before he explains anything. **Rohit** once read only "January" and ran through the whole New Year crowd.
+- **Kavita** had a rash from a cream (`kavr`). Dev had asked before he saved her number. **Pihu's doll** lives in a cream carton with the number B 4471; later in a new box, "Ghar No. 1".

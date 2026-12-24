@@ -57,7 +57,7 @@ SHOTS = [
  # seven crosses: for seven days she has not left the house
  shot({'at': 'a1'}, 'cal', (1, 1.04), '45% 55%', crosses(('a1', 'calendar', -.10), ('a1', 'seven', -.05), ('a1', 'crosses', .35), away=A('a1', 'Seven', -.10))),
  shot(A('a1', 'ख़ुशी', -.35), 'room', (1, 1.06), '60% 40%', [KH((far('a1'), 'sad'))], fade=True),
- shot(A('a2', pad=-.40), 'cal', (1.10, 1.22), '95% 78%', [st(q, far('a2')) for q in 'abc'] + [st('d', A('a2', 'eighth', -.10))]),
+ shot(A('a2', pad=-.40), 'cal', (1.46, 1.54), '96% 80%', [st(q, far('a2')) for q in 'abc'] + [st('d', A('a2', 'eighth', -.10))]),
  shot(A('a2', 'क्योंकि', -.30), 'room', (1.22, 1.30), '66% 26%', [KH((far('a2'), 'worry'))]),
  # the promise
  shot(A('k1', pad=-.65), 'two1', (1, 1.05), '50% 45%', [KJ((far('k1'), 'warm'), (A('k1', 'cure', -.1), 'smile')), KH((far('k1'), 'sad'), (A('k1', 'cure', .1), 'calm'))], fade=True),

@@ -9,11 +9,14 @@ Order of 23 Dec 2026, evening: the owner sleeps and wants everything ready in th
 
 4. "Jewellery: Sell With Trust" (8 lessons, the owner's PDF `10-jewellery-sell-with-trust.pdf`, sent 24 Dec), then a fourth zip `videos/out/Jewellery-Sell-With-Trust-all-8-lessons.zip`.
 
+5. "Beauty: Match, Don't Push" (7 lessons, the owner's PDF `11-beauty-match-dont-push.pdf`, sent 24 Dec), then a fifth zip `videos/out/Beauty-Match-Dont-Push-all-7-lessons.zip`.
+
 | Lesson | Files | State |
 |---|---|---|
 | ELX 1 to 8 | `lessons/eis1.py` ... `eis8.py`, `kit/eis1.py` ... `eis8.py`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 03:25 UTC) |
 | FAS 1 to 7 | `lessons/fas1.py` ... `fas7.py`, `kit/fas1.py` ... `fas7.py`, `kit/faskit.py`, `kit/tex-fashion-1-7.mjs`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 09:55 UTC, 276 MB) |
 | JEW 1 to 8 | `lessons/jew1.py` ... `jew8.py`, `kit/jew1.py` ... `jew8.py`, `kit/jewkit.py`, `kit/tex-jewellery-1-8.mjs`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 14:12 UTC, 307 MB) |
+| BEA 1 to 7 | `lessons/bea1.py` ... `bea7.py`, `kit/bea1.py` ... `bea7.py`, `kit/beakit.py`, `kit/tex-beauty-1-7.mjs`, `scores/<slug>.py` | BEASTATE |
 
 Videos are not in Git. If the machine was replaced: `CRF=16 bash tools/render.sh <slug>` for each lesson (5 to 6 minutes), copy to the final names, zip again.
 Selling, Lesson 3 (`add-ons-that-help`): Kavita and Pihu photographed again with the natural neck (the owner's correction came after that lesson was sent); done and in the zip (24 Dec, 03:45 UTC). Its store still has clothes and bottles behind the camera, because the rule about the background came later: change it only if the owner wants it.
@@ -21,6 +24,13 @@ The two picture helpers are finished and stopped.
 
 Render numbers used for the fashion course (size 35 to 45 MB): lesson 1 `CRF=19.5` (woven cloth is heavy), 4 `CRF=15`, 5 `CRF=17`, all others `CRF=16`.
 Render numbers used for the jewellery course (36 to 42 MB each): lessons 1 and 2 `CRF=18`, 3, 5, 7 and 8 `CRF=17`, 4 and 6 `CRF=16`. Rendered with nothing else running, one lesson takes about 4 minutes and its checks one more (`CONC=4`); several lessons in a row: write them into `work/q2.txt` and start `tools/queue.sh`.
+
+## To confirm with the owner: beauty course
+- Lesson 5: "use before" ends on the first day of the month, "expiry" on the last day (Gazette G.S.R. 513(E), 29 July 2025, Cosmetics Rules). The dates in the film are invented.
+- Lesson 6: the three honest lines about pimples and creams (a doctor should look at them once); patch test of 7 to 10 days (American dermatologists; Indian packs often say 24 hours: then the pack counts).
+- Lesson 7: what the store itself does with a rash (exchange, refund, report to the company), who reports, and how a phone number may be saved.
+- Lesson 4: training powder that glows is only a story; cleaning of testers follows the rule of each brand.
+- Example prices: moisturiser ₹499 and ₹249, budgets ₹300 and ₹1,000, and others in the lessons.
 
 ## To confirm with the owner: jewellery course
 - The guide itself says: laws change, confirm before use. All facts were checked on 24 Dec 2026; several official pages did not open here, other sources were used.
