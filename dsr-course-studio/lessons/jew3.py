@@ -58,21 +58,21 @@ SHOTS = [
  shot(A('r1', pad=-.50), 'ragp', (1, 1.05), '50% 40%', [RA((far('r1'), 'up'))]),
  # Tara hears it, and reads the small letters
  shot(A('b2', pad=-.55), 'tarc', (1, 1.05), '50% 40%', [TA((far('b2'), 'smile'), (A('b2', 'सुना', .1), 'calm'))]),
- shot(A('b2', 'pendant', -.25), 'tagl', (1, 1.10), '42% 55%', [st('b', A('b2', 'छोटे', -.10))]),
+ shot(A('b2', 'pendant', -.25), 'tagl', (1, 1.08), '0% 70%', [st('b', A('b2', 'छोटे', -.10))]),
  shot(A('t1', pad=-.55), 'tarc', (1.03, 1.06), '50% 40%', [TA((far('t1'), 'worry'), (A('t1', 'chain', -.1), 'smile'))]),
- shot(A('t1', 'यह', -.30), 'silv', (1, 1.05), '35% 50%', [st('a', A('t1', 'nine', -.12), A('t1', 'HUID', -.12)), st('b', A('t1', 'HUID', -.12))], off=True),
+ shot(A('t1', 'यह', -.30), 'silv', (1, 1.05), '35% 50%', [st('a', A('t1', 'nine', -.12), A('t1', 'HUID', -.12)), st('b', A('t1', 'HUID', -.12))]),
  shot(A('b3', pad=-.45), 'tell', (1, 1.05), '50% 50%', [st('a', far('b3')), st('b', A('b3', 'Diamond', -.12))]),
  shot(A('b4', pad=-.50), 'saleT', (1.03, 1.08), '50% 42%', [TA((far('b4'), 'smile'), (A('b4', 'तारा', -.1), 'worry')), RA((far('b4'), 'up'))]),
  # and now
  shot(A('c1', pad=-1.00), 'rdm', (1.02, 1.07), '50% 42%', [RA((far('c1'), 'calm'), (A('c1', 'सामने', .0), 'sad')), MA((far('c1'), 'smile'), (A('c1', 'चुप', .0), 'calm'))], fade=True),
  shot(A('p1', pad=-.45), 'maac', (1, 1.04), '50% 40%', [MA((far('p1'), 'ask'))]),
- shot(A('r2', pad=-.65), 'certh', (1.10, 1.15), '50% 48%', [st('f', far('r2'), A('r2', pad=-.20)), st('t', A('r2', pad=-.20))], off=True),
+ shot(A('r2', pad=-.65), 'certh', (1.10, 1.15), '50% 48%', [st('f', far('r2'), A('r2', pad=-.20)), st('t', A('r2', pad=-.20))]),
  shot(A('r3', pad=-1.00), 'ragh', (1.03, 1.10), '50% 40%', [RA((far('r3'), 'sad'))]),
  # he calls the store
  shot(A('d1', pad=-.90), 'ragq', (1, 1.03), '50% 42%', [RA((far('d1'), 'sad'))], fade=True),
  shot(A('r4', pad=-.30), 'ragq', (1.05, 1.08), '50% 42%', [RA((far('r4'), 'calm'), (A('r4', 'laboratory-grown', -.1), 'ask'))]),
  shot(A('t2', pad=-.45), 'tarq', (1, 1.03), '50% 40%', [TA((far('t2'), 'worry'))]),
- shot(A('t2', 'natural', -.10), 'natl', (1, 1.05), '50% 45%', [st('b', A('t2', 'यह', -.12), A('t2', 'price', -.12)), st('p', A('t2', 'price', -.12))], off=True),
+ shot(A('t2', 'natural', -.10), 'natl', (1, 1.05), '50% 45%', [st('b', A('t2', 'यह', -.12), A('t2', 'price', -.12)), st('p', A('t2', 'price', -.12))]),
  shot(A('t3', pad=-.45), 'tarq', (1.03, 1.09), '50% 40%', [TA((far('t3'), 'calm'), (A('t3', 'bill', -.1), 'sad'))]),
  # the full name, before the price
  shot(A('e1', pad=-.75), 'nam', (1, 1.05), '50% 45%', [st('b', A('e1', 'Short', -.12))], fade=True),

@@ -1,0 +1,252 @@
+{
+ "tempo": {
+  "narrator": 1.05,
+  "narrator2": 1.05,
+  "narrator3": 1.05,
+  "narrator4": 1.05
+ },
+ "lesson": {
+  "title": "What You Can't Say",
+  "course": "Beauty",
+  "lessonLabel": "Beauty: Match, Don't Push",
+  "tail": 5.4,
+  "full": true,
+  "subtitles": false,
+  "mixed": true,
+  "music": "lessons/what-you-cant-say/mix.mp3",
+  "musicVolume": 1
+ },
+ "voices": {
+  "narrator": "Viraj",
+  "Kajal": "Rhea",
+  "Khushi": "Saavi",
+  "ids": {
+   "narrator": "FmBhnvP58BK0vz65OOj7",
+   "kajal": "TXb68m09B5U6BTh8UMd5",
+   "khushi": "2QngEjW15oh9oveUyLhm"
+  }
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "इस calendar पर, seven crosses हैं। Seven दिन से, ख़ुशी, घर से बाहर नहीं निकली।",
+   "text": "Is calendar par, 7 crosses hain. 7 din se, Khushi, ghar se bahar nahi nikli.",
+   "gap": 0.9
+  },
+  {
+   "id": "a2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "वह, eighth day का wait कर रही है। क्योंकि किसी ने, उससे promise किया था।",
+   "text": "Woh, 8th day ka wait kar rahi hai. Kyunki kisi ne, usse promise kiya tha.",
+   "gap": 0.8
+  },
+  {
+   "id": "k1",
+   "who": "kajal",
+   "take": "kajal",
+   "say": "ख़ुशी, यह cream, pimples को cure कर देगी। Seven दिन में। Guaranteed!",
+   "text": "Khushi, yeh cream, pimples ko cure kar degi. 7 din mein. Guaranteed!",
+   "gap": 1.3,
+   "name": "Kajal"
+  },
+  {
+   "id": "b1",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "उस दिन, ख़ुशी की आँखों में, tears थे। Next Saturday, उसकी best friend की birthday party थी। काजल, बस उसे, smile करते हुए देखना चाहती थी।",
+   "text": "Us din, Khushi ki aankhon mein, tears the. Next Saturday, uski best friend ki birthday party thi. Kajal, bas use, smile karte hue dekhna chahti thi.",
+   "gap": 1.0
+  },
+  {
+   "id": "b4",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "ख़ुशी ने, cream, रोज़ लगाई। एक भी दिन, miss नहीं किया।",
+   "text": "Khushi ne, cream, roz lagayi. Ek bhi din, miss nahi kiya.",
+   "gap": 1.0
+  },
+  {
+   "id": "b2",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "Eighth day। ख़ुशी ने, mirror देखा। Pimples, वहीं थे।",
+   "text": "8th day. Khushi ne, mirror dekha. Pimples, wahin the.",
+   "gap": 1.5
+  },
+  {
+   "id": "b3",
+   "who": "narrator",
+   "take": "narrator",
+   "say": "वह, store में आई। काजल को लगा, वह, ग़ुस्सा करेगी।",
+   "text": "Woh, store mein aayi. Kajal ko laga, woh, gussa karegi.",
+   "gap": 1.2
+  },
+  {
+   "id": "u1",
+   "who": "khushi",
+   "take": "khushi",
+   "say": "दीदी, मैंने, क्या ग़लत किया?",
+   "text": "Didi, maine, kya galat kiya?",
+   "gap": 1.7,
+   "name": "Khushi"
+  },
+  {
+   "id": "k2",
+   "who": "kajal",
+   "take": "kajal2",
+   "say": "आपने, सब सही किया, ख़ुशी। ग़लत, मेरा promise था। Cream, doctor नहीं है। और मैं भी नहीं।",
+   "text": "Aapne, sab sahi kiya, Khushi. Galat, mera promise tha. Cream, doctor nahi hai. Aur main bhi nahi.",
+   "gap": 2.4,
+   "name": "Kajal"
+  },
+  {
+   "id": "e1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Rule clear है। Cosmetic, skin को clean करने, और अच्छा दिखाने के लिए है। Treatment के लिए नहीं।",
+   "text": "Rule clear hai. Cosmetic, skin ko clean karne, aur achha dikhaane ke liye hai. Treatment ke liye nahi.",
+   "gap": 1.5
+  },
+  {
+   "id": "e2",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "इसलिए, three claims, कभी मत कहिए। और उनकी जगह, यह honest lines कहिए।",
+   "text": "Isliye, 3 claims, kabhi mat kahiye. Aur unki jagah, yeh honest lines kahiye.",
+   "gap": 0.8
+  },
+  {
+   "id": "e3",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "First claim। यह cream, acne को cure करती है।",
+   "text": "First claim. Yeh cream, acne ko cure karti hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "k3",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "यह, cosmetic है। Acne का treatment, doctor कर सकते हैं।",
+   "text": "Yeh, cosmetic hai. Acne ka treatment, doctor kar sakte hain.",
+   "gap": 0.7,
+   "name": "Kajal"
+  },
+  {
+   "id": "e4",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Second claim। Seven दिन में, guaranteed result।",
+   "text": "Second claim. 7 din mein, guaranteed result.",
+   "gap": 0.8
+  },
+  {
+   "id": "k4",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "हर skin, अलग होती है। इसलिए मैं, result की guarantee नहीं दे सकती।",
+   "text": "Har skin, alag hoti hai. Isliye main, result ki guarantee nahi de sakti.",
+   "gap": 0.7,
+   "name": "Kajal"
+  },
+  {
+   "id": "e5",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "Third claim। यह cream, सबको suit करती है।",
+   "text": "Third claim. Yeh cream, sabko suit karti hai.",
+   "gap": 0.8
+  },
+  {
+   "id": "k5",
+   "who": "kajal",
+   "take": "kajal3",
+   "say": "पहले, patch test कीजिए। थोड़ी सी cream, skin के एक छोटे हिस्से पर, seven से ten दिन तक लगाइए। Reaction हो, तो use बंद कीजिए।",
+   "text": "Pehle, patch test kijiye. Thodi si cream, skin ke ek chhote hisse par, 7 se 10 din tak lagaiye. Reaction ho, toh use band kijiye.",
+   "gap": 0.7,
+   "name": "Kajal"
+  },
+  {
+   "id": "e6",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "और skin problem हो, तो product नहीं, doctor suggest कीजिए।",
+   "text": "Aur skin problem ho, toh product nahi, doctor suggest kijiye.",
+   "gap": 0.9
+  },
+  {
+   "id": "g1",
+   "who": "narrator",
+   "take": "narrator2",
+   "say": "आज, three risky claims लिखिए। और हर claim को, एक honest line में बदलिए।",
+   "text": "Aaj, 3 risky claims likhiye. Aur har claim ko, ek honest line mein badliye.",
+   "gap": 1.3
+  },
+  {
+   "id": "u2",
+   "who": "khushi",
+   "take": "khushi",
+   "say": "दीदी, party तो, आज ही है। मैं, कैसे जाऊँ?",
+   "text": "Didi, party toh, aaj hi hai. Main, kaise jaaun?",
+   "gap": 1.7,
+   "name": "Khushi"
+  },
+  {
+   "id": "k6",
+   "who": "kajal",
+   "take": "kajal4",
+   "say": "वैसे ही, जैसे आज, यहाँ तक आई हैं।",
+   "text": "Waise hi, jaise aaj, yahan tak aayi hain.",
+   "gap": 1.0,
+   "name": "Kajal"
+  },
+  {
+   "id": "j1",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Seven दिन बाद, ख़ुशी, घर से बाहर थी। और उसे, पता भी नहीं चला।",
+   "text": "7 din baad, Khushi, ghar se bahar thi. Aur use, pata bhi nahi chala.",
+   "gap": 1.2
+  },
+  {
+   "id": "j2",
+   "who": "narrator",
+   "take": "narrator3",
+   "say": "Monday को, वह, skin doctor से मिली। और फिर, काजल से।",
+   "text": "Monday ko, woh, skin doctor se mili. Aur phir, Kajal se.",
+   "gap": 1.6
+  },
+  {
+   "id": "u3",
+   "who": "khushi",
+   "take": "khushi2",
+   "say": "दीदी, party में, किसी ने, मेरे pimples नहीं देखे। सब लोग, cake देख रहे थे!",
+   "text": "Didi, party mein, kisi ne, mere pimples nahi dekhe. Sab log, cake dekh rahe the!",
+   "gap": 0.9,
+   "name": "Khushi"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shots",
+   "quiet": true,
+   "from": "a1",
+   "shots": [
+    {
+     "at": "a1",
+     "shot": "todo",
+     "z": [
+      1,
+      1.05
+     ],
+     "o": "50% 45%",
+     "items": [],
+     "over": []
+    }
+   ]
+  }
+ ]
+}

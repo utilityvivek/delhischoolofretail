@@ -250,6 +250,30 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `stm` | - | x | - | - |
 | `tvp` | - | p | - | - |
 
+## explain-every-line
+
+![explain-every-line](shots/explain-every-line.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bag4` | - | - | - | - |
+| `board` | - | b | - | - |
+| `dizz` | **kavita** (worry, calm) | - | - | - |
+| `est0` | - | h, y, z | - | - |
+| `estL` | - | b, c, d, e, n, t | - | - |
+| `fin` | - | - | - | - |
+| `gap2` | - | b | - | - |
+| `latc` | **lata** (speaks, calm, ask, stern, warm, smile) | - | - | - |
+| `nbk` | - | - | - | - |
+| `phx` | - | - | - | - |
+| `plan` | - | a, b, c, d, e | - | - |
+| `rohc` | **rohit** (speaks, smile, worry, calm, warm, sad) | - | - | - |
+| `rohp` | **rohit** (speaks, up, smile, warm) | - | - | - |
+| `saleL` | **rohit** (speaks, smile, worry, calm, warm); **lata** (speaks, calm, ask, stern, warm) | - | - | - |
+| `stone2` | - | - | b | - |
+| `tent` | - | x | - | - |
+| `wall4` | - | - | - | - |
+
 ## fabric-in-your-hand
 
 ![fabric-in-your-hand](shots/fabric-in-your-hand.jpg)
@@ -343,6 +367,39 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `sz2` | - | - | - | - |
 | `tarc` | **tara** (speaks, calm, worry, warm, smile, ask) | - | - | - |
 
+## gold-in-plain-words
+
+![gold-in-plain-words](shots/gold-in-plain-words.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `band` | - | - | - | - |
+| `boxn` | - | - | - | lid (10) |
+| `buac` | **bua** (speaks, calm, warm, smile, sad, up) | - | - | - |
+| `buak` | **bua** (speaks, smile, up, warm) | - | - | - |
+| `buar` | **bua** (speaks, calm, ask, up, stern) | - | - | - |
+| `buas` | **bua** (speaks, ask, stern, calm, smile, warm, worry) | - | - | - |
+| `devc` | **dev** (speaks, calm, smile, worry, sad, warm, ask) | - | - | - |
+| `dots` | - | - | b | - |
+| `famh` | **gopal** (smile, worry); **savitri** (smile, worry); **meenal** (smile, calm); **nandini** (smile, sad) | - | - | - |
+| `gift` | - | - | - | - |
+| `k14` | - | - | - | - |
+| `k18` | - | - | - | - |
+| `k22` | - | - | - | - |
+| `k24` | - | - | - | - |
+| `lad` | - | g18, g22, g24 | - | - |
+| `ladh` | - | m | - | - |
+| `nanh` | **nandini** (warm, calm, sad, smile) | - | - | - |
+| `nanp` | **nandini** (smile, warm, sad) | - | - | - |
+| `nans` | **nandini** (speaks, ask, warm, calm, smile) | - | - | - |
+| `plan` | - | a, b | - | - |
+| `ringd` | - | - | - | - |
+| `ringon` | - | - | - | - |
+| `saleB` | **dev** (speaks, worry, calm, warm, smile); **bua** (speaks, stern, calm, ask, smile) | - | - | - |
+| `saleN` | **dev** (smile, calm, worry, warm); **nandini** (smile, ask, calm, warm) | - | - | - |
+| `say1` | - | - | - | - |
+| `soft24` | - | - | h | p (10) |
+
 ## handover-at-billing
 
 ![handover-at-billing](shots/handover-at-billing.jpg)
@@ -397,6 +454,32 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `veec` | **veer** (speaks, calm, warm, smile, worry) | - | - | - |
 | `veeh` | **veerh** (speaks, warm, calm, smile) | - | - | - |
 | `veep` | **veer** (speaks, calm, warm, worry, smile) | open | - | - |
+
+## large-purchases
+
+![large-purchases](shots/large-purchases.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `ask6` | - | - | a, b | - |
+| `bil2` | - | b, x | - | - |
+| `can6` | - | o | - | - |
+| `chq6` | - | a, b, e | - | - |
+| `dai6` | - | - | - | - |
+| `devc` | **dev** (speaks, calm, smile, worry, sad, warm, ask) | - | - | - |
+| `gopc` | **gopal** (speaks, smile, calm, worry, sad, warm, ask) | - | - | - |
+| `haar6` | - | - | - | - |
+| `harc` | **harpreet** (speaks, calm, ask, smile, warm, stern) | - | - | - |
+| `mgr6` | - | a, b, c | - | - |
+| `note6` | - | - | - | - |
+| `opt6` | - | a, b, c | - | - |
+| `pan6` | - | f, p | - | - |
+| `pen6` | - | a, b | - | - |
+| `plan` | - | a, b, c | - | - |
+| `rul6` | - | a, b, c | - | - |
+| `saleG` | **dev** (speaks, smile, worry, calm, warm); **gopal** (speaks, smile, calm, worry, warm) | - | - | - |
+| `saleG2` | **dev** (speaks, smile, calm, warm); **gopal** (speaks, smile, calm, warm) | - | - | - |
+| `saleH` | **harpreet** (speaks, calm, stern, warm, smile); **gopal** (speaks, calm, worry, sad, warm) | - | - | - |
 
 ## loyalty-programme
 
@@ -454,6 +537,35 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `rohit` | **rohit** (speaks, worry, sad, calm, ask) | - | - | - |
 | `server` | **rohit** (speaks, calm, warm, smile) | off, q200 | - | rohit-g (12) |
 | `twob` | - | xa, xb | - | - |
+
+## old-gold-exchange
+
+![old-gold-exchange](shots/old-gold-exchange.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `bng5` | - | - | - | - |
+| `chainr` | - | r | - | - |
+| `dor5` | - | - | - | - |
+| `eng5` | - | - | - | - |
+| `furn` | - | r | - | - |
+| `josc` | **joshi** (speaks, smile, calm, sad, warm, up) | - | - | - |
+| `josr` | - | - | - | - |
+| `lup5` | - | b | - | - |
+| `mach` | - | b | - | - |
+| `melt5` | - | - | - | - |
+| `pap5` | - | - | - | - |
+| `plan` | - | a, b, c | - | - |
+| `post` | **joshiu** (smile, warm) | - | - | - |
+| `rng5` | - | - | - | - |
+| `saleJ` | **vikram** (speaks, smile, calm, worry, warm); **joshi** (speaks, smile, calm, sad, warm) | - | - | - |
+| `saleU` | **vikram** (speaks, calm, worry, smile, sad); **sunita** (speaks, smile, ask, sad, calm) | - | - | - |
+| `scl5` | - | w | - | - |
+| `sep5` | - | - | - | - |
+| `sht5` | - | a, b, c, d, e, f, n | - | - |
+| `sunc` | **sunita** (speaks, ask, smile, sad, calm, warm) | - | - | - |
+| `vikc` | **vikram** (speaks, smile, calm, worry, sad, warm) | - | - | - |
+| `vikl` | **vikram** (calm, worry, warm) | - | - | - |
 
 ## one-step-routine
 
@@ -680,6 +792,79 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `vml` | - | - | - | - |
 | `vmn` | - | - | - | - |
 
+## show-it-safely
+
+![show-it-safely](shots/show-it-safely.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `back3` | - | a, b, c | - | - |
+| `cnt7` | - | a, b | - | - |
+| `last7` | - | - | - | - |
+| `lock` | - | k | - | lid (12) |
+| `mohc` | **mohan** (speaks, smile, calm, stern, warm, sad) | - | - | - |
+| `mohp` | **mohanp** (speaks, smile, calm, warm, up) | - | - | - |
+| `nikb` | - | - | - | - |
+| `nikc` | **nikhilstaff** (speaks, smile, warm, calm, worry, sad, up) | - | - | - |
+| `plan` | - | a, b, c, d | - | - |
+| `pock` | - | - | - | - |
+| `rct7` | - | - | - | - |
+| `saleM1` | **nikhilstaff** (speaks, smile, warm, calm, worry); **mohanp** (speaks, smile, warm, calm, up) | - | - | - |
+| `sus7` | **sharmaji** (smile, worry); **kavita** (smile, worry); **raghav** (smile, worry); **sunita** (smile, worry) | - | q1, q2, q3, q4 | - |
+| `tr2` | - | one | - | - |
+| `tray1` | - | m | - | - |
+| `tray3` | - | - | a, b, c | - |
+| `two7` | **nikhilstaff** (smile, calm, warm); **dev** (calm, smile, warm) | - | - | - |
+| `wat7` | - | - | - | - |
+
+## show-the-hallmark
+
+![show-the-hallmark](shots/show-the-hallmark.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `appa` | - | a, b, c, d, e, x | - | - |
+| `banm` | - | - | - | - |
+| `cds` | - | a, b | - | - |
+| `floor3` | **sharmaji** (calm, ask); **kavita** (calm, ask); **anjali** (calm, ask) | - | s1, s2, s3 | - |
+| `harc` | **harpreet** (speaks, calm, ask, smile, warm, stern) | - | - | - |
+| `leav` | - | - | - | - |
+| `lens` | - | a, b, c | - | - |
+| `merc` | **meera** (speaks, smile, calm, worry, sad, warm) | - | - | - |
+| `oldb` | - | d | - | - |
+| `plan` | - | a, b, c | - | - |
+| `ritc` | **ritu** (speaks, smile, calm, worry, warm, sad, ask) | - | - | - |
+| `saleH` | **harpreet** (speaks, calm, stern, warm, smile); **ritu** (speaks, calm, worry, smile, warm) | - | h | - |
+| `saleM` | **ritu** (speaks, smile, worry, calm, warm); **meera** (speaks, smile, worry, calm, warm) | - | m, m2, ok, r | - |
+
+## silver-diamonds-stones
+
+![silver-diamonds-stones](shots/silver-diamonds-stones.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `ccc` | - | a, b, c | - | - |
+| `certh` | - | f, t | - | - |
+| `certs` | - | a, b, c, d, e | - | - |
+| `ckk` | - | a, b | - | - |
+| `maac` | **ragmaa** (speaks, ask, calm, warm, smile) | - | - | - |
+| `maan` | **sunita** (ask, smile, warm); **ragmaap** (speaks, smile, warm, up) | - | - | - |
+| `maap` | **ragmaap** (speaks, smile, up, warm) | - | - | - |
+| `nam` | - | b | - | - |
+| `natl` | - | - | b, p | - |
+| `pend` | - | - | - | - |
+| `plan` | - | a, b, c, d | - | - |
+| `ragh` | **raghav** (speaks, calm, sad, worry, warm, smile) | - | - | - |
+| `ragp` | **raghav** (speaks, smile, up, warm) | - | - | - |
+| `ragq` | **raghav** (speaks, sad, ask, calm, warm) | - | - | - |
+| `rdm` | **raghav** (speaks, smile, calm, sad, warm); **ragmaa** (speaks, smile, ask, calm, warm) | - | - | - |
+| `saleT` | **tara** (speaks, smile, worry, calm, warm); **raghav** (speaks, smile, up, calm, warm) | - | - | - |
+| `silv` | - | - | a, b | - |
+| `tagl` | - | b | - | - |
+| `tarc` | **tara** (speaks, smile, worry, calm, warm, sad, ask) | - | - | - |
+| `tarq` | **tara** (speaks, worry, calm, sad, warm) | - | - | - |
+| `tell` | - | a, b | - | - |
+
 ## soft-closing
 
 ![soft-closing](shots/soft-closing.jpg)
@@ -854,6 +1039,40 @@ Written by `python3 tools/library.py`: run it again after every lesson.
 | `veeh` | **veerh** (speaks, warm, calm, smile) | - | - | - |
 | `veen` | **veerh** (speaks, warm, calm, smile) | - | - | - |
 | `w6` | - | a, b, c, d | - | - |
+
+## weddings-and-families
+
+![weddings-and-families](shots/weddings-and-families.jpg)
+
+| Shot | People | States | Things | Movements |
+|---|---|---|---|---|
+| `buas` | **bua** (speaks, ask, stern, calm, smile, warm, worry) | - | - | - |
+| `cal8` | - | b | - | - |
+| `cow2` | - | - | - | - |
+| `cow3` | - | - | - | - |
+| `fam4` | **bua** (calm, smile, worry); **nandini** (calm, smile, worry); **gopal** (calm, smile, worry); **meenal** (calm, smile, worry) | - | - | - |
+| `fam5` | **nandini** (calm, smile, worry); **bua** (calm, smile, worry); **savitri** (calm, smile, worry); **gopal** (calm, smile, worry); **meenal** (calm, smile, worry) | - | - | - |
+| `glan` | **meenal** (calm, warm, sad); **savitri** (calm) | - | - | - |
+| `gopb` | **gopal** (calm, warm, sad); **savitri** (calm, warm, smile) | - | - | - |
+| `gopc` | **gopal** (speaks, smile, calm, worry, sad, warm, ask) | - | - | - |
+| `gopq` | **gopal** (calm, warm, smile) | - | - | - |
+| `meec` | **meenal** (speaks, smile, calm, sad, warm, ask) | - | - | - |
+| `meew` | **meenalb** (speaks, warm, smile, up) | - | - | - |
+| `nans` | **nandini** (speaks, ask, warm, calm, smile) | - | - | - |
+| `oldp` | - | - | - | - |
+| `oldph` | - | - | - | - |
+| `plan` | - | a, b, c, d | - | - |
+| `q3` | - | a, b, c | - | - |
+| `rohc` | **rohit** (speaks, smile, worry, calm, warm, sad) | - | - | - |
+| `rohq` | **rohit** (speaks, smile, calm, warm) | - | - | - |
+| `saleTM` | **tara** (speaks, ask, smile, warm, calm); **meenal** (speaks, smile, calm, sad, warm) | - | - | - |
+| `savc` | **savitri** (calm, smile, sad) | - | - | - |
+| `savf` | **savitri** (speaks, calm, ask, smile, warm, sad) | - | - | - |
+| `savw` | **savitriw** (speaks, smile, warm, calm, up) | - | - | - |
+| `t3` | - | a, b, c | - | - |
+| `tarc` | **tara** (speaks, smile, worry, calm, warm, sad, ask) | - | - | - |
+| `trs8` | - | b, c, d | - | - |
+| `wed8` | **nandini** (smile, warm); **savitriw** (smile, warm); **meenalb** (smile, warm); **bua** (smile, warm) | - | - | - |
 
 ## when-it-stops-working
 

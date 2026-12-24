@@ -33,7 +33,7 @@ def chainr(): # what he has brought: an old chain and one ring
         for t in range(n):
             u = np.array(p) + v * t / n
             if last is None or np.linalg.norm(u - last) > .050: e = empty('ln', None, (u[0], u[1], TOP + .040)); e.rotation_euler = (math.radians(90 * (i % 2)), 0, math.atan2(v[1], v[0])); o = torus(e, .030, .0085, G_, n=20, res=5); o.scale = (1.25, .82, 1); last = u; i += 1
-    ch = [o for o in bpy.data.objects if o.parent and o.parent.name.startswith('ln')]; e = empty('rg', None, (.46, -1.0, TOP + .022)); band_((0, 0, 0), .125, .100, .022, 'jw5_dim', th=101, parent=e, name='bns'); look((.0, -2.7, 1.45), (-.04, -1.02, TOP + .02), 57, (0, -1.0, TOP), 5); s.background(1920); s.state('r', ch, lambda: setattr(s, 'gone', set(ch))); s.run(ONLY)
+    ch = [o for o in bpy.data.objects if o.parent and o.parent.name.startswith('ln')]; e = empty('rg', None, (.46, -1.0, TOP + .022)); band_((0, 0, 0), .125, .100, .022, 'jw5_dim', th=101, parent=e, name='bns'); look((.0, -2.7, 1.45), (-.04, -1.02, TOP + .02), 57, (0, -1.0, TOP), 5); s.background(1920); s.state('r', s.all(), lambda: setattr(s, 'gone', set(ch))); s.run(ONLY)
 def scl5(): # zero first; then the weight, in front of the customer
     s = S_(); counter_(); g, c = scale_((-.05, -1.02, TOP), 'jw5_s0', 1.45, 0); G_ = OG(); q = empty('pch', g, (0, .10, .30)); al = []
     for r, z, n in ((.26, .030, 30), (.19, .058, 22), (.12, .085, 14)):

@@ -40,6 +40,7 @@ Things to know about the kit:
 - An arm's wrist position is measured on its own side: +x is always outwards, for both arms.
 - Material names are shared: never call a picture `ink`, `wall` or another name that `people.py` or `sets.py` uses.
 - One state of a set again (a ring, a card), without the rest of the shot: `SHOTS=$PWD/videos/shots .venv/bin/python videos/scripts/three-d/kit/<file>.py full 2 <shot> <state>`, about 1 minute.
+- Which number: films of 150 s `CRF=17` (about 42 MB), 160 to 192 s `CRF=18`. A finished film over 45 MB: `bash tools/fitsize.sh <slug> 42` in place of a new render (2 to 6 minutes, nobody sees the difference).
 - Files under 35 MB: render again with a lower number (`CRF=16`, quiet films `CRF=15`); over 45 MB: a higher one. One step is about 12 percent.
 - `BODY=1 .venv/bin/python kit/<file>.py full 2 <shot> <person>` photographs only a body again (15 to 40 s), with its gestures. **Never leave out the `<person>`**: without it the background is photographed too and the positions of the face are lost from `shot.json`. For a shot copied from an older lesson, link that lesson's name to your own shot folder and set `SHOTS` to the folder with the link, so the old lesson is not touched.
 - A speaking mouth takes its smile from the FIRST mood in the list of `s.person`. For a sad or serious line, make a set-up of its own that starts with `sad` (`niks` in `kit/swp3.py`), or the person smiles while saying sorry.
@@ -62,6 +63,14 @@ Things to know about the kit:
 - A file over 400 MB cannot be sent to the owner: make course zips of at most 8 or 9 lessons (Selling: Part 1 and Part 2 with 6 lessons each).
 - A helper with a long list: it writes the lines `kit slug shot` into its own `work/photo.txt`, starts `tools/photoqueue.sh 1` and `2`, and `bash tools/pushshots.sh <its own branch>` pushes every set as soon as it is finished. Before that `md5sum -c tools/tex-jewellery.md5 --quiet` shows whether its cards are the same as here (make such a list for each course: a card that differs would be photographed wrong).
 - `bash tools/fetchshots.sh <slug> "saleN chota nik" <helper branch> <helper branch>` brings every finished set here, once. A set-up is pushed only when it is complete, so a long gesture (36 frames of waving took 11 minutes) should be the first of its lane, not the last.
+- `.venv/bin/python tools/facegrid.py <slug>`: every person of a lesson in every mood on one sheet (`work/facegrid-a.jpg`, `-b` ...), nothing to type. Look at neck, chest, glasses, mouth, shoulders. `gather.sh` finds black holes between touching people by itself (`tools/holes.py`).
+- `.venv/bin/python tools/edges.py <slug>`: measures the rim of every state against the background and names the ones that would show as a faint square or half an old object. 3 to 8: `tools/feather.py <slug> <shot>` makes the rim soft (never for all shots at once: over an old shadow it leaves a smear). More than that, or a leftover: `s.all()` in the kit file and photograph the state again. A big number on one side only ("top 45") means that something of the background, mostly the top of a hand, looks out beside the state: make the picture larger on that side with clean wood or wall from a neighbouring state.
+- `.venv/bin/python tools/heal.py <picture> ...` retouches a seam or a patch on a plain surface (a wrist, a shirt under the collar) in seconds, in place of a new photograph.
+- **Something that is only hidden comes back in the full photograph.** A can without its lid, a tray with one ring missing: really remove the object (or put it into `s.gone`), never `hide_render`. In the drafts it looks right and in the film the notes stick through the lid (Jewellery, Lessons 6 and 7).
+- **A part that stands still before it moves** (an open lid that closes, a page that turns) needs `layer=True` in its `dict(k='seq', n='lid', layer=True, keys=[...])`. Without it the set shows its own picture until the movement starts: the tray of Lesson 7 was shut, sprang open and shut again. Look at three moments: before, in the middle, after (`tools/moments.sh`).
+- **The same word twice in a line.** A cue listens to the first time the word is said. In "Rule two ... One, two, three" the picture of the 2 stood there from the start: write `A('e2', 'two', -.10, n=2)`. `tools/cuecheck.py <slug>` finds this (gather.sh runs it and prints STOP).
+- **Draft every moving part at its start and in the middle** (`lock:lid@0`, `lock:lid@0.5`), not only at the end. A lid with the wrong sign looks right when it is closed and falls through its own tray on the way.
+- `.venv/bin/python tools/look.py <slug> [shot | shot:state,state ...]` puts finished photographs on one sheet with everybody in them (`work/look.jpg`). Look at every set on the day it is photographed: a wrong shirt or a missing word costs 3 minutes then, and a second render later.
 - `bash tools/early.sh <slug>` shows the edit while some sets are still missing. In lesson 6 it found four faults ten minutes before the last picture arrived.
 - Give the slowest set-ups (people who speak, 3 to 5 minutes) to the helpers first and let them push every shot as soon as it is finished. Fetch single folders (`git checkout FETCH_HEAD -- .../<shot>`), never the whole lesson folder: that would bring back an older version of a shot corrected here.
 
@@ -80,7 +89,7 @@ Things to know about the kit:
 Write the score, `python3 videos/scripts/scores/<slug>.py`. The opening should be near -33 dB, the hard line near -45 or lower, the end above -30.
 
 ## 7. Render and check
-- In the background: `bash tools/render.sh <slug>` (about 7 minutes). It prints the loudness, black or frozen parts, and what a listener hears.
+- In the background: `bash tools/render.sh <slug>` (about 7 minutes; while photographs are being taken: `CONC=2`, about 10 to 15 minutes, otherwise the drafts stop on the way). It prints the loudness, black or frozen parts, and what a listener hears.
 - It ends with `lips.py`: every speaking line must show mouth movement (a still mouth measures under 2, a speaking one 4 or more). At `STOP`, do not send the video. A line whose speaker is meant to be unseen gets `off=True`.
 - `bash tools/strips.sh <slug> a1+0 b2+1 ...`: look at the important moments in the finished file.
 - The file is `videos/out/<slug>-landscape.mp4`. Send it as `<Course>-<number>-<Title>.mp4`.

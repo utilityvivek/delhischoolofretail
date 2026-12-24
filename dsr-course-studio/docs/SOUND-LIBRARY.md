@@ -120,6 +120,15 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **headsetring**: A soft call centre ringtone in a headset, one gentle double tone, no voices
 - effect **helplineroom**: Quiet call centre room tone: soft air conditioning, distant keyboards, no clear voices, steady, seamless loop
 
+## explain-every-line
+
+- music **onlythetotal** (42 s): Light, quick, slightly cheeky instrumental for a fast salesman in front of a strict teacher, C major, 108 bpm. Pizzicato, bassoon, muted guitar, wood block like a ruler on a desk, light tabla. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **stepbystep** (70 s): Orderly, confident, friendly instrumental: a sum is solved line by line, C major, 98 bpm. Marimba, muted guitar, soft claps, round bass, a small bell at the end of phrases. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **tenoutoften** (36 s): Warm, happy, boyish finale: a grown man gets full marks from his teacher, C major, 96 bpm. Whistling santoor melody, nylon guitar, warm strings, light dholak, a joyful short ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **redzero**: A felt pen quickly draws one round zero and underlines it on paper, close, dry, no voices
+- effect **neckscale**: A gold necklace is laid gently on the metal plate of a small digital scale, delicate chain sound, then one soft beep, close, no voices
+- effect **penlines**: A ballpoint pen writes one short line of numbers on paper on a wooden counter, close, dry, no voices
+
 ## fabric-in-your-hand
 
 - music **priceandbrand** (36 s): Light, confident, slightly too clever instrumental for a young salesman who knows every price, D major, 108 bpm. Muted guitar, pizzicato, soft claps, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
@@ -169,6 +178,16 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **cupdown**: A ceramic tea cup set down gently on a wooden table, one soft clink
 - effect **lockerdoor**: A small metal locker door closes softly in a quiet staff room, close-mic
 
+## gold-in-plain-words
+
+- music **kamwaala** (44 s): Bright Indian family function instrumental that suddenly feels a little ashamed, D major to B minor, 96 bpm. Santoor, pizzicato, light dholak at the start, then only felt piano and one low cello. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **twentyfourladdoo** (88 s): Clear, smiling, playful instrumental: explaining gold with a box of sweets, D major, 100 bpm. Marimba, pizzicato, santoor sparkles, soft claps, round bass, light tabla. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **sahiwaali** (38 s): Warm, proud, slightly funny family finale: a loud aunt says sorry and becomes the teacher, D major, 92 bpm. Harmonium and santoor melody, warm strings, soft dholak, a charming light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **familyfunction**: A happy Indian family function in a living room: soft cheerful murmur of relatives without clear words, a few glass bangles, light laughter far away, no music
+- effect **laddoobox**: A cardboard sweet box with a paper lining is opened slowly on a wooden counter, soft cardboard and paper sound, close, no voices
+- effect **laddooput**: One soft round sweet is put down in a cardboard box, tiny soft tap, close, dry, no voices
+- effect **ringboxshut**: A small velvet jewellery box is closed gently, one soft muffled click, very close, dry, quiet, no voices
+
 ## handover-at-billing
 
 - music **somebodysletter** (50 s): Curious, quiet, slightly melancholic instrumental: a letter in the wrong pocket, D minor, 84 bpm. Nylon guitar, celesta, soft plucked bass, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
@@ -187,6 +206,16 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **gullakput**: A clay money bank full of coins is put down on a wooden counter, one soft thud, a few coins rattle inside, close, dry, no voices
 - effect **coinspour**: A small handful of coins poured out of a clay pot onto a wooden counter, short, close, dry, no voices
 - effect **hospital**: Quiet hospital corridor in the middle of the night, very soft room tone, one gentle distant monitor beep now and then, no voices, no footsteps
+
+## large-purchases
+
+- music **doodhkacan** (52 s): Warm, earthy, dignified instrumental with a little smile: a milkman in an elegant jewellery store, E flat major, 92 bpm. Dotara, soft dholak, pizzicato, muted guitar, bansuri phrase, a small worried note at the end. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **rulecash** (74 s): Clear, respectful, steady instrumental: a rule explained with respect, E flat major, 96 bpm. Marimba, muted guitar, light brushes, round bass, soft claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **meranaam** (40 s): Quietly proud finale: an old hand writes its own name, E flat major, 78 bpm. Bansuri, felt piano, dotara, warm strings growing slowly, a dignified ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **milkcan**: A heavy steel milk can is put down on a wooden counter, one deep soft metal thud with a tiny ring, close, no voices
+- effect **canlid**: The round steel lid of a milk can is lifted off, short clear metal sound, close, no voices
+- effect **notebundles**: Bundles of paper banknotes tied with rubber bands are laid on a wooden counter one after the other, soft paper thuds, close, no voices
+- effect **slowsign**: A fountain pen writes a name slowly and carefully on thick paper, close, dry, no voices
 
 ## loyalty-programme
 
@@ -207,6 +236,17 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **coindrop**: One small light steel coin dropped on a wooden counter, spins briefly and settles, close-mic, quiet room
 - effect **coinput**: A small coin placed gently into an open palm, one tiny soft metallic click
 - effect **restaurant**: Quiet restaurant room tone, soft cutlery and low distant murmur, no clear words, no music
+
+## old-gold-exchange
+
+- music **insideroom** (50 s): Gentle, careful, a little sad instrumental: kindness behind a closed door, A minor, 76 bpm. Felt piano, soft cello, nylon guitar, a slow clock-like pluck. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **infrontofyou** (60 s): Open, honest, clear instrumental: every step in front of the customer, A minor turning to C major, 94 bpm. Muted guitar, marimba, soft claps, round bass, light brushes. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **gharjaldi** (54 s): Deeply tender finale: a message from a wife who is no longer there, read thirty-five years late, C major, 66 bpm. Harmonium, felt piano, soft bansuri, warm strings growing very gently, a smiling last chord. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **scalebeep**: A small precise digital jewellery scale: a light touch on a button, one soft beep, a thin gold chain is laid on its metal plate, close, no voices
+- effect **goldtester**: A small laboratory testing machine closes its lid softly, a quiet electronic hum, one gentle beep when the result is ready, no voices
+- effect **torchmelt**: A small jewellers gas torch burns softly over a crucible, steady gentle hiss, close, no voices
+- effect **goldpour**: A small gold button of metal is put on a metal scale plate, one tiny clear tick, close, dry, no voices
+- effect **closeddoor**: A light wooden inner door closes softly, one quiet latch, no voices
 
 ## one-step-routine
 
@@ -327,6 +367,37 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **tag**: Plastic price tag snapping into a shelf rail, one small crisp click
 - effect **drop**: Light biscuit packet dropped into an empty plastic crate, single soft hollow thump
 
+## show-it-safely
+
+- music **apnehain** (46 s): Friendly, familiar, warm instrumental with a careless smile: two people who greet each other every day, G major, 100 bpm. Ukulele, pizzicato, light tabla, soft claps, whistling synth. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **kaunthaa** (40 s): Quiet, tense, lonely underscore: one ring is missing and everybody could have it, E minor, 84 bpm. Low pizzicato, a thin glassy note, wood block like a clock, sub bass pulse. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **countandlock** (60 s): Tidy, rhythmic, confident instrumental made of small clicks and plucks: count out, count back, lock, G major, 104 bpm. Marimba, muted guitar, claps, clicks, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **sachmein** (38 s): Warm, smiling finale: a guard is proud of a young man, G major, 90 bpm. Santoor and nylon guitar melody, soft dholak, warm strings, a charming short ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **ringcounter**: A small gold ring is put down on a wooden counter, one tiny clear metallic tick and a short roll, very close, dry, no voices
+- effect **velvettray**: A velvet jewellery tray is placed on a glass counter, soft muffled sound, close, no voices
+- effect **traylock**: The glass lid of a jewellery tray closes and a small key lock turns, soft thud and one clean click, close, dry, no voices
+- effect **waterglass**: Water is poured from a bottle into a glass, short, close, clean, no voices
+
+## show-the-hallmark
+
+- music **visiblethoughts** (52 s): Witty, curious, elegant instrumental: everybody smiles and nobody says what they think, F major, 100 bpm. Pizzicato, clarinet, soft marimba, light brushes, a small question at the end of every phrase. Modern Indian feeling. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **lookclosely** (66 s): Precise, clear, warm instrumental: looking closely together through a small glass, F major, 96 bpm. Glassy bells, muted guitar, marimba, round bass, soft claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **sochdikhti** (44 s): Tender and relieved, then lightly smiling finale: two women finally say what they thought, F major, 82 bpm. Felt piano, nylon guitar, santoor, warm strings growing gently, a playful last note. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **signpop**: A small wooden sign swings down on two short strings and stops, one soft light wooden pop, close, dry, no voices
+- effect **banglesclink**: Three gold bangles are picked up from a velvet stand and clink softly together, close, delicate, no voices
+- effect **loupeopen**: A small metal folding magnifying glass is opened, one tiny precise metallic click, very close, dry, no voices
+- effect **appverified**: A gentle phone app confirmation, two soft warm rising notes, no voices
+
+## silver-diamonds-stones
+
+- music **pehlisalary** (38 s): Joyful, proud, light instrumental: a young man buys his mother a gift with his first salary, G major, 104 bpm. Ukulele, santoor, claps, warm bass, glockenspiel. Modern Indian feeling. One small worried note towards the end. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **thirdline** (36 s): Quiet, honest, painful but gentle instrumental: a son stops reading, E minor, 66 bpm. Felt piano, one cello line, much space. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **easywords** (66 s): Clear, friendly, sparkling instrumental: a certificate in easy words, G major, 98 bpm. Glassy bells, marimba, muted guitar, soft claps, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **pooranaam** (38 s): Tender and proud finale, a mother smiles, G major, 84 bpm. Bansuri melody, nylon guitar, piano, warm strings growing, a charming light ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **certunfold**: A thick folded paper certificate is unfolded once, crisp quality paper, close, dry, no voices
+- effect **chainput**: A very thin silver chain with a small pendant is laid on velvet, delicate tiny metal sound, very close, no voices
+- effect **eveninghome**: A small quiet Indian home in the evening: soft ceiling fan, a very distant pressure cooker whistle once, no voices, no music
+
 ## soft-closing
 
 - music **unsaid** (46 s): Tender, shy, romantic instrumental about two good friends who love each other and have never said it, E flat major with small turns to C minor, 84 bpm. Solo nylon guitar and soft santoor share one simple melody that is easy to remember, felt piano, warm upright bass, very light brushes. A small smile and a held breath. Starts immediately at full level, no silent intro. Even energy, restrained, elegant. Leaves room for a speaking voice. No vocals.
@@ -413,6 +484,17 @@ In a score: `Mix(slug, tail, shared=("lesson", ...))`, then `tune("name", ...)` 
 - effect **gullakdown**: A clay money bank full of coins is put down on a wooden table, soft heavy clink, close, no voices
 - effect **parkday**: A quiet neighbourhood park on a Sunday morning: birds, light breeze, far away playing, no clear voices, seamless loop
 - effect **homeday**: Quiet living room in the daytime, soft ceiling fan, faint birds outside, no voices, steady, seamless loop
+
+## weddings-and-families
+
+- music **fourtastes** (50 s): Busy, funny, affectionate instrumental: a whole family talks at the same time in a jewellery store, B flat major, 108 bpm. Clarinet, pizzicato, light dholak, accordion, claps. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **maakahaar** (36 s): Very tender instrumental: a daughter tells what her mother gave away, G minor turning to B flat major, 64 bpm. Felt piano, soft cello, bansuri, much space. No drums. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **givetime** (64 s): Patient, kind, clear instrumental: three questions and enough time, B flat major, 94 bpm. Marimba, nylon guitar, soft claps, round bass, a little santoor. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- music **threecows** (40 s): Joyful, warm Indian wedding finale with a smile, B flat major, 92 bpm. Shehnai softly far away, santoor, dholak, warm strings, a small witty last note. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.
+- effect **manytrays**: Several velvet jewellery trays are placed on a wooden counter one after the other, quick soft thuds and light metal clinks, close, no voices
+- effect **bagslift**: Four paper shopping bags are lifted together by their handles, soft paper rustle, close, no voices
+- effect **necklaceput**: A gold necklace is laid slowly on a velvet bust, delicate chain sound, close, no voices
+- effect **cowbell**: One small brass cow bell rings gently far away in the open air, twice, soft and warm, no voices
 
 ## when-it-stops-working
 

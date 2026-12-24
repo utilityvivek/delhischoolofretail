@@ -127,7 +127,8 @@
    "say": "Step one, आज का rate। Twenty-two karat का one gram, twelve thousand rupees।",
    "text": "Step 1, aaj ka rate. 22 karat ka 1 gram, 12,000 rupees.",
    "gap": 1.0,
-   "name": "Rohit"
+   "name": "Rohit",
+   "off": true
   },
   {
    "id": "r4",
@@ -136,7 +137,8 @@
    "say": "Step two, net weight। मतलब, सिर्फ़ gold का weight। Ten gram।",
    "text": "Step 2, net weight. Matlab, sirf gold ka weight. 10 gram.",
    "gap": 0.8,
-   "name": "Rohit"
+   "name": "Rohit",
+   "off": true
   },
   {
    "id": "r5",
@@ -492,8 +494,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "b4",
@@ -581,8 +582,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "r2",
@@ -639,8 +639,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "r4",
@@ -675,8 +674,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "r5",
@@ -698,8 +696,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "r5",
@@ -1089,8 +1086,7 @@
        }
       }
      ],
-     "over": [],
-     "off": true
+     "over": []
     },
     {
      "at": "l5",

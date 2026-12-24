@@ -36,7 +36,8 @@ def stone2(): # gold here, stones there
     a = stand('ga', 'jw4_t1', 1.20, .48, (-.76, -1.72, TOP), -34, 2, .7); b = stand('gb', 'jw4_t2', 1.20, .48, (.76, -1.72, TOP), -34, -2, .7); look((0, -4.35, 2.05), (0, -1.16, -.34), 45, (0, -1.2, -.4), 4); s.background(1920); al = kids(d) + kids(b.parent); s.gone = set(al); s.state('b', al, lambda: setattr(s, 'gone', set())); s.run(ONLY)
 def fin(): s = S_(); counter_(); c = stand('say', 'jw4_fin', 1.42, 1.103, (-.36, -.98, TOP), -9, 3, .7); haar_((.92, -.98, TOP), 'mid', 1.18, -10); look((0, -4.7, .82), (.06, -.98, .08), 47, (0, -1.0, .1), 4); s.background(1920); s.run(ONLY)
 def plan(): paper_('jw4_p0', w=1.36, h=.834, **{k: 'jw4_p%d' % i for i, k in enumerate('abcde', 1)})
-def phx(): phoneshot('rohit', {}, 'jw4_ph', lambda: (floor_(-3), studio((0, 0, 1.4)), world(.34)))
+def phx(): # his photo of the page: close enough to read it
+    s = S_(); floor_(-3); studio((0, 0, 1.4)); area((-1.4, -2.6, 1.6), (0, -1.1, .1), 1.2, 40, '#FFE9CC'); area((1.8, -2.2, .9), (0, -1.1, .1), 1.4, 20, '#CFE0FF'); world(.26); look((.0, -3.4, .20), (.03, -1.1, .145), 104, (-.03, -1.335, .1), 5.6); phonehand('rohit', 'jw4_ph'); s.background(1920); s.run(ONLY)
 def rohp(): calls_('rohit', ('up', 'smile', 'warm'))
 def wall4(): # the page hangs in the store now
     s = S_(); wall_('#CDB08C'); framed(1.46, 1.88, (-1.46, 1.9, .82), picture('poster', 'poster', .4)); framed(2.10, 1.632, (.74, 1.9, .82), picture('pl', 'jw4_l10', .7)); area((-2.6, -2.4, 3.6), (0, 1.8, .8), 2.4, 150, '#FFE6C4'); area((2.6, -2.0, 2.4), (0, 1.8, .6), 2.0, 60, '#F1F0FF'); world(.40); look((.35, -4.8, 1.0), (-.02, 1.8, .80), 47); s.background(1920); s.run(ONLY)

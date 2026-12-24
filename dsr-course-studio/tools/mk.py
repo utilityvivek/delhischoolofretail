@@ -4,10 +4,12 @@ spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narra
 save(SLUG, spec)
 '''
 VID=dict(narrator='FmBhnvP58BK0vz65OOj7',rohit='e7ZLhtmSbbkWc2nP51X6',ritu='u85ZUJcrmMUUrog2JcvZ',nikhil='sd5bV3QomAJtiGe812sZ',sharmaji='PboFIQ6kckfADmG3UQYF',meera='eBGZ6ogyEfEpTLS0qE9E',sneha='xccfcojYYGnqTTxwZEDU',kavita='EPxOXSi3HI8SSCmHimu3',arjun='hC0z6DOwpu8grDLQlXgI',sunita='JSZ6mrlwqYAjKBo9OVaS',mohan='xZp4zaaBzoWhWxxrcAij',maa='0ZjDCKQAZkSKq2ixUh7h',pihu='nUX4UWK0Tf1qh5zvFZWR',veer='bA58y3FqVI6b6gTNh0oT',joshi='iBRcUZbbi4hxPMzDCm71',dev='ejEbxInt9RlLEamjv6DW',tara='KYiVPerWcenyBTIvWbfY',desai='iLpGCYkFnnGoa4bBSlqm',master='zT03pEAEi0VHKciJODfn',raghav='X0Kc6dUd5Kws5uwEyOnL',bride='mg9npuuaf8WJphS6E0Rt',vikram='qDuRKMlYmrm8trt5QyBn',harpreet='jY0hmAM0C7rB85PzKWFO',
- bua='wSMP2ehaozb5I36yi8vg',nandini='mg9npuuaf8WJphS6E0Rt',lata='BXUKIxoBpejOSibmBoGx',gopal='uCVuFBGRrzqvWHmnQmVG',savitri='q1RcEXDXpiVKpD9oeCVh',meenal='ghpi8FRVUypa36itVJTW',ragmaa='cfZFkF7j9iAqT22UYROG')   # from bua on: the jewellery course
+ bua='wSMP2ehaozb5I36yi8vg',nandini='mg9npuuaf8WJphS6E0Rt',lata='BXUKIxoBpejOSibmBoGx',gopal='uCVuFBGRrzqvWHmnQmVG',savitri='q1RcEXDXpiVKpD9oeCVh',meenal='ghpi8FRVUypa36itVJTW',ragmaa='cfZFkF7j9iAqT22UYROG',
+ kajal='TXb68m09B5U6BTh8UMd5',ishani='y2H4TwIU5I2L0JXOdBeX',shruti='ZthnDvLLxYzM9qeFVSJe',himani='FtcqBL9uKtROtyotPjvE',khushi='2QngEjW15oh9oveUyLhm')   # from bua on: the jewellery course; from kajal on: the beauty course
 NAME=dict(rohit=('Rohit','Niraj'),ritu=('Ritu','Shivani'),nikhil=('Nikhil','Dishant'),sharmaji=('Sharma ji','Sanjay'),meera=('Meera','Gauri'),sneha=('Sneha','Kanika'),kavita=('Kavita','Kavita'),arjun=('Arjun','Yash M'),sunita=('Sunita ji','AB'),mohan=('Mohan ji','Danish'),maa=('Maa','Usha'),pihu=('Pihu','Mini'),veer=('Veer','Kavya'),joshi=('Joshi ji','Joshi'),dev=('Dev','Dev'),tara=('Tara','Sia'),desai=('Desai ji','Nazir'),master=('Master ji','Raju'),raghav=('Raghav','Laksh'),bride=('Beti','Aisha'),vikram=('Vikram','Vikram'),harpreet=('Harpreet','Harpreet'),
- bua=('Bua ji','Dulari Didi'),nandini=('Nandini','Aisha'),lata=("Lata ma'am",'Reva'),gopal=('Gopal ji','Aman'),savitri=('Savitri ji','Savitri'),meenal=('Meenal','Geet M'),ragmaa=("Raghav's Maa",'Aparna'))
-PRE, COURSE = "jew", ("Jewellery", "Jewellery: Sell With Trust")   # the file prefix and the course (short, long): change them for your course
+ bua=('Bua ji','Dulari Didi'),nandini=('Nandini','Aisha'),lata=("Lata ma'am",'Reva'),gopal=('Gopal ji','Aman'),savitri=('Savitri ji','Savitri'),meenal=('Meenal','Geet M'),ragmaa=("Raghav's Maa",'Aparna'),
+ kajal=('Kajal','Rhea'),ishani=('Ishani','Kanika N'),shruti=('Shruti ji','Kahani'),himani=('Himani','Yashvi G'),khushi=('Khushi','Saavi'))
+PRE, COURSE = "bea", ("Beauty", "Beauty: Match, Don't Push")   # the file prefix and the course (short, long): change them for your course
 def build(n, slug, title, about, L, sfx, music):
     """L: (id, who, take number, tag, devanagari, roman, gap)"""
     takes=[]; [takes.append((w,k)) for _,w,k,*_ in L if (w,k) not in takes]; who=[]; [who.append(w) for w,_ in takes if w not in who]

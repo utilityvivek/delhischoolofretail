@@ -1,0 +1,84 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] हर घर का, एक number होता है। इस घर का number है, B, four, four, seven, one। [pause] [calm] यह, पीहू की doll का घर है। और आज, पूरा store, यही number ढूँढ रहा है। [pause] [calm] Two दिन पहले, कविता जी, एक cream लेकर वापस आईं। [pause] [calm] देव, डर गया था। उसने, cream बदल दी, jar dustbin में रख दिया, और किसी को, कुछ नहीं बताया। [pause] [calm] आज, मीरा जी आईं। वही cream। वही rash।"
+  },
+  "kavita": {
+   "voice": "EPxOXSi3HI8SSCmHimu3",
+   "text": "[calm] देव, इस cream से, मेरे face पर, rash हो गया है।"
+  },
+  "dev": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[serious] Sorry, Ma'am! मैं अभी, दूसरी cream दे देता हूँ।"
+  },
+  "dev2": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[serious] Sir, two दिन पहले भी, एक customer आई थीं। मैंने, आपको बताया नहीं।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] उनके jar का, batch number क्या था? [pause] [calm] देव, एक rash, skin की बात हो सकती है। Two rash, batch की बात हो सकती है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] पर देव ने, एक काम, सही किया था। Sample देते time, उसने, कविता जी से, permission ली थी। [pause] [warmly] वह एक call, अभी बाक़ी थी। [pause] [calm] दोनों customers का batch, same था। विक्रम ने, उस batch का हर jar, shelf से हटाया, और company को, report भेजी।"
+  },
+  "dev3": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[warmly] Ma'am, क्या मैं, आपका number save कर सकता हूँ? Follow-up call, सिर्फ़ एक बार करूँगा।"
+  },
+  "dev4": {
+   "voice": "ejEbxInt9RlLEamjv6DW",
+   "text": "[calm] Kavita Ma'am, क्या उस cream का box, आपके पास है?"
+  },
+  "pihu": {
+   "voice": "nUX4UWK0Tf1qh5zvFZWR",
+   "text": "[warmly] Box नहीं है, भैया। वह, मेरी doll का घर है! [pause] [warmly] Number? हाँ, wall पर लिखा है! B, four, four, seven, one।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] Customer को reaction हो, तो four steps याद रखिए। First, product का use, तुरंत बंद। [pause] [confident] Second, product और batch number, सँभालकर रखिए। [pause] [confident] Third, supervisor को, उसी time बताइए। [pause] [confident] Fourth, customer से कहिए, कि वह, doctor से मिलें। [pause] [confident] और number, हमेशा पूछकर save कीजिए। Follow-up, सिर्फ़ एक बार। [pause] [confident] आज, एक colleague के साथ, role play कीजिए। Colleague, customer बनेंगे, जिन्हें rash हुआ है। आप, four steps follow कीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[warmly] Doctor से मिलने के बाद, कविता जी की skin, ठीक हो गई। और देव ने, पीहू को, एक नया box दिया।"
+  },
+  "pihu2": {
+   "voice": "nUX4UWK0Tf1qh5zvFZWR",
+   "text": "[warmly] भैया, इस घर का number, कहाँ लिखा है?"
+  }
+ },
+ "sfx": {
+  "cardwindow": {
+   "text": "A tiny cardboard window is opened, one soft paper click, very close, no voices",
+   "seconds": 0.8
+  },
+  "jarbin": {
+   "text": "A small plastic jar falls into an empty metal waste bin, one dull sound, medium distance, no voices",
+   "seconds": 1.1
+  },
+  "jarsbox": {
+   "text": "Many small cream jars are taken off a shelf and put into a carton one after the other, close, no voices",
+   "seconds": 3.0
+  },
+  "crayon": {
+   "text": "A child draws with a wax crayon on cardboard, short soft strokes, close, no voices",
+   "seconds": 2.0
+  }
+ },
+ "music": {
+  "dollhouse": {
+   "text": "Small, curious, slightly worried instrumental around a doll's house, A major with minor shadows, 88 bpm. Toy piano, pizzicato strings, clarinet, soft ticking. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 60
+  },
+  "foursteps": {
+   "text": "Calm, responsible, clear instrumental, D major, 94 bpm. Marimba, nylon guitar, light brushes, round bass, soft strings. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 64
+  },
+  "newhouse": {
+   "text": "Warm, playful finale: a little girl gets a new house for her doll, A major, 90 bpm. Toy piano, glockenspiel, nylon guitar, warm strings, a smiling ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 38
+  }
+ }
+}

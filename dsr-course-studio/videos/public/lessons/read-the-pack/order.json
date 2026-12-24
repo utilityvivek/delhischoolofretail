@@ -1,0 +1,77 @@
+{
+ "takes": {
+  "narrator": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Thirty-first December। रात के ten बजे। पूरा mall, new year का wait कर रहा है। [pause] [calm] पर इस cream के पास, सिर्फ़ two hours बचे हैं। [pause] [warmly] शाम को, रोहित ने, यह cream, श्रुति जी को दी थी। आज रात twelve बजे, mall के stage पर, वह, नए साल का पहला song गाएँगी। [pause] [calm] Pack पर लिखा था, use before, January twenty twenty-seven। रोहित ने, जल्दी में, सिर्फ़ January पढ़ा। [pause] [calm] Closing के time, विक्रम ने, shelf से, ten products check किए। और वही cream, उनके हाथ में रुक गई।"
+  },
+  "rohit": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[warmly] Ma'am, show के बाद, इससे make-up clean कीजिए। यह, पूरे January, चलेगी।"
+  },
+  "vikram": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[calm] रोहित, before का मतलब? [pause] [calm] तो यह cream, January से पहले तक है। January में नहीं।"
+  },
+  "rohit2": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] पहले, Sir। [pause] [serious] Sir, श्रुति जी, show के बाद, यही cream use करेंगी।"
+  },
+  "vikram2": {
+   "voice": "qDuRKMlYmrm8trt5QyBn",
+   "text": "[warmly] Same cream, new batch, ले जाइए। Exchange का approval, मेरी तरफ़ से है।"
+  },
+  "narrator2": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Eleven forty-five। रोहित, crowd के बीच से, भाग रहा था। [pause] [calm] Eleven fifty-five। Lift, full थी। रोहित, stairs से भागा।"
+  },
+  "narrator3": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[confident] जब तक रोहित पहुँचे, हम, एक pack पढ़ते हैं। [pause] [confident] First, batch number। Pack पर, B. No., या Lot लिखा होता है। [pause] [confident] Second, licence। India में बना हो, तो maker का licence number। Import हुआ हो, तो import registration number। [pause] [confident] Third, date। Twenty twenty-five के rule के हिसाब से, use before का मतलब है, उस month के first day से पहले। Expiry का मतलब है, उस month के last day तक। [pause] [confident] Same month। पर difference, पूरे thirty-one दिन का। [pause] [confident] और price का sticker, date के ऊपर, कभी मत लगाइए। [pause] [confident] आज, ten products पर, यह three details check कीजिए। जिसमें कोई detail न मिले, या date निकल गई हो, वह product, supervisor को दीजिए।"
+  },
+  "narrator4": {
+   "voice": "FmBhnvP58BK0vz65OOj7",
+   "text": "[calm] Ten। Nine। Eight। सब लोग, count कर रहे थे। सिर्फ़ रोहित, भाग रहा था। [pause] [warmly] Song ख़त्म हुआ। श्रुति जी, green room में आईं। और उन्होंने, jar उठाया।"
+  },
+  "rohit3": {
+   "voice": "e7ZLhtmSbbkWc2nP51X6",
+   "text": "[calm] Ma'am, रुक जाइए! इस cream का साल, ख़त्म हो गया है!"
+  },
+  "shruti": {
+   "voice": "ZthnDvLLxYzM9qeFVSJe",
+   "text": "[warmly] और हमारा, अभी शुरू हुआ है। Happy New Year, रोहित।"
+  }
+ },
+ "sfx": {
+  "crowdnight": {
+   "text": "A large happy crowd waits for midnight in a shopping mall, soft wide murmur, far away, no clear words, no shouting, no music",
+   "seconds": 9,
+   "loop": true
+  },
+  "fireworksfar": {
+   "text": "Fireworks far away over a city at night while a large happy crowd cheers without words",
+   "seconds": 5
+  },
+  "runmall": {
+   "text": "Quick shoe steps run across a smooth shopping mall floor, slightly echoing, no voices",
+   "seconds": 3.5
+  },
+  "jarlid": {
+   "text": "The metal lid of a small cream jar is turned once and lifted, soft, very close, no voices",
+   "seconds": 1.1
+  }
+ },
+ "music": {
+  "lasthours": {
+   "text": "Elegant New Year's Eve instrumental with a clock inside it, G minor, 108 bpm. Ticking rim sound, pizzicato strings, muted brass far away, a warm bass pulse, tension that stays polite. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 70
+  },
+  "readpack": {
+   "text": "Focused instrumental that keeps moving forward, B flat major, 108 bpm. Marimba, muted guitar, light claps, a soft ticking pulse, round bass. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 62
+  },
+  "newyearnight": {
+   "text": "Happy, warm New Year's night finale, B flat major, 96 bpm. Bells, santoor, warm strings, soft drums, a smiling ending. Starts immediately at full level, no silent intro. Even energy. Leaves room for a speaking voice. No vocals.",
+   "seconds": 42
+  }
+ }
+}
