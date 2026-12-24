@@ -7,10 +7,11 @@ Order of 23 Dec 2026, evening: the owner sleeps and wants everything ready in th
 
 | Lesson | Files | State |
 |---|---|---|
-| ELX 1 | `lessons/eis1.py`, `kit/eis1.py` | rendered |
-| ELX 2 to 8 | `lessons/eis2.py` ... `eis8.py`, `kit/eis2.py` ... `eis8.py`, `scores/<slug>.py` | stories, voices, sets, shot lists and scores done; pictures being taken, then stills, checks, render (`tools/queue.sh`, CRF 16) |
+| ELX 1 to 8 | `lessons/eis1.py` ... `eis8.py`, `kit/eis1.py` ... `eis8.py`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 03:25 UTC) |
 
-Pictures are taken by two helper sessions (branches `claude/swp5-pictures-1` and `-2`), see docs/6-WORKFLOW.md.
+Videos are not in Git. If the machine was replaced: `CRF=16 bash tools/render.sh <slug>` for each lesson (5 to 6 minutes), copy to the final names, zip again.
+Selling, Lesson 3 (`add-ons-that-help`): Kavita and Pihu photographed again with the natural neck (the owner's correction came after that lesson was sent); the zip of that course gets the new file.
+The two picture helpers are finished and stopped.
 
 ## To confirm with the owner in the morning
 - Lesson 4: exchange of a used mixer. Lesson 5: prices, the honest answer about online prices. Lesson 6: invented prices of the two products. Lesson 7: ring size can be changed later.
