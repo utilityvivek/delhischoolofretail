@@ -46,7 +46,60 @@ lines = [
 VO = {'narrator': 'FmBhnvP58BK0vz65OOj7', 'himani': 'FtcqBL9uKtROtyotPjvE', 'nikhil': 'sd5bV3QomAJtiGe812sZ'}
 TAG = {'a1': '[calm] ', 'a2': '[calm] ', 'b1': '[calm] ', 'h1': '[calm] ', 'n1': '[warmly] ', 'h2': '[serious] ', 'b2': '[calm] ', 'h3': '[calm] ', 'n2': '[serious] ', 'b3': '[warmly] ', 'h4': '[warmly] ', 'n3': '[serious] ', 'e1': '[confident] ', 'e4': '[confident] ', 'e2': '[confident] ', 'n4': '[confident] ', 'e3': '[confident] ', 'n5': '[confident] ', 'h5': '[warmly] ', 'g1': '[confident] ', 'j1': '[warmly] ', 'j2': '[warmly] ', 'n6': '[warmly] ', 'h6': '[warmly] ', 'n7': '[warmly] '}
 record(SLUG, lines, VO, TAG)
-SHOTS = [shot({'at': 'a1'}, 'todo', (1, 1.05))]
+NI, HI, NK, BA, BB, BC, BD, HB = [(lambda *m, n=n, **k: who_(n, *m, **k)) for n in ('nikhilstaff', 'himani', 'nikk', 'bxa', 'bxb', 'bxc', 'bxd', 'himanib')]
+TEAM = lambda *m: [BA(*m), BB(*m), HI(*m), BC(*m), BD(*m)]
+SHOTS = [
+ # a poster at the door; there is one thing in it that he never noticed
+ shot({'at': 'a1'}, 'frt', (1, 1.05), '50% 50%', [NI((far('a1'), 'calm'), (A('a1', 'रोज़', -.1), 'smile'))]),
+ shot(A('a2', pad=-.40), 'frt', (1.22, 1.32), '22% 45%', [NI((far('a2'), 'smile'))]),
+ # a customer comes straight from her practice
+ shot(A('b1', pad=-.80), 'ent', (1, 1.05), '55% 55%', [NI((far('b1'), 'smile')), HI((far('b1'), 'warm'), (A('b1', 'सीधे', -.1), 'smile'))], fade=True),
+ shot(A('h1', pad=-.35), 'himc', (1, 1.04), '50% 40%', [HI((far('h1'), 'smile'), (A('h1', 'मैं', -.1), 'warm'))]),
+ # she says what she needs; he looks at her mark
+ shot(A('h1', 'Skin', -.30), 'himc', (1.45, 1.70), '57% 27%', [HI((far('h1'), 'calm'))]),
+ shot(A('h1', 'एक', -.25), 'himc', (1.03, 1.06), '50% 40%', [HI((far('h1'), 'warm'), (A('h1', 'दिखाइए', -.1), 'smile'))]),
+ shot(A('n1', pad=-.40), 'nikc', (1, 1.06), '50% 40%', [NI((far('n1'), 'smile'))]),
+ shot(A('n1', E, .10), 'himc', (1.06, 1.09), '50% 40%', [HI((far('n1'), 'calm'), (A('n1', E, .45), 'stern'))]),
+ shot(A('h2', pad=-.40), 'himc', (1.12, 1.18), '50% 38%', [HI((far('h2'), 'stern'))]),
+ shot(A('h2', E, .30), 'nikc', (1.06, 1.10), '50% 40%', [NI((far('h2'), 'worry'), (A('h2', E, 1.0), 'sad'))]),
+ # he wanted to help: his own glasses, at school
+ shot(A('b2', 'School', -.50), 'sch', (1, 1.06), '50% 45%', [NK((far('b2'), 'calm'), (A('b2', 'glasses', -.1), 'worry'), (A('b2', 'comment', -.1), 'sad'))], fade=True),
+ shot(A('b2', 'उसे', -.35), 'sch', (1.45, 1.58), '49% 33%', [NK((far('b2'), 'sad'))]),
+ shot(A('h3', pad=-.65), 'himc', (1.02, 1.06), '50% 40%', [HI((far('h3'), 'calm'), (A('h3', 'बाहर', -.1), 'warm'))], fade=True),
+ # the woman on the poster stands in front of him
+ shot(A('h3', E, .25), 'post2', (1, 1.03), '50% 45%', [NI((far('h3'), 'calm'), (A('h3', E, .9), 'ask')), HI((far('h3'), 'warm'))]),
+ shot(A('n2', pad=-.35), 'post2', (1.05, 1.09), '45% 35%', [NI((far('n2'), 'ask'), (A('n2', 'आप', -.1), 'smile')), HI((far('n2'), 'warm'), (A('n2', E, -.1), 'smile'))]),
+ shot(A('b3', pad=-.40), 'pos', (1, 1.05), '50% 45%'),
+ shot(A('b3', 'eyebrow', -.55), 'posz', (1, 1.12), '48% 15%'),
+ # she did not let them edit it
+ shot(A('h4', pad=-.40), 'himc', (1, 1.05), '50% 40%', [HI((far('h4'), 'calm'), (A('h4', 'मना', -.1), 'smile'))]),
+ shot(A('h4', 'यह', -.35), 'fin', (1, 1.06), '50% 45%', [HB((far('h4'), 'warm'), (A('h4', 'final', -.1), 'smile'))]),
+ shot(A('h4', 'यह', -.25, n=2), 'himc', (1.05, 1.10), '50% 40%', [HI((far('h4'), 'warm'), (A('h4', 'medal', -.1), 'smile'))]),
+ shot(A('n3', pad=-.55), 'nikc', (1.02, 1.08), '50% 40%', [NI((far('n3'), 'sad'), (A('n3', 'आपने', -.1), 'worry'), (A('n3', 'और', -.1), 'sad'))]),
+ # first: only the concern the customer has told you
+ shot(A('e1', pad=-.75), 'con', (1, 1.05), '50% 50%', over=[chip(A('e1', 'First', .05), '1. Customer ka concern')], fade=True),
+ shot(A('e4', pad=-.35), 'nos', (1, 1.05), '50% 50%', [st('a', A('e4', 'Mark', -.10)), st('b', A('e4', 'age', -.12)), st('c', A('e4', 'weight', -.12))]),
+ # second: one main product, one simple reason
+ shot(A('e2', pad=-.40), 'prd', (1, 1.05), '40% 50%', [st('a', A('e2', 'One', -.10)), st('b', A('e2', 'one', -.10))], [chip(A('e2', 'Second', .05), '2. Main product, 1 reason')]),
+ shot(A('n4', pad=-.30), 'two4', (1, 1.05), '50% 45%', [NI((far('n4'), 'warm'), (A('n4', 'moisturiser', -.1), 'smile')), HI((far('n4'), 'calm'), (A('n4', 'four', .2), 'warm'))]),
+ shot(A('n4', 'Face', -.30), 'nikc', (1.02, 1.06), '50% 40%', [NI((far('n4'), 'warm'), (A('n4', 'soft', -.1), 'smile'))]),
+ # third: one choice at a lower price
+ shot(A('e3', pad=-.35), 'prd', (1.03, 1.07), '60% 50%', [st('b', far('e3'), A('e3', 'One', -.10)), st('c', A('e3', 'One', -.10))], [chip(A('e3', 'Third', .05), '3. Lower-price choice')]),
+ shot(A('n5', pad=-.30), 'two4', (1.05, 1.09), '50% 50%', [NI((far('n5'), 'smile'), (A('n5', 'बस', -.1), 'warm')), HI((far('n5'), 'warm'), (A('n5', 'काम', -.1), 'smile'))]),
+ shot(A('n5', 'Choice', -.30), 'nikc', (1.04, 1.07), '50% 40%', [NI((far('n5'), 'warm'), (A('n5', 'आपकी', -.1), 'smile'))]),
+ shot(A('h5', pad=-.35), 'himc', (1.02, 1.07), '50% 40%', [HI((far('h5'), 'warm'), (A('h5', 'gym', -.1), 'smile'))]),
+ # today's practice
+ shot(A('g1', pad=-.75), 'prac', (1, 1.05), '50% 50%', [st('a', A('g1', 'three', -.10), A('g1', 'one', -.10)), st('b', A('g1', 'one', -.10))], fade=True),
+ # she comes back with her whole team, and every face has its mark
+ shot(A('j1', pad=-1.10), 'team', (1.08, 1.0), '50% 40%', TEAM((far('j1'), 'warm'), (A('j1', 'team', -.1), 'smile')), fade=True),
+ shot(A('j2', pad=-.40), 'team', (1.28, 1.38), '30% 26%', TEAM((far('j2'), 'warm'))),
+ shot(A('j2', 'और', -.35), 'nikw', (1, 1.03), '50% 40%', [NI((far('j2'), 'calm'), (A('j2', 'सिर्फ़', -.1), 'warm'))]),
+ shot(A('n6', pad=-.35), 'nikw', (1.04, 1.08), '50% 40%', [NI((far('n6'), 'smile'), (A('n6', 'क्या', -.1), 'ask'))]),
+ # and she says something that he did not ask
+ shot(A('h6', pad=-.55), 'himc', (1.02, 1.07), '50% 40%', [HI((far('h6'), 'warm'), (A('h6', 'glasses', -.1), 'ask'))]),
+ shot(A('n7', pad=-.45), 'nikw', (1.05, 1.09), '50% 40%', [NI((far('n7'), 'calm'), (A('n7', 'मैंने', -.1), 'warm'), (A('n7', E, .1), 'smile'))]),
+ shot(A('n7', E, .55), 'team', (1.05, 1.0), '50% 40%', TEAM((far('n7'), 'smile'))),
+]
 scenes = [{"type": "shots", "quiet": True, "from": "a1", "shots": SHOTS}]
 spec = {"tempo": {k: 1.05 for k in ('narrator', 'narrator2', 'narrator3', 'narrator4')}, "lesson": {"title": "Suggest, Don't Push", "course": "Beauty", "lessonLabel": "Beauty: Match, Don't Push", "tail": 5.4, "full": True, "subtitles": False, "mixed": True, "music": f"lessons/{SLUG}/mix.mp3", "musicVolume": 1}, "voices": {"narrator": "Viraj", "Himani": "Yashvi G", "Nikhil": "Dishant", "ids": VO}, "lines": lines, "scenes": scenes}
 save(SLUG, spec)
