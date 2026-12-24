@@ -65,7 +65,7 @@ SHOTS = [
  shot(A('r1', pad=-.35), 'rohe', (1.02, 1.05), '50% 40%', [RO((far('r1'), 'smile'))]),
  shot(A('b2', pad=-.45), 'saleA', (1.03, 1.06), '55% 42%', [RO((far('b2'), 'smile')), AJ((far('b2'), 'smile'))]),
  shot(A('b2', 'plan', -.30), 'ppr', (1, 1.05), '50% 45%'),
- shot(A('b3', pad=-.45), 'veeh', (1, 1.03), '40% 45%', [VE((far('b3'), 'calm'))]),
+ shot(A('b3', pad=-.45), 'veen', (1, 1.03), '40% 45%', [VE((far('b3'), 'calm'))]),
  shot(A('b3', 'drawing', -.60), 'liv', (1, 1.05), '55% 50%', [st('n', far('b3'), A('b4', 'sofa', .05)), st('s', A('b4', 'sofa', .05))]),
  shot(A('b4', 'TV', -.10), 'crk', (1.04, 1.06), '50% 45%'),
  # not covered
@@ -76,9 +76,9 @@ SHOTS = [
  shot(A('j3', pad=-.55), 'arjc', (1.04, 1.09), '50% 40%', [AJ((far('j3'), 'calm'), (A('j3', 'सब', .0), 'worry'))]),
  shot(A('c1', pad=-1.50), 'rohs', (1.04, 1.09), '50% 40%', [RO((far('c1'), 'sad'))]),
  shot(A('c1', 'वीर', -.30), 'gul', (1, 1.05), '40% 50%', fade=True),
- shot(A('v2', pad=-.50), 'homR', (1.02, 1.06), '58% 55%', [RO((far('v2'), 'calm')), VE((far('v2'), 'sad'))]),
- shot(A('r3', pad=-.70), 'rohh', (1, 1.05), '50% 40%', [RO((far('r3'), 'calm'), (A('r3', 'पर', .0), 'sad'))]),
- shot(A('r3', 'मेरा', -.55), 'homR', (1.06, 1.10), '45% 45%', [RO((far('r3'), 'calm'), (A('r3', E, .1), 'warm')), VE((far('r3'), 'calm'), (A('r3', E, .2), 'warm'))]),
+ shot(A('v2', pad=-.50), 'homB', (1.02, 1.06), '58% 55%', [RO((far('v2'), 'calm')), VE((far('v2'), 'sad'))]),
+ shot(A('r3', pad=-.70), 'rohb', (1, 1.05), '50% 40%', [RO((far('r3'), 'calm'), (A('r3', 'पर', .0), 'sad'))]),
+ shot(A('r3', 'मेरा', -.55), 'homB', (1.06, 1.10), '45% 45%', [RO((far('r3'), 'calm'), (A('r3', E, .1), 'warm')), VE((far('r3'), 'calm'), (A('r3', E, .2), 'warm'))]),
  # four things
  shot(A('e1', pad=-.75), 'rohe', (1, 1.03), '50% 40%', [RO((far('e1'), 'warm'))], fade=True),
  shot(A('e2', pad=-.35), 'w6', (1, 1.03), '50% 55%', [st('a', A('e2', 'One', -.05), A('e2', 'Two', -.05)), st('b', A('e2', 'Two', -.05), A('e2', 'Three', -.05)), st('c', A('e2', 'Three', -.05), A('e2', 'four', -.05)), st('d', A('e2', 'four', -.05))]),

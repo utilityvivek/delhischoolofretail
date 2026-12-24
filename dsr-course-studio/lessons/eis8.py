@@ -104,7 +104,7 @@ SHOTS = [
  # twelve o'clock
  shot(A('h1', pad=-.80), 'clk', (1, 1.05), '55% 40%', fade=True),
  shot(A('t5', pad=-.60), 'ritp', (1, 1.03), '50% 40%', [RI((far('t5'), 'ask'))]),
- shot(A('k4', pad=-.45), 'tvd', (1, 1.03), '40% 40%', [st('n', far('k4'))]),
+ shot(A('k4', pad=-.45), 'tvn', (1, 1.03), '40% 40%'),
  shot(A('k4', 'ऋतु', -.15), 'kavp', (1, 1.05), '50% 40%', [KA((far('k4'), 'warm'), (A('k4', 'call', .0), 'smile'))]),
  # the practice
  shot(A('g1', pad=-.70), 'plan', (1, 1.05), '50% 45%', [st('p1', A('g1', 'Four', -.10), A('g1', 'पूरे', .30)), st('p2', A('g1', 'पूरे', .30))], fade=True),
