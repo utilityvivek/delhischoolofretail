@@ -11,6 +11,10 @@ Order of 23 Dec 2026, evening: the owner sleeps and wants everything ready in th
 
 5. "Beauty: Match, Don't Push" (7 lessons, the owner's PDF `11-beauty-match-dont-push.pdf`, sent 24 Dec), then a fifth zip `videos/out/Beauty-Match-Dont-Push-all-7-lessons.zip`.
 
+6. 25 Dec 2026: the owner answered "Go ahead" after the message about the beauty course. No new PDF came with it, and none is in the repository or in the owner's Drive. **Next step: the PDF of the next course.**
+
+**The 18 courses of the owner's guide on 25 Dec 2026.** Made on this branch: 4 Selling, 7 Fashion, 9 Electronics, 10 Jewellery, 11 Beauty. Made on `claude/stoic-planck-1pxzpb` (its commits say so): 1 Billing, 2 First-Time Supervisor, 3 First Week (2D), 6 Respect at Work, 8 Grocery, 12 Difficult Customers, 18 AI for Store Managers. Not begun on either branch: **5 Stop Stock Loss, 13 Festive Season Ready, 14 Be a Great Buddy, 15 WhatsApp and Online Orders, 16 Displays That Sell, 17 Read Your Store's Numbers.** Packs still incomplete: new joiner (14), grocery store (5), supervisor (5 and 17).
+
 | Lesson | Files | State |
 |---|---|---|
 | ELX 1 to 8 | `lessons/eis1.py` ... `eis8.py`, `kit/eis1.py` ... `eis8.py`, `scores/<slug>.py` | **finished**, checked, in the zip (24 Dec, 03:25 UTC) |
@@ -26,6 +30,7 @@ Render numbers used for the fashion course (size 35 to 45 MB): lesson 1 `CRF=19.
 Render numbers used for the jewellery course (36 to 42 MB each): lessons 1 and 2 `CRF=18`, 3, 5, 7 and 8 `CRF=17`, 4 and 6 `CRF=16`. Rendered with nothing else running, one lesson takes about 4 minutes and its checks one more (`CONC=4`); several lessons in a row: write them into `work/q2.txt` and start `tools/queue.sh`.
 
 ## To confirm with the owner: beauty course
+- The owner said "Go ahead" to these points on 25 Dec 2026. Still open from the owner's guide (page 3, "Should"): a senior beauty adviser looks at the course, and a dermatologist at Lessons 4, 6 and 7.
 - Lesson 5: "use before" ends on the first day of the month, "expiry" on the last day (Gazette G.S.R. 513(E), 29 July 2025, Cosmetics Rules). The dates in the film are invented.
 - Lesson 6: the three honest lines about pimples and creams (a doctor should look at them once); patch test of 7 to 10 days (American dermatologists; Indian packs often say 24 hours: then the pack counts).
 - Lesson 7: what the store itself does with a rash (exchange, refund, report to the company), who reports, and how a phone number may be saved.
